@@ -86,7 +86,7 @@ Open work for every area is in one list: [docs/roadmap.md](docs/roadmap.md).
 4. **Device-local settings do not sync.** Add new ones to `LOCAL_SETTINGS` (kept if the device has a value) or `STRICT_LOCAL` (never inherited from another device).
 5. **Never put a secret in the repo.** Today that is a sync code; with the Supabase backend ([docs/decisions.md](docs/decisions.md)) it is also the service-role key and the database password. The Firebase web config, and a Supabase project address and publishable key, are public by design.
 6. **The live app is the study tool.** `main` deploys to GitHub Pages in about two minutes and every device takes the release the next time it is opened with a connection. Test locally first.
-7. **The app's web address does not change before accounts exist (v69).** The deck lives in each browser's storage, and that storage belongs to the address: at a new address, host or domain a device starts empty. For the same reason no copy of the app, old or new, is served from the live address beside the real one.
+7. **The app's web address does not change before accounts exist (v70).** The deck lives in each browser's storage, and that storage belongs to the address: at a new address, host or domain a device starts empty. For the same reason no copy of the app, old or new, is served from the live address beside the real one.
 
 ## How Thorne wants it built
 

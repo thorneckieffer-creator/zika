@@ -599,6 +599,8 @@ html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .backlog{border-color:var(--amber)}
 .backlog .lab{color:var(--amber)}
 .grades.mt3{grid-template-columns:repeat(3,1fr)}
+/* the crash course's six piles: one row on a wide screen, and in reach at the bottom however tall the answer is */
+@media(min-width:701px){.grades.mt3{grid-template-columns:repeat(6,1fr);position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 12px}}
 /* ---- v30: lanes ---- */
 .lane{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tint)}
 .lane:last-of-type{border-bottom:0}
@@ -699,7 +701,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}   /* an a
   .tabs.more button.t2.on{background:var(--tint)}
   .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   /* the grade buttons stay in reach just above the tab bar, however long the answer above them is */
-  #vRev .grades{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 15px;margin-top:6px}
+  #vRev .grades,.grades.mt3{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 15px;margin-top:6px}
   .wp-foot{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 12px}
   #toastHost{bottom:calc(78px + env(safe-area-inset-bottom))}
   body.focus .wrap{padding-bottom:40px}

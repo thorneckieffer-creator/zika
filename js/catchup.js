@@ -4,7 +4,7 @@ function catchLessonCounts(ln){
   const now=Date.now(), T=mtGet(); const words=WORDS.filter(w=>w.l===ln&&!isName(w)&&!/[+＋]|number|noun/i.test(w.t));
   const n={n:words.length,m:0,r:0,l:0,b:0,s:0,h:0,todo:0,due:0,fresh:0,day:[0,0,0,0]};
   words.forEach(w=>{const r=T.res[w.id];if(r)n[r]++;else n.todo++;
-    MODES.forEach(mm=>{const c=S.cards[cardId(w.id,mm)];if(!c||c.susp)return;if(mm==='prod'&&!prodInScope(w.id))return;if(c.st===undefined){if(r&&r!=='m')n.fresh++;}else if(c.due<=now&&!(c.known))n.due++;
+    MODES.forEach(mm=>{const c=S.cards[cardId(w.id,mm)];if(!c||c.susp)return;if(mm==='prod'&&!prodInScope(w.id))return;if(c.st===undefined){const k=mtOf(w.id);if(k&&k!=='m')n.fresh++;}else if(c.due<=now&&!(c.known))n.due++;
       if(mm==='prod'&&c.st!==undefined&&!c.known&&(c.days||0)<=3&&c.last>new Date().setHours(0,0,0,0))n.day[c.days||0]++;});});
   n.w=n.r+n.l;n.x=n.b+n.s+n.h;return n;
 }

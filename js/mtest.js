@@ -11,16 +11,26 @@ const MT_GRADES=[
   {r:'r',k:'g3',t:'Read it',iv:'can’t write yet',s:'read it, can’t write'},
   {r:'m',k:'g4',t:'★ Wrote it',iv:'parked · 3 months',s:'★ wrote it'}];
 
-/* The first learner's crash course runs from Book 1 Lesson 11 to the end of Book 2; a deck made by the clean first
-   run keeps its own book so far. A test saved before v68 (three piles, no `cc`) is started again over that range,
-   with its old results kept beside it in `was`. The saved test itself says whether that has happened, not a flag in
-   the settings, so that a deck taken over from a device still on v67 is converted too (docs/decisions.md). */
+/* The first learner's crash course runs from Book 1 Lesson 11 to the end of Book 2. A test saved before v68 (three
+   piles, no `cc`) is started again over that range, with its old range and marks kept beside it in `was`. The saved
+   test itself says whether that has happened, not a flag in the settings, so that a deck taken over from a device
+   still on v67 is converted too (docs/decisions.md). A deck made by the clean first run has its own book so far, and
+   until its test is started the range follows the lesson the learner is on. */
 function mtGet(){
-  const T=S.mtest;if(T&&T.cc)return T;
-  if(S.settings.born){S.mtest=T?Object.assign(T,{cc:1}):{lo:bookRange(bookOf(shLesson()))[0],hi:shLesson(),res:{},order:[],i:0,started:0,cc:1};return S.mtest;}
+  let T=S.mtest;
+  if(S.settings.born){
+    if(!T)T=S.mtest={res:{},order:[],i:0,started:0};
+    T.cc=1;if(!T.started){T.lo=bookRange(bookOf(shLesson()))[0];T.hi=shLesson();}
+    return T;}
+  if(T&&T.cc)return T;
   S.mtest={lo:BOOKS[0].first+10,hi:BOOKS[1].first+BOOKS[1].count-1,res:{},order:[],i:0,started:0,cc:1};
   if(T&&T.res&&Object.keys(T.res).length)S.mtest.was={lo:T.lo,hi:T.hi,res:T.res};
   return S.mtest;}
+/* the mark a word carries: its pile in this test or, until it is sorted again, the one it was given in the test before.
+   The lanes and the writing cards go by this, so that starting a test over takes nothing out of the day's work. */
+function mtOf(wid){const T=S.mtest;if(!T)return;return (T.res||{})[wid]||(T.was&&T.was.res||{})[wid];}
+/* every word is sorted again; each keeps the mark it has until then */
+function mtRestart(){const T=mtGet();T.was={lo:T.lo,hi:T.hi,res:Object.assign({},T.was&&T.was.res,T.res)};T.res={};T.order=[];MT.stack=[];mtStart();}
 function mtWords(){const T=mtGet();return WORDS.filter(w=>w.l>=T.lo&&w.l<=T.hi&&!isName(w)&&!/[+＋]|number|noun/i.test(w.t)).map(w=>w.id);}
 function mtStart(lo,hi){const T=mtGet();if(lo)T.lo=lo;if(hi)T.hi=hi;T.order=mtWords();T.i=T.order.findIndex(id=>!T.res[id]);if(T.i<0)T.i=0;T.started=T.started||Date.now();save();drillMode='mtest';dq=null;MT.revealed=false;go('drill');}
 function mtResume(){const T=mtGet();if(!T.order.length)return mtStart();T.i=T.order.findIndex(id=>!T.res[id]);if(T.i<0)T.i=T.order.length;drillMode='mtest';dq=null;MT.revealed=false;go('drill');}
@@ -64,7 +74,7 @@ function mtRenderBase(){
   if(!w){el.innerHTML=`<div class="card done"><div class="zhd zh">寫完了</div><div style="font-weight:600;font-size:16px">Crash course sorted · ${tot.n} words</div>
     <div class="sum" style="margin-top:14px">${MT_GRADES.slice().reverse().map(g=>`<div><b>${tot[g.r]}</b><span>${g.s}</span></div>`).join('')}</div>
     <div class="small muted" style="margin-top:12px">Every word but the ★ ones is in your deck and in the Catch-up tab. The ones you cannot read yet are on the hard list; the ones you did not know at all are on tonight’s paper too. ★ words are parked and resurface in about three months.</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="if(confirm('Restart the whole test? Results stay applied to the deck.')){S.mtest.res={};mtStart();}">Restart</button></div></div>`;return;}
+    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="if(confirm('Restart the whole test? Results stay applied to the deck.'))mtRestart()">Restart</button></div></div>`;return;}
   const r=MT.revealed, s=mtStats(w.l);
   el.innerHTML=`<div class="rev-top"><span class="qtype">寫字測驗 · Crash course</span><span class="qprog">${esc(lnLabel(w.l))} · ${s.done+1} / ${s.n} · ${tot.done} of ${tot.n} overall</span></div>
   ${strip}

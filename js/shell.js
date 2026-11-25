@@ -158,17 +158,16 @@ function toggleKeyHelp(){
   if(h.style.display==='flex'){h.style.display='none';return;}
   h.innerHTML=`<div class="modal-card"><div class="lab">Keyboard</div>
     <div class="kgrid">
-      <div><kbd>t</kbd> Today</div><div><kbd>r</kbd> Review</div><div><kbd>d</kbd> Drill</div><div><kbd>c</kbd> Catch-up</div><div><kbd>e</kbd> 大考試</div>
+      <div><kbd>t</kbd> Today</div><div><kbd>r</kbd> Review</div><div><kbd>d</kbd> Drill</div><div><kbd>c</kbd> Catch-up</div>
       <div><kbd>g</kbd> Grammar</div><div><kbd>b</kbd> Brain</div><div><kbd>l</kbd> Library</div><div><kbd>s</kbd> Settings</div>
       <div><kbd>space</kbd> reveal</div><div><kbd>1</kbd>–<kbd>4</kbd> grade</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
-      <div><kbd>1</kbd>–<kbd>3</kbd> writing test: ✗ · ~ · ✓</div><div><kbd>u</kbd> undo the last grade</div><div><kbd>?</kbd> this card</div>
+      <div><kbd>1</kbd>–<kbd>6</kbd> crash course: ✗ don’t know → ★ wrote it</div><div><kbd>u</kbd> undo the last grade</div><div><kbd>?</kbd> this card</div>
     </div></div>`;
   h.style.display='flex';
 }
 
 Object.assign(NOTION_LESSON,{23:'3d36bf9d3995817cbba6f12b841383e2',24:'3d36bf9d399581e48357f83c2f6d18e9',25:'3d36bf9d39958168aa04ec4f28e18317',26:'3d36bf9d39958183aaefe3087ad4770f',27:'3d36bf9d3995818d8732d9ba819ad8f7',28:'3d36bf9d399581cd890bf32aff697ebb',29:'3d36bf9d399581b8a537c662338e6e85'});
 
-/* e = 大考試 */
 /* ---- phones: bottom bar with More ---- */
 
 function tabsSync(){

@@ -189,9 +189,9 @@ function homeIpadCard(){try{
   if((typeof isIOS==='function')&&isIOS()){const html=ipadPanel(); if(old)old.outerHTML=html; else host.insertAdjacentHTML('afterbegin',html);}
 }catch(e){}}
 
-/* the crash course line, under the hero until every word of it is sorted and nothing is left in the lane */
+/* the crash course line, under the hero; a deck made by the clean first run has it once its test is started */
 function homeCrashLine(){try{
-  const v=document.getElementById('vHome');if(v.querySelector('.card.crashline'))return;const T=mtGet(),n=mtStats();if(!n.n)return;
+  const v=document.getElementById('vHome');if(v.querySelector('.card.crashline'))return;if(S.settings.born&&!(S.mtest&&S.mtest.started))return;const T=mtGet(),n=mtStats();if(!n.n)return;
   const hero=v.querySelector('.card.hero');if(!hero)return;
   hero.insertAdjacentHTML('afterend',`<div class="card crashline" style="border-left:3px solid var(--red)"><div class="row spread" style="flex-wrap:wrap;gap:8px"><div><div class="lab" style="margin:0">寫字測驗 · Crash course · ${esc(lnLabel(T.lo))} → ${esc(lnLabel(T.hi))}</div><div class="small muted">${n.done} of ${n.n} sorted · ★ ${n.m} · ~ ${n.w} can’t write · <span style="color:var(--red)">✗ ${n.x} can’t read</span></div></div>${n.todo?`<button class="btn sm" onclick="mtResume()">${n.done?'Continue':'Start'}</button>`:`<button class="btn sm" onclick="go('catch')">Catch-up</button>`}</div></div>`);
 }catch(e){}}
