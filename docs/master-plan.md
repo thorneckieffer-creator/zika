@@ -5,7 +5,19 @@ Written 21 November 2026 for Thorne, as the brief every session reads before wor
 - the developer's plan of 21 November, as committed on `backend` at `33ea621` (`docs/roadmap.md`, `docs/decisions.md`, `docs/backend.md`) and in `~/.claude/plans/based-off-of-what-tingly-lollipop-…md`;
 - Thorne's changes from the same evening, which that plan does not yet carry: the archive of the single-user version, the corrected "which pattern?" drill, the backup file's name, a check before the 7 November merge, and the Voice section.
 
+**Changed on 10 December 2026, on Thorne's word: the plan is now one learner and one term.** The section below, "Change of direction", and the two sections it rewrote, "Dates" and "Order of work", are the plan; the rest of this file is kept as the record of 21 November and waits with the work it describes.
+
 **Where this file and the roadmap disagree, this file wins.** The first commit brings `docs/roadmap.md`, `docs/decisions.md`, `docs/voice.md` and `CLAUDE.md` into line with it. The roadmap stays the detailed build order for the backend; this file does not repeat what the roadmap already says correctly.
+
+## Change of direction (Thorne, 10 December 2026)
+
+From today 字卡 is built for one learner, Thorne, for this term. Nothing else is worked on until he says so.
+
+- **The term.** Book 3, twelve lessons in thirteen weeks, 1 December 2026 to 26 February 2027. Every lesson runs the same four class days in a row: 聽寫 1, 聽寫 2 the next day, the workbook handed in, then the lesson test; often the next lesson's 聽寫 1 is the class day after the last lesson's test. Quizzes and dictations are 50% of his grade and homework 15%.
+- **The one problem the app works on:** he is not keeping up. Since term started the study log shows about twenty graded cards, while he sorted about nine hundred words with the triage and crash-course keys. He uses the sorting and does not use the queue.
+- **What is built instead** is the term system ([term-system.md](term-system.md)): a term schedule with his teacher's real dates, one job per Book 3 word ("write it from the pinyin and the English") on a fixed ladder of days, one set of work a day behind one button, and a Today that shows what he owes. It is release **v69**.
+- **Parked, with nothing deleted:** the accounts release, the removal of the room code, backend steps 7 to 11, Voice V2 to V4. The branches `engine`, `backend` and `accounts` and their worktrees stay exactly as they are; the Supabase project `zika-dev` is left alone. The accounts release takes whatever number is free when it comes back.
+- **How to work is unchanged:** decide and act, write decisions down, commit locally, no push without his yes.
 
 ## How to work
 
@@ -30,32 +42,49 @@ Thorne's study app stays on `main`. The multi-user work already lives apart from
 - **The database (step 3) is done and saved**: `backend` at `33ea621`, 93 of 93 checks against `zika-dev`. After a few idle days Supabase refuses the first join to a channel; the adapter joins again and asks for the head once.
 - **The developer's check of the build order found** (already in the roadmap on `backend`): a second Supabase project for real decks before v70, so Thorne's deck never lands in the test project; signing in removes the room code from the device, so a later sign-out cannot let the old sync take the room's older copy; `db/0003 account_delete()` is missing and comes with the accounts module; every copy holding a deck is listed before the move (on iPad and iPhone the Home Screen app and any Safari tab keep separate storage); the move happens in one sitting; an old Safari copy is replaced, not merged.
 - **The audio is wrong too often to trust.** Thorne hears the wrong tone about a third of the time (3rd for 1st, 2nd for 4th). Not yet known whether the clip plays it wrong, the tone coach grades him wrong, or both. The Voice section fixes them together.
-- **Releases**: v66 the drill, v67 "ready the app", v68 the crash course (asked for on 25 November, the day the semester ended) and v69 its repairs, v70 accounts, v71 the room code removed. The Voice V2 release takes the next free number when it is ready.
+- **Releases**: v66 the drill, v67 "ready the app", v68 the crash course (asked for on 25 November, the day the semester ended). Its repairs were committed as v69 on 25 November and never pushed; since 10 December **v69 is the term system, with those repairs in it**. The accounts release, the removal of the room code and the Voice V2 release take the numbers that are free when they come back.
 
 ## Dates
 
+Rewritten on 10 December 2026. The class dates are his teacher's 進度表 and live in the app (Settings → Term schedule), where each can be changed; the copy here is the one the app was seeded with.
+
 | Date | What |
 |---|---|
-| about 23 November | `zika-dev` pauses if nothing uses it |
-| 27 November | v66, the "which pattern?" drill, ready to push |
-| 30 November | v67 ready to push; the engine ported onto the database protocol; the adapter talking to `zika-dev`; Voice V0 and V1 done (tools only) |
-| 1 December | Thorne's new term starts |
-| 1–7 December | Backend steps not finished pause |
-| about 7 December | The 7 November `zika-progress.json` leaves Drive's trash for good |
-| week of 8 December | Backend resumes; Voice V2 (rebuilt packs) ready to push |
+| 1 December 2026 | Term starts |
+| 10 December | The change of direction; the term system is built (v69) |
+| 14 December | Lesson 2 test; Lesson 3's 聽寫 are 15 and 16 December |
+| before 26 December | **Book 3 Lessons 5 to 12 must be in the app**: Lesson 5's first set opens on 26 December and the app holds only Lessons 1 to 4. Thorne downloads volumes 009 and 010 in the DangDai app; the importer does the rest ([content.md](content.md)) |
+| 25 December, 1 January, 4 to 10 February | No class (春假 is 4 to 10 February). The ladder runs through them |
+| 9 to 20 February | About 670 old-book cards he parked as mastered in mid-November come due (the audit in [term-system.md](term-system.md)). They are never in the day's set |
+| 26 February 2027 | Term ends. No final exam is on the 進度表; the date stays empty until he has asked his teacher |
+
+| Lesson | 聽寫 1 | 聽寫 2 | Workbook due | Lesson test |
+|---|---|---|---|---|
+| 1 | Thu 3 Dec | Fri 4 Dec | Mon 7 Dec | Tue 8 Dec |
+| 2 | Wed 9 Dec | Thu 10 Dec | Fri 11 Dec | Mon 14 Dec |
+| 3 | Tue 15 Dec | Wed 16 Dec | Thu 17 Dec | Fri 18 Dec |
+| 4 | Mon 21 Dec | Tue 22 Dec | Wed 23 Dec | Thu 24 Dec |
+| 5 | Tue 29 Dec | Wed 30 Dec | Thu 31 Dec | Mon 4 Jan |
+| 6 | Tue 5 Jan | Wed 6 Jan | Thu 7 Jan | Fri 8 Jan |
+| 7 | Tue 12 Jan | Wed 13 Jan | Thu 14 Jan | Fri 15 Jan |
+| 8 | Mon 18 Jan | Tue 19 Jan | Wed 20 Jan | Thu 21 Jan |
+| 9 | Fri 22 Jan | Mon 25 Jan | Tue 26 Jan | Wed 27 Jan |
+| 10 | Thu 28 Jan | Fri 29 Jan | Mon 1 Feb | Tue 2 Feb |
+| 11 | Mon 15 Feb | Tue 16 Feb | Wed 17 Feb | Thu 18 Feb |
+| 12 | Mon 22 Feb | Tue 23 Feb | Wed 24 Feb | Thu 25 Feb |
 
 ## Order of work
 
-Top to bottom. Items marked *parallel* can run in their own worktrees at the same time.
+Rewritten on 10 December 2026. Top to bottom; nothing below the line is touched until Thorne says so.
 
-1. **Notes to `main`** (one local commit, no release): the `backend` notes; this file as `docs/master-plan.md`; `docs/roadmap.md`, `docs/decisions.md`, `docs/voice.md` changed to match it; `CLAUDE.md`'s push line changed as above.
-2. **The archive**: tag, branch and zip, as above.
-3. **Cleanup**: delete the local branches fully merged into `main` (`app`, `dev`, `usage`, the five `worktree-agent-*`); then prune those worktrees after listing anything uncommitted (`agent-aab6d95217983788c` has an untracked `.claude/` folder: list it first). `next` and `backend` stay. From now on, prune each step's worktree when its step is merged.
-4. **v66, the drill, as corrected below.** Ready to push by 27 November.
-5. *parallel* **Voice V0 and V1** (tools only), done by 30 November.
-6. *parallel* **Backend 4a** (the contract), then **4b**, **5** and **6 (v67)** side by side, as the roadmap on `backend` says.
-7. **The 7 November merge**, as soon as Thorne has restored the file, with the extra check below.
-8. From 8 December: the rest of the backend in the roadmap's order (7, 7b, 8, 9, 10, 11), Voice V2, then V3 and V4 as the speaker is ready.
+1. **Notes** (one local commit, no release): this change of direction in this file, `docs/roadmap.md`, `docs/decisions.md`, `docs/handoff.md` and `CLAUDE.md`.
+2. **The audit of his real deck**, read-only, written into [term-system.md](term-system.md): Book 3 word by word, his settings, the study log, what comes due each day for a hundred days, the hard list and the crash-course piles.
+3. **v69, the term system**: the term schedule in the deck, the writing ladder in place of FSRS for term words, dates that pull words forward, a daily ceiling, one sitting in a fixed order, and a new Today built directly, with what it replaces deleted (the three lanes, the weekday plan, the Up-next editor, the live window, `capEarly`). His progress is carried across by a migration with a before-and-after table he reads before any push. Done when the list in [term-system.md](term-system.md#done-when) holds and the checker has passed it.
+4. **Book 3 Lessons 5 to 12**, as soon as he has downloaded the two volumes: the importer, the usage phrases, the stroke data. Before 26 December.
+5. **What he reports from using it.** The term system is new and he is the only judge of it; what he says in the first week comes before anything else.
+6. **A review sweep over the whole term**, in a later release, for the weeks before the last tests.
+
+*Parked, in the order they would come back:* the accounts module and its release, the real-iPhone test, the move of his deck, the removal of the room code (backend steps 7 to 11, [roadmap.md](roadmap.md)); Voice V2 to V4 ([voice.md](voice.md)); the 7 November merge (the file was never found). The engine's first real run is still stopped part-way on its branch, one test failing ([handoff.md](handoff.md)).
 
 ## v66 — the "which pattern?" drill (corrected)
 
@@ -96,6 +125,8 @@ The roadmap's merge (compare, merge on copies by rule, show the counts, apply on
 | V4 | **The tone coach, measured on a learner.** Re-measure on the human set. Then Thorne records about 100 words, his girlfriend labels the tones he said, and the coach's grades are compared with hers. Add a **"not sure"** verdict and grade only when confident; the pitch curve shows either way. Nothing larger on the coach before this. | agreement with a native ear on Thorne's own voice, as a number |
 
 ## Waiting on Thorne
+
+*Since 10 December 2026, first:* **download Book 3 volumes 009 and 010 in the DangDai app** (Lessons 5 to 12; before 26 December); **the final exam's date**, once his teacher has said; **a yes to push v69** after reading the before-and-after table in [term-system.md](term-system.md). The list below is from 21 November and waits with the parked work.
 
 1. **Restore the 7 November `zika-progress.json`** (244,791 bytes) from Drive's trash before about 7 December.
 2. **Say yes to each push** when one is ready.

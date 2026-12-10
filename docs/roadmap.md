@@ -4,25 +4,30 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 **[master-plan.md](master-plan.md) comes first** (Thorne, 21 November 2026): the order of work, the dates and how to work. Where it and this list disagree, it wins. This list stays the detail, above all the backend's build order.
 
-| Date | What |
-|---|---|
-| 27 November | v66, the "which pattern?" drill, ready to push |
-| 30 November | v67 ready to push; the engine ported onto the database's protocol; the adapter talking to `zika-dev`; Voice V0 and V1 done |
-| 1 December | Thorne's term starts; backend steps not finished pause until the 7th |
-| about 7 December | the 7 November `zika-progress.json` leaves Drive's trash for good |
-| week of 8 December | the backend resumes; Voice V2 ready to push |
+**Since 10 December 2026 the app is built for one learner and one term** ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). The term system below is the only open work; everything about other users, the backend and the voice rebuild is parked where it stands, with nothing deleted. The dates are in the master plan.
 
-## The crash course and what follows it (Thorne, 25 November)
+## The term system (Thorne, 10 December 2026)
 
-- **v68, the crash course**, is what he asked for before his flight: 大考試 removed, the writing test turned into a sort of every word from Book 1 Lesson 11 to Book 2 Lesson 15 into six piles ([feature-map.md](feature-map.md), [decisions.md](decisions.md)). He has five days of review before the next semester.
-- **Next, on his word and not before: the new learning system** for the start of the semester, and "onboarding". He said to leave it for later; ask him what it should do with the six piles before building anything.
-- **"The pull scan thing"**: a phrase in his dictated message that could not be made out. Ask.
-- **The phone's bottom bar has four entries** since 大考試 left it. Catch-up is the natural fifth while the crash course runs; his call.
-- **v69, its repairs**: what the checker failed in v68 after it was out (old "~" words dropped from Catch-up, the six buttons under the phone's bar, the keyboard card, a new learner's range).
+What it is, the rules it runs by, the audit of his deck and the tables he reads before a push are in [term-system.md](term-system.md). This is what is open on it.
+
+- **v69, the term system**: built on 10 December, with the crash-course repairs of 25 November in it (they were committed as v69 then and never pushed). Ready to push when the checker has passed it and Thorne has read the before-and-after table.
+- **Book 3 Lessons 5 to 12 are not in the app.** The schedule has their dates; their bars on Today say "not in the app yet". Lesson 5's first set opens on 26 December. Thorne downloads volumes `MBLCECC009` and `MBLCECC010` in the DangDai app, then the importer runs ([content.md](content.md)); the term system needs nothing changed, a lesson's words appear in its sets the moment they are in `data/words.js`.
+- **The final exam** has no date on the 進度表. The field is in Settings → Term schedule, empty.
+- **A review sweep over the whole term**, for the weeks before the last tests: a later release. Until then the ladder's 28-day rung is what brings Lesson 1 back in February.
+- **What a drill counts for.** In v69 a word written right in the 聽寫 drill counts as its write for the day when it was due, and a miss drops it on the ladder. The other drills (recognition, tones) still only add a miss to the hard list. To look at after a week of use: whether a correct write in the drill of a word that was not due should count for anything.
+- **The term's time estimate** ("about 20 minutes") is fifteen seconds a write and forty a new word, by guess. Measure it from his own sittings once there are some.
+- **The no-class days** are shown under the schedule and cannot be edited there yet; nothing depends on them, since the ladder runs through holidays.
+- **A learner who is not Thorne** gets a term for their own book with no dates, and opens each set by hand. That is all the thought other learners have had in this release ([decisions.md](decisions.md)).
+- **The old-book wall.** About 670 cards from Books 1 and 2 that he parked as mastered on 15 and 18 November come due between 9 and 20 February, and about 150 more between 1 and 9 March. They are outside the day's set and wait in Review ("older books") and Catch-up. What to do with them is his call; a sweep that samples them is one answer.
+
+## The crash course (v68) and what was left open on it
+
+- **v68, the crash course** (25 November): 大考試 removed, the writing test turned into a sort of every word from Book 1 Lesson 11 to Book 2 Lesson 15 into six piles ([feature-map.md](feature-map.md), [decisions.md](decisions.md)). On 10 December 168 of its 850 words are sorted. Its line on Today stays, inside the fold, until every word is sorted.
+- **Its repairs** (old "~" words dropped from Catch-up, the six buttons under the phone's bar, the keyboard card, a new learner's range) are in v69.
+- **"The pull scan thing"** in his message of 25 November was never made out, and the question of a fifth entry in the phone's bottom bar is still his.
 - **Seen by the checker on v68, there before it, not fixed**: a Catch-up lesson row can read "0 due, 10 new" with a **Review 10** button that answers "Nothing due"; the Catch-up hero reads "0 entering today" on the harness's deck while new catch-up words wait (cause not found). Not tested by anyone: a v67 device taking a deck v68 or v69 has saved (the marks `r`, `b`, `s` are unknown to it), and the other way round; import of a v67 backup.
-- **Seen by the checker on v69, not failing it**: words in Book 1 Lessons 9 and 10 with an old ✗ or "~" stay in the Catch-up lane for good, because the crash course does not cover those lessons and nothing else can sort them again; a new learner who started the test on v68 keeps its range of B1 L1 → B1 L1; Today's Catch-up lane line loses its count on a deck with only old marks; "← undo last" is offered after a reload with nothing to undo; "B1 L1–L8 · already owned" is shown to every new learner; "No backup in over a week" on a new learner's deck after the first card; start-up asks for `assets/audio-me-index.json` and gets a 404. Untested: whether `was` and the new marks survive a deck swap with a v67 or v68 device.
-- **Not run on v68 or v69**: `node tools/snap.mjs check` (the golden recording still has the exam tab; record again after the release), `tools/swtest.mjs`, WebKit, any real device.
-- **The record sync and the test's conversion on read** ([decisions.md](decisions.md), 25 November): to settle in step 8.
+- **Seen by the checker on the repairs, not failing them**: words in Book 1 Lessons 9 and 10 with an old ✗ or "~" stay in the Catch-up lane for good, because the crash course does not cover those lessons and nothing else can sort them again; a new learner who started the test on v68 keeps its range of B1 L1 → B1 L1; "← undo last" is offered after a reload with nothing to undo; "B1 L1–L8 · already owned" is shown to every new learner; "No backup in over a week" on a new learner's deck after the first card; start-up asks for `assets/audio-me-index.json` and gets a 404.
+- **The record sync and the test's conversion on read** ([decisions.md](decisions.md), 25 November): to settle when the backend comes back.
 
 ## Content
 
@@ -35,6 +40,8 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 ## Voice
 
+*Parked on 10 December 2026: V2 to V4 wait. What is written here is where they stand.*
+
 - **Thorne's own voice** (`me`, `audio-me`). The recorder page, the BreezyVoice builder and the app slot shipped in v42; the pack itself is not built. It ships only after Thorne approves the sound by ear ([voice.md](voice.md)).
 - **One answer key for the clips and the tone coach** (Thorne, 21 November 2026; the steps V0 to V4 are in [voice.md](voice.md#the-plan-one-answer-key-for-the-clips-and-the-tone-coach)). He hears the wrong tone about a third of the time, and it is not yet known whether the clip plays it wrong, the tone coach grades him wrong, or both, so the two are fixed together.
   - **V0**, by 30 November, tools only: the app's own tone analysis run over every clip of both packs against the expected tones; the disagreements listed; 40 flagged and 20 unflagged clips for Thorne and his girlfriend to mark by ear; a "sounds wrong" action on the speaker button, kept on the device. *The audit, the listening set and its page were done on 21 November ([voice.md](voice.md#v0--what-the-audit-found)), and the button is built in v67 ([voice.md](voice.md#the-sounds-wrong-list)); the listening session remains, and Thorne's own marks come in as he studies.*
@@ -46,7 +53,9 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 ## App
 
-Next for the product:
+*Parked on 10 December 2026: other users, the backend's steps 7 to 11, the move of his deck and the removal of the room code wait, exactly as written here. The version numbers in these entries (v70, v71) were the plan of 25 November; each takes the number that is free when it comes back.*
+
+Next for the product, when it comes back:
 
 - **Other users.** The plan is the entry of 16 November 2026 in [decisions.md](decisions.md), as changed on 21 November: accounts and sync on Supabase, taking the place of the room code once Thorne's own deck has moved and his three devices agree. The clean first run shipped in v63 (a device with no deck starts at Book 1 Lesson 1 with a welcome sheet). The sync engine on `origin/users-sync` is kept and has its review findings to fix ([review-users-branches.md](review-users-branches.md)); the accounts module on `origin/users-accounts` is rewritten smaller, and its Firebase rules are dropped. [multi-user.md](multi-user.md) is the older, Firebase plan: its steps 2 to 4 and 7 are replaced by that entry; its rights questions (step 6) stand. Still Thorne-shaped for a new learner: the weekday plan's wording, the 口試 day, and the copy on the unlinked-device card.
 - **The backend, in build order.** The exam of 18 November is past, so the freeze on `main` and on the cloud is over. Two things Thorne set on 21 November shape the order ([decisions.md](decisions.md)): the room-code sync stays in the app until he has checked that his three devices agree, and steps not finished by 1 December, when his term starts, pause for its first week (1 to 7 December). Once 4a is written, steps 4b, 5, 6 and 7 do not depend on each other and run side by side, each in a worktree of its own; after 7 each step waits for the one before.
@@ -93,12 +102,11 @@ Behaviour gaps, not yet fixed:
 
 
 - Heteronyms still share one clip in the 曉臻 pack (得 de/děi, 了 le/liǎo). The app has looked for a per-reading clip (`字@pinyin`) since v42, but only packs from the BreezyVoice builder contain them.
-- The Up-next panel's "will start now" count ignores the per-lane intake.
 - Turning a card type on in Settings does not create that card for words already in the deck.
 
 Structure (the restructure of November 2026 shipped as v63; see [decisions.md](decisions.md)):
 
-- **Build Today and Settings directly.** `renderHome` and `renderSet` still build a page and then insert, move and remove parts of it, in the order the versions added those steps (Settings builds rows it then deletes; Today builds a card it then replaces). Rewrite each as one pass that builds the final page; the harness says when it is the same page. `renderRev` and `renderDrill` next.
+- **Build Settings directly.** Today was rebuilt as one pass in v69. `renderSet` still builds a page and then inserts, moves and removes parts of it, in the order the versions added those steps (it builds rows it then deletes). Rewrite it as one pass that builds the final page; the harness says when it is the same page. `renderRev` (the old-book review) and `renderDrill` next.
 - **Remove what is dead.** The tier plan, the two empty panels, the unused Notion links and the unused style rules went in November 2026. What is left to look at: run `node tools/snap.mjs check --coverage` and go through `never-called.txt` once the scenarios below reach more of the app.
 - **Scenarios for what the harness never reaches** (about a fifth of the functions): import through the file picker, snapshot restore, the backup file, the exam's marking and undo, the tone coach with a recorded take. (v67 added scripted ones for a My words sitting, the export's name and contents, a full storage, the time-lapse's days and the tone coach's marker.)
 - **Load the course on demand.** `data/usage.js` is half a megabyte and is only needed on a card's answer side; a learner on Book 1 does not need Book 3. Split `data/` by book and fetch what the learner's position needs.

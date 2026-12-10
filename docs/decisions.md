@@ -2,6 +2,14 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-10 — one learner, one term: the multi-user work is parked and the term system is v69
+
+Thorne's word of 10 December ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). Book 3 is twelve lessons in thirteen weeks; dictations and quizzes are half his grade; since term began his log shows about twenty graded cards and about nine hundred words sorted by hand. The scheduler he had could not see his test dates, stopped serving a lesson's write cards once class moved on, let new words in at eight a day against sets of thirty-five, and sat under a Today that had grown by sixty versions. So the app does one thing until the term ends.
+
+- **Parked, not deleted**: the accounts release, the removal of the room code, backend steps 7 to 11, Voice V2 to V4. The branches `engine` and `backend`, the worktrees and `zika-dev` are left exactly as they are. (There is no `accounts` branch or worktree on this Mac; the accounts work so far is `origin/users-accounts` and its review branch, also untouched.)
+- **v69 is the term system.** Local `main` already carried a commit titled v69 (`8f36712`, the crash-course repairs of 25 November) that was never pushed. No device has seen that number, so the release that goes out as v69 is the term system with those repairs in it; the commit stays in the history as it is. The accounts release takes whatever number is free when it comes back.
+- **Rule 7 of CLAUDE.md is unchanged in substance**: the app's address does not move before accounts exist, whenever that is.
+
 ## 2026-11-25 — v69: what the checker found in v68, which was already out
 
 v68 was pushed on Thorne's word ("push it all ASAP", told that the checker had not reported) and the checker's FAIL came after. Nothing was lost by it; v69 repairs the four things it found.

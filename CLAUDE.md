@@ -2,7 +2,9 @@
 
 A PWA with no build step for studying *A Course in Contemporary Chinese* (當代中文課程, NTNU MTC). One user, several devices (Mac, iPad, iPhone). README.md is the public description. This file is what every session needs before changing anything; the detail for each area is in `docs/`.
 
-**Read [docs/master-plan.md](docs/master-plan.md) first.** It is Thorne's plan of 21 November 2026: what is being built, in what order, and how to work. Where it and any other note disagree, it wins.
+**Read [docs/master-plan.md](docs/master-plan.md) first.** It is Thorne's plan of 21 November 2026 as he changed it on 10 December: what is being built, in what order, and how to work. Where it and any other note disagree, it wins.
+
+**Since 10 December 2026 the app is built for one learner, Thorne, for one term** (Book 3, 1 December 2026 to 26 February 2027). The only open work is the term system ([docs/term-system.md](docs/term-system.md)). Other users, the backend and the voice rebuild are parked where they stand: delete nothing of theirs, and work on none of it until he says so.
 
 ## Ownership
 
@@ -86,7 +88,7 @@ Open work for every area is in one list: [docs/roadmap.md](docs/roadmap.md).
 4. **Device-local settings do not sync.** Add new ones to `LOCAL_SETTINGS` (kept if the device has a value) or `STRICT_LOCAL` (never inherited from another device).
 5. **Never put a secret in the repo.** Today that is a sync code; with the Supabase backend ([docs/decisions.md](docs/decisions.md)) it is also the service-role key and the database password. The Firebase web config, and a Supabase project address and publishable key, are public by design.
 6. **The live app is the study tool.** `main` deploys to GitHub Pages in about two minutes and every device takes the release the next time it is opened with a connection. Test locally first.
-7. **The app's web address does not change before accounts exist (v70).** The deck lives in each browser's storage, and that storage belongs to the address: at a new address, host or domain a device starts empty. For the same reason no copy of the app, old or new, is served from the live address beside the real one.
+7. **The app's web address does not change before accounts exist.** The deck lives in each browser's storage, and that storage belongs to the address: at a new address, host or domain a device starts empty. For the same reason no copy of the app, old or new, is served from the live address beside the real one.
 
 ## How Thorne wants it built
 
@@ -95,7 +97,7 @@ Two rules he gave on 16 November 2026, for the backend above all, and for everyt
 1. **Subscribe, do not poll.** Nothing asks a server for data on a timer. What comes from the cloud arrives through a listener on changes the backend pushes.
 2. **Replace, do not layer.** No fallbacks, no backwards-compatibility paths, no new version built beside the old one "in case". Change the thing where it is, delete what it replaces in the same release, and make sure the new one works. This is the rule the wrapper layers broke for sixty versions.
 
-The backend they shape is decided: accounts and sync on Supabase ([docs/decisions.md](docs/decisions.md), 16 November 2026). The room-code sync is deleted in the release after Thorne has checked that his three devices agree on the new one, on his word of 21 November 2026; until then a device runs one or the other, never both.
+The backend they shape is decided, and parked since 10 December 2026: accounts and sync on Supabase ([docs/decisions.md](docs/decisions.md), 16 November 2026). The room-code sync is deleted in the release after Thorne has checked that his three devices agree on the new one, on his word of 21 November 2026; until then a device runs one or the other, never both.
 
 What rule 2 does not mean: his saved progress is still carried across every change (the rules above). Moving a deck once, tested, is not a compatibility layer; keeping the old code path alive afterwards would be.
 
