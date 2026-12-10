@@ -12,14 +12,7 @@ function renderSet(){
     <div class="set-row"><div><b>Include names</b><div class="d">people like 陳月美 — off by default</div></div>
       <button class="tgl ${s.includeNames?'on':''}" onclick="S.settings.includeNames=!S.settings.includeNames;save();renderSet();badge()"><i></i></button></div>
   </div>
-  <div class="card"><div class="lab">Schedule</div>
-    <div class="set-row"><div><b>New words per day</b><div class="d">how many fresh words may start each day. Unlimited lets a whole lesson in at once — the Up next queue decides the order.</div></div>
-      <div class="row" style="gap:7px">
-        <input type="number" min="0" max="999" value="${s.newPerDay}" ${s.newUnlimited?'disabled':''} onchange="S.settings.newPerDay=Math.max(0,parseInt(this.value)||0);save();renderSet();badge()">
-        <button class="btn sm ${s.newUnlimited?'':'ghost'}" onclick="S.settings.newUnlimited=!S.settings.newUnlimited;save();renderSet();badge()">∞</button>
-      </div></div>
-    <div class="set-row"><div><b>Early recall reps</b><div class="d">recall cards forced back on day 1, 2 and 3 before FSRS takes over</div></div>
-      <button class="tgl ${s.earlyDrill?'on':''}" onclick="S.settings.earlyDrill=!S.settings.earlyDrill;save();renderSet()"><i></i></button></div>
+  <div class="card"><div class="lab">Paper &amp; pairs</div>
     <div class="set-row"><div><b>Day-1 paper reps</b><div class="d">boxes per new character on the 田字格 sheet; day 2 tapers to 5, day 3 to 1</div></div>
       <input type="number" min="1" max="100" value="${s.writeTarget}" onchange="S.settings.writeTarget=Math.max(1,parseInt(this.value)||20);save()"></div>
     <div class="set-row"><div><b>Desired retention</b><div class="d">higher = more frequent reviews. 90% is the sweet spot.</div></div>
@@ -71,8 +64,6 @@ function renderSet(){
   try{const v=document.getElementById('vSet');const conf=v.querySelector('.card:nth-of-type(2)');(conf||v.firstElementChild).insertAdjacentHTML('afterend',cardStratPanel());}catch(e){}
   /* Leeches row, retention wording (helper: early return) */
   renderSetLeeches();
-  /* Catch-up words per day row (helper: early return) */
-  renderSetCatchUp();
   /* keyboard hint line last */
   try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:4px 0 10px">Press <kbd>?</kbd> anywhere for keyboard shortcuts · look-up links on every card back: 萌典 · MDBG · Pleco · Skritter</div>`);}catch(e){}
   /* Audio source wording, Bundled voice row (helper: early return) */
@@ -80,12 +71,12 @@ function renderSet(){
   /* iPad / Daily intake / Offline cards first, retire rows, drop empty cards, order */
   try{
   const v=document.getElementById('vSet');
-  v.insertAdjacentHTML('afterbegin',ipadPanel()+intakePanel()+offlinePanel());
+  v.insertAdjacentHTML('afterbegin',ipadPanel()+termPanel()+intakePanel()+offlinePanel());
   /* retire the rows now covered by Daily intake */
-  const kill=['New words per day','Max reviews per day','Desired retention','New grammar cards per day','Catch-up words per day'];
+  const kill=['Max reviews per day','Desired retention','New grammar cards per day'];
   [...v.querySelectorAll('.set-row')].forEach(r=>{const b=r.querySelector('b');if(b&&kill.includes(b.textContent.trim())&&!r.closest('#intakeCard'))r.remove();});
   /* cards with nothing left go too */
-  [...v.querySelectorAll('.card')].forEach(c=>{if(!c.querySelector('.set-row')&&!c.querySelector('.istep')&&!c.querySelector('button')&&!c.querySelector('.confrow'))c.remove();});
+  [...v.querySelectorAll('.card')].forEach(c=>{if(c.id!=='termCard'&&!c.querySelector('.set-row')&&!c.querySelector('.istep')&&!c.querySelector('button')&&!c.querySelector('.confrow'))c.remove();});
   /* order */
   const cards=[...v.querySelectorAll(':scope > .card')];
   const rank=c=>{const l=c.querySelector('.lab');const t=l?l.textContent.trim():'';const i=SET_ORDER.findIndex(k=>t.startsWith(k));return i<0?SET_ORDER.length:i;};
@@ -121,11 +112,6 @@ function renderSetLeeches(){try{
   strat.insertAdjacentHTML('beforeend',`<div class="set-row"><div><b>Leeches</b><div class="d">A word missed 4 times goes to the hard list and tonight’s paper; missed 7 times it is parked here until you un-park it. ${L.length?'':'None parked.'}</div></div>
     <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${L.map(c=>`<button class="btn ghost sm zh" onclick="leechUnpark('${c}')" title="un-park">${esc(byId[c.split(':')[0]].t)} ↩</button>`).join('')}</div></div>`);
   const ret=[...v.querySelectorAll('.set-row')].find(r=>/Desired retention/.test(r.textContent)); if(ret){const d=ret.querySelector('.d');if(d)d.textContent='85–90% is the sweet spot: going to 95% roughly doubles the daily load for a few points of recall.';}
-}catch(e){}}
-/* a function of its own, so that its `if(!strat)return;` ends only this step */
-function renderSetCatchUp(){try{
-  const v=document.getElementById('vSet'); const strat=[...v.querySelectorAll('.card')].find(c=>/Card strategy/.test(c.textContent)); if(!strat)return;
-  strat.insertAdjacentHTML('beforeend',`<div class="set-row"><div><b>Catch-up words per day</b><div class="d">how many shaky / ✗ words from old lessons may start each day, separate from this week’s new words</div></div><input type="number" min="0" max="30" value="${S.settings.newCatchPerDay??5}" onchange="S.settings.newCatchPerDay=Math.max(0,parseInt(this.value)||0);save();badge()"></div>`);
 }catch(e){}}
 /* a function of its own, so that its `if(!sel)return;` ends only this step */
 function renderSetVoices(){try{
@@ -183,13 +169,13 @@ function polishPanel(){
 /* settings rows */
 function cardStratPanel(){
   const s=S.settings, sc=s.prodScope||'current';
-  const nProd=Object.keys(S.cards).filter(c=>modeOf(c)==='prod').length, nLive=Object.keys(S.cards).filter(c=>modeOf(c)==='prod'&&prodInScope(c.split(':')[0])).length;
+  const old=Object.keys(S.cards).filter(c=>modeOf(c)==='prod'&&byId[c.split(':')[0]]&&!tmHas(c.split(':')[0])), nProd=old.length, nLive=old.filter(c=>prodInScope(c.split(':')[0])).length;
   return `<div class="card"><div class="lab">Card strategy</div>
-    <div class="set-row"><div><b>Write cards (聽寫)</b><div class="d">The second card of a word is now audio-first: hear it, write it on paper, then check the character. <b>${nLive}</b> of ${nProd} are in play.</div></div>
+    <div class="set-row"><div><b>Write cards of the older books</b><div class="d">Which of them the FSRS review serves: hear it, write it on paper, then check. <b>${nLive}</b> of ${nProd} are in play. This term’s words are not counted here: every one of them is written, on the ladder.</div></div>
       <select class="vsel" onchange="S.settings.prodScope=this.value;save();badge();renderSet()">
-        <option value="current" ${sc==='current'?'selected':''}>Live lesson + previous + hard list</option>
+        <option value="current" ${sc==='current'?'selected':''}>Crash-course marks + hard list + cards in review</option>
         <option value="all" ${sc==='all'?'selected':''}>Every tracked word</option>
-        <option value="off" ${sc==='off'?'selected':''}>Off — recognition only</option>
+        <option value="off" ${sc==='off'?'selected':''}>Crash-course marks only</option>
       </select></div>
     <div class="set-row"><div><b>Dictation drill order</b><div class="d">what appears after the audio, before the character</div></div>
       <select class="vsel" onchange="S.settings.dictHint=this.value;save();renderSet()">
@@ -244,15 +230,88 @@ function intakePanel(){
   const row=(t,d,ctrl)=>`<div class="set-row"><div><b>${t}</b><div class="d">${d}</div></div>${ctrl}</div>`;
   const num=(k,min,max,def,extra)=>`<input type="number" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.max(${min},isNaN(v)?${def}:v);save();badge();${extra||''}">`;
   const free=(k,ctrl)=>`<div class="row" style="gap:10px">${s[k]?'':ctrl}<label class="small muted" style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input type="checkbox" ${s[k]?'checked':''} onchange="S.settings.${k}=this.checked;save();badge();renderSet()">no limit</label></div>`;
-  const cl=s.curLesson||MAX_LN;
-  return `<div class="card" id="intakeCard"><div class="lab">Daily intake</div>
-    ${row('Live lesson','the lesson your class is on now. It decides what counts as “this week”, which write cards are live, and the daily plan',lessonPick(cl,'S.settings.curLesson=v;save();badge();renderSet()'))}
-    ${row('This week’s new words','per day, from the live lesson; both cards of a word may start the same day',free('newUnlimited',num('newPerDay',0,60,8)))}
-    ${row('Catch-up words','per day, only words the mastery test marked shaky or ✗',num('newCatchPerDay',0,60,12))}
+  return `<div class="card" id="intakeCard"><div class="lab">Older books &amp; grammar</div>
+    <div class="small muted" style="margin-bottom:4px">Everything outside the term stays on FSRS and is never part of today’s set. These are its limits.</div>
+    ${row('Catch-up words','new per day, only words the crash course marked below ★, or on the hard list',num('newCatchPerDay',0,60,12))}
     ${row('Grammar cloze cards','per day; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4))}
-    ${row('Review cap','most cards shown per day across all lanes',free('revUnlimited',num('maxRev',10,9999,300)))}
+    ${row('Review cap','most of these cards shown per day',free('revUnlimited',num('maxRev',10,9999,300)))}
     ${row('Desired retention','85–90% is the sweet spot; 95% roughly doubles the load',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" onchange="S.settings.retention=this.value/100;save();this.nextElementSibling.textContent=this.value+'%'" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
-    <div class="small muted" style="margin-top:6px">Rule of thumb: about ten reviews per new card in its first month. ${(s.newPerDay??8)+(s.newCatchPerDay??12)+(s.newGramPerDay??4)} new a day settles near ${((s.newPerDay??8)+(s.newCatchPerDay??12)+(s.newGramPerDay??4))*10} reviews a day.</div></div>`;
+    <div class="small muted" style="margin-top:6px">Rule of thumb: about ten reviews per new card in its first month. ${(s.newCatchPerDay??12)+(s.newGramPerDay??4)} new a day settles near ${((s.newCatchPerDay??12)+(s.newGramPerDay??4))*10} reviews a day.</div></div>`;
 }
-const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Cloud sync','Daily intake','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Schedule','Grammar in the queue','Confidence · shared with Notion'];
+
+/* ---- the term schedule: a plain table of dates ---- */
+function termPanel(){
+  const T=tmGet(), M=tmM(), today=tmToday();
+  /* a date is taken when the field is left (or Enter), never while it is being typed: Chrome reports a "change" after every
+     key that happens to leave a whole date in the field */
+  const date=(v,js,label)=>`<input type="date" class="tsd" aria-label="${label}" value="${tmIsDay(v)?v:''}" min="2000-01-01" max="2099-12-31" onblur="${js}" onkeydown="if(event.key==='Enter')this.blur()">`;
+  const num=(v,min,max,js,label)=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${v}" onchange="${js}">`;
+  const row=(t,d,ctrl)=>`<div class="set-row"><div><b>${t}</b><div class="d">${d}</div></div>${ctrl}</div>`;
+  const last=M.lessons.length?M.lessons[M.lessons.length-1].l:0;
+  const rows=M.lessons.map(Lm=>{
+    const L=T.lessons[Lm.l]||{}, n=lnInBook(Lm.l), a=Lm.sets[0].ids.length, b=Lm.sets[1].ids.length, name='Book '+bookOf(Lm.l)+' Lesson '+n;
+    const cell=(k,cap)=>`<label class="tsc"><span>${cap}</span>${date(L[k],`tmSetDate(${Lm.l},'${k}',this)`,name+' '+cap)}</label>`;
+    return `<div class="tsrow${Lm.test&&Lm.test<today?' past':''}" id="tsr${Lm.l}">
+      <div class="tsl"><b>${esc(lnLabel(Lm.l))}</b><span>${Lm.all?a+' + '+b+' words':'not in the app yet'}</span></div>
+      ${cell('d1','聽寫 1')}${cell('d2','聽寫 2')}${cell('wb','Workbook')}${cell('test','Test')}
+      <label class="tsc sp"><span>生詞一 is the first</span>${Lm.all?num(Lm.cut,0,Lm.all,`tmSetSplit(${Lm.l},this.value)`,name+' split')+(L.split!=null?` <span class="link small" onclick="tmSetSplit(${Lm.l},'')">the book’s</span>`:''):'<i class="small muted">—</i>'}</label>
+    </div>`;
+  }).join('');
+  const off=(T.off||[]).map(o=>(o[0]===o[1]?tmWhen(o[0],'1970-01-01'):tmWhen(o[0],'1970-01-01')+' – '+tmWhen(o[1],'1970-01-01'))+(o[2]?' '+o[2]:'')).join(' · ');
+  return `<div class="card" id="termCard" onfocusout="tmSetLeave()"><div class="lab">Term schedule</div>
+    <div class="small muted" style="margin-bottom:6px">The dates your teacher gave. Each lesson has two word sets, each with its own 聽寫. A set opens by itself so many days before its 聽寫; the day before a 聽寫 or a test its words are written once more. Every date can be changed or left empty; a set with no date opens when you open it on Today.</div>
+    ${row('Name','shown on Today',`<input class="myin tsn" aria-label="Term name" value="${esc(T.name||'').replace(/"/g,'&quot;')}" placeholder="Winter term" onchange="tmSetField('name',this.value)">`)}
+    ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
+    ${row('Final exam','optional; empty until there is a date',date(T.final,"tmSetField('final',this)",'Final exam'))}
+    ${row('A set opens','days before its 聽寫: its words are new over the first of them, and the last one is the eve',num(T.lead||TM_LEAD,1,7,"tmSetNum('lead',this.value,1,7,"+TM_LEAD+")",'Lead days'))}
+    ${row('Most writes in a day','what does not fit moves to tomorrow with nothing lost',num(T.cap||TM_CAP,20,400,"tmSetNum('cap',this.value,20,400,"+TM_CAP+")",'Daily ceiling'))}
+    <div class="tsched">${rows}</div>
+    ${off?`<div class="small muted" style="margin-top:10px">No class: ${esc(off)}. The writing goes on through them.</div>`:''}
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn sm ghost" onclick="tmAddLesson()">Add a lesson</button>
+      ${last&&tmCanDrop(last)?`<button class="btn sm ghost" onclick="tmDropLesson()">Remove ${esc(lnLabel(last))}</button>`:''}
+    </div></div>`;
+}
+/* Every change to the schedule: the live lesson follows it and the day's set is worked out again. The card is drawn
+   again only once the cursor has left its fields (tmSetLeave), so that going from one date to the next does not take
+   the field away from under the click. */
+let TM_SET_DIRTY=false, TM_SET_T=0;
+function tmEdited(l){
+  try{tmFollow();}catch(e){} save(); tmDayRefresh(); badge(); TM_SET_DIRTY=true;
+  if(l){const row=document.getElementById('tsr'+l),Lm=tmM().lessons.find(x=>x.l===l),sp=row&&row.querySelector('.tsl span');if(sp&&Lm&&Lm.all)sp.textContent=Lm.sets[0].ids.length+' + '+Lm.sets[1].ids.length+' words';}
+  tmSetLeave();
+}
+/* a button of the card was pressed: nothing is being typed, so the card is drawn again at once */
+function tmSetDrawn(){clearTimeout(TM_SET_T);TM_SET_DIRTY=false;if(view==='set')renderSet();}
+function tmSetLeave(){
+  clearTimeout(TM_SET_T);
+  TM_SET_T=setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest&&a.closest('#termCard'))return;if(!TM_SET_DIRTY)return;TM_SET_DIRTY=false;if(view==='set')renderSet();},0);
+}
+/* What a date field holds when it is left: a day, '' when it was emptied, or null when it should be left as it was (a
+   date typed half-way, or a year no term is in). `x` is the field, or the day itself as text. */
+function tmFieldDay(x){
+  if(typeof x==='string'||x==null)return tmIsDay(x)?x:'';
+  const v=x.value||''; if(!v)return x.validity&&x.validity.badInput?null:'';
+  return tmIsDay(v)&&v>='2000-01-01'&&v<='2099-12-31'?v:null;
+}
+function tmSetDate(l,k,x){
+  const L=tmGet().lessons[l];if(!L)return; const v=tmFieldDay(x);
+  if(v===null){TM_SET_DIRTY=true;tmSetLeave();return;}       /* not a date: the field goes back to what is stored */
+  if((L[k]||'')===v)return;
+  if(v)L[k]=v;else delete L[k]; tmEdited();
+}
+function tmSetField(k,x){
+  const T=tmGet();
+  if(k==='name'){const n=String(x||'').trim().slice(0,60);if(n===(T.name||''))return;T.name=n;tmEdited();return;}
+  const v=tmFieldDay(x); if(v===null){TM_SET_DIRTY=true;tmSetLeave();return;}
+  if((T[k]||'')===v)return; T[k]=v; tmEdited();
+}
+function tmSetNum(k,v,min,max,def){const n=parseInt(v);tmGet()[k]=Math.min(max,Math.max(min,isNaN(n)?def:n));tmEdited();}
+/* the split point: the first so many of the lesson's words are 生詞一; empty gives the book's own split back */
+function tmSetSplit(l,v){const L=tmGet().lessons[l];if(!L)return;const n=parseInt(v);if(v===''||isNaN(n))delete L.split;else L.split=Math.max(0,n);tmEdited(l);}
+/* a lesson with no date and no word started can leave the schedule again */
+function tmCanDrop(l){const L=tmGet().lessons[l]||{};if(['d1','d2','wb','test'].some(k=>tmIsDay(L[k])))return false;return !(LESSON_WORDS[l]||[]).some(w=>tmWordSt(w.id));}
+function tmAddLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);const l=ks.length?Math.max(...ks)+1:shLesson();T.lessons[l]={};tmEdited();tmSetDrawn();}
+function tmDropLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);if(!ks.length)return;const l=Math.max(...ks);if(!tmCanDrop(l))return;delete T.lessons[l];tmEdited();tmSetDrawn();}
+const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Older books & grammar','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper & pairs','Grammar in the queue','Confidence · shared with Notion'];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

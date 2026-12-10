@@ -77,7 +77,6 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .mast{text-align:center;margin-bottom:22px;position:relative}
 .seal{display:inline-flex;align-items:center;justify-content:center;background:var(--lant);color:var(--sealFg);font-family:"Kaiti TC","BiauKai","Noto Serif TC",serif;font-size:23px;letter-spacing:.18em;padding:7px 10px 7px 13px;border-radius:7px;transform:rotate(-2.5deg);box-shadow:inset 0 0 0 1.5px rgba(250,240,220,.35), 0 2px 8px rgba(80,30,20,.18)}
 .mast .eng{font-size:11px;color:var(--mut);letter-spacing:.2em;text-transform:uppercase;margin-top:9px}
-.mast .greet{font-size:12px;color:var(--gold);margin-top:3px;font-family:"Noto Serif TC",serif}
 .tbtn{position:absolute;top:2px;right:0;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:99px;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .tbtn:hover{color:var(--ink);background:var(--tint)}
 .tabs{display:flex;justify-content:center;gap:34px;border-bottom:1px solid var(--line);margin-bottom:26px}
@@ -340,32 +339,10 @@ select.vsel{max-width:230px;padding:7px 9px;border:1px solid var(--line);border-
 .exlist li{margin-bottom:3px}
 
 
-/* ---- v14: up-next queue ---- */
-.qload{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 4px;align-items:center}
-.qsel{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:9px;
-  padding:6px 9px;font-size:13px;font-family:inherit;cursor:pointer;outline:none}
-.qlist{margin-top:10px;border-top:1px solid var(--line2)}
-.qrow{display:grid;grid-template-columns:26px auto 1fr 1.4fr auto auto;align-items:center;gap:9px;
-  padding:8px 2px;border-bottom:1px solid var(--line2);font-size:13px}
-.qrow.later{opacity:.42}
-.qn{font-size:11px;color:var(--mut2);font-variant-numeric:tabular-nums;text-align:right}
-.qz{font-size:19px;white-space:nowrap}
-.qp{font-size:12px;color:var(--mut);white-space:nowrap}
-.qm{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qL{font-size:10px;color:var(--mut2);letter-spacing:.04em;white-space:nowrap}
-.qacts{display:flex;gap:3px}
+/* which 聽寫 a word belongs to */
 .dtag{display:inline-block;margin-left:5px;font-size:9px;padding:1px 5px;border-radius:99px;letter-spacing:.03em}
 .dtag.d1{background:var(--accT);color:var(--acc)}
 .dtag.d2{background:var(--tint);color:var(--mut)}
-.qdiv{width:1px;height:20px;background:var(--line2);margin:0 3px}
-.qb{border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:7px;
-  width:25px;height:25px;line-height:1;cursor:pointer;font-size:11px;padding:0}
-.qb:hover{background:var(--tint);color:var(--ink)}
-.qb.x:hover{color:var(--red);border-color:#e8d5d2}
-@media(max-width:620px){
-  .qrow{grid-template-columns:22px auto 1fr auto;gap:7px}
-  .qp,.qL{display:none}
-}
 
 
 /* ---- v16: library search ---- */
@@ -444,7 +421,6 @@ html[data-theme="dark"] .tag.c4{color:#1d1503;background:#d9a05b}
 .hmgrid .hm1{background:#bfe0d3}.hmgrid .hm2{background:#7fbfb3}.hmgrid .hm3{background:#2f9184}.hmgrid .hm4{background:#0b5d54}
 html[data-theme="dark"] .hmgrid .hm1{background:#254139}html[data-theme="dark"] .hmgrid .hm2{background:#357c6d}html[data-theme="dark"] .hmgrid .hm3{background:#5cb3a0}html[data-theme="dark"] .hmgrid .hm4{background:#a5e6d6}
 @media(max-width:560px){.hmgrid{gap:2px;height:calc(7*8px + 6*2px)}.hmgrid i{width:8px;height:8px}}
-.flame{color:var(--amber);font-weight:700}
 /* exam clock */
 .examcard .clock{transition:color 1s linear}
 .examcard .clock.urgent{animation:blink .9s steps(2) infinite}
@@ -582,11 +558,6 @@ html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .tier-b b{font-size:13.5px}
 .tier-acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none}
 @media(max-width:560px){.tier{flex-wrap:wrap}.tier-acts{width:100%;justify-content:flex-start;padding-left:56px}}
-/* weekday plan */
-.pacts{display:flex;flex-wrap:wrap;gap:6px}
-.pact{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .1s,background .15s}
-.pact:hover{background:var(--tint);transform:translateY(-1px)}
-.pact.nl{color:var(--blue)}
 .cu{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px;font-size:13.5px}
 /* phonetic series */
 .phgrid{display:flex;flex-wrap:wrap;gap:8px}
@@ -596,21 +567,9 @@ html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .lpline{font-size:30px;line-height:1.55;min-height:52px;cursor:pointer;padding:6px 10px;border-radius:12px}
 .lpline.veil{font-size:14px;color:var(--mut2);border:1px dashed var(--line2);font-family:inherit;display:flex;align-items:center;justify-content:center;min-height:64px}
 .lpline:hover{background:var(--tint)}
-.backlog{border-color:var(--amber)}
-.backlog .lab{color:var(--amber)}
 .grades.mt3{grid-template-columns:repeat(3,1fr)}
 /* the crash course's six piles: one row on a wide screen, and in reach at the bottom however tall the answer is */
 @media(min-width:701px){.grades.mt3{grid-template-columns:repeat(6,1fr);position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 12px}}
-/* ---- v30: lanes ---- */
-.lane{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tint)}
-.lane:last-of-type{border-bottom:0}
-.lane-b{flex:1;min-width:0}
-.lane-b b{font-size:14px}
-.lane-n{text-align:right;flex:none;line-height:1.1}
-.lane-n b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;display:block}
-.lane-n span{font-size:10.5px;color:var(--mut);white-space:nowrap}
-/* phone: the lane's name and note take the full width; its count and button share the row under them */
-@media(max-width:560px){.lane{flex-wrap:wrap;gap:6px 12px}.lane-b{flex:1 1 100%}.lane-n{text-align:left;flex:1;display:flex;align-items:baseline;gap:8px}.lane-n b{display:inline}.lane-n span{white-space:normal}}
 .clist{display:flex;flex-direction:column}
 .crow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tint)}
 .crow:last-child{border-bottom:0}
@@ -723,7 +682,7 @@ body{font-family:var(--ui);font-size:15px;line-height:1.5;letter-spacing:-.003em
   font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;font-weight:600;line-height:1}
 .brand .bname{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .mast .grow{flex:1;order:1}
-.mast .eng,.mast .greet,.seal{display:none}
+.mast .eng,.seal{display:none}
 .tbtn,.tbtn.rf{position:static;order:3;width:36px;height:36px;border:0;background:transparent;color:var(--mut);border-radius:10px;font-size:0;flex:none}
 .tbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tbtn:hover{background:var(--tint);color:var(--ink)}
@@ -773,7 +732,7 @@ body{font-family:var(--ui);font-size:15px;line-height:1.5;letter-spacing:-.003em
 .btn.big:not(.ghost):not(:disabled),.btn.big:not(.ghost):not(:disabled):hover{box-shadow:none;transform:none}
 .btn.big:not(.ghost):not(:disabled):hover{opacity:.92}
 .link{color:var(--brandInk)}
-.lesson:hover,.dcard:hover,.gpt:hover,.ctile:hover,.cftile:hover,.lmini:hover,.pact:hover,.grades button:hover{transform:none;box-shadow:none}
+.lesson:hover,.dcard:hover,.gpt:hover,.ctile:hover,.cftile:hover,.lmini:hover,.grades button:hover{transform:none;box-shadow:none}
 .stage{box-shadow:none;border-radius:20px}
 .card.hero{background:var(--panel);padding:22px}
 .card.hero::before{display:none}
@@ -788,7 +747,7 @@ body{font-family:var(--ui);font-size:15px;line-height:1.5;letter-spacing:-.003em
 .modal-card{border:0;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.28);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
 .tgl.on,.filters button.on,.segbar button.on,.wbtn.on{background:var(--brand);border-color:var(--brand);color:var(--brandFg)}
 input[type=range],.tl-scrub{accent-color:var(--brand)}
-.search,select.vsel,input[type=number],.qsel{border-color:var(--line2);border-radius:10px}
+.search,select.vsel,input[type=number]{border-color:var(--line2);border-radius:10px}
 .search:focus,select.vsel:focus,input[type=number]:focus,.myin:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px var(--brandT)}
 :focus-visible{outline-color:var(--brand)}
 .foot{font-size:11.5px;letter-spacing:0}
@@ -807,15 +766,6 @@ html[data-theme="dark"] .why.bad,html[data-theme="dark"] .readline .seg.unk{back
 .coursechip:hover{background:var(--tint)}
 .coursechip i{font-style:normal;color:var(--mut);font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .coursechip svg{width:14px;height:14px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.deck{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;
-  padding:16px;cursor:pointer;font:inherit;min-width:0}
-.deck:hover{border-color:var(--line2)}
-.deck .dk-t{font-size:12.5px;font-weight:600;color:var(--mut)}
-.deck .dk-n{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
-.deck .dk-n small{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
-.deck .dk-s{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.deck .dk-go{margin-top:8px;font-size:13px;font-weight:600;color:var(--brandInk)}
 details.fold{margin-bottom:12px}
 details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:12px;
   font-size:13.5px;font-weight:600;color:var(--mut);user-select:none}
@@ -874,7 +824,7 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .my-hint i{font-style:normal;opacity:.8}
 .my-hint{font-size:12.5px;color:var(--mut);background:var(--tint);border-radius:10px;padding:8px 11px;margin:-4px 0 12px}
 .my-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:10px}
-@media(max-width:560px){.decks{gap:10px}.deck{padding:14px}.hello h1,.my-head h1{font-size:22px}.card{padding:18px 16px}
+@media(max-width:560px){.hello h1,.my-head h1{font-size:22px}.card{padding:18px 16px}
   .my-row .tr{min-width:60px;font-size:20px}.my-row{gap:9px}
   .my-chips.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px 12px;padding:0 16px}.my-chips.bar::-webkit-scrollbar{display:none}.my-chips.bar button{flex:none}}
 /* ---- nothing may scroll the page sideways ---- */
@@ -1044,4 +994,107 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 @media(pointer:coarse){.awb{min-height:40px;margin:-6px 0}}
 
 /* The last rule of the stylesheet, and it stays the last: start-up reads it to know the whole file arrived (bootLost in js/boot.js). */
+/* ---- v69: the term. Today's five blocks, the sitting's grades, the schedule table ---- */
+/* 1. what is coming */
+.card.coming{padding-top:16px;padding-bottom:10px}
+.ev{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--tint)}
+.ev:first-of-type{border-top:0}
+.ev-d{flex:none;width:52px;text-align:center;line-height:1.15}
+.ev-d b{display:block;font-size:14px;font-weight:700}
+.ev-d span{font-size:11px;color:var(--mut)}
+.ev-d.soon b{color:var(--red)}
+.ev-b{flex:1;min-width:0;font-size:14px}
+.ev-b b{font-weight:600}
+.ev-b .sbar{margin:6px 0 0;max-width:340px}
+.ev.wb .ev-b{color:var(--mut);font-size:13.5px}
+/* 2. today's set: the ring beside the line at every width */
+.card.hero.today{flex-direction:row;align-items:center;gap:22px}
+.card.hero.today .hero-ring{width:92px;height:92px}
+.card.hero.today .hero-n b{font-size:27px}
+.card.hero.today .btn.big{width:100%;max-width:340px}
+/* 3. yesterday */
+.yline{font-size:13.5px;color:var(--mut);margin:-2px 4px 12px;padding-left:12px;border-left:3px solid var(--amber)}
+/* 4. the last fourteen days */
+.card.strip{padding-top:14px;padding-bottom:14px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-top:10px}
+.days i{display:block;height:16px;border-radius:5px;background:var(--tint)}
+.days i.d-fin{background:var(--acc)}
+.days i.d-part{background:linear-gradient(90deg,var(--acc) 50%,var(--tint) 50%)}
+.days i.d-miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
+.days i.now{outline:2px solid var(--line2);outline-offset:1px}
+/* 5. the term: one bar a lesson, filled from the bottom */
+.card.term{padding-top:14px;padding-bottom:12px}
+.tbars{display:grid;gap:6px;margin-top:12px}
+.tbar{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;color:var(--mut);font:inherit;min-width:0}
+.tbar:disabled{cursor:default}
+.tbar .tb{display:flex;flex-direction:column-reverse;width:100%;max-width:34px;height:54px;border-radius:6px;background:var(--tint);overflow:hidden}
+.tbar.empty .tb{background:transparent;box-shadow:inset 0 0 0 1px var(--line2)}
+.tbar .tb i{display:block;width:100%;flex:none}
+.tbar .tn{font-size:11px;font-variant-numeric:tabular-nums;font-weight:600}
+.tbar.live .tn{color:var(--ink);font-weight:800}
+.tb .far,.tlegend .far{background:var(--acc)}
+.tb .early,.tlegend .early{background:var(--acc);opacity:.42}
+.tb .miss,.tlegend .miss{background:var(--red)}
+.tlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:11px;color:var(--mut)}
+.tlegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tlegend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.tlegend .none{background:var(--tint);box-shadow:inset 0 0 0 1px var(--line2)}
+/* the fold: what is outside today's set */
+.orow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--tint)}
+.orow:first-of-type{border-top:0}
+.orow b{font-size:14px;font-weight:600}
+/* the sitting: three grades, or two (a new word, a repeat), with no dates under them */
+.grades.g3{grid-template-columns:repeat(3,1fr)}
+.grades.g2{grid-template-columns:repeat(2,1fr)}
+.grades.g3 button,.grades.g2 button{padding:14px 4px 13px;font-size:15px}
+/* Settings: the term schedule, one lesson a row; on a phone the four dates sit two by two under the lesson */
+.tsched{margin-top:12px;border-top:1px solid var(--tint)}
+.tsrow{display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr)) 96px;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid var(--tint)}
+.tsrow.past{opacity:.62}
+.tsl b{display:block;font-size:14px}
+.tsl span{font-size:11px;color:var(--mut)}
+.tsc{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tsc>span{font-size:10.5px;color:var(--mut);white-space:nowrap}
+input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px}
+.set-row input.tsd{width:auto}
+.set-row input.tsn{width:210px;padding:7px 10px;font-size:14px}
+@media(max-width:820px){
+  .tsrow{grid-template-columns:1fr 1fr}
+  .tsl{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+  .tsc.sp{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}
+  .tsc.sp input[type=number]{width:84px}
+}
+@media(max-width:560px){
+  .card.hero.today{gap:16px;padding:18px 16px}
+  .card.hero.today .hero-ring{width:76px;height:76px}
+  .card.hero.today .hero-ring svg{width:76px;height:76px}
+  .card.hero.today .hero-n b{font-size:22px}
+  .ev{gap:10px}.ev-d{width:46px}
+  .days{gap:3px}.tbars{gap:4px}
+  .set-row input.tsn{width:100%}
+}
+/* Today on a wide screen: what is coming and today's set side by side, so the five blocks fit an iPad held sideways */
+@media(min-width:900px){
+  .home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-bottom:12px}
+  .home-top>.card{margin-bottom:0}
+}
+/* The sitting's answer side. Narrow: one column, the word, then how it is built and how it is used. A wide, short
+   screen (an iPad on its side): the word and its strokes on the left, usage and build on the right, and the grades
+   held at the bottom of the screen however tall the answer is. */
+.ts-side{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%}
+/* the day's set: its header is one line at every width; the tag is never broken, and the word's standing gives way first */
+.ts-top{gap:10px}.ts-top>.mtag{flex:none;white-space:nowrap}.ts-top>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+@media(min-width:701px){#vRev .grades.g3,#vRev .grades.g2{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 10px}}
+@media (min-width:900px) and (max-height:900px){
+  .stage.ts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;align-items:center;column-gap:30px;row-gap:2px;padding-top:9px;padding-bottom:9px;min-height:0}
+  .stage.ts>.rv-main{grid-column:1;grid-row:1;gap:7px}
+  .stage.ts>.rv-main>.bigzh{font-size:44px!important;line-height:1.15}
+  .stage.ts .stroketools{margin-top:2px}
+  .stage.ts>.ts-side{grid-column:2;grid-row:1/3;width:auto;gap:3px;padding:0 0 0 26px;border-left:1px solid var(--line)}
+  .stage.ts .ts-side .us-row{padding-top:3px;padding-bottom:3px}
+  .stage.ts .ts-side .us-zh{line-height:1.35}
+  .stage.ts .ts-side .us-box{order:-1;max-width:none;margin:0 0 2px;padding-top:0;border-top:0}
+  .stage.ts>.lookup{grid-column:1;grid-row:2;margin-top:2px}
+  #vRev .grades.g2 button,#vRev .grades.g3 button{padding-top:8px;padding-bottom:8px}
+}
 html{--zika-css-whole:1}

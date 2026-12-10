@@ -40,8 +40,9 @@ function go(v){
   try{tabsSync();if(from!==v)window.scrollTo(0,0);}catch(e){}   /* a new place starts at its top; re-rendering the same one keeps your position */
 }
 /* the counts on the tabs: cards ready now, catch-up cards */
+/* the Review tab counts what is left of today's set; the older books never add to it (they have Catch-up's count) */
 function badge(){
-  {const n=dueCount();const b=document.getElementById('bDue');b.textContent=n;b.classList.toggle('zero',n===0);}
+  {const n=tmSitWanted()?tmLeft():dueCount();const b=document.getElementById('bDue');b.textContent=n;b.classList.toggle('zero',n===0);}
   try{const L=laneCounts();const n=L.catch.due+L.catch.fresh;const b=document.getElementById('bCatch');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}catch(e){}
 }
 /* The deck in memory was replaced by another copy (the cloud's, or the one it replaced, put back): what was kept from
@@ -52,7 +53,9 @@ function rerenderAfterSync(){
   try{
     undoStack.length=0;
     badge();
-    if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
+    try{tmFollow();}catch(e){}
+    if(view==='rev'&&TS.on){TS.undo.length=0;TS.force=null;tmSitNext();}
+    else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
     else if(view==='set')renderSet(); else go(view);
   }catch(e){}
 }
@@ -160,7 +163,8 @@ function toggleKeyHelp(){
     <div class="kgrid">
       <div><kbd>t</kbd> Today</div><div><kbd>r</kbd> Review</div><div><kbd>d</kbd> Drill</div><div><kbd>c</kbd> Catch-up</div>
       <div><kbd>g</kbd> Grammar</div><div><kbd>b</kbd> Brain</div><div><kbd>l</kbd> Library</div><div><kbd>s</kbd> Settings</div>
-      <div><kbd>space</kbd> reveal</div><div><kbd>1</kbd>–<kbd>4</kbd> grade</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
+      <div><kbd>space</kbd> show the answer</div><div><kbd>1</kbd> missed · <kbd>2</kbd> shaky · <kbd>3</kbd> wrote it</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
+      <div><kbd>1</kbd>–<kbd>4</kbd> older books: Again → Easy</div>
       <div><kbd>1</kbd>–<kbd>6</kbd> crash course: ✗ don’t know → ★ wrote it</div><div><kbd>u</kbd> undo the last grade</div><div><kbd>?</kbd> this card</div>
     </div></div>`;
   h.style.display='flex';
@@ -273,7 +277,7 @@ function shSetLook(k,v){S.settings[k]=v;save();shLook();if(view==='set')renderSe
 
 function shName(){return (S.settings.userName||'').trim();}
 function shGreeting(){
-  const h=new Date().getHours(), g=h<5?'夜深了':h<11?'早安':h<14?'午安':h<18?'下午好':'晚上好', n=shName();
+  const h=new Date().getHours(), g=h<5?'夜深了':h<11?'早安':h<18?'午安':'晚安', n=shName();
   return g+(n?'，'+esc(n):'');
 }
 function shLesson(){return Math.min(MAX_LN,Math.max(1,S.settings.curLesson||MAX_LN));}
@@ -310,7 +314,9 @@ function shWelcomeDone(){
   S.settings.curLesson=ln; try{drillLesson=ln;}catch(e){}
   if(WELCOME.known)for(let l=1;l<ln;l++)(LESSON_WORDS[l]||[]).forEach(w=>markKnown(w.id));
   delete S.settings.welcome;
-  trackGram(ln); qLoadLesson(ln);
+  /* the term is the rest of this book, with no dates; its first set is open at once, so there is something to study */
+  S.term=tmBlank(ln,bookRange(bookOf(ln))[1]); S.term.lessons[ln].o1=tmToday(); S.term.live=ln;
+  trackGram(ln); save();
   shClose(); go('home');
 }
 /* someone with a deck on another device: straight to the sync code on Today */
@@ -334,7 +340,7 @@ function shCourse(){
       <button class="btn sm ghost" ${ln<=1?'disabled':''} onclick="shSetLesson(${ln-1})">← Previous lesson</button>
       <button class="btn sm" ${ln>=MAX_LN?'disabled':''} onclick="shSetLesson(${ln+1})">Class moved on →</button>
     </div>
-    <div class="small muted" style="margin-bottom:14px">This decides what counts as “this week”, which new words come first, and where drills open.${ln>=MAX_LN?' Book '+b.n+' · Lesson '+lnInBook(ln)+' is the last lesson in the app so far.':''}</div>
+    <div class="small muted" style="margin-bottom:14px">Where drills, the Library and grammar open. It follows the term schedule (Settings → Term schedule); a lesson chosen here holds until the schedule moves on.${ln>=MAX_LN?' Book '+b.n+' · Lesson '+lnInBook(ln)+' is the last lesson in the app so far.':''}</div>
     <div class="frow"><label for="shNameIn">Your name</label><input id="shNameIn" class="myin" value="${esc(shName()).replace(/"/g,'&quot;')}" placeholder="Shown in the greeting" autocomplete="off"
       onchange="S.settings.userName=this.value.trim();save();if(view==='home')renderHome();"></div>
     <button class="btn big" onclick="shClose()">Done</button>
@@ -350,36 +356,6 @@ function shTabIcons(){
   });
 }
 
-/* ---------- Today: greeting, two decks, and the rest behind one fold ---------- */
+/* the Library, opened at one lesson */
 function shOpenLesson(ln){try{libBook=bookOf(ln);openLessons[ln]=true;}catch(e){}go('lib');}
-function shDecks(){
-  const ln=shLesson(), p=shLessonProgress(ln), q=myQueue(), n=myIds().length, ready=q.learn.length+q.rev.length+q.fresh.length;
-  return `<div class="decks">
-    <button class="deck" onclick="shOpenLesson(${ln})"><span class="dk-t">Course · Book ${bookOf(ln)} Lesson ${lnInBook(ln)}</span>
-      <span class="dk-n">${p.started}<small>of ${p.total} words</small></span><span class="dk-s">${esc(LESSON_TITLES[ln]||'')}</span><span class="dk-go">Open lesson →</span></button>
-    <button class="deck" onclick="go('my')"><span class="dk-t">My words</span>
-      <span class="dk-n">${n?ready:'+'}<small>${n?'ready':'start a deck'}</small></span><span class="dk-s">${n?n+' word'+(n===1?'':'s')+' outside class':'Words you meet outside class'}</span><span class="dk-go">${n?(ready?'Study →':'Add words →'):'Add words →'}</span></button>
-  </div>`;
-}
-function shHome(){
-  const host=document.getElementById('vHome'); if(!host||host.querySelector('.hello'))return;
-  const ln=shLesson(), d=new Date();
-  const date=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  host.insertAdjacentHTML('afterbegin',`<div class="hello"><div><h1>${shGreeting()}</h1><div class="sub">${date}</div></div>
-    <button class="coursechip" onclick="shCourse()" title="change your book and lesson">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}<i>${esc(LESSON_TITLES[ln]||'')}</i>${SVG(ICON.down)}</button></div>`);
-  const anchor=host.querySelector('.card.crashline')||host.querySelector('.card.hero');
-  if(anchor)anchor.insertAdjacentHTML('afterend',shDecks());
-  /* everything below the lanes (plan, queue, statistics) folds away; the choice is remembered on this device */
-  const lanes=[...host.children].find(el=>el.classList.contains('card')&&/^Three lanes/.test(((el.querySelector('.lab')||{}).textContent||'').trim()));
-  if(lanes){
-    const rest=[]; for(let el=lanes.nextElementSibling;el;el=el.nextElementSibling)rest.push(el);
-    if(rest.length){
-      let open=false; try{open=store.getItem('zika_home_more')==='1';}catch(e){}
-      const f=document.createElement('details'); f.className='fold'; f.open=open;
-      f.innerHTML='<summary>Plan, queue and progress'+SVG(ICON.down)+'</summary>';
-      f.addEventListener('toggle',()=>{try{store.setItem('zika_home_more',f.open?'1':'0');}catch(e){}});
-      lanes.insertAdjacentElement('afterend',f); rest.forEach(el=>f.appendChild(el));
-    }
-  }
-}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

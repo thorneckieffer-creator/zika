@@ -234,6 +234,11 @@ try {
   else note('tone coach: 12 synthetic tones and 36 two-syllable takes heard right at three voices; octave fall kept, octave flicker repaired');
 } catch (e) { fail('tone coach self-test could not run: ' + e.message); }
 
+/* 7. the term's rules still hold: the ladder, the day's set, the eve passes, the ceiling, the flattening, the move of
+   older cards onto the ladder. tools/term_sim.mjs runs js/term.js as it is on small made-up terms. */
+try { execFileSync(process.execPath, [join(root, 'tools/term_sim.mjs'), 'selftest'], { stdio: 'pipe' }); note('term: the ladder, the day\'s set, the ceiling and the migration rules hold on the made-up terms'); }
+catch (e) { fail('term self-test (node tools/term_sim.mjs selftest):\n      ' + String(e.stderr || e.message).trim().split('\n').join('\n      ')); }
+
 for (const n of notes) console.log('  · ' + n);
 if (problems.length) { console.error('\nFAILED\n' + problems.map(p => '  ✗ ' + p).join('\n')); process.exit(1); }
 console.log(`\nOK — v${appV}`);

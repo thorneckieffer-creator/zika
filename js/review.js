@@ -1,14 +1,18 @@
-/* The review sitting: the session's queue, the card front and back, grading, undo, the progress line and the
-   summary at the end. */
+/* The FSRS review: everything outside the term (the older books' words, the grammar cards). The session's queue, the
+   card front and back, grading, undo, the progress line and the summary at the end. The Review tab opens the day's
+   sitting instead (js/sitting.js) whenever the term has a set today; this one is then reached by name: "Older
+   books & grammar", a Catch-up lesson. */
 
 /* ---- REVIEW ---- */
 let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false;
-/* A review sitting. REV_FILTER and REV_CAP are set by whoever starts it (a lane, one catch-up lesson, a quick 20) and used once. */
+/* The Review tab. REV_OLD (the older books were asked for by name) and REV_FILTER (one catch-up lesson, the
+   catch-up lane) are set by whoever starts it and used once. */
 function startReview(){
+  if(!REV_OLD&&!REV_FILTER&&tmSitWanted()){tmSitStart();return;}
+  REV_OLD=false; TS.on=false; TS.cur=null;
   sesReset(); undoStack.length=0; rq=buildQueue(); sessionN=0;
   if(REV_FILTER){['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(REV_FILTER);});}
-  if(REV_CAP){let left=REV_CAP-rq.learn.length;rq.learn=rq.learn.slice(0,REV_CAP);rq.rev=rq.rev.slice(0,Math.max(0,left));left-=rq.rev.length;rq.fresh=rq.fresh.slice(0,Math.max(0,left));}
-  REV_FILTER=null; REV_CAP=0; nextCard();
+  REV_FILTER=null; nextCard();
 }
 function pickNext(){
   const now=Date.now();
@@ -44,7 +48,7 @@ function renderRevBase(){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">做得好</div>
       <div style="font-weight:600;font-size:16px;margin-bottom:4px">All caught up</div>
-      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. FSRS will have the next batch waiting at the right moment.</div>
+      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books or the grammar cards is due now.</div>
       <div style="margin-top:18px"><button class="btn ghost" onclick="go('home')">Back to Today</button></div>
     </div>`;return;
   }
@@ -116,7 +120,7 @@ function renderRevSession(){try{
   } else if(SES.n>0){
     const done=el.querySelector('.card.done'); if(!done)return;
     const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000)), streak=streakCount();
-    const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length;
+    const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length
     done.innerHTML=`<div class="zhd zh">${acc>=90?'太棒了':acc>=70?'做得好':'加油'}</div>
       <div style="font-weight:600;font-size:16px;margin-bottom:14px">${soon?'Session done — '+soon+' more ready':'All caught up'}</div>
       <div class="sum">
@@ -132,7 +136,7 @@ function renderRevSession(){try{
         ${SES.g[1]?`<span class="chip warn">${SES.g[1]} to revisit</span>`:''}
       </div>
       <div class="row" style="justify-content:center;gap:8px;margin-top:20px">
-        ${soon?`<button class="btn" onclick="startReview()">Keep going</button>`:''}
+        ${soon?`<button class="btn" onclick="revOld()">Keep going</button>`:''}
         <button class="btn ghost" onclick="go('home')">Back to Today</button>
       </div>`;
     countUp(done);
@@ -195,9 +199,8 @@ let lastGrade=0;
 const SES={t0:0,n:0,g:[0,0,0,0,0],run:0,best:0,newN:0,lastRun:0};
 function sesReset(){SES.t0=Date.now();SES.n=0;SES.g=[0,0,0,0,0];SES.run=0;SES.best=0;SES.newN=0;SES.lastRun=0;}
 
-/* ---- 4. quick session ---- */
-function startQuick(n){REV_CAP=n;go('rev');}
+/* the older books and the grammar cards, asked for by name; one lane of them */
+function revOld(){REV_OLD=true;go('rev');}
 function startLane(k){REV_FILTER=c=>laneOf(c)===k;go('rev');}
-/* review sessions can start filtered and capped without a stray first card */
-let REV_FILTER=null, REV_CAP=0;
+let REV_FILTER=null, REV_OLD=false;
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

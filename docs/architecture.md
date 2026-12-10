@@ -15,7 +15,8 @@ Because the scope is shared, a function in any file can call a function in any o
 
 | File | Holds |
 |---|---|
-| `core.js` | Version, books and lessons, storage, who this device is (`DEVICE`, `guessDevice`), the state `S`, `save`, which settings stay on the device (`LOCAL_SETTINGS`, `STRICT_LOCAL`), FSRS-5 (`rate`), cards and modes, the queue (`buildQueue` and its steps), the hard list, lanes, leeches, `normalizeState`, whether anything has been studied (`localEmpty`), times as text (`fmtT`, `ago`, `fmtDay`). |
+| `core.js` | Version, books and lessons, storage, who this device is (`DEVICE`, `guessDevice`), the state `S`, `save`, which settings stay on the device (`LOCAL_SETTINGS`, `STRICT_LOCAL`), FSRS-5 (`rate`), cards and modes, the queue of the older books and the grammar (`buildQueue` and its steps), the hard list, lanes, leeches, `normalizeState`, whether anything has been studied (`localEmpty`), times as text (`fmtT`, `ago`, `fmtDay`). |
+| `term.js` | The term (`tm*`): the class schedule, the writing ladder, the day's set, what is coming. Its first half touches neither the page nor the deck, so `tools/term_sim.mjs` runs it as it is; its second half applies the same rules to `S`. See *The term* below and [term-system.md](term-system.md). |
 | `text.js` | Pinyin: tone marks, syllable splitting, tone colouring, tone sequences. No page, no deck: the tools load it as it is. |
 | `shell.js` | The view switch `go`, tab badges, the repaint after the deck has been replaced (`rerenderAfterSync`), theme and look (`sh*`), toasts, the *Where you are* sheet, icons, the keyboard map, the service worker and releases, the install hint, Notion links. |
 | `audio.js` | Voice packs, `playAudio`, the system voice as fallback. |
@@ -23,8 +24,9 @@ Because the scope is shared, a function in any file can call a function in any o
 | `dict.js` | The dictionary: the word list (`assets/dict.txt`), the entry sheet every tap on a character opens, the search the Library uses. |
 | `sync.js` | The room-code sync, and nothing the app needs without it (since v67): config, connect, reconcile, push, the sync code and link, the Settings panel. It is deleted in v69, with the lines elsewhere that call it. |
 | `backup.js` | The backup file (File System Access) and the in-browser snapshots. |
-| `home.js` | Today: the hero, lanes panel, plan, Up next queue, paper list, statistics, heatmap. |
-| `review.js` | The review sitting: queue for the session, the card, grading, undo, the session summary. |
+| `home.js` | Today, built in one pass (`renderHome`): what is coming, today's set, yesterday, the last fourteen days, the term, and the fold (paper list, older books, statistics, heatmap). |
+| `review.js` | The FSRS review of the older books and the grammar: queue for the session, the card, grading, undo, the session summary. `startReview()` hands the Review tab to the day's set when there is one. |
+| `sitting.js` | The day's set as a sitting (`tmSit*`): the next word in the fixed order, the card, the three grades, exact undo, the "Done for today" card. |
 | `library.js` | Library search and lesson lists, triage, word rows, confidence levels, the dialogue map. |
 | `brain.js` | The Brain views, the time-lapse, word-type categories, phonetic series. |
 | `grammar.js` | Grammar tab and quiz, grammar cards in the queue, families and the grasp map; 句型 "which pattern?" (`wp*`), the drill of pairs from `data/pairs.js`, with its tally per pair in `S.cf`. |
@@ -55,7 +57,7 @@ Every change to `S` ends in `save()`. Many changes in one tick make one write (`
 
 ## One definition per function
 
-Until November 2026 the app was version blocks, each wrapping or replacing earlier functions; fifty functions carried 129 layers. Every function now has one definition. `renderHome`, `renderSet`, `renderRev` and `renderDrill` still read as steps in the order the versions added them (build the page, then insert, move or remove parts of it); rewriting each as one direct build is on the [roadmap](roadmap.md). Do not add a wrapper again: change the function, or add a step to it.
+Until November 2026 the app was version blocks, each wrapping or replacing earlier functions; fifty functions carried 129 layers. Every function now has one definition. `renderSet`, `renderRev` and `renderDrill` still read as steps in the order the versions added them (build the page, then insert, move or remove parts of it); rewriting each as one direct build is on the [roadmap](roadmap.md). Do not add a wrapper again: change the function, or add a step to it.
 
 **A drill that takes over the Drill tab** (Stories, 用法) registers once: `DRILL_SCREENS[mode] = {start, render}` at the end of its file, plus its line in `DMODES` (`js/drills.js`). `start()` sets `drillMode` and calls `go('drill')`; `render()` paints `#vDrill` while `dq` is null.
 
@@ -75,15 +77,15 @@ Until November 2026 the app was version blocks, each wrapping or replacing earli
 - `WORDS` — `{id, l, t, p, pos, m, s?}`: lesson, traditional, pinyin, part of speech, meaning, simplified if different.
 - `GRAMMAR` — `{ "<lesson>": [{id, t, e, pat, tgt, alt, s:[{zh, en, py}], …}] }`.
 - `COMPONENTS` — per character `{p, g, d:[parts], t:type, s:semantic, ph:phonetic}`.
-- `S` (state) — `my` (the personal deck, see My words), `cards`, `settings`, `log` (per-day counts), `intro`/`cintro`/`gintro` (per-day intake by lane), `hard`, `pick`, `sib`, `hist`, `mtest` (the crash course: its range, `cc:1` once converted, results per word `h`/`s`/`b`/`l`/`r`/`m` from "don’t know it" to "wrote it", and `was`, the range and results of the test before v68), `exam` (the removed 大考試 tab’s range and date; left in decks that have it, read by nothing), `gram`, `cf`, `conf`, `listen`, `read` (stories read), `us` (usage-phrase practice per word, see [content.md](content.md#usage-phrases-用法)), `tone` and `vp` (the tone coach's results and its picture of the learner's voice; each carries the version of the analysis that made it, held to the one constant `TC_V`, see [voice.md](voice.md)).
-- A card: `{st:'learn'|'rev'|'relearn', S, D, due, last, reps, lapses, days, known?, susp?, leech?, mastAt?}`. A card object with no `st` is queued but not started.
+- `S` (state) — `my` (the personal deck, see My words), `cards`, `settings`, `log` (per-day counts), `intro`/`cintro`/`gintro` (per-day intake by lane), `hard`, `pick` (the "learn this next" list: since v69 it orders only the older books' new words, from the Library's » button; its editor on Today is gone and a term word is never on it), `term` (the term: see *The term*), `sib`, `hist`, `mtest` (the crash course: its range, `cc:1` once converted, results per word `h`/`s`/`b`/`l`/`r`/`m` from "don’t know it" to "wrote it", and `was`, the range and results of the test before v68), `exam` (the removed 大考試 tab’s range and date; left in decks that have it, read by nothing), `gram`, `cf`, `conf`, `listen`, `read` (stories read), `us` (usage-phrase practice per word, see [content.md](content.md#usage-phrases-用法)), `tone` and `vp` (the tone coach's results and its picture of the learner's voice; each carries the version of the analysis that made it, held to the one constant `TC_V`, see [voice.md](voice.md)).
+- A card: `{st:'learn'|'rev'|'relearn', S, D, due, last, reps, lapses, days, known?, susp?, leech?, mastAt?}`. A card object with no `st` is queued but not started. The write card of a term word also carries `t`, its place on the ladder (*The term*).
 
 ## App shell
 
 How it should look and why is in [design.md](design.md). The pieces:
 
 - `.mast` is the sticky top bar; `shLook()` applies the palette (`html[data-pal]`), the accent (`html[data-accent]`) and the character face (`html[data-zh]`) from `S.settings.palette`, `S.settings.accent` and `S.settings.zhFont`, and writes `zika_look` to localStorage so a one-line script in `<head>` can paint the right theme before the deck is parsed.
-- `shHome()` runs after every `renderHome` layer: it adds the greeting, the course chip and the two deck tiles, and moves every card below the lanes into one `<details class="fold">` (open or closed is remembered per device in `zika_home_more`).
+- `renderHome()` (`js/home.js`) builds Today in one pass: `homeHello` (greeting, date, course chip), `homeLinkTop`, `homeComing`, `homeSet`, `homeYesterday`, `homeStrip`, `homeTerm`, then `homeFold`, one `<details class="fold">` whose open or closed state is remembered per device in `zika_home_more`.
 - `shCourse()` is the *Where you are* sheet: `shSetLesson()` sets `S.settings.curLesson`; the name is `S.settings.userName`.
 - Tabs created after start-up get their icon from `TAB_ICON` through `shTabIcons()`.
 - A sheet (`.modal-card`) is never taller than the screen: it scrolls inside itself (v60). Toasts sit above sheets, so an Undo offered while a sheet is open can be tapped.
@@ -116,9 +118,21 @@ One entry sheet for any character or word, put together from what the app alread
 - **The search** is the Library's box. Under the course's matches, `libDictPaint` lists up to twenty of the dictionary's (`dcFind`), leaving out words the course teaches. By characters it needs only the word list; by pinyin without tones or by meaning it uses an index built once in slices (`dcIndex`, `DC.ix`), scored with the Library's own `libScore`, and only a whole reading, the start of one, or one complete sense counts. CC-CEDICT has no word frequencies, so lists of dictionary words are ordered by `dcRank`: words written only with characters the course teaches first, everyday senses before variants and surnames, short before long.
 - **The sheet has its own host** (`#dcSheet`), so it can open over a card. While it is up the first key listener on the page (`bootListen`) stops every key from reaching the screen under it, since a 3 would grade the card behind; Esc closes it. Stroke boxes keep their writers per host (`STROKE_W`), so **Replay strokes** on a card under the sheet still replays the card's.
 
+## The term
+
+Since v69 the words of the lessons in the term schedule are scheduled by `js/term.js`, and everything else by FSRS. The rules in words, with the numbers, are in [term-system.md](term-system.md); this is where they live.
+
+- **`S.term`** `{v, name, start, end, final, lead, cap, off, lessons, days, since, live}` syncs and is backed up with the deck. `lessons[l]` holds `d1`, `d2` (the 聽寫 dates of the two word sets), `wb`, `test`, and optionally `split` (the first so many words are 生詞一; otherwise the book's split, `DLGMAP`) and `o1`, `o2` (the day a set was opened by hand). `days[day]` is the term's own record: `{due, done, new, miss, rolled, fin}`. `tmGet()` makes it the first time it is wanted: his teacher's schedule (`TM_WINTER`) for a deck from before the welcome sheet, the learner's own book with no dates (`tmBlank`) for a deck with `S.settings.born`.
+- **A term word** is any word of a lesson in `S.term.lessons` (`tmHas`). Only its write card (`w123:prod`) is scheduled, and carries `t` `{r, d, l, g, n, f, a}`: rung (0 = met today, 1–7), due day, last day written, last grade, days written on, first day, and the day of a miss still owed. The card keeps `st`, `S`, `due`, `last`, `reps`, `lapses`, `days` in step, so the Library, the Brain, the confidence snapshot and a device on an older release still read it. A started write card with no `t` is read as the rung its history amounts to (`tmDerive`); the `_v69` migration and `tmMark` write that down.
+- **A day is `'YYYY-MM-DD'` and turns at 04:00** (`tmDay`). `S.log` keeps its midnight keys.
+- **The day's set is never stored.** `tmPlan(T, M, cards, hard, today)` works it out from the schedule and the cards: `due`, `fresh`, `pend`, `again`, the counts, and what rolled over the ceiling. `tmNow()` keeps it until the deck changes (`QV`) or the day turns; `save()` bumps `QV` at once, not in its microtask, so a plan read straight after a change is the new one. Leaving a sitting and coming back, a reload and another device all find the same set.
+- **Writes**: `tmDoGrade`, `tmDoLearn`, `tmDoCold` (each one `save()`), which also count the card in `S.log` and rewrite the day's line in `S.term.days`. `tmDrillWrote` is the 聽寫 drill's way in.
+- **The live lesson** (`S.settings.curLesson`) follows the schedule through `tmFollow()` at start-up, when the day turns (`tmDayTurn`), after a sync and after a change to the schedule; it is stored with `saveLocal()` at start-up, as it is not work the learner did.
+- **Tests**: `node tools/term_sim.mjs selftest` (in the release check) for the rules; the harness scenarios `term`, `term-migrate` and, with `ZIKA_DECK`, `term-real` for the app.
+
 ## Scheduler
 
-FSRS-5 with the default weights. Words have two cards, `rec` and `prod`; `prod` cards are forced back on days 1/2/3 before FSRS takes over (`capEarly`). `buildQueue()` returns `{learn, rev, fresh}` and is cached for 400 ms (`QV` is bumped by every `save`). Lanes (`laneOf`): `live` = lessons ≥ `curLesson − 1`; `catch` = writing-test `l`/`h` results or the hard list; `maint` = the rest.
+FSRS-5 with the default weights, for every word outside the term schedule, the grammar cloze cards and My words. Words have two cards, `rec` and `prod`. `buildQueue()` returns `{learn, rev, fresh}`, leaves out every card of a term word, and is cached for 400 ms (`QV` is bumped by every `save`). Lanes (`laneOf`): `catch` = a crash-course mark below ★ or the hard list, with `newCatchPerDay` new a day; `maint` = the rest, with no new words of its own. A write card is in scope (`prodInScope`) when the word has a crash-course mark, when the setting is "all", or, unless it is "off", when the word is on the hard list or its write card is started and not parked as known. `newPerDay` and `earlyDrill` are left in decks that have them and read by nothing.
 
 ## Sync
 

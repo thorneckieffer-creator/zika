@@ -10,7 +10,7 @@ function renderLib(){
 function togglePick(wid){S.pick=S.pick||[];const i=S.pick.indexOf(wid);if(i>-1)S.pick.splice(i,1);else S.pick.push(wid);save();}
 function wrowTagged(w,showLn){
   const st=wordStatus(w.id), kn=isKnown(w.id);
-  const startable=!st||st.k==='new';
+  const startable=(!st||st.k==='new')&&!tmHas(w.id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
   const pi=(S.pick||[]).indexOf(w.id);
   const h=`<div class="wrow">
     <div class="tr zh">${dcZh(w.t)}</div>
@@ -34,9 +34,10 @@ function wrowHtml(w,showLn){
   const prev=confSeen[w.id]; confSeen[w.id]=l;
   if(l&&prev!==undefined&&prev!==l&&animOn())h=h.replace(`class="tag ${CONF[l].c}"`,`class="tag ${CONF[l].c} pop"`);
   try{
-  const cs=MODES.map(m=>S.cards[cardId(w.id,m)]).filter(Boolean); if(!cs.length)return h;
+  const cs=MODES.map(m=>S.cards[cardId(w.id,m)]).filter(Boolean); if(!cs.length&&!tmHas(w.id))return h;
   const started=cs.filter(c=>c.st!==undefined); let txt;
-  if(!started.length)txt='queued · not started'; else {const due=Math.min(...started.map(c=>c.due)); txt=due<=Date.now()?'due now':'back '+fmtDay(due);}
+  if(tmHas(w.id))txt=tmWordLine(w.id);       /* a term word: its rung and the day it is written next */
+  else if(!started.length)txt='queued · not started'; else {const due=Math.min(...started.map(c=>c.due)); txt=due<=Date.now()?'due now':'back '+fmtDay(due);}
   h=h.replace(/(<div class="mn">[\s\S]*?<\/div>)/,'$1<div class="small muted" style="font-size:11px">'+txt+'</div>');
   }catch(e){}return h;
 }
@@ -304,16 +305,18 @@ function libResultsPaint(){
     const ws=all.filter(libPassesFilter);
     if(!ws.length&&libFilter!=='all')continue;
     const nTracked=all.filter(w=>tracked(w.id)).length;
+    const term=!!tmGet().lessons[ln], nStarted=term?all.filter(w=>tmWordSt(w.id)).length:0;   /* a term lesson's words come in by the schedule, not by "Study lesson" */
     const open=!!openLessons[ln]||libFilter!=='all';
     html+=`<div class="lesson ${open?'open':''}">
       <div class="head" onclick="openLessons[${ln}]=!openLessons[${ln}];renderLibResults()">
         <span class="car">▶</span>
-        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}</div><div class="sub">${nTracked} of ${all.length} in deck</div></div>
+        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}</div><div class="sub">${term?`${nStarted} of ${all.length} started · in the term schedule`:`${nTracked} of ${all.length} in deck`}</div></div>
         <div class="acts">
           <button class="btn sm" onclick="event.stopPropagation();startTriage(${ln})" title="step through this lesson word by word and sort it">Triage</button>
           ${hasDlg(ln)?`<button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},1)" title="only the Dialogue I words — the 聽寫一 set">Triage 聽寫一</button>
           <button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},2)" title="only the Dialogue II words — the 聽寫二 set">Triage 聽寫二</button>`:''}
-          ${nTracked<all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();(LESSON_WORDS[${ln}]||[]).forEach(w=>trackWord(w.id));renderLib();badge()">Study lesson</button>
+          ${term?`<button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? Each word skips its first three writes and is asked in three days.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
+          :nTracked<all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();(LESSON_WORDS[${ln}]||[]).forEach(w=>trackWord(w.id));renderLib();badge()">Study lesson</button>
           <button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? They skip learning and re-check in about 3 weeks.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
           :`<button class="btn sm ghost" onclick="event.stopPropagation();if(confirm('Remove all ${lnLabel(ln)} cards and their progress?')){(LESSON_WORDS[${ln}]||[]).forEach(w=>untrackWord(w.id));renderLib();badge();}">Remove</button>`}
         </div>
@@ -376,10 +379,12 @@ function renderLibResults(){
 const CONF=[null,
   {t:'Hard',     c:'c1', d:'on the hard list — drill it'},
   {t:'Learning', c:'c2', d:'in the deck, not yet stable'},
-  {t:'Know',     c:'c3', d:'stable for 3 weeks or more'},
-  {t:'Mastered', c:'c4', d:'stable for 2 months or more'}];
+  {t:'Know',     c:'c3', d:'stable for 3 weeks or more; a term word past its first three writes'},
+  {t:'Mastered', c:'c4', d:'stable for 2 months or more; a term word on the two-week rung or beyond'}];
 function confOf(wid){
   if(isHard(wid))return 1;
+  /* a term word is as sure as its place on the ladder: the first three rungs Learning, the 3- and 7-day rungs Know, beyond that Mastered */
+  if(tmHas(wid)){const t=tmWordSt(wid);if(t)return t.r>=6?4:t.r>=4?3:2;return tracked(wid)?2:0;}
   const cs=MODES.map(m=>S.cards[cardId(wid,m)]).filter(Boolean);
   if(!cs.length)return 0;
   const real=cs.filter(c=>c.st!==undefined);

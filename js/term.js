@@ -1,0 +1,413 @@
+/* The term: the class schedule (a 聽寫 date for each of a lesson's two word sets, a workbook date, a lesson test), the
+   writing ladder that takes FSRS's place for the term's words, and the day's set that the two give. docs/term-system.md
+   is the description in words.
+
+   The first half of this file touches neither the page nor the deck: every function is given what it works on, so
+   tools/term_sim.mjs and the release check run the app's own rules on a copy of a deck. The second half (from "THE
+   DECK'S TERM") is the same rules applied to S.
+
+   A term word is any word of a lesson in the schedule. Its write card (w123:prod) is the only card the term system
+   schedules, and carries the ladder in `t`:
+     r  the rung, 1–7 (0 = learned today, not yet written from memory)
+     d  the day it is due, 'YYYY-MM-DD'          l  the day it was last written ('' = never)
+     g  the last grade: 3 wrote it, 2 shaky, 1 missed (0 = none yet)
+     n  on how many different days it has been written      f  the day it was first met ('' = before the ladder)
+     a  the day it was missed and still has to be written right once more
+   The card keeps the fields every other screen reads (st, S, due, last, reps, lapses, days), so the Library, the Brain
+   and a device still on an older release go on working. A started write card with no `t` (marked ✓ or ★ by hand, or
+   graded by a release before v69) is read as the rung its history amounts to (tmDerive). */
+
+const TM_LADDER=[1,1,1,3,7,14,28];   /* days to wait after a write, by rung; the last one repeats until the term ends */
+const TM_TOP=TM_LADDER.length;
+const TM_TURN=4;                     /* the day turns at 04:00 local */
+const TM_LEAD=3, TM_CAP=100;         /* a set opens this many days before its 聽寫; the most writes in a day */
+
+/* ---------- days ---------- */
+/* A day is 'YYYY-MM-DD': the local date four hours ago, so that an evening that runs past midnight is still that day. */
+function tmDay(ms){const d=new Date((ms==null?Date.now():ms)-TM_TURN*3600000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tmNum(day){const p=String(day).split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);}     /* a day as a count of days, for arithmetic */
+function tmStr(n){const d=new Date(n*86400000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');}
+function tmAdd(day,n){return tmStr(tmNum(day)+n);}
+function tmMs(day){const p=String(day).split('-');return new Date(+p[0],+p[1]-1,+p[2],TM_TURN).getTime();}        /* the moment the day begins */
+function tmIsDay(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'');}
+
+/* ---------- the schedule ---------- */
+/* Thorne's term, as his teacher's 進度表 gives it: Book 3, twelve lessons, 1 December 2026 to 26 February 2027. Each row is
+   聽寫 1, 聽寫 2, workbook due, lesson test. Every date can be changed in Settings → Term schedule. The 進度表 lists no
+   final exam. `first` is the lesson number Book 3 starts at. */
+const TM_WINTER=[
+  ['2026-12-03','2026-12-04','2026-12-07','2026-12-08'],['2026-12-09','2026-12-10','2026-12-11','2026-12-14'],
+  ['2026-12-15','2026-12-16','2026-12-17','2026-12-18'],['2026-12-21','2026-12-22','2026-12-23','2026-12-24'],
+  ['2026-12-29','2026-12-30','2026-12-31','2027-01-04'],['2027-01-05','2027-01-06','2027-01-07','2027-01-08'],
+  ['2027-01-12','2027-01-13','2027-01-14','2027-01-15'],['2027-01-18','2027-01-19','2027-01-20','2027-01-21'],
+  ['2027-01-22','2027-01-25','2027-01-26','2027-01-27'],['2027-01-28','2027-01-29','2027-02-01','2027-02-02'],
+  ['2027-02-15','2027-02-16','2027-02-17','2027-02-18'],['2027-02-22','2027-02-23','2027-02-24','2027-02-25']];
+function tmWinter(first){
+  const lessons={};TM_WINTER.forEach((r,i)=>{lessons[first+i]={d1:r[0],d2:r[1],wb:r[2],test:r[3]};});
+  return {v:1,name:'Winter term · Book 3',start:'2026-12-01',end:'2027-02-26',final:'',lead:TM_LEAD,cap:TM_CAP,
+    off:[['2026-12-25','2026-12-25',''],['2027-01-01','2027-01-01',''],['2027-02-04','2027-02-10','春假']],lessons,days:{}};
+}
+/* a term with no dates, for a learner whose class is not Thorne's: the lessons from `from` to `to`, each set opened by hand */
+function tmBlank(from,to){const lessons={};for(let l=from;l<=to;l++)lessons[l]={};return {v:1,name:'',start:'',end:'',final:'',lead:TM_LEAD,cap:TM_CAP,off:[],lessons,days:{}};}
+
+/* The schedule joined to the course: for each lesson its two sets with their words, in the book's order.
+   env = {words(l) → the lesson's words, dlg(id) → 1 or 2 as the book files the word (0 = it does not say), skip(w)}.
+   A lesson's split is the book's unless the learner moved it (`split`: the first so many words are 生詞一). */
+function tmModel(T,env){
+  const M={lessons:[],of:{}};
+  Object.keys(T.lessons||{}).map(Number).sort((a,b)=>a-b).forEach(l=>{
+    const L=T.lessons[l]||{}, all=env.words(l)||[], mapped=all.some(w=>env.dlg(w.id));
+    const cut=L.split!=null?L.split:mapped?null:Math.ceil(all.length/2);
+    const sets=[{k:1,l,ids:[],D:tmIsDay(L.d1)?L.d1:'',o:L.o1||''},{k:2,l,ids:[],D:tmIsDay(L.d2)?L.d2:'',o:L.o2||''}];
+    all.forEach((w,i)=>{if(env.skip(w))return;const k=cut!=null?(i<cut?1:2):(env.dlg(w.id)===2?2:1);M.of[w.id]={l,k,i:sets[k-1].ids.length};sets[k-1].ids.push(w.id);});
+    M.lessons.push({l,sets,test:tmIsDay(L.test)?L.test:'',wb:tmIsDay(L.wb)?L.wb:'',n:sets[0].ids.length+sets[1].ids.length,all:all.length,
+      cut:cut!=null?cut:all.filter(w=>env.dlg(w.id)!==2).length});
+  });
+  return M;
+}
+
+/* ---------- the ladder ---------- */
+/* What a started write card with no ladder state amounts to. Marked by hand and never written: ✓ Know is a claim the
+   next write checks in three days (rung 4), ★ Mastered in two weeks (rung 6). Graded by FSRS before v69: the rung
+   whose wait is nearest the interval it had reached, due no later than that rung would have set. */
+function tmDerive(c){
+  const last=tmDay(c.last||0);
+  if(c.known){const r=(c.mastAt||(c.S||0)>=60)?6:4;return {r,d:tmAdd(last,TM_LADDER[r-1]),l:'',g:0,n:0,f:''};}
+  const n=Math.max(1,Math.min(c.days||1,c.reps||1));
+  if(c.st!=='rev')return {r:1,d:last,l:last,g:1,n,f:n<=1?last:''};
+  const iv=Math.max(1,Math.round(((c.due||0)-(c.last||0))/86400000));
+  const r=iv<=1?Math.min(3,n):iv<=4?4:iv<=10?5:iv<=20?6:7, d0=tmAdd(last,TM_LADDER[r-1]), d1=tmDay(c.due||0);
+  return {r,d:d1<d0?d1:d0,l:last,g:3,n,f:n<=1?last:''};
+}
+/* a word's place on the ladder, or null when it has not been started */
+function tmSt(c){if(!c)return null;if(c.t)return c.t;if(c.st===undefined)return null;return tmDerive(c);}
+function tmOf(cards,wid){return tmSt(cards[wid+':prod']);}
+
+/* How many writes a day is already expected to hold: the words due that day, and what the schedule will add (a set's
+   new words and their next three days, the pass on the eve of a 聽寫 or a test). An estimate, used only to choose
+   between neighbouring days. */
+function tmLoad(T,M,cards,today){
+  const lead=T.lead||TM_LEAD, P=Math.max(1,lead-1), by={};
+  const add=(day,n)=>{by[day]=(by[day]||0)+n;};
+  M.lessons.forEach(Lm=>{
+    Lm.sets.forEach(s=>{
+      let un=0; s.ids.forEach(id=>{const t=tmOf(cards,id);if(!t)un++;else add(t.d,1);});
+      if(!s.D)return;
+      if(s.D<=today){                                       /* its 聽寫 is behind, its test ahead: what is unstarted comes day by day up to the eve */
+        if(!un||!(Lm.test&&Lm.test>today))return;
+        const days=Math.max(1,tmNum(Lm.test)-1-tmNum(today));
+        for(let j=1;j<days;j++)for(let k=0;k<4;k++)add(tmAdd(today,j+k),un/days);
+        return;
+      }
+      const eve=tmAdd(s.D,-1); add(eve,s.ids.length);
+      if(!un)return; const O=tmAdd(s.D,-lead);
+      for(let j=0;j<P;j++)for(let k=0;k<4;k++){const day=tmAdd(O,j+k);if(day>today&&day<eve)add(day,un/P);}
+    });
+    if(Lm.test&&Lm.test>today)add(tmAdd(Lm.test,-1),Lm.n);
+  });
+  return day=>by[day]||0;
+}
+/* The day a write on a rung of 7 days or more comes back. It is the rung's own day unless that day is already at the
+   ceiling; then the lightest day within two either side, never today, and never on or past a 聽寫, a test or the
+   final that the rung's own day came before. */
+function tmSpread(T,M,cards,wid,nominal,today){
+  const cap=T.cap||TM_CAP, load=tmLoad(T,M,cards,today);
+  if(load(nominal)<cap)return nominal;
+  const w=M.of[wid], Lm=w&&M.lessons.find(x=>x.l===w.l);
+  const stop=[w&&Lm.sets[w.k-1].D,Lm&&Lm.test,T.final].filter(e=>e&&e>nominal).sort()[0]||'';
+  let best=nominal, bl=load(nominal);
+  [1,-1,2,-2].forEach(k=>{const day=tmAdd(nominal,k);if(day<=today||(stop&&day>=stop))return;const n=load(day);if(n<bl-0.5){bl=n;best=day;}});
+  return best;
+}
+
+/* One write, graded: 3 wrote it (up a rung), 2 shaky (same rung, back tomorrow), 1 missed (the first rung, back
+   tomorrow, and once more at the end of this sitting). The repeat of a miss moves nothing: written right (3) it is
+   let go, anything else and it stays. A word met today for the first time (rung 0) lands on rung 1 whatever the grade.
+   Answers {repeat, first, miss4}. */
+function tmGrade(T,M,cards,wid,g,today,now){
+  const cid=wid+':prod', was=tmOf(cards,wid); let c=cards[cid];
+  if(!c||c.st===undefined)c=cards[cid]=Object.assign(c||{},{st:'rev',S:1,D:5,due:0,last:now,reps:0,lapses:0,days:0});
+  const t=c.t||(c.t=Object.assign({},was||{r:0,d:today,l:'',g:0,n:0,f:today}));
+  c.reps=(c.reps||0)+1; c.last=now;
+  if(t.a===today&&t.l===today){if(g===3)delete t.a;return {repeat:true};}
+  const first=t.r===0, tomorrow=tmAdd(today,1);        /* new = met today (or left half-met) and now written from memory; a word marked by hand and written for the first time is a write, not a new word */
+  if(t.l!==today){t.n=(t.n||0)+1;c.days=t.n;}
+  delete t.a;
+  if(t.r===0){t.r=1;t.d=tomorrow;if(g===1)t.a=today;}
+  else if(g===3){t.r=Math.min(TM_TOP,t.r+1);const d=tmAdd(today,TM_LADDER[t.r-1]);t.d=t.r>=5?tmSpread(T,M,cards,wid,d,today):d;}
+  else if(g===2){t.d=tomorrow;}
+  else {t.r=1;t.d=tomorrow;t.a=today;}
+  if(g===1)c.lapses=(c.lapses||0)+1;
+  t.g=g; t.l=today;
+  c.st='rev'; c.S=TM_LADDER[t.r-1]; c.due=tmMs(t.d); delete c.known; delete c.mastAt;
+  return {first,miss4:g===1&&c.lapses===4};
+}
+/* a new word, looked at and copied out: it waits at rung 0 for its first write from memory, at the end of the sitting */
+function tmLearn(cards,wid,today,now){
+  const cid=wid+':prod';
+  cards[cid]=Object.assign(cards[cid]||{},{st:'rev',S:1,D:5,due:tmMs(today),last:now,reps:0,lapses:0,days:0,t:{r:0,d:today,l:'',g:0,n:0,f:today}});
+}
+/* a new word written right before it was shown: it skips the three daily writes and comes back in three days */
+function tmCold(cards,wid,today,now){
+  const cid=wid+':prod', d=tmAdd(today,TM_LADDER[3]);
+  cards[cid]=Object.assign(cards[cid]||{},{st:'rev',S:TM_LADDER[3],D:5,due:tmMs(d),last:now,reps:1,lapses:0,days:1,t:{r:4,d,l:today,g:3,n:1,f:today}});
+}
+
+/* ---------- the day's set ---------- */
+/* a stable shuffle: the same order all day, a different one tomorrow */
+function tmHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+
+/* What is owed on `today`, from the schedule and the cards alone, so that leaving and coming back finds the same set.
+     due    words to write: on the ladder and due (once, however many days were skipped), or in the pass on the eve of
+            their 聽寫 or their lesson's test
+     pend   new words looked at today (or left half-met on an earlier day) and not yet written from memory
+     fresh  new words to meet today
+     again  words missed today that have not been written right since
+   A day holds at most `cap` writes. What does not fit rolls to tomorrow with nothing lost; it is chosen in this order:
+   聽寫 or test tomorrow; the first three rungs and the new words of a set with a date still ahead; then the rest; and
+   within each of those the lesson whose test is nearest, then the longest overdue. A write on a rung of 7 days or
+   more that is less than two days late gives way first. New words of sets whose dates are all behind (the backlog)
+   come last, and only as many as today and each of the next three days have room for, a third of it at a time. */
+function tmPlan(T,M,cards,hard,today){
+  const cap=T.cap||TM_CAP, lead=T.lead||TM_LEAD, P=Math.max(1,lead-1), N=tmNum(today), tomorrow=tmAdd(today,1);
+  const items=[], again=[], backlog=[]; let done=0, newDone=0, missed=0, bStarted=0, bDone=0;
+  const isHard=id=>!!(hard&&hard.indexOf(id)>=0);
+  M.lessons.forEach(Lm=>{
+    const testAhead=!!(Lm.test&&Lm.test>today), testIn=testAhead?tmNum(Lm.test)-N:1e9, testEve=Lm.test===tomorrow;
+    Lm.sets.forEach(s=>{
+      const dEve=s.D===tomorrow, un=[]; let started=0, startedToday=0;
+      const behind=!!s.D&&s.D<=today&&!testEve&&!testAhead;   /* nothing dated is ahead of this set any more */
+      s.ids.forEach((id,i)=>{
+        const t=tmOf(cards,id);
+        if(!t){un.push(id);return;}
+        started++; if(t.f===today){startedToday++;if(behind){bStarted++;if(t.l===today)bDone++;}}
+        const it={id,l:Lm.l,k:s.k,i,r:t.r,f:t.f||'',testIn};
+        if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
+        if(t.r===0){items.push(Object.assign(it,{kind:'pend',tier:2,over:0,slack:0,b:behind&&t.f===today?1:0}));return;}
+        const eve=dEve||(testEve&&!(t.g===3&&t.l&&tmNum(t.l)>=N-2));
+        if(!eve&&t.d>today)return;
+        const over=Math.max(0,N-tmNum(t.d));
+        items.push(Object.assign(it,{kind:'due',tier:eve?1:t.r<=3?2:3,over,slack:(!eve&&t.r>=5&&over<2)?1:0,eve:eve?1:0}));
+      });
+      if(!un.length)return;
+      const paced=from=>{const i=N-tmNum(from);return i<0?0:Math.max(0,Math.ceil(s.ids.length*Math.min(i+1,P)/P)-started);};
+      let want=0, tier=2;
+      if(s.D&&s.D>today){                                   /* its 聽寫 is ahead: half and half, then the eve */
+        const O0=tmAdd(s.D,-lead), O=s.o&&s.o<O0?s.o:O0;
+        if(dEve){want=un.length;tier=1;} else want=paced(O);
+      }else if(s.D){                                        /* its 聽寫 has passed: the set is simply open */
+        if(testEve){want=un.length;tier=1;}
+        else if(testAhead)want=Math.max(0,Math.ceil((un.length+startedToday)/Math.max(1,tmNum(Lm.test)-1-N))-startedToday);
+        else{un.forEach(id=>backlog.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier:4,testIn,over:0,slack:0,r:-1,f:'',hard:isHard(id)?1:0}));return;}
+      }else if(s.o)want=paced(s.o);                          /* no date at all: opened by hand, half and half */
+      un.slice(0,want).forEach(id=>items.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier,testIn,over:0,slack:0,r:-1,f:''}));
+    });
+  });
+  /* The backlog. A word started today is written today and on each of the next three days, so the room for it is the
+     least room of those four days: today's from the set itself, the others from what is already due then, what the
+     schedule will add, and what today's own writes bring back. A third of that room a day keeps the flow even. */
+  const load=tmLoad(T,M,cards,today), back=[0,0,0,0];
+  items.forEach(x=>{if(x.b)return;const r=x.r;if(r<=2)back[1]++;if(r<=1)back[2]++;if(r<=0||r===3)back[3]++;});
+  let spare=cap-(done+items.length-bStarted);
+  for(let j=1;j<=3;j++)spare=Math.min(spare,cap-(load(tmAdd(today,j))-(j===1?bDone:0)+back[j]));
+  const quota=Math.max(0,Math.floor(spare/3)-bStarted);
+  backlog.sort((a,b)=>b.hard-a.hard||a.l-b.l||a.k-b.k||a.i-b.i);
+  const order=(a,b)=>a.tier-b.tier||a.testIn-b.testIn||a.slack-b.slack||(a.kind==='new')-(b.kind==='new')||b.over-a.over||a.l-b.l||a.k-b.k||a.i-b.i;
+  const all=items.sort(order).concat(backlog.slice(0,quota)), room=Math.max(0,cap-done), served=all.slice(0,room);
+  const h=x=>tmHash(x.id+today), F=N-3;
+  const recent=x=>x.f&&x.f<today&&tmNum(x.f)>=F;
+  const due=served.filter(x=>x.kind==='due');
+  const plan={day:today,cap,
+    due:due.filter(recent).sort((a,b)=>(a.f<b.f?1:a.f>b.f?-1:0)||h(a)-h(b)).concat(due.filter(x=>!recent(x)).sort((a,b)=>a.tier-b.tier||h(a)-h(b))),
+    fresh:served.filter(x=>x.kind==='new').sort((a,b)=>a.tier-b.tier||a.testIn-b.testIn||(b.hard||0)-(a.hard||0)||a.l-b.l||a.k-b.k||a.i-b.i),
+    pend:served.filter(x=>x.kind==='pend').sort((a,b)=>a.l-b.l||a.k-b.k||a.i-b.i),
+    again:again.sort((a,b)=>h(a)-h(b)),
+    done,newDone,missed,rolled:all.length-served.length};
+  plan.left=plan.due.length+plan.fresh.length+plan.pend.length;      /* words still to finish today */
+  plan.total=done+plan.left;
+  plan.newTotal=newDone+plan.fresh.length+plan.pend.filter(x=>x.f===today).length;
+  return plan;
+}
+/* the next card of the sitting, in its fixed order: the words first written in the last three days (yesterday's
+   first), older words due, today's new words, then the first write from memory of each new word, then the misses again */
+function tmNext(plan){
+  if(plan.due.length)return {id:plan.due[0].id,kind:'due',eve:plan.due[0].eve,recent:!!(plan.due[0].f&&tmNum(plan.due[0].f)>=tmNum(plan.day)-3)};
+  if(plan.fresh.length)return {id:plan.fresh[0].id,kind:'new'};
+  if(plan.pend.length)return {id:plan.pend[0].id,kind:'pend'};
+  if(plan.again.length)return {id:plan.again[0].id,kind:'again'};
+  return null;
+}
+
+/* ---------- what is coming ---------- */
+/* every dated thing from `today` on, soonest first: {day, kind:'d1'|'d2'|'wb'|'test'|'final', l, ids} */
+function tmEvents(T,M,today){
+  const out=[];
+  M.lessons.forEach(Lm=>{
+    Lm.sets.forEach(s=>{if(s.D&&s.D>=today)out.push({day:s.D,kind:'d'+s.k,l:Lm.l,ids:s.ids,ord:s.k});});
+    if(Lm.wb&&Lm.wb>=today)out.push({day:Lm.wb,kind:'wb',l:Lm.l,ids:[],ord:3});
+    if(Lm.test&&Lm.test>=today)out.push({day:Lm.test,kind:'test',l:Lm.l,ids:Lm.sets[0].ids.concat(Lm.sets[1].ids),ord:4});
+  });
+  if(tmIsDay(T.final)&&T.final>=today)out.push({day:T.final,kind:'final',l:0,ids:M.lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),ord:5});
+  return out.sort((a,b)=>(a.day<b.day?-1:a.day>b.day?1:0)||a.l-b.l||a.ord-b.ord);
+}
+/* ready for a test: the last write was right, and it has been written on at least two different days */
+function tmReady(cards,ids){let n=0;ids.forEach(id=>{const t=tmOf(cards,id);if(t&&t.g===3&&t.n>=2)n++;});return n;}
+/* a lesson's words by where they stand: not started, on the first three rungs, beyond, and (of the started) last written wrong */
+function tmBar(cards,Lm){
+  const b={n:0,none:0,early:0,far:0,miss:0};
+  Lm.sets.forEach(s=>s.ids.forEach(id=>{b.n++;const t=tmOf(cards,id);if(!t)b.none++;else if(t.g===1)b.miss++;else if(t.r<=3)b.early++;else b.far++;}));
+  return b;
+}
+/* the lesson class is on: the last one whose first set has opened by the schedule (`lead` days before its 聽寫 1) */
+function tmLive(T,today){
+  const lead=T.lead||TM_LEAD; let live=0;
+  Object.keys(T.lessons||{}).map(Number).sort((a,b)=>a-b).forEach(l=>{const d=T.lessons[l].d1;if(tmIsDay(d)&&tmAdd(d,-lead)<=today)live=l;});
+  return live;
+}
+/* the next set that is not open yet and has words in the app: what "Open the next set now" opens */
+function tmNextSet(T,M,cards,today){
+  const lead=T.lead||TM_LEAD;
+  for(const Lm of M.lessons)for(const s of Lm.sets){
+    if(!s.ids.length||s.o)continue;
+    if(s.D?tmAdd(s.D,-lead)>today:true){if(s.ids.some(id=>!tmOf(cards,id)))return s;}
+  }
+  return null;
+}
+
+/* the last `n` days, oldest first: finished, part done, missed (a day after the term began here with nothing
+   written), or nothing to say (up to the day the term began here; today, until something is written) */
+function tmStrip(T,today,n){
+  const out=[];
+  for(let i=n-1;i>=0;i--){
+    const day=tmAdd(today,-i), rec=(T.days||{})[day];
+    out.push({day,rec,k:rec?(rec.fin?'fin':rec.done>0?'part':'miss'):(T.since&&day>T.since&&day<today?'miss':'none')});
+  }
+  return out;
+}
+/* days in a row whose set was finished, up to today (or yesterday, while today's is still open) */
+function tmStreak(T,today){
+  const fin=d=>!!((T.days||{})[d]&&T.days[d].fin); let n=0, d=fin(today)?today:tmAdd(today,-1);
+  while(fin(d)){n++;d=tmAdd(d,-1);}
+  return n;
+}
+
+/* ---------- a term played forward ---------- */
+/* Every day from `from` to `to` on a copy of the cards, by a learner who does each day's whole set and writes every
+   word right. `skip` names days on which nothing is done. Answers one row a day: {day, writes, fresh, rolled}. */
+function tmForecast(T,M,cards,hard,from,to,skip){
+  const C={}; for(const k in cards)if(/:prod$/.test(k)&&M.of[k.slice(0,-5)])C[k]=JSON.parse(JSON.stringify(cards[k]));
+  const rows=[];
+  for(let n=tmNum(from);n<=tmNum(to);n++){
+    const day=tmStr(n), now=tmMs(day)+12*3600000, p=tmPlan(T,M,C,hard,day);
+    const row={day,writes:p.total,fresh:p.newTotal,rolled:p.rolled,eve:p.due.filter(x=>x.eve).length};
+    if(!(skip&&skip.indexOf(day)>=0)){
+      p.due.forEach(x=>tmGrade(T,M,C,x.id,3,day,now));
+      p.fresh.forEach(x=>{tmLearn(C,x.id,day,now);tmGrade(T,M,C,x.id,3,day,now);});
+      p.pend.forEach(x=>tmGrade(T,M,C,x.id,3,day,now));
+    }else row.skipped=1;
+    rows.push(row);
+  }
+  return {rows,cards:C};
+}
+
+/* ============ THE DECK'S TERM ============ */
+/* S.term, made the first time it is wanted: a deck taken over from a device still on an older release has none.
+   Decks from before the clean first run are Thorne's and get his teacher's schedule; a deck made by the welcome sheet
+   gets its own book from the lesson it started on, with no dates. */
+function tmGet(){
+  if(!S.term||!S.term.lessons){
+    if(S.settings.born){const ln=shLesson();S.term=tmBlank(ln,bookRange(bookOf(ln))[1]);}
+    else{const b=BOOKS.find(x=>x.n===3);S.term=b?tmWinter(b.first):tmBlank(1,0);}
+  }
+  if(!S.term.days)S.term.days={};
+  if(!S.term.since)S.term.since=tmToday();      /* the day the term began on this deck: days before it are not "missed" */
+  return S.term;
+}
+function tmEnv(){return {words:l=>LESSON_WORDS[l]||[],dlg:dlgOf,skip:w=>!S.settings.includeNames&&isName(w)};}
+function tmM(){return tmModel(tmGet(),tmEnv());}
+function tmToday(){return tmDay(Date.now());}
+/* is this word the term's? */
+function tmHas(wid){const w=byId[wid];return !!(w&&tmGet().lessons[w.l]);}
+function tmWordSt(wid){return tmOf(S.cards,wid);}
+/* today's set; kept until the deck changes (QV) or the day turns */
+let TM_KEPT=null;
+function tmNow(){
+  const day=tmToday();
+  if(TM_KEPT&&TM_KEPT.v===QV&&TM_KEPT.day===day)return TM_KEPT.p;
+  const p=tmPlan(tmGet(),tmM(),S.cards,S.hard,day); TM_KEPT={v:QV,day,p}; return p;
+}
+/* words still to finish today, the misses to write again among them */
+function tmLeft(){const p=tmNow();return p.left+p.again.length;}
+function tmTomorrow(){return tmPlan(tmGet(),tmM(),S.cards,S.hard,tmAdd(tmToday(),1));}
+
+/* the day's line in the term's own record, beside S.log: how much was owed, done, new, missed and rolled */
+function tmRecord(){
+  const T=tmGet(), p=tmNow();
+  T.days[p.day]={due:p.total,done:p.done,new:p.newDone,miss:p.missed,rolled:p.rolled,fin:p.left+p.again.length===0?1:0};
+  const keep=tmAdd(p.day,-200); for(const k in T.days)if(k<keep)delete T.days[k];
+}
+/* The plan changed without a word being written (a set opened by hand, a date moved): today's line, if the day has
+   one, is brought up to date, so that a day shown as finished is not left finished with words newly owed. */
+function tmDayRefresh(){const T=tmGet();if(T.days&&T.days[tmToday()])tmRecord();}
+/* every graded card still counts in S.log, which the heatmap and the nightly Notion job read */
+function tmCount(isNew){const k=dkey(new Date());S.log[k]=S.log[k]||{rev:0,new:0};S.log[k][isNew?'new':'rev']++;}
+
+/* the three things a sitting does to a word; each ends in one save */
+function tmDoGrade(wid,g){
+  const T=tmGet(), r=tmGrade(T,tmM(),S.cards,wid,g,tmToday(),Date.now());
+  tmCount(!!r.first);
+  if(r.miss4){addHard(wid);toast('4th miss on '+esc(byId[wid].t)+' — on the hard list and tonight’s paper');}
+  QV++; tmRecord(); save(); return r;
+}
+function tmDoLearn(wid){tmLearn(S.cards,wid,tmToday(),Date.now());QV++;tmRecord();save();}
+function tmDoCold(wid){tmCold(S.cards,wid,tmToday(),Date.now());tmCount(true);QV++;tmRecord();save();}
+
+/* The 聽寫 drill: a term word written right there counts as today's write when today's set was asking for it (a word
+   due, a new word's first write from memory, a miss owed again). A word that was not due is left where it is. */
+function tmDrillWrote(wid){
+  if(!tmHas(wid))return; const p=tmNow(), has=l=>l.some(x=>x.id===wid);
+  if(has(p.due)||has(p.pend)||has(p.again)){tmDoGrade(wid,3);badge();}
+}
+
+/* open a set today, ahead of the schedule */
+function tmOpen(l,k){const T=tmGet(),L=T.lessons[l];if(!L)return;L['o'+k]=tmToday();save();tmDayRefresh();}
+function tmOpenNext(){
+  const T=tmGet(), s=tmNextSet(T,tmM(),S.cards,tmToday()); if(!s)return;
+  tmOpen(s.l,s.k); badge(); if(view==='home')renderHome();
+  toast(esc(lnLabel(s.l))+' · 生詞'+(s.k===1?'一':'二')+' is open',{action:'Undo',onAction:()=>{delete tmGet().lessons[s.l]['o'+s.k];save();tmDayRefresh();badge();if(view==='home')renderHome();}});
+}
+
+/* The live lesson follows the schedule: when the schedule moves on to a lesson, so does `curLesson`. A lesson chosen
+   by hand in "Where you are" holds until the schedule next moves. Stored quietly: it is not work the learner did. */
+function tmFollow(){
+  const T=tmGet(), live=tmLive(T,tmToday()); if(!live||T.live===live)return false;
+  T.live=live; S.settings.curLesson=Math.min(MAX_LN,live); try{drillLesson=S.settings.curLesson;}catch(e){}
+  return true;
+}
+
+/* the day has turned while the app was open (04:00), or it has come back to the front: the live lesson and the
+   screen catch up */
+let TM_SEEN='';
+function tmDayTurn(){
+  const day=tmToday(); if(TM_SEEN===day)return; const first=!TM_SEEN; TM_SEEN=day; if(first)return;
+  try{if(tmFollow())saveLocal();}catch(e){}
+  badge(); if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitNext();
+}
+
+/* a term word marked ✓ or ★ by hand (the Library, triage): its write card is given the rung the mark amounts to at once */
+function tmMark(wid){if(!tmHas(wid))return;const c=S.cards[wid+':prod'];if(!c||c.st===undefined)return;c.t=tmDerive(c);c.due=tmMs(c.t.d);}
+
+/* ---------- the move to the ladder (v69) ---------- */
+/* Once per deck, behind `_v69` in js/boot.js: the term is seeded and every term word whose write card was already
+   started gets the rung its history amounts to, written down so that it no longer depends on how tmDerive reads it.
+   Nothing else is touched: no card of another book, no read card, no id. Answers the words it moved. */
+function tmMigrate(){
+  const M=tmM(), moved=[];
+  M.lessons.forEach(Lm=>Lm.sets.forEach(s=>s.ids.forEach(id=>{
+    const c=S.cards[id+':prod']; if(!c||c.st===undefined||c.t)return;
+    c.t=tmDerive(c); c.due=tmMs(c.t.d); moved.push(id);
+  })));
+  tmFollow();
+  return moved;
+}
+if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

@@ -10,7 +10,10 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 What it is, the rules it runs by, the audit of his deck and the tables he reads before a push are in [term-system.md](term-system.md). This is what is open on it.
 
-- **v69, the term system**: built on 10 December, with the crash-course repairs of 25 November in it (they were committed as v69 then and never pushed). Ready to push when the checker has passed it and Thorne has read the before-and-after table.
+- **v69, the term system**: built and committed locally on 10 December, with the crash-course repairs of 25 November in it (they were committed as v69 then and never pushed). It waits for Thorne's yes, which he gives after reading the before-and-after table ([term-system.md](term-system.md#before-and-after-every-book-3-word)); where the checker stands is in [handoff.md](handoff.md).
+- **After the push**: each of his three devices is opened once, online, before he studies on any of them ([handoff.md](handoff.md)). Still to be seen on a real iPhone and iPad: the sitting by touch, the Term schedule's date fields, Today on the iPad on its side.
+- **`zika_pre_v69`**, the copy of the deck taken before the move to the ladder, stays in each browser's storage (about 300 KB). Remove it in a release after he has used v69 for a few weeks.
+- **A term lesson's read cards** keep their state and are never served. If he wants reading practice of Book 3 words back, that is a decision about what a second job per word costs him in time, not a bug.
 - **Book 3 Lessons 5 to 12 are not in the app.** The schedule has their dates; their bars on Today say "not in the app yet". Lesson 5's first set opens on 26 December. Thorne downloads volumes `MBLCECC009` and `MBLCECC010` in the DangDai app, then the importer runs ([content.md](content.md)); the term system needs nothing changed, a lesson's words appear in its sets the moment they are in `data/words.js`.
 - **The final exam** has no date on the 進度表. The field is in Settings → Term schedule, empty.
 - **A review sweep over the whole term**, for the weeks before the last tests: a later release. Until then the ladder's 28-day rung is what brings Lesson 1 back in February.
@@ -19,6 +22,20 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - **The no-class days** are shown under the schedule and cannot be edited there yet; nothing depends on them, since the ladder runs through holidays.
 - **A learner who is not Thorne** gets a term for their own book with no dates, and opens each set by hand. That is all the thought other learners have had in this release ([decisions.md](decisions.md)).
 - **The old-book wall.** About 670 cards from Books 1 and 2 that he parked as mastered on 15 and 18 November come due between 9 and 20 February, and about 150 more between 1 and 9 March. They are outside the day's set and wait in Review ("older books") and Catch-up. What to do with them is his call; a sweep that samples them is one answer.
+
+**Seen by the checker on v69 and left open** (none of it new in v69 unless said):
+
+- A crash-course mark on a term word rewrites its rung, and a word written today can leave today's "done" that way. Decide after a week of use whether the crash course should skip term words.
+- **Study lesson** and » in the Library add words of the older books that nothing serves (the maintenance allowance is 0, as in v68). Either serve them or remove the buttons.
+- Catch-up: a row "0 due, 12 new" whose **Review 12** answers "Nothing due".
+- Restart (crash course) and Know it all use the browser's confirm box; they should use the app's own sheet.
+- Every load asks for `assets/audio-me-index.json` and gets a 404 until that pack is built.
+- Opening the next lesson's set by hand does not move where-you-are, with dates or without.
+- The Library's **+** on a term word not yet started makes two empty cards (the row reads "not started" beside "Learning"); take + and − off term rows.
+- The dictionary entry of a term word still shows FSRS's "memory right now" line.
+- In the older books' review, **← back** restores the cards and the log exactly but not the "N left" count (the same in v68).
+- The tab keys do nothing while a drill round is open.
+- Not tested by anyone: the native date picker, real Safari, iPhone and iPad, touch, and everything that needs days to pass on a real device (the Yesterday line, the eve passes, the fourth miss, a real roll-over at the ceiling).
 
 ## The crash course (v68) and what was left open on it
 

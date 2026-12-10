@@ -32,7 +32,7 @@ function renderCatch(){
   ${pl.length?`<div class="card"><div class="row spread"><div class="lab" style="margin-bottom:0">Tonight’s paper · catch-up words</div><button class="btn sm ghost" onclick="printPaperSheet()">Print 田字格</button></div>
     <div class="paper-chips" style="margin-top:12px">${pl.map(it=>`<div class="pchip"><span class="tag2">${it.tag} ×${it.reps}</span><span class="c zh">${esc(it.w.t.split('（')[0])}</span><span class="p">${esc(it.w.p)}</span></div>`).join('')}</div></div>`:''}
   <div class="card"><div class="lab">How this lane works</div>
-    <div class="small muted">Every word the crash course did not mark ★ lives here, plus the hard list. ${S.settings.newCatchPerDay} new ones enter each day on the day 1 ×20 → day 2 ×5 → day 3 ×1 paper taper, then FSRS spaces them out. Every grade button shows the return date; the Library row for any word says when it is back. Change the intake in Settings → Card strategy.</div></div>`;
+    <div class="small muted">Every word the crash course did not mark ★ lives here, plus the hard list. ${S.settings.newCatchPerDay} new ones enter each day on the day 1 ×20 → day 2 ×5 → day 3 ×1 paper taper, then FSRS spaces them out. Every grade button shows the return date; the Library row for any word says when it is back. Change the intake in Settings → Older books &amp; grammar. This term’s words are not here: they are today’s set.</div></div>`;
   countUp(el); ringArm(el);
   renderCatchOwned();
 }

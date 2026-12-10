@@ -24,7 +24,7 @@ function bootLoad(){
    history: Book 2 Lesson 11, his exam, his name. Now it starts clean at Book 1 Lesson 1 with every migration marked
    as done, and bootStart opens the welcome sheet. `born` marks a deck made this way; it travels with the deck, so
    what is personal to the first learner (his name as the default, the links to his notes) is tied to decks without it. */
-const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38'];
+const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69'];
 function bootFresh(){
   const s=S.settings;
   BOOT_FLAGS.forEach(f=>{s[f]=1;});
@@ -72,6 +72,19 @@ function bootMigrate(){
   if(!S.settings._v30){S.settings._v30=1;if(!S.settings.newCatchPerDay)S.settings.newCatchPerDay=5;if(S.settings.newPerDay===9)S.settings.newPerDay=8;try{save();}catch(e){}}
   if(!S.settings._v31){S.settings._v31=1;S.settings.newCatchPerDay=Math.max(S.settings.newCatchPerDay??0,12);if((S.settings.maxRev||0)<300)S.settings.maxRev=300;try{save();}catch(e){}}
   normalizeState();
+  /* v69, the term system: the schedule is seeded and every started write card of a term word is given its rung on
+     the ladder (tmMigrate, js/term.js). Before anything is changed the whole deck is copied, as it stands, to its own
+     key on this device, and the Brain's time-lapse takes its picture. No card of another book is touched. Stored
+     here and not pushed: this is not work the learner did (a deck taken from an older device is read the same way
+     without the flag, by tmDerive). */
+  if(!S.settings._v69){
+    try{if(store.getItem('zika_pre_v69')===null)store.setItem('zika_pre_v69',JSON.stringify(S));}catch(e){}   /* the first copy is the one that is kept */
+    try{takeSnapshot(true);}catch(e){}
+    S.settings._v69=1;
+    try{tmMigrate();}catch(e){console.error(e);}
+    saveLocal();
+  }
+  try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
   /* ---------- who and where: name, book and lesson ---------- */
   /* Decks that existed before names were a setting belong to Thorne. Runs on every start (not behind a flag),
      so a deck adopted from a device that has not updated yet is named too. */
@@ -141,6 +154,16 @@ function bootListen(){
     if(e.code==='Space'&&!revealed){e.preventDefault();reveal();}
     else if(revealed&&['1','2','3','4'].includes(e.key)){grade(parseInt(e.key));}
   });
+  /* the day's sitting: space shows the answer, 1 missed, 2 shaky, 3 wrote it, u takes the last answer back */
+  document.addEventListener('keydown',e=>{
+    if(view!=='rev'||!TS.on||TC.host)return; if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+    const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+    const sheet=document.getElementById('shSheet');if(sheet&&sheet.style.display==='flex')return;
+    if(e.key==='u'){e.preventDefault();tmSitUndo();return;}
+    if(!TS.cur)return;
+    if(e.code==='Space'&&!TS.revealed){e.preventDefault();tmSitReveal();}
+    else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}
+  });
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown',e=>{
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
@@ -207,14 +230,15 @@ function bootListen(){
   /* ---- 2. swipe grading (touch only) ---- */
   (function(){
     let sx=0,sy=0,t0=0,active=false;
-    document.addEventListener('touchstart',e=>{if(view!=='rev'||!cur||e.touches.length!==1)return;const st=e.target.closest('#vRev .stage');if(!st||e.target.closest('.wqbox,button,a,input'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();active=true;},{passive:true});
+    document.addEventListener('touchstart',e=>{if(view!=='rev'||!(cur||(TS.on&&TS.cur))||e.touches.length!==1)return;const st=e.target.closest('#vRev .stage');if(!st||e.target.closest('.wqbox,button,a,input'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();active=true;},{passive:true});
     document.addEventListener('touchend',e=>{if(!active)return;active=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-t0;
-      if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<400){if(!revealed){reveal();}return;}
-      if(!revealed||Math.abs(dx)<70||Math.abs(dy)>60||dt>900)return;
-      if(dx<0)grade(1); else grade(3);},{passive:true});
+      const sit=TS.on&&!!TS.cur, shown=sit?TS.revealed:revealed;      /* the day's sitting, or the FSRS review */
+      if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<400){if(!shown){sit?tmSitReveal():reveal();}return;}
+      if(!shown||Math.abs(dx)<70||Math.abs(dy)>60||dt>900)return;
+      if(sit)tmSitKey(dx<0?1:3); else if(dx<0)grade(1); else grade(3);},{passive:true});
   })();
   document.addEventListener('keydown',e=>{if(view!=='rev'||!cur||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='u'){e.preventDefault();doUndo();}});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkForUpdate();tmDayTurn();}});
   /* pull down to refresh inside the Home Screen app, which has no reload button of its own */
   (function(){
     if(!isStandalone())return;
@@ -276,7 +300,6 @@ function bootStart(){
     if(bkStale()){const b=document.getElementById('bkBanner');if(b){b.style.display='block';}}
   })();
   takeSnapshot(true);
-  (()=>{const h=new Date().getHours();const g=h<5?'夜深了，加油':h<11?'早安':h<14?'午安':h<18?'下午好':'晚上好';const el=document.getElementById('greet');if(el)el.textContent=g+'，Thorne';})();
   swStart();
   /* periodic safety net: anything still dirty goes up every 30 s */
   setInterval(()=>{if(SYNC.dirty&&SYNC.fb&&SYNC.code&&!SYNC.pushing)fbSchedulePush();},30000);
@@ -305,6 +328,7 @@ function bootStart(){
   /* the dictionary: on the device before it is wanted offline (js/dict.js) */
   setTimeout(dcWarm,9000);
   try{store.removeItem('zika_moe_v1');}catch(e){}   /* what the 萌典 button fetched, kept until v64; the dictionary entry replaced it */
+  tmDayTurn();   /* notes which day the app started on */
   /* drills open on the live lesson */
   drillLesson=S.settings.curLesson||drillLesson;
   try{tabsSync();tabIntoView();if(view==='set')renderSet();}catch(e){}

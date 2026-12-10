@@ -156,7 +156,8 @@ function dcStanding(M){
   if(M.cws.length){
     const w=M.cws.find(x=>tracked(x.id))||M.cws[0];
     stage=wordStage(w.id); due=wordDueNow(w.id); mem=wordMem(w.id); mast=wordMastAt(w.id); simp=w.s||'';
-    cards=MODES.filter(m=>S.settings.modes[m]).map(m=>{
+    if(tmHas(w.id))cards='<span>Write <b>'+tmWordLine(w.id)+'</b></span>';       /* a term word has one job, and stands on the ladder */
+    else cards=MODES.filter(m=>S.settings.modes[m]).map(m=>{
       const c=S.cards[cardId(w.id,m)], nm=m==='rec'?'Recognize':'Recall';
       if(!c)return '';
       return '<span>'+nm+' <b>'+(c.st===undefined?'queued':(c.S<1?'<1':Math.round(c.S))+'d hold')+'</b>'+(c.st===undefined?'':' · '+fmtDueIn(c))+'</span>';

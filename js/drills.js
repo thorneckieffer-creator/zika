@@ -2,12 +2,16 @@
    and the drills that live here: recognition, tones, dictation, sentences, speaking and recording, 口試, which-one,
    the reading sprint and sentence dictation. */
 
-/* penalise a miss without inflating schedules on a hit */
+/* A miss in a drill. A term word missed in the 聽寫 drill drops on the ladder as it would in the sitting (its fourth
+   miss puts it on the hard list). Anything else goes on the hard list, and a word of the older books has its FSRS
+   card marked missed. A hit never moves a schedule forward; the one thing it can do is count as today's write of
+   a term word (drillAnswer). */
 function drillMiss(wid,mode){
+  if(mode==='prod'&&tmHas(wid)&&tmWordSt(wid)){tmDoGrade(wid,1);badge();return;}
   addHard(wid);
   const m = mode==='prod' ? 'prod' : 'rec';
   const c = S.cards[cardId(wid,m)];
-  if(c && c.st!==undefined) rate(cardId(wid,m),1);
+  if(c && c.st!==undefined && !tmHas(wid)) rate(cardId(wid,m),1);
   save();
 }
 
@@ -105,6 +109,7 @@ function drillAnswer(ok){
   try{const q=dq&&dq.qs[dq.i];if(q&&!ok&&!q._requeued&&q.w){const c=Object.assign({},q,{_requeued:true,_played:0});dq.qs.push(c);}}catch(e){}
   const q=dq.qs[dq.i];
   if(ok)dq.ok++;
+  if(ok&&q.mode==='dict'&&q.w)tmDrillWrote(q.w.id);
   if(!ok&&q.w)drillMiss(q.w.id,q.mode==='dict'?'prod':'rec');
   dq.state='done';renderDrill();
 }
@@ -219,7 +224,7 @@ function drillRenderBase(){
     el.innerHTML=scopeBar+`
     <div class="card"><div class="lab">Pick a drill</div>
       <div class="dgrid">${DMODES.map(m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`).join('')}</div>
-      <div class="small muted" style="margin-top:14px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points available. Misses pull the card back in your review queue; correct answers never inflate your schedule.</div>
+      <div class="small muted" style="margin-top:14px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points available. A miss pulls the card back. A right answer never moves a schedule forward; in 聽寫 Dictation it counts as today’s write of a word today’s set was asking for.</div>
     </div>
     <div class="card"><div class="lab">口試 · Exam simulator</div>
       <div class="small muted" style="margin-bottom:10px">Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</div>

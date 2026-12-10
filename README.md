@@ -10,9 +10,10 @@ It is a single-page progressive web app with no build step and no server of its 
 
 | Area | What you get |
 |---|---|
-| **Scheduling** | FSRS-5. Two cards per word (recognise, and recall/write) plus grammar cloze cards, with a daily intake per lane. |
+| **The term** | A class schedule in the deck: for each lesson, a 聽寫 date for each of its two word sets, a workbook date and a lesson test. A set opens three days before its 聽寫, every word of it is written once the day before, and every word of the lesson once the day before its test. Today shows what is coming, the day's set and one button. |
+| **Scheduling** | The term's words climb a writing ladder: write the word from its meaning and pinyin, and it comes back in 1, 1, 1, 3, 7, 14 and 28 days; a miss sends it to the first rung. A day holds at most 100 writes and skipped days never stack. The older books and the grammar cloze cards run on FSRS-5. |
 | **My words** | A personal deck for vocabulary met outside class: add one word or paste a list, pinyin and meaning fill themselves in from a bundled dictionary (Taiwan readings, works offline), and it is scheduled like the course but kept apart from it. Words are sorted into topics (food, getting around, work, your own), and a topic can be browsed or studied on its own. |
-| **Three lanes** | *This week* (the live lesson), *Catch-up* (words the writing test flagged, plus the hard list) and *Maintenance* (everything else). |
+| **Older books** | Outside the day's set: *Catch-up* (words the writing test flagged, plus the hard list) and *Maintenance* (everything else), reviewed when there is time. |
 | **Writing** | Paper-first. The writing test shows English and pinyin, you write the character on paper, then grade yourself. Missed words go to a printable 田字格 sheet that tapers ×20 → ×5 → ×1. |
 | **Crash course (寫字測驗)** | Every word of a range of lessons, English and pinyin first, written on paper and then sorted into six piles from "don’t know it" to "wrote it". Every pile but the last feeds the Catch-up tab. |
 | **Drills** | 認字 recognition, 聲調 tones, 聽寫 dictation, sentence dictation, "Which one?" confusables, reading sprint, sentence building, speaking. |

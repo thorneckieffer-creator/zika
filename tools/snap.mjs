@@ -3,7 +3,7 @@
 
    It opens the app in headless Chrome with a fixed clock, a seeded Math.random and no network beyond
    this machine, walks through a script of screens and actions (tools/snap/scenarios.mjs) at phone and
-   tablet size, and records for every step: the page's HTML, the saved state, and a screenshot.
+   tablet size (and, for the term, the tablet held upright), and records for every step: the page's HTML, the saved state, and a screenshot.
    Two recordings of the same scenarios are then compared. A change that is meant to leave the app
    behaving exactly as before (folding layers, moving code between files) must compare as identical.
 
@@ -29,7 +29,8 @@ const root = join(here, '..');
 const argv = process.argv.slice(2), cmd = argv[0];
 const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 ? dflt : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 
-const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false } };
+/* phone, the iPad on its side, and (only where a scenario asks for it) the iPad upright */
+const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false }, upright: { width: 820, height: 1180, mobile: true } };
 /* The moment every scenario starts at: a Friday morning in Taipei. */
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 
@@ -218,7 +219,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const srv = await serve(dir), br = await chrome(), origin = `http://127.0.0.1:${srv.port}`;
   const sizes = Object.keys(SIZES).filter(k => !size || size === k);
-  const work = []; for (const sc of scenarios) { if (only ? !sc.name.includes(only) : sc.name.startsWith('__')) continue; for (const sz of sizes) if (!sc.sizes || sc.sizes.includes(sz)) work.push([sc, sz]); }
+  const work = []; for (const sc of scenarios) { if (only ? !sc.name.includes(only) : sc.name.startsWith('__')) continue; for (const sz of sizes) if ((sc.sizes || ['phone', 'tablet']).includes(sz)) work.push([sc, sz]); }
   let steps = 0; const t0 = Date.now(), seen = new Map();   /* seen: function name -> was it ever called */
 
   async function one(sc, sz) {

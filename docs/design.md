@@ -21,7 +21,7 @@ v48 tried putting the rest of the old look back as well (the paper grain, 明體
 
 - **Top bar** (`.mast`): the mark and name on the left; sync status, refresh, day/night and (on wide screens) Settings on the right. It stays in view.
 - **Navigation**: phones have a bottom bar of four labelled icons — Today, Review, Drill, More — and More opens the rest as a sheet. Tablets and desktop have a text row under the top bar. A new destination gets an entry in `TAB_ICON`.
-- **Today**: greeting and date → course chip (opens *Where you are*) → the hero with the one button → the crash course line → two decks (the course lesson, My words) → the three lanes → a fold holding plan, queue and statistics.
+- **Today** (rebuilt in v69): greeting and date → course chip (opens *Where you are*) → what is coming (the next three dated things) → today's set with the one filled button → yesterday, only when it was left unfinished → the last fourteen days → the term, a bar per lesson → one fold holding the paper list, the older books, the crash course while it is unsorted, My words and the statistics. Nothing else has a filled button.
 - **Sheets**: `shHost()` gives the modal host; build the card with `.sheet-h`, `.frow`, `.myin`, `.seg`. Do not use browser `alert` / `confirm`; use a sheet, or act and offer Undo in a toast.
 
 ## Tokens

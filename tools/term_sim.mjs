@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+/* The term system's rules, run outside the app: js/term.js is loaded as it is (its first half touches neither the
+   page nor the deck) with the course from data/.
+
+     node tools/term_sim.mjs selftest                    the rules, tried on small made-up terms (the release check runs this)
+     node tools/term_sim.mjs audit   --deck FILE         what a deck holds, for docs/term-system.md (read-only)
+     node tools/term_sim.mjs migrate --deck FILE         every term word before and after the move to the ladder
+     node tools/term_sim.mjs forecast --deck FILE [--from DAY] [--to DAY] [--assume N]
+                                                         writes and new words per day, by a learner who does every day's set;
+                                                         --assume N gives each lesson the app does not hold yet N made-up words
+
+   A deck is a backup file (zika-progress.json) or an export. Nothing here writes to a deck, a device or the room. */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2), cmd = argv[0];
+const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 ? dflt : argv[i + 1]; };
+
+/* the course, and the app's own term rules */
+export function load() {
+  const ctx = vm.createContext({ console });
+  for (const f of ['course', 'words']) vm.runInContext(readFileSync(join(root, 'data', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
+  vm.runInContext(readFileSync(join(root, 'js/term.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+  const { WORDS, BOOKS, DLGMAP } = ctx, LW = {}, DLG = {};
+  for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
+  for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
+  const isName = w => /^a (woman|man) from/.test(w.m) || /name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);   /* as js/core.js has it */
+  const env = names => ({ words: l => LW[l] || [], dlg: id => DLG[id] || 0, skip: w => !names && isName(w) });
+  const byId = {}; WORDS.forEach(w => byId[w.id] = w);
+  return { tm: ctx, WORDS, BOOKS, LW, env, byId, isName };
+}
+const lnLabel = (BOOKS, ln) => { const b = BOOKS.find(b => ln >= b.first && ln < b.first + b.count) || BOOKS[BOOKS.length - 1]; return 'B' + b.n + ' L' + (ln - b.first + 1); };
+const readDeck = () => { const f = opt('deck'); if (!f) { console.error('--deck FILE is needed'); process.exit(2); } return JSON.parse(readFileSync(f, 'utf8')); };
+const wd = day => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(day + 'T12:00:00Z').getUTCDay()];
+
+if (cmd === 'selftest') { const bad = selftest(); if (bad.length) { console.error('term self-test FAILED\n  ' + bad.join('\n  ')); process.exit(1); } console.log('term self-test: ok'); }
+else if (cmd === 'forecast') forecast();
+else if (cmd === 'migrate') migrate();
+else if (cmd === 'audit') audit();
+else if (import.meta.url === 'file://' + process.argv[1]) { console.error('usage: node tools/term_sim.mjs selftest | audit | migrate | forecast  (see the top of the file)'); process.exit(2); }
+
+/* the term a deck has, or the one the app would seed it with */
+function termOf(A, S) { const b3 = A.BOOKS.find(b => b.n === 3); return S.term && S.term.lessons ? S.term : A.tm.tmWinter(b3.first); }
+
+function forecast() {
+  const A = load(), { tm } = A, S = readDeck(), T = JSON.parse(JSON.stringify(termOf(A, S)));
+  const assume = +opt('assume', 0), env = A.env(!!(S.settings || {}).includeNames);
+  if (assume) { const words = env.words; env.words = l => (words(l).length || !T.lessons[l]) ? words(l) : Array.from({ length: assume }, (_, i) => ({ id: 'x' + l + '-' + i, l, t: '?', m: '' })); }
+  const M = tm.tmModel(T, env), from = opt('from', tm.tmDay(Date.parse(S._savedAt || new Date().toISOString()))), to = opt('to', T.end || tm.tmAdd(from, 80));
+  /* the move to the ladder first, as the app does it on its first start */
+  const cards = JSON.parse(JSON.stringify(S.cards || {}));
+  const { rows } = tm.tmForecast(T, M, cards, S.hard || [], from, to, (opt('skip', '') || '').split(',').filter(Boolean));
+  const ev = {}; tm.tmEvents(T, M, from).forEach(e => { (ev[e.day] = ev[e.day] || []).push((e.kind === 'd1' ? '聽寫 1' : e.kind === 'd2' ? '聽寫 2' : e.kind === 'wb' ? 'workbook' : e.kind === 'test' ? 'test' : 'final') + (e.l ? ' L' + lnLabel(A.BOOKS, e.l).split(' L')[1] : '')); });
+  if (opt('md')) { console.log('| Day | Writes | of them new | Rolled on | That day in class |\n|---|---|---|---|---|'); for (const r of rows) console.log(`| ${wd(r.day)} ${r.day.slice(5)} | ${r.writes} | ${r.fresh || ''} | ${r.rolled || ''} | ${(ev[r.day] || []).join(', ')} |`); }
+  else for (const r of rows) console.log(`${wd(r.day)} ${r.day}  writes ${String(r.writes).padStart(3)}  new ${String(r.fresh).padStart(2)}  rolled ${String(r.rolled).padStart(3)}  ${(ev[r.day] || []).join(', ')}`);
+  const w = rows.map(r => r.writes), over = rows.filter(r => r.rolled).length;
+  console.log(`\n${rows.length} days · ${w.reduce((a, b) => a + b, 0)} writes · most in a day ${Math.max(...w)} · days at 90 or more: ${w.filter(x => x >= 90).length} · days with something rolled: ${over} · median ${w.slice().sort((a, b) => a - b)[w.length >> 1]}`);
+}
+
+function migrate() {
+  const A = load(), { tm } = A, S = readDeck(), T = termOf(A, S), M = tm.tmModel(T, A.env(!!(S.settings || {}).includeNames));
+  const day = t => t ? tm.tmDay(t) : '', today = opt('from', tm.tmDay(Date.parse(S._savedAt)));
+  const out = [];
+  M.lessons.forEach(Lm => Lm.sets.forEach(s => s.ids.forEach(id => {
+    const w = A.byId[id], c = (S.cards || {})[id + ':prod'], r = (S.cards || {})[id + ':rec'], t = tm.tmSt(c);
+    const before = !c ? 'not in the deck' : c.st === undefined ? 'queued, not started' : (c.known ? (c.mastAt || c.S >= 60 ? '★ mastered' : '✓ know') + ', marked ' + day(c.last) : `FSRS ${c.st}, ${c.reps} reviews, last ${day(c.last)}`) + ', due ' + day(c.due);
+    const after = !t ? 'not started' : `rung ${t.r} (${tm.TM_LADDER[Math.max(0, t.r - 1)]} d), due ${t.d}${t.d <= today ? ' · due at once' : ''}`;
+    out.push({ l: Lm.l, k: s.k, id, t: w.t, before, after, started: !!t, hard: (S.hard || []).includes(id), read: !r ? '' : r.st === undefined ? 'queued' : 'kept' });
+  })));
+  if (opt('md')) {
+    for (const Lm of M.lessons) { const rows = out.filter(o => o.l === Lm.l); if (!rows.length) continue;
+      const st = rows.filter(o => o.started);
+      console.log(`\n**${lnLabel(A.BOOKS, Lm.l).replace('B', 'Book ').replace(' L', ' Lesson ')}**: ${rows.length} words, ${st.length} started, ${rows.length - st.length} not started.\n`);
+      if (st.length) { console.log('| Word | Set | Before | After |\n|---|---|---|---|'); st.forEach(o => console.log(`| ${o.t} | ${o.k} | ${o.before} | ${o.after} |`)); console.log(''); }
+      const un = rows.filter(o => !o.started); if (un.length) console.log(`Not started, before and after (${un.length}): ` + [1, 2].map(k => `生詞${k === 1 ? '一' : '二'} ` + (un.filter(o => o.k === k).map(o => o.t + (o.hard ? '!' : '')).join(' ') || '—')).join(' · ')); }
+  } else out.forEach(o => console.log([lnLabel(A.BOOKS, o.l), o.k, o.id, o.t, o.before, '→', o.after].join('\t')));
+}
+
+function audit() {
+  const A = load(), { tm } = A, S = readDeck(), now = Date.parse(S._savedAt), day = t => tm.tmDay(t);
+  const cal = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const T = termOf(A, S), term = l => !!T.lessons[l];
+  console.log('saved', S._savedAt, '· cards', Object.keys(S.cards).length);
+  const keys = ['curLesson', 'newPerDay', 'newUnlimited', 'prodScope', 'maxRev', 'revUnlimited', 'burySib', 'newCatchPerDay', 'examDay', 'earlyDrill', 'retention', 'includeNames', 'autoplayAudio', 'writeTarget'];
+  console.log('settings', keys.map(k => k + '=' + JSON.stringify(S.settings[k])).join(' · '));
+  console.log('\nS.log, last 21 days'); for (let i = 20; i >= 0; i--) { const k = cal(now - i * 864e5); console.log(' ', k, S.log[k] ? `${S.log[k].rev} reviews, ${S.log[k].new} new` : '—'); }
+  const per = {}; let over = { term: 0, old: 0, gram: 0 };
+  for (const cid in S.cards) { const c = S.cards[cid]; if (c.st === undefined || c.susp) continue; const g = cid.startsWith('g:'), w = g ? null : A.byId[cid.split(':')[0]]; if (!g && !w) continue;
+    const grp = g ? 'gram' : term(w.l) ? 'term' : 'old'; if (c.due <= now) { over[grp]++; continue; } const k = cal(c.due); (per[k] = per[k] || { term: 0, old: 0, gram: 0 })[grp]++; }
+  console.log('\noverdue at the time of the backup:', JSON.stringify(over));
+  console.log('cards coming due per day, next 100 days (days with none left out): day · Book 3 · older books');
+  for (let i = 0; i <= 100; i++) { const k = cal(now + i * 864e5), p = per[k]; if (p) console.log(' ', wd(k), k, '·', p.term, '·', p.old); }
+  const hb = {}; (S.hard || []).forEach(id => { const w = A.byId[id]; const b = !w ? '?' : lnLabel(A.BOOKS, w.l).split(' ')[0]; hb[b] = (hb[b] || 0) + 1; });
+  console.log('\nhard list', (S.hard || []).length, JSON.stringify(hb));
+  const cnt = o => { const n = {}; Object.values(o || {}).forEach(r => n[r] = (n[r] || 0) + 1); return n; };
+  if (S.mtest) console.log('crash course', lnLabel(A.BOOKS, S.mtest.lo), '→', lnLabel(A.BOOKS, S.mtest.hi), '· words', (S.mtest.order || []).length, '· sorted', Object.keys(S.mtest.res || {}).length, JSON.stringify(cnt(S.mtest.res)), '· before v68:', S.mtest.was ? JSON.stringify(cnt(S.mtest.was.res)) : 'none');
+}
+
+/* ---------- the rules, tried ---------- */
+function selftest() {
+  const { tm } = load(), bad = [], ok = (c, msg) => { if (!c) bad.push(msg); };
+  const D = '2027-03-01';                                   /* a Monday, well clear of the real term */
+  const add = n => tm.tmAdd(D, n);
+  const mk = (sizes, dates, opened) => {                    /* a term of made-up lessons: sizes [[n1,n2],…], dates [[d1,d2,wb,test],…] as day offsets; opened: lessons whose first set was opened by hand on day 0 */
+    const T = tm.tmBlank(1, sizes.length), W = {};
+    sizes.forEach((sz, i) => { const l = i + 1, d = dates[i] || []; W[l] = Array.from({ length: sz[0] + sz[1] }, (_, j) => ({ id: 'w' + l + '_' + j, l }));
+      T.lessons[l] = { d1: d[0] == null ? '' : add(d[0]), d2: d[1] == null ? '' : add(d[1]), wb: d[2] == null ? '' : add(d[2]), test: d[3] == null ? '' : add(d[3]), split: sz[0] }; if (opened && opened.includes(l)) T.lessons[l].o1 = D; });
+    return { T, M: tm.tmModel(T, { words: l => W[l] || [], dlg: () => 0, skip: () => false }), cards: {} };
+  };
+  const noon = day => tm.tmMs(day) + 8 * 3600000;
+  const doDay = (X, day, grade) => { const p = tm.tmPlan(X.T, X.M, X.cards, [], day);
+    p.due.forEach(x => tm.tmGrade(X.T, X.M, X.cards, x.id, grade ? grade(x) : 3, day, noon(day)));
+    p.fresh.forEach(x => { tm.tmLearn(X.cards, x.id, day, noon(day)); tm.tmGrade(X.T, X.M, X.cards, x.id, 3, day, noon(day)); });
+    p.pend.forEach(x => tm.tmGrade(X.T, X.M, X.cards, x.id, 3, day, noon(day))); return p; };
+
+  /* days: the day turns at 04:00, and day arithmetic crosses months and years */
+  ok(tm.tmDay(new Date(2026, 11, 11, 3, 59).getTime()) === '2026-12-10' && tm.tmDay(new Date(2026, 11, 11, 4, 0).getTime()) === '2026-12-11', 'the day does not turn at 04:00');
+  ok(tm.tmAdd('2026-12-30', 3) === '2027-01-02' && tm.tmNum('2027-03-01') - tm.tmNum('2027-02-26') === 3, 'day arithmetic is wrong');
+
+  /* a set opens three days before its 聽寫: half, half, then the eve pass */
+  { const X = mk([[10, 6]], [[10, 11, 12, 15]]);
+    ok(tm.tmPlan(X.T, X.M, X.cards, [], add(6)).total === 0, 'a set was open four days before its 聽寫');
+    const a = doDay(X, add(7)); ok(a.fresh.length === 5 && a.fresh.every(x => x.k === 1), `the first opening day gave ${a.fresh.length} new words, not half of ten`);
+    const b = doDay(X, add(8)); ok(b.fresh.filter(x => x.k === 1).length === 5 && b.fresh.filter(x => x.k === 2).length === 3 && b.due.length === 5, 'the second day is not the other half, the next set\'s first half and yesterday\'s words');
+    const c = tm.tmPlan(X.T, X.M, X.cards, [], add(9)); ok(c.due.filter(x => x.k === 1).length === 10 && c.due.filter(x => x.k === 1).every(x => x.eve), 'the eve pass does not hold every word of the set');
+    ok(c.fresh.length === 3, 'the second set\'s other half is not new on the eve of the first'); }
+
+  /* three days in a row, then 3, 7, 14, 28, 28 */
+  { const X = mk([[1, 0]], [], [1]); const seen = [];
+    for (let i = 0; i < 90; i++) { const p = doDay(X, add(i)); if (p.total) seen.push(i); }
+    ok(seen.join(',') === '0,1,2,3,6,13,27,55,83', 'a word written right every time is written on days ' + seen.join(',') + ', not 0,1,2,3,6,13,27,55,83'); }
+
+  /* shaky holds the rung and comes back tomorrow; a miss drops to the first rung, comes back tomorrow, and is owed once more today */
+  { const X = mk([[1, 0]], [], [1]); for (let i = 0; i < 4; i++) doDay(X, add(i));
+    const id = 'w1_0', t = () => X.cards[id + ':prod'].t; ok(t().r === 4 && t().d === add(6), 'four right writes do not reach rung 4');
+    tm.tmGrade(X.T, X.M, X.cards, id, 2, add(6), noon(add(6))); ok(t().r === 4 && t().d === add(7), 'shaky moved the rung or did not come back tomorrow');
+    tm.tmGrade(X.T, X.M, X.cards, id, 1, add(7), noon(add(7))); ok(t().r === 1 && t().d === add(8) && t().a === add(7), 'a miss did not drop to the first rung');
+    let p = tm.tmPlan(X.T, X.M, X.cards, [], add(7)); ok(p.left === 0 && p.again.length === 1 && tm.tmNext(p).kind === 'again', 'a missed word is not owed again at the end of the sitting');
+    tm.tmGrade(X.T, X.M, X.cards, id, 1, add(7), noon(add(7))); ok(tm.tmPlan(X.T, X.M, X.cards, [], add(7)).again.length === 1 && t().r === 1 && X.cards[id + ':prod'].lapses === 1, 'missing the repeat moved the word or counted a second miss');
+    tm.tmGrade(X.T, X.M, X.cards, id, 3, add(7), noon(add(7))); p = tm.tmPlan(X.T, X.M, X.cards, [], add(7)); ok(p.again.length === 0 && t().r === 1 && t().d === add(8), 'writing the repeat right moved the rung');
+    for (let k = 0; k < 3; k++) { const day = add(8 + k); const r = tm.tmGrade(X.T, X.M, X.cards, id, 1, day, noon(day)); ok(!!r.miss4 === (k === 2), 'the hard list is not told on the fourth miss, and only then'); } }
+
+  /* a new word written right before it is shown starts on rung 4 */
+  { const X = mk([[1, 0]], []); tm.tmCold(X.cards, 'w1_0', D, noon(D)); const t = X.cards['w1_0:prod'].t; ok(t.r === 4 && t.d === add(3) && t.n === 1, 'a cold write does not start on rung 4, three days out'); }
+
+  /* four skipped days come back as one day's work, each word once, under the ceiling */
+  { const X = mk([[60, 60], [30, 30]], [[3, 4, 5, 20], [12, 13, 14, 30]]); X.T.cap = 100;
+    for (let i = 0; i <= 4; i++) doDay(X, add(i));
+    const p = tm.tmPlan(X.T, X.M, X.cards, [], add(9)), ids = p.due.concat(p.fresh, p.pend).map(x => x.id);
+    ok(p.total <= 100 && new Set(ids).size === ids.length && p.due.length > 0, `after four skipped days the set is ${p.total} writes (the ceiling is 100), or a word is in it twice`);
+    ok(p.rolled > 0 && p.due.some(x => x.eve) === false, 'nothing rolled on a day with more owed than the ceiling');
+    const eveDay = add(11), q = tm.tmPlan(X.T, X.M, X.cards, [], eveDay); ok(q.due.concat(q.fresh).slice(0, 30).every(x => x.l === 2 && x.k === 1 || x.r <= 3) && q.due.concat(q.fresh).filter(x => x.l === 2 && x.k === 1).length === 30, 'the words with a 聽寫 tomorrow are not all in the set when it overflows'); }
+
+  /* class moving on does not stop an earlier lesson's writes */
+  { const X = mk([[8, 8], [8, 8], [8, 8]], [[3, 4, 5, 6], [10, 11, 12, 13], [17, 18, 19, 20]]);
+    let l1 = 0; for (let i = 0; i <= 60; i++) { const p = doDay(X, add(i)); if (i > 20) l1 += p.due.filter(x => x.l === 1).length; }
+    ok(tm.tmLive(X.T, add(16)) === 3 && l1 >= 16, `lesson 1 was written ${l1} times after class reached lesson 3`); }
+
+  /* a peak day is flattened: a write on a 7-day rung leaves a day that is at the ceiling, by two days at most, and not past a test */
+  { const X = mk([[40, 0], [1, 0]], [[null, null, null, null], [null, null, null, 9]]); X.T.cap = 20; const day7 = add(7);
+    X.M.lessons[0].sets[0].ids.forEach(id => { X.cards[id + ':prod'] = { st: 'rev', S: 7, D: 5, due: tm.tmMs(day7), last: noon(add(-7)), reps: 5, lapses: 0, days: 5, t: { r: 5, d: day7, l: add(-7), g: 3, n: 5, f: add(-20) } }; });
+    const id = 'w2_0'; X.cards[id + ':prod'] = { st: 'rev', S: 3, D: 5, due: tm.tmMs(D), last: noon(add(-3)), reps: 4, lapses: 0, days: 4, t: { r: 4, d: D, l: add(-3), g: 3, n: 4, f: add(-6) } };
+    tm.tmGrade(X.T, X.M, X.cards, id, 3, D, noon(D)); const got = X.cards[id + ':prod'].t.d;
+    ok(got !== day7 && Math.abs(tm.tmNum(got) - tm.tmNum(day7)) <= 2 && got < add(9), `a 7-day write due on a full day went to ${got} (the full day is ${day7}, the test ${add(9)})`);
+    X.T.cap = 100; X.cards[id + ':prod'].t = { r: 4, d: D, l: add(-3), g: 3, n: 4, f: add(-6) }; tm.tmGrade(X.T, X.M, X.cards, id, 3, D, noon(D));
+    ok(X.cards[id + ':prod'].t.d === day7, 'a write was moved off a day that was under the ceiling'); }
+
+  /* the eve of a lesson test: every word once, unless written right in the last two days */
+  { const X = mk([[6, 6]], [[3, 4, 5, 8]]); for (let i = 0; i <= 6; i++) doDay(X, add(i), x => x.id === 'w1_0' ? 2 : 3);
+    const p = tm.tmPlan(X.T, X.M, X.cards, [], add(7)), ids = p.due.map(x => x.id), recent = X.M.lessons[0].sets[0].ids.concat(X.M.lessons[0].sets[1].ids).filter(id => { const t = X.cards[id + ':prod'].t; return t.g === 3 && tm.tmNum(t.l) >= tm.tmNum(add(5)); });
+    ok(ids.includes('w1_0') && recent.every(id => !ids.includes(id)) && ids.length === 12 - recent.length, 'the pass on the eve of a test is not every word less those written right in the last two days'); }
+
+  /* sets whose 聽寫 has passed: with a test ahead their new words are spread up to the eve; with nothing ahead they come last, a quarter of the room */
+  { const X = mk([[30, 30], [30, 0]], [[-6, -5, -4, -2], [-3, -2, -1, 4]]); X.T.cap = 100;
+    const p = tm.tmPlan(X.T, X.M, X.cards, [], D); ok(p.fresh.filter(x => x.l === 2).length === 10 && p.fresh.filter(x => x.l === 1).length === 13, `open sets: ${p.fresh.filter(x => x.l === 2).length} new from the lesson with a test ahead (10), ${p.fresh.filter(x => x.l === 1).length} from the one with nothing ahead (13: a third of the room the next three days leave)`);
+    ok(p.fresh[0].l === 2, 'new words with a date ahead do not come before the backlog');
+    const h = tm.tmPlan(X.T, X.M, X.cards, ['w1_59'], D); ok(h.fresh.filter(x => x.l === 1)[0].id === 'w1_59', 'a hard-list word is not first among the backlog\'s new words'); }
+
+  /* a write card marked by hand, or graded by FSRS before v69, is read as a rung */
+  { const last = noon(add(-8)), X = mk([[4, 0]], []);
+    const k = tm.tmDerive({ st: 'rev', S: 21, D: 4, due: last + 21 * 864e5, last, reps: 1, lapses: 0, days: 99, known: 1 }); ok(k.r === 4 && k.d === add(-5) && k.n === 0 && k.l === '', 'a word marked ✓ is not rung 4, due three days after the mark');
+    const m = tm.tmDerive({ st: 'rev', S: 90, D: 3, due: last + 90 * 864e5, last, reps: 1, lapses: 0, days: 99, known: 1, mastAt: last }); ok(m.r === 6 && m.d === add(6), 'a word marked ★ is not rung 6, due two weeks after the mark');
+    const f = tm.tmDerive({ st: 'rev', S: 9, D: 5, due: last + 9 * 864e5, last, reps: 4, lapses: 0, days: 3 }); ok(f.r === 5 && f.d === add(-1), 'an FSRS card nine days out is not read as rung 5');
+    const r = tm.tmDerive({ st: 'relearn', S: 1, D: 6, due: last, last, reps: 5, lapses: 1, days: 3 }); ok(r.r === 1 && r.g === 1, 'a card in relearning is not read as a miss on rung 1'); }
+
+  /* a word marked ✓ by hand and never written: its first write is a write, not a new word, and it is not "met today";
+     a word learned today and then written from memory is new */
+  { const X = mk([[2, 0]], [], [1]), last = noon(add(-8));
+    X.cards['w1_0:prod'] = { st: 'rev', S: 21, D: 4, due: last + 21 * 864e5, last, reps: 1, lapses: 0, days: 99, known: 1 };
+    const g = tm.tmGrade(X.T, X.M, X.cards, 'w1_0', 3, D, noon(D)), t = X.cards['w1_0:prod'].t;
+    ok(g.first === false && t.f === '' && t.r === 5 && t.n === 1, 'a hand-marked word written for the first time counted as a new word');
+    ok(tm.tmPlan(X.T, X.M, X.cards, [], D).newDone === 0, 'a hand-marked word written today is counted among the day\'s new words');
+    tm.tmLearn(X.cards, 'w1_1', D, noon(D)); const n = tm.tmGrade(X.T, X.M, X.cards, 'w1_1', 3, D, noon(D));
+    ok(n.first === true && X.cards['w1_1:prod'].t.f === D && tm.tmPlan(X.T, X.M, X.cards, [], D).newDone === 1, 'a word learned today and written from memory is not counted as new'); }
+
+  /* what is coming, and readiness */
+  { const X = mk([[4, 4]], [[1, 2, 3, 4]]); const ev = tm.tmEvents(X.T, X.M, D).map(e => e.kind).join(','); ok(ev === 'd1,d2,wb,test', 'the events of a lesson are ' + ev);
+    for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"'); }
+  return bad;
+}

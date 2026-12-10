@@ -51,14 +51,15 @@ const drillMonkeys = n => drills.map(m => ({ name: 'drill-' + m, start: `go('dri
 export const scenarios = [
   /* Builds tools/snap/fixtures/deck.json: a deck with a month of history, made by using the app the way a learner
      does. Run with `node tools/snap.mjs fixture --dir <a known-good copy>`; the other scenarios start from what it
-     leaves. The learner here knew Book 1 already, marked half of Book 2 known a week in, has been studying
+     leaves. The file in the repository was made by v67 and is kept as it is: it is the deck of a device that has not
+     met the term system yet, so every scenario that starts from it also runs the v69 migration. The learner here knew Book 1 already, marked half of Book 2 known a week in, has been studying
      Book 2 Lessons 8 to 13 since, and has used every screen. Settings end as they were before the random part. */
   { name: '__fixture', at: T0 - 30 * DAY, sizes: ['phone'], noShots: true, fixtureOut: 'deck',
     steps: [
       { name: 'book1-known', js: knowLessons(1, 15) + `shSetLesson(23); try { shClose(); } catch (e) {} return Object.keys(S.cards).length` },
       ...Array.from({ length: 28 }, (_, d) => ({ name: 'day' + String(d).padStart(2, '0'), js:
         (d === 7 ? knowLessons(16, 22) : '')
-        + (d && d % 5 === 0 ? `shSetLesson(Math.min(28, S.settings.curLesson + 1)); try { shClose(); } catch (e) {} qLoadLesson(S.settings.curLesson);` : d === 0 ? 'qLoadLesson(23);' : d === 3 ? `LESSON_WORDS[24].slice(0, 9).forEach(w => addHard(w.id));` : '')
+        + (d && d % 5 === 0 ? `shSetLesson(Math.min(28, S.settings.curLesson + 1)); try { shClose(); } catch (e) {} (LESSON_WORDS[S.settings.curLesson] || []).forEach(w => trackWord(w.id));` : d === 0 ? '(LESSON_WORDS[23] || []).forEach(w => trackWord(w.id));' : d === 3 ? `LESSON_WORDS[24].slice(0, 9).forEach(w => addHard(w.id));` : '')
         + study(d % 6 === 5 ? 15 : 80) + nextMorning + (d === 27 ? 'window.__keep = JSON.stringify(S.settings);' : '') + 'return [S.settings.curLesson, Object.values(S.cards).filter(c => c.st).length]' })),
     ],
     monkeys: [...areaMonkeys(40), ...drillMonkeys(22), { name: 'restore-settings', steps: 0,
@@ -242,9 +243,9 @@ export const scenarios = [
     ...[3, 1, 3, 4, 2, 3, 1, 3, 3, 3].map((g, i) => ({ name: `card${i}`, js: `reveal(); grade(${g}); __tick(40000)`, noShot: true })),
     { name: 'home', js: `go('home')` }, { name: 'undo', js: `go('rev'); doUndo(); doUndo(); doUndo()`, noShot: true }, { name: 'brain', js: `go('brain')`, noShot: true }] },
   { name: 'lanes', fixture: 'deck', sizes: ['phone'], steps: [
-    { name: 'lane-live', js: `startLane('live'); return [cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade', js: `reveal(); grade(3); reveal(); grade(1); __tick(20000)`, noShot: true },
+    { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade', js: `reveal(); grade(3); reveal(); grade(1); __tick(20000)`, noShot: true },
     { name: 'lane-catch', js: `go('home'); startLane('catch'); return [cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade-catch', js: `for (let i = 0; i < 6 && cur; i++) { reveal(); grade(i % 3 ? 3 : 1); __tick(20000); } return [S.intro, S.cintro, S.gintro]`, noShot: true },
-    { name: 'catch-lesson', js: `go('home'); startCatchLesson(24); return [view, cur]`, noShot: true }, { name: 'quick', js: `go('home'); startQuick(5); return [cur, rq.learn.length + rq.rev.length + rq.fresh.length]`, noShot: true },
+    { name: 'catch-lesson', js: `go('home'); startCatchLesson(24); return [view, cur]`, noShot: true },
     { name: 'grammar-cards', js: `go('home'); const g = Object.keys(S.cards).filter(isGram).slice(0, 6); g.forEach((c, i) => rate(c, 1 + i % 4)); return [S.intro, S.gintro, g.map(c => S.cards[c].st)]`, noShot: true },
     { name: 'leech', js: `const c = Object.keys(S.cards).find(k => !isGram(k) && S.cards[k].st === 'rev'); S.cards[c].lapses = 3; rate(c, 1); const a = [S.cards[c].lapses, isHard(c.split(':')[0])]; S.cards[c].st = 'rev'; S.cards[c].lapses = 6; rate(c, 1); return [a, S.cards[c].susp, S.cards[c].leech]`, noShot: true }] },
   { name: 'sync-burst', fixture: 'deck', sizes: ['phone'], local: linkedIdle, cloud: { code: CODE }, steps: [
@@ -343,6 +344,117 @@ export const scenarios = [
     { name: 'still-there', js: `go('set'); const n = document.getElementById('awRow').querySelector('b').textContent; go('rev'); reveal(); return [n, Object.keys(S).includes('aw'), JSON.stringify(S).includes('zika_sounds_wrong')]`, noShot: true },
     { name: 'night', js: `toggleTheme(); go('rev'); reveal(); document.querySelector('#vRev .awb').click()` },
     { name: 'night-settings', js: `go('set'); document.getElementById('awRow').scrollIntoView({ block: 'center' })` }] },
+
+  /* ---- v69, the term system ---- */
+  /* A term walked on the real 進度表, from the Sunday before Lesson 1's first set opens. Every step checks what it is
+     there to show and throws if it does not hold, so a broken rule fails the run and does not only change a picture:
+     a set opens three days before its 聽寫; its words are new over two days; the eve pass holds the whole set; a word
+     is written on the three days after it is learned and then waits three; a miss drops to the first rung and is
+     asked again until it is written right; four skipped days come back as one day's work under the ceiling; a write
+     due on a day that is full moves by two days at most; and when class is two lessons on, Lesson 1 is still written. */
+  { name: 'term', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-11-29T09:30:00+08:00'), steps: [
+    { name: 'sunday-nothing-open', js: `
+        window.TT = { ok(c, msg) { if (!c) throw new Error('term: ' + msg); return c; },
+          plan() { const p = tmNow(); return { day: p.day, total: p.total, due: p.due.length, eve: p.due.filter(x => x.eve).length, fresh: p.fresh.length, done: p.done, rolled: p.rolled, l1: p.due.filter(x => x.l === 31).length }; },
+          /* the whole of today's set, through the sitting's own functions: a new word is learned, then written from memory */
+          sit(grade) { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind, id = TS.cur; tmSitReveal(); tmSitKey(grade ? grade(id, k) : k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          next(days) { const d = new Date(__now() + (days || 1) * 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
+          sets() { return tmM().lessons.map(L => L.sets.map(s => s.ids.length)); }, t(id) { return (S.cards[id + ':prod'] || {}).t; } };
+        go('home'); const p = TT.plan(); TT.ok(p.total === 0, 'something is due before any set has opened');
+        TT.ok(/Open the next set now/.test(document.getElementById('vHome').textContent), 'Today has no "Open the next set now"');
+        TT.ok(document.querySelectorAll('#vHome .btn.big').length === 0, 'a filled button with nothing to write');
+        return [p, TT.sets().slice(0, 4), S.settings.curLesson, SYNC.code]` },
+    { name: 'opened-by-hand', js: `const s = tmNextSet(tmGet(), tmM(), S.cards, tmToday()); tmOpenNext(); const p = TT.plan(), said = document.getElementById('toastHost').textContent;
+        TT.ok(s.l === 31 && s.k === 1 && p.fresh > 0, 'opening the next set by hand gave nothing to learn');
+        document.querySelector('#toastHost .tact').click(); TT.ok(tmNow().total === 0 && !tmGet().lessons[31].o1, 'undo did not close the set again'); return [[s.l, s.k], p, said]` },
+    { name: 'monday-set-opens', js: `TT.next(); const n1 = TT.sets()[0][0], p = tmNow(); window.TT.w0 = p.fresh[0].id;
+        TT.ok(p.day === '2026-11-30' && p.fresh.length === Math.ceil(n1 / 2) && p.fresh.every(x => x.l === 31 && x.k === 1), 'three days before 聽寫 1 the first half of 生詞一 is not what is new: ' + JSON.stringify(TT.plan()));
+        TT.ok(document.querySelectorAll('#vHome .btn.big').length === 1, 'Today does not have exactly one filled button');
+        TT.ok(S.settings.curLesson === 31, 'the live lesson did not follow the schedule to Book 3 Lesson 1');
+        return TT.plan()` },
+    { name: 'a-new-word', js: `go('rev'); return [TS.on, TS.kind, byId[TS.cur].t, document.querySelector('#vRev .stage').textContent.includes(byId[TS.cur].t.split('（')[0]) ? 'THE WORD IS ON THE QUESTION SIDE' : 'the word is not shown']` },
+    { name: 'its-answer', js: `tmSitReveal(); return [...document.querySelectorAll('#vRev .grades button')].map(b => b.textContent.trim())` },
+    { name: 'written-cold', js: `const id = TS.cur; tmSitKey(3); const t = TT.t(id); TT.ok(t.r === 4 && t.d === '2026-12-03', 'a new word written cold is not on the three-day rung'); tmSitUndo();
+        TT.ok(!S.cards[id + ':prod'] || S.cards[id + ':prod'].st === undefined, 'undo did not take the cold write back'); TT.ok(TS.cur === id && TS.revealed, 'undo did not come back to the word'); return [t, TS.kind]`, noShot: true },
+    { name: 'learned', js: `tmSitKey(1); return [TS.kind, tmNow().pend.length, tmNow().left]`, noShot: true },
+    { name: 'first-day-done', js: `const n = TT.sit(); const p = tmNow(), T = tmGet(); TT.ok(p.left === 0 && p.again.length === 0 && T.days[p.day].fin === 1, 'the day is not finished after its sitting');
+        TT.ok(S.log['2026-11-30'].new === p.done, 'S.log did not count every new word once'); go('rev'); return [n, TT.plan(), T.days[p.day], S.log['2026-11-30']]` },
+    { name: 'tuesday-second-half', js: `TT.next(); const [n1, n2] = TT.sets()[0], p = tmNow();
+        TT.ok(p.due.length === Math.ceil(n1 / 2) && p.fresh.length === n1 - Math.ceil(n1 / 2) + Math.ceil(n2 / 2), 'day two is not yesterday\\'s words, the other half of 生詞一 and the first half of 生詞二: ' + JSON.stringify(TT.plan()));
+        return TT.plan()` },
+    { name: 'a-write-card', js: `go('rev'); const w = byId[TS.cur]; return [TS.kind, document.querySelector('#vRev .pyline') ? 'pinyin shown' : 'NO PINYIN', document.querySelectorAll('#vRev .spk').length, document.querySelector('#vRev .stage').textContent.includes(w.t.split('（')[0]) ? 'THE WORD IS ON THE QUESTION SIDE' : 'the word is not shown']` },
+    { name: 'its-three-grades', js: `tmSitReveal(); return [...document.querySelectorAll('#vRev .grades button')].map(b => b.textContent.trim())` },
+    { name: 'tuesday-done', js: `return [TT.sit(), TT.plan()]`, noShot: true },
+    { name: 'wednesday-the-eve', js: `TT.next(); const [n1, n2] = TT.sets()[0], p = tmNow(), eve = p.due.filter(x => x.eve && x.k === 1).length;
+        TT.ok(p.day === '2026-12-02' && eve === n1, 'the eve of 聽寫 1 does not hold every word of 生詞一: ' + eve + ' of ' + n1);
+        TT.ok(p.fresh.length === n2 - Math.ceil(n2 / 2), 'the second half of 生詞二 is not new on its second day');
+        return TT.plan()` },
+    { name: 'a-miss', js: `go('rev'); const id = TS.cur; window.TT.missed = id; TT.ok(id !== TT.w0, 'the word to miss is the word being followed'); const r0 = tmWordSt(id).r; tmSitReveal(); tmSitKey(1);
+        const t = TT.t(id); TT.ok(t.r === 1 && t.d === '2026-12-03' && t.a === '2026-12-02' && S.cards[id + ':prod'].lapses === 1, 'a miss did not drop the word to the first rung, due tomorrow, owed again today');
+        let asked = 0; const n = TT.sit((w, k) => k === 'again' ? (TT.ok(w === id, 'another word is being repeated'), asked++ ? 3 : 1) : k === 'new' ? 1 : 3);
+        const u = TT.t(id); TT.ok(asked === 2, 'the missed word was asked again ' + asked + ' times, not until it was written right (twice here)');
+        TT.ok(u.r === 1 && u.d === '2026-12-03' && !u.a && S.cards[id + ':prod'].lapses === 1, 'the repeat moved the rung or counted a second miss');
+        return [byId[id].t, r0, t, asked, tmGet().days['2026-12-02']]`, noShot: true },
+    { name: 'thursday-three-days-running', js: `TT.next(); const n2 = TT.sets()[0][1], p = tmNow(); TT.ok(p.due.filter(x => x.eve && x.k === 2).length === n2, 'the eve of 聽寫 2 does not hold every word of 生詞二');
+        TT.sit(); const t = TT.t(TT.w0); TT.ok(t.n === 4 && t.r === 4 && t.d === '2026-12-06', 'a word learned on Monday was not written Tuesday, Wednesday and Thursday and then sent three days out: ' + JSON.stringify(t));
+        return [byId[TT.w0].t, t, TT.plan()]` },
+    { name: 'friday', js: `TT.next(); return [TT.sit(), TT.plan()]`, noShot: true },
+    { name: 'four-days-away', js: `TT.next(5); const p = tmNow(), ids = p.due.concat(p.fresh, p.pend).map(x => x.id), y = document.querySelector('#vHome .yline');
+        TT.ok(p.day === '2026-12-09' && p.total <= 100, 'after four skipped days the set is ' + p.total + ', over the ceiling');
+        TT.ok(new Set(ids).size === ids.length, 'a word is in the set twice'); TT.ok(p.due.length > 0, 'nothing came back');
+        TT.ok(y && /Nothing written since/.test(y.textContent), 'Today does not say how long it has been');
+        return [TT.plan(), y.textContent, tmStrip(tmGet(), p.day, 14).map(c => c.k[0]).join('')]` },
+    { name: 'back-at-it', js: `const n = TT.sit(); return [n, TT.plan(), tmTomorrow().total]` },
+    { name: 'ten-more-days', js: `const out = []; let l1 = 0; for (let i = 0; i < 10; i++) { TT.next(); const p = TT.plan(); TT.ok(p.total <= 100, 'a day over the ceiling: ' + JSON.stringify(p)); if (tmLive(tmGet(), p.day) >= 33) l1 += p.l1; TT.sit(); out.push([p.day.slice(5), p.total, p.fresh, p.rolled, p.l1].join(' ')); }
+        window.TT.l1 = l1; return out`, noShot: true },
+    { name: 'class-two-lessons-on', js: `const live = tmLive(tmGet(), tmToday()); TT.ok(live === 34 && S.settings.curLesson === 34, 'the schedule is not on Book 3 Lesson 4 by 19 December: ' + live);
+        TT.ok(TT.l1 > 0, 'Lesson 1 was not written once after class reached Lesson 3');
+        const ahead = tmM().lessons[0].sets.flatMap(s => s.ids).filter(id => tmWordSt(id) && tmWordSt(id).d > tmToday()).length; TT.ok(ahead > 0, 'no word of Lesson 1 has a write ahead of it');
+        return [tmToday(), live, TT.l1, ahead, tmStreak(tmGet(), tmToday())]` },
+    { name: 'a-full-day-is-flattened', js: `const T = tmGet(), M = tmM(), today = tmToday(), nominal = tmAdd(today, 7), load = tmLoad(T, M, S.cards, today);
+        const id = Object.keys(M.of).find(w => { const t = tmWordSt(w); return t && t.r === 4 && t.l !== today && M.of[w].l <= 33; }); TT.ok(id, 'no word on the three-day rung to try');
+        const full = Math.floor(load(nominal)); TT.ok(full >= 1, 'nothing is due a week from today');
+        T.cap = full; tmDoGrade(id, 3); const d = TT.t(id).d; T.cap = 100; save();
+        TT.ok(d !== nominal && Math.abs(tmNum(d) - tmNum(nominal)) <= 2 && d > today, 'a seven-day write due on a full day went to ' + d + ' (the full day is ' + nominal + ')');
+        return [byId[id].t, nominal, full, d, [-2, -1, 0, 1, 2].map(k => Math.round(load(tmAdd(nominal, k))))]`, noShot: true },
+    { name: 'today', js: `go('home'); window.scrollTo(0, 0); return [...document.querySelectorAll('#vHome > .card, #vHome > .home-top > .card, #vHome > .yline, #vHome > details')].map(e => e.className)` },
+    { name: 'today-fold-open', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView(); return [...f.querySelectorAll('.card .lab')].map(e => e.textContent)` },
+    { name: 'older-books', js: `revOld(); const old = [TS.on, cur && bookOf(wordOf(cur) ? wordOf(cur).l : 1)]; if (cur) { reveal(); grade(3); } TT.ok(!cur || !wordOf(cur) || !tmHas(wordOf(cur).id), 'a term word is in the older books\\' review'); return [old, dueCount()]`, noShot: true },
+    { name: 'library-lesson', js: `shOpenLesson(31); return [...document.querySelectorAll('#vLib .wrow')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
+    { name: 'settings-term', js: `go('set'); document.getElementById('termCard').scrollIntoView(); return [document.querySelectorAll('#termCard .tsrow').length, document.querySelectorAll('#termCard input[type=date]').length]` },
+    { name: 'a-date-moves', js: `tmSetDate(34, 'd1', '2026-12-23'); const a = tmGet().lessons[34].d1; tmSetSplit(34, 30); const cut = tmM().lessons[3].sets.map(s => s.ids.length); tmSetSplit(34, ''); tmSetDate(34, 'd1', '2026-12-21');
+        return [a, cut, tmM().lessons[3].sets.map(s => s.ids.length), tmGet().lessons[34].d1]`, noShot: true },
+    { name: 'open-again', reload: true },
+    { name: 'still-the-same-day', js: `go('home'); const p = tmNow(); return [tmToday(), p.total, p.done, p.left, tmStreak(tmGet(), tmToday())]`, noShot: true }] },
+
+  /* The move to the ladder. A deck from before v69 with Book 3 words marked ✓ and ★ and one graded by FSRS: each gets its
+     rung, the copy of the deck taken first is whole, and not one card of another book, nor any read card, has changed. */
+  { name: 'term-migrate', sizes: ['phone'], at: Date.parse('2026-12-10T18:30:00+08:00'),
+    local: { ...unlinked, shida_b1_fsrs_v2: altered([], S => { const ids = ['w1232', 'w1233', 'w1238', 'w1250', 'w1243'], at = Date.parse('2026-12-02T10:00:00+08:00');
+      ids.forEach((w, i) => { const m = i === 2 || i === 3; ['rec', 'prod'].forEach(k => { S.cards[w + ':' + k] = i === 4 ? { st: 'rev', S: 2.4, D: 5.1, due: at + 3 * DAY, last: at, reps: 3, lapses: 0, days: 2 }
+        : { st: 'rev', S: m ? 90 : 21, D: m ? 3 : 4, due: at + (m ? 88 : 21) * DAY, last: at, reps: 1, lapses: 0, days: 99, known: 1, ...(m ? { mastAt: at } : {}) }; }); });
+      S.cards['w1260:rec'] = {}; S.cards['w1260:prod'] = {}; S.hard.push('w1260'); }) }, steps: [
+    { name: 'moved', js: `const before = JSON.parse(localStorage.getItem('zika_pre_v69')); let changed = [], same = 0;
+        for (const k in before.cards) { if (JSON.stringify(before.cards[k]) === JSON.stringify(S.cards[k])) same++; else changed.push(k); }
+        const bad = changed.filter(k => !(k.endsWith(':prod') && tmHas(k.split(':')[0])));
+        if (bad.length) throw new Error('term: the migration changed cards it must not touch: ' + bad.slice(0, 5));
+        if (Object.keys(before.cards).length !== Object.keys(S.cards).length) throw new Error('term: the migration added or removed cards');
+        if (before.settings._v69 || !S.settings._v69) throw new Error('term: the flag is not set once');
+        return [changed.map(k => k + ' → rung ' + S.cards[k].t.r + ' due ' + S.cards[k].t.d), same, !!S.term, S.term.since, S.settings.curLesson, confOf('w1232'), confOf('w1238'), confOf('w1243'), confOf('w1260')]` },
+    { name: 'today', js: `go('home'); const p = tmNow(); return [p.total, p.due.length, p.fresh.length, p.fresh.slice(0, 3).map(x => byId[x.id].t)]` },
+    { name: 'open-again', reload: true },
+    { name: 'not-twice', js: `const again = JSON.parse(localStorage.getItem('zika_pre_v69')); return [!!again.settings._v69, S.cards['w1232:prod'].t]`, noShot: true }] },
+
+  /* A copy of a real deck, when one is named: ZIKA_DECK=/path/to/zika-progress.json node tools/snap.mjs run --only term-real …
+     The file is only read; the scenario shows what that learner's Today, sitting and schedule look like on this release. */
+  ...(process.env.ZIKA_DECK ? [{ name: 'term-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
+    local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
+    { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69')); let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
+        return { code: SYNC.code, untouched: bad === 0, cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount(), tomorrow: tmTomorrow().total }` },
+    { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
+    { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
+    { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `go('set'); document.getElementById('termCard').scrollIntoView()` },
+    { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]` }] }] : []),
 
   /* the whole app under random use, with days passing */
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
