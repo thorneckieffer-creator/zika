@@ -1046,7 +1046,7 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 /* the sitting: three grades, or two (a new word, a repeat), with no dates under them */
 .grades.g3{grid-template-columns:repeat(3,1fr)}
 .grades.g2{grid-template-columns:repeat(2,1fr)}
-.grades.g3 button,.grades.g2 button{padding:14px 4px 13px;font-size:15px}
+.grades.g3 button,.grades.g2 button,.grades.g1w button{padding:14px 4px 13px;font-size:15px}
 /* Settings: the term schedule, one lesson a row; on a phone the four dates sit two by two under the lesson */
 .tsched{margin-top:12px;border-top:1px solid var(--tint)}
 .tsrow{display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr)) 96px;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid var(--tint)}
@@ -1084,7 +1084,7 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:
 .ts-side{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%}
 /* the day's set: its header is one line at every width; the tag is never broken, and the word's standing gives way first */
 .ts-top{gap:10px}.ts-top>.mtag{flex:none;white-space:nowrap}.ts-top>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-@media(min-width:701px){#vRev .grades.g3,#vRev .grades.g2{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 10px}}
+@media(min-width:701px){#vRev .grades.g3,#vRev .grades.g2,#vRev .grades.g1w{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 10px}}
 @media (min-width:900px) and (max-height:900px){
   .stage.ts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;align-items:center;column-gap:30px;row-gap:2px;padding-top:9px;padding-bottom:9px;min-height:0}
   .stage.ts>.rv-main{grid-column:1;grid-row:1;gap:7px}
@@ -1095,6 +1095,42 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:
   .stage.ts .ts-side .us-zh{line-height:1.35}
   .stage.ts .ts-side .us-box{order:-1;max-width:none;margin:0 0 2px;padding-top:0;border-top:0}
   .stage.ts>.lookup{grid-column:1;grid-row:2;margin-top:2px}
-  #vRev .grades.g2 button,#vRev .grades.g3 button{padding-top:8px;padding-bottom:8px}
+  #vRev .grades.g2 button,#vRev .grades.g3 button,#vRev .grades.g1w button{padding-top:8px;padding-bottom:8px}
 }
+/* v70: the write card's front, the rungs, 聽寫 rehearsal, the offers after the set, the Drill tab's four */
+.stage .pyline.wfront,.qbox .pyline.wfront,.rh-stage .pyline.wfront{font-size:30px;font-weight:500;letter-spacing:.01em}
+.grades.g1w{grid-template-columns:1fr}
+.twin{font-size:13px;color:var(--mut);margin-top:2px}
+.meaning.peeked{color:var(--amber)}
+.rdots{display:inline-flex;gap:3px;align-items:center;vertical-align:middle;flex:none}
+.rdots i{width:6px;height:6px;border-radius:50%;background:var(--line2)}
+.rdots i.on{background:var(--acc)}
+.rdots.miss i.on{background:var(--amber)}
+.rh-stage{position:relative}
+.rh-num{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.04em;margin-bottom:6px}
+.rh-list{display:flex;flex-direction:column}
+.rh-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--tint)}
+.rh-row:first-child{border-top:0}
+.rh-n{flex:none;width:22px;text-align:right;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rh-w{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.rh-w .zh{font-size:22px;line-height:1.25}
+.rh-w .pyline{font-size:14px}
+.rh-w .small{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-g{flex:none;display:flex;gap:5px}
+.rh-g button{width:42px;height:38px;border:1px solid var(--line2);background:var(--panel);border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--mut)}
+.rh-g button.g1.on{background:var(--red);border-color:var(--red);color:#fff}
+.rh-g button.g2.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.rh-g button.g3.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rh-g button:disabled{opacity:.35;cursor:not-allowed}
+.card.offers .orow .btn{flex:none}
+.dgrid.top4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.dgrid.top4{grid-template-columns:repeat(4,1fr)}}
+.fold-drills{margin-top:12px}
+.fold-drills .dgrid{margin-top:10px}
+.ev.go{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:0}
+.ev.go:hover .ev-r{color:var(--acc)}
+.ev-r{flex:none;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.strat3{display:flex;flex-direction:column;gap:6px;margin:2px 0 12px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.strat3 p{margin:0}
+.wp-here{margin-top:14px}
 html{--zika-css-whole:1}

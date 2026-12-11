@@ -1,18 +1,18 @@
-/* The FSRS review: everything outside the term (the older books' words, the grammar cards). The session's queue, the
-   card front and back, grading, undo, the progress line and the summary at the end. The Review tab opens the day's
-   sitting instead (js/sitting.js) whenever the term has a set today; this one is then reached by name: "Older
-   books & grammar", a Catch-up lesson. */
+/* The FSRS review: everything outside the term (the older books' read cards, the grammar cards), at most the day's
+   cap (buildQueue, js/core.js). The session's queue, the card front and back, grading, undo, the progress line and
+   the summary at the end. The Review tab opens the day's sitting instead (js/sitting.js) whenever there is a term;
+   this one is reached by name only: Catch-up's "Review", and the third offer when the day's set is done. */
 
 /* ---- REVIEW ---- */
 let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false;
-/* The Review tab. REV_OLD (the older books were asked for by name) and REV_FILTER (one catch-up lesson, the
-   catch-up lane) are set by whoever starts it and used once. */
+/* The Review tab. REV_OLD (the older books were asked for by name) and CRASH_SIT (Catch-up's ladder) are set by
+   whoever starts it and used once. */
 function startReview(){
-  if(!REV_OLD&&!REV_FILTER&&tmSitWanted()){tmSitStart();return;}
+  if(CRASH_SIT){CRASH_SIT=false;REV_OLD=false;tmSitStart('crash');return;}
+  if(!REV_OLD&&tmSitWanted()){tmSitStart();return;}
   REV_OLD=false; TS.on=false; TS.cur=null;
   sesReset(); undoStack.length=0; rq=buildQueue(); sessionN=0;
-  if(REV_FILTER){['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(REV_FILTER);});}
-  REV_FILTER=null; nextCard();
+  nextCard();
 }
 function pickNext(){
   const now=Date.now();
@@ -48,7 +48,7 @@ function renderRevBase(){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">做得好</div>
       <div style="font-weight:600;font-size:16px;margin-bottom:4px">All caught up</div>
-      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books or the grammar cards is due now.</div>
+      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books or the grammar cards today: they come at most ${oldCap()} a day.</div>
       <div style="margin-top:18px"><button class="btn ghost" onclick="go('home')">Back to Today</button></div>
     </div>`;return;
   }
@@ -170,7 +170,7 @@ function grade(g){
   if(animOn()){const st=document.querySelector('#vRev .stage');if(st){st.classList.add(g===1?'swipe-left':'swipe-right');}}
   if(!cur)return;
   const snap=o=>JSON.parse(JSON.stringify(o||{}));
-  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),cintro:snap(S.cintro),gintro:snap(S.gintro),sib:snap(S.sib),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES)});
+  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES)});
   if(undoStack.length>25)undoStack.shift();
   const was=S.cards[cur]; if(!was||was.st===undefined)SES.newN++;
   SES.n++; SES.g[g]=(SES.g[g]||0)+1;
@@ -187,7 +187,7 @@ function doUndo(){ // step back through as many cards as the stack holds
   const had=Object.keys(u.card).length;
   S.cards[u.cid]=had?u.card:{};
   S.log=u.log;S.intro=u.intro;
-  if(u.sib){S.cintro=u.cintro;S.gintro=u.gintro;S.sib=u.sib;S.hard=u.hard;S.pick=u.pick;}
+  if(u.hard){S.gintro=u.gintro;S.hard=u.hard;S.pick=u.pick;}
   if(u.ses)Object.assign(SES,u.ses);
   save();
   cur=u.cid;revealed=true;sessionN=Math.max(0,sessionN-1);renderRev();
@@ -199,8 +199,7 @@ let lastGrade=0;
 const SES={t0:0,n:0,g:[0,0,0,0,0],run:0,best:0,newN:0,lastRun:0};
 function sesReset(){SES.t0=Date.now();SES.n=0;SES.g=[0,0,0,0,0];SES.run=0;SES.best=0;SES.newN=0;SES.lastRun=0;}
 
-/* the older books and the grammar cards, asked for by name; one lane of them */
+/* the older books and the grammar cards, asked for by name */
 function revOld(){REV_OLD=true;go('rev');}
-function startLane(k){REV_FILTER=c=>laneOf(c)===k;go('rev');}
-let REV_FILTER=null, REV_OLD=false;
+let REV_OLD=false;
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

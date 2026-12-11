@@ -8,8 +8,9 @@ function renderLib(){
   libEnsureChrome(); libSyncChrome(); renderLibResults();
 }
 function togglePick(wid){S.pick=S.pick||[];const i=S.pick.indexOf(wid);if(i>-1)S.pick.splice(i,1);else S.pick.push(wid);save();}
+/* a word's row. A word on the ladder shows its rung as dots in place of FSRS's badge, and the day it is next written. */
 function wrowTagged(w,showLn){
-  const st=wordStatus(w.id), kn=isKnown(w.id);
+  const st=wordStatus(w.id), kn=isKnown(w.id), lad=tmOnLadder(w.id)&&!!tmWordSt(w.id);
   const startable=(!st||st.k==='new')&&!tmHas(w.id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
   const pi=(S.pick||[]).indexOf(w.id);
   const h=`<div class="wrow">
@@ -18,7 +19,7 @@ function wrowTagged(w,showLn){
       <div class="py">${tonePinyin(esc(w.p))}${w.pos?` <span class="tag">${esc(w.pos)}</span>`:''}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
       <div class="mn">${esc(w.m)}${showLn?` <span class="lnchip">${esc(lnLabel(w.l))}${dlgTag(w.id)}</span>`:''}</div>
     </div>
-    ${st?`<span class="tag ${kn&&st.k!=='due'?'known':st.k}">${kn&&st.k!=='due'?'known':st.t}</span>`:''}
+    ${lad?tmDots(w.id):st?`<span class="tag ${kn&&st.k!=='due'?'known':st.k}">${kn&&st.k!=='due'?'known':st.t}</span>`:''}
     ${spkBtn(w.id)}
     ${startable?`<button class="wbtn ${pi>-1?'on':''}" title="learn this next — jumps the textbook order" onclick="togglePick('${w.id}');if(!tracked('${w.id}'))trackWord('${w.id}');renderLib();badge()">${pi>-1?pi+1:'»'}</button>`:''}
     <button class="wbtn ${isHard(w.id)?'on':''}" title="hard — put it on the drill list" onclick="toggleHard('${w.id}');renderLib();badge()" style="${isHard(w.id)?'background:var(--lant);border-color:var(--lant);color:#fff':''}">!</button>
@@ -26,7 +27,7 @@ function wrowTagged(w,showLn){
     <button class="wbtn kn ${kn?'on':''}" title="I know this — skip learning, verify in ~3 weeks" onclick="markKnown('${w.id}');renderLib();badge()">✓</button>
     <button class="wbtn ${st?'on':''}" title="${st?'remove from deck':'add to deck'}" onclick="${st?`if(confirm('Remove this word\\'s cards and progress?'))untrackWord('${w.id}')`:`trackWord('${w.id}')`};renderLib();badge()">${st?'−':'+'}</button>
   </div>`, l=confOf(w.id);
-  if(!l)return h;
+  if(!l||lad)return h;
   return h.replace(/<span class="tag (?:known|new|due|ok|mat)">[^<]*<\/span>/, `<span class="tag ${CONF[l].c}" title="${CONF[l].d}">${CONF[l].t}</span>`);
 }
 function wrowHtml(w,showLn){
@@ -36,13 +37,25 @@ function wrowHtml(w,showLn){
   try{
   const cs=MODES.map(m=>S.cards[cardId(w.id,m)]).filter(Boolean); if(!cs.length&&!tmHas(w.id))return h;
   const started=cs.filter(c=>c.st!==undefined); let txt;
-  if(tmHas(w.id))txt=tmWordLine(w.id);       /* a term word: its rung and the day it is written next */
+  if(tmOnLadder(w.id))txt=tmNextLine(w.id);  /* a word on the ladder: the day it is written next */
   else if(!started.length)txt='queued · not started'; else {const due=Math.min(...started.map(c=>c.due)); txt=due<=Date.now()?'due now':'back '+fmtDay(due);}
   h=h.replace(/(<div class="mn">[\s\S]*?<\/div>)/,'$1<div class="small muted" style="font-size:11px">'+txt+'</div>');
   }catch(e){}return h;
 }
+/* a term lesson's dates, from the schedule: "聽寫 1 Tue 15 Dec · 聽寫 2 Wed 16 Dec · test Fri 18 Dec · " */
+function libTermDates(ln){
+  const L=tmGet().lessons[ln]||{}, today=tmToday(), d=x=>tmIsDay(x)?tmWhen(x,today):'';
+  const parts=[['聽寫 1',L.d1],['聽寫 2',L.d2],['test',L.test]].filter(x=>d(x[1])).map(x=>x[0]+' '+d(x[1]));
+  return parts.length?esc(parts.join(' · '))+' · ':'no dates yet · ';
+}
+/* "try it first": each word of the lesson not started yet, written before it is shown. Written right it is a cold
+   write (three days out); otherwise it is met today and written from memory in today's set (tmWrite). */
+function libTryFirst(ln){
+  const ids=(LESSON_WORDS[ln]||[]).filter(w=>(S.settings.includeNames||!isName(w))&&!tmWordSt(w.id)).map(w=>w.id);
+  drillDictRun(ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln));
+}
 
-/* ---------- TRIAGE ---------- */
+/* ---------- TRIAGE (the older books) ---------- */
 let tri=null;
 function startTriage(ln,dlg){
   const list=WORDS.filter(w=>w.l===ln&&(S.settings.includeNames||!isName(w))
@@ -310,13 +323,15 @@ function libResultsPaint(){
     html+=`<div class="lesson ${open?'open':''}">
       <div class="head" onclick="openLessons[${ln}]=!openLessons[${ln}];renderLibResults()">
         <span class="car">▶</span>
-        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}</div><div class="sub">${term?`${nStarted} of ${all.length} started · in the term schedule`:`${nTracked} of ${all.length} in deck`}</div></div>
+        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}</div><div class="sub">${term?libTermDates(ln)+`${nStarted} of ${all.length} started`:`${nTracked} of ${all.length} in deck`}</div></div>
         <div class="acts">
-          <button class="btn sm" onclick="event.stopPropagation();startTriage(${ln})" title="step through this lesson word by word and sort it">Triage</button>
+          ${term?`<button class="btn sm ghost" onclick="event.stopPropagation();rhLesson(${ln},0)" title="hear the lesson's words one by one, write them all, then mark them">聽寫 rehearsal</button>
+          ${all.some(w=>!tmWordSt(w.id)&&(S.settings.includeNames||!isName(w)))?`<button class="btn sm ghost" onclick="event.stopPropagation();libTryFirst(${ln})" title="write each word not started yet before you see it: written right, it skips its first three writes">Try it first</button>`:''}
+          <button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? Each word skips its first three writes and is asked in three days.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
+          :`<button class="btn sm" onclick="event.stopPropagation();startTriage(${ln})" title="step through this lesson word by word and sort it">Triage</button>
           ${hasDlg(ln)?`<button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},1)" title="only the Dialogue I words — the 聽寫一 set">Triage 聽寫一</button>
-          <button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},2)" title="only the Dialogue II words — the 聽寫二 set">Triage 聽寫二</button>`:''}
-          ${term?`<button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? Each word skips its first three writes and is asked in three days.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
-          :nTracked<all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();(LESSON_WORDS[${ln}]||[]).forEach(w=>trackWord(w.id));renderLib();badge()">Study lesson</button>
+          <button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},2)" title="only the Dialogue II words — the 聽寫二 set">Triage 聽寫二</button>`:''}`}
+          ${term?'':nTracked<all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();(LESSON_WORDS[${ln}]||[]).forEach(w=>trackWord(w.id));renderLib();badge()">Study lesson</button>
           <button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? They skip learning and re-check in about 3 weeks.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
           :`<button class="btn sm ghost" onclick="event.stopPropagation();if(confirm('Remove all ${lnLabel(ln)} cards and their progress?')){(LESSON_WORDS[${ln}]||[]).forEach(w=>untrackWord(w.id));renderLib();badge();}">Remove</button>`}
         </div>

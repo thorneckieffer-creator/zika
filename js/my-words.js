@@ -76,6 +76,7 @@ function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of 
   const d=myDeck(), now=Date.now(), learn=[], rev=[], fresh=[], ahead=[];
   for(const id in d.w){ if(f&&!myInTopic(d.w[id],f))continue; for(const m of myModes()){
     const cid=id+':'+m, c=d.c[cid];
+    if(c&&c.t)continue;                              /* a write card on the ladder is the day's set's (js/term.js) */
     if(!c||c.st===undefined){fresh.push(cid);continue;}
     if(c.due<=now)(c.st==='rev'?rev:learn).push(cid); else if(c.st!=='rev')ahead.push(cid);
   }}
@@ -174,7 +175,18 @@ function myRows(ids){
   if(!ids.length)return '<div class="small muted" style="padding:10px 0">No match.</div>';
   return ids.map(id=>{const w=d.w[id];return `<div class="my-row"><div class="tr">${dcZh(w.t)}</div>
     <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
-    ${myState(id)}${mySpk(id)}<button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
+    ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button><button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
+}
+/* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins today's set,
+   then the same rungs as a class word's. Taken off, the card goes, with an Undo. */
+function myOnLadder(id){const c=myDeck().c[id+':prod'];return !!(c&&c.t);}
+function myLadder(id){
+  const d=myDeck(), w=d.w[id], cid=id+':prod'; if(!w)return;
+  if(!w.p){toast('Give it its pinyin first: the write card asks with it');return;}
+  if(myOnLadder(id)){const was=d.c[cid];delete d.c[cid];save();badge();myListOnly();
+    toast('Off the ladder: '+esc(w.t),{action:'Undo',onAction:()=>{d.c[cid]=was;save();badge();myListOnly();}});return;}
+  tmDoLearn(id); badge(); myListOnly();
+  toast('On the ladder: '+esc(w.t)+' · written in today’s set');
 }
 function myListOnly(){const el=document.getElementById('myList'); if(el)el.innerHTML=myRows(myShown());}
 

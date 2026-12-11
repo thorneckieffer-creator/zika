@@ -8,6 +8,8 @@
      node tools/term_sim.mjs forecast --deck FILE [--from DAY] [--to DAY] [--assume N]
                                                          writes and new words per day, by a learner who does every day's set;
                                                          --assume N gives each lesson the app does not hold yet N made-up words
+     node tools/term_sim.mjs oldcap  --deck FILE [--cap N] [--to DAY] [--md 1]
+                                                         the older books per day: what fell due before v70, and what the daily cap serves
 
    A deck is a backup file (zika-progress.json) or an export. Nothing here writes to a deck, a device or the room. */
 import { readFileSync } from 'node:fs';
@@ -40,7 +42,8 @@ if (cmd === 'selftest') { const bad = selftest(); if (bad.length) { console.erro
 else if (cmd === 'forecast') forecast();
 else if (cmd === 'migrate') migrate();
 else if (cmd === 'audit') audit();
-else if (import.meta.url === 'file://' + process.argv[1]) { console.error('usage: node tools/term_sim.mjs selftest | audit | migrate | forecast  (see the top of the file)'); process.exit(2); }
+else if (cmd === 'oldcap') oldcap();
+else if (import.meta.url === 'file://' + process.argv[1]) { console.error('usage: node tools/term_sim.mjs selftest | audit | migrate | forecast | oldcap  (see the top of the file)'); process.exit(2); }
 
 /* the term a deck has, or the one the app would seed it with */
 function termOf(A, S) { const b3 = A.BOOKS.find(b => b.n === 3); return S.term && S.term.lessons ? S.term : A.tm.tmWinter(b3.first); }
@@ -77,6 +80,25 @@ function migrate() {
       if (st.length) { console.log('| Word | Set | Before | After |\n|---|---|---|---|'); st.forEach(o => console.log(`| ${o.t} | ${o.k} | ${o.before} | ${o.after} |`)); console.log(''); }
       const un = rows.filter(o => !o.started); if (un.length) console.log(`Not started, before and after (${un.length}): ` + [1, 2].map(k => `生詞${k === 1 ? '一' : '二'} ` + (un.filter(o => o.k === k).map(o => o.t + (o.hard ? '!' : '')).join(' ') || '—')).join(' · ')); }
   } else out.forEach(o => console.log([lnLabel(A.BOOKS, o.l), o.k, o.id, o.t, o.before, '→', o.after].join('\t')));
+}
+
+/* The older books (and the grammar cards) per day. Before v70 every card that fell due was asked that day: read cards,
+   write cards and grammar cards, and on the first day everything overdue. From v70 their write cards are not asked,
+   and at most --cap of the rest a day, the most-forgotten first; what is not served waits. A card served is taken as
+   answered and not back inside the window, which slightly flatters the queue: a missed card comes back sooner. */
+function oldcap() {
+  const A = load(), { tm } = A, S = readDeck(), now = Date.parse(S._savedAt), cap = +opt('cap', (S.settings || {}).oldCap ?? 15);
+  const cal = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const T = termOf(A, S), from = cal(now), to = opt('to', '2027-03-09'), before = {}, after = {};
+  for (const cid in S.cards) { const c = S.cards[cid]; if (c.st === undefined || c.susp || c.t) continue; const g = cid.startsWith('g:'), w = g ? null : A.byId[cid.split(':')[0]];
+    if (!g && (!w || T.lessons[w.l])) continue; const k = c.due <= now ? from : cal(c.due); if (k > to) continue;
+    before[k] = (before[k] || 0) + 1; if (g || cid.endsWith(':rec')) after[k] = (after[k] || 0) + 1; }
+  const rows = []; let wait = 0, day = from;
+  while (day <= to) { wait += after[day] || 0; const served = Math.min(cap, wait); wait -= served; rows.push({ day, before: before[day] || 0, served, wait }); day = tm.tmAdd(day, 1); }
+  if (opt('md')) { console.log('| Day | Before v70 | v70 serves | Still waiting |\n|---|---|---|---|'); for (const r of rows) console.log(`| ${wd(r.day)} ${r.day.slice(5)} | ${r.before} | ${r.served} | ${r.wait} |`); }
+  else for (const r of rows) console.log(`${wd(r.day)} ${r.day}  before ${String(r.before).padStart(4)}  serves ${String(r.served).padStart(3)}  waiting ${r.wait}`);
+  const b = rows.map(r => r.before);
+  console.log(`\n${rows.length} days · before: ${b.reduce((x, y) => x + y, 0)} cards, most in a day ${Math.max(...b)} · v70: ${rows.reduce((x, r) => x + r.served, 0)} served, never more than ${cap} a day, ${rows[rows.length - 1].wait} still waiting on ${to}`);
 }
 
 function audit() {

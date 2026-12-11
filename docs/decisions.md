@@ -2,6 +2,18 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-11 — v70, every write counts once: the calls made on the way
+
+The brief ([prompts/02-everything-counts-and-tabs.md](prompts/02-everything-counts-and-tabs.md)) fixed what it does; these are the choices it left open.
+
+- **One door for a write, `tmWrite`.** Every place that grades a written word calls it; the first write of a day moves the rung, a later one only counts when it is a miss. A word not yet started becomes a word written cold on ✓ (fourth rung, as "I can already write this" in the sitting) and a word met today on ✗ or ~ (it is then written from memory at the end of the day's set). A second door per drill would have been the layering rule 2 forbids.
+- **The old-book spread is a cap on what is served, not a rewrite of due dates.** At most `oldCap` a day (15), the lowest retrievability first. Moving 1,487 due dates in his deck would have been a one-way change to his progress for no gain: the cap gives the same days and leaves every card as FSRS left it, so lowering or raising the number later is instant and harmless. On his copy it clears the overdue pile by 30 December and turns the February wall (up to 81 a day) into 15 a day, cleared by 10 March ([term-system.md](term-system.md#older-books-and-grammar-v70)).
+- **The older books' write cards are not served at all.** Writing is the ladder's job; a crash-course word he cannot write joins the ladder through Catch-up's intake, which only opens once the day's set is done, so it can never crowd the term.
+- **The homophone hint is the shortest English gloss of the word meant**, shown only when another word he has met has exactly the same pinyin and tones. It does not cap the grade: it tells which word, not how to write it.
+- **Review is always the day's set** once the term has a schedule, and its Done screen holds the three offers and nothing else. The FSRS review is reached by name (`revOld`); the harness's FSRS scenarios now open it that way.
+- **My words on the ladder use the same write card shape (`u…:prod` with `t`) inside `myDeck().c`.** No new store; `tmCards()` merges them for the plan.
+- **The settings the lanes used are deleted by the `_v70` migration** (`prodScope`, `examDay`, `newPerDay`, `newUnlimited`, `newCatchPerDay`, `maxRev`, `revUnlimited`, `burySib`, `dictHint`, `earlyDrill`, and `S.sib`, `S.cintro`). Nothing reads them any more; keeping them would invite the next session to wire them back.
+
 ## 2026-12-10 — v69, the term system: how it was built, and the calls made on the way
 
 The brief fixed what it does ([term-system.md](term-system.md)). These are the choices it left open, each made without asking, as agreed.

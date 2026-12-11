@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 const tabs = ['home', 'rev', 'drill', 'gram', 'brain', 'lib', 'set', 'catch', 'my'];
-const drills = ['rec', 'tone', 'dict', 'sent', 'speak', 'wp', 'read', 'listen', 'sdict', 'mtest', 'tcoach', 'story', 'usage'];
+const drills = ['reh', 'rec', 'tone', 'dict', 'sent', 'speak', 'wp', 'read', 'listen', 'sdict', 'mtest', 'tcoach', 'story', 'usage'];
 const CODE = 'zika-test01';   /* a made-up sync code: the harness's cloud is in memory */
 const SHEETS = ', .modal-card, #syncModal';   /* sheets and modals sit outside the view they belong to */
 
@@ -30,7 +30,7 @@ const opened = [{ name: 'settings', js: `go('set')`, noShot: true }, { name: 'ho
 const otherSaves = change => `{ const o = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); ${change}; __cloud.other(o, 'iPad', Date.now() + 1000); }`;
 
 /* one sitting of reviews through the real screen: show the answer, grade, next */
-const study = max => `{ go('rev'); let n = 0; while (cur && n < ${max}) { reveal(); const r = Math.random(); grade(r < 0.1 ? 1 : r < 0.25 ? 2 : r < 0.85 ? 3 : 4); __tick(15000); n++; } go('home'); }`;
+const study = max => `{ revOld(); let n = 0; while (cur && n < ${max}) { reveal(); const r = Math.random(); grade(r < 0.1 ? 1 : r < 0.25 ? 2 : r < 0.85 ? 3 : 4); __tick(15000); n++; } go('home'); }`;
 const saved = `const saved = () => new Promise(r => __realSetTimeout(r, 0));`;
 const nextMorning = `{ const d = new Date(__now() + ${DAY}); d.setHours(9, 12 + d.getDate(), 0, 0); __setNow(d.getTime()); }`;
 const knowLessons = (a, z) => `for (let l = ${a}; l <= ${z}; l++) (LESSON_WORDS[l] || []).forEach(w => markKnown(w.id));`;
@@ -75,7 +75,20 @@ export const scenarios = [
     { name: 'catch-up-tab', js: `go('catch')` }, { name: 'settings', js: `go('set')`, noShot: true }, { name: 'open-again', reload: true }] },
   { name: 'first-run-book-2', sizes: ['phone'], steps: [
     { name: 'pick-lesson', js: `WELCOME.ln = 22; shWelcome()` }, { name: 'know-earlier', js: `WELCOME.known = true; shWelcome()` },
-    { name: 'start', js: `shWelcomeDone()` }, { name: 'library', js: `go('lib')`, noShot: true }, { name: 'grammar', js: `go('gram')`, noShot: true }] },
+    { name: 'start', js: `shWelcomeDone()` }, { name: 'library', js: `go('lib')`, noShot: true }, { name: 'grammar', js: `go('gram')`, noShot: true },
+    /* the earlier lessons are marked known after the term is set, so no rung is written on their cards (v70) */
+    { name: 'no-stale-ladder', js: `const stale = Object.keys(S.cards).filter(k => k.endsWith(':prod') && S.cards[k].t && !tmHas(k.split(':')[0])).length;
+        if (stale) throw new Error('first run: the welcome sheet wrote ' + stale + ' rungs on cards outside the term');
+        if (tmCrashIds().length || tmCrashPlan().left) throw new Error('first run: rungs from the welcome sheet are served as crash-course writes');
+        go('catch'); return [stale, tmCrashIds().length, catchCount(), tmOlderName(), document.querySelector('#vCatch .hero .lab').textContent]` }] },
+  /* a new learner joining at Book 3 Lesson 1: the crash course lies wholly inside the term, so Catch-up has no ring and no test to point to (v70) */
+  { name: 'first-run-book-3', sizes: ['phone', 'tablet'], steps: [
+    { name: 'pick-lesson', js: `WELCOME.ln = BOOKS.find(b => b.n === 3).first; shWelcome()` }, { name: 'know-earlier', js: `WELCOME.known = true; shWelcome()` },
+    { name: 'start', js: `shWelcomeDone()` },
+    { name: 'catch-up', js: `go('catch'); const v = document.getElementById('vCatch'), ring = !!v.querySelector('.hero-ring'), lad = document.getElementById('crashLadder').textContent;
+        if (ring) throw new Error('Catch-up shows a crash-course ring when every crash-course lesson is in the term');
+        if (/sort more/.test(lad)) throw new Error('Catch-up points to a test it does not offer');
+        return [v.querySelector('.hero .lab').textContent, v.querySelectorAll('.crow').length, lad.trim().replace(/\\s+/g, ' ')]` }] },
   { name: 'first-run-other-device', sizes: ['phone'], steps: [{ name: 'link-instead', js: `shWelcomeLink()` }, { name: 'close-and-reopen', reload: true }] },
   { name: 'fresh-roam', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 150, seed: 5 }] },
 
@@ -86,16 +99,16 @@ export const scenarios = [
     { name: 'where-you-are', js: `shCourse()` },
     { name: 'where-closed', js: `shClose()` },
     { name: 'dark', js: `toggleTheme(); go('home')` },
-    { name: 'dark-review', js: `go('rev'); reveal()` },
+    { name: 'dark-review', js: `revOld(); reveal()` },
   ] },
 
   /* a review sitting, card by card */
   { name: 'review', fixture: 'deck', steps: [
-    { name: 'front', js: `go('rev')` },
+    { name: 'front', js: `revOld()` },
     ...[3, 1, 4, 2, 3, 3, 1, 3].flatMap((g, i) => [{ name: `card${i}-answer`, js: `reveal()`, noShot: i > 2 }, { name: `card${i}-grade${g}`, js: `grade(${g}); __tick(20000)`, noShot: i > 2 }]),
     { name: 'undo', js: `doUndo()`, noShot: true }, { name: 'undo-again', js: `doUndo()`, noShot: true },
     { name: 'know', js: `skipKnown('k')`, noShot: true }, { name: 'mastered', js: `skipKnown('m')`, noShot: true },
-    { name: 'next-day', js: `__tick(${DAY}); go('home')` }, { name: 'next-day-review', js: `go('rev'); reveal()` },
+    { name: 'next-day', js: `__tick(${DAY}); go('home')` }, { name: 'next-day-review', js: `revOld(); reveal()` },
   ] },
 
   /* each drill: its opening screen, then random use */
@@ -109,14 +122,14 @@ export const scenarios = [
   /* cloud sync against the harness's stand-in for Firebase: nothing here reaches a real database */
   { name: 'sync-first-push', fixture: 'deck', local: { zika_sync_code: CODE }, cloud: { code: CODE }, steps: [
     { name: 'settings', js: `go('set')` },
-    { name: 'grade-pushes', js: `go('rev'); reveal(); grade(3); __tick(5000)`, noShot: true },
+    { name: 'grade-pushes', js: `revOld(); reveal(); grade(3); __tick(5000)`, noShot: true },
     { name: 'copy-code', js: `fbCopyCode(); fbCopyLink()`, noShot: true },
     { name: 'unlink', js: `go('set'); fbUnlink()`, noShot: true },
     { name: 'new-code', js: `fbNewCode(); __cloud.code = SYNC.code`, noShot: true },
     { name: 'home', js: `go('home')`, noShot: true },
   ] },
   { name: 'sync-link-fresh', hash: '#sync=' + CODE, cloud: { code: CODE, remote: 'deck' }, steps: [
-    { name: 'home', js: `go('home')` }, { name: 'settings', js: `go('set')` }, { name: 'review', js: `go('rev'); reveal(); grade(3); __tick(5000)`, noShot: true },
+    { name: 'home', js: `go('home')` }, { name: 'settings', js: `go('set')` }, { name: 'review', js: `revOld(); reveal(); grade(3); __tick(5000)`, noShot: true },
     { name: 'undo-adopt', js: `fbRevert()`, noShot: true },
   ] },
   { name: 'sync-conflict-use-theirs', fixture: 'deck', local: { zika_sync_code: CODE }, cloud: { code: CODE, remote: 'deck' }, steps: [
@@ -128,10 +141,10 @@ export const scenarios = [
   { name: 'sync-live', fixture: 'deck', sizes: ['phone'], local: { zika_sync_code: CODE }, cloud: { code: CODE }, steps: [
     { name: 'other-device-saves', js: `__tick(60000); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 27; o.hard = []; __cloud.other(o, 'iPad', Date.now())` },
     { name: 'undo', js: `fbRevert()`, noShot: true },
-    { name: 'clash', js: `go('rev'); reveal(); grade(3); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 26; __cloud.other(o, 'iPad', Date.now() + 5)`, noShot: true },
+    { name: 'clash', js: `revOld(); reveal(); grade(3); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 26; __cloud.other(o, 'iPad', Date.now() + 5)`, noShot: true },
     { name: 'after-clash', js: `__tick(9000)`, noShot: true },
     { name: 'pull-now', js: `const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 25; __cloud.other(o, 'iPhone', Date.now() + 9); await fbPullNow()`, noShot: true },
-    { name: 'other-device-is-ahead', js: `__tick(30000); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 24; __cloud.put('rooms/' + SYNC.code + '/study_state', { v: 18, json: JSON.stringify(o), device: 'iPad', device_id: 'other-device', synced_at: Date.now() + 600000, bytes: 1 }); SYNC.unsub && SYNC.unsub(); SYNC.unsub = null; go('rev'); reveal(); grade(4)`, noShot: true },
+    { name: 'other-device-is-ahead', js: `__tick(30000); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 24; __cloud.put('rooms/' + SYNC.code + '/study_state', { v: 18, json: JSON.stringify(o), device: 'iPad', device_id: 'other-device', synced_at: Date.now() + 600000, bytes: 1 }); SYNC.unsub && SYNC.unsub(); SYNC.unsub = null; revOld(); reveal(); grade(4)`, noShot: true },
     { name: 'rejected-write', js: `__tick(3000)` },
   ] },
   { name: 'sync-roam', fixture: 'deck', sizes: ['phone'], local: { zika_sync_code: CODE }, cloud: { code: CODE }, monkeys: [
@@ -142,7 +155,7 @@ export const scenarios = [
      from the independent review of the restructure, November 2026.) */
   { name: 'open-new-day', fixture: 'deck', local: unlinked, steps: opened },
   { name: 'open-same-day', fixture: 'deck', at: Date.parse('2026-11-18T21:00:00+08:00'), local: unlinked, steps: opened },
-  { name: 'open-twice', fixture: 'deck', local: unlinked, sizes: ['phone'], steps: [{ name: 'study', js: `go('rev'); reveal(); grade(3); reveal(); grade(1); __tick(30000)`, noShot: true }, { name: 'open-again', reload: true }, ...opened, { name: 'and-again-next-morning', js: `__tick(${DAY})`, noShot: true }, { name: 'open-next-day', reload: true }] },
+  { name: 'open-twice', fixture: 'deck', local: unlinked, sizes: ['phone'], steps: [{ name: 'study', js: `revOld(); reveal(); grade(3); reveal(); grade(1); __tick(30000)`, noShot: true }, { name: 'open-again', reload: true }, ...opened, { name: 'and-again-next-morning', js: `__tick(${DAY})`, noShot: true }, { name: 'open-next-day', reload: true }] },
   { name: 'open-linked-idle-cloud-newer', fixture: 'deck', local: linkedIdle, cloud: { code: CODE, remote: 'deck', remoteAt: T0 - 3600000 }, steps: opened },
   { name: 'open-linked-idle-then-other-saves', fixture: 'deck', local: linkedIdle, cloud: { code: CODE }, sizes: ['phone'], steps: [{ name: 'other-saves', js: `__tick(60000);` + otherSaves(`o.settings.curLesson = 27`), noShot: true }, { name: 'a-little-later', js: `__tick(5000)`, noShot: true }] },
   { name: 'open-one-migration-behind', fixture: 'deck', sizes: ['phone'], local: { ...linkedIdle, shida_b1_fsrs_v2: altered(['_v38'], S => { delete S.exam; }) }, cloud: { code: CODE, remote: 'deck', remoteAt: T0 - 3600000 }, steps: opened },
@@ -166,7 +179,7 @@ export const scenarios = [
     { name: 'a-word-from-it', js: `document.querySelector('#dcSheet .dc-w').click()` },
     { name: 'back', js: `dcBack(); return dcTop() + ' ' + DCV.stack.length`, noShot: true },
     { name: 'close', js: `dcClose(); return dcIsOpen()`, noShot: true },
-    { name: 'over-a-card', js: `go('rev'); reveal(); document.querySelector('#vRev .bigzh .dcc').click()` },
+    { name: 'over-a-card', js: `revOld(); reveal(); document.querySelector('#vRev .bigzh .dcc').click()` },
     { name: 'keys-stay-out', js: `const n = SES.n, c = cur; for (const k of ['3', ' ', 'r', 'u']) (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k === ' ' ? 'Space' : '', bubbles: true, cancelable: true })); return [SES.n === n, cur === c, view, dcIsOpen()].join(' ')`, noShot: true },
     { name: 'escape-closes', js: `document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return dcIsOpen()`, noShot: true },
     { name: 'search', js: `go('lib'); libQueue('eat'); __tick(200)`, noShot: true },
@@ -187,7 +200,7 @@ export const scenarios = [
   /* The start-up file never arrives: the page says so, covers everything, and the deck is as it was. */
   { name: 'start-file-lost', fixture: 'deck', local: unlinked, sizes: ['phone'], query: '?drop=js/boot.js', steps: [
     { name: 'try-the-tabs', js: `const hit = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.closest('#loadFail') ? 'covered' : (e ? e.tagName + '#' + e.id : 'nothing'); }; return [hit(120, 820), hit(195, 400), hit(350, 30), hit(40, 30)]` },
-    { name: 'a-grade-anyway', js: `try { go('rev'); reveal(); grade(3); } catch (e) {} __tick(3000)`, noShot: true }] },
+    { name: 'a-grade-anyway', js: `try { revOld(); reveal(); grade(3); } catch (e) {} __tick(3000)`, noShot: true }] },
   /* Any other file never arrives, or arrives cut short. Start-up itself is there, so without a refusal it would run
      with a piece missing and the keyboard would drive what is left: the checker graded a card under the message
      this way (v63, first pass), then reached the buttons under it with Tab, found the stylesheet's loss unreported
@@ -206,7 +219,7 @@ export const scenarios = [
         return { cover: !!document.getElementById('loadFail'), says: (document.getElementById('loadFail') || {}).textContent, started: !!window.zikaStarted, deckOpen: typeof DECK_READY === 'undefined' ? 'no deck code' : DECK_READY,
           focus: document.activeElement && document.activeElement.textContent, tried: under.length, reached, shut: [...document.body.children].every(e => e.id === 'loadFail' || e.inert === true),
           view: typeof view === 'undefined' ? null : view, storage: JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])) === window.__before ? 'as it was' : 'CHANGED' }` },
-    { name: 'a-grade-anyway', js: `try { toggleTheme(); } catch (e) {} try { go('rev'); reveal(); grade(3); } catch (e) {} __tick(3000); return localStorage.getItem('shida_b1_fsrs_v2') === new Map(JSON.parse(window.__before)).get('shida_b1_fsrs_v2') ? 'the deck is as it was' : 'THE DECK CHANGED'`, noShot: true }] })),
+    { name: 'a-grade-anyway', js: `try { toggleTheme(); } catch (e) {} try { revOld(); reveal(); grade(3); } catch (e) {} __tick(3000); return localStorage.getItem('shida_b1_fsrs_v2') === new Map(JSON.parse(window.__before)).get('shida_b1_fsrs_v2') ? 'the deck is as it was' : 'THE DECK CHANGED'`, noShot: true }] })),
   /* A script that is not the app's (one an extension or a blocker put on the page) fails before start-up has
      finished: the app starts all the same. v63 took it for a file of its own and shut the app (third pass). Start-up
      is held back so that the failure always comes first. */
@@ -228,28 +241,28 @@ export const scenarios = [
     { name: 'welcome-done', js: `shWelcome(); shWelcomeDone(); __tick(3000)`, noShot: true }, { name: 'open-again', reload: true }] },
 
   /* a device in dark mode with the theme left on "auto"; a chosen look */
-  { name: 'dark-auto', fixture: 'deck', scheme: 'dark', steps: [{ name: 'settings', js: `go('set')` }, { name: 'review', js: `go('rev'); reveal()` }] },
+  { name: 'dark-auto', fixture: 'deck', scheme: 'dark', steps: [{ name: 'settings', js: `go('set')` }, { name: 'review', js: `revOld(); reveal()` }] },
   { name: 'dark-fresh', scheme: 'dark', sizes: ['phone'], steps: [{ name: 'settings', js: `go('set')` }] },
-  { name: 'dark-forced-light', fixture: 'deck', scheme: 'dark', sizes: ['phone'], local: { shida_b1_fsrs_v2: altered([], S => { S.settings.theme = 'light'; }), zika_look: JSON.stringify({ t: 'light', p: '', a: '', z: '' }) }, steps: [{ name: 'review', js: `go('rev')` }] },
-  { name: 'look-clean-blue-kai-dark', fixture: 'deck', local: { shida_b1_fsrs_v2: altered([], S => { S.settings.palette = 'clean'; S.settings.accent = 'blue'; S.settings.zhFont = 'kai'; S.settings.theme = 'dark'; }) }, steps: [{ name: 'review', js: `go('rev'); reveal()` }, { name: 'settings', js: `go('set')` }] },
+  { name: 'dark-forced-light', fixture: 'deck', scheme: 'dark', sizes: ['phone'], local: { shida_b1_fsrs_v2: altered([], S => { S.settings.theme = 'light'; }), zika_look: JSON.stringify({ t: 'light', p: '', a: '', z: '' }) }, steps: [{ name: 'review', js: `revOld()` }] },
+  { name: 'look-clean-blue-kai-dark', fixture: 'deck', local: { shida_b1_fsrs_v2: altered([], S => { S.settings.palette = 'clean'; S.settings.accent = 'blue'; S.settings.zhFont = 'kai'; S.settings.theme = 'dark'; }) }, steps: [{ name: 'review', js: `revOld(); reveal()` }, { name: 'settings', js: `go('set')` }] },
 
   /* with the app's animations on (every other scenario asks for reduced motion) */
-  { name: 'motion-review', fixture: 'deck', motion: true, sizes: ['phone'], steps: [{ name: 'front', js: `go('rev')`, noShot: true }, ...[3, 1, 4, 3].flatMap((g, i) => [{ name: `card${i}`, js: `reveal(); grade(${g}); __tick(20000)`, noShot: true }])],
+  { name: 'motion-review', fixture: 'deck', motion: true, sizes: ['phone'], steps: [{ name: 'front', js: `revOld()`, noShot: true }, ...[3, 1, 4, 3].flatMap((g, i) => [{ name: `card${i}`, js: `reveal(); grade(${g}); __tick(20000)`, noShot: true }])],
     monkeys: [{ name: 'roam', steps: 120, seed: 31 }] },
 
-  /* a sitting that crosses midnight; lanes, a catch-up lesson, a quick sitting, grammar cards, leeches */
+  /* a sitting that crosses midnight; the older books under their daily cap, Catch-up, grammar cards, leeches */
   { name: 'midnight', fixture: 'deck', sizes: ['phone'], at: Date.parse('2026-11-20T23:57:00+08:00'), steps: [
-    { name: 'start', js: `go('rev')`, noShot: true },
+    { name: 'start', js: `revOld()`, noShot: true },
     ...[3, 1, 3, 4, 2, 3, 1, 3, 3, 3].map((g, i) => ({ name: `card${i}`, js: `reveal(); grade(${g}); __tick(40000)`, noShot: true })),
-    { name: 'home', js: `go('home')` }, { name: 'undo', js: `go('rev'); doUndo(); doUndo(); doUndo()`, noShot: true }, { name: 'brain', js: `go('brain')`, noShot: true }] },
-  { name: 'lanes', fixture: 'deck', sizes: ['phone'], steps: [
+    { name: 'home', js: `go('home')` }, { name: 'undo', js: `revOld(); doUndo(); doUndo(); doUndo()`, noShot: true }, { name: 'brain', js: `go('brain')`, noShot: true }] },
+  { name: 'older-books', fixture: 'deck', sizes: ['phone'], steps: [
     { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade', js: `reveal(); grade(3); reveal(); grade(1); __tick(20000)`, noShot: true },
-    { name: 'lane-catch', js: `go('home'); startLane('catch'); return [cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade-catch', js: `for (let i = 0; i < 6 && cur; i++) { reveal(); grade(i % 3 ? 3 : 1); __tick(20000); } return [S.intro, S.cintro, S.gintro]`, noShot: true },
-    { name: 'catch-lesson', js: `go('home'); startCatchLesson(24); return [view, cur]`, noShot: true },
+    { name: 'catch-up', js: `go('catch'); return [catchCount(), oldCap(), [...document.querySelectorAll('#vCatch .btn')].filter(b => !b.classList.contains('ghost') && !b.classList.contains('sm')).map(b => b.textContent.trim())]` },
+    { name: 'catch-up-older', js: `[...document.querySelectorAll('#vCatch .btn')].find(b => b.textContent.trim().startsWith('Review ')).click(); const n0 = oldDoneToday(); for (let i = 0; i < 40 && cur; i++) { reveal(); grade(3); __tick(20000); } return [n0, oldDoneToday(), oldCap(), view]`, noShot: true },
     { name: 'grammar-cards', js: `go('home'); const g = Object.keys(S.cards).filter(isGram).slice(0, 6); g.forEach((c, i) => rate(c, 1 + i % 4)); return [S.intro, S.gintro, g.map(c => S.cards[c].st)]`, noShot: true },
     { name: 'leech', js: `const c = Object.keys(S.cards).find(k => !isGram(k) && S.cards[k].st === 'rev'); S.cards[c].lapses = 3; rate(c, 1); const a = [S.cards[c].lapses, isHard(c.split(':')[0])]; S.cards[c].st = 'rev'; S.cards[c].lapses = 6; rate(c, 1); return [a, S.cards[c].susp, S.cards[c].leech]`, noShot: true }] },
   { name: 'sync-burst', fixture: 'deck', sizes: ['phone'], local: linkedIdle, cloud: { code: CODE }, steps: [
-    { name: 'burst', js: `go('rev'); for (let i = 0; i < 4 && cur; i++) { reveal(); grade(3); __tick(300); } fbPush(); reveal(); grade(2); fbPush(); __tick(100)`, noShot: true },
+    { name: 'burst', js: `revOld(); for (let i = 0; i < 4 && cur; i++) { reveal(); grade(3); __tick(300); } fbPush(); reveal(); grade(2); fbPush(); __tick(100)`, noShot: true },
     { name: 'to-the-background', js: `reveal(); grade(3); document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pagehide')); __tick(3000)`, noShot: true }] },
 
   /* ---- v67, "ready the app" ---- */
@@ -284,7 +297,7 @@ export const scenarios = [
      on in memory and still reaches the room, and the banner goes when a save gets through again. The two refusals the
      app makes on purpose (before start-up; an empty deck over a full one) are not this and say nothing. */
   { name: 'storage-full', fixture: 'deck', local: linkedIdle, cloud: { code: CODE }, steps: [   /* `saved()`: a save is written at the end of the tick that asked for it */
-    { name: 'a-grade-is-stored', js: `${saved} go('rev'); reveal(); grade(3); await saved(); __tick(2000); return [!!document.getElementById('saveBanner'), DECK_UNSTORED]`, noShot: true },
+    { name: 'a-grade-is-stored', js: `${saved} revOld(); reveal(); grade(3); await saved(); __tick(2000); return [!!document.getElementById('saveBanner'), DECK_UNSTORED]`, noShot: true },
     { name: 'refusals-on-purpose-say-nothing', js: `const keep = S.cards; S.cards = {}; const empty = deckStore(), held = DECK_HELD; S.cards = keep; const back = deckStore();
         DECK_READY = false; const early = deckStore(); DECK_READY = true;
         return { emptyOverFull: empty, held, storedAgain: back, beforeStartUp: early, banner: !!document.getElementById('saveBanner'), unstored: DECK_UNSTORED }`, noShot: true },
@@ -293,7 +306,7 @@ export const scenarios = [
     { name: 'still-full', js: `${saved} const since = DECK_UNSTORED; reveal(); grade(1); await saved(); __tick(60000); reveal(); grade(3); await saved(); __tick(2000); go('home'); const b = document.getElementById('saveBanner'); return [getComputedStyle(b).display, DECK_UNSTORED === since ? 'since the first refusal' : 'THE TIME MOVED', document.querySelectorAll('#saveBanner').length]` },
     { name: 'the-room-still-gets-it', js: `__tick(5000); await new Promise(r => __realSetTimeout(r, 60)); const o = JSON.parse(__cloud.read('rooms/' + SYNC.code + '/study_state').json), d = dkey(new Date()); return [JSON.stringify(o.log[d]) === JSON.stringify(S.log[d]) ? 'the room has today as it is in memory' : 'THE ROOM IS BEHIND', JSON.stringify(JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')).log[d]) === JSON.stringify(S.log[d]) ? 'THE DEVICE HAS IT TOO?' : 'the device does not']`, noShot: true },
     { name: 'settings-while-full', js: `go('set')`, noShot: true },
-    { name: 'room-again', js: `${saved} Storage.prototype.setItem = window.__realSet; go('rev'); reveal(); grade(3); await saved(); __tick(2000); const b = document.getElementById('saveBanner'); return [getComputedStyle(b).display, DECK_UNSTORED]` },
+    { name: 'room-again', js: `${saved} Storage.prototype.setItem = window.__realSet; revOld(); reveal(); grade(3); await saved(); __tick(2000); const b = document.getElementById('saveBanner'); return [getComputedStyle(b).display, DECK_UNSTORED]` },
     { name: 'open-again', reload: true }] },
   /* Today's entry in the time-lapse is found by its date. Another device's later day is already in the list: today goes
      in before it, is not added twice on the next open, and a change of stage is written to today and not to the last entry. */
@@ -323,7 +336,7 @@ export const scenarios = [
      mark is kept on the device and not in the deck; the same button takes it off. Marking moves no grade button, and the
      keys 1–4 still grade. Settings → Audio counts, copies and clears. */
   { name: 'sounds-wrong', fixture: 'deck', local: unlinked, steps: [
-    { name: 'question-side', js: `go('rev'); return ['buttons on the question side: ' + document.querySelectorAll('#vRev .awb').length, modeOf(cur)]`, noShot: true },
+    { name: 'question-side', js: `revOld(); return ['buttons on the question side: ' + document.querySelectorAll('#vRev .awb').length, modeOf(cur)]`, noShot: true },
     { name: 'answer-side', js: `reveal(); const b = document.querySelector('#vRev .awb'); return [b.textContent, b.getAttribute('aria-pressed'), b.dataset.t, b.dataset.p]` },
     { name: 'marked', js: `const g = () => JSON.stringify([...document.querySelectorAll('#vRev .grades button, #vRev .stage, #vRev .spk')].map(x => { const r = x.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })); const before = g(), deck = JSON.stringify(S);
         document.querySelector('#vRev .awb').click();
@@ -331,8 +344,8 @@ export const scenarios = [
     { name: 'key-3-still-grades', js: `const n = SES.n, c = cur; const b = document.querySelector('#vRev .awb'); b.focus(); b.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true, cancelable: true })); return [SES.n - n, cur !== c, awList().length]`, noShot: true },
     { name: 'mark-and-take-off', js: `if (!revealed) reveal(); const b = () => document.querySelector('#vRev .awb'); b().click(); const on = [b().getAttribute('aria-pressed'), awList().length]; b().click(); return [on, b().getAttribute('aria-pressed'), awList().length]`, noShot: true },
     { name: 'keys-1-2-4', js: `const out = []; for (const k of ['1', '2', '4']) { if (!revealed) reveal(); const n = SES.n; document.querySelector('#vRev .awb').click(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); out.push(k + ':' + (SES.n - n)); __tick(20000); } return [out, awList().map(x => x.t + ' ' + x.v)]`, noShot: true },
-    { name: 'a-write-card', js: `go('home'); REV_FILTER = c => modeOf(c) === 'prod'; go('rev'); const q = document.querySelectorAll('#vRev .awb').length; reveal(); return [modeOf(cur), 'on the question side: ' + q, 'on the answer side: ' + document.querySelectorAll('#vRev .awb').length]` },
-    { name: 'a-grammar-card', js: `go('home'); REV_FILTER = isGram; go('rev'); const had = !!cur; if (cur) reveal(); return [had, document.querySelectorAll('#vRev .awb').length]`, noShot: true },
+    { name: 'a-write-card', js: `go('home'); const id = Object.keys(S.cards).find(k => k.endsWith(':prod') && !isGram(k) && byId[k.split(':')[0]]).split(':')[0]; drillDictRun([id], 'one'); const q = document.querySelectorAll('#vDrill .awb').length; dq.state = 'reveal'; renderDrill(); return [drillMode, 'on the question side: ' + q, 'on the answer side: ' + document.querySelectorAll('#vDrill .awb').length]` },
+    { name: 'a-grammar-card', js: `go('home'); revOld(); const had = !!cur && isGram(cur); if (cur) reveal(); return [had, cur && isGram(cur) ? document.querySelectorAll('#vRev .awb').length : 'not a grammar card']`, noShot: true },
     { name: 'dictionary', js: `go('lib'); libBook = 1; openLessons[3] = true; renderLib(); document.querySelector('#libResults .wrow .tr .dcc').click(); const b = document.querySelector('#dcSheet .awb'); const was = b.getAttribute('aria-pressed'); b.click(); return [dcTop(), was, document.querySelector('#dcSheet .awb').getAttribute('aria-pressed'), awList().length]` },
     { name: 'a-word-in-it', js: `document.querySelector('#dcSheet .dc-w').click(); const b = document.querySelector('#dcSheet .awb'); b.click(); return [dcTop(), b.dataset.p, awList().length]`, noShot: true },
     { name: 'settings-row', js: `dcClose(); go('set'); const r = document.getElementById('awRow'); r.scrollIntoView({ block: 'center' }); return [r.querySelector('b').textContent, [...r.querySelectorAll('button')].map(b => b.textContent + (b.disabled ? ' (off)' : ''))]` },
@@ -341,8 +354,8 @@ export const scenarios = [
     { name: 'clear', js: `shClose(); document.querySelectorAll('#awRow button')[1].click(); return [awList().length, localStorage.getItem('zika_sounds_wrong_v1'), document.getElementById('awRow').querySelector('b').textContent]`, noShot: true },
     { name: 'undo-clear', js: `document.querySelector('#toastHost .tact').click(); return [awList().length, document.getElementById('awRow').querySelector('b').textContent]`, noShot: true },
     { name: 'open-again', reload: true },
-    { name: 'still-there', js: `go('set'); const n = document.getElementById('awRow').querySelector('b').textContent; go('rev'); reveal(); return [n, Object.keys(S).includes('aw'), JSON.stringify(S).includes('zika_sounds_wrong')]`, noShot: true },
-    { name: 'night', js: `toggleTheme(); go('rev'); reveal(); document.querySelector('#vRev .awb').click()` },
+    { name: 'still-there', js: `go('set'); const n = document.getElementById('awRow').querySelector('b').textContent; revOld(); reveal(); return [n, Object.keys(S).includes('aw'), JSON.stringify(S).includes('zika_sounds_wrong')]`, noShot: true },
+    { name: 'night', js: `toggleTheme(); revOld(); reveal(); document.querySelector('#vRev .awb').click()` },
     { name: 'night-settings', js: `go('set'); document.getElementById('awRow').scrollIntoView({ block: 'center' })` }] },
 
   /* ---- v69, the term system ---- */
@@ -445,12 +458,73 @@ export const scenarios = [
     { name: 'open-again', reload: true },
     { name: 'not-twice', js: `const again = JSON.parse(localStorage.getItem('zika_pre_v69')); return [!!again.settings._v69, S.cards['w1232:prod'].t]`, noShot: true }] },
 
+  /* ---- v70: one word, one record ---- */
+  /* Every graded write is the same event: a 聽寫 drill, a rehearsal, the day's set. The first of a day moves the rung
+     and takes the word out of the day's set; a later one changes nothing unless it is a miss, which drops it. The write
+     card's front is the pinyin, the meaning one tap away and capping the grade at ~. Then each tab opens where it
+     should, and the older books never serve more than their cap on any day of a simulated March. */
+  { name: 'one-record', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
+    { name: 'today', js: `
+        window.O = { ok(c, msg) { if (!c) throw new Error('one-record: ' + msg); return c; }, t(id) { return JSON.stringify((S.cards[id + ':prod'] || {}).t || null); },
+          inSet(id) { const p = tmNow(); return p.due.concat(p.fresh, p.pend, p.again).some(x => x.id === id); },
+          write(id, g) { drillDictRun([id], 'one word'); dq.state = 'reveal'; renderDrill(); drillGrade(g); },
+          next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
+          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; } };
+        go('home'); const p = tmNow(); O.ok(p.fresh.length > 1, 'nothing new on the first day of the set'); window.O.w = p.fresh[0].id; window.O.n0 = p.left;
+        return [p.day, p.total, p.fresh.length, byId[O.w].t, SYNC.code]`, noShot: true },
+    { name: 'the-write-card-front', js: `go('rev'); const st = document.querySelector('#vRev .stage'), w = byId[TS.cur];
+        O.ok(st.querySelector('.pyline.wfront'), 'the write card does not show the pinyin'); O.ok(!st.textContent.includes(w.m), 'the meaning is on the front before it was asked for');
+        O.ok(!st.textContent.includes(w.t.split('（')[0]), 'the word is on the question side');
+        return [TS.kind, st.querySelector('.pyline').textContent, [...st.querySelectorAll('.link')].map(e => e.textContent)]` },
+    { name: 'meaning-caps-the-grade', js: `tmSitPeek(); if (TS.kind !== 'new') tmSitReveal(); const b = [...document.querySelectorAll('#vRev .grades button')].map(x => x.textContent.trim());
+        O.ok(document.querySelector('#vRev .meaning.peeked'), 'the meaning did not appear'); if (TS.kind !== 'new') O.ok(!b.some(x => /Wrote it/.test(x)), 'after the meaning ✓ is still offered: ' + b);
+        return [TS.kind, b]` },
+    { name: 'a-drill-write', js: `go('home'); const id = O.w, before = O.t(id); O.ok(O.inSet(id), 'the word is not in today\\'s set to start with'); O.write(id, 3);
+        const t = JSON.parse(O.t(id)); O.ok(t && t.r === 4 && t.l === tmToday(), 'a ✓ in the 聽寫 drill did not move the rung: ' + O.t(id)); O.ok(!O.inSet(id), 'the word written in a drill is still in today\\'s set');
+        O.ok(tmNow().left === O.n0 - 1, 'the day\\'s set did not shrink by one: ' + tmNow().left + ' left, from ' + O.n0); window.O.after = O.t(id);
+        return [before, t, tmNow().left, view, drillMode]` },
+    { name: 'written-again-counts-once', js: `const id = O.w; O.write(id, 3); O.ok(O.t(id) === O.after, 'a second ✓ the same day moved the rung again');
+        rhRun([id], 'again', 'home'); rhMark(id, 3); rhSave(); O.ok(O.t(id) === O.after, 'a rehearsal ✓ the same day moved the rung again'); O.write(id, 2); O.ok(O.t(id) === O.after, 'a ~ after a ✓ the same day changed the word');
+        return [O.t(id), RH.saved && RH.saved.n]`, noShot: true },
+    { name: 'a-later-miss-drops-it', js: `const id = O.w; O.write(id, 1); const t = JSON.parse(O.t(id)); O.ok(t.r === 1 && t.a === tmToday(), 'a miss after the day\\'s write did not drop the word: ' + O.t(id));
+        O.ok(tmNow().again.some(x => x.id === id), 'the missed word is not asked again today'); return [t, tmNow().again.length]`, noShot: true },
+    { name: 'first-day-done', js: `const n = O.sit(); O.ok(tmNow().left === 0, 'the day is not done after its sitting'); return [n, tmNow().done, JSON.parse(O.t(O.w))]`, noShot: true },
+    { name: 'next-day-a-due-word', js: `O.next(); const p = tmNow(), d = p.due.find(x => x.id !== O.w); O.ok(d, 'nothing is due on the second day'); const id = d.id, r0 = tmWordSt(id).r, n0 = p.left;
+        O.write(id, 3); const t = JSON.parse(O.t(id)); O.ok(t.r === r0 + 1 && !O.inSet(id) && tmNow().left === n0 - 1, 'a drill ✓ on a due word did not move it one rung and out of the set: ' + JSON.stringify([r0, d, O.t(id), O.inSet(id), n0, tmNow().left]));
+        const once = O.t(id); O.write(id, 3); O.ok(O.t(id) === once, 'a second drill ✓ moved it again'); return [byId[id].t, r0, t, tmNow().left]`, noShot: true },
+    { name: 'the-crash-course-is-a-write', js: `const p = tmNow(), id = p.fresh.length ? p.fresh[0].id : null; O.ok(id, 'nothing new on the second day'); const n0 = p.left, log0 = JSON.stringify(S.log[dkey(new Date())]);
+        const T = mtGet(), keep = { order: T.order, i: T.i }; T.order = [id]; T.i = 0; mtMark('m'); const t = JSON.parse(O.t(id));
+        O.ok(t && t.r === 4 && !O.inSet(id) && tmNow().left === n0 - 1, 'a ★ in the crash course on a word of the day\\'s set is not its write: ' + O.t(id));
+        mtUndo(); O.ok(O.t(id) === 'null' && O.inSet(id) && tmNow().left === n0 && JSON.stringify(S.log[dkey(new Date())]) === log0, 'undo in the crash course did not take the write back');
+        T.order = [id]; T.i = 0; mtMark('r'); const m = JSON.parse(O.t(id)); O.ok(m && m.r === 0, 'a word read but not written is not met today: ' + O.t(id)); mtUndo(); Object.assign(T, keep);
+        return [byId[id].t, t, m]`, noShot: true },
+    { name: 'the-cap-counts-grades-only', js: `const n0 = oldDoneToday(), id = Object.keys(S.cards).map(k => k.split(':')[0]).find(w => byId[w] && !tmHas(w) && byId[w].l < 20);
+        markKnown(id); markMastered(id); O.ok(oldDoneToday() === n0, 'marking a word known used up the older books\\' cap'); return [n0, oldDoneToday(), byId[id].t]`, noShot: true },
+    { name: 'the-hint-names-the-word-meant', js: `const ids = tmM().lessons.flatMap(L => L.sets.flatMap(s => s.ids)), hit = ids.map(id => [byId[id].t, byId[id].p, tmHomophone(byId[id])]).filter(x => x[2]);
+        O.ok(hit.every(x => !/^not/.test(x[2])), 'a hint reads "not"'); return hit.slice(0, 8)`, noShot: true },
+    { name: 'a-due-card-meaning-caps', js: `go('rev'); O.ok(TS.kind !== 'new', 'the second day opens on a new word'); tmSitPeek(); tmSitReveal(); const b = [...document.querySelectorAll('#vRev .grades button')].map(x => x.textContent.trim());
+        O.ok(b.length === 2 && !b.some(x => /Wrote it/.test(x)), 'after the meaning the grades are ' + b); return [TS.kind, b]` },
+    { name: 'rehearsal-from-today', js: `go('home'); const b = document.querySelector('#vHome .ev.go'); O.ok(b, 'Today has no coming 聽寫 to rehearse'); b.click(); O.ok(drillMode === 'reh' && RH.phase === 'play', 'the coming row did not open the rehearsal'); return [RH.title, RH.ids.length]` },
+    { name: 'rehearsal-pinyin', js: `rhShow(); return document.querySelector('#vDrill .rh-stage').textContent.replace(/\s+/g, ' ').trim()` },
+    { name: 'rehearsal-marks', js: `RH.phase = 'mark'; rhRender(); RH.ids.slice(0, 3).forEach((id, i) => rhMark(id, [3, 2, 1][i])); return [Object.keys(RH.marks).length, document.getElementById('rhSave').textContent]` },
+    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 2 && o.length <= 3, 'Review does not offer the next things: ' + o); return o` },
+    { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
+    { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); return [gramLesson, !!document.querySelector('#vGram .wp-here')]` },
+    { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
+    { name: 'library-term-lesson', js: `shOpenLesson(31); const d = document.querySelectorAll('#vLib .wrow .rdots').length; O.ok(d > 0, 'the term rows show no rungs'); return [d, [...document.querySelectorAll('#vLib .btn')].map(b => b.textContent.trim()).slice(0, 4)]` },
+    { name: 'catch-up-tab', js: `go('catch'); return [catchCount(), tmCrashPlan().waiting]` },
+    { name: 'settings-strategy', js: `go('set'); document.getElementById('stratCard').scrollIntoView(); return [...document.querySelectorAll('#stratCard .set-row b')].map(e => e.textContent)` },
+    { name: 'older-books-cap-in-march', js: `const out = []; let over = 0; __setNow(Date.parse('2027-02-28T09:30:00+08:00')); tmDayTurn();
+        for (let d = 0; d < 31; d++) { O.next(); revOld(); const seen = new Set(); let n = 0; while (cur && n < 400) { seen.add(cur); reveal(); grade(3); __tick(20000); n++; }
+          if (seen.size > oldCap()) over++; out.push(tmToday().slice(5) + ' ' + seen.size); go('home'); }
+        O.ok(!over, 'the older books served more than ' + oldCap() + ' cards on ' + over + ' days'); return out.join(' · ')`, noShot: true }] },
+
   /* A copy of a real deck, when one is named: ZIKA_DECK=/path/to/zika-progress.json node tools/snap.mjs run --only term-real …
      The file is only read; the scenario shows what that learner's Today, sitting and schedule look like on this release. */
   ...(process.env.ZIKA_DECK ? [{ name: 'term-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
     local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
-    { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69')); let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
-        return { code: SYNC.code, untouched: bad === 0, cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount(), tomorrow: tmTomorrow().total }` },
+    { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69') || 'null') || { cards: {} }; let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
+        return { code: SYNC.code, untouched: bad === 0, moved: !!localStorage.getItem('zika_pre_v69'), oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount(), tomorrow: tmTomorrow().total }` },
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
     { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `go('set'); document.getElementById('termCard').scrollIntoView()` },

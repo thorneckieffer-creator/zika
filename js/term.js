@@ -172,6 +172,16 @@ function tmPlan(T,M,cards,hard,today){
   const cap=T.cap||TM_CAP, lead=T.lead||TM_LEAD, P=Math.max(1,lead-1), N=tmNum(today), tomorrow=tmAdd(today,1);
   const items=[], again=[], backlog=[]; let done=0, newDone=0, missed=0, bStarted=0, bDone=0;
   const isHard=id=>!!(hard&&hard.indexOf(id)>=0);
+  /* a word of the learner's own put on the ladder (My words): written on the same rungs, with no set and no date */
+  (M.own||[]).forEach((id,i)=>{
+    const t=tmOf(cards,id); if(!t)return;
+    const it={id,l:0,k:0,i,r:t.r,f:t.f||'',testIn:1e9};
+    if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
+    if(t.r===0){items.push(Object.assign(it,{kind:'pend',tier:2,over:0,slack:0,b:0}));return;}
+    if(t.d>today)return;
+    const over=Math.max(0,N-tmNum(t.d));
+    items.push(Object.assign(it,{kind:'due',tier:t.r<=3?2:3,over,slack:(t.r>=5&&over<2)?1:0,eve:0}));
+  });
   M.lessons.forEach(Lm=>{
     const testAhead=!!(Lm.test&&Lm.test>today), testIn=testAhead?tmNum(Lm.test)-N:1e9, testEve=Lm.test===tomorrow;
     Lm.sets.forEach(s=>{
@@ -324,21 +334,37 @@ function tmGet(){
   return S.term;
 }
 function tmEnv(){return {words:l=>LESSON_WORDS[l]||[],dlg:dlgOf,skip:w=>!S.settings.includeNames&&isName(w)};}
-function tmM(){return tmModel(tmGet(),tmEnv());}
+function tmM(){const M=tmModel(tmGet(),tmEnv());M.own=tmOwn();return M;}
+
+/* ---------- words on the ladder that are not the term's ---------- */
+/* Two kinds, and nothing else: a word of the learner's own (My words) put on the ladder, which is written in the day's
+   set like a term word; and a word of the older books the crash course could not write, taken in from Catch-up, which
+   is written there and never counts in Today's numbers. Either is on the ladder when its write card has `t`. A My
+   words card lives in S.my.c, a course word's in S.cards: tmDeckOf says which. */
+function tmIsMine(id){return /^u/.test(id)&&!!(S.my&&S.my.w&&S.my.w[id]);}
+function tmDeckOf(id){return tmIsMine(id)?myDeck().c:S.cards;}
+function tmOwn(){const d=S.my;if(!d||!d.w||!d.c)return [];return Object.keys(d.w).filter(id=>d.c[id+':prod']&&d.c[id+':prod'].t);}
+/* the cards the day's set is worked out from: the course's, and any My words on the ladder beside them */
+function tmCards(){const own=tmOwn();if(!own.length)return S.cards;const c=Object.assign({},S.cards),d=myDeck();own.forEach(id=>{c[id+':prod']=d.c[id+':prod'];});return c;}
+/* a word as the sitting and the drills show it: the course's, or one of My words in the same shape (lesson 0) */
+function tmW(id){const w=byId[id];if(w)return w;const m=S.my&&S.my.w&&S.my.w[id];return m?{id,t:m.t,p:m.p||'',m:m.m||'',l:0,mine:1}:null;}
+function tmOnLadder(id){if(tmHas(id))return true;const c=tmDeckOf(id)[id+':prod'];return !!(c&&c.t&&(c.t.c||!byId[id]));}
+/* a crash-course word of the older books on the ladder (never in the day's set) */
+function tmIsCrash(id){return !!byId[id]&&!tmHas(id)&&!!((S.cards[id+':prod']||{}).t||{}).c;}
 function tmToday(){return tmDay(Date.now());}
 /* is this word the term's? */
 function tmHas(wid){const w=byId[wid];return !!(w&&tmGet().lessons[w.l]);}
-function tmWordSt(wid){return tmOf(S.cards,wid);}
+function tmWordSt(wid){return tmOf(tmDeckOf(wid),wid);}
 /* today's set; kept until the deck changes (QV) or the day turns */
 let TM_KEPT=null;
 function tmNow(){
   const day=tmToday();
   if(TM_KEPT&&TM_KEPT.v===QV&&TM_KEPT.day===day)return TM_KEPT.p;
-  const p=tmPlan(tmGet(),tmM(),S.cards,S.hard,day); TM_KEPT={v:QV,day,p}; return p;
+  const p=tmPlan(tmGet(),tmM(),tmCards(),S.hard,day); TM_KEPT={v:QV,day,p}; return p;
 }
 /* words still to finish today, the misses to write again among them */
 function tmLeft(){const p=tmNow();return p.left+p.again.length;}
-function tmTomorrow(){return tmPlan(tmGet(),tmM(),S.cards,S.hard,tmAdd(tmToday(),1));}
+function tmTomorrow(){return tmPlan(tmGet(),tmM(),tmCards(),S.hard,tmAdd(tmToday(),1));}
 
 /* the day's line in the term's own record, beside S.log: how much was owed, done, new, missed and rolled */
 function tmRecord(){
@@ -354,20 +380,103 @@ function tmCount(isNew){const k=dkey(new Date());S.log[k]=S.log[k]||{rev:0,new:0
 
 /* the three things a sitting does to a word; each ends in one save */
 function tmDoGrade(wid,g){
-  const T=tmGet(), r=tmGrade(T,tmM(),S.cards,wid,g,tmToday(),Date.now());
+  const T=tmGet(), r=tmGrade(T,tmM(),tmDeckOf(wid),wid,g,tmToday(),Date.now());
   tmCount(!!r.first);
-  if(r.miss4){addHard(wid);toast('4th miss on '+esc(byId[wid].t)+' — on the hard list and tonight’s paper');}
+  if(r.miss4&&byId[wid]){addHard(wid);toast('4th miss on '+esc(byId[wid].t)+' — on the hard list and tonight’s paper');}
   QV++; tmRecord(); save(); return r;
 }
-function tmDoLearn(wid){tmLearn(S.cards,wid,tmToday(),Date.now());QV++;tmRecord();save();}
-function tmDoCold(wid){tmCold(S.cards,wid,tmToday(),Date.now());tmCount(true);QV++;tmRecord();save();}
-
-/* The 聽寫 drill: a term word written right there counts as today's write when today's set was asking for it (a word
-   due, a new word's first write from memory, a miss owed again). A word that was not due is left where it is. */
-function tmDrillWrote(wid){
-  if(!tmHas(wid))return; const p=tmNow(), has=l=>l.some(x=>x.id===wid);
-  if(has(p.due)||has(p.pend)||has(p.again)){tmDoGrade(wid,3);badge();}
+function tmDoLearn(wid){tmLearn(tmDeckOf(wid),wid,tmToday(),Date.now());tmCrashTag(wid);QV++;tmRecord();save();}
+function tmDoCold(wid){tmCold(tmDeckOf(wid),wid,tmToday(),Date.now());tmCrashTag(wid);tmCount(true);QV++;tmRecord();save();}
+/* A word of the older books that starts on the ladder came in through Catch-up's intake (the only way it can): its
+   rung carries `c:1`. That mark, and nothing else, makes it a crash-course word on the ladder: a write card of the
+   older books can hold a rung from an older release (the welcome sheet's "I know the earlier lessons" while the term
+   still covered that book), and such a rung means nothing now. */
+/* what lies before the term, by name: "Books 1 and 2" on Thorne's deck, "Book 1 and Book 2 to Lesson 6" for a learner
+   whose term starts at Book 2 Lesson 7. The older books are this, wherever Catch-up and Settings name them. */
+function tmOlderName(){
+  const ls=Object.keys(tmGet().lessons||{}).map(Number); if(!ls.length)return 'the older books';
+  const L0=Math.min(...ls), full=BOOKS.filter(b=>b.first+b.count-1<L0).map(b=>b.n), part=BOOKS.find(b=>b.first<L0&&L0<b.first+b.count), out=[];
+  if(full.length)out.push(full.length===1?'Book '+full[0]:'Books '+full.slice(0,-1).join(', ')+' and '+full[full.length-1]);
+  if(part)out.push('Book '+part.n+' to Lesson '+(L0-part.first));
+  return out.join(' and ')||'nothing before the term';
 }
+function tmCrashTag(wid){if(byId[wid]&&!tmHas(wid)){const c=S.cards[wid+':prod'];if(c&&c.t)c.t.c=1;}}
+
+/* One word, one record. A word on the ladder written from a prompt and graded anywhere (the 聽寫 drill and its
+   rehearsal, sentence dictation where it is the target, the writing test, "try it first") is the same event as in the
+   day's set: the first graded write of the day moves its rung and takes it out of today's set; later ones that day
+   change nothing, unless one is a miss, which drops it as in the set (and a miss owed again is let go when it is
+   written right). A word not started yet: written right it is a cold write and goes to the three-day rung; anything
+   else and it is met today, its first write from memory owed in today's set. 認字, 聲調 and the tone coach never come
+   here. Answers whether the ladder took the write. */
+function tmWrite(wid,g){
+  if(!tmOnLadder(wid))return false;
+  const t=tmWordSt(wid), today=tmToday();
+  if(!t){if(g===3)tmDoCold(wid);else tmDoLearn(wid);}
+  else if(t.l===today){if(g===1&&t.a!==today)tmDoGrade(wid,1);else if(g===3&&t.a===today)tmDoGrade(wid,3);}
+  else tmDoGrade(wid,g);
+  try{badge();}catch(e){}
+  return true;
+}
+
+/* ---------- the crash course's words, onto the ladder from Catch-up ---------- */
+/* The words the crash course sorted below ★ wait here until they are taken in: the hard list first, then lesson by
+   lesson. They join at the intake set in Settings (crashIntake, 5 a day, 0 allowed), and only once the day's set is
+   done; then they are written in Catch-up, on the same ladder, and never in Today's numbers. */
+function tmCrashWaiting(){
+  const T=S.mtest; if(!T)return [];
+  const res=Object.assign({},T.was&&T.was.res,T.res), out=[];
+  for(const id in res){if(res[id]==='m'||!byId[id]||tmHas(id))continue;const c=S.cards[id+':prod'];if(c&&c.t&&c.t.c)continue;if(!S.settings.includeNames&&isName(byId[id]))continue;out.push(id);}
+  return out.sort((a,b)=>isHard(b)-isHard(a)||byId[a].l-byId[b].l||parseInt(a.slice(1))-parseInt(b.slice(1)));
+}
+function tmCrashIds(){const out=[];for(const k in S.cards){if(!k.endsWith(':prod'))continue;const c=S.cards[k];if(!c||!c.t||!c.t.c)continue;const id=k.slice(0,-5);if(byId[id]&&!tmHas(id))out.push(id);}return out;}
+/* Catch-up's ladder for today, in the day's set's shape so that the sitting can run it */
+function tmCrashPlan(){
+  const today=tmToday(), cards=S.cards, ids=tmCrashIds(), due=[], pend=[], again=[]; let done=0, newDone=0, missed=0;
+  ids.forEach((id,i)=>{
+    const t=cards[id+':prod'].t, it={id,l:byId[id].l,k:0,i,r:t.r,f:t.f||'',testIn:1e9,tier:2,over:0,slack:0};
+    if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
+    if(t.r===0){pend.push(Object.assign(it,{kind:'pend'}));return;}
+    if(t.d<=today)due.push(Object.assign(it,{kind:'due',over:tmNum(today)-tmNum(t.d)}));
+  });
+  const taken=ids.filter(id=>cards[id+':prod'].t.f===today).length, open=tmLeft()===0;
+  const room=open?Math.max(0,(S.settings.crashIntake??5)-taken):0;
+  const fresh=tmCrashWaiting().slice(0,room).map((id,i)=>({id,l:byId[id].l,k:0,i,kind:'new',tier:2,testIn:1e9,over:0,slack:0,r:-1,f:''}));
+  const h=x=>tmHash(x.id+today);
+  const plan={day:today,cap:9999,crash:1,due:due.sort((a,b)=>b.over-a.over||h(a)-h(b)),fresh,pend,again:again.sort((a,b)=>h(a)-h(b)),done,newDone,missed,rolled:0,waiting:tmCrashWaiting().length,open};
+  plan.left=plan.due.length+plan.fresh.length+plan.pend.length; plan.total=done+plan.left; plan.newTotal=newDone+fresh.length;
+  return plan;
+}
+
+/* ---------- small things the screens ask ---------- */
+/* Two words with the same pinyin cannot be told apart by the pinyin alone. When a word shares its exact pinyin with
+   another word met so far (a course word up to the lesson class is on, or one started), the write card's front adds
+   its shortest English gloss. Tones count; spaces and case do not. */
+const TM_PY=(()=>{const m={};WORDS.forEach(w=>{const k=tmPyKey(w.p);(m[k]=m[k]||[]).push(w.id);});return m;})();
+function tmPyKey(p){return String(p||'').toLowerCase().replace(/[\s'’·\-]/g,'');}
+function tmHomophone(w){
+  if(!w||!w.p)return '';
+  const live=shLesson(), zh=String(w.t).split('（')[0];
+  const twin=(TM_PY[tmPyKey(w.p)]||[]).some(id=>{if(id===w.id)return false;const x=byId[id];if(!x||String(x.t).split('（')[0]===zh)return false;if(!S.settings.includeNames&&isName(x))return false;return x.l<=live||tracked(id);});
+  if(!twin)return '';
+  /* a long aside in brackets goes ("to wear (items other than …)" → "to wear"), a short one stays ("to make (friends)");
+     then the shortest sense, never a scrap such as "i.e." */
+  const gl=String(w.m||'').replace(/\s*\([^)]{18,}\)/g,'').split(/[;,，；/]| or /).map(x=>x.trim()).filter(x=>x&&!/^(i\.e\.|e\.g\.|etc\.?)$/i.test(x)).sort((a,b)=>a.length-b.length)[0];
+  return gl||w.pos||'';
+}
+/* the twenty words of the term (and My words on the ladder) that stand weakest: last written wrong first, then the
+   lowest rung, the most misses, the longest since a write */
+function tmWeakest(n){
+  const M=tmM(), ids=[];
+  M.lessons.forEach(Lm=>Lm.sets.forEach(s=>s.ids.forEach(id=>ids.push(id)))); (M.own||[]).forEach(id=>ids.push(id));
+  const rows=ids.map(id=>({id,t:tmWordSt(id),c:tmDeckOf(id)[id+':prod']||{}})).filter(x=>x.t&&x.t.r>0);
+  rows.sort((a,b)=>(b.t.g===1)-(a.t.g===1)||a.t.r-b.t.r||(b.c.lapses||0)-(a.c.lapses||0)||(a.t.l<b.t.l?-1:a.t.l>b.t.l?1:0));
+  return rows.slice(0,n||20).map(x=>x.id);
+}
+/* the lesson whose test is nearest from today (or the lesson class is on, when no test is ahead) */
+function tmNearestTest(){const e=tmEvents(tmGet(),tmM(),tmToday()).find(x=>x.kind==='test'&&x.ids.length);return e?e.l:shLesson();}
+/* the next dated set ahead with words in the app: what Review's first offer rehearses */
+function tmNextDated(){return tmEvents(tmGet(),tmM(),tmAdd(tmToday(),1)).find(x=>(x.kind==='d1'||x.kind==='d2'||x.kind==='test')&&x.ids.length)||null;}
 
 /* open a set today, ahead of the schedule */
 function tmOpen(l,k){const T=tmGet(),L=T.lessons[l];if(!L)return;L['o'+k]=tmToday();save();tmDayRefresh();}

@@ -13,11 +13,11 @@ The list the checker holds every change against (`.claude/agents/verify-app.md`)
 1. The app loads at 390 × 844, 820 × 1180 and 1180 × 796 with no errors in the console from its own code, and no failed request for a file it ships.
 2. The version at the foot of Review is the one being released.
 3. Nothing scrolls sideways on the phone.
-4. The phone has its bottom bar of four (Today, Review, Drill, More). Wider screens have the text row under the top bar. The top bar stays in view.
-5. At 1180 × 796 the answer side of a review card and its four grade buttons fit without scrolling.
+4. The phone has its bottom bar of five (Today, Review, Drill, Catch-up, More; since v70). Wider screens have the text row under the top bar. The top bar stays in view.
+5. At 1180 × 796 the answer side of a review card and its grade buttons (three in the day's set, four in the older books) fit without scrolling.
 6. On the phone the grade buttons stay above the bottom bar, however long the answer is.
 7. A sheet is never taller than the screen: it scrolls inside itself. A toast shows above an open sheet, so its Undo can be tapped.
-8. Every finished state offers a way to keep going (a finished session, an empty deck, a lane with nothing due).
+8. Every finished state offers a way to keep going (a finished day's set offers the rehearsal, extra writes and the older books; an empty deck; a drill's end).
 9. A lesson is always named book by book: "Book 2 · Lesson 7" or "B2 L7". A bare running number ("Lesson 22") anywhere on screen is a fail.
 10. The changed screens are readable in the night colours and with a second accent colour. A white box at night, or text that vanishes, means a literal colour was used instead of a variable.
 11. New work uses a sheet, or acts and offers Undo. It does not open a browser alert or confirm box.
@@ -44,12 +44,20 @@ From the rules in [CLAUDE.md](../CLAUDE.md).
 22. A setting that belongs to the device (voice, theme, backup file, offline pack) is still set after a reload and is not offered to other devices.
 23. No test linked the local copy to a sync room, and no sync code appears in any file, screenshot or report.
 
+## When the change touches the term or the ladder
+
+From [term-system.md](term-system.md). Since v70.
+
+24. A write card's front shows the pinyin and the speaker, never the characters and never the meaning until "meaning" is tapped; after that ✓ is not offered for that write. The one exception is by design: when another word of the term has the same pinyin, a short gloss of the word meant ("class?") shows under it, and goes once the meaning is shown.
+25. A word written in any drill or the rehearsal moves its rung at most once that day, and leaves the day's set; only a later miss changes it again. Recognition, the tone drills and the tone coach never move it.
+26. Nothing from Books 1 and 2 is counted on Today; the older books never serve more than the cap in Settings → Card strategy in a day; their write cards are not served.
+
 ## When the change adds or edits content
 
-24. New words appear under the right book and lesson in Library, with pinyin and meaning, and can be studied.
-25. A new word and each of its characters plays audio, or falls back to the system voice with no error.
-26. A new character opens its stroke order and components. A gap is listed in the report, not hidden.
-27. A file under `assets/` that changed under the same name reaches a device that already holds the old one: its `?v=` was raised where the app and `sw.js` ask for it, or `ASSETS` in `sw.js` was bumped. Assets are served from the cache first, so without that the devices keep the old file for good. This is the one line checked by reading the diff: the checker's browser does not hold the old file at the same address.
+27. New words appear under the right book and lesson in Library, with pinyin and meaning, and can be studied.
+28. A new word and each of its characters plays audio, or falls back to the system voice with no error.
+29. A new character opens its stroke order and components. A gap is listed in the report, not hidden.
+30. A file under `assets/` that changed under the same name reaches a device that already holds the old one: its `?v=` was raised where the app and `sw.js` ask for it, or `ASSETS` in `sw.js` was bumped. Assets are served from the cache first, so without that the devices keep the old file for good. This is the one line checked by reading the diff: the checker's browser does not hold the old file at the same address.
 
 ## Standing notes from Thorne
 

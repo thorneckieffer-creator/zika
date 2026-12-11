@@ -181,7 +181,17 @@ function gramPaint(){
         ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
       </div>`:''}
     </div>`;
-  }).join('')}`;
+  }).join('')}
+  ${gramPairsCard(gramLesson)}`;
+}
+/* After a lesson's points: the "Which pattern?" pairs that lesson touches (a pair whose choice it makes real, or one of
+   whose patterns it teaches), each a round of its own. */
+function gramPairs(ln){return PAIRS.filter(p=>p.from===ln||p.to===ln||Object.values(p.pts||{}).some(id=>GP[id]&&GP[id].l===ln));}
+function gramPairsCard(ln){
+  const ps=gramPairs(ln);
+  if(!ps.length)return `<div class="small muted" style="margin:14px 2px">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
+  return `<div class="card wp-here"><div class="row spread"><div class="lab" style="margin:0">句型 Which pattern? · the pairs this lesson touches</div>${ps.length>1?`<button class="btn sm ghost" onclick="WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">All ${ps.length}</button>`:''}</div>
+    ${ps.map(p=>`<div class="orow"><div><b class="zh">${esc(p.zh)}</b><div class="small muted">${esc(p.test)}</div></div><button class="btn sm ghost" onclick="wpFrom('${p.k}')">Practise</button></div>`).join('')}</div>`;
 }
 function renderGram(){
   if(window.AUDS&&AUDS.length>1500)window.AUDS=[];
@@ -194,7 +204,7 @@ function renderGram(){
   const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:6px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}${notionLink(gramLesson,'Notion page ↗')}</div>`);}
   el.querySelectorAll('.gpt').forEach((g,i)=>{const p=(GRAMMAR[gramLesson]||[])[i];if(!p)return;const lv=gramGrasp(p.id);const c=S.cards[gramCid(p.id)];const dots=g.querySelector('.gdots');if(dots)dots.insertAdjacentHTML('beforebegin',`<span class="grasp s${lv}" title="${GRASP_T[lv]}${c?(c.susp?' · parked':''):' · no cloze card'}">${c?(c.susp?'parked':GRASP_T[lv]):'no card'}</span>`);
     if(c&&c.susp){const b=g.querySelector('.gh .btn');if(b)b.insertAdjacentHTML('beforebegin',`<button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();delete S.cards['${gramCid(p.id)}'].susp;save();badge();renderGram()">Un-park</button>`);}});
-  el.insertAdjacentHTML('afterbegin',graspMap());
+  el.insertAdjacentHTML('beforeend',graspMap());   /* the map of every lesson's grasp comes after this lesson's points and pairs */
   }catch(e){}
 }
 

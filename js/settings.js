@@ -12,18 +12,9 @@ function renderSet(){
     <div class="set-row"><div><b>Include names</b><div class="d">people like 陳月美 — off by default</div></div>
       <button class="tgl ${s.includeNames?'on':''}" onclick="S.settings.includeNames=!S.settings.includeNames;save();renderSet();badge()"><i></i></button></div>
   </div>
-  <div class="card"><div class="lab">Paper &amp; pairs</div>
+  <div class="card"><div class="lab">Paper</div>
     <div class="set-row"><div><b>Day-1 paper reps</b><div class="d">boxes per new character on the 田字格 sheet; day 2 tapers to 5, day 3 to 1</div></div>
       <input type="number" min="1" max="100" value="${s.writeTarget}" onchange="S.settings.writeTarget=Math.max(1,parseInt(this.value)||20);save()"></div>
-    <div class="set-row"><div><b>Desired retention</b><div class="d">higher = more frequent reviews. 90% is the sweet spot.</div></div>
-      <div class="row"><input type="range" min="80" max="97" value="${Math.round(s.retention*100)}" oninput="S.settings.retention=this.value/100;save();this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round(s.retention*100)}%</b></div></div>
-    <div class="set-row"><div><b>Max reviews per day</b><div class="d">a ceiling on due cards, so a backlog can't bury you. ∞ shows everything that's due.</div></div>
-      <div class="row" style="gap:7px">
-        <input type="number" min="10" max="9999" value="${s.maxRev}" ${s.revUnlimited?'disabled':''} onchange="S.settings.maxRev=Math.max(10,parseInt(this.value)||200);save();renderSet();badge()">
-        <button class="btn sm ${s.revUnlimited?'':'ghost'}" onclick="S.settings.revUnlimited=!S.settings.revUnlimited;save();renderSet();badge()">∞</button>
-      </div></div>
-    <div class="set-row"><div><b>Separate the two cards of a word</b><div class="d">once you've done one direction today, its partner waits for tomorrow — so the second one is a real test, not a re-read. Day-1 pairs are exempt.</div></div>
-      <button class="tgl ${s.burySib?'on':''}" onclick="S.settings.burySib=!S.settings.burySib;save();renderSet();badge()"><i></i></button></div>
   </div>
   <div class="card"><div class="lab">Audio & strokes</div>
     <div class="set-row"><div><b>Audio source</b><div class="d">Taiwanese voice = your device's zh-TW voice (Google 國語（臺灣）in Chrome, 美佳 Mei-Jia on Apple). Recording = bundled neural audio — works offline but mainland-accented.</div></div>
@@ -68,13 +59,11 @@ function renderSet(){
   try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:4px 0 10px">Press <kbd>?</kbd> anywhere for keyboard shortcuts · look-up links on every card back: 萌典 · MDBG · Pleco · Skritter</div>`);}catch(e){}
   /* Audio source wording, Bundled voice row (helper: early return) */
   renderSetVoices();
-  /* iPad / Daily intake / Offline cards first, retire rows, drop empty cards, order */
+  /* iPad / Term schedule / Offline cards first, drop the grammar card's own allowance row (it is in Card strategy), drop empty cards, order */
   try{
   const v=document.getElementById('vSet');
-  v.insertAdjacentHTML('afterbegin',ipadPanel()+termPanel()+intakePanel()+offlinePanel());
-  /* retire the rows now covered by Daily intake */
-  const kill=['Max reviews per day','Desired retention','New grammar cards per day'];
-  [...v.querySelectorAll('.set-row')].forEach(r=>{const b=r.querySelector('b');if(b&&kill.includes(b.textContent.trim())&&!r.closest('#intakeCard'))r.remove();});
+  v.insertAdjacentHTML('afterbegin',ipadPanel()+termPanel()+offlinePanel());
+  [...v.querySelectorAll('.set-row')].forEach(r=>{const b=r.querySelector('b');if(b&&b.textContent.trim()==='New grammar cards per day'&&!r.closest('#stratCard'))r.remove();});
   /* cards with nothing left go too */
   [...v.querySelectorAll('.card')].forEach(c=>{if(c.id!=='termCard'&&!c.querySelector('.set-row')&&!c.querySelector('.istep')&&!c.querySelector('button')&&!c.querySelector('.confrow'))c.remove();});
   /* order */
@@ -111,7 +100,6 @@ function renderSetLeeches(){try{
   const L=leechList();
   strat.insertAdjacentHTML('beforeend',`<div class="set-row"><div><b>Leeches</b><div class="d">A word missed 4 times goes to the hard list and tonight’s paper; missed 7 times it is parked here until you un-park it. ${L.length?'':'None parked.'}</div></div>
     <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${L.map(c=>`<button class="btn ghost sm zh" onclick="leechUnpark('${c}')" title="un-park">${esc(byId[c.split(':')[0]].t)} ↩</button>`).join('')}</div></div>`);
-  const ret=[...v.querySelectorAll('.set-row')].find(r=>/Desired retention/.test(r.textContent)); if(ret){const d=ret.querySelector('.d');if(d)d.textContent='85–90% is the sweet spot: going to 95% roughly doubles the daily load for a few points of recall.';}
 }catch(e){}}
 /* a function of its own, so that its `if(!sel)return;` ends only this step */
 function renderSetVoices(){try{
@@ -166,22 +154,24 @@ function polishPanel(){
       <button class="tgl ${s.anim!==false?'on':''}" onclick="S.settings.anim=S.settings.anim===false?true:false;save();renderSet()"><i></i></button></div>
   </div>`;
 }
-/* settings rows */
+/* Card strategy: how the ladder works, in three lines, and the numbers that steer it: the day's ceiling, the older
+   books' daily cap and the crash course's intake onto the ladder; then the grammar cards' allowance and FSRS's
+   retention, which only the older books and the grammar cards use. */
 function cardStratPanel(){
-  const s=S.settings, sc=s.prodScope||'current';
-  const old=Object.keys(S.cards).filter(c=>modeOf(c)==='prod'&&byId[c.split(':')[0]]&&!tmHas(c.split(':')[0])), nProd=old.length, nLive=old.filter(c=>prodInScope(c.split(':')[0])).length;
-  return `<div class="card"><div class="lab">Card strategy</div>
-    <div class="set-row"><div><b>Write cards of the older books</b><div class="d">Which of them the FSRS review serves: hear it, write it on paper, then check. <b>${nLive}</b> of ${nProd} are in play. This term’s words are not counted here: every one of them is written, on the ladder.</div></div>
-      <select class="vsel" onchange="S.settings.prodScope=this.value;save();badge();renderSet()">
-        <option value="current" ${sc==='current'?'selected':''}>Crash-course marks + hard list + cards in review</option>
-        <option value="all" ${sc==='all'?'selected':''}>Every tracked word</option>
-        <option value="off" ${sc==='off'?'selected':''}>Crash-course marks only</option>
-      </select></div>
-    <div class="set-row"><div><b>Dictation drill order</b><div class="d">what appears after the audio, before the character</div></div>
-      <select class="vsel" onchange="S.settings.dictHint=this.value;save();renderSet()">
-        <option value="early" ${s.dictHint!=='late'?'selected':''}>Pinyin + meaning right away</option>
-        <option value="late" ${s.dictHint==='late'?'selected':''}>Audio only, tap for pinyin + meaning</option>
-      </select></div>
+  const s=S.settings, T=tmGet();
+  const row=(t,d,ctrl)=>`<div class="set-row"><div><b>${t}</b><div class="d">${d}</div></div>${ctrl}</div>`;
+  const num=(k,min,max,def,label)=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();badge()">`;
+  return `<div class="card" id="stratCard"><div class="lab">Card strategy</div>
+    <div class="strat3">
+      <p><b>The ladder.</b> Every word of the term is written from its pinyin: ✓ moves it up a rung (1, 1, 1, 3, 7, 14, 28 days), ~ brings it back tomorrow, ✗ starts it again. A write anywhere in the app counts, once a day.</p>
+      <p><b>The ceiling.</b> A day holds at most ${T.cap||TM_CAP} writes; the rest moves to tomorrow, a 聽寫 or a test next always first.</p>
+      <p><b>The older books.</b> ${esc(tmOlderName())} stay on FSRS, ${oldCap()} a day in Catch-up, the most-forgotten first; the crash-course words you could not write join the ladder there, ${s.crashIntake??5} a day.</p>
+    </div>
+    ${row('Most writes in a day','the ceiling of the day’s set',`<input type="number" aria-label="Daily ceiling" min="20" max="400" value="${T.cap||TM_CAP}" onchange="tmSetNum('cap',this.value,20,400,${TM_CAP});renderSet()">`)}
+    ${row('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first; the rest waits for the next day',num('oldCap',0,200,15,'Older books a day'))}
+    ${row('Crash-course words onto the ladder','a day, in Catch-up, once today’s set is done; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
+    ${row('New grammar cards a day','cloze cards; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4,'New grammar cards a day'))}
+    ${row('Desired retention','the older books and the grammar cards only; 85–90% is the sweet spot, 95% roughly doubles their load',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" aria-label="Desired retention" onchange="S.settings.retention=this.value/100;save()" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
   </div>`;
 }
 
@@ -224,21 +214,6 @@ function ipadPanel(){
     ${step(4,'Device name',DEVICE.name===kind?'Shows as '+esc(kind)+' on your other devices.':'Showing as '+esc(DEVICE.name)+' — set it to '+esc(kind)+' in Cloud sync → This device.',DEVICE.name===kind)}
   </div>`;
 }
-/* ---- 3. one intake card ---- */
-function intakePanel(){
-  const s=S.settings;
-  const row=(t,d,ctrl)=>`<div class="set-row"><div><b>${t}</b><div class="d">${d}</div></div>${ctrl}</div>`;
-  const num=(k,min,max,def,extra)=>`<input type="number" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.max(${min},isNaN(v)?${def}:v);save();badge();${extra||''}">`;
-  const free=(k,ctrl)=>`<div class="row" style="gap:10px">${s[k]?'':ctrl}<label class="small muted" style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input type="checkbox" ${s[k]?'checked':''} onchange="S.settings.${k}=this.checked;save();badge();renderSet()">no limit</label></div>`;
-  return `<div class="card" id="intakeCard"><div class="lab">Older books &amp; grammar</div>
-    <div class="small muted" style="margin-bottom:4px">Everything outside the term stays on FSRS and is never part of today’s set. These are its limits.</div>
-    ${row('Catch-up words','new per day, only words the crash course marked below ★, or on the hard list',num('newCatchPerDay',0,60,12))}
-    ${row('Grammar cloze cards','per day; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4))}
-    ${row('Review cap','most of these cards shown per day',free('revUnlimited',num('maxRev',10,9999,300)))}
-    ${row('Desired retention','85–90% is the sweet spot; 95% roughly doubles the load',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" onchange="S.settings.retention=this.value/100;save();this.nextElementSibling.textContent=this.value+'%'" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
-    <div class="small muted" style="margin-top:6px">Rule of thumb: about ten reviews per new card in its first month. ${(s.newCatchPerDay??12)+(s.newGramPerDay??4)} new a day settles near ${((s.newCatchPerDay??12)+(s.newGramPerDay??4))*10} reviews a day.</div></div>`;
-}
-
 /* ---- the term schedule: a plain table of dates ---- */
 function termPanel(){
   const T=tmGet(), M=tmM(), today=tmToday();
@@ -264,7 +239,6 @@ function termPanel(){
     ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
     ${row('Final exam','optional; empty until there is a date',date(T.final,"tmSetField('final',this)",'Final exam'))}
     ${row('A set opens','days before its 聽寫: its words are new over the first of them, and the last one is the eve',num(T.lead||TM_LEAD,1,7,"tmSetNum('lead',this.value,1,7,"+TM_LEAD+")",'Lead days'))}
-    ${row('Most writes in a day','what does not fit moves to tomorrow with nothing lost',num(T.cap||TM_CAP,20,400,"tmSetNum('cap',this.value,20,400,"+TM_CAP+")",'Daily ceiling'))}
     <div class="tsched">${rows}</div>
     ${off?`<div class="small muted" style="margin-top:10px">No class: ${esc(off)}. The writing goes on through them.</div>`:''}
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -313,5 +287,5 @@ function tmSetSplit(l,v){const L=tmGet().lessons[l];if(!L)return;const n=parseIn
 function tmCanDrop(l){const L=tmGet().lessons[l]||{};if(['d1','d2','wb','test'].some(k=>tmIsDay(L[k])))return false;return !(LESSON_WORDS[l]||[]).some(w=>tmWordSt(w.id));}
 function tmAddLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);const l=ks.length?Math.max(...ks)+1:shLesson();T.lessons[l]={};tmEdited();tmSetDrawn();}
 function tmDropLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);if(!ks.length)return;const l=Math.max(...ks);if(!tmCanDrop(l))return;delete T.lessons[l];tmEdited();tmSetDrawn();}
-const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Older books & grammar','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper & pairs','Grammar in the queue','Confidence · shared with Notion'];
+const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper','Confidence · shared with Notion'];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

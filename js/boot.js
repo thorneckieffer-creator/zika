@@ -24,12 +24,11 @@ function bootLoad(){
    history: Book 2 Lesson 11, his exam, his name. Now it starts clean at Book 1 Lesson 1 with every migration marked
    as done, and bootStart opens the welcome sheet. `born` marks a deck made this way; it travels with the deck, so
    what is personal to the first learner (his name as the default, the links to his notes) is tied to decks without it. */
-const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69'];
+const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69','_v70'];
 function bootFresh(){
   const s=S.settings;
   BOOT_FLAGS.forEach(f=>{s[f]=1;});
-  Object.assign(s,{audioSpeed:0.9,haptics:true,theme:'auto',gramCards:true,newGramPerDay:4,examDay:4,prodScope:'current',
-    newCatchPerDay:12,newPerDay:8,maxRev:300,burySib:true,newUnlimited:false,revUnlimited:false,curLesson:1,born:Date.now(),welcome:1});
+  Object.assign(s,{audioSpeed:0.9,haptics:true,theme:'auto',gramCards:true,newGramPerDay:4,oldCap:15,crashIntake:5,curLesson:1,born:Date.now(),welcome:1});
 }
 
 function bootMigrate(){
@@ -50,27 +49,18 @@ function bootMigrate(){
   S.hard = S.hard || [];
   if(!S.settings.curLesson) S.settings.curLesson = 22; /* B2 L7 */
   if(!S.settings._v11){ S.settings._v11=1; saveLocal(); }
-  S.sib = S.sib || {}; /* {dayKey:{wid:cid}} — who owns the word today */
-  if(S.settings.burySib===undefined) S.settings.burySib = true;
-  if(S.settings.newUnlimited===undefined) S.settings.newUnlimited = false;
-  if(S.settings.revUnlimited===undefined) S.settings.revUnlimited = false;
   S.pick = S.pick || [];
-  /* keep S.sib from growing forever — only today and yesterday matter */
-  (function pruneSib(){
-    const keep=[dkey(new Date()), dkey(new Date(Date.now()-864e5))];
-    for(const k in S.sib) if(!keep.includes(k)) delete S.sib[k];
-  })();
   if(!S.conf){ try{ S.conf=confSnapshot(); saveLocal(); }catch(e){} }   /* a deck from before confidence levels: stored here, not pushed */
   if(!S.settings._v18){S.settings._v18=1; if(S.settings.haptics===undefined)S.settings.haptics=true; if(!S.settings.theme)S.settings.theme='auto'; try{save();}catch(e){}}
   /* v25: class frontier moved to B2 L8 on 9/21; L8 grammar now the eight textbook points */
-  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;if(S.settings.examDay===5)S.settings.examDay=4;try{trackGram(23);}catch(e){}try{save();}catch(e){}}
+  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;try{trackGram(23);}catch(e){}try{save();}catch(e){}}
   /* migration: the current lesson and the one before it get cloze cards on first run */
-  if(!S.settings._v22){S.settings._v22=1;if(S.settings.gramCards===undefined)S.settings.gramCards=true;if(!S.settings.newGramPerDay)S.settings.newGramPerDay=4;if(!S.settings.examDay)S.settings.examDay=4;
+  if(!S.settings._v22){S.settings._v22=1;if(S.settings.gramCards===undefined)S.settings.gramCards=true;if(!S.settings.newGramPerDay)S.settings.newGramPerDay=4;
     try{const cl=S.settings.curLesson||22;trackGram(cl);if(cl>1)trackGram(cl-1);}catch(e){} try{save();}catch(e){}};
-  if(!S.settings._v26){S.settings._v26=1;if(!S.settings.prodScope)S.settings.prodScope='current';try{save();}catch(e){}}
+  if(!S.settings._v26){S.settings._v26=1;}   /* it set the write-card scope, which v70 removed */
   if(!S.settings._v28){S.settings._v28=1;if((S.settings.curLesson||0)<26)S.settings.curLesson=26;try{trackGram(26);}catch(e){}try{save();}catch(e){}}
-  if(!S.settings._v30){S.settings._v30=1;if(!S.settings.newCatchPerDay)S.settings.newCatchPerDay=5;if(S.settings.newPerDay===9)S.settings.newPerDay=8;try{save();}catch(e){}}
-  if(!S.settings._v31){S.settings._v31=1;S.settings.newCatchPerDay=Math.max(S.settings.newCatchPerDay??0,12);if((S.settings.maxRev||0)<300)S.settings.maxRev=300;try{save();}catch(e){}}
+  if(!S.settings._v30){S.settings._v30=1;}   /* _v30 and _v31 set the old queue's limits, which v70 removed */
+  if(!S.settings._v31){S.settings._v31=1;}
   normalizeState();
   /* v69, the term system: the schedule is seeded and every started write card of a term word is given its rung on
      the ladder (tmMigrate, js/term.js). Before anything is changed the whole deck is copied, as it stands, to its own
@@ -82,6 +72,18 @@ function bootMigrate(){
     try{takeSnapshot(true);}catch(e){}
     S.settings._v69=1;
     try{tmMigrate();}catch(e){console.error(e);}
+    saveLocal();
+  }
+  /* v70, everything counts once: the settings that no longer do anything are taken out of the deck (the old queue's
+     limits and lanes, the write-card scope, the exam day, the separated siblings and their record, the dictation
+     drill's order), and the two that replace them are set: the older books' daily cap and the crash course's intake
+     onto the ladder. No card is touched. */
+  if(!S.settings._v70){
+    S.settings._v70=1;
+    ['prodScope','examDay','newPerDay','newUnlimited','newCatchPerDay','maxRev','revUnlimited','burySib','dictHint','earlyDrill'].forEach(k=>{delete S.settings[k];});
+    delete S.sib; delete S.cintro;
+    if(S.settings.oldCap==null)S.settings.oldCap=15;
+    if(S.settings.crashIntake==null)S.settings.crashIntake=5;
     saveLocal();
   }
   try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
@@ -116,7 +118,7 @@ function bootMount(){
   (function(){const el=document.getElementById('appVer');if(el)el.textContent='v'+APP_VERSION;})();
   (function(){
     const bar=document.querySelector('.tabs'); if(!bar||document.getElementById('tabMore'))return;
-    ['tabCatch','tabGram','tabBrain','tabLib','tabSet'].forEach(id=>{const b=document.getElementById(id);if(b)b.classList.add('t2');});
+    ['tabGram','tabBrain','tabLib','tabSet'].forEach(id=>{const b=document.getElementById(id);if(b)b.classList.add('t2');});   /* the phone's bar: Today · Review · Drill · Catch-up · More */
     const m=document.createElement('button'); m.id='tabMore'; m.type='button'; m.textContent='More'; m.setAttribute('aria-label','more tabs');
     m.onclick=()=>bar.classList.toggle('more'); bar.appendChild(m);
     document.addEventListener('click',e=>{if(bar.classList.contains('more')&&!bar.contains(e.target))bar.classList.remove('more');});
@@ -162,6 +164,7 @@ function bootListen(){
     if(e.key==='u'){e.preventDefault();tmSitUndo();return;}
     if(!TS.cur)return;
     if(e.code==='Space'&&!TS.revealed){e.preventDefault();tmSitReveal();}
+    else if(e.key==='m'&&!TS.revealed){e.preventDefault();tmSitPeek();}
     else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}
   });
   /* ---------- keyboard ---------- */
@@ -195,13 +198,15 @@ function bootListen(){
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((S.settings.theme||'auto')==='auto'){applyTheme('auto');if(view==='brain')renderBrain();}});}catch(e){}
   /* drill answers: green/red flash on the chosen option */
   document.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||!animOn())return;setTimeout(()=>{if(b.classList.contains('right')){b.classList.add('pop');haptic('good');}else if(b.classList.contains('wrong')){b.classList.add('shake');haptic('again');}},0);},true);
-  /* space: ask → hint → reveal */
+  /* a 聽寫 question: space shows the character, m the meaning (which caps the grade), 1 2 3 grade it */
   document.addEventListener('keydown',e=>{
-    if(view!=='drill'||!dq||dq.i>=dq.qs.length)return; const q=dq.qs[dq.i]; if(q.mode!=='dict')return;
-    if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();
-      if(dq.state==='ask')dq.state=(S.settings.dictHint!=='late')?'reveal':'hint'; else if(dq.state==='hint')dq.state='reveal'; else return;
-      renderDrill();}
+    if(view!=='drill'||!dq||dq.i>=dq.qs.length||e.metaKey||e.ctrlKey||e.altKey)return; const q=dq.qs[dq.i]; if(q.mode!=='dict')return;
+    const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+    if(e.code==='Space'&&dq.state==='ask'){e.preventDefault();e.stopImmediatePropagation();dq.state='reveal';renderDrill();}
+    else if(e.key==='m'&&dq.state==='ask'&&!q.peek){e.preventDefault();e.stopImmediatePropagation();q.peek=1;renderDrill();}
+    else if(dq.state==='reveal'&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='2'&&!tmOnLadder(q.w.id))return;drillGrade(+e.key);}
   },true);
+  document.addEventListener('keydown',rhKey,true);   /* 聽寫 rehearsal (js/rehearse.js) */
   document.addEventListener('keydown',e=>{if(view!=='drill'||!dq||dq.i>=dq.qs.length)return;const q=dq.qs[dq.i];if(q.mode!=='sdict')return;if(e.code==='Space'&&dq.state==='ask'){e.preventDefault();e.stopImmediatePropagation();dq.state='reveal';renderDrill();}},true);
   document.addEventListener('keydown',e=>{if(view!=='drill'||drillMode!=='mtest'||dq)return;const T=mtGet();if(!T.order[T.i])return;
     if(e.code==='Space'&&!MT.revealed){e.preventDefault();e.stopImmediatePropagation();MT.revealed=true;mtRender();}
@@ -212,6 +217,7 @@ function bootListen(){
     if(e.key==='?'){e.preventDefault();toggleKeyHelp();return;}
     if(e.key==='Escape'){const h=document.getElementById('keyHelp');if(h&&h.style.display!=='none'){h.style.display='none';return;}if(document.body.classList.contains('focus')){document.body.classList.remove('focus');return;}}
     if(e.key==='f'&&view==='rev'){e.preventDefault();document.body.classList.toggle('focus');return;}
+    if(e.defaultPrevented)return;                  /* a screen took the key for itself (m, the meaning, in the sitting) */
     const v=KEYMAP[e.key]; if(v&&!e.shiftKey){e.preventDefault();go(v);}
   });
   /* 句型 Which pattern?: 1–4 choose, Enter or Space goes on, Escape goes back to the pairs. A held key does nothing. */
@@ -329,8 +335,10 @@ function bootStart(){
   setTimeout(dcWarm,9000);
   try{store.removeItem('zika_moe_v1');}catch(e){}   /* what the 萌典 button fetched, kept until v64; the dictionary entry replaced it */
   tmDayTurn();   /* notes which day the app started on */
-  /* drills open on the live lesson */
-  drillLesson=S.settings.curLesson||drillLesson;
+  /* each tab opens where the term is: Drill on the lesson whose test is nearest, Grammar on the lesson class is on,
+     the Brain on its book */
+  try{drillLesson=tmNearestTest();}catch(e){drillLesson=S.settings.curLesson||drillLesson;}
+  try{gramLesson=shLesson();brainScope=bookOf(shLesson());}catch(e){}
   try{tabsSync();tabIntoView();if(view==='set')renderSet();}catch(e){}
   /* ---------- start ---------- */
   try{shLook();myBadge();if(view==='home')renderHome();else if(view==='set')renderSet();}catch(e){console.error(e);}

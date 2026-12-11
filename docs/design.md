@@ -8,6 +8,16 @@ v48 tried putting the rest of the old look back as well (the paper grain, 明體
 
 **Standing instruction: do not restyle the app unless Thorne asks, and when he asks, change one thing at a time so he can judge it.**
 
+## House rules (Thorne, 11 December 2026)
+
+Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-categories.md)); they hold for every change from now on.
+
+- **Nothing new gets a tab.** Practice lives in Drill, progress and maps live in Brain, words live in Library and My words.
+- **One filled button per screen.** A new screen must be usable without reading an explanation.
+- **The site is public and static.** No API key in the repository and no call to an AI service at run time. Anything "generated" is written at build time into data files and checked by a tool.
+- **Content written for the app is original**, in traditional characters and Taiwan wording, and never the publisher's text.
+- **His progress is untouched.** The seven rules that protect it (CLAUDE.md) and the term system's rules hold. No word id changes. Old-book cards and Book 3 write cards are not rescheduled by anything new.
+
 ## Principles
 
 1. **One thing to do next.** Today opens on the greeting, where you are in the book, and one filled button. Everything else on that screen is secondary and most of it is folded away.

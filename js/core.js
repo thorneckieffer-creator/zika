@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
-   modes, the queue of what is ready to study, the hard list, lanes and leeches. No screen is painted here. */
+   modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=69;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=70;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -45,7 +45,7 @@ const DEVICE={
 };
 
 /* ============ STATE ============ */
-let S = {cards:{}, settings:{retention:0.9, newPerDay:9, maxRev:200, modes:{rec:true,prod:true}, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
+let S = {cards:{}, settings:{retention:0.9, modes:{rec:true,prod:true}, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
 /* The saved deck is read here, the moment S exists, and not at start-up: the page's buttons work as soon as their
    script has loaded, so a tap in the gap before js/boot.js runs must never find (and then save) an empty deck.
    Cards are "w123:rec" / "w123:prod" / "g:n22-1" -> {st:'learn'|'rev'|'relearn', S, D, due, last, reps, lapses, days, known, susp}. */
@@ -67,7 +67,6 @@ function deckLoad(){
         S.cards=cards; S.log=p.log||{}; S.intro={};
         const os=p.settings||{};
         S.settings.retention=os.retention||0.9;
-        S.settings.maxRev=os.maxRev||200;
         S.settings.includeNames=!!os.includeNames;
         S.settings.ghost=os.ghost!==false;
         store.setItem(KEY,JSON.stringify(S));   /* stored at once under the current key; nothing else is running yet */
@@ -164,8 +163,6 @@ function wordStartedBefore(wid){return MODES.some(m=>{const c=S.cards[cardId(wid
 function rate(cid,g){
   const now=Date.now(), today=dkey(new Date()), gram=isGram(cid);
   const fresh=!S.cards[cid]||S.cards[cid].st===undefined, introBefore=S.intro[today]||0;
-  /* a word started for the first time counts against its lane's allowance; worked out before the card changes */
-  const lane=!gram&&fresh&&!wordStartedBefore(cid.split(':')[0])?laneOf(cid):null;
 
   let c=S.cards[cid];
   S.log[today]=S.log[today]||{rev:0,new:0};
@@ -191,12 +188,12 @@ function rate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else {c.S=stabRecall(c.S,d0,r,g);schedule(nextIntervalDays(c.S));}
   }
+  c.rd=today;   /* the day it was last graded here: what the older books' daily cap counts (oldDoneToday); Undo restores the card without it */
   /* mastery timestamps for the Brain view */
   if(c.st==='rev'&&c.S>=MASTER_S){if(!c.mastAt)c.mastAt=now;}
   else if(c.mastAt){delete c.mastAt;}
   save();
 
-  sibClaim(cid);                                   /* the word is this card's for today: its sibling waits */
   /* a grammar card is not a word: it counts against the grammar allowance, never the word one */
   if(gram){S.intro[today]=introBefore;if(fresh){S.gintro=S.gintro||{};S.gintro[today]=(S.gintro[today]||0)+1;}save();}
   /* leeches: the 4th miss puts the word on the hard list, the 7th parks the card until it is un-parked in Settings */
@@ -206,7 +203,6 @@ function rate(cid,g){
     if(c.lapses>=LEECH_PARK&&!c.susp){c.susp=1;c.leech=1;save();addHard(wid);toast('Leech parked: '+esc(byId[wid].t)+' · un-park it in Settings → Card strategy',{ms:6000});
       if(rq){['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(x=>x!==cid);});}}
   }catch(e){}
-  if(lane==='catch'){S.intro[today]=introBefore;S.cintro=S.cintro||{};S.cintro[today]=(S.cintro[today]||0)+1;save();}
 }
 
 /* ============ CARDS / MODES ============ */
@@ -264,52 +260,31 @@ function localEmpty(){
 
 /* ============ QUEUE ============ */
 /* What FSRS has ready now: {learn, rev, fresh}, each a list of card ids in the order they are served. This is the
-   queue of everything outside the term: the older books' words and the grammar cards. No card of a term word is
-   ever in it (their writes are the day's set, js/term.js). Built in steps (words, grammar cards, write cards out
-   of scope, the backlog after days away, the allowance of new words) and kept for 400 ms, because one paint asks
-   for it several times. `QV` moves on every save, which drops the kept copy. */
+   queue of everything outside the term: the older books' read cards and the grammar cards. No card of a term word is
+   in it (their writes are the day's set, js/term.js), no write card of the older books (they are written only when
+   the crash course's words are taken onto the ladder in Catch-up), and no card on the ladder. It comes at most
+   `oldCap` cards a day (15), most-forgotten first; a card already begun today always finishes its steps. Built in
+   steps (words, grammar cards, the day's cap) and kept for 400 ms, because one paint asks for it several times. `QV`
+   moves on every save, which drops the kept copy. */
 let QV=0, QCACHE=null;
 function buildQueue(){
   const now=Date.now();
   if(QCACHE&&QCACHE.v===QV&&now-QCACHE.t<400){const q=QCACHE.q;return {learn:q.learn.slice(),rev:q.rev.slice(),fresh:q.fresh.slice()};}
-  const q=queueLanes(queueBacklog(queueScope(queueGrammar(queueWords()))));
+  const q=queueCap(queueGrammar(queueWords()));
   QCACHE={v:QV,t:now,q:{learn:q.learn.slice(),rev:q.rev.slice(),fresh:q.fresh.slice()}};
   return q;
 }
-/* word cards: learning steps and due reviews, siblings kept apart (the new ones are let in by queueLanes) */
+/* the older books' read cards that are due: learning steps and reviews */
 function queueWords(){
-  const now=Date.now();
-  const learn=[],rev=[];
+  const now=Date.now(), learn=[], rev=[];
   for(const cid in S.cards){
-    const c=S.cards[cid], w=wordOf(cid); if(!w)continue;
-    if(c.susp)continue;
-    if(tmHas(w.id))continue;                             /* the term's words are the day's set, not this queue */
+    const c=S.cards[cid], w=wordOf(cid); if(!w||!c||c.susp||c.st===undefined||c.t)continue;
+    if(modeOf(cid)!=='rec'||tmHas(w.id))continue;        /* a write card of the older books is not scheduled; the term's words are the day's set */
     if(!S.settings.includeNames&&isName(w))continue;
-    if(!S.settings.modes[modeOf(cid)])continue;
-    if(c.st===undefined)continue;
-    /* a write card that is out of scope is never served, so it must not hold the word ahead of its sibling */
-    if(modeOf(cid)==='prod'&&!prodInScope(w.id))continue;
-    if(c.st==='rev'&&sibBuried(cid))continue;            /* sibling already done today; learning steps always finish */
-    if(c.due<=now){(c.st==='rev'?rev:learn).push(cid);}
+    if(!S.settings.modes.rec)continue;
+    if(c.due<=now)(c.st==='rev'?rev:learn).push(cid);
   }
-  learn.sort((a,b)=>S.cards[a].due-S.cards[b].due);
-  rev.sort((a,b)=>S.cards[a].due-S.cards[b].due);
-
-  /* both siblings due and neither claimed yet → keep the earlier one, defer the other */
-  if(S.settings.burySib){
-    const seen={};
-    const thin=list=>list.filter(cid=>{
-      const wid=cid.split(':')[0];
-      if(seen[wid])return false;
-      seen[wid]=cid; return true;
-    });
-    const L=thin(learn), R=thin(rev);
-    learn.length=0; learn.push(...L);
-    rev.length=0;   rev.push(...R);
-  }
-
-  const revCap = S.settings.revUnlimited ? rev.length : S.settings.maxRev;
-  return {learn,rev:rev.slice(0,revCap),fresh:[]};
+  return {learn,rev,fresh:[]};
 }
 /* grammar cards ride along with the word cards */
 function queueGrammar(q){
@@ -323,58 +298,29 @@ function queueGrammar(q){
   }
   fresh.sort((a,b)=>GP[b.slice(2)].l-GP[a.slice(2)].l);     /* the latest lesson's patterns first */
   const allow=Math.max(0,(S.settings.newGramPerDay??4)-((S.gintro||{})[today]||0));
-  q.learn=q.learn.concat(learn).sort((a,b)=>S.cards[a].due-S.cards[b].due);
-  q.rev=q.rev.concat(rev.sort((a,b)=>S.cards[a].due-S.cards[b].due));
-  q.fresh=q.fresh.concat(fresh.slice(0,allow));
+  q.learn=q.learn.concat(learn); q.rev=q.rev.concat(rev); q.fresh=q.fresh.concat(fresh.slice(0,allow));
   return q;
 }
-/* write cards are only served for words in scope (Settings → Card strategy) */
-function queueScope(q){
-  if((S.settings.prodScope||'current')==='all')return q;
-  const keep=cid=>!(modeOf(cid)==='prod'&&!prodInScope(cid.split(':')[0]));
-  q.learn=q.learn.filter(keep); q.rev=q.rev.filter(keep); q.fresh=q.fresh.filter(keep);
-  return q;
+/* The day's cap. A card begun today (a learning step, a miss being relearned) always finishes; what is left of the
+   cap is filled from what is due, the card most likely forgotten first, then from the new grammar cards. Cards that
+   do not fit wait, due, for a later day: an overdue pile or a wall of cards due together comes a cap at a time. */
+function queueCap(q){
+  const now=Date.now(), t0=new Date(); t0.setHours(0,0,0,0);
+  const today=dkey(t0), begun=cid=>S.cards[cid].rd===today;   /* a card graded today and coming back finishes, outside the cap */
+  const R=cid=>{const c=S.cards[cid];return c.st==='rev'?retrievability(Math.max(0.01,(now-c.last)/DAY),c.S):0;};
+  const going=q.learn.filter(begun).sort((a,b)=>S.cards[a].due-S.cards[b].due);
+  const room=Math.max(0,oldCap()-oldDoneToday());
+  const waiting=q.learn.filter(c=>!begun(c)).concat(q.rev).sort((a,b)=>R(a)-R(b)||S.cards[a].due-S.cards[b].due);
+  const take=waiting.slice(0,room), fresh=q.fresh.slice(0,Math.max(0,room-take.length));
+  return {learn:going.concat(take.filter(c=>S.cards[c].st!=='rev')),rev:take.filter(c=>S.cards[c].st==='rev'),fresh};
 }
-/* after days away the pile of due reviews is served a quarter at a time, the hard list and the cards most
-   likely still remembered first, and new words wait; BACKLOG says that this is happening */
-function queueBacklog(q){
-  BACKLOG=null;
-  try{
-    const now=Date.now(), maxRev=S.settings.revUnlimited?9999:(S.settings.maxRev||200);
-    const due=[];
-    for(const cid in S.cards){const c=S.cards[cid],w=wordOf(cid);if(!w||!c||c.susp||c.st!=='rev'||c.due>now||tmHas(w.id))continue;if(!S.settings.includeNames&&isName(w))continue;if(!S.settings.modes[modeOf(cid)])continue;if(modeOf(cid)==='prod'&&!prodInScope(w.id))continue;if(sibBuried(cid))continue;due.push(cid);}
-    const gap=lastStudyGap();
-    if(!(due.length>maxRev*1.25||(gap>=5&&due.length>40)))return q;
-    const first=cid=>isHard(wordOf(cid).id);
-    const R=cid=>{const c=S.cards[cid];return retrievability(Math.max(0.01,(now-c.last)/DAY),c.S);};
-    due.sort((a,b)=>(first(b)-first(a))||(R(b)-R(a)));
-    if(S.settings.burySib){const seen=new Set();for(let i=0;i<due.length;i++){const wid=due[i].split(':')[0];if(seen.has(wid))due.splice(i--,1);else seen.add(wid);}}
-    const today=Math.min(maxRev,Math.max(60,Math.ceil(due.length/4)));
-    const gram=q.rev.filter(isGram);
-    q.rev=due.slice(0,today).concat(gram);
-    q.fresh=q.fresh.filter(isGram);
-    BACKLOG={due:due.length,today,gap};
-  }catch(e){}
-  return q;
-}
-/* New words outside the term come in from one place only: the catch-up lane (a crash-course mark, or the hard
-   list), so many a day. A word that is neither waits untouched; a word already started always has both its cards. */
-function queueLanes(q){
-  try{
-    const today=dkey(new Date());
-    const allow={catch:Math.max(0,(S.settings.newCatchPerDay??5)-((S.cintro||{})[today]||0)),maint:0};
-    const all=[];
-    for(const cid in S.cards){const c=S.cards[cid];if(!c||c.susp||c.st!==undefined||isGram(cid))continue;const w=wordOf(cid);if(!w||tmHas(w.id))continue;if(!S.settings.includeNames&&isName(w))continue;if(!S.settings.modes[modeOf(cid)])continue;if(modeOf(cid)==='prod'&&!prodInScope(w.id))continue;all.push(cid);}
-    const mOrd={rec:0,prod:1}, pickIdx=wid=>{const i=(S.pick||[]).indexOf(wid);return i===-1?9999:i;};
-    all.sort((a,b)=>{const wa=wordOf(a),wb=wordOf(b);return pickIdx(wa.id)-pickIdx(wb.id)||wa.l-wb.l||parseInt(wa.id.slice(1))-parseInt(wb.id.slice(1))||mOrd[modeOf(a)]-mOrd[modeOf(b)];});
-    const planned={catch:new Set(),maint:new Set()}, fresh=[];
-    for(const cid of all){const wid=cid.split(':')[0], k=laneOf(cid);
-      if(wordStartedBefore(wid)||planned[k].has(wid)){fresh.push(cid);continue;}
-      if(planned[k].size<allow[k]){planned[k].add(wid);fresh.push(cid);}}
-    const gf=q.fresh.filter(isGram);
-    q.fresh=BACKLOG?gf:fresh.concat(gf);
-  }catch(e){}
-  return q;
+function oldCap(){const n=S.settings.oldCap;return n==null?15:Math.max(0,n);}
+/* how many cards outside the term and the ladder have been graded today: what the cap counts. Only a grade counts
+   (rate() stamps the day on the card): marking a word known, sorting it in the crash course or "Know it all" do not. */
+function oldDoneToday(){
+  const today=dkey(new Date()); let n=0;
+  for(const cid in S.cards){const c=S.cards[cid];if(!c||c.rd!==today||c.t)continue;if(isGram(cid)){n++;continue;}const w=wordOf(cid);if(w&&!tmHas(w.id))n++;}
+  return n;
 }
 function dueCount(){const q=buildQueue();return q.learn.length+q.rev.length+q.fresh.length;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -386,57 +332,15 @@ function addHard(wid){S.hard=S.hard||[];if(!S.hard.includes(wid))S.hard.push(wid
 function dropHard(wid){S.hard=(S.hard||[]).filter(x=>x!==wid);save();}
 function toggleHard(wid){isHard(wid)?dropHard(wid):addHard(wid);}
 
-function sibToday(){const t=dkey(new Date());S.sib[t]=S.sib[t]||{};return S.sib[t];}
-/* claim a word for one card — called on every grade */
-function sibClaim(cid){
-  if(!S.settings.burySib)return;
-  const wid=cid.split(':')[0], m=sibToday();
-  if(!m[wid]) m[wid]=cid;
-}
-/* a started card is buried when its word is already owned today by its sibling */
-function sibBuried(cid){
-  if(!S.settings.burySib)return false;
-  const wid=cid.split(':')[0], owner=sibToday()[wid];
-  return !!owner && owner!==cid;
-}
-
 /* lesson buckets, built once — replaces 60 full WORDS scans per render */
 var LESSON_WORDS={};
 (function(){for(const w of WORDS){(LESSON_WORDS[w.l]=LESSON_WORDS[w.l]||[]).push(w);}})();
-
-/* Which write cards of the older books FSRS serves (Settings → Card strategy): the ones the crash course marked,
-   then by the setting: every one, or the hard list and the ones already being reviewed, or (off) the marks alone.
-   Where class is has nothing to do with it: the term's own words are on the ladder (js/term.js). */
-function prodInScope(wid){
-  const r=mtOf(wid);if(r&&r!=='m')return true;
-  const sc=S.settings.prodScope||'current'; if(sc==='all')return true; if(sc==='off')return false;
-  if(isHard(wid))return true;
-  const c=S.cards[cardId(wid,'prod')];
-  return !!(c&&c.st!==undefined&&!c.known);
-}
 
 /* ---- 1. leeches ---- */
 const LEECH_TAG=4, LEECH_PARK=7;
 function leechList(){return Object.keys(S.cards).filter(c=>S.cards[c]&&S.cards[c].leech&&S.cards[c].susp);}
 function leechUnpark(cid){const c=S.cards[cid];if(!c)return;delete c.susp;delete c.leech;c.lapses=Math.min(c.lapses||0,2);save();badge();renderSet();}
 
-/* ---- 2. backlog mode ---- */
-let BACKLOG=null;
-function lastStudyGap(){const ks=Object.keys(S.log||{}).filter(k=>(S.log[k].rev||0)+(S.log[k].new||0)>0).sort();if(!ks.length)return 0;const d=new Date(ks[ks.length-1]);d.setHours(0,0,0,0);return Math.floor((Date.now()-d.getTime())/DAY);}
-
-/* a card of the older books is in the catch-up lane (a crash-course mark below ★, or the hard list) or in maintenance */
-function laneOf(cid){
-  if(isGram(cid))return 'maint';
-  const w=wordOf(cid); if(!w)return 'maint';
-  const r=mtOf(w.id);
-  if((r&&r!=='m')||isHard(w.id))return 'catch';
-  return 'maint';
-}
-function laneCounts(){
-  const q=buildQueue(), out={catch:{due:0,fresh:0},maint:{due:0,fresh:0}};
-  q.learn.concat(q.rev).forEach(c=>out[laneOf(c)].due++); q.fresh.forEach(c=>out[laneOf(c)].fresh++);
-  return out;
-}
 function fmtDay(ms){const d=new Date(ms),t=new Date();t.setHours(0,0,0,0);const dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t)/DAY);const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];return dd<=0?'today':dd===1?'tomorrow':dd<7?wd:(wd+' '+(d.getMonth()+1)+'/'+d.getDate());}
 /* a moment as text: the clock time (with the date when it is not today), and how long ago */
 function fmtT(t){if(!t)return '—';const d=new Date(t);const today=dkey(new Date())===dkey(d);return (today?'':dkey(d)+' ')+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
@@ -445,7 +349,7 @@ function ago(t){if(!t)return 'never';const s=Math.floor((Date.now()-t)/1000);if(
 /* one state shape, whatever path loaded it (import, snapshot restore, cloud adopt) */
 function normalizeState(){
   S.settings=S.settings||{}; S.settings.modes=Object.assign({rec:true,prod:true},S.settings.modes||{});
-  if(!S.settings.retention)S.settings.retention=0.9; if(S.settings.newPerDay==null)S.settings.newPerDay=8; if(!S.settings.maxRev)S.settings.maxRev=300; if(!S.settings.writeTarget)S.settings.writeTarget=20;
-  S.cards=S.cards||{}; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]}; S.sib=S.sib||{}; S.cf=S.cf||{}; S.gram=S.gram||{};
+  if(!S.settings.retention)S.settings.retention=0.9; if(!S.settings.writeTarget)S.settings.writeTarget=20;
+  S.cards=S.cards||{}; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]}; S.cf=S.cf||{}; S.gram=S.gram||{};
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

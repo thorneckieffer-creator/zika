@@ -103,7 +103,7 @@ function speakText(text){
   }catch(e){}
 }
 function speakWord(wid){
-  const w=byId[wid]; if(!w)return;
+  const w=tmW(wid); if(!w)return;              /* a course word, or one of My words on the ladder */
   playAudio(w.t,w.p);
 }
 const SPK_SVG='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15zm-2-6.7v2.06A5 5 0 0 1 18 12a5 5 0 0 1-3.5 4.64v2.06A7 7 0 0 0 20 12a7 7 0 0 0-5.5-6.7z"/></svg>';

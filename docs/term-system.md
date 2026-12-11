@@ -2,6 +2,8 @@
 
 Built on 10 December 2026 as v69, on Thorne's brief of the same day ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). The app has one job this term: he is taking Book 3 at twelve lessons in thirteen weeks (1 December 2026 to 26 February 2027), he is not keeping up, and every Book 3 word has to be written from memory on the day his teacher asks for it.
 
+Changed on 11 December 2026 as v70 ([prompts/02-everything-counts-and-tabs.md](prompts/02-everything-counts-and-tabs.md)): the write card's front is the pinyin; every graded write anywhere is one record; the 聽寫 rehearsal; the older books under a daily cap; the tabs reshaped around the term.
+
 This note holds the rules the term system runs by, the audit of his deck taken before it was built, the before-and-after table for every Book 3 word, the writes it expects of him day by day until 26 February, and what "done" means for the release. The code is `js/term.js` (the rules, and the same rules applied to the deck) and `js/sitting.js` (the sitting). `tools/term_sim.mjs` runs the app's own rules outside the app.
 
 ## What was wrong
@@ -42,7 +44,9 @@ The lesson the rest of the app calls "where you are" follows the schedule: it mo
 
 ### The ladder
 
-A term word has one job: **write it from the English and the pinyin.** Only its write card (`w123:prod`) is scheduled. Its read card keeps its state and is not served.
+A term word has one job: **write it from what is heard.** Only its write card (`w123:prod`) is scheduled. Its read card keeps its state and is not served.
+
+- **The front** (since v70) is the voice and the pinyin with its tones, nothing else. The English is one tap away ("meaning", key `m`), and once it has been looked at the best grade that write can get is **~ Shaky**: ✓ is not offered. When another word he has met is said exactly the same way (same syllables, same tones), the front adds the shortest English gloss of the word meant (嚴 yán: "stern", since 鹽 yán is met too), until the meaning is shown; that hint does not cap the grade. My words put on the ladder use the same card.
 
 - **Three grades**, keys 1 to 3, with no intervals shown: **✗ Missed**, **~ Shaky**, **✓ Wrote it**.
 - **The rungs** are waits of 1, 1, 1, 3, 7, 14 and 28 days, then 28 again until the term ends. Calendar days, no fuzz. The day turns at 04:00.
@@ -65,11 +69,11 @@ A term word has one job: **write it from the English and the pinyin.** Only its 
 - **A ceiling of 100 writes a day** (a setting). Past it, words are chosen in this order: a 聽寫 or a test tomorrow; then the first three rungs, the first write of a word met today, and the new words of a set with a date ahead; then the rest. Within each, the lesson whose test is nearest, then the longest overdue. A write on a rung of seven days or more that is less than two days late gives way first.
 - **What does not fit moves to tomorrow** with nothing lost, and Today says how many.
 - **Flattening.** A write that lands on a rung of seven days or more is put on the rung's own day unless that day is already at the ceiling; then on the lightest day within two either side, never today and never on or past a 聽寫, a test or the final that it came before.
-- **Nothing from Books 1 and 2 is in the day's set.** Their cards stay on FSRS, untouched, and are reached from Review ("Older books & grammar") and Catch-up.
+- **Nothing from Books 1 and 2 is in the day's set.** Their cards stay on FSRS and are reached from Catch-up and from Review's third offer (below).
 
 ### One sitting
 
-Review opens the day's set when there is one. The order is fixed: words first written in the last three days (yesterday's first), then older words due, then today's new words, then the first write from memory of each new word, then the misses again. Undo takes back the last answer exactly (the card, the day's count, the hard list, the term's record). Leaving and coming back finds the same set, because the set is worked out from the schedule and the cards each time and is never stored.
+Review is the day's set (since v70, always, once the term has a schedule). When the set is done, or there is none, it shows what is next, in this order and nothing else: the 聽寫 rehearsal for the next dated set; extra writes for the twenty weakest words of the term; the older books' cards due, at most the day's cap. The order is fixed: words first written in the last three days (yesterday's first), then older words due, then today's new words, then the first write from memory of each new word, then the misses again. Undo takes back the last answer exactly (the card, the day's count, the hard list, the term's record). Leaving and coming back finds the same set, because the set is worked out from the schedule and the cards each time and is never stored.
 
 ### Today
 
@@ -81,17 +85,100 @@ Five blocks and one filled button:
 4. **The last fourteen days**: finished, part done, missed. The streak counts finished days.
 5. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).
 
-Then one fold at the bottom: the paper list, older books and grammar, the crash course while it is unsorted, My words, the statistics and the heatmap.
+Each coming 聽寫 or test is a button that opens its rehearsal (v70). Then one fold at the bottom: the paper list, the older books (a line pointing to Catch-up), the crash course while it is unsorted, My words, the statistics and the heatmap.
 
 Removed in the same release: the three-lanes panel, the weekday plan, the Up-next queue editor (and the pick button for term words), the "live window" that held write cards to the current lesson, `capEarly` and its setting, the "New words per day" setting, the quick-20 button, and the crash course's line on Today once every word is sorted.
 
-### What a drill counts for
+### One word, one record (v70)
 
-A term word written right in the 聽寫 drill counts as its write for the day when today's set was asking for it. A miss there is a miss on the ladder. A word that was not due is left where it is.
+Every graded write of a word is the same event, wherever it happens: the day's set, the 聽寫 drill (one word at a time), the 聽寫 rehearsal, 句子聽寫 where the word is the sentence's target, the crash-course test, the Library's "try it first". One function takes them all (`tmWrite` in `js/term.js`):
 
-### Older books and grammar
+- **The first graded write of a day moves the rung**, exactly as in the day's set, and takes the word out of the day's set. A word not started yet becomes a word written cold (✓, fourth rung) or a word met today (✗ or ~: it is then written from memory at the end of the day's set).
+- **A later write the same day changes nothing**, unless it is a miss: that drops the word to the first rung and it is asked again at the end of the day's set until written right, as a miss in the sitting is.
+- **認字 (recognition), 聲調 (the tone drills) and the tone coach never move the ladder.** They are not writes.
+- A word not on the ladder (the older books) keeps what it had: a miss in a 聽寫 drill puts it on the hard list.
 
-FSRS runs them as before. The Review tab's count is the day's set while there is one; the older cards are behind "Older books & grammar" on the Done screen and in Today's fold, and in Catch-up. Their lanes are now two: catch-up (a crash-course mark below ★, or the hard list; `newCatchPerDay` new a day) and maintenance.
+The harness scenario `one-record` checks this end to end: a word of the day's set written ✓ in the drill moves from not started to the fourth rung and leaves the set (43 left becomes 42); a second ✓ in the drill, a ✓ in the rehearsal and a ~ change nothing; a ✗ afterwards drops it to the first rung and puts it in the day's misses; the next day a due word written ✓ in the drill moves one rung, once.
+
+### 聽寫 rehearsal (v70)
+
+The way his class does it: a set's words are heard one by one, in a random order, with nothing on the screen but a number. The pinyin is one tap (or `p`), then the meaning one more; he writes the whole run on paper. At the end every word is on one screen with ✗ ~ ✓ beside it, "the rest ✓" fills what is left, and Save turns each mark into that word's write for today (by the rule above; a word whose meaning he looked at cannot be marked ✓). It opens from the Drill tab (first tile, on the lesson with the nearest test), from each coming 聽寫 or test on Today, from a lesson's header in the Library, and from Review once the day's set is done. The code is `js/rehearse.js` (`rh*`).
+
+### Older books and grammar (v70)
+
+FSRS runs them as before, with three changes:
+
+- **A daily cap**, Settings → Card strategy → "Older books a day", 15 by default. Past it nothing more is served that day; the rest waits. The most-forgotten come first (lowest retrievability, then the longest overdue). A card begun today (a miss coming back) always finishes, and does not count twice. Grammar cards share the cap.
+- **Their write cards are not served.** Writing is the ladder's job. A crash-course word he could not write (any pile but ✓ mastered) joins the ladder only through Catch-up's "Onto the writing ladder", at most "Crash-course words onto the ladder" a day (5 by default, 0 allowed), and only once the day's set is done. These words are never in Today's numbers.
+- **A crash-course word on the ladder carries `c:1` on its rung** (`tmCrashTag`), set only when Catch-up's intake starts it. A write card of the older books can hold a rung from an older release (the welcome sheet's "I know the earlier lessons" marked them while the term still covered that book); without the mark such a rung is ignored: the word is not on the ladder, is not in Catch-up's writes, and a drill does not write to it.
+- **The cap counts grades only.** `rate()` stamps the day on the card it grades (`rd`); the cap counts the cards stamped today. Marking a word known, sorting it in the crash course and "Know it all" do not use it up.
+- **The lanes are gone** (`laneOf`, `laneCounts`, `queueLanes`, `startLane`), with the backlog mode and the settings that only they used ("This week's new words", the write-card scope, the exam day, new and review limits per day). The `_v70` migration deletes those settings from the deck and sets the two new ones.
+
+What the cap does to his deck (the copy of 11 December, `node tools/term_sim.mjs oldcap --deck FILE --md 1`; days with nothing at all are left out). "Before v70" is what v69 put in front of him that day: every older-book card due, write cards included, and on the first day everything overdue. "v70 serves" is the cap at 15; a served card is taken as answered and not back before 9 March, which flatters the queue a little, since a missed card comes back sooner.
+
+| Day | Before v70 | v70 serves | Still waiting |
+|---|---|---|---|
+| Fri 12-11 | 500 | 15 | 237 |
+| Sat 12-12 | 19 | 15 | 232 |
+| Sun 12-13 | 31 | 15 | 232 |
+| Mon 12-14 | 21 | 15 | 228 |
+| Tue 12-15 | 13 | 15 | 218 |
+| Wed 12-16 | 0 | 15 | 203 |
+| Thu 12-17 | 0 | 15 | 188 |
+| Fri 12-18 | 0 | 15 | 173 |
+| Sat 12-19 | 0 | 15 | 158 |
+| Sun 12-20 | 0 | 15 | 143 |
+| Mon 12-21 | 0 | 15 | 128 |
+| Tue 12-22 | 0 | 15 | 113 |
+| Wed 12-23 | 0 | 15 | 98 |
+| Thu 12-24 | 0 | 15 | 83 |
+| Fri 12-25 | 1 | 15 | 69 |
+| Sat 12-26 | 0 | 15 | 54 |
+| Sun 12-27 | 1 | 15 | 40 |
+| Mon 12-28 | 1 | 15 | 26 |
+| Tue 12-29 | 1 | 15 | 12 |
+| Wed 12-30 | 1 | 13 | 0 |
+| Thu 12-31 | 2 | 1 | 0 |
+| Fri 01-01 | 1 | 0 | 0 |
+| Sat 01-02 | 1 | 1 | 0 |
+| Sun 01-03 | 1 | 0 | 0 |
+| Mon 01-04 | 1 | 1 | 0 |
+| Sat 01-16 | 1 | 0 | 0 |
+| Tue 01-19 | 1 | 1 | 0 |
+| Wed 01-20 | 1 | 0 | 0 |
+| Sat 01-23 | 1 | 1 | 0 |
+| Sun 01-24 | 1 | 1 | 0 |
+| Tue 02-09 | 39 | 15 | 3 |
+| Wed 02-10 | 33 | 15 | 4 |
+| Thu 02-11 | 37 | 15 | 6 |
+| Fri 02-12 | 64 | 15 | 26 |
+| Sat 02-13 | 76 | 15 | 52 |
+| Sun 02-14 | 68 | 15 | 69 |
+| Mon 02-15 | 71 | 15 | 96 |
+| Tue 02-16 | 54 | 15 | 110 |
+| Wed 02-17 | 81 | 15 | 132 |
+| Thu 02-18 | 45 | 15 | 138 |
+| Fri 02-19 | 55 | 15 | 150 |
+| Sat 02-20 | 48 | 15 | 154 |
+| Sun 02-21 | 6 | 15 | 143 |
+| Mon 02-22 | 8 | 15 | 130 |
+| Tue 02-23 | 13 | 15 | 122 |
+| Wed 02-24 | 8 | 15 | 110 |
+| Thu 02-25 | 9 | 15 | 101 |
+| Fri 02-26 | 7 | 15 | 89 |
+| Sat 02-27 | 11 | 15 | 80 |
+| Sun 02-28 | 2 | 15 | 67 |
+| Mon 03-01 | 15 | 15 | 58 |
+| Tue 03-02 | 16 | 15 | 48 |
+| Wed 03-03 | 18 | 15 | 40 |
+| Thu 03-04 | 21 | 15 | 41 |
+| Fri 03-05 | 17 | 15 | 33 |
+| Sat 03-06 | 18 | 15 | 25 |
+| Sun 03-07 | 14 | 15 | 19 |
+| Mon 03-08 | 20 | 15 | 15 |
+| Tue 03-09 | 13 | 15 | 8 |
+
+89 days · before: 1487 cards, most in a day 500 · v70: 739 served, never more than 15 a day, 8 still waiting on 2027-03-09. The overdue pile is gone by 30 December. The February wall (9 to 20 February, up to 81 a day in the week before the final) becomes 15 a day; about 150 cards wait at its peak, and they are cleared by 10 March without any day over the cap.
 
 ### The records
 
@@ -323,6 +410,15 @@ The brief's list for v69, and where each stands.
 | Release check, snap check, the checker's PASS | See [handoff.md](handoff.md) for the state at the end of the session. |
 | Feature map and architecture notes updated | [feature-map.md](feature-map.md), [architecture.md](architecture.md), [decisions.md](decisions.md). |
 
+## Done when (v70)
+
+| | Stands |
+|---|---|
+| A harness scenario shows a drill write removing a word from the day's set and moving its rung once | `one-record`, at phone, iPad on its side and iPad upright: 開學 (not started) written ✓ in the 聽寫 drill → rung 4, due 4 December, out of the set (43 left → 42); a second drill ✓, a rehearsal ✓ and a ~ change nothing; a later ✗ drops it to rung 1 and into the day's misses. Next day 私立 (due, rung 1) written ✓ in the drill → rung 2, out of the set; a second ✓ changes nothing. |
+| The old-book cap holds across a simulated March | Same scenario: every day from 1 to 31 March the older books served 15 cards, never more. On his deck's copy, the table above. |
+| Every tab opens on the described state at three sizes | Same scenario: Review done shows the three offers; Drill shows four tiles on the lesson with the nearest test (Book 3 Lesson 1); Grammar opens on the class lesson; Brain on Book 3; the Library's term rows show their rungs and next write day, the lesson header its dates and "聽寫 rehearsal"; Catch-up the older books and the ladder intake; Settings → Card strategy its three lines. |
+| Release check, snap check, the checker's PASS | See [handoff.md](handoff.md). |
+
 ## What is approximate, and what nobody has tested
 
 - **The time on Today** ("about 20 minutes") is fifteen seconds a write and forty a new word, a guess. Measure it from his sittings.
@@ -337,5 +433,5 @@ The brief's list for v69, and where each stands.
 ## The tools
 
 - `node tools/term_sim.mjs selftest`: the rules on small made-up terms. The release check runs it.
-- `node tools/term_sim.mjs audit | migrate | forecast --deck FILE`: the three tables in this note, from a backup file. They only read.
-- `node tools/snap.mjs run --only term`: the scenarios above. `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.
+- `node tools/term_sim.mjs audit | migrate | forecast | oldcap --deck FILE`: the tables in this note, from a backup file. They only read.
+- `node tools/snap.mjs run --only term`: the scenarios above; `--only one-record` the v70 rules (one record, the front, the rehearsal, the tabs, the cap over a simulated March). `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.

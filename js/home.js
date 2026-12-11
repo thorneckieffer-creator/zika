@@ -76,9 +76,10 @@ function homeComing(T,M,today){
     if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
     const name=e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam', L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
     if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
-    const ready=tmReady(S.cards,e.ids);
-    return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
-      <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div></div>`;
+    const ready=tmReady(S.cards,e.ids), go=e.kind==='final'?`rhRun(tmM().lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),'Final exam')`:`rhStartEvent('${e.day}','${e.kind}',${e.l})`;
+    /* a row opens the 聽寫 rehearsal for its set (for a test, its lesson) */
+    return `<button class="ev go" onclick="${go}" title="聽寫 rehearsal for this set">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
+      <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">聽寫 ›</span></button>`;
   }).join('');
   return `<div class="card coming"><div class="lab">Coming up</div>${rows}</div>`;
 }
@@ -148,16 +149,16 @@ function homePaper(){
     <div class="small muted" style="margin-top:10px">Words learned today get the full ×${S.settings.writeTarget}; yesterday's come back for a few; the third day once. A word missed today is ×10. ✓ and ★ words never appear here.</div>
     </div>`;
 }
-/* the older books and the grammar cards (FSRS), the crash course while it has words to sort, and My words */
+/* what is outside today's set: Catch-up (the older books, served only there), the crash course while it has words
+   to sort, and My words */
 function homeOlder(){
-  let n=0, L={catch:{due:0,fresh:0}}; try{n=dueCount();L=laneCounts();}catch(e){}
-  const q=myQueue(), mine=myIds().length, ready=q.learn.length+q.rev.length+q.fresh.length, c=L.catch.due+L.catch.fresh;
+  let n=0; try{n=catchCount();}catch(e){}
+  const q=myQueue(), mine=myIds().length, ready=q.learn.length+q.rev.length+q.fresh.length;
   let crash='';
   try{if(!(S.settings.born&&!(S.mtest&&S.mtest.started))){const X=mtGet(),m=mtStats();
     if(m.n&&m.todo)crash=`<div class="orow"><div><b>寫字測驗 · Crash course</b><div class="small muted">${esc(lnLabel(X.lo))} → ${esc(lnLabel(X.hi))} · ${m.done} of ${m.n} sorted</div></div><button class="btn sm ghost" onclick="mtResume()">${m.done?'Continue':'Start'}</button></div>`;}}catch(e){}
   return `<div class="card older"><div class="lab">Outside today’s set</div>
-    <div class="orow"><div><b>Older books &amp; grammar</b><div class="small muted">${n?n+' ready':'nothing due'} · never part of today’s set</div></div><button class="btn sm ghost" ${n?'':'disabled'} onclick="revOld()">Review</button></div>
-    <div class="orow"><div><b>Catch-up</b><div class="small muted">${c?c+' shaky words ready':'the words the crash course marked, and the hard list'}</div></div><button class="btn sm ghost" onclick="go('catch')">Open</button></div>
+    <div class="orow"><div><b>Catch-up · ${esc(tmOlderName())}</b><div class="small muted">${n?n+' ready today':'nothing ready today'} · at most ${oldCap()} cards a day, never part of today’s set</div></div><button class="btn sm ghost" onclick="go('catch')">Open</button></div>
     ${crash}
     <div class="orow"><div><b>My words</b><div class="small muted">${mine?mine+' word'+(mine===1?'':'s')+' outside class · '+ready+' ready':'words you meet outside class'}</div></div><button class="btn sm ghost" onclick="go('my')">${mine?'Open':'Add words'}</button></div>
   </div>`;
@@ -185,10 +186,11 @@ function homeStats(){
     ${heatmapHtml()}
     <details class="guide"><summary>How this app works ›</summary><div class="gd">
       <p><b>The term.</b> Your class schedule is in Settings → Term schedule: for each lesson a 聽寫 date for each of its two word sets, a workbook date and a lesson test. A set opens three days before its 聽寫: half its words are new the first day, the other half the second, and on the eve every word of the set is written once. The day before a lesson test, every word of the lesson is written once unless you wrote it right in the last two days.</p>
-      <p><b>The ladder.</b> A term word has one card that counts: hear it, write it on paper, check. ✓ Wrote it moves it up a rung, ~ Shaky keeps the rung and brings it back tomorrow, ✗ Missed sends it to the first rung and asks again at the end of the sitting. The rungs are the days to wait: 1, 1, 1, 3, 7, 14, 28. A new word you can already write goes straight to the three-day rung.</p>
-      <p><b>It never piles up.</b> Miss some days and what was due comes back once, as one day’s work. A day stops at the ceiling (Settings → Term schedule); what does not fit moves to tomorrow with nothing lost, the words with a 聽寫 or a test tomorrow always first.</p>
+      <p><b>The ladder.</b> A term word has one card that counts: hear it and see its pinyin, write it on paper, check. The English is one tap away; after looking, ~ Shaky is the best you can give it. ✓ Wrote it moves it up a rung, ~ Shaky keeps the rung and brings it back tomorrow, ✗ Missed sends it to the first rung and asks again at the end of the sitting. The rungs are the days to wait: 1, 1, 1, 3, 7, 14, 28. A new word you can already write goes straight to the three-day rung.</p>
+      <p><b>Every write counts once.</b> Write a word anywhere — the 聽寫 rehearsal, the 聽寫 drill, sentence dictation — and it is the same as writing it in today’s set: the first write of the day moves it and takes it out of the set, so drilling makes today’s count go down. 認字 and the tones never move it.</p>
+      <p><b>It never piles up.</b> Miss some days and what was due comes back once, as one day’s work. A day stops at the ceiling (Settings → Card strategy); what does not fit moves to tomorrow with nothing lost, the words with a 聽寫 or a test tomorrow always first.</p>
       <p><b>Paper.</b> New characters follow a taper on real paper: the day you learn them ×${S.settings.writeTarget||20}, the next day ×5, the third day once. “Tonight's paper list” collects which characters are at which day and prints a 田字格 sheet with the right number of boxes.</p>
-      <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS): each comes back just before you would forget it. They are never part of today’s set; find them under “Older books &amp; grammar” and in Catch-up.</p>
+      <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are never part of today’s set: they are in Catch-up, and offered when the set is done. The crash course’s words you could not write join the writing ladder there, ${S.settings.crashIntake??5} a day.</p>
       <p><b>Grammar.</b> The Grammar tab holds the patterns for every lesson, each drilled five ways: fill-in-the-blank, multiple choice, build-the-sentence, finish-the-sentence, and create-your-own.</p>
     </div></details>
   </div>`;

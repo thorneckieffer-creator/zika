@@ -39,11 +39,11 @@ function go(v){
    if(v==='my'){renderMy(); try{if(animOn()){c.classList.remove('view-in');void c.offsetWidth;c.classList.add('view-in');}}catch(e){}}}
   try{tabsSync();if(from!==v)window.scrollTo(0,0);}catch(e){}   /* a new place starts at its top; re-rendering the same one keeps your position */
 }
-/* the counts on the tabs: cards ready now, catch-up cards */
-/* the Review tab counts what is left of today's set; the older books never add to it (they have Catch-up's count) */
+/* the counts on the tabs: the Review tab counts what is left of today's set; the older books never add to it, they
+   have Catch-up's count (their cards ready today under the cap, and Catch-up's own writes) */
 function badge(){
   {const n=tmSitWanted()?tmLeft():dueCount();const b=document.getElementById('bDue');b.textContent=n;b.classList.toggle('zero',n===0);}
-  try{const L=laneCounts();const n=L.catch.due+L.catch.fresh;const b=document.getElementById('bCatch');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}catch(e){}
+  try{const n=catchCount();const b=document.getElementById('bCatch');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}catch(e){}
 }
 /* The deck in memory was replaced by another copy (the cloud's, or the one it replaced, put back): what was kept from
    the old one is dropped, and whatever is on screen is painted again from the new one. */
@@ -163,7 +163,8 @@ function toggleKeyHelp(){
     <div class="kgrid">
       <div><kbd>t</kbd> Today</div><div><kbd>r</kbd> Review</div><div><kbd>d</kbd> Drill</div><div><kbd>c</kbd> Catch-up</div>
       <div><kbd>g</kbd> Grammar</div><div><kbd>b</kbd> Brain</div><div><kbd>l</kbd> Library</div><div><kbd>s</kbd> Settings</div>
-      <div><kbd>space</kbd> show the answer</div><div><kbd>1</kbd> missed · <kbd>2</kbd> shaky · <kbd>3</kbd> wrote it</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
+      <div><kbd>space</kbd> show the answer</div><div><kbd>m</kbd> the meaning, on a write</div><div><kbd>1</kbd> missed · <kbd>2</kbd> shaky · <kbd>3</kbd> wrote it</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
+      <div><kbd>space</kbd> 聽寫 rehearsal: hear it again · <kbd>p</kbd> pinyin, then meaning · <kbd>←</kbd> <kbd>→</kbd></div>
       <div><kbd>1</kbd>–<kbd>4</kbd> older books: Again → Easy</div>
       <div><kbd>1</kbd>–<kbd>6</kbd> crash course: ✗ don’t know → ★ wrote it</div><div><kbd>u</kbd> undo the last grade</div><div><kbd>?</kbd> this card</div>
     </div></div>`;
@@ -312,10 +313,11 @@ function shWelcomeDone(){
   const ln=Math.min(MAX_LN,Math.max(1,WELCOME.ln|0)), name=WELCOME.name.trim();
   if(name)S.settings.userName=name;
   S.settings.curLesson=ln; try{drillLesson=ln;}catch(e){}
-  if(WELCOME.known)for(let l=1;l<ln;l++)(LESSON_WORDS[l]||[]).forEach(w=>markKnown(w.id));
   delete S.settings.welcome;
   /* the term is the rest of this book, with no dates; its first set is open at once, so there is something to study */
   S.term=tmBlank(ln,bookRange(bookOf(ln))[1]); S.term.lessons[ln].o1=tmToday(); S.term.live=ln;
+  /* after the term is set, so that the lessons before it are not taken for term lessons: no rung is written on their cards */
+  if(WELCOME.known)for(let l=1;l<ln;l++)(LESSON_WORDS[l]||[]).forEach(w=>markKnown(w.id));
   trackGram(ln); save();
   shClose(); go('home');
 }

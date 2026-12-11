@@ -39,6 +39,9 @@ const MT={revealed:false,stack:[]};
 /* what a pile does to the deck: "wrote it" parks the word; "read it" keeps the reading card and starts the writing
    card over; the rest start both over, the three that cannot be read go on the hard list, and the last on the paper */
 function mtApply(wid,r){
+  /* a word on the writing ladder (the term's, or one that joined it from Catch-up): the sort is its write, one record
+     with every other (js/term.js, tmWrite): ★ written right, any other pile a miss. Its cards and lists are the ladder's. */
+  if(tmOnLadder(wid)){tmWrite(wid,r==='m'?3:1);return;}
   S.hard=(S.hard||[]).filter(x=>x!==wid);
   if(r==='m'){markMastered(wid);return;}
   if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]={};return;}
@@ -47,7 +50,7 @@ function mtApply(wid,r){
   if(r==='h'){S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);}
 }
 function mtMark(r){
-  {const T=mtGet(),wid=T.order[T.i];if(wid){MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),hard:isHard(wid),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
+  {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
   const T=mtGet(),wid=T.order[T.i];if(!wid)return;
   T.res[wid]=r;mtApply(wid,r);haptic(r==='h'?'again':'good');
   T.i++;MT.revealed=false;save();badge();
@@ -58,6 +61,8 @@ function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();
   S.hard=(S.hard||[]).filter(x=>x!==u.wid);if(u.hard)S.hard.push(u.wid);
   S.pick=(S.pick||[]).filter(x=>x!==u.wid);if(u.pick)S.pick.push(u.wid);
   if(u.prev)T.res[u.wid]=u.prev;else delete T.res[u.wid];
+  if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];}
+  if(tmOnLadder(u.wid)||tmHas(u.wid)){QV++;try{tmRecord();}catch(e){}}   /* the ladder's line for today, worked out again from the restored card */
   T.i=u.i;MT.revealed=false;save();badge();mtRender();}
 /* counts per pile, for the whole test or one lesson; w = can read but not write, x = cannot read yet */
 function mtStats(ln){const T=mtGet();const ids=T.order.length?T.order:mtWords();const sub=ln?ids.filter(id=>byId[id].l===ln):ids;const n={m:0,r:0,l:0,b:0,s:0,h:0,todo:0};sub.forEach(id=>{const r=T.res[id];if(r)n[r]++;else n.todo++;});n.n=sub.length;n.done=n.n-n.todo;n.w=n.r+n.l;n.x=n.b+n.s+n.h;return n;}
@@ -76,6 +81,7 @@ function mtRenderBase(){
     <div class="small muted" style="margin-top:12px">Every word but the ★ ones is in your deck and in the Catch-up tab. The ones you cannot read yet are on the hard list; the ones you did not know at all are on tonight’s paper too. ★ words are parked and resurface in about three months.</div>
     <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="if(confirm('Restart the whole test? Results stay applied to the deck.'))mtRestart()">Restart</button></div></div>`;return;}
   const r=MT.revealed, s=mtStats(w.l);
+  const lad=tmOnLadder(w.id);   /* a word on the writing ladder: a sort is one write of it (tmWrite), none of the piles' own effects */
   el.innerHTML=`<div class="rev-top"><span class="qtype">寫字測驗 · Crash course</span><span class="qprog">${esc(lnLabel(w.l))} · ${s.done+1} / ${s.n} · ${tot.done} of ${tot.n} overall</span></div>
   ${strip}
   <div class="stage ${animOn()?(r?'flip-in':'slide-in'):''}" style="min-height:300px">
@@ -85,7 +91,7 @@ function mtRenderBase(){
     <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:24px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
   </div>
-  ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${g.iv}</span></button>`).join('')}</div>
+  ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
     <div class="small muted" style="text-align:center;margin-top:10px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
   :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:10px"><span class="kbh"><kbd>space</kbd> · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
