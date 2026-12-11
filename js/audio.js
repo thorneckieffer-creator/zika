@@ -121,21 +121,21 @@ function awList(){try{const a=JSON.parse(store.getItem(AW_KEY)||'[]');return Arr
 function awPut(a){try{if(a.length)store.setItem(AW_KEY,JSON.stringify(a));else store.removeItem(AW_KEY);}catch(e){}}
 const awWord=t=>String(t||'').split('（')[0].trim();          /* 故宮博物院（故宮）is said, and marked, as 故宮博物院 */
 const awAttr=s=>esc(s||'').replace(/"/g,'&quot;');
-function awHas(t){const w=awWord(t), v=audioVoice(w);return awList().some(x=>x.t===w&&x.v===v);}
+function awHas(t,v){const w=awWord(t);v=v||audioVoice(w);return awList().some(x=>x.t===w&&x.v===v);}
 function awVoiceName(v){return v==='system'?'system voice':VOICE_PACKS[v]?VOICE_PACKS[v].name+' ('+VOICE_PACKS[v].file+')':String(v);}
 /* the tick has its room whether or not it shows, so marking a word never moves what is around the button */
-function awBtn(t,p){
-  const on=awHas(t);
-  return '<button type="button" class="link small awb" data-t="'+awAttr(awWord(t))+'" data-p="'+awAttr(p)+'" aria-pressed="'+on+'" title="'+(on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong')+'" onclick="event.stopPropagation();awToggle(this)">Sounds wrong<i aria-hidden="true">✓</i></button>';
+function awBtn(t,p,v){     /* v: the voice that said it, when it is not the word's own (a listening line: 'system') */
+  const on=awHas(t,v);
+  return '<button type="button" class="link small awb" data-t="'+awAttr(awWord(t))+'" data-p="'+awAttr(p)+'"'+(v?' data-v="'+awAttr(v)+'"':'')+' aria-pressed="'+on+'" title="'+(on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong')+'" onclick="event.stopPropagation();awToggle(this)">Sounds wrong<i aria-hidden="true">✓</i></button>';
 }
 function awToggle(el){
-  const t=el.dataset.t, v=audioVoice(t), a=awList(), i=a.findIndex(x=>x.t===t&&x.v===v);
+  const t=el.dataset.t, v=el.dataset.v||audioVoice(t), a=awList(), i=a.findIndex(x=>x.t===t&&x.v===v);
   if(i>=0)a.splice(i,1); else a.push({t,p:el.dataset.p||'',v,at:Date.now()});
   awPut(a); awPaint();
 }
 /* every button on the page for a word says the same thing (a card can lie under its own dictionary entry), and so does the row in Settings */
 function awPaint(){
-  document.querySelectorAll('.awb').forEach(b=>{const on=awHas(b.dataset.t); b.setAttribute('aria-pressed',on); b.title=on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong';});
+  document.querySelectorAll('.awb').forEach(b=>{const on=awHas(b.dataset.t,b.dataset.v); b.setAttribute('aria-pressed',on); b.title=on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong';});
   const row=document.getElementById('awRow'); if(row)row.outerHTML=awRow();
 }
 function awRow(){

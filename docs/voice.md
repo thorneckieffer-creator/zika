@@ -118,6 +118,11 @@ The last part of V0, built in v67. When a word sounds wrong while studying, Thor
   **Clear** empties the list (with Undo) once it has been handed over. From each device separately.
 - **What it is for:** his ear against the audit's flags. A word he marks that the audit also flags is very likely a wrong clip; one the audit did not flag is either a miss of the analysis or a reading he expects differently (the Taiwan readings); "system voice" lines say which words most need a clip. The marks go beside the listening session's, into the V2 rebuild's list of clips to check by a native ear. The tone coach's grade is a different complaint (the coach heard *him* wrong) and has no button: he notes those by hand, as the master plan asks.
 - **In the code:** `aw*` in `js/audio.js` ([architecture.md](architecture.md#audio-playback)). The harness scenario is `sounds-wrong`.
+- **A listening line (v73)** has the button too; its mark names the system voice, which says every whole line.
+
+### Listening (v73)
+
+The listening studio and TOCFL practice say whole lines with the device's own voices, not the packs: a pack holds words. Speaker A (and a passage) takes the voice the app picks (`pickVoice`), speaker B the best other Taiwan voice of the device, or the same voice at a lower pitch where there is none. No paid audio. Not heard by ear yet: whether a device's two voices sound like two people, and how the readings forced in the source files (得 děi, 還 huán) come out of a device voice that does not know them.
 
 ### V1 — side by side
 

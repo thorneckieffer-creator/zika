@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 const tabs = ['home', 'rev', 'drill', 'gram', 'brain', 'lib', 'set', 'catch', 'my'];
-const drills = ['reh', 'rec', 'tone', 'dict', 'speak', 'wp', 'read', 'listen', 'sn', 'mtest', 'tcoach', 'story', 'usage'];
+const drills = ['reh', 'rec', 'tone', 'dict', 'speak', 'wp', 'read', 'listen', 'tocfl', 'sn', 'mtest', 'tcoach', 'story', 'usage'];
 const CODE = 'zika-test01';   /* a made-up sync code: the harness's cloud is in memory */
 const SHEETS = ', .modal-card, #syncModal';   /* sheets and modals sit outside the view they belong to */
 
@@ -654,6 +654,63 @@ export const scenarios = [
     { name: 'build-five', js: `document.querySelector('#vGram .sn-pat .btn').click(); await C.wait(); C.ok(view === 'drill' && SN.R && SN.R.qs.length === 5 && SN.R.mode === 'build', 'Build 5 did not start five'); C.ok(SN.R.qs.every(q => q.s.g === 'g31-1' || q.s.key === 'g:g31-1'), 'a sentence of another point'); return SN.R.title` },
     { name: 'answer-side', js: `snExit(); C.next(); go('rev'); let n = 0, seen = ''; while (TS.on && TS.cur && n < 200) { tmSitReveal(); const c = document.querySelector('#vRev .sn-collo'); if (c) { seen = c.textContent; break; } tmSitKey(3); __tick(8000); n++; }
         C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },
+
+  { name: 'listening', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
+    { name: 'not-at-start-up', js: `
+        window.C = { ok(c, msg) { if (!c) throw new Error('listening: ' + msg); return c; },
+          wait: () => new Promise(r => __realSetTimeout(r, 60)),
+          key(k, code) { document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: code || k, bubbles: true })); },
+          right(id) { const it = lsItem(id); it.q.forEach((q, k) => lsAnswer(k, q[3])); } };
+        C.ok(typeof LISTENING === 'undefined', 'the listening was loaded at start-up');
+        C.ok(![...document.scripts].some(s => /data\\/listening\\.js/.test(s.src)), 'data/listening.js is in the page at start-up');
+        return shLesson()`, noShot: true },
+    { name: 'menu', js: `go('drill'); C.ok(document.querySelector('#vDrill [onclick*="startDrill(\\'listen\\')"]') && document.querySelector('#vDrill [onclick*="startDrill(\\'tocfl\\')"]'), 'no Listening or TOCFL tile');
+        startDrill('listen'); await lsLoad(); await C.wait(); C.ok(lsReady(), 'the listening did not load');
+        const rows = document.querySelectorAll('#vDrill .ls-row'); C.ok(rows.length >= 8, 'not the lesson items: ' + rows.length);
+        C.ok(lsItems().filter(x => x.L && x.L > shLesson()).every(x => !document.querySelector('#vDrill [onclick*="' + x.id + '"]')), 'an item before its lesson');
+        const pos = lsItems().flatMap(it => it.q.map((q, qi) => lsOrder(it.id, qi, q[2].length).indexOf(q[3]))), first = pos.filter(p => p === 0).length;
+        C.ok(new Set(pos).size === 4 && first < pos.length * 0.4, 'the right choice is shown in one place too often: ' + first + ' of ' + pos.length + ' first');
+        return [...rows].map(r => r.textContent.trim()).slice(0, 8)` },
+    { name: 'dialogue', js: `const it = lsItems().find(x => x.L === shLesson() && x.k === 'd' && x.n); C.ok(it, 'no dialogue with a new word'); C.id = it.id; lsStart(it.id); lsStop(); renderDrill();
+        C.ok(!document.querySelector('#vDrill .ls-text'), 'the text shows before the questions'); C.ok(document.querySelectorAll('#vDrill .ls-q').length === it.q.length, 'the questions are not shown');
+        const b = document.querySelector('#vDrill .ls-opts button').getBoundingClientRect(); C.ok(b.height >= 44, 'a choice too small to tap');
+        return [it.t, it.q.map(q => q[0])]` },
+    { name: 'dialogue-answered', js: `const it = lsItem(C.id); it.q.forEach((q, k) => lsAnswer(k, k ? q[3] : (q[3] + 1) % 4));
+        C.ok(document.querySelector('#vDrill .ls-opts .no') && document.querySelector('#vDrill .ls-opts .ok'), 'right and wrong are not shown');
+        C.ok(LS.text && document.querySelector('#vDrill .ls-text'), 'the text did not come after the questions');
+        const d = S.ls.done[C.id]; C.ok(d && d[0] === it.q.length - 1 && d[1] === it.q.length, 'the score is not kept: ' + JSON.stringify(d)); return d` },
+    { name: 'text-line-by-line', js: `const it = lsItem(C.id); C.ok(document.querySelectorAll('#vDrill .ls-line').length < it.l.length, 'the whole text came at once'); lsShowAll();
+        C.ok(document.querySelectorAll('#vDrill .ls-line').length === it.l.length, 'show all did not show all'); C.ok(document.querySelector('#vDrill .ls-line .awb'), 'no Sounds wrong on a line');
+        LS.playing = true; LS.i = 1; lsPaint(); C.ok(document.querySelector('#vDrill .ls-line.on[data-k="1"]'), 'the line being said is not lit'); LS.playing = false; lsPaint(); return it.l.length` },
+    { name: 'tap-a-word', js: `document.querySelector('#vDrill .lsw').click(); C.ok(dcIsOpen(), 'a word did not open its entry'); const t = dcTop(); dcClose(); C.ok(LS.tapped.includes(t), 'the tap was not remembered'); renderDrill();
+        C.ok(/Words you tapped/.test(document.getElementById('vDrill').textContent), 'no tapped words at the end'); return t` },
+    { name: 'save-new-word', js: `const it = lsItem(C.id), b = document.querySelector('#vDrill .ls-new button'); C.ok(b, 'no + My words on the new word'); b.click();
+        C.ok(Object.values(myDeck().w).some(w => w.t === it.n[0]), 'the new word is not in My words'); return [it.n, document.querySelector('#vDrill .ls-new').textContent.trim()]` },
+    { name: 'passage', js: `const it = lsItems().find(x => x.L === shLesson() && x.k === 'p'); C.id = it.id; lsStart(it.id); lsStop(); C.right(it.id);
+        C.ok(S.ls.done[it.id][0] === it.q.length, 'all right was not counted'); C.ok(/of \\d+ right/.test(document.getElementById('vDrill').textContent), 'no score'); return [it.t, S.ls.done[it.id]]` },
+    { name: 'once-more', js: `lsOnce(); C.ok(!document.querySelector('#vDrill .ls-text') && LS.once && LS.playing, 'the text did not hide for once more'); lsStop(); return LS.once`, noShot: true },
+    { name: 'keys', js: `LS.once = false; lsStop(); renderDrill(); C.key(' ', 'Space'); C.ok(LS.playing, 'space did not play'); C.key('ArrowLeft'); C.ok(!LS.playing, 'left arrow did not take the line again'); C.key(' ', 'Space'); C.ok(LS.playing, 'space did not play again');
+        C.key(' ', 'Space'); C.ok(!LS.playing, 'space did not pause'); return LS.last`, noShot: true },
+    { name: 'tocfl-menu', js: `lsExit(); startDrill('tocfl'); await lsLoad(); await C.wait(); const t = document.getElementById('vDrill').textContent;
+        C.ok(/does not predict your level/.test(t) && document.querySelector('#vDrill a[href*="tocfl.edu.tw"]'), 'no line on what it is not, or no link to the mock tests'); return t.replace(/\\s+/g, ' ').slice(0, 200)` },
+    { name: 'tocfl-reading', js: `tcfStart('r'); await C.wait(); C.ok(T.run && T.run.items.reduce((a, x) => a + x.q, 0) === 20, 'not twenty questions'); C.ok(document.querySelector('#vDrill .tcf-text') && document.getElementById('tcfClock'), 'no text or no clock');
+        return [T.run.items.length, document.getElementById('tcfClock').textContent]` },
+    { name: 'tocfl-done', js: `const R = T.run; C.first = lsItem(R.items[0].id); R.items.forEach((x, i) => { const it = lsItem(x.id); for (let q = 0; q < x.q; q++) tcfPick(q, i ? it.q[q][3] : (it.q[q][3] + 1) % 4); tcfNext(); });
+        C.ok(R.end && R.ok === 20 - R.items[0].q, 'the score is wrong: ' + R.ok); C.ok(document.querySelectorAll('#vDrill .tcf-miss').length === R.items[0].q, 'the missed list is wrong');
+        C.ok(S.ls.toc.length === 1 && S.ls.toc[0].ok === R.ok, 'the run is not kept'); const tp = myDeck().tp.find(t => t.n === 'from TOCFL practice'), fresh = (C.first.w || []).filter(t => !['押金'].includes(t));
+        C.ok(!fresh.length || (tp && R.saved > 0 && Object.values(myDeck().w).some(w => (w.g || []).includes(tp.id))), 'a missed item put no words in My words');
+        return [R.ok, R.n, R.saved, C.first.w]` },
+    { name: 'tocfl-listening', js: `T.run = null; renderDrill(); tcfStart('l'); await C.wait(); C.ok(document.getElementById('tcfPlay') && !document.querySelector('#vDrill .tcf-text'), 'the listening set shows its text'); lsStop(); return T.run.items.length` },
+    { name: 'class-first', js: `tcfExit(); await snLoad(); const L = shLesson(), s = snChoose('build', String(L), 10); C.ok(s.length && s[0].src === '老師', 'her sentences do not come first in a round for their lesson');
+        C.ok(snIdx().list.filter(x => x.src).every(x => x.src === '老師' || x.src === '同學'), 'a sentence with no source'); return s.slice(0, 3).map(x => x.zh)`, noShot: true },
+    { name: 'fix-it', js: `startDrill('sn'); await C.wait(); C.ok(/改一改/.test(document.getElementById('vDrill').textContent), 'no Fix it mode'); SN.mode = 'fix'; SN.scope = 'week'; snStart(); await C.wait();
+        const q = snCur(); C.ok(q && q.mode === 'fix' && document.querySelector('#vDrill .sn-wrong') && !document.querySelector('#vDrill .sn-right'), 'the wrong version is not shown alone'); return q.s.wrong` },
+    { name: 'fix-it-shown', js: `snShow(); C.ok(document.querySelector('#vDrill .sn-right .sn-src'), 'her version is not shown, tagged'); snMark(true); return [...document.querySelectorAll('#vDrill .sn-right .zh')].map(e => e.textContent)` },
+    { name: 'grammar-fixes', js: `snExit(); const gid = snIdx().fix.find(f => f.g && f.L === shLesson()).g; go('gram'); gramLesson = shLesson(); gramOpen = {}; (GRAMMAR[gramLesson] || []).forEach((p, i) => { if (p.id === gid) gramOpen[i] = true; }); renderGram(); await C.wait();
+        const c = [...document.querySelectorAll('#vGram .sn-pat')].find(x => /Corrected in class/.test(x.textContent)); C.ok(c && c.querySelector('.sn-fixes .no') && c.querySelector('.sn-fixes .ok'), 'no ✗ → ✓ list on ' + gid);
+        c.scrollIntoView(); return [gid, c.querySelector('.sn-fixes').textContent.replace(/\\s+/g, ' ').slice(0, 160)]` },
+    { name: 'grammar-fix-it', js: `const c = [...document.querySelectorAll('#vGram .sn-pat')].find(x => /Corrected in class/.test(x.textContent)); [...c.querySelectorAll('.btn')].find(b => /改一改/.test(b.textContent)).click(); await C.wait();
+        C.ok(view === 'drill' && SN.R && SN.R.mode === 'fix' && SN.R.qs.every(q => q.s.fix), 'Fix it did not start from the card'); return [SN.R.title, SN.R.qs.length]` }] },
 
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
   { name: 'roam-b', fixture: 'deck', sizes: ['tablet'], monkeys: [{ name: 'roam', steps: 260, seed: 8, dayEvery: 90 }] },

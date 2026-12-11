@@ -1,0 +1,100 @@
+# lesson: B3 L2
+# Listening items for Book 3 Lesson 2 (shopping, discounts, returns, the phone shop, the bill).
+# Grammar used: 一般來說, 弄, 再說, V成, 並不/並沒有, 尤其是, 只好.
+
+== d1 | dialogue | A coat in the anniversary sale
+A: 小姐，這件外套可以試穿嗎？ | Excuse me, can I try this coat on?
+B: 可以，您穿穿看。這件是羊毛的，很暖和。 | Of course, go ahead. It's wool, very warm.
+A: 樣子我很喜歡，可是穿起來有點短。有沒有長一點的？ | I like the look of it, but it's a bit short on me. Do you have a longer one?
+B: 有，這件長一點，一樣的牌子，品質也很好。現在週年慶，打七折。 | Yes, this one is a bit longer, same brand, and the quality's just as good. It's 30% off now for the anniversary sale.
+A: 原價多少？ | What's the original price?
+B: 原價六千，打完折四千二。您要刷卡還是付現金？ | Six thousand; after the discount, four thousand two hundred. Will you pay by card or cash?
+A: 刷卡好了。 | Card, please.
+B: 好的，麻煩您在這裡簽名。 | Certainly. Please sign here.
+q: 客人為什麼沒買第一件外套？ | Why didn't the customer buy the first coat? | *穿起來有點短 | 品質不好 | 不夠暖和 | 沒有打折
+q: 客人買的外套打完折多少錢？ | How much is the coat the customer buys after the discount? | *四千二 | 六千 | 七千 | 四千
+q: 客人怎麼付錢？ | How does the customer pay? | *刷卡 | 付現金 | 一半刷卡，一半付現金 | 用週年慶的折扣
+
+== d2 | dialogue | A hole in a new sweater
+A: 你好，我上星期在這裡買了這件毛衣，回家才發現有一個破洞。 | Hello, I bought this sweater here last week, and only when I got home did I find a hole in it.
+B: 不好意思，請問是不是不小心弄破的？ | I'm sorry. May I ask whether it might have been torn by accident?
+A: 不是，我並沒有穿過，一打開就看到了。這是發票。 | No, I never even wore it. I saw it as soon as I opened it. Here's the receipt.
+B: 一般來說，打折的商品只能換，不能退。我幫您換一件一樣的，好嗎？ | Generally speaking, sale items can be exchanged but not returned. Shall I exchange it for an identical one?
+A: 可是我剛剛看過了，一樣的都賣完了。 | But I just looked, and the same ones are all sold out.
+B: 這樣的話，我只好去問問店長了。請您等一下。 | In that case I'll have to go and ask the manager. Please wait a moment.
+q: 客人為什麼來？ | Why has the customer come? | *買的毛衣有破洞 | 要買打折的商品 | 發票弄丟了 | 想見店長
+q: 一般來說，打折的商品可以怎麼樣？ | Generally, what can be done with sale items? | *只能換，不能退 | 只能退，不能換 | 可以退，也可以換 | 不能退，也不能換
+q: 接下來店員要做什麼？ | What will the clerk do next? | *去問店長 | 換一件一樣的給客人 | 把錢退給客人 | 看客人的發票
+
+== d3 | dialogue | Getting a phone plan
+A: 你好，我想辦一張手機卡。 | Hi, I'd like to get a SIM card.
+B: 好的，請給我您的居留證和護照。您要辦月租型的，還是預付卡？ | Sure, may I have your ARC and passport? Would you like a monthly plan or a prepaid card?
+A: 哪一種比較好？ | Which is better?
+B: 一般來說，在台灣住一年以上的話，月租型的比較省錢。 | Generally speaking, if you're living in Taiwan for more than a year, a monthly plan saves you money.
+A: 我會住兩年。還有，我每天都用手機看影片，網路用得很多。 | I'll be here two years. Also, I watch videos on my phone every day, so I use a lot of data.
+B: 那我建議您辦吃到飽的，一個月九百九十九。再說，現在辦還送您一個月。 | Then I'd suggest the unlimited plan, nine hundred ninety-nine a month. And besides, if you sign up now you get a month free.
+A: 好，就辦這個。帳單每個月什麼時候要繳費？ | OK, I'll take that one. When do I pay the bill each month?
+B: 每個月二十號以前。您也可以在便利商店繳。 | Before the twentieth of each month. You can also pay at a convenience store.
+q: 客人在做什麼？ | What is the customer doing? | *辦手機卡 | 繳這個月的帳單 | 在便利商店買預付卡 | 用手機看影片
+q: 店員為什麼建議客人辦吃到飽的？ | Why does the clerk suggest the unlimited plan? | *客人網路用得很多 | 客人只住不到一年 | 吃到飽的比預付卡便宜 | 便利商店也可以繳費
+q: 客人每個月什麼時候以前要繳費？ | By when must the customer pay each month? | *每個月二十號以前 | 每個月九號以前 | 辦好以後一個月 | 住一年以上的時候
+
+== d4 | dialogue | A phone that keeps shutting off
+A: 我的手機最近常常自動關機，可以幫我看看嗎？ | My phone keeps shutting off by itself lately. Could you take a look?
+B: 我看一下……是電池的問題，換一個新的要一千五。 | Let me see... it's the battery. A new one is fifteen hundred.
+A: 這麼貴？手機才買了不到一年，可以不用錢修嗎？ | That much? I bought the phone less than a year ago. Can't you fix it for free?
+B: 不好意思，您的手機掉到地上過，電池是被弄壞的，並不是自己壞的，所以修理要算錢。 | I'm sorry, your phone has been dropped. The battery was damaged, it didn't just fail on its own, so you'll have to pay for the repair.
+A: 好吧，那我只好自己付了。要多久？ | Oh well, then I'll just have to pay myself. How long will it take?
+B: 大概一個鐘頭。您可以先去附近逛逛，再說今天人不多，可能會更快。 | About an hour. You could go and look around nearby first; and besides, it's not busy today, so it may be quicker.
+A: 好，那我一個鐘頭以後回來拿。 | OK, I'll come back for it in an hour.
+q: 手機有什麼問題？ | What's wrong with the phone? | *常常自動關機 | 帳單太貴 | 電池不見了 | 一買就壞了
+q: 為什麼修理要算錢？ | Why does the customer have to pay for the repair? | *手機掉到地上過 | 手機買了不到一年 | 電池太貴 | 今天人不多
+q: 客人接下來會做什麼？ | What will the customer do next? | *去附近逛逛，一個鐘頭以後回來 | 在店裡等一個鐘頭 | 自己修理手機 | 換一支新手機
+
+== d5 | dialogue | Bags at the night market
+A: 老闆，這種包包怎麼賣？ | How much are these bags?
+B: 一個三百，兩個五百。你摸摸看，品質很好喔。 | Three hundred for one, five hundred for two. Feel it, the quality's good.
+A: 樣子是不錯，可是沒有牌子，會不會很容易壞？ | It looks nice, but there's no brand. Won't it break easily?
+B: 不會啦！我們的包包很多人買，尤其是學生，一買就買兩三個。 | No way! Lots of people buy our bags, especially students; they buy two or three at a time.
+A: 可以便宜一點嗎？兩個四百五，好不好？ | Can you make it a bit cheaper? Four hundred fifty for two?
+B: 好啦，今天下雨，客人少，就四百五。不過只收現金喔。 | Fine, it's raining today and there aren't many customers, so four-fifty. But cash only.
+A: 啊，我錢包裡只有三百多，那我只好先買一個了。 | Oh, I've only got a bit over three hundred in my wallet, so I'll just have to buy one for now.
+q: 老闆最後說兩個賣多少錢？ | In the end, what price does the stall owner agree to for two? | *四百五 | 五百 | 三百 | 四百
+q: 客人最後買了幾個？為什麼？ | How many does the customer buy in the end, and why? | *一個，因為現金不夠 | 兩個，因為比較便宜 | 一個，因為品質不好 | 兩個，因為學生都買兩個
+q: 老闆說，什麼人常常來買？ | Who does the stall owner say often comes to buy? | *學生 | 下雨天的客人 | 喜歡牌子的人 | 只帶現金的人
+
+== d6 | dialogue | Calling customer service
+A: 您好，這裡是客服中心，請問有什麼需要幫忙的？ | Hello, this is customer service. How can I help you?
+B: 你好，我這個月的帳單多了五百塊，可是我並沒有用那麼多網路啊。 | Hi, this month's bill is five hundred dollars higher, but I didn't use that much data.
+A: 我幫您查一下……您的手機上個月被換成月租型的了。 | Let me check for you... Your phone was switched to a monthly plan last month.
+B: 什麼？我並沒有說要換啊！上次去門市，店員只說要幫我看看帳單。 | What? I never said I wanted to switch! Last time I went to the shop, the clerk only said he'd look at my bill for me.
+A: 真不好意思，可能是門市弄錯了。 | I'm very sorry. The shop may have made a mistake.
+B: 我覺得我被騙了。你們打算怎麼辦？ | I feel I've been cheated. What are you going to do about it?
+A: 我們馬上幫您換回原來的，多收的錢下個月會還(huán)給您。 | We'll switch you back right away, and the extra charge will be refunded next month.
+B: 好吧，希望不要再有這種事了。 | All right. I hope this doesn't happen again.
+q: 顧客為什麼打電話？ | Why is the customer calling? | *帳單多了五百塊 | 想換成月租型的 | 網路不能用 | 想去門市
+q: 帳單為什麼多了錢？ | Why is the bill higher? | *手機被換成了月租型的 | 網路用得太多 | 店員幫顧客看了帳單 | 客服中心多收了一個月
+q: 客服中心會怎麼做？ | What will customer service do? | *換回原來的，下個月還(huán)錢 | 請門市的店員打電話給顧客 | 送顧客一個月的網路 | 把顧客換成月租型的
+
+== p1 | passage | Anniversary sale announcement
+T: 各位顧客您好，歡迎來到本公司。本公司週年慶從今天開始，所有商品八折起。 | Good afternoon, shoppers, and welcome. Our anniversary sale starts today, with everything from 20% off.
+T: 五樓的外套和羊毛衣服，打完折以後，買兩件還可以再打九折。 | On coats and woollens on the fifth floor, after the discount, buy two and you get a further 10% off.
+T: 刷本公司的卡，還送您一把雨傘。 | Pay with our store card and you also get a free umbrella.
+T: 一般來說，週年慶的第一個週末人最多，尤其是晚上七點以後，付錢要等很久，建議您早一點來購物。 | Generally speaking, the first weekend of the sale is the busiest, especially after seven in the evening, when you wait a long time to pay, so we suggest you come early.
+T: 打折商品如果要退或是換，請在七天以內帶著發票，到一樓客服中心辦理。 | If you want to return or exchange a sale item, bring the receipt to the customer service centre on the first floor within seven days.
+T: 祝大家購物快樂，謝謝。 | Happy shopping, and thank you.
+q: 這段話最可能在哪裡聽到？ | Where are you most likely to hear this? | *百貨公司 | 電信門市 | 夜市 | 便利商店
+q: 什麼時候來購物的人最多？ | When are there the most shoppers? | *第一個週末晚上七點以後 | 每天早上 | 七天以內 | 晚上七點以前
+q: 想退或換打折商品，要怎麼做？ | What must you do to return or exchange a sale item? | *七天以內帶發票到一樓 | 刷本公司的卡 | 晚上七點以後再來 | 到五樓找店員
+
+== p2 | passage | My first phone bill in Taiwan
+T: 去年我剛到台灣的時候，在電信門市辦了月租型的手機卡。 | Last year, when I'd just arrived in Taiwan, I got a monthly phone plan at a telecom shop.
+T: 店員說得很快，我並沒有完全聽懂，只好一直說好。 | The clerk talked very fast and I didn't really understand it all, so I just kept saying yes.
+T: 一個月以後，我收到帳單，嚇了一跳，居然要三千多塊。 | A month later I got the bill and nearly fell over: it was over three thousand dollars.
+T: 我打電話到客服中心，才知道我辦的並不是吃到飽，網路用多少就算多少錢。 | I called customer service and only then found out that I hadn't signed up for unlimited data; I was paying for every bit I used.
+T: 再說，我每天都用手機看影片，帳單當(dāng)然那麼貴。 | On top of that, I watched videos on my phone every day, so of course the bill was that high.
+T: 後來我請一個台灣朋友陪我去門市，把我的月租型換成了吃到飽。 | Later I asked a Taiwanese friend to come with me to the shop, and we changed my plan to unlimited data.
+T: 從那次以後，我不管辦什麼手續，都一定先問清楚。 | Since then, whatever paperwork I do, I always make sure I understand it first.
+q: 說話的人為什麼嚇了一跳？ | Why did the speaker get a shock? | *帳單要三千多塊 | 店員說得很快 | 朋友不陪他去門市 | 客服中心不接電話
+q: 問題是怎麼來的？ | How did the problem come about? | *他辦的不是吃到飽 | 店員把他的手機卡弄丟了 | 台灣朋友幫他辦錯了 | 客服中心多收了錢
+q: 說話的人從這件事學到了什麼？ | What did the speaker learn from this? | *辦手續以前要先問清楚 | 不要用手機看影片 | 要請朋友幫忙辦手續 | 不要辦月租型的

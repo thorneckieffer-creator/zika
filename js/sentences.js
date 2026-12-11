@@ -11,6 +11,11 @@
    `words` is the sentence cut into words with spaces (排一排 makes its tiles from them); key is a course word id, "c:" and
    a Core 1000 word, or "g:" and a grammar point.
 
+   Since v73 the rows include the sentences of his class (tools/content/class/): a ninth field, 1 when the teacher said
+   it or recast it (tagged 老師), 2 for a classmate's sentence she accepted; they come first in a round for their lesson,
+   on their word's page and on their grammar point's card. SENTENCES.x holds her corrections, [what a student said,
+   [what she changed it to, …], lesson, grammar id or ''], for 改一改 Fix it and the ✗ → ✓ list on a grammar card.
+
    The drill is one tile, five modes, rounds of ten: 排一排 build it, 填一填 fill it, 聽一聽 hear it and write it, 說一說 say it
    back, 翻一翻 say it in Chinese. A sentence is never shown before its lesson (shLesson), and a Core 1000 sentence only
    once its word is among My words. A round is logged per day in S.sn.log (sentences done, right first time); it moves
@@ -32,8 +37,9 @@ function snLoad(){
 /* every sentence as an object, made once */
 function snIdx(){
   if(SNX)return SNX; if(!snReady())return null;
-  const list=SENTENCES.s.map((r,i)=>{const seg=String(r[0]).split(' ');return {i,seg,zh:seg.join(''),py:r[1],en:r[2],L:r[3],key:r[4],g:r[5]||'',alt:r[6]||'',apy:r[7]||''};});
-  SNX={list}; return SNX;
+  const list=SENTENCES.s.map((r,i)=>{const seg=String(r[0]).split(' ');return {i,seg,zh:seg.join(''),py:r[1],en:r[2],L:r[3],key:r[4],g:r[5]||'',alt:r[6]||'',apy:r[7]||'',src:r[8]===1?'老師':r[8]===2?'同學':''};});
+  const fix=(SENTENCES.x||[]).map((x,k)=>({i:'x'+k,fix:true,wrong:x[0],right:x[1],zh:x[1][0],seg:[x[1][0]],py:'',en:'',L:x[2],key:'x:'+k,g:x[3]||'',alt:'',apy:'',src:'老師'}));
+  SNX={list,fix}; return SNX;
 }
 const SN_WORD=/[㐀-鿿A-Za-z0-9]/;
 /* the tiles of 排一排: the words, without punctuation */
@@ -55,6 +61,7 @@ function snOk(s){
 function snWeek(key){if(!byId[key])return false;const t=tmWordSt(key);return !!(t&&t.r>=1&&t.r<=3);}
 function snMissed(key){if(!byId[key])return false;const t=tmWordSt(key);return (S.hard||[]).includes(key)||!!(t&&t.g===1);}
 function snFits(s,mode){
+  if(mode==='fix')return !!s.fix;
   if(mode==='build'){const n=snTiles(s).length;return n>=3&&n<=12;}
   if(mode==='fill'){const t=snTarget(s);return !!t&&s.zh.includes(t)&&t.length<s.zh.length-1;}
   return true;
@@ -64,17 +71,19 @@ function snFits(s,mode){
    words), 'today' (the words written today), 'g:<id>' (one grammar point). */
 function snChoose(mode,scope,n){
   const X=snIdx(); if(!X)return [];
-  const live=shLesson(), tiers=[[],[],[]];
-  for(const s of X.list){
+  const live=shLesson(), tiers=[[],[],[],[]];
+  for(const s of mode==='fix'?X.fix:X.list){
     if(!snOk(s)||!snFits(s,mode))continue;
     const core=s.key.startsWith('c:'); let t=-1;
     if(scope==='core'){if(core)t=0;}
     else if(String(scope).startsWith('g:')){if(s.g===scope.slice(2)||s.key===scope)t=0;}
     else if(core)continue;
     else if(scope==='today'){t=SN.today.has(s.key)?0:snWeek(s.key)?1:s.L===live?2:-1;}
-    else if(scope==='week'){t=snWeek(s.key)?0:snMissed(s.key)?1:s.L===live?2:-1;}
+    else if(scope==='week'&&mode!=='fix'){t=snWeek(s.key)?0:snMissed(s.key)?1:s.L===live?2:-1;}
     else if(s.L===+scope){t=snWeek(s.key)?0:snMissed(s.key)?1:2;}
-    if(t>=0)tiers[t].push(s);
+    else if(mode==='fix'&&scope==='week'){t=s.L===live?0:2;}
+    /* his teacher's sentences first, in a round for their lesson or their grammar point */
+    if(t>=0)tiers[s.src&&scope!=='week'&&scope!=='today'?0:t+1].push(s);
   }
   /* 翻一翻 wants the sentences that have another way to say them first */
   const order=a=>{a=shuf(a);return mode==='tran'?a.filter(s=>s.alt).concat(a.filter(s=>!s.alt)):a;};
@@ -101,7 +110,8 @@ const SN_MODES=[
   ['fill','填一填','Fill it','the sentence with its word blanked: choose it, or type it'],
   ['hear','聽一聽','Hear it, write it','the sentence is said: write it on paper, then check'],
   ['say','說一說','Say it back','hear it slowly, record yourself, play both'],
-  ['tran','翻一翻','Say it in Chinese','the English alone: say it or write it, then two ways to say it']];
+  ['tran','翻一翻','Say it in Chinese','the English alone: say it or write it, then two ways to say it'],
+  ['fix','改一改','Fix it','what a student said in class: put it right, then see how the teacher put it']];
 let SN={mode:'build',hard:false,scope:'week',today:new Set(),R:null,back:''};
 function snOpen(){drillMode='sn';dq=null;SN.R=null;SN.back='';go('drill');snLoad().then(()=>{if(view==='drill'&&drillMode==='sn')renderDrill();});}
 function snExit(){recKill();try{speechSynthesis.cancel();}catch(e){}const b=SN.back;SN.R=null;drillMode=null;dq=null;if(b&&b!=='drill')go(b);else go('drill');}
@@ -147,8 +157,8 @@ function snQ(mode,s){
   return q;
 }
 const snCur=()=>SN.R&&SN.R.qs[SN.R.k];
-function snSpeak(text,rate,cb){const r=LP.rate;LP.rate=rate||LP.rate;lpSpeak(text,cb);LP.rate=r;}
-function snHearIt(){const q=snCur();if(q)snSpeak(q.s.zh,Math.min(LP.rate,0.85));}
+function snSpeak(text,rate,cb){lsSay(text,{rate:rate||LS.rate},cb);}
+function snHearIt(){const q=snCur();if(q)snSpeak(q.s.zh,Math.min(LS.rate,0.85));}
 /* the end of a question: right first time or not; 聽一聽 writes its word */
 function snMark(ok){
   const q=snCur(); if(!q||q.state==='done')return;
@@ -160,7 +170,8 @@ function snMark(ok){
 function snNext(){recKill();recState=null;try{speechSynthesis.cancel();}catch(e){}if(!SN.R)return;SN.R.k++;renderDrill();window.scrollTo(0,0);}
 /* 排一排 */
 function snTap(k){const q=snCur();if(!q||q.state!=='ask'||q.picked.includes(k))return;q.picked.push(k);renderDrill();
-  const b=document.querySelector('#vDrill .sn-tiles button:not([disabled])')||document.querySelector('#vDrill .sn-box .qfoot .btn');if(b)b.focus({preventScroll:true});}
+  /* the keyboard goes on to the next free tile, or to Check once the sentence has as many words as it needs */
+  const b=(q.picked.length<q.words.length&&document.querySelector('#vDrill .sn-tiles button:not([disabled])'))||document.querySelector('#vDrill .sn-box .qfoot .btn');if(b)b.focus({preventScroll:true});}
 function snUntap(j){const q=snCur();if(!q||q.state!=='ask')return;q.picked.splice(j,1);renderDrill();}
 function snBuildCheck(){
   const q=snCur(); if(!q)return;
@@ -189,7 +200,8 @@ function snShow(){const q=snCur();if(!q||q.state!=='ask')return;const i=document
 function snBoth(){const q=snCur();if(!q)return;snSpeak(q.s.zh,0.85,()=>setTimeout(recPlay,250));}
 
 /* ---------- drawing it ---------- */
-function snSentHtml(s){return `<div class="sn-model"><div class="zh sn-zh">${dcZh(s.zh)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>
+const snSrc=s=>s&&s.src?`<span class="sn-src" title="${s.src==='老師'?'said in class by the teacher':'a classmate’s sentence the teacher accepted'}">${s.src}</span>`:'';
+function snSentHtml(s){return `<div class="sn-model"><div class="zh sn-zh">${snSrc(s)}${dcZh(s.zh)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>
   ${S.settings.showPy!==false?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}<div class="small muted">${esc(s.en)}</div></div>`;}
 function snGramLine(s){const p=s.g&&GP[s.g]&&GP[s.g].p;return p?`<div class="small muted sn-g">pattern: <b>${esc(p.t)}</b>${p.pat?' · '+esc(p.pat):''}</div>`:'';}
 function snRender(){
@@ -232,6 +244,13 @@ function snRender(){
       ${recState&&recState.err?`<div class="small" style="color:var(--red);text-align:center">${esc(recState.err)}</div>`:''}
       ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Rough</button><button class="btn" onclick="snMark(true)">Clean ✓</button></div>`}`;
     if(!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snSpeak(s.zh,0.85);},250);}
+  }else if(q.mode==='fix'){
+    body=`<div class="hint">said in class · put it right</div><div class="zh sn-wrong">✗ ${esc(s.wrong)}</div>
+      ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it right, or write it…"></textarea>
+        <div class="qfoot"><button class="btn big" onclick="snShow()">Show how she put it</button></div>`
+      :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}
+        <div class="sn-right">${s.right.map(r=>`<div class="zh">${snSrc(s)}✓ ${dcZh(r)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(r).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>`).join('')}</div>${snGramLine(s)}
+        ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Not yet</button><button class="btn" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
   }else{
     body=`<div class="qen sn-en">${esc(s.en)}</div>
       ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it aloud, or write it…"></textarea>
@@ -247,18 +266,20 @@ function snRender(){
   if(q.mode==='fill'&&SN.hard&&!done){const i=document.getElementById('snIn');if(i&&document.activeElement!==i)i.focus({preventScroll:true});}
 }
 function snMenu(el){
-  const today=snLogOf(dkey(new Date())), ls=snLessons(), core=Object.values(myDeck().w).some(w=>w.core!==undefined);
-  const scopes=[['week','This week'],...ls.map(l=>[String(l),lnLabel(l)]),...(core?[['core','Core 1000']]:[])];
+  const X=snIdx(), live=shLesson(), hasFix=X.fix.some(f=>f.L<=live);
+  if(SN.mode==='fix'&&!hasFix)SN.mode='build';
+  const today=snLogOf(dkey(new Date())), ls=SN.mode==='fix'?[...new Set(X.fix.filter(f=>f.L<=live).map(f=>f.L))].sort((a,b)=>a-b):snLessons(), core=SN.mode!=='fix'&&Object.values(myDeck().w).some(w=>w.core!==undefined);
+  const scopes=[['week',SN.mode==='fix'?'All so far':'This week'],...ls.map(l=>[String(l),lnLabel(l)]),...(core?[['core','Core 1000']]:[])];
   if(!scopes.some(x=>x[0]===String(SN.scope)))SN.scope='week';
   const n=snChoose(SN.mode,SN.scope,10).length;
   el.innerHTML=`<div class="rev-top"><span class="mtag rec">句子 Sentences</span><span><span class="link" onclick="snExit()">← drills</span></span></div>
     <div class="card">
-      <div class="lab">Five ways with a sentence · rounds of ten</div>
-      <div class="sn-modes">${SN_MODES.map(([k,zh,en,d])=>`<button class="sn-mode${SN.mode===k?' on':''}" onclick="SN.mode='${k}';renderDrill()"><b class="zh">${zh}</b><span><b>${en}</b><span class="small muted">${d}</span></span></button>`).join('')}</div>
+      <div class="lab">${hasFix?'Six':'Five'} ways with a sentence · rounds of ten</div>
+      <div class="sn-modes">${SN_MODES.filter(m=>m[0]!=='fix'||hasFix).map(([k,zh,en,d])=>`<button class="sn-mode${SN.mode===k?' on':''}" onclick="SN.mode='${k}';renderDrill()"><b class="zh">${zh}</b><span><b>${en}</b><span class="small muted">${d}</span></span></button>`).join('')}</div>
       ${SN.mode==='fill'?`<div class="seg" style="margin:10px 0 0"><button class="${SN.hard?'':'on'}" onclick="SN.hard=false;renderDrill()">Easy · four choices</button><button class="${SN.hard?'on':''}" onclick="SN.hard=true;renderDrill()">Hard · type it</button></div>`:''}
       <div class="lab" style="margin-top:14px">Sentences from</div>
       <div class="filters sn-scope">${scopes.map(([k,t])=>`<button class="${String(SN.scope)===k?'on':''}" onclick="SN.scope='${k}';renderDrill()">${esc(t)}</button>`).join('')}</div>
-      <div class="small muted" style="margin:8px 0 14px">${SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately, then the rest of '+esc(lnLabel(shLesson()))+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
+      <div class="small muted" style="margin:8px 0 14px">${SN.mode==='fix'?'Her corrections from class: '+(SN.scope==='week'?'this lesson’s first, then the earlier ones.':'this lesson’s.'):SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately, then the rest of '+esc(lnLabel(shLesson()))+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
       <button class="btn big" ${n?'':'disabled'} onclick="snStart()">${n?'Start · '+n+' sentence'+(n===1?'':'s'):'No sentences here yet'}</button>
       <div class="small muted" style="text-align:center;margin-top:10px">Today: ${today.n} sentence${today.n===1?'':'s'}${today.n?' · '+today.ok+' right first time':''}</div>
     </div>`;
@@ -288,12 +309,12 @@ function snPageOf(cws){
   if(!snReady())return null;
   const live=shLesson(), has=w=>SENTENCES.p[w.id]||SENTENCES.w[w.id];
   const w=cws.filter(has).sort((a,b)=>(a.l<=live)-(b.l<=live)||a.l-b.l).pop();
-  return w?{w,p:SENTENCES.p[w.id]||{},ss:(SENTENCES.w[w.id]||[]).map(i=>snIdx().list[i]).filter(s=>s.L<=live)}:null;
+  return w?{w,p:SENTENCES.p[w.id]||{},ss:(SENTENCES.w[w.id]||[]).map(i=>snIdx().list[i]).filter(s=>s.L<=live).sort((a,b)=>!!b.src-!!a.src)}:null;
 }
 function snPageHtml(P){
   const head=dcHead(P.w.t), out=[];
   if(P.p.c&&P.p.c.length)out.push(`<div class="dc-sec"><div class="dc-lab">搭配 · what it goes with</div><div class="sn-col">${P.p.c.map(c=>`<span>${dcZh(c)}</span>`).join('')}</div></div>`);
-  if(P.ss.length)out.push(`<div class="dc-sec"><div class="dc-lab">句子 · tap ▶ to hear</div>${P.ss.map(s=>`<div class="sn-row"><button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><div><div class="zh">${dcZh(s.zh)}</div><div class="us-sub">${S.settings.showPy!==false?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div></div>`).join('')}</div>`);
+  if(P.ss.length)out.push(`<div class="dc-sec"><div class="dc-lab">句子 · tap ▶ to hear</div>${P.ss.map(s=>`<div class="sn-row"><button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><div><div class="zh">${snSrc(s)}${dcZh(s.zh)}</div><div class="us-sub">${S.settings.showPy!==false?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div></div>`).join('')}</div>`);
   if(P.p.v)out.push(`<div class="dc-sec"><div class="dc-lab">比一比</div><div class="sn-cmp"><b class="zh">${esc(head)}</b> or <b class="zh">${dcZh(P.p.v[0])}</b>? ${esc(P.p.v[1])}</div></div>`);
   return out.join('');
 }
@@ -314,11 +335,14 @@ function snCollo(w){
 /* A Book 3 point: its trap in one line, three model sentences, and Build 5 (排一排 on its sentences). */
 function snPatCard(p){
   if(!snReady()){snLoad().then(ok=>{if(ok&&view==='gram'&&!gq)renderGram();});return '';}
-  const ids=SENTENCES.g[p.id]||[], trap=SENTENCES.t&&SENTENCES.t[p.id]; if(!ids.length&&!trap)return '';
-  const ss=ids.map(i=>snIdx().list[i]).filter(snOk).slice(0,3);
+  const ids=SENTENCES.g[p.id]||[], trap=SENTENCES.t&&SENTENCES.t[p.id], fx=snIdx().fix.filter(f=>f.g===p.id&&snOk(f));
+  if(!ids.length&&!trap&&!fx.length)return '';
+  const ss=ids.map(i=>snIdx().list[i]).filter(snOk).sort((a,b)=>!!b.src-!!a.src).slice(0,3), head=p.t.split(' · ')[0];
   return `<div class="sn-pat">${trap?`<div class="notebox trap"><b>The trap</b> ${esc(trap)}</div>`:''}
-    ${ss.length?`<div class="dc-lab" style="margin-top:10px">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
-    <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}</div>`;
+    ${ss.length?`<div class="dc-lab" style="margin-top:10px">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
+    <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
+    ${fx.length?`<div class="dc-lab" style="margin-top:12px">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
+    <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;
 }
 
 DRILL_SCREENS.sn={start:snOpen,render:snRender};   /* 句子 Sentences (js/drills.js) */

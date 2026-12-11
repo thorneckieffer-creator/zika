@@ -1213,4 +1213,61 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:
   .sn-mode>b{width:56px;font-size:18px}
   .sn-tiles button{font-size:19px;padding:8px 12px}
 }
+/* ---------- v73: 聽力 Listening, TOCFL practice, the class's sentences ---------- */
+.ls-box{text-align:left}
+.ls-title{font-weight:600;text-align:center;margin-bottom:10px}
+.ls-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ls-ctl .btn{min-height:44px}
+.ls-rate{margin:0}
+.ls-rate button{min-width:52px;min-height:40px}
+.ls-dots{display:flex;gap:5px;justify-content:center;margin:12px 0 4px}
+.ls-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.ls-dots i.past{background:var(--mut2)}
+.ls-dots i.on{background:var(--acc)}
+.ls-new{margin:10px auto 0;max-width:460px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.ls-score{text-align:center;font-weight:600;margin:12px 0 0}
+.ls-q{margin:16px 0 0}
+.ls-qzh{font-size:18px}
+.ls-opts{grid-template-columns:1fr;max-width:none;margin-top:8px}
+.ls-opts button{text-align:left;min-height:44px}
+.ls-opts button.on{border-color:var(--ink);background:var(--tint)}
+.ls-opts button.ok{background:var(--accT);border-color:var(--acc);color:var(--acc)}
+.ls-opts button.no{border-color:var(--red);color:var(--red)}
+.ls-opts button:disabled{cursor:default;opacity:1}
+.ls-text{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.ls-line{display:flex;gap:10px;padding:10px 8px;border-radius:10px;transition:background .2s}
+.ls-line.on{background:var(--accT)}
+.ls-spk{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mut)}
+.ls-line.b .ls-spk{background:var(--tint)}
+.ls-body{min-width:0;flex:1}
+.ls-zh{font-size:20px;line-height:1.7}
+.lsw{cursor:pointer;border-radius:4px}
+.lsw:hover{background:var(--tint)}
+.ls-acts{display:flex;gap:10px;align-items:center;margin-top:2px}
+.ls-more{text-align:center;margin:10px 0 0}
+.ls-end{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.ls-tw{display:flex;gap:12px;align-items:baseline;padding:4px 0}
+.ls-tw .zh{font-size:18px;cursor:pointer}
+.ls-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer;min-height:48px;margin:0 0 6px}
+.ls-row .zh{flex:none;color:var(--mut);font-size:14px}
+.ls-rt{flex:1;min-width:0}
+.ls-row .ok{color:var(--acc);font-weight:600}
+.tcf-pick{display:flex;flex-direction:column;gap:8px}
+.tcf-set{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer;min-height:60px}
+.tcf-set>b{font-size:20px;flex:none;width:56px}
+.tcf-set>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tcf-set:disabled{opacity:.5;cursor:default}
+.tcf-note{margin-top:12px}
+.tcf-past{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.tcf-text{font-size:19px;line-height:1.8;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:6px}
+.tcf-miss{padding:10px 0;border-bottom:1px solid var(--line)}
+.tcf-miss:last-child{border-bottom:0}
+.tcf-mt{font-size:16px;line-height:1.7;margin:4px 0 6px;color:var(--mut)}
+.tcf-miss .ok{color:var(--acc)} .tcf-miss .no{color:var(--red)}
+.sn-src{display:inline-block;font-size:11px;font-weight:600;color:var(--plum);border:1px solid var(--plum);border-radius:6px;padding:0 4px;margin-right:6px;vertical-align:middle;line-height:16px}
+.sn-wrong{font-size:20px;text-align:center;color:var(--red);margin:8px 0 12px}
+.sn-right{text-align:center;font-size:20px;margin:8px 0}
+.sn-right .spk{vertical-align:middle}
+.sn-fixes{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.sn-fixes .no{color:var(--red)} .sn-fixes .ok{color:var(--acc)}
 html{--zika-css-whole:1}

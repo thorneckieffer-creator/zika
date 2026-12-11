@@ -1,0 +1,95 @@
+# lesson: B3 L4
+# Book 3 Lesson 4: food and travel in Taiwan. Original listening items, written for 字卡.
+
+== d1 | dialogue | Advice for a trip to Tainan
+A: 下個月我要去台南玩三天，你是台南人，你覺得我應該去哪裡？ | I'm going to Tainan for three days next month. You're from Tainan; where do you think I should go?
+B: 台南的古蹟很多，赤崁樓是荷蘭人留下來的，非去不可。 | Tainan is full of historic sites. Chihkan Tower was left behind by the Dutch; you simply have to go.
+A: 吃的呢？我聽說台南的美食很有名。 | And food? I hear Tainan's food is famous.
+B: 對啊，你一定要吃道地的擔仔麵。 | Yes, you have to try proper danzai noodles.
+A: 可是我從來沒吃過，那麼多家店，要去哪一家？ | But I've never had them. With so many shops, which one should I go to?
+B: 好不好吃不是看招牌大不大，而是看當地人去哪家吃。哪家店人多，就去哪家。 | Whether it's good doesn't depend on how big the sign is, but on where the locals eat. Go wherever it's busy.
+A: 好，我記下來了。 | OK, I've made a note of that.
+q: A為什麼問B去哪裡玩？ | Why does A ask B where to go? | *B是台南人 | B在赤崁樓工作 | B開了一家擔仔麵店 | B從來沒去過台南
+q: B說要怎麼選擔仔麵的店？ | How does B say to choose a danzai noodle shop? | *看當地人去哪家吃 | 看招牌大不大 | 去赤崁樓旁邊找 | 找荷蘭人留下來的店
+q: A下個月要做什麼？ | What is A doing next month? | *去台南玩三天 | 去當地人家吃飯 | 搬到台南住 | 去荷蘭玩
+
+== d2 | dialogue | At the night market
+A: 這個夜市好熱鬧！我們先吃什麼？ | This night market is so lively! What shall we eat first?
+B: 你看那家雞排，那麼多人在等，一定很好吃。 | Look at that fried chicken stall; with that many people waiting, it must be good.
+A: 雞排我從來不吃，太油了。 | I never eat fried chicken; it's too greasy.
+B: 那你吃吃看這家的水煎包，不但便宜，還很好吃，一個才十五塊。 | Then try the pan-fried buns here. They're not just cheap, they're really good, only fifteen dollars each.
+A: 好，我吃一口……真的很香！ | OK, let me try a bite... that's really good!
+B: 對吧？我上次一個人就吃了五個。 | Told you. Last time I ate five on my own.
+A: 那我們再去買兩杯紅茶，一邊走一邊吃吧。 | Then let's get two black teas and eat as we walk.
+q: A為什麼不吃雞排？ | Why won't A eat the fried chicken? | *覺得太油了 | 等的人太多 | 已經吃了五個 | 想先喝紅茶
+q: B覺得水煎包怎麼樣？ | What does B think of the pan-fried buns? | *又便宜又好吃 | 太油了 | 等的人太多 | 一個要五十塊
+q: 他們接下來要做什麼？ | What will they do next? | *買紅茶，一邊走一邊吃 | 去等著買雞排 | 再吃五個水煎包 | 去別的夜市
+
+== d3 | dialogue | No signal at Pingxi
+A: 奇怪，我的手機怎麼沒有訊號？ | That's odd, why has my phone got no signal?
+B: 平溪在山裡，有些地方訊號不好。你要打給誰？ | Pingxi is in the hills; the signal's bad in places. Who are you trying to call?
+A: 我同事說她也要來放天燈，我想問她到了沒有。 | My colleague said she's coming to release a sky lantern too; I wanted to ask whether she's arrived.
+B: 別擔心，等一下我們走到車站，訊號應該就好了。 | Don't worry, when we get to the station in a bit the signal should be fine.
+A: 好。對了，天燈上要寫什麼？ | OK. Oh, what do you write on a sky lantern?
+B: 寫你的願望啊。你看那邊那些天燈，有人寫「找到好工作」，有人寫「家人身體健康」。 | Your wishes. Look at those lanterns over there: someone's written "find a good job", someone else "good health for my family".
+q: 他們在哪裡？ | Where are they? | *平溪 | 車站 | 同事家 | 手機店
+q: A為什麼要打電話？ | Why does A want to make a call? | *想問同事到了沒有 | 想找好工作 | 想問天燈上要寫什麼 | 想問車站在哪裡
+q: 天燈上要寫什麼？ | What do you write on a sky lantern? | *自己的願望 | 同事的名字 | 車站的名字 | 公司的名字
+
+== d4 | dialogue | New Year's Eve plans
+A: 跨年那天晚上你有什麼打算？ | What are you doing on New Year's Eve?
+B: 我要跟同事去東區看煙火，你要不要一起去？ | I'm going to the East District with my colleagues to see the fireworks; do you want to come?
+A: 我從來沒在台北跨年過，可是聽說人多得不得了。 | I've never done New Year's Eve in Taipei, but I hear it's incredibly crowded.
+B: 是啊，所以我們打算下午五點就去。 | It is, so we're planning to go at five in the afternoon.
+A: 五點？在外面待七個小時，不會很無聊嗎？ | Five? Won't it be boring, hanging around outside for seven hours?
+B: 不會啊，我們會先去吃飯、逛街。煙火只有幾分鐘，錯過了就要再等一年。 | Not at all, we'll eat and look round the shops first. The fireworks only last a few minutes, and if you miss them you wait another year.
+A: 好吧，那我也去。 | All right, I'll come too.
+q: B跨年晚上打算做什麼？ | What is B planning for New Year's Eve? | *跟同事去東區看煙火 | 在家待七個小時 | 一個人去逛街 | 去同事家吃飯
+q: A本來擔心什麼？ | What was A worried about at first? | *人太多，要在外面待很久 | 錯過煙火 | 煙火只有幾分鐘 | 同事不想去
+q: 為什麼B他們要那麼早去？ | Why are B and the others going so early? | *人很多，煙火錯過了就要再等一年 | 煙火五點就開始 | 七點就看不到煙火了 | 東區七點就不營業了
+
+== d5 | dialogue | Breakfast habits
+A: 你每天早上都吃什麼？ | What do you have every morning?
+B: 我習慣喝一碗粥，吃一點小菜。 | I usually have a bowl of congee with a few side dishes.
+A: 你對早餐真講究。我常常只買一杯咖啡，一邊走一邊喝。 | You're really particular about breakfast. I often just buy a coffee and drink it as I walk.
+B: 對我來說，早餐是一天最重要的一頓飯，不吃的話，一整個上午都沒精神。 | For me breakfast is the most important meal of the day; if I skip it I've no energy all morning.
+A: 可是早上那麼忙，哪有時間吃？ | But mornings are so busy; where do you find the time?
+B: 我家附近有一家賣粥的老店，六點就開始營業，我每天去吃，十分鐘就好了。 | There's an old congee shop near my place that opens at six. I go every day, and it only takes ten minutes.
+q: B早上習慣吃什麼？ | What does B usually have in the morning? | *粥跟小菜 | 一杯咖啡 | 什麼都不吃 | 小菜跟咖啡
+q: B為什麼每天一定要吃早餐？ | Why does B always have breakfast? | *覺得早餐是最重要的一頓飯 | 早上很忙 | 那家店十分鐘就好了 | 他習慣一邊走一邊吃
+q: 那家老店有什麼特別的地方？ | What is special about that old shop? | *六點就開始營業 | 只賣咖啡 | 只賣小菜 | 每天只營業十分鐘
+
+== d6 | dialogue | The night view at Jiufen
+A: 我上個週末去了九份，人好多啊。 | I went to Jiufen last weekend; it was packed.
+B: 九份的街道那麼窄，週末一定擠死了。 | Jiufen's streets are so narrow, it must have been jammed at the weekend.
+A: 對，走得很慢。不過那裡的夜景真的很美，從山上看下去，到處都是燈。 | Yes, it was slow going. But the night view there is really beautiful; looking down from the hill there are lights everywhere.
+B: 你有沒有去喝茶？那邊有很多古老的茶館，可以一邊泡茶一邊欣賞夜景。 | Did you have tea? There are lots of old teahouses there where you can brew tea and take in the view.
+A: 沒有，我們到的時候，茶館已經不營業了。 | No, by the time we got there the teahouses had closed.
+B: 太可惜了，你錯過了最好的部分(fèn)。下次平日去吧，人比較少。 | What a shame, you missed the best part. Go on a weekday next time; it's quieter.
+q: A覺得九份怎麼樣？ | What did A think of Jiufen? | *人很多，可是夜景很美 | 街道很窄，夜景不好看 | 人很少，茶館很多 | 茶館很古老，可是不好喝
+q: A為什麼沒去喝茶？ | Why didn't A go for tea? | *茶館已經不營業了 | 人太多了 | 街道太窄了 | 他想欣賞夜景
+q: B建議A下次怎麼做？ | What does B suggest A do next time? | *平日再去 | 週末早一點去 | 晚上去看夜景 | 去別的地方喝茶
+
+== p1 | passage | The tour guide at Chihkan Tower
+T: 各位朋友，我們現在到了赤崁樓。 | Friends, we've now arrived at Chihkan Tower.
+T: 這是荷蘭人在台灣蓋的，已經有快四百年的歷史了，是台南很有名的古蹟。 | It was built by the Dutch in Taiwan and is nearly four hundred years old, a very famous historic site in Tainan.
+T: 對台南人來說，這些古蹟不但是老房子，還(hái)是城市的歷史，所以大家都很重視。 | For the people of Tainan these sites are not just old buildings but the city's history, so everyone values them.
+T: 我們在這裡待一個小時，大家可以慢慢欣賞。 | We'll stay here for an hour, so you can take your time looking round.
+T: 一點半請回到門口，然後我們走路去吃午餐。 | Please be back at the entrance at half past one, and then we'll walk to lunch.
+T: 中午我們要吃的不是一般的麵，而是當地最道地的擔仔麵。 | What we're having for lunch isn't ordinary noodles, but the most authentic local danzai noodles.
+T: 這家店已經開了一百多年，台南人對吃很講究，這家店常常要等，所以請大家別錯過時間。 | The shop has been open for over a hundred years. Tainan people are particular about food and there's often a wait there, so please don't be late.
+q: 赤崁樓是誰蓋的？ | Who built Chihkan Tower? | *荷蘭人 | 台南人 | 當地的一家店 | 一百多年前的人
+q: 大家幾點要回到門口？ | What time does everyone have to be back at the entrance? | *一點半 | 一點 | 兩點 | 四點
+q: 他們接下來要去做什麼？ | What will they do next? | *去吃擔仔麵 | 去看別的古蹟 | 在門口等一個小時 | 去買一般的麵
+
+== p2 | passage | A voicemail about the Lantern Festival
+T: 喂，是我。剛剛打給你，你沒接，所以留言給你。 | Hi, it's me. I just called and you didn't pick up, so I'm leaving a message.
+T: 元宵節那天，我跟幾個同事要去平溪放天燈，你要不要一起來？ | On the day of the Lantern Festival a few colleagues and I are going to Pingxi to release sky lanterns. Do you want to come?
+T: 去平溪不但可以放天燈，還可以在老街吃元宵，我覺得你一定會喜歡。 | At Pingxi you can not only release lanterns but also eat sweet rice dumplings on the old street; I think you'd love it.
+T: 我們下午三點在台北車站見面，一起坐火車去。 | We're meeting at Taipei Main Station at three in the afternoon and taking the train together.
+T: 那天人一定很多，如果錯過了這班車，下一班要等一個多小時。 | It'll be packed that day, and if we miss that train the next one is over an hour later.
+T: 對了，山上比台北冷，記得多帶一件外套。 | Oh, and it's colder in the hills than in Taipei, so bring an extra jacket.
+T: 有空的話，回個電話給我，我們再談一下時間。拜拜！ | Call me back when you get a chance and we'll talk the times over. Bye!
+q: 這個人為什麼打電話？ | Why is this person calling? | *問朋友要不要一起去平溪 | 問朋友要不要吃元宵 | 跟朋友說火車沒有了 | 請朋友買外套
+q: 他們要在哪裡見面？ | Where are they meeting? | *台北車站 | 平溪 | 老街 | 同事家
+q: 為什麼要多帶一件外套？ | Why bring an extra jacket? | *山上比台北冷 | 要等一個多小時 | 晚上要放天燈 | 火車上很冷

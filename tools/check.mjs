@@ -108,13 +108,29 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
 { const SN = data('SENTENCES'), ids = new Set((WORDS || []).map(w => w.id)), gids = new Set(Object.values(GRAMMAR || {}).flat().map(g => g.id));
   if (srcs.includes('data/sentences.js')) fail('index.html: data/sentences.js is loaded on demand (js/sentences.js), never at start-up');
   if (SN) {
-    const n = (SN.s || []).length, key = k => k.startsWith('c:') || (k.startsWith('g:') ? gids.has(k.slice(2)) : ids.has(k));
+    const n = (SN.s || []).length, key = k => k.startsWith('c:') || k.startsWith('cl:') || (k.startsWith('g:') ? gids.has(k.slice(2)) : ids.has(k));
     if (!n) fail('data/sentences.js: no sentences');
     (SN.s || []).forEach((r, i) => { if (!Array.isArray(r) || r.length < 6 || !r[0] || !r[2] || !key(r[4]) || (r[5] && !gids.has(r[5]))) fail(`data/sentences.js: sentence ${i} is not [words, pinyin, English, lesson, key, grammar id]`); });
     for (const k in SN.w || {}) { if (!key(k)) fail(`data/sentences.js: an index for ${k}, which is not a word or a point`); SN.w[k].forEach(i => { if (!(i >= 0 && i < n)) fail(`data/sentences.js: ${k} points past the sentences`); }); }
     for (const g in SN.g || {}) if (!gids.has(g)) fail(`data/sentences.js: sentences for ${g}, which is not a grammar point`);
     for (const g in SN.t || {}) if (!gids.has(g)) fail(`data/sentences.js: a trap for ${g}, which is not a grammar point`);
     for (const id in SN.p || {}) if (!ids.has(id)) fail(`data/sentences.js: a word page for ${id}, which is not a course word`);
+    (SN.s || []).forEach((r, i) => { if (r.length > 8 && r[8] !== 1 && r[8] !== 2) fail(`data/sentences.js: class sentence ${i} has no source (1 老師, 2 同學)`); });
+    (SN.x || []).forEach((x, i) => { if (!Array.isArray(x) || !x[0] || !Array.isArray(x[1]) || !x[1].length || !(x[2] > 0) || (x[3] && !gids.has(x[3]))) fail(`data/sentences.js: correction ${i} is not [said, [her version], lesson, grammar id]`); });
+  }
+}
+/* the listening (v73): loaded on demand; every item has lines, questions of four choices with one right, a lesson or a set */
+{ const LI = data('LISTENING');
+  if (srcs.includes('data/listening.js')) fail('index.html: data/listening.js is loaded on demand (js/listen.js), never at start-up');
+  if (LI) {
+    const seen = new Set();
+    if (!(LI.items || []).length) fail('data/listening.js: no items');
+    (LI.items || []).forEach(it => {
+      if (!it.id || seen.has(it.id)) fail(`data/listening.js: item id ${it.id} missing or twice`); seen.add(it.id);
+      if (!'dpr'.includes(it.k) || !(it.l || []).length || !(it.L > 0 || it.s === 'l' || it.s === 'r')) fail(`data/listening.js: ${it.id} has no kind, lines, lesson or set`);
+      (it.l || []).forEach(l => { if (!Array.isArray(l) || !'ABT'.includes(l[0]) || !l[1]) fail(`data/listening.js: ${it.id} has a line that is not [speaker, words, pinyin, English]`); });
+      (it.q || []).forEach(q => { if (!Array.isArray(q[2]) || q[2].length !== 4 || !(q[3] >= 0 && q[3] < 4)) fail(`data/listening.js: ${it.id} has a question without four choices and one right`); });
+    });
   }
 }
 

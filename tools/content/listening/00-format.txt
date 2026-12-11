@@ -1,0 +1,31 @@
+# Listening items (v73), checked and installed by tools/check_listening.py. The TOCFL practice sets in
+# tools/content/tocfl/ use the same lines.
+#
+# A lesson's file starts with "# lesson: B3 L1"; a TOCFL set's file with "# set: listening" or "# set: reading".
+# Then items, each opened by
+#
+#     == id | kind | title
+#
+#   id      lower-case letters, digits and -, unique in the file, never changed once shipped (d1 … d6, p1, p2; l01 …)
+#   kind    dialogue (two speakers, A: and B:, four to eight lines), passage (T: lines, 120 to 250 characters, read
+#           aloud: an announcement, a voicemail, a story, a message), reading (TOCFL reading: T: lines, a sign, a
+#           notice, a message, a short email or article, 15 to 300 characters, never read aloud)
+#   title   a few English words for the list (At the phone shop)
+#
+# then its lines, one sentence or turn a line, with its English after a |:
+#
+#     A: 你好，我想辦一張新的手機卡。 | Hi, I'd like a new SIM card.
+#     B: 好，請給我你的護照。 | Sure, your passport please.
+#     T: 各位旅客您好， … | Good afternoon, passengers …
+#
+# a new word, at most one an item, for a lesson item only, glossed:
+#
+#     new: 門號 | ménhào | phone number
+#
+# and two or three questions, in Chinese as the test asks them, with their English, then four choices with the right
+# one marked *. A wrong choice uses words that were really said, so it cannot be ruled out by spotting a word:
+#
+#     q: 他們在哪裡？ | Where are they? | *手機店 | 銀行 | 郵局 | 學校
+#
+# A reading can be forced in place, as in the sentences: 得(děi). Rules the tool enforces are at the top of
+# tools/check_listening.py; lines starting with # are notes.

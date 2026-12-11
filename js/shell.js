@@ -23,7 +23,7 @@ function go(v){
   const from=view;
   if(v!=='drill'){tcRelease();recKill();}
   if(v!=='rev')document.body.classList.remove('focus');
-  if(view==='drill'&&v!=='drill'&&drillMode==='listen')lpStop();
+  if(view==='drill'&&v!=='drill'&&(drillMode==='listen'||drillMode==='tocfl'))lsStop();
   view=v;
   ['Home','Rev','Drill','Gram','Brain','Lib','Set'].forEach(x=>{document.getElementById('tab'+x).classList.toggle('on',v===x.toLowerCase());document.getElementById('v'+x).style.display=v===x.toLowerCase()?'':'none';});
   if(v==='home')renderHome(); if(v==='drill')renderDrill(); if(v==='gram')renderGram(); if(v==='brain')renderBrain(); if(v==='lib')renderLib(); if(v==='rev')startReview(); if(v==='set')renderSet();

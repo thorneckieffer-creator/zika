@@ -1,0 +1,403 @@
+# set: listening
+# TOCFL-style listening practice (Band A level 2 to Band B level 3): forty original items, everyday Taiwan.
+# Checked and installed by tools/check_listening.py; the format is in tools/content/listening/00-format.txt.
+
+== l01 | dialogue | Picking up a parcel
+A: 你好，我來拿網路上買的東西。 | Hi, I'm here to pick up something I bought online.
+B: 好，請給我看一下你的手機，上面有號碼。 | Sure, show me your phone, the number's on it.
+A: 在這裡。我已經付過錢了。 | Here it is. I've already paid.
+B: 我看看……對，你付了。不過你買了兩樣東西，今天只到了一樣。 | Let me see... yes, you've paid. But you bought two things, and only one has come in today.
+A: 那另外一樣什麼時候會到？ | So when will the other one get here?
+B: 電腦上寫星期五。到了我們會傳簡訊給你。 | The computer says Friday. We'll text you when it arrives.
+A: 好，那我星期五下班再來。謝謝。 | OK, I'll come back Friday after work. Thanks.
+q: 他為什麼還要再來一次？ | Why does he have to come back? | 他還沒付錢 | *有一樣東西還沒到 | 他忘了帶手機 | 店員沒傳簡訊給他
+q: 他打算什麼時候再來？ | When does he plan to come back? | 今天下班以後 | *星期五下班以後 | 星期五早上 | 收到簡訊的那天早上
+
+== l02 | passage | The train has stopped
+T: 各位旅客您好，因為前面車站有一位旅客身體不舒服，這班車要在這裡停幾分鐘。 | Good afternoon, passengers. A passenger at the station ahead has been taken ill, so the train will stop here for a few minutes.
+T: 我們的工作人員已經在處(chǔ)理了，請大家不要擔心，也請不要自己離開車子。 | Our staff are already dealing with it. Please don't worry, and please don't leave the train on your own.
+T: 車子大概五分鐘以後會再開。要到台北車站換車的旅客，可能會晚一點到。 | The train should start again in about five minutes. Passengers changing at Taipei Main Station may arrive a little late.
+T: 如果您趕時間，也可以在下一站出站，改坐公車。造成大家的不便，真的很不好意思，謝謝大家的耐心。 | If you're in a hurry, you can also leave at the next station and take a bus instead. We're very sorry for the inconvenience, and thank you for your patience.
+q: 車子為什麼停下來？ | Why has the train stopped? | 工作人員在前面車站工作 | *有一位旅客身體不舒服 | 有旅客要在這裡換車 | 有旅客自己離開了車子
+q: 趕時間的旅客可以怎麼做？ | What can passengers in a hurry do? | 在台北車站換車 | *在下一站出站，改坐公車 | 請工作人員幫忙 | 五分鐘以後在這裡下車
+
+== l03 | dialogue | Looking at a studio
+A: 這間套房一個月一萬二，水電費另外算。 | This studio is twelve thousand a month, water and power extra.
+B: 房間不錯，也很亮。可是離捷運站有一點遠吧？ | The room's nice, and bright. But it's a bit far from the MRT, isn't it?
+A: 走路大概十五分鐘，不過門口就有公車，坐兩站就到了。 | About fifteen minutes on foot, but there's a bus right outside the door, two stops and you're there.
+B: 我有一隻(zhī)貓，可以養嗎？ | I have a cat. Can I keep it here?
+A: 對不起，房東說不行。 | Sorry, the landlord says no.
+B: 那太可惜了。我再想想，謝謝你。 | That's a shame. I'll think about it, thank you.
+q: 看房子的人為什麼最後不想租？ | Why does the person viewing it decide against it in the end? | 房間不夠亮 | 離捷運站太遠 | *不能養貓 | 一萬二太貴了
+q: 這間套房，哪一個是對的？ | Which is true of the studio? | *水電費要另外付 | 門口就有捷運站 | 走路到公車站要十五分鐘 | 房東自己也養貓
+
+== l04 | dialogue | At the clinic
+A: 你哪裡不舒服？ | What seems to be the trouble?
+B: 我從昨天晚上開始頭痛，喉嚨也很痛，可是沒有發燒。 | I've had a headache since last night and a sore throat, but no fever.
+A: 我看看。是感冒。你最近睡得好嗎？ | Let me take a look. Yes, it's a cold. Have you been sleeping well lately?
+B: 不太好，這個星期每天都工作到很晚。 | Not really, I've worked late every day this week.
+A: 我給你開三天的藥，一天吃三次，飯後吃。多喝水，早一點睡。 | I'll give you three days of medicine, three times a day after meals. Drink lots of water and get to bed earlier.
+B: 好，我需要再來嗎？ | OK. Do I need to come back?
+A: 藥吃完了如果還沒好，再來看。 | If you're not better when the medicine's finished, come back.
+q: 這個人怎麼了？ | What's wrong with this person? | 發燒了 | *感冒了 | 吃錯藥了 | 睡得太多了
+q: 藥要怎麼吃？ | How should the medicine be taken? | 一天一次，吃三天 | *一天三次，吃完飯以後吃 | 睡覺以前吃 | 頭痛的時候才吃
+q: 醫生說什麼時候要再來？ | When does the doctor say to come back? | 明天晚上 | *藥吃完了還沒好的話 | 這個星期每天 | 開始發燒的時候
+
+== l05 | passage | A change of plan
+T: 小美，是我，家明。我們本來約明天下午兩點在學校門口見面，對不對？ | Xiaomei, it's me, Jiaming. We'd arranged to meet at the school gate at two tomorrow afternoon, right?
+T: 不好意思，我剛剛接到老闆的電話，明天下午要幫忙開一個會，所以兩點可能沒辦法。 | Sorry, my boss just called, and tomorrow afternoon I have to help with a meeting, so two o'clock probably won't work.
+T: 我們改到晚上六點半好不好？地方也換一下，就在我公司旁邊那家咖啡店，你上次說他們的蛋糕很好吃。 | Can we make it six thirty in the evening? And let's change the place too: the café next to my office, you said last time their cake was really good.
+T: 電影票我已經買好了，是八點的，吃完東西走過去剛好。你聽到以後回我一個訊息，謝謝！ | I've already bought the movie tickets, for eight o'clock; after we eat it's just the right time to walk over. Send me a message when you get this, thanks!
+q: 家明為什麼打電話？ | Why did Jiaming call? | 想請小美幫忙開會 | *要改見面的時間和地方 | 他買不到電影票 | 要告訴小美蛋糕很好吃
+q: 他們明天晚上要先做什麼？ | What will they do first tomorrow evening? | 看電影 | *在咖啡店吃東西 | 在學校門口見面 | 去公司開會
+q: 家明希望小美做什麼？ | What does Jiaming want Xiaomei to do? | 先去買電影票 | 兩點到學校門口 | *聽到以後回他訊息 | 打電話給他老闆
+
+== l06 | dialogue | A table for two
+A: 你好，請問幾位？ | Hello! How many?
+B: 兩位。請問還有窗戶旁邊的位子嗎？ | Two. Are there any window seats left?
+A: 窗戶旁邊的都坐滿(mǎn)了，坐裡面可以嗎？ | The window seats are all taken. Is inside all right?
+B: 可以。你們有什麼菜特別好吃？ | That's fine. What's especially good here?
+A: 我們的牛肉麵很有名，不過有一點辣。不吃辣的話，可以點雞湯。 | Our beef noodles are famous, but they're a bit spicy. If you don't eat spicy food, you could order the chicken soup.
+B: 我朋友不能吃辣，那我們點一碗牛肉麵、一碗雞湯，再一盤(pán)青菜。 | My friend can't eat spicy food, so we'll have one beef noodles, one chicken soup, and a plate of greens.
+q: 他們坐在哪裡？ | Where do they sit? | 窗戶旁邊的位子 | *裡面的位子 | 門口 | 外面
+q: 他們為什麼點了雞湯？ | Why did they order the chicken soup? | 雞湯很有名 | 牛肉麵賣完了 | *朋友不能吃辣 | 雞湯比較便宜
+
+== l07 | dialogue | Which bus?
+A: 不好意思，請問去故宮要坐哪一路公車？ | Excuse me, which bus goes to the Palace Museum?
+B: 你可以坐紅三十，不過這個時間車很少，要等很久。 | You can take the Red 30, but there aren't many at this time of day, you'd wait a long time.
+A: 還有別的辦法嗎？ | Is there another way?
+B: 你先坐捷運到士林站，出站以後再換公車，那裡的車比較多。 | Take the MRT to Shilin first, then change to a bus outside the station; there are more buses there.
+A: 從這裡到捷運站怎麼走？ | How do I get to the MRT station from here?
+B: 前面路口右轉，一直走到底就看到了。 | Turn right at the corner ahead and go straight to the end; you'll see it.
+q: 問路的人要去哪裡？ | Where does the person asking want to go? | 士林站 | *故宮 | 前面的路口 | 紅三十的公車站
+q: 這個人建議怎麼去？ | How does the other person suggest getting there? | 在這裡等紅三十 | *先坐捷運，再換公車 | 走路過去 | 在路口坐捷運
+q: 為什麼不建議坐紅三十？ | Why don't they suggest the Red 30? | 要換車 | *這個時間車很少 | 它(tā)不到故宮 | 公車站很遠
+
+== l08 | passage | Tomorrow's weather
+T: 接下來是明天的天氣。明天北部早上還是很冷，台北最低只有十二度，出門記得多穿一件衣服。 | Next, tomorrow's weather. The north will still be very cold tomorrow morning, with Taipei down to just twelve degrees, so remember an extra layer when you go out.
+T: 中午以後天氣會慢慢變好，下午可以看到太陽，最高溫度到二十度。 | After midday the weather will slowly improve; the sun will come out in the afternoon, with a high of twenty degrees.
+T: 不過中部和南部明天下午可能會下大雨，要去台中、高雄的朋友，記得帶傘。東部的花蓮整天都會有小雨。 | But the centre and the south may get heavy rain tomorrow afternoon, so if you're going to Taichung or Kaohsiung, take an umbrella. Hualien in the east will have light rain all day.
+T: 後天開始，全台灣都會比較暖和，很適合出去走走。 | From the day after tomorrow, all of Taiwan will be warmer: good weather for getting out.
+q: 明天早上台北的天氣怎麼樣？ | What will Taipei be like tomorrow morning? | 會下大雨 | *很冷 | 可以看到太陽 | 很暖和
+q: 誰明天最需要帶傘？ | Who most needs an umbrella tomorrow? | 早上在台北出門的人 | *下午去高雄的人 | 後天要出去走走的人 | 中午以後在北部的人
+
+== l09 | dialogue | What's on the test?
+A: 老師，請問下星期的考試考哪幾課？ | Teacher, which lessons will next week's test cover?
+B: 第五課到第八課。不過第六課的生詞(cí)不考。 | Lessons five to eight. But the lesson six vocabulary won't be on it.
+A: 有口試嗎？ | Is there an oral?
+B: 這次只有筆試，口試在月底。 | Only a written test this time; the oral is at the end of the month.
+A: 我星期三要去醫院檢查身體，可以早一天考嗎？ | I have a check-up at the hospital on Wednesday. Could I take it a day early?
+B: 可以，你星期二下午到我的辦公室來考。 | Yes, come and take it in my office on Tuesday afternoon.
+q: 學生為什麼要早一天考試？ | Why does the student want to take the test a day early? | 他要準備口試 | *他星期三要去醫院 | 他不想考第六課 | 老師星期三不在
+q: 下星期的考試不考什麼？ | What won't next week's test cover? | 第五課 | 第八課 | *第六課的生詞(cí) | 第七課的生詞(cí)
+q: 這個學生什麼時候考試？ | When will this student take the test? | 星期三 | 月底 | *星期二下午 | 星期二早上
+
+== l10 | dialogue | Moving a meeting
+A: 王經理，明天早上十點的會可以改時間嗎？ | Mr Wang, could we move tomorrow's ten o'clock meeting?
+B: 怎麼了？ | What's happened?
+A: 客人剛剛打電話來，說他們的飛機晚到，下午才能來公司。 | The clients just called. Their flight's late, so they can't come to the office until the afternoon.
+B: 那改到下午三點吧。你通知一下其他同事。 | Then make it three in the afternoon. Let the rest of the team know.
+A: 好。會議室下午有人用，我們要不要換到小會議室？ | OK. The meeting room is taken in the afternoon. Shall we use the small meeting room?
+B: 人不多，小的就夠了。 | There aren't many of us; the small one is enough.
+q: 會為什麼要改時間？ | Why is the meeting being moved? | 經理下午沒空(kòng) | 會議室有人用 | *客人的飛機晚到 | 同事還沒有收到通知
+q: 會改到什麼時候、在哪裡？ | When and where will it be now? | 明天早上十點，原來的會議室 | *明天下午三點，小會議室 | 明天下午三點，原來的會議室 | 明天早上十點，小會議室
+q: 說話的人接下來要做什麼？ | What will the first speaker do next? | 打電話給客人 | 去機場接客人 | *告訴同事新的時間 | 去找大一點的會議室
+
+== l11 | passage | Sale at the department store
+T: 親愛的顧客您好，歡迎來到我們的百貨公司。從今天開始到這個星期天，全館的衣服都打八折。 | Dear customers, welcome. From today until this Sunday, all clothing in the store is twenty per cent off.
+T: 六樓的家電，買滿(mǎn)五千元，送一百元。 | On the sixth floor, spend five thousand dollars on home appliances and get a hundred back.
+T: 另外，今天下午三點到五點，一樓大門口有新的咖啡請大家試喝，歡迎來喝一杯。 | Also, from three to five this afternoon there's a free tasting of a new coffee at the main entrance on the first floor. Come and have a cup.
+T: 我們的時間是早上十一點到晚上九點半，星期五和星期六開到十點。祝您今天買得開心。 | Our hours are eleven in the morning to nine thirty at night, and until ten on Fridays and Saturdays. Happy shopping.
+q: 這段話最可能在哪裡聽到？ | Where would you most likely hear this? | 咖啡店 | *百貨公司 | 家電行(háng) | 超市
+q: 哪一個是對的？ | Which is true? | 家電打八折 | *衣服打八折 | 星期六開到九點半 | 試喝咖啡在六樓
+q: 星期六晚上幾點關門？ | What time does it close on Saturday night? | 九點 | 九點半 | *十點 | 十一點
+
+== l12 | dialogue | A movie this weekend
+A: 這個週末你有空嗎？我們去看電影吧。 | Are you free this weekend? Let's go and see a movie.
+B: 星期六我要打工，星期天可以。 | I'm working Saturday, but Sunday's fine.
+A: 星期天下午人一定很多，我們看早上那場，好不好？ | It'll be packed on Sunday afternoon. Shall we go to the morning showing?
+B: 早上我起不來。晚上呢？看完還可以一起吃晚飯。 | I can't get up in the morning. What about the evening? We could have dinner afterwards.
+A: 好啊，那就星期天晚上七點那場。我先上網買票。 | Sure, the seven o'clock on Sunday evening, then. I'll buy the tickets online.
+q: 他們決定什麼時候去看電影？ | When have they decided to go? | 星期六晚上 | 星期天早上 | 星期天下午 | *星期天晚上
+q: 他們為什麼不看早上那場？ | Why don't they go to the morning showing? | 早上人太多 | 早上要打工 | *有一個人早上起不來 | 早上那場買不到票
+
+== l13 | dialogue | Exchanging a jacket
+A: 你好，這件外套是我上個星期買的，可以換嗎？ | Hi, I bought this jacket last week. Can I exchange it?
+B: 請問有什麼問題嗎？ | What's the problem?
+A: 我回家穿了才發現太小了，想換大一(yí)號的。 | I only realized it was too small when I tried it on at home. I'd like one size up.
+B: 不好意思，大一(yí)號的藍色已經賣完了，只有黑(hēi)色的了。 | I'm sorry, one size up in blue is sold out. There's only black left.
+A: 黑(hēi)色也可以。要另外加錢嗎？ | Black's fine. Do I have to pay extra?
+B: 不用，價錢一樣。請給我你的發票。 | No, it's the same price. Can I have your receipt?
+q: 這個人想做什麼？ | What does this person want to do? | 退錢 | *換一件大一(yí)號的外套 | 再買一件黑(hēi)色的外套 | 換一件小一(yí)號的外套
+q: 最後他會拿到什麼？ | What will he get in the end? | 小一(yí)號的藍色外套 | 大一(yí)號的藍色外套 | *大一(yí)號的黑(hēi)色外套 | 一樣大的黑(hēi)色外套
+q: 店員要他給什麼？ | What does the shop assistant ask him for? | 那件外套的錢 | 另外加的錢 | *發票 | 上個星期的外套
+
+== l14 | passage | A class trip
+T: 同學們，下個星期五我們不在教室上課，要去陽明山參觀。 | Everyone, next Friday we won't have class in the classroom; we're going on a visit to Yangmingshan.
+T: 早上八點半在學校門口見面，我們一起坐公車上山，大概一個小時到。 | Meet at the school gate at eight thirty in the morning. We'll take the bus up the mountain together; it takes about an hour.
+T: 中午大家可以自己去山上的餐廳吃東西，一點半再到公車站見面。 | At lunchtime you can go and eat at the restaurants on the mountain on your own, and meet again at the bus stop at one thirty.
+T: 下午我們去看一個老房子，你們要用中文問那裡的人三個問題，下星期一交一份報告。 | In the afternoon we'll see an old house. You'll each ask the people there three questions in Chinese, and hand in a report next Monday.
+T: 那天可能會很熱，記得帶水和帽子。不能去的同學，星期三以前要告訴我。 | It may be very hot that day, so remember water and a hat. If you can't come, tell me before Wednesday.
+q: 下個星期五他們要做什麼？ | What are they doing next Friday? | 在教室上課 | *去陽明山參觀 | 交報告 | 在學校門口吃東西
+q: 一點半要在哪裡見面？ | Where do they meet at one thirty? | 學校門口 | 山上的餐廳 | *公車站 | 老房子
+q: 不能去的學生要怎麼做？ | What must students who can't go do? | 下星期一交報告 | 帶水和帽子 | *星期三以前告訴老師 | 早上八點半到學校
+
+== l15 | dialogue | A ticket to Taichung
+A: 你好，我要一張到台中的票，今天下午的。 | Hello, one ticket to Taichung, for this afternoon.
+B: 兩點半的對號座已經滿(mǎn)了，三點十分的還有。 | The two thirty reserved seats are full; the three ten still has some.
+A: 三點十分的幾點到？ | When does the three ten get in?
+B: 四點十五分到台中。或是您可以坐兩點半的自由座，不過可能要站。 | Taichung at four fifteen. Or you could take the two thirty in unreserved seating, but you might have to stand.
+A: 我東西很多，還是坐三點十分的好了。 | I've got a lot of luggage. I'll take the three ten.
+B: 好的，一共七百元。 | Very good, that's seven hundred altogether.
+q: 這個人買了哪一班車的票？ | Which train did this person buy a ticket for? | 兩點半的對號座 | 兩點半的自由座 | *三點十分的對號座 | 四點十五分的自由座
+q: 他為什麼不坐兩點半的車？ | Why isn't he taking the two thirty? | 票太貴了 | 那班車不到台中 | *他東西很多，不想站 | 那班車四點十五分才到
+
+== l16 | dialogue | Booking a table
+A: 喂，你好，我想訂星期六晚上的位子。 | Hello, I'd like to book a table for Saturday evening.
+B: 好的，請問幾位？幾點？ | Certainly. For how many, and what time?
+A: 八個人，六點半。我們想坐一張大桌子。 | Eight people, six thirty. We'd like one big table.
+B: 六點半的大桌子已經有人訂了，七點以後可以嗎？ | The big table is already booked at six thirty. Is seven or later all right?
+A: 那就七點吧。我姓林。 | Seven, then. The name's Lin.
+B: 林小姐，星期六晚上七點，八位。位子我們會留到七點十五分，請不要遲到。 | Ms Lin, Saturday at seven, eight people. We'll hold the table until seven fifteen, so please don't be late.
+q: 林小姐為什麼打電話？ | Why does Ms Lin call? | 要改時間 | *要訂位子 | 要問怎麼走 | 要買大桌子
+q: 她最後訂了幾點？ | What time did she book in the end? | 六點半 | *七點 | 七點十五分 | 八點
+q: 如果七點十五分還沒到，可能會怎麼樣？ | What may happen if they're not there by seven fifteen? | 要多付錢 | *可能沒有位子了 | 要換小桌子 | 要再打一次電話
+
+== l17 | passage | The landlord calls about the pipes
+T: 陳先生你好，我是房東。你上次說浴室的水管有問題，我已經找人來修了。 | Hello Mr Chen, this is your landlord. You said last time there was a problem with the bathroom pipes; I've found someone to fix them.
+T: 修水管的人這個星期四早上十點會過去，大概要修兩個小時。 | The plumber will come over at ten on Thursday morning; it should take about two hours.
+T: 你如果要上班不在家，沒關係，我會自己帶鑰匙去開門，不過請你先把浴室裡的東西收一收。 | If you're at work and not home, that's fine, I'll bring the key and open up myself. But please clear your things out of the bathroom first.
+T: 還有，修水管的時候整棟樓都會停水，所以星期四早上十點到中午不能用水，你可以先準備一點。 | Also, the whole building's water will be off during the repair, so there'll be no water from ten until noon on Thursday. You might want to store some first.
+T: 有問題再打給我，謝謝。 | Call me if there's any problem. Thanks.
+q: 房東為什麼打電話？ | Why did the landlord call? | 要收房租 | *要告訴他有人要來修水管 | 要請他星期四在家 | 要他把鑰匙給修水管的人
+q: 星期四早上會怎麼樣？ | What will happen on Thursday morning? | 陳先生要在家開門 | 房東要來收東西 | *整棟樓不能用水 | 浴室要換新的
+q: 房東請陳先生做什麼？ | What does the landlord ask Mr Chen to do? | 在家等修水管的人 | 自己修水管 | *把浴室裡的東西收好 | 帶鑰匙給房東
+
+== l18 | dialogue | At the pharmacy
+A: 你好，我肚子不太舒服，有沒有什麼藥？ | Hello, my stomach's not feeling right. Do you have anything for it?
+B: 是怎麼樣的不舒服？會痛嗎？ | Not right how? Does it hurt?
+A: 不太痛，可是一直覺得很飽，不太想吃東西。 | Not really, but I keep feeling full and I don't really want to eat.
+B: 你昨天吃了什麼？ | What did you eat yesterday?
+A: 晚上跟朋友去吃了很多炸的東西，還喝了冰的飲料。 | In the evening I went out with friends, ate lots of fried things and had iced drinks.
+B: 那你先吃這個藥，一天兩次。這兩天吃簡單一點，不要吃炸的，也不要喝冰的。如果開始發燒，就要去看醫生。 | Then take this, twice a day. Keep your food simple for the next couple of days: nothing fried and nothing iced. If you get a fever, you need to see a doctor.
+q: 這個人怎麼了？ | What's the matter with this person? | 發燒了 | *肚子不舒服 | 很想喝冰的 | 吃飯的時候很痛
+q: 藥師要他怎麼做？ | What does the pharmacist tell him to do? | 馬上去看醫生 | 多吃一點東西 | *這兩天吃簡單一點 | 一天吃三次藥
+
+== l19 | dialogue | A lost umbrella
+A: 你好，我剛剛把雨傘忘在捷運上了。 | Hello, I just left my umbrella on the MRT.
+B: 你坐的是哪一條線？大概幾點？ | Which line were you on, and roughly when?
+A: 藍線，往南港的方向，大概十點二十分在台北車站下車。 | The blue line, towards Nangang. I got off at Taipei Main Station at about ten twenty.
+B: 傘是什麼樣子的？ | What does the umbrella look like?
+A: 黑(hēi)色的，很長，上面有一隻(zhī)白色的小狗(gǒu)。 | It's black and long, with a little white dog on it.
+B: 我幫你問問看。有消息的話打給你，請留一下你的電話。 | I'll ask around for you. I'll call you if there's news; please leave your number.
+q: 這個人掉了什麼？ | What has this person lost? | 一隻(zhī)小狗(gǒu) | 電話 | *雨傘 | 捷運票
+q: 工作人員接下來要做什麼？ | What will the staff member do next? | 去南港站拿傘 | *幫他問問看有沒有人找到傘 | 給他一把黑(hēi)色的傘 | 馬上打電話給他
+q: 他的傘是什麼樣子？ | What does his umbrella look like? | 白色的，上面有一隻(zhī)黑(hēi)色的狗(gǒu) | *黑(hēi)色的，上面有一隻(zhī)白色的小狗(gǒu) | 黑(hēi)色的，很短 | 白色的，很長
+
+== l20 | passage | The library is closing
+T: 各位同學，現在時間是晚上九點四十分，圖書館再二十分鐘就要關門了。 | Attention please: it is now nine forty in the evening, and the library will close in twenty minutes.
+T: 要借書的同學，請在九點五十五分以前到一樓借書。 | If you want to borrow books, please come to the first floor before nine fifty-five.
+T: 在樓上看書的同學，請整理好自己的東西，離開以前記得把椅子放好。 | If you're reading upstairs, please gather your things, and remember to put your chair back before you leave.
+T: 另外也跟大家說一下，下個星期一因為要整理書，圖書館休息一天，星期二早上八點一樣開門。 | A reminder also that next Monday the library will be closed for the day while the books are sorted; it opens as usual at eight on Tuesday morning.
+T: 謝謝大家，明天見。 | Thank you, see you tomorrow.
+q: 圖書館今天幾點關門？ | What time does the library close today? | 九點四十分 | 九點五十五分 | *十點 | 八點
+q: 下個星期一圖書館為什麼不開？ | Why is the library closed next Monday? | 要放椅子 | *要整理書 | 同學要借書 | 樓上要整理
+
+== l21 | dialogue | Ordering a birthday cake
+A: 你好，我想訂一個生日蛋糕，這個星期六要。 | Hello, I'd like to order a birthday cake for this Saturday.
+B: 好的，請問要多大的？大概幾個人吃？ | Certainly. How big? About how many people?
+A: 大概十個人。我朋友不太喜歡太甜的。 | About ten. My friend doesn't really like things too sweet.
+B: 那我建議這個水果蛋糕，不會太甜，這個大小剛好十個人吃。 | Then I'd suggest this fruit cake. It isn't too sweet, and this size is just right for ten.
+A: 好，上面可以寫字嗎？要另外加錢嗎？ | Good. Can you write something on top? Is that extra?
+B: 可以寫，不用加錢。星期六早上十一點以後就可以來拿了。 | Yes, and there's no charge. You can pick it up any time after eleven on Saturday morning.
+q: 他的朋友不喜歡什麼樣的蛋糕？ | What kind of cake doesn't his friend like? | 水果蛋糕 | *太甜的 | 太大的 | 上面有字的
+q: 什麼時候可以去拿蛋糕？ | When can the cake be picked up? | 星期六早上十點 | *星期六早上十一點以後 | 星期五晚上 | 星期六晚上十一點
+q: 在蛋糕上寫字要多少錢？ | How much does writing on the cake cost? | 十塊 | 一百塊 | *不用加錢 | 跟蛋糕一樣
+
+== l22 | dialogue | Sending a parcel to Japan
+A: 你好，我要寄(jì)這個箱子到日本。 | Hello, I'd like to send this box to Japan.
+B: 裡面是什麼東西？ | What's inside?
+A: 是茶葉和一些書。 | Tea leaves and some books.
+B: 寄(jì)空運大概五天到，八百五十塊；寄(jì)海運比較便宜，三百塊，可是要一個月。 | By air it takes about five days, eight hundred and fifty dollars. By sea it's cheaper, three hundred, but it takes a month.
+A: 這是給朋友的生日禮物，她下個星期生日，那寄(jì)空運吧。 | It's a birthday present for a friend, and her birthday's next week, so air, please.
+B: 好，請你先填這張單子。 | OK, please fill in this form first.
+q: 這個人寄(jì)的是什麼？ | What is this person sending? | 茶葉和生日蛋糕 | *茶葉和書 | 一張單子 | 從日本買的書
+q: 他為什麼選空運？ | Why does he choose airmail? | 空運比較便宜 | 海運不能寄(jì)書 | *禮物要在朋友生日以前到 | 朋友下個月才生日
+q: 寄(jì)這個箱子要多少錢？ | How much does it cost to send the box? | 三百塊 | 五百塊 | *八百五十塊 | 一千一百五十塊
+
+== l23 | passage | The flight is delayed
+T: 各位旅客請注意，坐三二七號班機飛往香港的旅客請注意。 | Attention please, passengers on flight three two seven to Hong Kong, attention please.
+T: 因為香港有颱風，那裡的機場現在還不能用，本班機起飛的時間從下午一點二十分改到四點半。 | Because of a typhoon in Hong Kong, the airport there is closed for now, and this flight's departure has been moved from one twenty to four thirty in the afternoon.
+T: 每一位旅客都可以到二樓的餐廳吃一份午餐，不用付錢。請先到五號門前面的櫃(guì)台拿一張單子。 | Every passenger can have a free lunch at the restaurants on the second floor. Please first collect a slip from the counter in front of gate five.
+T: 新的上飛機時間是下午三點五十分，門也改成八號。造成大家的不便，真的很不好意思。 | The new boarding time is three fifty in the afternoon, and the gate has changed to number eight. We are very sorry for the inconvenience.
+q: 飛機為什麼晚起飛？ | Why is the flight late? | 門改成八號了 | *香港有颱風 | 旅客還在餐廳吃飯 | 那裡的機場在下大雨
+q: 吃午餐的單子要去哪裡拿？ | Where do passengers collect the lunch slip? | 二樓的餐廳 | *五號門前面的櫃(guì)台 | 八號門 | 香港的機場
+q: 旅客要幾點到幾號門？ | When, and to which gate, should passengers go? | 一點二十分，五號 | 四點半，八號 | *三點五十分，八號 | 三點五十分，五號
+
+== l24 | dialogue | Joining a gym
+A: 你好，我想問一下你們健身房怎麼收費。 | Hello, I'd like to ask how your gym charges.
+B: 一個月一千五。如果一次付一年，每個月只要一千二。 | Fifteen hundred a month. If you pay for a year at once, it's only twelve hundred a month.
+A: 我只在台灣待半年，有半年的嗎？ | I'm only in Taiwan for half a year. Do you have a six-month plan?
+B: 半年的話每個月一千三。你也可以先用一次，不用錢，看看喜不喜歡。 | For six months it's thirteen hundred a month. You can also try it once for free and see whether you like it.
+A: 好啊，那我今天先試試看。 | Great, then I'll try it today.
+q: 這個人會在台灣待多久？ | How long will this person be in Taiwan? | 一個月 | *半年 | 一年 | 一天
+q: 如果他買半年的，一個月要多少錢？ | If he takes the six-month plan, how much is it a month? | 一千二 | *一千三 | 一千五 | 不用錢
+q: 他接下來要做什麼？ | What will he do next? | 先付一年的錢 | *先不用錢試一次 | 回去再想想 | 去找別的健身房
+
+== l25 | dialogue | Whose turn is it?
+A: 廚房的垃圾怎麼還沒倒？今天不是該你倒嗎？ | Why hasn't the kitchen rubbish gone out? Isn't it your turn today?
+B: 對不起，我忘了。可是垃圾車已經走了吧？ | Sorry, I forgot. But the garbage truck has already gone, hasn't it?
+A: 剛走。晚上十點還有一班，在學校那邊。 | It's just left. There's another one at ten tonight, over by the school.
+B: 好，那我十點拿過去。這個星期換我洗碗好了，不好意思。 | OK, I'll take it over at ten. And I'll do the dishes this week instead, sorry.
+A: 沒關係，下次記得就好。 | That's all right, just remember next time.
+q: 他們在說什麼事？ | What are they talking about? | 洗碗 | *倒垃圾 | 去學校 | 買垃圾車
+q: 忘了倒垃圾的人晚上十點要做什麼？ | What will the one who forgot do at ten tonight? | 去學校上課 | 洗碗 | *把垃圾拿到學校那邊 | 在家門口等垃圾車
+
+== l26 | passage | My first month in Taipei
+T: 我來台北已經一個月了。剛來的時候，我最不習慣的是天氣，天天下雨，衣服都乾不了。 | I've been in Taipei for a month now. When I first came, what I found hardest to get used to was the weather: it rained every day and my clothes never dried.
+T: 還有，這裡的人說話很快，我在學校學的中文，到了夜市常常聽不懂。 | And people here talk fast; the Chinese I learned at school, I often can't follow at the night market.
+T: 不過台北的交通很方便，捷運又乾淨又準時，我每天坐捷運去上課，只要二十分鐘。 | But getting around Taipei is easy. The MRT is clean and on time; I take it to class every day and it's only twenty minutes.
+T: 我最喜歡的是這裡的早餐店，蛋餅和豆漿又便宜又好吃。 | What I like best are the breakfast shops here: the egg pancakes and soy milk are cheap and delicious.
+T: 現在我的中文進步了一點，下個月我想一個人去花蓮玩。 | My Chinese has got a bit better now, and next month I want to go to Hualien on my own.
+q: 說話的人剛來的時候最不習慣什麼？ | What did the speaker find hardest to get used to at first? | 坐捷運 | *天氣 | 早餐店 | 學校的中文課
+q: 他覺得台北怎麼樣？ | What does he think of Taipei? | 這裡的人說話很慢 | *捷運很準時 | 早餐很貴 | 很少下雨
+q: 他下個月打算做什麼？ | What is he planning for next month? | 常常去夜市 | *一個人去花蓮玩 | 搬到花蓮 | 每天坐捷運去上課
+
+== l27 | dialogue | A part-time job
+A: 你好，請坐。你以前做過咖啡店的工作嗎？ | Hello, have a seat. Have you worked in a café before?
+B: 做過，我大學的時候在咖啡店打工打了一年。 | Yes, I worked part-time in a café for a year at university.
+A: 我們需要週末早上的人，七點就要到，可以嗎？ | We need someone for weekend mornings, starting at seven. Is that OK?
+B: 星期六可以，星期天早上我要上中文課，十二點以後才可以。 | Saturdays are fine. On Sunday mornings I have Chinese class, so only after twelve.
+A: 好，那你先做星期六，星期天下午的再說。我們下星期一會通知你。 | All right, you'd start with Saturdays, and we'll see about Sunday afternoons. We'll let you know next Monday.
+B: 好，謝謝您。 | OK, thank you.
+q: 他們在做什麼？ | What are they doing? | 上中文課 | *談打工的工作 | 在咖啡店點東西 | 準備大學的考試
+q: 這個人星期天早上為什麼不能工作？ | Why can't this person work on Sunday mornings? | 要在別的咖啡店打工 | *要上中文課 | 七點起不來 | 要去大學上課
+q: 他什麼時候會知道結果？ | When will he find out? | 星期六 | 星期天下午 | *下星期一 | 一年以後
+
+== l28 | dialogue | At the night market
+A: 老闆，這個雞排一個多少錢？ | How much is one of these fried chicken cutlets?
+B: 一個八十五。要不要切(qiē)？要不要辣？ | Eighty-five each. Do you want it cut? Spicy?
+A: 要切(qiē)，小辣就好。再一杯冰奶茶。 | Cut, please, and just a little spicy. And an iced milk tea.
+B: 奶茶要去旁邊那家買喔，我們只賣雞排。 | You'll have to get the milk tea at the place next door. We only sell chicken.
+A: 喔，好。那我先付雞排的錢。 | Oh, OK. Then I'll pay for the chicken first.
+B: 好，八十五。要等十分鐘喔，現在人比較多。 | Right, eighty-five. It'll be ten minutes, it's busy right now.
+q: 他在這家店買了什麼？ | What did he buy at this stall? | 冰奶茶 | *雞排 | 雞排和奶茶 | 小辣的奶茶
+q: 他接下來最可能做什麼？ | What is he most likely to do next? | 不買了 | *先去旁邊那家買奶茶 | 馬上拿雞排走 | 跟老闆買奶茶
+
+== l29 | passage | The clinic's phone line
+T: 您好，這裡是大安醫院。我們看病的時間是星期一到星期五，早上九點到十二點，下午兩點到五點，晚上六點到九點。 | Hello, this is Da'an Hospital. Our hours are Monday to Friday, nine to twelve in the morning, two to five in the afternoon, and six to nine in the evening.
+T: 星期六只有早上看病，星期天和放假的日子都休息。 | On Saturdays we're open mornings only; we're closed on Sundays and public holidays.
+T: 要先約看病的時間，請按一；要問現在看到幾號，請按二；要找護士，請按三。 | To make an appointment, press one; to ask which number is being seen now, press two; for a nurse, press three.
+T: 第一次來看病的朋友，請記得帶健保卡。要再聽一次，請按九。 | If this is your first visit, please remember your health insurance card. To hear this again, press nine.
+q: 星期六什麼時候可以去看病？ | When can you see a doctor on Saturday? | *早上九點到十二點 | 下午兩點到五點 | 晚上六點到九點 | 星期六休息
+q: 想先約時間，要按幾號？ | Which number do you press to make an appointment? | *一 | 二 | 三 | 九
+
+== l30 | dialogue | Opening a bank account
+A: 你好，我想開一個帳戶，我是外國學生。 | Hello, I'd like to open an account. I'm a foreign student.
+B: 好的，請給我您的護照和學生證，還要一個台灣的電話號碼。 | Certainly. Your passport and student card, please, and you'll need a Taiwanese mobile number.
+A: 這是我的手機，號碼是上個星期才辦的，可以嗎？ | Here's my phone. I only got the number last week; is that all right?
+B: 可以。開戶的時候，第一次要存一千塊。 | That's fine. When you open the account, the first deposit is a thousand dollars.
+A: 我今天身上只有五百塊，附近有提款機嗎？ | I've only got five hundred on me today. Is there a cash machine nearby?
+B: 出門右轉就有一家便利商店，裡面就有提款機。 | Turn right out of the door and there's a convenience store; there's a cash machine inside.
+q: 這個人在做什麼？ | What is this person doing? | 辦手機 | *開帳戶 | 在便利商店買東西 | 辦學生證
+q: 他為什麼要去便利商店？ | Why does he need to go to the convenience store? | 買東西 | *去提款機拿錢 | 辦電話號碼 | 拿學生證
+q: 開戶第一次要存多少錢？ | How much is the first deposit? | 五百塊 | *一千塊 | 一千五百塊 | 不用存錢
+
+== l31 | dialogue | A present for Mum
+A: 下個星期是媽媽的生日，你覺得送什麼好？ | It's Mum's birthday next week. What do you think we should give her?
+B: 去年送了花，今年送個不一樣的吧。 | We gave her flowers last year. Let's give her something different this year.
+A: 她最近常常說眼睛不舒服，看手機很累。 | She's been saying her eyes bother her lately, and looking at her phone tires her out.
+B: 那我們帶她去檢查眼睛，再送她新的眼鏡。 | Then let's take her to have her eyes checked and give her new glasses.
+A: 好主意。可是眼鏡不便宜吧？ | Good idea. But glasses aren't cheap, are they?
+B: 我們兩個一個人出一半就好了。 | We'll just pay half each.
+q: 他們要送媽媽什麼？ | What will they give their mother? | 花 | 新手機 | *眼鏡 | 生日蛋糕
+q: 錢怎麼付？ | How will they pay? | 媽媽自己付 | *兩個人一人一半 | 用去年的錢 | 一個人付全部
+
+== l32 | passage | Tonight at the supermarket
+T: 各位顧客晚安，歡迎來到我們的超市。現在是晚上八點，青菜和水果全部打七折，麵包買一送一。 | Good evening, shoppers, and welcome to our supermarket. It's now eight o'clock: all fruit and vegetables are thirty per cent off, and bread is buy one, get one free.
+T: 今天的豬肉也特別便宜，一盒(hé)只要一百二十元，可是沒有很多，要買要快。 | Pork is especially cheap today too, just a hundred and twenty a pack. But there isn't much, so be quick.
+T: 也跟大家說一下，本店十點關門，請在九點五十分以前到櫃(guì)台結帳。 | A reminder that the store closes at ten; please come to the checkout before nine fifty.
+T: 結帳的時候，如果需要袋子，一個兩元。我們也歡迎您自己帶袋子來。謝謝。 | At the checkout, bags are two dollars each if you need one. You're also welcome to bring your own. Thank you.
+q: 現在什麼打七折？ | What's thirty per cent off now? | 麵包 | 豬肉 | *青菜和水果 | 袋子
+q: 下面哪一個是對的？ | Which is true of this store? | 九點五十分關門 | *袋子要另外付錢 | 豬肉買一送一 | 麵包一盒(hé)一百二十元
+
+== l33 | dialogue | Late for a flight
+A: 司機先生，麻煩到台北車站。我的火車是三點的，趕得上嗎？ | Driver, Taipei Main Station please. My train's at three. Will we make it?
+B: 現在兩點，平常二十分鐘就到了，可是這個時間路上車很多。 | It's two now. Normally it's twenty minutes, but there's a lot of traffic at this time.
+A: 那怎麼辦？ | So what can we do?
+B: 別擔心，我走小路，應該兩點半以前可以到。 | Don't worry, I'll take the side streets; we should be there before two thirty.
+A: 太好了。到了以後我可以刷卡嗎？ | Great. Can I pay by card when we get there?
+B: 可以，刷卡、付現金都可以。 | Yes, card or cash, either is fine.
+q: 這個人為什麼擔心？ | Why is this person worried? | 他沒帶現金 | *怕趕不上火車 | 司機不認識路 | 不能刷卡
+q: 司機打算怎麼做？ | What does the driver plan to do? | 走平常的路 | *走小路 | 等車少一點再走 | 兩點半再出發
+q: 他們大概什麼時候會到車站？ | Roughly when will they reach the station? | 兩點 | 兩點二十分 | *兩點半以前 | 三點
+
+== l34 | dialogue | Too sick to come
+A: 喂，小王，你在哪裡？大家都到餐廳了。 | Hello, Xiao Wang, where are you? Everyone's at the restaurant.
+B: 對不起，我今天早上開始發燒，現在在家休息，不能去了。 | Sorry, I started running a fever this morning. I'm resting at home; I can't come.
+A: 那你看醫生了沒有？ | Have you seen a doctor?
+B: 看了，醫生說是流感，要在家休息三天。 | Yes, the doctor says it's flu and I have to rest at home for three days.
+A: 好好休息。我們吃完幫你帶一點粥過去，好不好？ | Get some rest. We'll bring you some rice porridge after we eat, OK?
+B: 好啊，謝謝。放在門口就好，我怕傳染給你們。 | Great, thanks. Just leave it at the door; I don't want to give it to you.
+q: 小王為什麼沒去餐廳？ | Why didn't Xiao Wang go to the restaurant? | 他要去看醫生 | *他生病了 | 他不想吃粥 | 他在等朋友
+q: 朋友們吃完飯會做什麼？ | What will the friends do after the meal? | 帶小王去看醫生 | 進小王家照顧他 | *把粥放在小王家門口 | 在家休息三天
+
+== l35 | passage | A typhoon day
+T: 各位同學，因為颱風今天晚上會到台灣北部，剛剛新聞說，明天台北市不上班也不上課。 | Students, because the typhoon will reach northern Taiwan tonight, the news has just said that there will be no work and no classes in Taipei tomorrow.
+T: 所以明天的課都不上，原來明天的考試改到下星期一。 | So all of tomorrow's classes are cancelled, and the test that was set for tomorrow moves to next Monday.
+T: 住宿舍的同學請不要出門，學生餐廳明天還是開到晚上七點。 | If you live in the dorms, please stay in; the student cafeteria will still be open until seven tomorrow evening.
+T: 請大家今天先去買一些水和吃的東西，把窗戶關好，也不要把東西放在陽台上。 | Please buy some water and food today, close your windows properly, and don't leave anything on your balcony.
+T: 有任何問題，可以打學校的電話，也可以看一下學校的網站。 | If you have any questions, call the school or look at the school website.
+q: 明天為什麼不上課？ | Why are there no classes tomorrow? | 要考試 | *颱風要來 | 宿舍要整理 | 學生餐廳不開
+q: 明天的考試怎麼辦？ | What happens to tomorrow's test? | 還是明天考 | *改到下星期一 | 改到晚上七點 | 不考了
+q: 學校請住宿舍的學生怎麼做？ | What does the school ask students in the dorms to do? | 去買水 | *不要出門 | 把東西放在陽台上 | 晚上七點以後去餐廳
+
+== l36 | dialogue | Language exchange
+A: 你的中文說得越來越好了！ | Your Chinese is getting better and better!
+B: 謝謝，可是聽還是很難，特別是看電視的時候。 | Thanks, but listening is still hard, especially watching TV.
+A: 那以後我們見面的時候，前一個小時說中文，後一個小時說英文，怎麼樣？ | So from now on when we meet, how about the first hour in Chinese and the second in English?
+B: 好啊。你想練習什麼？ | Sure. What do you want to practise?
+A: 我下個月要去美國開會，想練習怎麼在會上做報告。 | I'm going to a meeting in the US next month, and I want to practise giving a presentation.
+B: 沒問題，下次你把報告帶來，我幫你看看。 | No problem, bring the presentation next time and I'll look it over for you.
+q: 學中文的人覺得什麼最難？ | What does the learner of Chinese find hardest? | 說中文 | *聽中文 | 看報告 | 開會
+q: 他們以後見面要怎麼做？ | What will they do when they meet from now on? | 一起看電視 | *一個小時說中文，一個小時說英文 | 一起去美國 | 兩個小時都說英文
+q: 要去美國的人下次要帶什麼來？ | What will the one going to the US bring next time? | 電視 | *報告 | 英文書 | 開會的時間
+
+== l37 | dialogue | Buying a desk
+A: 這張書桌多少錢？ | How much is this desk?
+B: 三千八。這是最後一張了，打完折是三千二。 | Three thousand eight hundred. It's the last one, so with the discount it's three thousand two hundred.
+A: 可以送到家裡嗎？我住五樓，沒有電梯。 | Can you deliver it? I live on the fifth floor, with no lift.
+B: 可以送，台北市裡面不用錢。可是沒有電梯的話，要多收兩百塊。 | Yes, delivery is free within Taipei. But without a lift it's two hundred extra.
+A: 好吧。那我今天買，明天送得(de)到嗎？ | All right. If I buy it today, can it come tomorrow?
+B: 明天的車都滿(mǎn)了，最快後天下午。 | Tomorrow's deliveries are full. The day after tomorrow in the afternoon at the earliest.
+q: 這個人一共要付多少錢？ | How much will this person pay altogether? | 三千二 | 三千八 | *三千四 | 四千
+q: 書桌什麼時候會送到？ | When will the desk be delivered? | 今天 | 明天 | *後天下午 | 明天下午
+
+== l38 | passage | A day in Jiufen
+T: 各位朋友，我們現在到九份了。這裡的老街在山上，路很小，下雨的時候很滑，走路要小心。 | Everyone, we've now arrived in Jiufen. The old street here is up on the hill, the paths are narrow, and they get slippery in the rain, so watch your step.
+T: 我們在這裡停兩個小時。老街上有很多好吃的，像肉圓、紅豆湯，大家一定要吃吃看。 | We'll stop here for two hours. There's lots of good food on the old street, like meatballs in rice dough and red bean soup; you must try some.
+T: 如果想拍照，最好的地方是老街最上面的茶館，可以看到海。 | If you want photos, the best spot is the teahouse at the very top of the old street, where you can see the sea.
+T: 四點半請回到這個停車場上車，我們要去下一個地方。車號是三六八，請大家記好。 | Please be back at this car park and on the coach at four thirty; we're going on to the next stop. The coach number is three six eight, so please remember it.
+q: 他們會在九份停多久？ | How long will they stop in Jiufen? | 半個小時 | *兩個小時 | 四個半小時 | 三個小時
+q: 哪裡最適合拍照？ | Where is the best place for photos? | 停車場 | *老街最上面的茶館 | 山下的老街 | 紅豆湯的店
+q: 四點半要做什麼？ | What happens at four thirty? | 去吃紅豆湯 | 去茶館喝茶 | *回停車場上車 | 去海邊拍照
+
+== l39 | dialogue | Coffee to go
+A: 你好，我要一杯中杯的熱咖啡，不要加糖。 | Hi, a medium hot coffee, please, no sugar.
+B: 好的。要在這裡喝還是帶走？ | Sure. For here or to go?
+A: 帶走。我有帶自己的杯子，可以用這個嗎？ | To go. I've brought my own cup; can I use this?
+B: 可以，自己帶杯子可以少五塊，這樣一共六十五。 | Yes, bringing your own cup takes five dollars off, so that's sixty-five.
+A: 好。還有，你們幾點關門？我晚上想來這裡看書。 | OK. Also, what time do you close? I'd like to come and read here this evening.
+B: 平常開到十點，可是今天店裡有活動，八點就關了。 | Usually ten, but there's an event in the shop today, so we close at eight.
+q: 這杯咖啡多少錢？ | How much is the coffee? | 五塊 | 六十塊 | *六十五塊 | 七十塊
+q: 今天這家店幾點關門？ | When does the shop close today? | 十點 | *八點 | 平常的時間 | 六點半
+q: 為什麼可以少五塊？ | Why is it five dollars less? | 不加糖 | 要帶走 | *自己帶杯子 | 買中杯
+
+== l40 | passage | A call from the language centre
+T: 林先生您好，這裡是語言中心的辦公室。您上個星期報名的下學期中文課，我們已經收到了。 | Hello Mr Lin, this is the language centre office. We've received your registration last week for next term's Chinese course.
+T: 不過您選的星期二、四早上的班，人已經滿(mǎn)了。 | But the Tuesday and Thursday morning class you chose is already full.
+T: 現在還有兩個班可以選：一個是星期一、三、五下午兩點的班，一個是每天晚上七點的班，每次上課的時間比較短。 | There are two classes you can still choose: one on Monday, Wednesday and Friday at two in the afternoon, and one every evening at seven, with shorter lessons.
+T: 學費都一樣。請您在這個星期五以前回電話，或是直接來辦公室告訴我們您要哪一個班。謝謝您。 | The fee is the same for both. Please call us back before this Friday, or come straight to the office and tell us which class you'd like. Thank you.
+q: 辦公室為什麼打電話？ | Why did the office call? | 學費要改了 | *林先生選的班滿(mǎn)了 | 他還沒報名 | 要他今天來上課
+q: 林先生現在可以選哪一個班？ | Which class can Mr Lin choose now? | 星期二、四早上的班 | *每天晚上七點的班 | 星期一、三、五早上的班 | 每天下午兩點的班
+q: 林先生要在什麼時候以前回電話？ | By when must Mr Lin call back? | 下學期 | 星期二 | *星期五 | 星期一

@@ -146,3 +146,19 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 - **What there is (11 December 2026):** 2,395 sentences: Book 3 Lessons 1–4 (934, with 260 for its 31 grammar points and 328 other ways), the Core 1000's 488 gap words (1,461), 236 word pages.
 - **The file is loaded on demand** (`snLoad`, js/sentences.js): 571 KB, 208 KB compressed, parsed in about 5 ms, fetched the first time a screen needs it and kept by the service worker with the release (`tools/stamp.mjs` lists it among the shell files).
 - **Next lessons:** Lesson 5 on, written the same way once its words are imported.
+
+## His class's sentences (v73)
+
+`tools/content/class/` holds what his teacher said and corrected, Book 3 lesson by lesson, written by his consulting session from his class notes (its README says how). This session never writes them, except the pinyin column, which it fills and checks.
+
+- **The pinyin** is the course's reading (`python3 tools/check_sentences.py --fill` style) corrected by hand for the two-reading characters, then written back into the file. `--warn` lists where it differs from the course's reader, and every difference is deliberate (a character the course does not teach, 得 děi, 當 dàng, 重 chóng, 地 de, no erhua).
+- **Installed with the sentences** (`python3 tools/check_sentences.py --write`): her sentences as rows tagged 老師 or 同學, her corrections as `x`, each matched to a grammar point of its lesson by the pattern's words on either side. The vocabulary rule only warns; a person's name of the course in a line is a problem (replace it with 同學).
+- **Sentences that look wrong** go to him in `~/Desktop/zika-class-to-check.txt`; none is reworded here.
+- **What there is (11 December 2026):** 137 sentences (Lessons 1–3) and 84 corrections, 28 of them on a grammar point.
+
+## Listening and TOCFL practice (v73)
+
+- **The sources:** `tools/content/listening/B3-L<n>.txt` (six dialogues and two passages a lesson, two or three questions each) and `tools/content/tocfl/listening.txt`, `reading.txt` (40 items each). The format is in `tools/content/listening/00-format.txt`.
+- **`python3 tools/check_listening.py`** checks them and reports counts per lesson and, for a TOCFL set, its words by TBCL level; `--write` installs `data/listening.js` (214 KB, fetched when Listening or TOCFL practice opens).
+- **What only a reader can check:** that it sounds like Taipei, and that a wrong choice cannot be ruled out by spotting a word. The writers' doubts (words written around characters not met yet, a few inferred answers) are in the v73 handoff.
+- **What there is (11 December 2026):** Book 3 Lessons 1–4 (32 items, 96 questions); TOCFL listening 40 items, 104 questions (TBCL L1 79%, L2 11%, L3 5%, L4+ 5%); TOCFL reading 40 items, 99 questions (L1 72%, L2 13%, L3 8%, L4+ 7%).

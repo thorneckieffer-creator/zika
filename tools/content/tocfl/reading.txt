@@ -1,0 +1,315 @@
+# set: reading
+# TOCFL-style reading practice: forty original texts (signs, messages, notices, emails, short articles), each with
+# two or three questions. Written for 字卡; nothing is taken from a real TOCFL test or a textbook. Format and rules:
+# tools/content/listening/00-format.txt and tools/check_listening.py.
+#
+# r01–r15 short signs and messages · r16–r30 notices and emails · r31–r40 short articles
+
+== r01 | reading | Shop hours
+T: 營業時間：週一到週五，早上10:00到晚上9:00。 | Opening hours: Monday to Friday, 10 a.m. to 9 p.m.
+T: 週六中午12:00到晚上8:00，週日休息。 | Saturday noon to 8 p.m.; closed on Sunday.
+q: 星期天下午去這家店，會怎麼樣？ | What happens if you go to this shop on Sunday afternoon? | *店沒有開 | 店開到晚上8:00 | 店中午12:00才開 | 店開到晚上9:00
+q: 星期六幾點關門？ | When does it close on Saturday? | *晚上8:00 | 晚上9:00 | 中午12:00 | 早上10:00
+
+== r02 | reading | No food on the MRT
+T: 捷運車站裡和車上，不可以吃東西、喝飲料。 | No eating or drinking in MRT stations or on the trains.
+T: 被看到的人，要付NT$1,500到NT$7,500。 | Anyone seen doing so must pay NT$1,500 to NT$7,500.
+q: 這個牌子在說什麼？ | What does this sign say? | *在捷運上不能吃東西 | 在車站裡可以買飲料 | 坐捷運要付NT$1,500 | 只有車上不能喝飲料
+q: 如果在車上喝咖啡，會怎麼樣？ | What happens if you drink coffee on the train? | *可能得(děi)付錢 | 可以在車站裡喝 | 只能喝飲料，不能吃東西 | 付NT$7,500就可以喝
+
+== r03 | reading | Priority seat
+T: 博愛座：請把位子讓給老人、帶小孩的人和身體不舒服的人。 | Priority seat: please give this seat to older people, people with small children and people who are unwell.
+T: 謝謝您的幫忙！ | Thank you for your help!
+q: 誰最應該坐這個位子？ | Who should most be given this seat? | *帶著小孩的媽媽 | 想坐下來休息的年輕人 | 要幫忙老人的人 | 身體很好的學生
+q: 這個牌子要大家做什麼？ | What does the sign ask people to do? | *把位子讓給需要的人 | 幫老人拿東西 | 帶小孩來坐車 | 謝謝幫忙的人
+
+== r04 | reading | Running late
+T: 我坐捷運坐過頭了，會晚十五分鐘到。 | I missed my MRT stop; I'll be fifteen minutes late.
+T: 你們先點菜，不用等我！ | Go ahead and order, don't wait for me!
+q: 寫這個訊息的人怎麼了？ | What happened to the writer? | *坐捷運坐過頭了 | 點錯菜了 | 等了朋友十五分鐘 | 不想吃飯了
+q: 他希望朋友做什麼？ | What does he want his friends to do? | *先點菜 | 等他到了再點菜 | 去捷運站找他 | 晚十五分鐘再去
+
+== r05 | reading | Closing early
+T: 親愛的客人：因為冷氣壞了，今天下午三點就關門。 | Dear customers: the air conditioning has broken down, so we close at 3 p.m. today.
+T: 明天早上照常營業。不好意思！ | We open as usual tomorrow morning. Sorry!
+q: 為什麼今天這麼早關門？ | Why does the shop close so early today? | *冷氣壞了 | 客人太多了 | 明天要休息 | 老闆下午三點有事
+q: 明天早上去，店有沒有開？ | If you go tomorrow morning, will the shop be open? | *有，跟平常一樣 | 沒有，明天休息 | 下午三點以後才開 | 要等冷氣修好才知道
+
+== r06 | reading | Noodle shop menu board
+T: 今日推薦：牛肉麵 NT$180，加麵 NT$20。 | Today's special: beef noodle soup NT$180, extra noodles NT$20.
+T: 酸辣湯 NT$60。 | Hot and sour soup NT$60.
+T: 套餐：任何一碗麵加小菜和飲料，多付 NT$50。 | Set meal: any bowl of noodles with a side dish and a drink, NT$50 more.
+T: 內用、外帶都可以，外帶一個盒子加 NT$5。 | Eat in or take away; take-away boxes are NT$5 each.
+q: 小王點了一碗牛肉麵，也加了麵，要付多少錢？ | Xiao Wang orders a bowl of beef noodle soup with extra noodles. How much does he pay? | *NT$200 | NT$180 | NT$230 | NT$185
+q: 外帶要注意什麼？ | What should you know about take-away? | *盒子要另外付錢 | 不能點套餐 | 只能買牛肉麵 | 飲料要多付 NT$50
+
+== r07 | reading | Lift inspection
+T: 住戶請注意：B棟電梯12月18日（週五）上午9點到下午5點要檢查。 | Residents please note: the lift in Building B will be inspected on Friday 18 December from 9 a.m. to 5 p.m.
+T: 這段時間電梯不能用，請走樓梯。 | It cannot be used during that time; please take the stairs.
+T: 不好意思，謝謝大家。社區管理中心 | Sorry for the trouble, and thank you. The building management office
+q: 這是誰寫的通知？ | Who wrote this notice? | *社區管理中心 | B棟的住戶 | 檢查電梯的人 | 房東
+q: 12月18日中午要回家，應該怎麼上樓？ | On 18 December you go home at noon. How do you get upstairs? | *走樓梯 | 坐電梯 | 等到下午5點以後 | 去找管理中心
+q: 為什麼那天電梯不能用？ | Why can't the lift be used that day? | *要檢查電梯 | 電梯壞了 | 大樓沒有電 | 住戶要搬家
+
+== r08 | reading | A note from the landlord
+T: 小陳：下個月開始，房租和水電費要一起繳，每個月5號以前轉帳給我就可以了。 | Xiao Chen: from next month, rent and utilities are paid together; just transfer it to me before the 5th of each month.
+T: 帳號我放在你的信箱(xiāng)裡了。有問題再打電話給我。房東王太太 | I've put the account number in your mailbox. Call me if there's a problem. Mrs Wang, your landlady
+q: 下個月開始，有什麼改變？ | What changes from next month? | *房租和水電費一起繳 | 房租變貴了 | 水電費要5號以後繳 | 要去王太太家繳錢
+q: 小陳在哪裡可以找到帳號？ | Where can Xiao Chen find the account number? | *他的信箱(xiāng)裡 | 打電話問房東 | 房東的家裡 | 水電費的單子上
+
+== r09 | reading | The test moved
+T: 欸，明天的聽寫改到下週二了！老師剛剛寄(jì)信給大家，你沒收到嗎？ | Hey, tomorrow's dictation has moved to next Tuesday! The teacher just emailed everyone, didn't you get it?
+T: 那明天下午要不要去圖書館一起準備報告？ | So do you want to go to the library tomorrow afternoon and work on the presentation together?
+q: 聽寫改到什麼時候？ | When is the dictation now? | *下週二 | 明天 | 明天下午 | 今天
+q: 寫訊息的人想約朋友做什麼？ | What does the writer want to do with her friend? | *一起準備報告 | 一起考聽寫 | 一起寄(jì)信給老師 | 一起去上課
+
+== r10 | reading | Found umbrella
+T: 昨天晚上有人在三樓的教室撿到一把黑(hēi)色的雨傘。 | Last night someone found a black umbrella in a third-floor classroom.
+T: 傘的主人請到一樓服務台拿。 | The owner may collect it at the front desk on the ground floor.
+q: 這張紙在說什麼？ | What is this note about? | *有人撿到一把傘 | 有人的雨傘丟了，想請人幫忙找 | 三樓的教室晚上不能用 | 一樓服務台在賣雨傘
+q: 傘的主人應該去哪裡？ | Where should the umbrella's owner go? | *一樓服務台 | 三樓的教室 | 三樓服務台 | 一樓的教室
+
+== r11 | reading | Help wanted
+T: 徵工讀(dú)生：週末早班7:00到15:00，時薪NT$200。 | Part-time student worker wanted: weekend morning shift 7:00 to 15:00, NT$200 an hour.
+T: 需要會用電腦，會說英文更好。有興趣請找店長。 | Must be able to use a computer; English is a plus. If interested, ask for the manager.
+q: 這是什麼？ | What is this? | *店裡在找打工的人 | 店的營業時間 | 英文課的時間 | 電腦課的廣告
+q: 下面哪一個人最適合這個工作？ | Who suits this job best? | *週末早上有空，會用電腦的學生 | 只有週末晚上有空的人 | 不會用電腦，可是英文很好的人 | 想當店長的人
+
+== r12 | reading | Doctor's holiday notice
+T: 林醫生春節休假：2月5日到2月9日休息，2月10日早上9點開始看病。 | Dr Lin's Spring Festival holiday: closed 5 to 9 February; surgery reopens at 9 a.m. on 10 February.
+T: 休假的時候如果身體不舒服，請到附近的大醫院。 | If you feel unwell during the holiday, please go to the large hospital nearby.
+q: 2月7日感冒了，可以怎麼辦？ | You catch a cold on 7 February. What can you do? | *去附近的大醫院 | 去找林醫生 | 2月5日以前去看病 | 等到2月9日去看林醫生
+q: 林醫生什麼時候開始看病？ | When does Dr Lin start seeing patients again? | *2月10日 | 2月9日 | 2月5日 | 春節的時候
+
+== r13 | reading | No parking at the door
+T: 店門口不能停機車和腳踏車，停在這裡的車會被拖(tuō)走。 | No scooters or bicycles at the shop entrance; vehicles parked here will be towed.
+T: 請停到後面的停車場，謝謝！ | Please use the car park at the back. Thank you!
+q: 這個牌子希望大家怎麼做？ | What does the sign want people to do? | *把機車停到後面的停車場 | 把腳踏車停在店門口 | 不要騎機車來 | 把車拖(tuō)到後面
+q: 車停在店門口，會怎麼樣？ | What happens to a vehicle parked at the door? | *會被拖(tuō)走 | 要付停車費 | 店會幫你停到後面 | 沒有關係
+
+== r14 | reading | Lost cat
+T: 找貓！我們的貓「球球」3月2日晚上不見了。 | Lost cat! Our cat Qiuqiu went missing on the evening of 2 March.
+T: 它(tā)是白色的，有一點胖，耳朵是黑(hēi)的。 | She's white, a little plump, with black ears.
+T: 最後有人在和平東路的公園附近看到它(tā)。 | She was last seen near the park on Heping East Road.
+T: 看到它(tā)的話，請打0911-222-333，我們會好好謝謝您！ | If you see her, please call 0911-222-333; we'll thank you properly!
+q: 這是什麼？ | What is this? | *有人的貓不見了 | 有人在公園撿到一隻(zhī)貓 | 有人想送一隻(zhī)白色的貓 | 公園裡不能帶貓
+q: 這隻(zhī)貓長(zhǎng)什麼樣子？ | What does the cat look like? | *白色的，耳朵是黑(hēi)的 | 黑(hēi)色的，有一點胖 | 白色的，很瘦 | 黑(hēi)色的，耳朵是白的
+
+== r15 | reading | Pool rules
+T: 游泳池規定：下水以前請先洗澡，一定要戴游泳帽(mào)。 | Pool rules: shower before you go in, and a swimming cap must be worn.
+T: 十二歲以下的小孩要有大人陪。 | Children twelve and under must be with an adult.
+q: 下面哪一個人不能自己去游泳？ | Who may not go swimming on their own? | *十歲的孩子 | 洗過澡(zǎo)的大人 | 戴游泳帽(mào)的學生 | 十五歲的學生
+q: 下水以前要做什麼？ | What must you do before getting in? | *先洗澡 | 先找大人 | 先買游泳帽(mào) | 先游一下
+
+== r16 | reading | Classroom change
+T: 各位同學好：下週三（12月16日）我們的教室要借給別的活動用，所以那天的課改到五樓的503教室，時間不變。 | Dear students: next Wednesday (16 December) our classroom is lent out for another event, so that day's class moves to room 503 on the fifth floor, at the same time.
+T: 另外，請大家記得帶上次發的練習，我們上課要一起討論。王老師 | Also, please remember to bring the exercises handed out last time; we'll go through them together in class. Ms Wang
+q: 老師為什麼寫這封(fēng)信？ | Why did the teacher write this email? | *告訴學生上課的教室換了 | 告訴學生上課的時間改了 | 請學生參加活動 | 告訴學生下週三不上課
+q: 學生上課的時候要帶什麼？ | What should the students bring to class? | *上次發的練習 | 借來的書 | 活動的票 | 五樓教室的鑰匙
+
+== r17 | reading | A hike on Saturday
+T: 大衛：這個週六天氣好像很不錯，我跟小美打算去爬陽明山。 | David: the weather looks good this Saturday, so Xiaomei and I are planning to hike up Yangmingshan.
+T: 我們早上七點半在捷運士林站一號出口見面，再一起坐公車上山。 | We'll meet at 7:30 a.m. at Exit 1 of Shilin MRT station and take the bus up the mountain together.
+T: 山上比較冷，記得多帶一件外套。想來的話，週五晚上以前回我就好。安安 | It's colder on the mountain, so bring an extra jacket. If you want to come, just let me know by Friday evening. Anan
+q: 安安請大衛做什麼？ | What is Anan asking David to do? | *週六一起去爬山 | 週五晚上一起吃飯 | 幫忙買公車票 | 送她一件外套
+q: 他們在哪裡見面？ | Where are they meeting? | *捷運站的出口 | 陽明山上 | 公車上 | 小美家
+q: 為什麼要多帶一件外套？ | Why bring an extra jacket? | *山上比較冷 | 週六天氣不好 | 早上會下雨 | 要送給小美
+
+== r18 | reading | Water cut
+T: 停水通知：因為要清洗大樓的水箱(xiāng)，本週四（3月12日）早上9點到下午4點會停水。 | Water cut: the building's water tank is being cleaned, so there will be no water this Thursday (12 March) from 9 a.m. to 4 p.m.
+T: 請各位住戶前一天先準備好要用的水。 | Residents, please set aside the water you'll need the day before.
+T: 洗好以後，水的顏色可能會有一點黃，請先開水龍頭放一兩分鐘。管理中心 | Afterwards the water may be a little yellow; please run the tap for a minute or two first. The management office
+q: 週四下午三點會怎麼樣？ | What will it be like at 3 p.m. on Thursday? | *沒有水可以用 | 水的顏色會變黃 | 有人來清洗水龍頭 | 管理中心會來家裡
+q: 管理中心希望住戶做什麼？ | What does the office want residents to do? | *前一天先準備水 | 自己清洗水箱(xiāng) | 早上9點以前出門 | 週四一整天打開水龍頭
+q: 停水以後，如果水有一點黃，應該怎麼辦？ | After the cut, what should you do if the water is a little yellow? | *先開水龍頭放一兩分鐘 | 打電話給管理中心 | 再等一天 | 不要開水龍頭
+
+== r19 | reading | Library winter hours
+T: 圖書館寒假時間：1月18日到2月21日，週一到週五9:00到17:00，週末不開。 | Library winter-break hours: 18 January to 21 February, Monday to Friday 9:00 to 17:00, closed at weekends.
+T: 1月25日到1月30日因為春節，全館休息。 | Closed entirely 25 to 30 January for the Spring Festival.
+T: 寒假每個人可以借10本書，可以借四個星期。 | Over the break each person may borrow 10 books, for four weeks.
+T: 還(huán)書可以用大門旁邊的還(huán)書箱(xiāng)，24小時都可以還(huán)。 | Books can be returned at any hour in the book drop beside the main entrance.
+q: 寒假的星期六，可以去圖書館看書嗎？ | Can you go and read in the library on a Saturday during the break? | *不行，週末不開 | 可以，9:00就開 | 可以，24小時都開 | 只有春節不開
+q: 1月27日想還(huán)書，可以怎麼做？ | You want to return a book on 27 January. What can you do? | *把書放進還(huán)書箱(xiāng) | 拿到圖書館裡面去還(huán) | 等到1月25日 | 春節的時候不能還(huán)
+
+== r20 | reading | Half an order
+T: 王先生您好：您12月3日訂的兩雙(shuāng)鞋子，有一雙(shuāng)因為您要的大小沒有了，這次只能先寄(jì)一雙(shuāng)。 | Dear Mr Wang: of the two pairs of shoes you ordered on 3 December, one is out of stock in your size, so we can only send one pair this time.
+T: 另外一雙(shuāng)下週會到，到了以後我們馬上幫您寄(jì)。 | The other pair arrives next week, and we'll send it as soon as it does.
+T: 如果您不想等，也可以換別的顏色，或是我們把錢退給您。請回信告訴我們您的決定。 | If you'd rather not wait, you can change to another colour, or we can refund you. Please reply and let us know.
+q: 為什麼這次只寄(jì)一雙(shuāng)鞋子？ | Why is only one pair being sent this time? | *有一雙(shuāng)的大小沒有了 | 王先生只訂了一雙(shuāng) | 王先生想換顏色 | 店裡要把錢退給他
+q: 店家請王先生做什麼？ | What does the shop ask Mr Wang to do? | *回信說他想怎麼做 | 下週去店裡拿鞋子 | 換一個大小 | 再訂兩雙(shuāng)
+
+== r21 | reading | Year-end sale
+T: 年底大特價！12月20日到12月31日，冬天的衣服打七折，鞋子打八折。 | Year-end sale! 20 to 31 December, winter clothes 30% off, shoes 20% off.
+T: 買滿(mǎn)NT$3,000送一個環保袋。用會員卡再多送一杯咖啡。 | Spend NT$3,000 and get a free reusable bag. Members with a card also get a free coffee.
+q: 一件NT$1,000的冬天外套，特價的時候要付多少？ | A winter coat costs NT$1,000. What do you pay during the sale? | *NT$700 | NT$800 | NT$1,000 | NT$300
+q: 怎麼樣可以拿到環保袋？ | How do you get the reusable bag? | *買NT$3,000以上 | 買兩雙(shuāng)鞋子 | 用會員卡 | 喝一杯咖啡
+
+== r22 | reading | New Year event
+T: 華語中心新年活動：1月8日（週五）下午2點到4點，在一樓大廳，大家一起包水餃、寫春聯。 | Language centre New Year event: Friday 8 January, 2 to 4 p.m. in the ground-floor hall: making dumplings and writing spring couplets together.
+T: 想參加的同學，請在1月6日以前到辦公室報名，每個人NT$100，包括材料費。最多40個人。 | If you'd like to take part, sign up at the office by 6 January: NT$100 each, materials included. Forty places.
+q: 這個活動要做什麼？ | What happens at this event? | *包水餃、寫春聯 | 上新年的課 | 去辦公室吃水餃 | 買春聯
+q: 想參加的人要怎麼做？ | What must you do to take part? | *1月6日以前去辦公室報名 | 1月8日到大廳付錢 | 自己帶材料去一樓 | 找40個同學一起去
+
+== r23 | reading | Dinner moved
+T: 阿(ā)明：真不好意思！老闆剛剛說今天晚上要加班，我七點到不了了。改到星期五好不好？我請客！ | A-Ming: So sorry! My boss just said I have to work late tonight, so I can't make seven. How about Friday? My treat!
+T: 小玲：沒關係啦，工作重要。不過星期五我要上課，星期六中午可以嗎？ | Xiaoling: No problem, work comes first. But I have class on Friday; is Saturday lunchtime OK?
+T: 阿(ā)明：可以！那就星期六中午，地方一樣。 | A-Ming: Sure! Saturday lunch then, same place.
+q: 阿(ā)明為什麼不能去吃飯？ | Why can't A-Ming make dinner? | *要加班 | 要上課 | 七點有別的約 | 不想請客
+q: 他們最後決定什麼時候吃飯？ | When do they finally agree to eat? | *星期六中午 | 星期五晚上 | 今天晚上七點 | 星期五中午
+q: 阿(ā)明說「我請客」，是什麼意思？ | What does A-Ming mean by 我請客? | *阿(ā)明付錢 | 小玲付錢 | 兩個人一起付錢 | 阿(ā)明要請老闆一起來
+
+== r24 | reading | Room for rent
+T: 套房出租：離捷運站走路五分鐘，六樓，有電梯。 | Studio for rent: five minutes' walk from the MRT, sixth floor, with a lift.
+T: 房間有冷氣、洗衣機、書桌和床。每個月NT$14,000，水電另外算。 | Air conditioning, washing machine, desk and bed. NT$14,000 a month, utilities extra.
+T: 不能養貓狗(gǒu)，也不能在房間裡做飯。 | No cats or dogs, and no cooking in the room.
+T: 有興趣請打給張先生：0933-111-222（晚上七點以後）。 | If interested call Mr Zhang on 0933-111-222 (after 7 p.m.).
+q: 下面哪一個是對的？ | Which of these is true? | *房租不包括水電 | 可以在房間裡做飯 | 房間在六樓，可是沒有電梯 | 離捷運站很遠
+q: 什麼時候打電話給張先生比較好？ | When is the best time to call Mr Zhang? | *晚上八點 | 早上七點 | 下午五點 | 中午十二點
+
+== r25 | reading | Station exit closed
+T: 公告：因為工程，本站2號出口從1月4日到2月28日不開放。 | Notice: because of building work, Exit 2 of this station is closed from 4 January to 28 February.
+T: 要去台大醫院的旅客，請走1號出口，出站以後往右走大約三分鐘。 | Passengers for National Taiwan University Hospital, please use Exit 1 and turn right; it's about three minutes' walk.
+T: 2號出口的電梯也不能用，需要電梯的旅客請走4號出口。 | The lift at Exit 2 is also out of use; passengers who need a lift, please use Exit 4.
+q: 這個公告的意思是什麼？ | What does this notice mean? | *2號出口一段時間不能走 | 台大醫院要修理 | 1號出口的電梯壞了 | 4號出口要關兩個月
+q: 一位帶著大行李、要坐電梯的旅客，應該走幾號出口？ | Which exit should a passenger with heavy luggage who needs the lift use? | *4號出口 | 1號出口 | 2號出口 | 往右走三分鐘的出口
+
+== r26 | reading | Table booked
+T: 訂位成功！林小姐您好，您訂了12月25日（週五）晚上6:30，四位。 | Booking confirmed! Ms Lin, you have a table for four on Friday 25 December at 6:30 p.m.
+T: 位子會幫您留十五分鐘。如果要改時間或人數(shù)，請在前一天晚上九點以前打電話給我們。 | We'll hold the table for fifteen minutes. To change the time or the number of people, please call us by 9 p.m. the day before.
+T: 當(dāng)天只有套餐，一位NT$880，另外收一成服務費。 | That evening there is only a set menu, NT$880 a head, plus a 10% service charge.
+q: 林小姐6:50才到，可能會怎麼樣？ | If Ms Lin arrives at 6:50, what may happen? | *位子可能沒有了 | 要多付一成服務費 | 要改時間 | 要先打電話給餐廳
+q: 四個人吃飯，一共要付多少錢？ | How much will four people pay in all? | *NT$3,872 | NT$3,520 | NT$880 | NT$968
+q: 想多帶一個朋友去，要怎麼做？ | You want to bring one more friend. What should you do? | *前一天晚上九點以前打電話 | 當(dāng)天直接帶去 | 寫信給餐廳 | 晚上6:30打電話
+
+== r27 | reading | Meeting moved
+T: 各位同事：因為經理星期一要去台中，這週的會議改到星期二下午兩點，地方一樣在三樓會議室。 | Colleagues: the manager is going to Taichung on Monday, so this week's meeting moves to 2 p.m. on Tuesday, still in the third-floor meeting room.
+T: 請大家在星期一下班以前，把這個月的報告寄(jì)給我，我會先整理好。謝謝！小李 | Please email me this month's reports before you leave work on Monday, and I'll put them together first. Thanks! Xiao Li
+q: 這週的會議什麼時候開？ | When is this week's meeting? | *星期二下午 | 星期一下午 | 星期一下班以前 | 星期二上午
+q: 小李要同事做什麼？ | What does Xiao Li want his colleagues to do? | *星期一把報告寄(jì)給他 | 星期一去台中 | 去三樓整理會議室 | 星期二把報告寄(jì)給經理
+q: 為什麼會議要改時間？ | Why has the meeting been moved? | *經理星期一不在 | 會議室要整理 | 報告還沒寫好 | 小李要去台中
+
+== r28 | reading | Medicine bag
+T: 這個藥一天吃三次，每次一顆(kē)，三餐飯後吃。 | Take this medicine three times a day, one tablet each time, after meals.
+T: 吃了以後可能會想睡覺，所以吃藥以後不要開車。 | It may make you sleepy, so don't drive after taking it.
+T: 如果三天以後還在發燒，請再回來看醫生。 | If you still have a fever after three days, come back and see the doctor again.
+q: 這個藥什麼時候吃？ | When do you take this medicine? | *吃完飯以後 | 睡覺以前 | 發燒的時候 | 吃飯以前
+q: 吃了這個藥，要注意什麼？ | What do you need to be careful of after taking it? | *不要開車 | 不要睡覺 | 不要吃飯 | 一次吃三顆(kē)
+q: 什麼時候要再去看醫生？ | When should you see the doctor again? | *三天以後還發燒的話 | 吃藥以後想睡覺的話 | 每三天去一次 | 吃了一顆(kē)以後
+
+== r29 | reading | Gym fees going up
+T: 親愛的會員：從明年1月1日開始，每個月的會費從NT$999改成NT$1,199。 | Dear member: from 1 January next year, the monthly fee changes from NT$999 to NT$1,199.
+T: 12月31日以前一次繳一年的會員，還是可以用舊的價錢。 | Members who pay for a whole year before 31 December keep the old price.
+T: 另外，游泳池每週一早上要清洗，中午以前不開放。 | Also, the pool is cleaned every Monday morning and is closed until noon.
+q: 這封(fēng)信主要在說什麼？ | What is this letter mainly about? | *會費要變貴了 | 游泳池要關了 | 舊會員不用繳錢 | 12月31日以後不能游泳
+q: 怎麼樣還能用NT$999的價錢？ | How can you still pay NT$999? | *今年12月31日以前繳一年的錢 | 1月1日以後再繳 | 週一早上去游泳 | 每個月繳一次
+q: 星期一早上十點可以游泳嗎？ | Can you swim at 10 a.m. on a Monday? | *不可以 | 可以 | 只有會員可以 | 要先繳一年的錢
+
+== r30 | reading | Rubbish collection
+T: 本社區垃圾車每天晚上7:40到，週三和週日不來。 | The rubbish truck comes to this neighbourhood at 7:40 every evening, except Wednesday and Sunday.
+T: 一般垃圾要用專用垃圾袋，便利商店都買得(de)到。 | Ordinary rubbish goes in the official rubbish bags, sold at every convenience store.
+T: 回收：週一、週五收紙類；週二、週四、週六收塑膠瓶和其他。 | Recycling: paper on Monday and Friday; plastic bottles and the rest on Tuesday, Thursday and Saturday.
+q: 星期三晚上可以丟垃圾嗎？ | Can you put rubbish out on Wednesday evening? | *不可以，垃圾車不來 | 可以，7:40到 | 只能丟紙類 | 只能丟塑膠瓶
+q: 星期五想丟舊報紙，可以嗎？ | Can you put out old newspapers on Friday? | *可以 | 不行，週五只收塑膠瓶 | 不行，要等週一 | 只能放在專用垃圾袋裡丟
+q: 一般垃圾要放在什麼裡面？ | What does ordinary rubbish go in? | *專用垃圾袋 | 塑膠瓶 | 舊報紙 | 便利商店的袋子
+
+== r31 | reading | A beef noodle review
+T: 上週末我和朋友去了公館附近一家新開的牛肉麵店。 | Last weekend a friend and I went to a new beef noodle shop near Gongguan.
+T: 店不大，只有八張桌子，我們排了二十分鐘的隊(duì)才進去。 | It's small, only eight tables, and we queued twenty minutes to get in.
+T: 他們的招牌牛肉麵湯很香，一碗裡有五大塊牛肉，非常好吃。 | Their signature beef noodle soup has a fragrant broth and five big pieces of beef in a bowl: delicious.
+T: 一碗NT$220，比一般的店貴一點，可是吃得很飽。 | At NT$220 a bowl it's a little dearer than most places, but it fills you up.
+T: 不好的地方是店裡沒有冷氣，夏天會很熱，而且只能付現金。 | The downsides: there's no air conditioning, so it'll be hot in summer, and it's cash only.
+T: 如果你不怕排隊(duì)，我很推薦這家店。不過最好別中午去，那時候人最多。 | If you don't mind queuing, I recommend it. Just don't go at lunchtime, when it's busiest.
+q: 作者(zhě)覺得這家店怎麼樣？ | What does the writer think of the shop? | *麵很好吃，可是店裡沒有冷氣 | 很便宜，也不用排隊(duì) | 湯很香，可是牛肉太少 | 店很大，可以用信用卡
+q: 作者(zhě)建議什麼時候去？ | When does the writer suggest going? | *中午以外的時間 | 中午人最多的時候 | 夏天 | 上週末
+q: 去這家店吃飯，要注意什麼？ | What should you remember when you eat there? | *要帶現金 | 要先訂位 | 要點兩碗才吃得飽 | 要坐八個人的桌子
+
+== r32 | reading | Cold weekend ahead
+T: 這個週末冷空氣會來到台灣，北部的氣溫會變得很低。 | Cold air reaches Taiwan this weekend, and temperatures in the north will drop sharply.
+T: 星期六白天，台北最高只有十四度，晚上可能只有九度。 | On Saturday Taipei will reach only 14°C in the day, and may fall to 9°C at night.
+T: 山上更冷，陽明山和合歡山可能會下雪。 | It will be colder in the mountains, and Yangmingshan and Hehuanshan may see snow.
+T: 北部和東部星期天還會下雨，出門記得帶傘。 | It will also rain in the north and east on Sunday, so take an umbrella.
+T: 到了下星期二，天氣才會慢慢變暖。 | Only from next Tuesday will it slowly warm up.
+T: 天氣這麼冷，請大家多穿一點衣服，晚上睡覺要蓋好被子，家裡有老人和小孩的更要小心。 | With weather this cold, wear more layers, keep well covered at night, and take extra care if there are older people or children at home.
+q: 這個新聞主要在說什麼？ | What is this news item mainly about? | *週末會變得很冷 | 下星期二會下雪 | 台北星期六會下雨 | 山上的老人要小心
+q: 星期六晚上台北大概幾度？ | About how cold will Taipei be on Saturday night? | *九度 | 十四度 | 零度 | 十九度
+q: 天氣什麼時候會變暖？ | When will it get warmer? | *下星期二 | 星期天 | 星期六白天 | 這個週末
+
+== r33 | reading | Typhoon day
+T: 颱風停課通知：因為颱風，台北市明天（9月28日）停班停課。 | Typhoon notice: because of the typhoon, work and classes in Taipei are cancelled tomorrow (28 September).
+T: 本中心所有的課都不上，辦公室也不開。 | None of the centre's classes will be held, and the office will be closed.
+T: 明天的課以後再上，時間老師會再通知大家。原來明天要考的期中考，改到下週一。 | Tomorrow's classes will be made up later; your teacher will tell you when. The mid-term exam set for tomorrow moves to next Monday.
+T: 颱風天請大家不要出門，也不要去海邊或山上。 | On a typhoon day please stay indoors, and keep away from the coast and the mountains.
+T: 有問題請寫email給辦公室，不要打電話，因為明天沒有人接。 | If you have a question, email the office; don't phone, as no one will answer tomorrow.
+q: 明天學校會怎麼樣？ | What happens at school tomorrow? | *不上課 | 下午才上課 | 只考期中考 | 辦公室有人接電話
+q: 期中考改到什麼時候？ | When is the mid-term exam now? | *下週一 | 明天 | 颱風天 | 老師以後再通知
+q: 學生明天有問題，應該怎麼辦？ | A student has a question tomorrow. What should they do? | *寫email給辦公室 | 打電話給辦公室 | 去辦公室找人 | 去問老師
+
+== r34 | reading | Convenience stores
+T: 在台灣，便利商店不只是買東西的地方。 | In Taiwan a convenience store is not just somewhere to shop.
+T: 除了買飲料和便當，你還可以在那裡繳水電費、寄(jì)東西，或是拿網路上買的東西。 | Besides buying drinks and lunch boxes, you can pay your utility bills there, send parcels, or pick up things you've bought online.
+T: 很多店裡有桌子和椅子，學生下課以後常常在那裡吃東西、聊天，有的人還在那裡念書。 | Many have tables and chairs; students often eat and chat there after class, and some even study there.
+T: 很多外國人覺得最奇怪的是，便利商店一天二十四小時都開，連過年也不休息。 | What surprises many foreigners most is that they are open twenty-four hours a day, even over the New Year.
+T: 一位從美國來的學生說：「在我的國家，晚上很晚的時候很難買到東西。在台北，不管幾點出門，走幾分鐘就能找到一家。」 | One student from the US said: "At home it's hard to buy anything late at night. In Taipei, whatever time you go out, you can find one within a few minutes' walk."
+q: 作者(zhě)想說什麼？ | What is the writer's point? | *台灣的便利商店可以做很多事 | 台灣的學生都在便利商店念書 | 外國人覺得便利商店的東西很奇怪 | 在美國晚上很難買到東西
+q: 下面哪一件事，作者(zhě)沒有說可以在便利商店做？ | Which of these does the writer not say you can do at a convenience store? | *看醫生 | 繳水電費 | 寄(jì)東西 | 吃東西、聊天
+q: 那位美國學生覺得台北怎麼樣？ | What does the American student think of Taipei? | *不管幾點買東西都很方便 | 晚上很難買到東西 | 過年的時候店都休息 | 走幾分鐘找不到便利商店
+
+== r35 | reading | A new sports centre
+T: 大安區的新運動中心下個月1日開始開放。 | The new sports centre in Da'an District opens on the 1st of next month.
+T: 中心裡有游泳池、籃球場和健身房。 | It has a swimming pool, a basketball court and a gym.
+T: 第一個月，住在大安區的人去游泳不用錢，只要帶身分證；其他的人一次NT$100，學生打八折。 | For the first month, Da'an residents swim for free with their ID card; for everyone else it's NT$100 a visit, with 20% off for students.
+T: 中心每天早上六點開到晚上十點，每個月最後一個星期一休息。 | The centre is open from 6 a.m. to 10 p.m. every day, closed on the last Monday of each month.
+T: 中心的人說，週末下午人可能會很多，建議大家平常的日子早上或晚上去。 | Staff say weekend afternoons may be crowded, and suggest going on a weekday morning or evening.
+q: 這是什麼新聞？ | What is this news about? | *一個新的運動中心要開了 | 大安區的游泳池要關了 | 運動中心要改時間 | 學生去運動中心不用錢
+q: 誰第一個月去游泳不用錢？ | Who swims free in the first month? | *住在大安區的人 | 學生 | 週末下午去的人 | 每個月最後一個星期一去的人
+q: 中心建議大家什麼時候去？ | When does the centre suggest going? | *星期三晚上 | 星期六下午 | 每個月最後一個星期一 | 早上五點
+
+== r36 | reading | Seeing a doctor in Taipei
+T: 上個月我感冒了，發燒到三十九度，室友帶我去家附近的醫院。 | Last month I had a cold with a 39°C fever, and my flatmate took me to the hospital near our home.
+T: 我本來很擔心看病會很貴，沒想到因為有健保卡，掛號加上藥只付了NT$250。 | I'd been worried it would be expensive, but thanks to my health insurance card, registration and medicine came to only NT$250.
+T: 而且我等不到二十分鐘就看到醫生了。醫生說得很慢，還用英文寫下吃藥的時間，讓我很感動。 | And I saw the doctor in under twenty minutes. The doctor spoke slowly and even wrote down when to take the medicine in English, which really touched me.
+T: 在我的國家，看醫生常常要先預約，等好幾天。在台灣，生病了當(dāng)天就可以看醫生，真的很方便。 | In my country you usually have to book and wait several days. In Taiwan you can see a doctor the day you fall ill, which is really convenient.
+T: 不過室友說，有些有名的醫生，早上很早就得(děi)去排隊(duì)掛號。 | But my flatmate says that for some well-known doctors you have to queue to register early in the morning.
+q: 作者(zhě)為什麼去醫院？ | Why did the writer go to the hospital? | *他發燒了 | 他要陪室友看病 | 他要辦健保卡 | 他要預約掛號
+q: 作者(zhě)覺得在台灣看病怎麼樣？ | What does the writer think of seeing a doctor in Taiwan? | *又方便又不貴 | 要等好幾天 | 很貴，可是很快 | 醫生都說英文
+q: 作者(zhě)的室友說了什麼？ | What did the flatmate say? | *看有名的醫生要早一點去排隊(duì) | 在台灣看病要先預約 | 生病了當(dāng)天不能看醫生 | 醫生都會用英文寫
+
+== r37 | reading | Breakfast shops
+T: 在台灣，很多人不在家吃早餐，而是在上班或上學的路上買。 | In Taiwan many people don't eat breakfast at home but buy it on the way to work or school.
+T: 早餐店到處都有，早上五、六點就開門，中午以前就關門了。 | Breakfast shops are everywhere; they open at five or six in the morning and close before noon.
+T: 傳統的早餐店賣豆漿、燒餅、油條；西式的早餐店有三明治、漢堡和奶茶。 | Traditional ones sell soy milk, sesame flatbread and fried dough sticks; Western-style ones have sandwiches, burgers and milk tea.
+T: 價錢也很便宜，一份蛋餅大概NT$35，再加一杯豆漿，不到NT$60就能吃飽。 | They're cheap, too: an egg pancake is about NT$35, and with a soy milk you're full for under NT$60.
+T: 很多老闆記得常來的客人要點什麼，客人一進門，老闆就問：「一樣嗎？」 | Many owners remember what their regulars order; as soon as one walks in, the owner asks: "The usual?"
+q: 台灣的早餐店什麼時候關門？ | When do breakfast shops close? | *中午以前 | 早上五、六點 | 下午五、六點 | 晚上
+q: 老闆問「一樣嗎？」是什麼意思？ | What does the owner mean by 一樣嗎？ | *要不要點跟平常一樣的東西 | 兩個人要點一樣的東西嗎 | 蛋餅和豆漿的價錢一樣嗎 | 豆漿和奶茶一樣嗎
+q: 下面哪一個是傳統的早餐店會賣的？ | Which of these would a traditional breakfast shop sell? | *燒餅油條 | 漢堡 | 三明治 | 奶茶
+
+== r38 | reading | A wallet returned
+T: 上週五晚上，一位日本來的觀光客在計程車上掉了錢包，裡面有護照、信用卡和一些錢。 | Last Friday evening a tourist from Japan dropped her wallet in a taxi, with her passport, credit cards and some money inside.
+T: 她下車以後才發現，非常緊張，馬上到附近的派(pài)出所。 | She only noticed after getting out, and in a panic went straight to the nearby police box.
+T: 沒想到第二天早上，司機自己把錢包送到她住的飯店。 | To her surprise, the next morning the driver brought the wallet to her hotel himself.
+T: 司機說，他晚上下班的時候在後座看到錢包，裡面有飯店的卡，就想到可以送去那裡。 | He said he found it on the back seat when he finished work that night; there was a hotel card inside, so he thought of taking it there.
+T: 客人很感動，想給司機一些錢謝謝他，可是司機不要，只說：「我只是做該做的事。」 | The tourist was moved and wanted to give him some money, but he refused, saying only: "I just did what anyone should."
+q: 這位觀光客怎麼了？ | What happened to the tourist? | *錢包掉在計程車上 | 護照在飯店不見了 | 找不到她住的飯店 | 信用卡被司機拿走了
+q: 司機怎麼知道要把錢包送到哪裡？ | How did the driver know where to take the wallet? | *錢包裡有飯店的卡 | 他記得客人住在哪裡 | 派(pài)出所告訴他的 | 客人打電話給他
+q: 司機說「我只是做該做的事」，他的意思是什麼？ | What does the driver mean? | *這是他應該做的，不用謝 | 他想要客人給他錢 | 他下班的時候常常撿到東西 | 他以後不想再做這種事
+
+== r39 | reading | Language exchange
+T: 想多練習說中文嗎？華語中心下學期開始有「語言交換」的活動。 | Want more speaking practice? From next term the language centre runs a language exchange.
+T: 我們會幫每一位外國學生找一位台灣的大學生，每個星期見面兩次，一次一個小時：半個小時說中文，半個小時說你的語言。 | We'll pair each international student with a Taiwanese university student, to meet twice a week for an hour: half an hour in Chinese, half an hour in your language.
+T: 見面的時間和地方，你們可以自己決定，可以在學校，也可以去咖啡店。 | You decide when and where to meet: at school, or in a café.
+T: 不過要注意，見面的時候不可以只說英文，也不可以請對方幫你寫功課。 | But note: you may not speak only English, and you may not ask your partner to do your homework.
+T: 有興趣的同學，請在2月15日以前上網填表，只收30個人。 | If you're interested, fill in the form online by 15 February. There are thirty places.
+q: 語言交換的時候要做什麼？ | What do you do at a language exchange? | *一半時間說中文，一半時間說自己的語言 | 一個小時都說中文 | 幫台灣的大學生寫功課 | 每個星期去一次咖啡店
+q: 下面哪一個是對的？ | Which of these is true? | *見面的地方可以自己決定 | 一個星期見面一次 | 見面的時候可以只說英文 | 只能在學校見面
+q: 想參加的話要怎麼做？ | What do you do if you want to take part? | *2月15日以前上網填表 | 去華語中心找台灣的大學生 | 下學期去咖啡店 | 打電話給老師
+
+== r40 | reading | Sleep well
+T: 醫生說，大人每天最好睡七到八個小時。 | Doctors say adults should ideally sleep seven to eight hours a night.
+T: 可是現在很多年輕人睡覺以前一直看手機，越看越不想睡，常常到半夜一、兩點才睡。 | But many young people now look at their phones right up to bedtime, the more they look the less sleepy they get, and often don't sleep until one or two in the morning.
+T: 睡不夠的人，第二天上課或上班的時候容易累，也不容易記住東西。時間久了，身體也可能出問題。 | People who don't sleep enough tire easily at school or work the next day, and find it hard to remember things. Over time their health can suffer too.
+T: 想睡得好，醫生建議：睡覺以前一個小時不要看手機；晚上別喝咖啡和茶；每天差不多在同一個時間睡覺、起床。 | To sleep well, doctors suggest: no phone for an hour before bed; no coffee or tea in the evening; going to bed and getting up at about the same time every day.
+T: 白天多運動也有幫助，可是睡覺以前不要做太累的運動。 | Exercise in the daytime helps too, but not hard exercise just before bed.
+q: 這段話主要在說什麼？ | What is this passage mainly about? | *怎麼樣才能睡得好 | 年輕人為什麼喜歡看手機 | 喝咖啡對身體不好 | 什麼時候運動最好
+q: 下面哪一個不是醫生的建議？ | Which of these is not the doctors' advice? | *睡覺以前做很累的運動 | 睡覺以前一個小時不看手機 | 晚上不喝咖啡 | 每天在同一個時間起床
+q: 睡不夠可能會怎麼樣？ | What can happen if you don't sleep enough? | *不容易記住東西 | 越來越想看手機 | 白天想多運動 | 半夜一、兩點才睡

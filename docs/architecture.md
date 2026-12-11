@@ -32,7 +32,7 @@ Because the scope is shared, a function in any file can call a function in any o
 | `grammar.js` | Grammar tab and quiz, grammar cards in the queue, families and the grasp map; 句型 "which pattern?" (`wp*`), the drill of pairs from `data/pairs.js`, with its tally per pair in `S.cf`. |
 | `drills.js` | The Drill tab: `DMODES`, `DRILL_SCREENS`, recognition, tones, dictation, sentences, speaking, reading sprint, sentence dictation, 口試. |
 | `rehearse.js` | The 聽寫 rehearsal (`rh*`, v70): a set's words heard one by one in a random order, marked ✗ ~ ✓ on one screen, each mark a write through `tmWrite`. |
-| `listen.js`, `mtest.js`, `catchup.js`, `stories.js`, `usage.js` | The listening player, the writing test (since v68 a crash course with six piles), the Catch-up tab, Stories, usage phrases. |
+| `listen.js`, `mtest.js`, `catchup.js`, `stories.js`, `usage.js` | 聽力 Listening and TOCFL practice (`ls*`, `tcf*`, v73: `data/listening.js` on demand, as `data/sentences.js`; `lsSay` says one line with a voice per speaker and is the speech the sentence drills use too; `lsWake` takes an item up again after the screen was locked), the writing test (since v68 a crash course with six piles), the Catch-up tab, Stories, usage phrases. |
 | `settings.js` | Settings and its panels, export and import. |
 | `tone-analysis.js`, `tone.js` | The tone coach: pitch tracking and tone classification (pure, loaded by the tools as it is), then the coach itself. |
 | `my-words.js` | My words. |

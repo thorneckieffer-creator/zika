@@ -1,0 +1,101 @@
+# lesson: B3 L1
+# Listening items for Book 3 Lesson 1 (school starts: classes, tests, changing department, applications).
+# Grammar used: 的話, 不到, 差一點, 恐怕, 好不容易, 說…就…, 不管…都.
+
+== d1 | dialogue | A seat in class
+A: 請問，這個位子有人嗎？ | Excuse me, is anyone sitting here?
+B: 沒有，你坐吧。你也是這個班的新生嗎？ | No, go ahead. Are you new in this class too?
+A: 不是，我是來旁聽的。朋友說這位老師教得很清楚，我就來了。 | No, I'm sitting in. A friend said this teacher explains things really clearly, so I came.
+B: 她是教得很清楚，可是也很嚴，遲到三次就算一次沒來。 | She does explain clearly, but she's strict too: three times late counts as one absence.
+A: 真的嗎？我今天差一點遲到，是從捷運站一路跑過來的。 | Really? I was nearly late today; I ran all the way from the MRT station.
+B: 那你明天早一點出門吧。對了，旁聽的人恐怕不能參加口試。 | Then leave a bit earlier tomorrow. Oh, and I'm afraid people sitting in can't take the oral test.
+A: 沒關係，我不要成績，只想多聽多說。 | That's fine. I don't need a grade; I just want to listen and speak more.
+q: 他們在哪裡？ | Where are they? | *教室 | 捷運站 | 朋友家 | 考口試的地方
+q: 來旁聽的人為什麼來上這門課？ | Why did the person sitting in come to this class? | *朋友說老師教得很清楚 | 想參加口試 | 想拿到好成績 | 他是這個班的新生
+q: 這位老師怎麼樣？ | What is this teacher like? | *教得很清楚，可是很嚴 | 很嚴，可是教得不清楚 | 不嚴，可是常常遲到 | 不讓別人來旁聽
+
+== d2 | dialogue | Telling the landlord
+A: 林太太，有件事想跟您說。我下個月要休學回國了。 | Mrs Lin, there's something I need to tell you. Next month I'm taking a break from school and going home.
+B: 怎麼說休學就休學？不是才剛開學嗎？ | How can you just drop out like that? Didn't school only just start?
+A: 我媽媽生病了，我得(děi)回去陪她，這裡的房子恐怕不能再租了。 | My mother is ill and I have to go back and be with her, so I'm afraid I can't keep renting this place.
+B: 原來是這樣。不過合約上寫了，住不到一年就搬走的話，押(yā)金不能還(huán)你。 | I see. But the contract says if you move out before a year is up, I can't give you back the deposit.
+A: 我知道。我有一個同學正在找房子，我可以介紹他來租。 | I know. A classmate of mine is looking for a place; I could get him to rent it.
+B: 如果他願意租到明年的話，押(yā)金我就還(huán)你。 | If he's willing to rent it until next year, I'll give you the deposit back.
+A: 太好了，我今天晚上就帶他來看。 | Great, I'll bring him round to see it tonight.
+new: 押金 | yājīn | deposit
+q: 房客為什麼要搬走？ | Why is the tenant moving out? | *要回國陪媽媽 | 同學要住進來 | 不喜歡這裡的房子 | 學校才剛開學
+q: 房東說，怎麼樣押(yā)金才能還(huán)給房客？ | According to the landlord, when can the tenant get the deposit back? | *同學願意租到明年 | 房客住到明年 | 房客今天晚上搬走 | 媽媽的病好了
+q: 房客今天晚上要做什麼？ | What will the tenant do tonight? | *帶同學來看房子 | 回國陪媽媽 | 跟房東辦休學 | 去找新的房子
+
+== d3 | dialogue | Changing departments
+A: 聽說你要轉系？你原來不是念會計的嗎？ | I heard you're changing departments? Weren't you originally doing accounting?
+B: 對。會計雖然很熱門，可是跟我的個性不合。每天坐在電腦前面算錢，我覺得好痛苦。 | Yes. Accounting is popular, but it doesn't fit my personality. Sitting at a computer adding up money every day is torture for me.
+A: 那你想轉到哪個系？ | So which department do you want to switch to?
+B: 外語系。我從小就喜歡學外語，也喜歡跟人聊天。 | Foreign languages. I've loved learning languages since I was little, and I like talking to people.
+A: 你爸媽怎麼說？ | What do your parents say?
+B: 我爸爸很反對，他說念外語找不到好工作。不過不管他怎麼說，我都不會放棄。 | My dad's dead against it; he says you can't find a good job with languages. But whatever he says, I'm not giving up.
+A: 你口才那麼好，我覺得很適合你。 | You're such a good speaker; I think it suits you.
+B: 謝謝。下星期得(děi)交申請表，我這幾天都在準備。 | Thanks. The application form is due next week; I've been working on it these past few days.
+q: 想轉系的人為什麼不想念會計了？ | Why doesn't the person changing departments want to do accounting any more? | *跟自己的個性不合 | 會計不熱門 | 念會計找不到好工作 | 爸爸很反對
+q: 爸爸為什麼反對？ | Why is the father against it? | *他覺得念外語找不到好工作 | 他覺得會計太痛苦 | 他覺得孩子的口才不好 | 他覺得外語系不熱門
+q: 想轉系的人下星期要做什麼？ | What does the person changing departments have to do next week? | *交申請表 | 跟爸爸聊天 | 開始念外語 | 放棄轉系
+
+== d4 | dialogue | At the clinic
+A: 醫生，我這幾天頭很痛，晚上也睡不好。 | Doctor, my head has been hurting these past few days, and I can't sleep well at night.
+B: 你最近是不是壓力很大？常常熬夜嗎？ | Have you been under a lot of pressure lately? Staying up late a lot?
+A: 對，下星期有口試，還有一個口頭報告，我每天睡不到四個鐘頭。 | Yes, there's an oral test next week and a presentation too. I'm sleeping less than four hours a night.
+B: 這樣下去不行。身體不好的話，考試也考不好。 | You can't go on like this. If your health goes, your exams will go too.
+A: 可是我怕被當(dàng)，這門課的老師很嚴。 | But I'm afraid of failing. The teacher for this course is strict.
+B: 我先給你開一點藥。不管功課多忙，晚上十二點以前都要睡覺。 | I'll prescribe you something first. However busy you are with schoolwork, you have to be asleep before midnight.
+A: 好，我試試看。 | OK, I'll try.
+q: 病人怎麼了？ | What's wrong with the patient? | *頭痛，晚上睡不好 | 口試考得不好 | 被老師當(dàng)了 | 吃了藥不舒服
+q: 病人為什麼常常熬夜？ | Why does the patient keep staying up late? | *要準備口試和口頭報告 | 頭很痛，睡不著(zháo) | 老師要大家熬夜 | 晚上要去看醫生
+q: 醫生要病人怎麼做？ | What does the doctor tell the patient to do? | *晚上十二點以前睡覺 | 每天睡四個鐘頭 | 跟老師說自己生病了 | 不要參加口試
+
+== d5 | dialogue | At the school office
+A: 你好，我想申請明年的獎學金，要辦什麼手續？ | Hi, I'd like to apply for next year's scholarship. What do I need to do?
+B: 先填這張表，再交成績單和兩位老師的推薦信。 | First fill in this form, then hand in your transcript and letters of recommendation from two teachers.
+A: 推薦信一定要兩位老師寫嗎？我只找到一位老師願意幫我寫。 | Does it have to be two teachers? I've only found one who's willing to write for me.
+B: 一定要。少一位的話就不能申請了，你可以再問問別的老師。 | It does. If you're one short you can't apply. You could ask some other teachers.
+A: 什麼時候以前要交？ | When does it have to be in by?
+B: 這個月三十號。你最好早一點交，每年都有人差一點趕不上。 | The thirtieth of this month. You'd better hand it in early; every year someone only just makes it.
+A: 好，我今天就去找老師。 | OK, I'll go and find a teacher today.
+q: 學生想做什麼？ | What does the student want to do? | *申請獎學金 | 拿成績單 | 幫老師寫推薦信 | 問明年的課
+q: 學生有什麼問題？ | What problem does the student have? | *只有一位老師願意寫推薦信 | 拿不到成績單 | 不會填這張表 | 這個月三十號趕不上
+q: 學生今天要做什麼？ | What will the student do today? | *去找別的老師 | 把表交給辦公室 | 拿成績單 | 寫推薦信
+
+== d6 | dialogue | Late night at the convenience store
+A: 你怎麼這麼晚還在外面？ | What are you doing out so late?
+B: 來超商買咖啡。今天晚上又得(děi)熬夜了。 | Buying coffee at the convenience store. Another all-nighter tonight.
+A: 你不是說報告已經寫完了嗎？ | Didn't you say you'd already finished your paper?
+B: 好不容易寫完了，結果電腦壞了，寫好的東西都不見了。 | I finally finished it, and then my computer died and everything I'd written disappeared.
+A: 怎麼會這樣！什麼時候要交？ | Oh no! When's it due?
+B: 明天早上九點。我現在重(chóng)新寫，才寫了不到一半。 | Nine tomorrow morning. I'm writing it again, and I've done less than half.
+A: 要不要我幫你？我可以幫你看看有沒有寫錯的字。 | Want me to help? I can check it for wrong characters.
+B: 真的嗎？那太好了，咖啡我請客！ | Really? That'd be great. The coffee's on me!
+q: 這個人今天晚上為什麼要熬夜？ | Why does this person have to stay up tonight? | *電腦壞了，報告得(děi)重(chóng)新寫 | 報告還沒開始寫 | 要幫朋友看報告 | 明天早上九點要考試
+q: 報告現在寫得怎麼樣了？ | How far along is the paper now? | *寫了不到一半 | 已經寫完了 | 已經交了 | 朋友幫忙寫好了
+q: 朋友說要怎麼幫忙？ | How does the friend offer to help? | *看看有沒有寫錯的字 | 幫忙寫報告 | 請他喝咖啡 | 借他電腦
+
+== p1 | passage | Orientation for new students
+T: 各位新生大家好，歡迎來到我們學校。 | Good afternoon, new students, and welcome to our school.
+T: 今天的說明會大概一個鐘頭，開始以前，請大家先把手上的表填好。 | Today's orientation will take about an hour. Before we start, please fill in the form you've been given.
+T: 除了上課以外，有幾件事請大家注意。 | Besides your classes, there are a few things to keep in mind.
+T: 第一，不管是筆試還是口試，遲到十五分鐘以上就不能考了。 | First, whether it's a written test or an oral test, if you're more than fifteen minutes late you can't take it.
+T: 第二，想去別的班旁聽的同學，要先跟老師說明，老師同意了才能去。 | Second, if you want to sit in on another class, you must explain to the teacher first, and you can go only once the teacher agrees.
+T: 第三，想轉系的同學，下個月一號以前要交申請表和成績單。 | Third, if you want to change departments, you must hand in the application form and your transcript before the first of next month.
+T: 有什麼不清楚的地方，可以到一樓的辦公室問。謝謝大家。 | If anything is unclear, you can ask at the office on the first floor. Thank you.
+q: 這段話是說給誰聽的？ | Who is this talk for? | *剛來學校的新生 | 辦公室的人 | 來旁聽的老師 | 考口試的老師
+q: 考試遲到十五分鐘以上會怎麼樣？ | What happens if you're more than fifteen minutes late for a test? | *不能考了 | 要去一樓的辦公室 | 要先跟老師說明 | 要再填一張表
+q: 想轉系的同學要做什麼？ | What must students who want to change departments do? | *下個月一號以前交申請表和成績單 | 先去別的班旁聽 | 到一樓的辦公室考口試 | 請老師同意才能去上課
+
+== p2 | passage | A voicemail from a classmate
+T: 喂，是我。你今天怎麼沒來上課？打了好幾次電話你都沒接。 | Hi, it's me. How come you weren't in class today? I called you several times and you didn't pick up.
+T: 老師今天說明了期末報告要怎麼寫，我都記下來了，明天拿給你看。 | Today the teacher explained how to write the end-of-term paper. I wrote it all down and I'll show you tomorrow.
+T: 還有，口試不是下星期二了，是星期四早上，你別記錯。 | Also, the oral test isn't next Tuesday any more, it's Thursday morning, so don't get it wrong.
+T: 老師說，下次再遲到或是沒來的話，你這門課恐怕會被當(dàng)。 | The teacher said that if you're late or absent again, you'll probably fail this course.
+T: 我知道你最近打工很累，好不容易下班了還得(děi)熬夜寫功課，可是這樣下去，身體一定會出問題。 | I know your part-time job has been wearing you out lately, and when you finally get off work you still have to stay up doing homework, but if this goes on your health will suffer.
+T: 有空的話回我電話，我們一起準備口試吧。 | Call me back when you're free, and let's prepare for the oral test together.
+q: 說話的人為什麼打電話？ | Why is the speaker calling? | *朋友今天沒來上課 | 朋友的報告寫錯了 | 自己打工很累 | 老師要大家打電話
+q: 口試是什麼時候？ | When is the oral test? | *下星期四早上 | 下星期二早上 | 明天 | 今天
+q: 說話的人覺得朋友應該怎麼做？ | What does the speaker think the friend should do? | *別再熬夜，一起準備口試 | 去找老師說明 | 下班以後寫期末報告 | 不要再去打工

@@ -22,7 +22,8 @@ const DMODES=[
   ['dict','聽寫 Dictation','one word at a time · pinyin → write it'],
   ['tone','聲調 Tones','hear the pattern'],
   ['mtest','寫字測驗 Crash course','English + pinyin → write it · sort into six piles'],
-  ['listen','聽力 Listening','dialogue lines read aloud · hide text · shadow'],
+  ['listen','聽力 Listening','dialogues and passages for each Book 3 lesson · questions first, then the text'],
+  ['tocfl','TOCFL practice','listening and reading · timed sets of twenty · what you missed'],
   ['read','閱讀 Reading sprint','ten sentences, tap what you don’t know'],
   ['speak','口說 Speaking','say it · record it'],
   ['tcoach','聲調教練 Tone coach','record yourself · see your tones against a native speaker'],
@@ -52,11 +53,9 @@ function startDrill(mode){
   /* the tone coach lets go of the microphone; its own mode starts itself */
   tcRelease();if(mode==='tcoach')return tcStart();
   /* speech and the microphone never outlive the screen that started them */
-  recKill();if(mode!=='listen')try{lpStop();}catch(e){}
+  recKill();try{lsStop();}catch(e){}
   /* the mastery test */
   if(mode==='mtest')return mtResume();
-  /* the listening player, on the lesson in scope */
-  if(mode==='listen'){LP.ln=drillScope==='lesson'?drillLesson:(S.settings.curLesson||23);LP.src=DIALOGUES[LP.ln]?'dlg':'sent';return startListen();}
   /* the reading sprint */
   if(mode==='read')return startRead();
   /* rec / tone / dict / sent / speak: build the question list */
@@ -198,11 +197,10 @@ function drillRenderInner(){
   drillRenderScreens();
   drillAnswerFlash();
 }
-/* the mastery test and the listening player paint themselves; anything else is the
+/* the mastery test paints itself; anything else is the
    card below followed by the dictation repaint. Its early returns come back to drillRenderInner's last two steps. */
 function drillRenderScreens(){
   if(drillMode==='mtest'&&!dq){mtRender();return;}
-  if(drillMode==='listen'&&!dq){lpRender();return;}
   drillRenderCard();
   drillDictCard();
 }

@@ -332,7 +332,7 @@ function wpSet(mode,a,b){
   wpRender();
 }
 function wpStart(){
-  try{tcRelease();recKill();lpStop();}catch(e){}
+  try{tcRelease();recKill();lsStop();}catch(e){}
   drillMode='wp';dq=null;WP.qs=null;go('drill');
 }
 /* a round: one pair (up to eight of its sentences) or a mixed twelve, the weaker pairs more often */

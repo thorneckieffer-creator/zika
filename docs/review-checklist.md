@@ -60,6 +60,7 @@ From [term-system.md](term-system.md). Since v70.
 30. A new character opens its stroke order and components. A gap is listed in the report, not hidden.
 31. A file under `assets/` that changed under the same name reaches a device that already holds the old one: its `?v=` was raised where the app and `sw.js` ask for it, or `ASSETS` in `sw.js` was bumped. Assets are served from the cache first, so without that the devices keep the old file for good. This is the one line checked by reading the diff: the checker's browser does not hold the old file at the same address.
 32. New sentences (`data/sentences.js`) appear only from their lesson on, read with the course's pinyin, and are not fetched at start-up: the network panel shows the file only once Drill → 句子 Sentences, a dictionary entry, a Book 3 grammar point or a card in Review asks for it (Review fetches it when it opens on a card, though only an answer side shows anything).
+33. The listening (`data/listening.js`) is fetched only when 聽力 Listening or TOCFL practice opens; an item's text stays hidden until its questions are answered; nothing in either moves the writing ladder; the voice stops when the tab changes; no classmate's name appears in a class sentence or correction.
 
 ## Standing notes from Thorne
 

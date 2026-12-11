@@ -1,0 +1,96 @@
+# lesson: B3 L3
+# Book 3 Lesson 3: weather and festivals. Original listening items, written for 字卡.
+
+== d1 | dialogue | Mildew in the flat
+A: 房東先生，不好意思，我房間的窗戶旁邊發霉了。 | Excuse me, there's mould by the window in my room.
+B: 最近是雨季，空氣太潮濕了，這棟樓幾乎每個房間都會這樣。 | It's the rainy season and the air is so damp; almost every room in this building gets like that.
+A: 我的衣服也有點發霉了，難怪我最近一直覺得房間很悶。 | Some of my clothes have mildew too. No wonder the room has felt so stuffy lately.
+B: 你沒有開除濕機嗎？ | Haven't you been running a dehumidifier?
+A: 我沒有除濕機。我以為台灣的冬天很乾。 | I don't have one. I thought winter in Taiwan was dry.
+B: 台北的冬天冷是不太冷，可是很濕。我樓下有一台舊的，等一下拿上去給你。 | Taipei's winter isn't all that cold, but it's wet. I've an old one downstairs; I'll bring it up to you in a moment.
+A: 太好了，謝謝您！ | Great, thank you!
+q: 這個房客為什麼找房東？ | Why does the tenant go to the landlord? | *房間發霉了 | 除濕機壞了 | 冬天太冷了 | 衣服太濕了
+q: 房客本來以為台灣的冬天怎麼樣？ | What did the tenant think winter in Taiwan was like? | *很乾 | 很濕 | 很冷 | 很悶
+q: 房東等一下會做什麼？ | What will the landlord do in a moment? | *拿一台除濕機給他 | 幫他買新衣服 | 帶他去樓下的房間 | 幫他把衣服洗乾淨
+
+== d2 | dialogue | Cherry blossoms in the cold
+A: 這個週末我們還要上山看櫻花嗎？ | Are we still going up the mountain to see the cherry blossoms this weekend?
+B: 我剛看了新聞，受到冷空氣的影響，週末的氣溫會很低，山上可能只有五、六度。 | I just saw the news: because of a cold air mass, temperatures will be low at the weekend, maybe only five or six degrees up the mountain.
+A: 那麼冷啊？要是颳風的話，感覺比實際的溫度還冷。 | That cold? And if it's windy it'll feel even colder than it really is.
+B: 對啊，而且這幾天天氣不太穩定，說不定還會下雨。 | Right, and the weather's been unsettled these few days; it might rain too.
+A: 可是櫻花的季節快過了，這個週末不去，就要等明年了。 | But the cherry blossom season is nearly over; if we don't go this weekend we'll have to wait till next year.
+B: 好吧，那我們多穿一點，再冷也要去。 | All right, then we'll wrap up warm; we're going however cold it is.
+q: 他們本來打算週末做什麼？ | What had they planned to do at the weekend? | *上山看櫻花 | 在家看新聞 | 明年再去看櫻花 | 等天氣穩定再出門
+q: 為什麼週末山上會很冷？ | Why will it be cold up the mountain at the weekend? | *受到冷空氣的影響 | 因為下大雨 | 因為櫻花的季節過了 | 因為天氣很穩定
+q: 最後他們決定怎麼樣？ | What do they decide in the end? | *多穿一點，還是要去 | 等天氣穩定了再去 | 明年再去看櫻花 | 下雨就不去了
+
+== d3 | dialogue | No air conditioning
+A: 熱死了！辦公室的冷氣是不是壞了？ | I'm dying of heat! Is the office air conditioning broken?
+B: 沒壞，是公司規定冷氣只能開到二十八度。 | It isn't broken; the company has a rule that the AC can only be set to twenty-eight.
+A: 二十八度？難怪這麼悶，外面都三十五度了。 | Twenty-eight? No wonder it's so stuffy; it's already thirty-five outside.
+B: 幸虧我們這邊有窗戶，開窗多少有一點風。 | Luckily we've got a window on this side; opening it lets in at least a bit of a breeze.
+A: 可是一開窗，外面的車聲吵死了。 | But as soon as you open it, the traffic outside is deafening.
+B: 那你去樓下的便利商店躲一下吧，那裡的冷氣很涼快。 | Then go and hide in the convenience store downstairs for a bit; their AC is nice and cool.
+A: 好主意，我順便買兩杯冰咖啡，一杯給你。 | Good idea. I'll get two iced coffees while I'm there, one for you.
+q: 為什麼辦公室這麼熱？ | Why is the office so hot? | *冷氣只能開到二十八度 | 冷氣壞了 | 窗戶沒有開 | 外面的車太多
+q: 開窗有什麼問題？ | What is the problem with opening the window? | *外面很吵 | 風太大 | 外面三十五度 | 冷氣會壞
+q: 他等一下要去哪裡？ | Where is he going in a moment? | *樓下的便利商店 | 公司外面 | 窗戶旁邊 | 樓上的辦公室
+
+== d4 | dialogue | Mid-Autumn at home
+A: 中秋節快到了，你要回家嗎？ | Mid-Autumn Festival is nearly here; are you going home?
+B: 要啊，中秋節算是我們家最重要的節日，大家一定要團聚。 | Yes. Mid-Autumn is about the most important festival in our family; everyone has to get together.
+A: 你們家怎麼過節？也烤肉嗎？ | How does your family spend it? Barbecue too?
+B: 會烤肉，也會吃月餅跟柚子。吃完飯，大家就坐在外面看月亮。 | We barbecue, and we eat moon cakes and pomelos. After dinner everyone sits outside and looks at the moon.
+A: 聽起來好溫馨。我今年一個人在台北，只能自己在宿舍看月亮了。 | That sounds lovely. I'm on my own in Taipei this year; I'll just have to watch the moon from the dorm by myself.
+B: 那你跟我回家吧！我媽最喜歡家裡人多，熱鬧。 | Then come home with me! My mum loves a full, lively house.
+A: 真的可以嗎？那我帶月餅去。 | Really? Then I'll bring moon cakes.
+q: B為什麼中秋節一定要回家？ | Why does B have to go home for Mid-Autumn? | *家人一定要團聚 | 他要回家買月餅 | 宿舍不能住了 | 他一個人在台北
+q: B的家人吃完飯以後做什麼？ | What does B's family do after dinner? | *坐在外面看月亮 | 一起吃柚子烤肉 | 去宿舍看朋友 | 一起去買月餅
+q: A接下來可能會怎麼過中秋節？ | How will A probably spend Mid-Autumn now? | *跟B回家過節 | 一個人在宿舍看月亮 | 自己回家烤肉 | 在宿舍吃月餅
+
+== d5 | dialogue | A sachet for the Dragon Boat Festival
+A: 這是什麼？好香啊。 | What's this? It smells lovely.
+B: 這是香包。端午節快到了，我媽做了好幾個，這個給你。 | It's a fragrant sachet. The Dragon Boat Festival is coming; my mum made several, and this one's for you.
+A: 為什麼端午節要戴香包？ | Why do people wear sachets at the Dragon Boat Festival?
+B: 古時候的人說，端午節以後天氣越來越熱，蚊蟲也多了，戴香包可以把蚊蟲趕走。 | People in the old days said that after the festival it gets hotter and hotter and the insects come out, and wearing a sachet drives them away.
+A: 真的有用嗎？還是只是迷信？ | Does it really work, or is it just superstition?
+B: 多少有一點作用吧。裡面放了一些中藥，蚊子不太喜歡那個味道。 | It does help a bit, I think. There are some Chinese herbs inside, and mosquitoes don't much like the smell.
+A: 那我掛在背包上好了。 | Then I'll hang it on my backpack.
+q: B為什麼給A香包？ | Why does B give A a sachet? | *端午節快到了 | 媽媽要過生日 | A喜歡中藥的味道 | A的背包不香
+q: B覺得香包有用嗎？ | Does B think the sachet works? | *多少有一點作用 | 完全是迷信 | 只有古時候有用 | 只能讓背包變香
+q: A要把香包放在哪裡？ | Where is A going to put the sachet? | *掛在背包上 | 放在中藥裡 | 戴在媽媽身上 | 掛在房間裡
+
+== d6 | dialogue | Hotpot on a cold night
+A: 今天冷死了，我們晚上去吃火鍋好不好？ | It's freezing today; shall we have hotpot tonight?
+B: 好啊，我知道一家海鮮火鍋，海鮮都很新鮮，不過人很多，常常要等。 | Sure, I know a seafood hotpot place where the seafood is really fresh, but it's busy and you often have to wait.
+A: 冬天吃火鍋的人一定很多。要等多久？ | There must be loads of people eating hotpot in winter. How long's the wait?
+B: 上次我等了快一個小時。 | Last time I waited nearly an hour.
+A: 一個小時？我已經餓死了，再好吃也不想等那麼久。 | An hour? I'm already starving; however good it is, I don't want to wait that long.
+B: 那我先打電話訂位，我們六點到，應該就不用等了。 | Then I'll ring and book. If we get there at six we shouldn't have to wait.
+A: 好，那我五點半在捷運站等你。 | OK, I'll wait for you at the MRT station at half past five.
+q: 他們晚上要做什麼？ | What are they doing tonight? | *去吃海鮮火鍋 | 去捷運站等人 | 在家打電話 | 去買新鮮的海鮮
+q: B為什麼要先打電話？ | Why does B ring first? | *先訂位，才不用等 | 問海鮮新不新鮮 | 問要等多久 | 跟A說他餓死了
+q: 他們幾點在哪裡見面？ | When and where are they meeting? | *五點半，在捷運站 | 六點，在捷運站 | 五點半，在火鍋店 | 六點，在火鍋店
+
+== p1 | passage | The weather report
+T: 各位早安，下面是今天的天氣。 | Good morning, everyone; here is today's weather.
+T: 受到冷空氣的影響，今天北部的氣溫比昨天低了五、六度，台北白天大約十五度，晚上只有十一度。 | Because of a cold air mass, temperatures in the north are five or six degrees lower than yesterday: about fifteen in Taipei during the day and only eleven at night.
+T: 山上的溫度更低，有些地方晚上可能會到零下，上山的朋友要特別小心。 | It's colder still up in the mountains, with some places possibly dropping below zero tonight, so anyone heading up should take extra care.
+T: 另外，今天北部會颳風、下雨，因為空氣很潮濕，所以感覺會比實際的溫度還冷。 | Also, it will be windy and wet in the north today, and because the air is so damp it will feel colder than the actual temperature.
+T: 出門記得多穿一點，也別忘了帶傘。 | Remember to wrap up when you go out, and don't forget an umbrella.
+T: 這樣的天氣大概會到星期五，週末以後天氣會比較穩定，氣溫也會慢慢回到二十度左右。 | This weather will probably last until Friday; after the weekend it will settle, and temperatures will slowly climb back to around twenty.
+q: 今天晚上台北大約幾度？ | About how cold will Taipei be tonight? | *十一度 | 十五度 | 零下 | 二十度
+q: 為什麼今天感覺比實際的溫度還冷？ | Why will today feel colder than the actual temperature? | *因為空氣很潮濕 | 因為山上會到零下 | 因為大家沒帶傘 | 因為天氣比較穩定
+q: 週末以後，天氣會怎麼樣？ | What will the weather be like after the weekend? | *比較穩定，氣溫慢慢回到二十度 | 會颳風、下雨 | 比昨天低五、六度 | 山上晚上會到零下
+
+== p2 | passage | My first year of Taipei weather
+T: 我是去年九月來台北的，到現在差不多一年了。 | I came to Taipei last September, so it's been about a year now.
+T: 來以前，我以為台灣一年四季都很熱，實際住了以後才知道，台北的天氣變化很大。 | Before I came I thought Taiwan was hot all year round; only after actually living here did I learn how much Taipei's weather changes.
+T: 春天的天氣像後母臉，早上還出大太陽，下午就下大雨了。 | Spring weather is as fickle as a stepmother's face: blazing sun in the morning, pouring rain in the afternoon.
+T: 五、六月是雨季，空氣潮濕得受不了，我的鞋子跟衣服幾乎都發霉了，幸虧房東借給我一台除濕機。 | May and June are the rainy season, unbearably humid; nearly all my shoes and clothes went mouldy, and luckily my landlord lent me a dehumidifier.
+T: 夏天熱死了，我常常躲在有冷氣的圖書館。 | Summer was murderously hot, and I often hid in the air-conditioned library.
+T: 冬天雖然沒有零下，可是又濕又冷，我覺得比我們國家的冬天還難過。 | Winter never goes below zero, but it's wet and cold, and I find it harder than winter back home.
+T: 不過，我最喜歡的季節是秋天，天氣涼快，還可以跟朋友一起過中秋節。 | Still, my favourite season is autumn: it's cool, and I can spend Mid-Autumn Festival with friends.
+q: 說話的人覺得台北春天的天氣怎麼樣？ | What does the speaker think of spring weather in Taipei? | *變化很大，常常一下出太陽一下下雨 | 熱死了 | 又濕又冷 | 很涼快
+q: 他夏天常常做什麼？ | What does he often do in summer? | *躲在有冷氣的圖書館 | 跟房東借除濕機 | 跟朋友一起過節 | 在家裡躲雨
+q: 他最喜歡哪個季節？為什麼？ | Which season does he like best, and why? | *秋天，因為天氣涼快 | 春天，因為常常出大太陽 | 夏天，因為圖書館有冷氣 | 冬天，因為沒有零下

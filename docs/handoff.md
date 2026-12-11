@@ -6,29 +6,31 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **What is live:** v69, the term system (pushed 10 December).
 
-**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71) and the v72 commit below. Nothing is pushed until he says so.
+**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71), `078fd22` (v72) and the v73 commit below. Nothing is pushed until he says so.
 
-## v72 (Prompt 05): the sentence lab
+## v73 (Prompt 06): listening, TOCFL practice, his class's sentences
 
-What it does is in the feature map (句子 Sentences, Dictionary → the word page, Grammar → the pattern card, Today's offer) and [content.md](content.md) "Sentences and word pages (v72)"; the reasons in [decisions.md](decisions.md), 11 December 2026.
+What it does is in the feature map ("聽力 Listening", "TOCFL practice", the Sentences bullet "His class (v73)", the Grammar bullet "v73, corrections") and [content.md](content.md) "His class's sentences (v73)" and "Listening and TOCFL practice (v73)"; the reasons in [decisions.md](decisions.md), 11 December 2026.
 
-- **句子 Sentences** (`js/sentences.js`, `sn*`): one Drill tile in place of Sentence dictation and 造句. Five modes in rounds of ten (排一排 build, 填一填 fill, 聽一聽 hear and write, 說一說 say back, 翻一翻 say it in Chinese), scoped to this week's words, a lesson, or the Core 1000 words in My words. Only 聽一聽 moves the ladder, once a day per word (tmWrite). A day's log in `S.sn.log`.
-- **The content** (`tools/check_sentences.py` → `data/sentences.js`, 571 KB, loaded on demand, not at start-up): 2,395 sentences for Book 3 Lessons 1–4 (three a word, eight a grammar point, 328 other ways) and the Core 1000's gap words; a trap for each of the 31 points; 236 word pages (搭配, 比一比). Eleven new Book 3 pairs in Which pattern? (`data/pairs.js`, 36 pairs).
-- **Elsewhere:** the dictionary's word page; the pattern card on a Book 3 point (the trap, three models, Build 5) from its lesson on; a 搭配 line on answer sides; Today's "10 sentences · today's words" once the set is done.
+- **聽力 Listening** (`js/listen.js`, `ls*`, replacing the old player of the textbook's dialogue lines): per Book 3 lesson six original dialogues and two passages (`data/listening.js`, 214 KB, loaded when the screen opens). Questions first, then the text line by line with pinyin and English, every word a tap from its entry and from My words; three speeds, a line again, "once more without the text"; space and ← on a keyboard. Results in `S.ls`. The old `S.listen` is left as it was.
+- **TOCFL practice** (`tcf*`): listening and reading sets of twenty questions, 24 minutes, a listening item heard once with one more hearing; the end lists what was missed and puts its TBCL words into My words under "from TOCFL practice". 40 listening items (104 questions) and 40 reading (99), TBCL levels 1–3 mostly. Shaped like the test, said so on the screen, with a link to the real mock tests.
+- **His class:** her 137 sentences are in the sentence lab, first in their lesson and grammar point, tagged 老師 or 同學; her 84 corrections are a sixth mode, 改一改 Fix it, and a list "Corrected in class" on the Book 3 pattern cards. The pinyin was filled from the course's readings and checked by hand; no sentence reworded, no classmate named.
+- **The "sounds wrong" button** now records which voice it was for.
 
-**Tested:** `node tools/check.mjs` OK (new checks of `data/sentences.js`); the new harness scenario `sentences` (75 steps at phone, tablet and upright, nothing threw, no page errors, after the fixes); the full harness against the v71 golden before the fixes (440 identical, 495 differ: the version, the drill tiles, answer sides' 搭配 line, the new pairs; nothing threw; page errors only in the two deliberate cut-in-half scenarios) and again after them (440 identical, 501 differ, 255 only in the picture; nothing threw; the same two deliberate page errors). The checker: FAIL on the first pass (Check cut off at 390 in 填一填 Hard, tab keys leaving a round, a lesson not reached showing its models, the trap with no red edge, 排一排 marking by position, thin keyboard use, "counted" when nothing moved, Today's offer wrapping, the English twice), PASS on the second.
-**Not tested:** Safari and his devices, real touch, real audio and microphone; the "did not load" message offline with no service worker. Once, twice in a row, the checker saw "A file did not arrive (js/core.js)" on a local server and could not repeat it in 165 reloads: watch for it on a device.
-**For him:** `~/Desktop/zika-sentences-to-check.txt` and `~/Desktop/zika-pairs-to-check.txt`, every sentence and pair numbered to mark. Before this release: 待 is dāi in the word list but dài in the publisher's 注音 and in the new sentences (word data; to settle). "Missed characters ✗" wraps at 390 (older).
+**Tested:** `node tools/check.mjs` OK (new checks of `data/listening.js` and the class rows); the new harness scenario `listening` (20 steps) and `sentences` (25) at phone, tablet and upright, nothing threw, no page errors; the full harness against the v72 golden (598 identical, 395 differ: the version, the drill rows, listening and the sentences; nothing threw; page errors only in the two deliberate cut-in-half scenarios). The checker: FAIL on the first pass (the right choice stored first and shown first, so A always scored; "Words you tapped" not redrawn; end now or the clock filling My words with words of items never reached, three without a meaning, and words made of course words such as 沒有; the SC-TOP link unreadable at night; a TOCFL hearing resetting the Listening speed). Fixed: choices shown in a stable order of their own per question (`lsOrder`), the rest as said; `listening` scenario rerun (60 steps, three sizes, no errors), the full harness not rerun after the fixes (they touch `js/listen.js` and the data only). PASS on the second pass.
+**Not tested:** real speech (headless Chrome has no voices: the second voice and the pitch fallback are untested by ear), Safari and his devices, real touch.
+**Smaller, left:** the shuffle is uneven within a lesson (B3 L1: the right choice at B in 11 of 24) and fixed per question, so a retry can be answered from memory; a numeral cut from a word (八 from 八折) is offered for My words in "Words you tapped"; 晚安 is in a TOCFL word list (not a course word).
+**For him:** `~/Desktop/zika-class-to-check.txt`, six of her sentences that look off, none reworded; the v72 lists as before.
 
 ## The harness
 
-Recorded from v71; it is recorded again from v72 after its commit (`node tools/snap.mjs record`).
+Recorded again from v73 after its commit (`node tools/snap.mjs record`).
 
 ## Next
 
-1. **Prompt 06 (v73)**: listening, TOCFL practice, his class's sentences. Built and staged outside the repository, applied right after this commit. Its content is in the repository's tools already: `tools/content/listening/` (Book 3 L1–4: 32 items, 96 questions), `tools/content/tocfl/` (40 listening, 40 reading items), `tools/check_listening.py`; the class files' pinyin filled and written back; `~/Desktop/zika-class-to-check.txt` lists six of her sentences that look off (none reworded).
+1. **Prompt 08 (v74)**: his class words into My words, parts of speech, links into Notion. Its tools and content are in the repository's tools already (`tools/check_classwords.py`, `tools/check_notion.py`, the part-of-speech section of `tools/content/categories.txt`, the class word files' pinyin and labels filled, `tools/content/course-pos.txt`); the app's side is staged outside the repository and applied right after this commit.
 2. Then 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
-3. From him: how v69 to v72 feel; the final exam's date (Settings → Term schedule); the marked lists.
+3. From him: how v69 to v73 feel; the final exam's date (Settings → Term schedule); the marked lists.
 4. A private preview page of v72 + v73 on a made-up demo deck was published for him on claude.ai (no voice pack, dictionary list or stroke data in it; it cannot sync).
 
 ## Where the parked work stands
@@ -45,6 +47,6 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md) under App
 - **Book 3 Lessons 5 to 12 are not in the app.**
 - **The room-code sync still swaps whole decks.** If a deck is ever imported: sync and close the iPad and iPhone first, import on the Mac, open them one at a time; if asked, **Use theirs**.
 - **His backup file** is `My Drive/字卡 zika sync/zika-progress.json`. To look at a real deck without touching anything, copy it to a scratch folder and run `ZIKA_DECK=<copy> node tools/snap.mjs run --only term-real --out <folder>`.
-- **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin. It was read for names (none) before it was committed.
-- **The Mac is short of memory.** One browser job at a time; a full harness check takes about eight minutes.
+- **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin (and, for the word files, the part of speech). It was read for names (none) before it was committed.
+- **The Mac is short of memory.** One browser job at a time; a full harness check takes about eight minutes. A headless Chrome left over from a killed run holds memory until it is closed (`pkill -f zika-snap-`).
 - Files outside the repository: `~/Desktop/zika-archive/`, `~/.cache/zika-voice/`, `~/.cache/zika-levels/` (the TBCL and 八千詞 downloads), recordings in `~/.cache/zika-snap/`.
