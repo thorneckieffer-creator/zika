@@ -229,7 +229,7 @@ def main():
     if hf.exists():
         for line in hf.read_text(encoding='utf-8').split('\n'):
             if line.strip() and not line.startswith('#'):
-                f, py, g = (x.strip() for x in line.split('|'))
+                f, py, g = (x.strip() for x in line.split('|')[:3])   # a fourth field is the part of speech (check_categories.py)
                 hand[(f, py)] = g
     py_bad, no_dict, meanings, unwritten = [], 0, {}, []
     L = []

@@ -1160,7 +1160,7 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:
 .lvopen{padding:6px 2px 12px}
 .lvlist{max-height:46vh;overflow:auto}
 .lvrow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
-.lvrow .zh{font-size:18px;min-width:44px;flex:none}
+.lvrow .zh{font-size:18px;min-width:44px;flex:0 1 auto;max-width:8em;overflow-wrap:anywhere;line-height:1.25}
 .lvrow .py{min-width:64px;flex:none;color:var(--mut)}
 .lvrow .lvc,.lvrow .lvst{flex:none}
 .lvrow .mn{flex:1;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -1270,4 +1270,32 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:6px 6px;border:
 .sn-right .spk{vertical-align:middle}
 .sn-fixes{display:flex;flex-direction:column;gap:6px;font-size:15px}
 .sn-fixes .no{color:var(--red)} .sn-fixes .ok{color:var(--acc)}
+/* v74: his class words (js/classwords.js), parts of speech (js/levels.js), Notion links */
+.cw-card .lvbar{margin-top:10px}
+.cw-les{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.cw-les b{font-size:15px}
+.cw-les .chev{margin-left:auto;color:var(--mut);font-size:18px;line-height:1;width:20px;text-align:center}
+.cw-day{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 2px}
+.cw-grp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 2px;font-size:13px;font-weight:600}
+.cw-grp .link{font-size:12px;font-weight:600;white-space:nowrap}
+.cw-row .btn.sm{flex:none}
+.cw-row .tag{flex:none}
+.cw-tw{font-size:12px}
+.cw-m{font-size:10.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.cw-mark{margin:8px 0 0}
+.cw-her{color:var(--ink)}
+.cw-sec .dc-my{margin-top:8px;gap:8px;flex-wrap:wrap}
+.lvpos{display:inline-block;font-size:10px;font-weight:700;color:var(--mut);background:var(--tint);border-radius:6px;padding:1px 6px;margin-left:4px;cursor:pointer;vertical-align:1px;white-space:nowrap}
+.lvpos:hover,.lvpos:focus{color:var(--ink);outline:none}
+.lvposcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;display:grid;gap:6px;font-size:13.5px}
+.lvposcard .k{display:inline-block;min-width:88px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.lvposcard .trap{border-left:3px solid var(--red);padding-left:8px;margin-left:-11px}
+.lvq{display:grid;gap:8px}
+.lvq button{font-size:18px;padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.lvq button.right{border-color:var(--acc);background:var(--accT)}
+.lvq button.wrong{border-color:var(--red)}
+.lvq button:disabled{cursor:default;opacity:1}
+.lvq-score{text-align:center;font-size:34px;font-weight:700;margin:8px 0}
+.gnl{margin:6px 0 4px}
+.hello-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 html{--zika-css-whole:1}

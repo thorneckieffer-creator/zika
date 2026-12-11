@@ -16,7 +16,7 @@ function wrowTagged(w,showLn){
   const h=`<div class="wrow">
     <div class="tr zh">${dcZh(w.t)}</div>
     <div class="info dcl" onclick="dcOpenWord('${w.id}')" title="open its dictionary entry">
-      <div class="py">${tonePinyin(esc(w.p))}${w.pos?` <span class="tag">${esc(w.pos)}</span>`:''} ${lvChipW(w)}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
+      <div class="py">${tonePinyin(esc(w.p))} ${lvChipW(w)}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
       <div class="mn">${esc(w.m)}${showLn?` <span class="lnchip">${esc(lnLabel(w.l))}${dlgTag(w.id)}</span>`:''}</div>
     </div>
     ${lad?tmDots(w.id):st?`<span class="tag ${kn&&st.k!=='due'?'known':st.k}">${kn&&st.k!=='due'?'known':st.t}</span>`:''}
@@ -324,7 +324,7 @@ function libResultsPaint(){
     html+=`<div class="lesson ${open?'open':''}">
       <div class="head" onclick="openLessons[${ln}]=!openLessons[${ln}];renderLibResults()">
         <span class="car">▶</span>
-        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}</div><div class="sub">${term?libTermDates(ln)+`${nStarted} of ${all.length} started`:`${nTracked} of ${all.length} in deck`}</div></div>
+        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}${bookOf(ln)===3?' '+notionLink(ln):''}</div><div class="sub">${term?libTermDates(ln)+`${nStarted} of ${all.length} started`:`${nTracked} of ${all.length} in deck`}</div></div>
         <div class="acts">
           ${term?`<button class="btn sm ghost" onclick="event.stopPropagation();rhLesson(${ln},0)" title="hear the lesson's words one by one, write them all, then mark them">聽寫 rehearsal</button>
           ${all.some(w=>!tmWordSt(w.id)&&(S.settings.includeNames||!isName(w)))?`<button class="btn sm ghost" onclick="event.stopPropagation();libTryFirst(${ln})" title="write each word not started yet before you see it: written right, it skips its first three writes">Try it first</button>`:''}
@@ -350,11 +350,12 @@ function libDictPaint(q,tok){
   const paint=()=>{
     if(tok!==libPaintTok||!box.isConnected)return;
     DCV.found=dcFind(q,LIB_DICT);
-    box.innerHTML=DCV.found.length?`<div class="card"><div class="lab">From the dictionary</div>
+    box.innerHTML=cwFindHtml(q)+(DCV.found.length?`<div class="card"><div class="lab">From the dictionary</div>
       <div class="wl">${DCV.found.map((x,i)=>`<div class="wrow dc-row" onclick="dcOpen(DCV.found[${i}].t)"><div class="tr zh">${esc(x.t)}</div>
         <div class="info"><div class="py">${tonePinyin(esc(x.p))}</div><div class="mn">${esc(x.m)}</div></div></div>`).join('')}</div>
-      <div class="small muted" style="margin-top:10px">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'';
+      <div class="small muted" style="margin-top:10px">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'');
   };
+  if(!cwReady())cwLoad().then(ok=>{if(ok&&DC.ix)paint();});   /* his class words are searched too (js/classwords.js) */
   if(DC.ix){paint();return;}
   box.innerHTML='<div class="small muted" style="text-align:center;padding:6px 0 14px">Looking in the dictionary…</div>';
   dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted" style="text-align:center;padding:6px 0 14px">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});

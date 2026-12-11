@@ -63,7 +63,7 @@ function renderHome(){
 function homeHello(){
   const ln=shLesson(), date=new Date(tmMs(tmToday())).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   return `<div class="hello"><div><h1>${shGreeting()}</h1><div class="sub">${date}</div></div>
-    <button class="coursechip" onclick="shCourse()" title="change your book and lesson">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}<i>${esc(LESSON_TITLES[ln]||'')}</i>${SVG(ICON.down)}</button></div>`;
+    <div class="hello-r"><button class="coursechip" onclick="shCourse()" title="change your book and lesson">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}<i>${esc(LESSON_TITLES[ln]||'')}</i>${SVG(ICON.down)}</button>${notionLink(ln)}</div></div>`;
 }
 /* 1. what is coming: the next three dated things */
 function homeComing(T,M,today){

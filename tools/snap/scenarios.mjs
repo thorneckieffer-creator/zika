@@ -521,6 +521,14 @@ export const scenarios = [
 
   /* A copy of a real deck, when one is named: ZIKA_DECK=/path/to/zika-progress.json node tools/snap.mjs run --only term-real …
      The file is only read; the scenario shows what that learner's Today, sitting and schedule look like on this release. */
+  /* v75: every tab on a copy of his deck, by day and by night, at phone, the iPad on its side and upright: the before and
+     after pictures of a design pass (ZIKA_DECK=<copy> node tools/snap.mjs run --only tabs-real --out <folder outside the repo>) */
+  ...(process.env.ZIKA_DECK ? [{ name: 'tabs-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
+    local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; d.settings = { ...d.settings, theme: 'light' }; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) },
+    steps: ['day', 'night'].flatMap(t => [
+      ...(t === 'night' ? [{ name: 'to-night', js: `applyTheme('dark')`, noShot: true }] : []),
+      ...[['today', 'home'], ['review', 'rev'], ['drill', 'drill'], ['catch-up', 'catch'], ['grammar', 'gram'], ['brain', 'brain'], ['library', 'lib'], ['my-words', 'my'], ['settings', 'set']]
+        .map(([n, v]) => ({ name: t + '-' + n, js: `shClose(); go('${v}'); window.scrollTo(0, 0)` }))]) }] : []),
   ...(process.env.ZIKA_DECK ? [{ name: 'term-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
     local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
     { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69') || 'null') || { cards: {} }; let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
@@ -532,7 +540,13 @@ export const scenarios = [
     /* v71: the TOCFL map on that deck */
     { name: 'tocfl', js: `brainView = 'tocfl'; lvOpenLv = 0; go('brain'); const L = lvLevels(5), c = lvCoreMeter();
         return { levels: [1, 2, 3, 4, 5].map(l => [l, L[l].n, L[l].w, L[l].r, L[l].m, L[l].a, L[l].g].join('/')), core: [c.n, c.w, c.r, c.m, c.g].join('/'), my: Object.keys(myDeck().w).length, code: SYNC.code }` },
-    { name: 'tocfl-level-1', js: `lvOpenLv = 1; renderBrain()` }, { name: 'tocfl-lessons', js: `[...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` }] }] : []),
+    { name: 'tocfl-level-1', js: `lvOpenLv = 1; renderBrain()` }, { name: 'tocfl-lessons', js: `[...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` },
+    /* v74: his class words installed on that deck: the migration twice, the list loaded and opened, entries opened: My words, the cards and Today's numbers as they were */
+    { name: 'class-words', js: `const my = JSON.stringify(myDeck()), cards = JSON.stringify(S.cards), p0 = tmNow(), left = tmLeft();
+        delete S.settings._v74; bootMigrate(); bootMigrate(); await cwLoad(); go('my'); cwShow(); const r = cwIdx().list.find(x => x.cid), q = cwIdx().list.find(x => !x.cid); dcOpen(byId[r.cid].t); dcOpen(q.t); dcClose(); cwBack(); go('home');
+        const p = tmNow(), d = myDeck(), own = Object.keys(d.w).filter(id => !d.w[id].cls && cwOf(d.w[id].t) && !cwOf(d.w[id].t).cid).map(id => d.w[id].t);
+        return { setDone: !left, myUnchanged: JSON.stringify(myDeck()) === my, cardsUnchanged: JSON.stringify(S.cards) === cards, today: [p0.total, p.total, p0.left, p.left], classWords: cwIdx().list.length, hisOwnThatAreClassWords: own, classIntake: S.settings.classIntake }` },
+    { name: 'from-class', js: `go('my'); cwShow()` }] }] : []),
 
   /* the whole app under random use, with days passing */
   /* v71: the Core 1000's gap words come into My words at the daily number, only once the day's set is done, and never
@@ -545,8 +559,9 @@ export const scenarios = [
           sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
           next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
           course: new Set(WORDS.flatMap(w => [w.t, w.t.split('（')[0]])) };
+        S.settings.classIntake = 0;   /* the class words have their own scenario (class-words) */
         go('home'); const p = tmNow(); C.ok(p.left > 0, 'the day set is empty: nothing to wait for');
-        C.ok(lvCoreIntake() === 0, 'Core 1000 words came in before the day set was done'); go('my');
+        C.ok(lvIntake() === 0, 'Core 1000 words came in before the day set was done'); go('my');
         C.ok(C.core().length === 0, 'Core 1000 words are in My words before the day set was done');
         return [p.day, p.total, p.left, S.settings.coreIntake, tmGet().tocfl, tmGet().tocflReg]`, noShot: true },
     { name: 'the-set-done', js: `const n = C.sit(), p = tmNow(); C.ok(tmLeft() === 0, 'the day set is not done'); window.C.total = p.total; window.C.done = p.done; return [n, p.total, p.done]`, noShot: true },
@@ -556,7 +571,7 @@ export const scenarios = [
         C.ok(ids.every(id => (d.w[id].g || []).includes('tcore')), 'a Core 1000 word is not in its topic');
         const p = tmNow(); C.ok(p.total === C.total && p.left === 0 && p.done === C.done, 'Today set changed: ' + [p.total, p.left, p.done]);
         return ids.map(id => d.w[id].t + ' ' + d.w[id].p + ' · ' + d.w[id].m)` },
-    { name: 'none-twice', js: `C.ok(lvCoreIntake() === 0, 'more came in the same day'); renderMy(); C.ok(C.today().length === 5, 'more came in the same day'); return C.core().length`, noShot: true },
+    { name: 'none-twice', js: `C.ok(lvIntake() === 0, 'more came in the same day'); renderMy(); C.ok(C.today().length === 5, 'more came in the same day'); return C.core().length`, noShot: true },
     { name: 'no-listen-card-today', js: `myStart('tcore'); let n = 0, lis = 0; while (MY.cur && n < 40) { if (MY.cur.endsWith(':lis')) lis++; myReveal(); myGrade(3); n++; }
         C.ok(lis === 0, 'a listening card came the day its word came in'); myStop(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return n`, noShot: true },
     { name: 'next-day-none', js: `myStop(); S.settings.coreIntake = 0; save(); const day = C.next(); C.sit(); go('my'); C.ok(C.today().length === 0, 'words came in with the number at 0'); return [day, C.core().length]`, noShot: true },
@@ -655,6 +670,101 @@ export const scenarios = [
     { name: 'answer-side', js: `snExit(); C.next(); go('rev'); let n = 0, seen = ''; while (TS.on && TS.cur && n < 200) { tmSitReveal(); const c = document.querySelector('#vRev .sn-collo'); if (c) { seen = c.textContent; break; } tmSitKey(3); __tick(8000); n++; }
         C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },
 
+  { name: 'class-words', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-11T09:30:00+08:00'), steps: [
+    { name: 'not-at-start-up', js: `
+        window.C = { ok(c, msg) { if (!c) throw new Error('class-words: ' + msg); return c; },
+          wait: () => new Promise(r => __realSetTimeout(r, 60)),
+          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          cls() { const d = myDeck(); return Object.keys(d.w).filter(id => d.w[id].cls); },
+          urls() { const N = NOTIONLINKS, u = new Set([N.i]); for (const l in N.L) { u.add(N.L[l].p); Object.values(N.L[l].s).forEach(x => u.add(x)); } Object.values(N.g).forEach(x => u.add(x)); return u; },
+          hrefs(sel) { return [...document.querySelectorAll((sel || '') + ' .nlink')].map(a => a.getAttribute('href')); } };
+        C.ok(typeof CLASSWORDS === 'undefined', 'the class words were loaded at start-up');
+        C.ok(![...document.scripts].some(s => /data\\/classwords\\.js/.test(s.src)), 'data/classwords.js is in the page at start-up');
+        C.ok(typeof NOTIONLINKS !== 'undefined' && NOTIONLINKS.i, 'the Notion links are not loaded');
+        C.ok(S.settings._v74 === 1 && S.settings.classIntake === 5, 'the migration did not set the daily number');
+        /* a word of his own that she also used, and one that is only his */
+        myAdd('存錢', 'cún qián', 'save money'); myAdd('高爾夫', 'gāo\\'ěrfū', 'golf'); save();
+        return [shLesson(), Object.keys(myDeck().w).length]`, noShot: true },
+    { name: 'migration-twice', js: `const before = JSON.stringify(S.my), cards = JSON.stringify(S.cards), plan = JSON.stringify(tmNow());
+        delete S.settings._v74; delete S.settings.classIntake; bootMigrate(); bootMigrate();
+        C.ok(S.settings._v74 === 1 && S.settings.classIntake === 5, 'the migration did not run');
+        S.settings.classIntake = 2; bootMigrate(); C.ok(S.settings.classIntake === 2, 'the migration ran a second time'); S.settings.classIntake = 5;
+        C.ok(JSON.stringify(S.my) === before, 'the migration touched My words'); C.ok(JSON.stringify(S.cards) === cards, 'the migration touched a card');
+        C.ok(JSON.stringify(tmNow()) === plan, 'the migration changed the day set'); return [S.settings._v74, S.settings.classIntake]`, noShot: true },
+    { name: 'my-words-card', js: `go('my'); await cwLoad(); await C.wait(); renderMy(); C.ok(cwReady(), 'the class words did not load');
+        const card = document.querySelector('#vMy .cw-card'); C.ok(card, 'no From class card in My words');
+        C.ok(C.cls().length === 0, 'class words came in before the day set was done');
+        const mark = [...document.querySelectorAll('#vMy .my-row')].find(r => r.textContent.includes('存錢')); C.ok(mark && mark.querySelector('.cw-m'), 'his own class word has no class mark');
+        C.ok(!myDeck().w[Object.keys(myDeck().w).find(id => myDeck().w[id].t === '存錢')].cls, 'his own word was made a class word');
+        return card.textContent.replace(/\\s+/g, ' ').trim()` },
+    { name: 'from-class-list', js: `cwShow(); await C.wait(); const v = document.getElementById('vMy'), t = v.textContent;
+        C.ok(/From class/.test(t) && v.querySelector('.lvbar') && v.querySelector('input[aria-label="New class words a day"]'), 'no meter or daily number');
+        C.ok(v.querySelector('.cw-les') && v.querySelector('.cw-day') && v.querySelector('.cw-grp'), 'no lesson, day or group headers');
+        C.ok(v.querySelectorAll('.cw-les').length >= 3 && v.querySelectorAll('.cw-les .chev').length >= 3, 'not every lesson has its header');
+        cwIdx().list.forEach(r => { CW.open[r.l] = true; }); cwListOnly(); const days = [...v.querySelectorAll('.cw-day')].map(d => d.textContent); C.ok(days.length > 3, 'the class days are missing');
+        C.ok(/course · B\\d L\\d/.test(v.textContent), 'a course word is not marked as the course\\'s');
+        C.ok(!/Lesson 0|w\\.l|lesson 3[0-9]/.test(t), 'an internal lesson number is printed');
+        const all = cwIdx().list, course = all.filter(r => r.cid); C.ok(course.every(r => !myDeck().w[r.cid]), 'a course word was copied into My words');
+        return [all.length, course.length, days.slice(0, 4)]` },
+    { name: 'search', js: `CW.q = 'qizhong'; cwListOnly(); const rows = [...document.querySelectorAll('#cwList .cw-row')].map(r => r.querySelector('.tr').textContent);
+        C.ok(rows.includes('期中考'), 'pinyin search without tones did not find 期中考: ' + rows.join(' '));
+        CW.q = '🇹🇼'; CW.q = 'popcorn'; cwListOnly(); C.ok(document.querySelector('#cwList .cw-tw'), 'the Taiwan mark is not shown');
+        CW.q = ''; cwListOnly(); return rows` },
+    { name: 'learn-by-tap', js: `const plan = JSON.stringify(tmNow()), r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.day); cwLearn(r.id); C.id = r.id;
+        const d = myDeck(), w = d.w[r.id]; C.ok(w && w.cls === r.l && w.tap === 1 && w.cd === tmToday() && (w.g || []).includes('tclass'), 'the word did not come into My words as a class word: ' + JSON.stringify(w));
+        C.ok(d.tp.find(x => x.id === 'tclass' && x.n === 'From class'), 'no topic From class');
+        const q = myQueue(); C.ok(q.fresh[0] === r.id + ':rec', 'the class word is not first among the new cards: ' + q.fresh.slice(0, 3));
+        C.ok(!q.fresh.includes(r.id + ':lis') && !q.fresh.includes(r.id + ':prod'), 'a listening or writing card came the day it was learned');
+        C.ok(JSON.stringify(tmNow()) === plan, 'learning a class word changed the day set');
+        C.ok(document.querySelector('#cwList .cw-row .lvst'), 'the learned word shows no state'); return [r.t, r.p, r.m]` },
+    { name: 'learn-a-group', js: `const r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.day && cwIdx().list.filter(y => y.g === x.g && y.day === x.day && !y.cid && !cwMine(y)).length >= 2);
+        const n = cwIdx().list.filter(y => y.l === r.l && y.g === r.g && y.day === r.day && !y.cid && !cwMine(y)).length; const before = C.cls().length;
+        cwLearnGroup(r.l, r.day, r.g); C.ok(C.cls().length === before + n, 'Learn all did not take the group: ' + (C.cls().length - before) + ' of ' + n); return [r.g, n]`, noShot: true },
+    { name: 'write-it-too', js: `const r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.p); cwWrite(r.id); C.ok(myOnLadder(r.id), 'Write it too did not put it on the ladder'); return r.t`, noShot: true },
+    { name: 'daily-number-after-set', js: `const before = C.cls().length, mine = cwIdx().list.filter(r => myDeck().w[r.id]).map(r => r.id);
+        C.ok(lvIntake() === 0 || tmLeft() === 0, 'class words came in before the set was done'); C.sit(); C.ok(tmLeft() === 0, 'the day set is not done');
+        const plan = tmNow(); go('my'); const t = tmToday(), d = myDeck(), took = C.cls().filter(id => d.w[id].cd === t && !d.w[id].tap);
+        C.ok(took.length === 5, 'took ' + took.length + ' class words, not 5');
+        const days = took.map(id => cwIdx().byId[id].day), next = cwWaiting()[0]; C.ok(days.every((x, i) => !i || x <= days[i - 1]) && (!next || next.day <= days[days.length - 1]), 'not the newest class day first: ' + days);
+        C.ok(lvIntake() === 0, 'more came in the same day'); const p = tmNow(); C.ok(p.total === plan.total && p.left === 0, 'Today set changed');
+        const q = myQueue(); C.ok(q.fresh.slice(0, took.length).every(c => c.split(':')[0] in d.w && d.w[c.split(':')[0]].cls), 'class words are not first among the new cards');
+        return took.map(id => d.w[id].t + ' · ' + cwIdx().byId[id].day)` },
+    { name: 'course-word-mark', js: `cwBack(); const r = cwIdx().list.find(x => x.cid && x.m && byId[x.cid] && x.m.toLowerCase() !== byId[x.cid].m.toLowerCase()); dcOpen(byId[r.cid].t); await C.wait();
+        const m = document.querySelector('#dcClass .cw-mark'); C.ok(m && /said in class/.test(m.textContent), 'a course word has no class mark'); C.ok(/her meaning/.test(m.textContent), 'her meaning is not beside the book\\'s');
+        return [byId[r.cid].t, m.textContent.trim()]` },
+    { name: 'class-word-entry', js: `dcClose(); const r = cwIdx().list.find(x => !x.cid && x.s.length && !cwMine(x)); dcOpen(r.t); await C.wait(); const s = document.querySelector('#dcClass .cw-sec');
+        C.ok(s && /From class/.test(s.textContent), 'a class word has no class part'); C.ok(s.querySelector('.us-row'), 'her sentences are missing'); C.ok(/Learn/.test(s.textContent) && /Write it too/.test(s.textContent), 'no Learn or Write it too');
+        C.ok(!document.querySelector('#dcMy button[onclick="dcAdd()"]'), 'the dictionary offers a second way in');
+        const h = C.hrefs('#dcClass'); C.ok(h.length === 1 && h[0] === notionSec(r.l, '新詞') && C.urls().has(h[0]), 'the class word does not link to its 新詞 section: ' + h);
+        return [r.t, h[0]]` },
+    { name: 'library-search', js: `dcClose(); const r = cwIdx().list.find(x => !x.cid && x.t.length >= 3); go('lib'); libSearch = r.t; renderLib(); await dcIndex(); await C.wait(); libDictPaint(r.t, libPaintTok); await C.wait();
+        const t = (document.getElementById('libDict') || {}).textContent || ''; C.ok(/From class/.test(t) && t.includes(r.t), 'the Library search does not find a class word'); libSearch = ''; renderLib(); return r.t` },
+    { name: 'pos-chip', js: `go('lib'); libBook = 3; openLessons[31] = true; renderLib(); await C.wait(); const chip = document.querySelector('#vLib .lvpos'); C.ok(chip, 'no part of speech on a word row');
+        chip.click(); const sh = document.getElementById('shSheet'); C.ok(sh.style.display === 'flex' && sh.querySelector('.lvposcard'), 'the label did not open its card');
+        C.ok(/You know/.test(sh.textContent) && /The rule/.test(sh.textContent) && /It prevents/.test(sh.textContent), 'the card misses a line');
+        C.ok(sh.querySelector('.lvrow'), 'the sheet lists no words'); return chip.textContent` },
+    { name: 'pos-sheet', js: `shClose(); lvCatOpen('pos-V-sep'); await C.wait(); const sh = document.getElementById('shSheet'), t = sh.textContent;
+        C.ok(/Drill this kind/.test(t) && /Which is right/.test(t), 'no Drill this kind or Which is right'); C.ok(sh.querySelectorAll('.btn.big').length === 1, 'more than one filled button');
+        C.ok([...sh.querySelectorAll('.lvrow .lvst')].length > 10, 'the words have no state'); return t.replace(/\\s+/g, ' ').slice(0, 160)` },
+    { name: 'pos-quiz', js: `lvQuiz('pos-V-sep'); let i = 0; while (LVQ.i < LVQ.qs.length && i < 10) { const q = LVQ.qs[LVQ.i]; lvQuizPick(q.sw ? 1 : 0); C.ok(document.querySelector('#shSheet .why.ok'), 'the right one was not marked right'); LVQ.i++; LVQ.pick = -1; lvQuizRender(); i++; }
+        C.ok(LVQ.ok === 5 && /5 \\/ 5/.test(document.getElementById('shSheet').textContent), 'not five of five'); return LVQ.ok` },
+    { name: 'pos-quiz-wrong', js: `lvQuiz('pos-Vp'); const q = LVQ.qs[0]; lvQuizPick(q.sw ? 0 : 1); C.ok(document.querySelector('#shSheet .why.bad') && document.querySelector('#shSheet .lvq .right'), 'a wrong pick is not shown with the right one'); return [q.a, q.b]` },
+    { name: 'pos-sheets-fit', noShot: true, js: `const out = {}; for (const k of ['pos-N', 'pos-Ph', 'pos-V', 'pos-Vs']) { shClose(); lvCatOpen(k); await C.wait(); const l = document.querySelector('#shSheet .lvlist'); out[k] = l.scrollWidth - l.clientWidth; C.ok(out[k] <= 0, k + ' scrolls sideways by ' + out[k] + 'px'); } shClose(); return out` },
+    { name: 'pos-drill', js: `shClose(); lvCatDrill('pos-Vs'); await C.wait(); C.ok(view === 'drill' && drillScope === 'cat', 'Drill this kind did not start recognition on the kind'); return document.querySelector('#vDrill .mtag') ? document.querySelector('#vDrill .mtag').textContent : ''` },
+    { name: 'notion-links', js: `go('home'); const u = C.urls(), N = NOTIONLINKS, l1 = 31, all = [];
+        const home = C.hrefs('#vHome .hello'); C.ok(home.length === 1 && home[0] === notionLesson(shLesson()), 'Today has no link to the lesson page'); if (bookOf(shLesson()) === 3) all.push(...home);
+        go('lib'); libBook = 3; renderLib(); const lib = C.hrefs('#vLib .lesson'); C.ok(lib.includes(N.L[l1].p), 'no lesson page on a Library header'); all.push(...lib);
+        go('gram'); gramLesson = l1; gramOpen = { 0: true }; renderGram(); await C.wait(); const gh = C.hrefs('#vGram .card').filter(h => h !== NOTION.index);   /* the Grasp card's Grammar Index is Books 1 and 2's, as before */ C.ok(gh.includes(N.L[l1].p), 'no lesson page on the Grammar header');
+        const gp = C.hrefs('#vGram .gnl'); C.ok(gp.length === 1 && gp[0] === N.g[GRAMMAR[l1][0].id], 'the grammar point does not link to its heading: ' + gp); all.push(...gh, ...gp);
+        const cw = byId[(LESSON_WORDS[l1] || []).find(w => !isName(w)).id]; dcOpen(cw.t); await C.wait(); const ce = C.hrefs('#dcSheet .dc-senses'); C.ok(ce.includes(notionSec(l1, '生詞')), 'a Book 3 word does not link to its 生詞 section'); all.push(...ce); dcClose();
+        const has = (p, b3) => p.q.some(q => q.l <= wpRange()[1] && p.pts && p.pts[q.a] && GP[p.pts[q.a]] && (!b3 || GP[p.pts[q.a]].l >= 31)); const pr = PAIRS.find(p => has(p, 1)) || PAIRS.find(p => has(p)); C.ok(pr, 'no pair with a grammar point'); wpBegin([pr.k]);
+        const qi = WP.qs.findIndex(it => pr.pts[it.q.a]); C.ok(qi >= 0, 'no question with a grammar point'); const it = WP.qs[qi]; WP.i = qi; WP.state = 'done'; WP.chosen = it.opts.indexOf(it.q.a); wpRender();
+        const wh = C.hrefs('#vDrill .wp-test'); C.ok(wh.length === 1 && wh[0] === notionGram(pr.pts[it.q.a], GP[pr.pts[it.q.a]].l), 'Which pattern? does not link to the point: ' + wh); if (GP[pr.pts[it.q.a]].l >= 31) all.push(...wh); wpStop();
+        const bad = all.filter(h => h && !u.has(h)); C.ok(!bad.length, 'a link not from the file: ' + bad.join(' ') + ' · lib ' + lib.join(' ') + ' · gram ' + gh.join(' ') + ' · entry ' + ce.join(' ')); C.ok(notionGram('g34-1', 34) === N.i, 'Lesson 4 does not fall back to the Book 3 index');
+        return [home[0], lib.length, gp[0], ce]` },
+    { name: 'her-sentence-link', js: `await snLoad(); const f = snIdx().fix.find(x => x.g && snOk(x)); C.ok(f, 'no correction with a grammar point'); const h = snGramLine(f); const m = /href="([^"]+)"/.exec(h);
+        C.ok(m && C.urls().has(m[1]) && m[1] === notionGram(f.g, GP[f.g].l), 'a correction does not link to its grammar heading'); return [f.wrong, m[1]]`, noShot: true },
+  ] },
   { name: 'listening', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
     { name: 'not-at-start-up', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('listening: ' + msg); return c; },

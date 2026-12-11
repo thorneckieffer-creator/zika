@@ -27,13 +27,17 @@ function myDeck(){
 }
 const myIds=()=>Object.keys(myDeck().w);
 const myModes=()=>myDeck().both?['rec','prod']:['rec'];
-/* a Core 1000 word (js/levels.js) has a reading card and a listening card, and no writing card: the TOCFL test has no handwriting */
-const myModesOf=w=>w&&w.core!==undefined?['rec','lis']:myModes();
+/* a Core 1000 word (js/levels.js) or a class word (js/classwords.js) has a reading card and a listening card, and no
+   writing card unless it is put on the ladder: the TOCFL test has no handwriting */
+const myIntook=w=>!!w&&(w.core!==undefined||!!w.cls);
+const myModesOf=w=>myIntook(w)?['rec','lis']:myModes();
 const myWord=cid=>myDeck().w[cid.split(':')[0]];
-function myAdd(t,p,m,g){
+/* id: a word with an id of its own, the same on every device (a class word's, js/classwords.js); otherwise a new one */
+function myAdd(t,p,m,g,fixed){
   t=String(t||'').trim(); if(!t)return null;
   const d=myDeck(); for(const id in d.w)if(d.w[id].t===t)return {id,dup:true};
-  const id=myNewId('u',d.n++); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
+  if(fixed&&d.w[fixed])return {id:fixed,dup:true};
+  const id=fixed||myNewId('u',d.n++); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
   return {id};
 }
 /* ---- topics ---- */
@@ -75,13 +79,13 @@ function myFillMissing(){
   });
 }
 function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of new cards is the deck's, whatever the filter */
-  const d=myDeck(), now=Date.now(), learn=[], rev=[], fresh=[], ahead=[], core=[];
+  const d=myDeck(), now=Date.now(), learn=[], rev=[], fresh=[], ahead=[], core=[], cls=[];
   for(const id in d.w){ if(f&&!myInTopic(d.w[id],f))continue; for(const m of myModesOf(d.w[id])){
     const cid=id+':'+m, c=d.c[cid];
     if(c&&c.t)continue;                              /* a write card on the ladder is the day's set's (js/term.js) */
     if(!c||c.st===undefined){
       /* a Core 1000 word's listening card waits for the day after it came in, so its first hearing is not answered from the reading card just seen */
-      if(d.w[id].core!==undefined){if(m==='lis'&&!(tmToday()>(d.w[id].cd||'')))continue;core.push(cid);}
+      if(myIntook(d.w[id])){if(m==='lis'&&!(tmToday()>(d.w[id].cd||'')))continue;(d.w[id].cls?cls:core).push(cid);}
       else fresh.push(cid);
       continue;
     }
@@ -89,14 +93,15 @@ function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of 
   }}
   const by=(a,b)=>d.c[a].due-d.c[b].due; learn.sort(by); rev.sort(by); ahead.sort(by);
   const left=Math.max(0,(d.perDay??10)-(d.intro[dkey(new Date())]||0));
-  /* the Core 1000's words came in at their own daily number (lvCoreIntake), so their new cards are not held back by this one */
-  return {learn,rev,fresh:core.concat(fresh.slice(0,left)),waiting:core.length+fresh.length,ahead};
+  /* class words and the Core 1000's came in at their own daily numbers (lvIntake), so their new cards are not held
+     back by this one; class words first */
+  return {learn,rev,fresh:cls.concat(core,fresh.slice(0,left)),waiting:cls.length+core.length+fresh.length,ahead};
 }
 function myRate(cid,g){
   const d=myDeck(), now=Date.now(), today=dkey(new Date()); let c=d.c[cid];
   const sched=days=>{c.due=now+fuzz(days)*DAY;c.days=(c.days||0)+1;};
   if(!c||c.st===undefined){
-    if((myWord(cid)||{}).core===undefined)d.intro[today]=(d.intro[today]||0)+1;   /* a Core 1000 card does not use up the deck's own new cards */
+    if(!myIntook(myWord(cid)))d.intro[today]=(d.intro[today]||0)+1;   /* a Core 1000 or class card does not use up the deck's own new cards */
     c=d.c[cid]={st:'learn',S:initS(g),D:initD(g),due:0,last:now,reps:1,lapses:0,days:0};
     if(g===1)c.due=now+MIN; else if(g===2)c.due=now+5*MIN; else if(g===3)c.due=now+10*MIN; else{c.st='rev';sched(nextIntervalDays(c.S));}
   }else if(c.st==='learn'||c.st==='relearn'){
@@ -128,7 +133,8 @@ function mySay(id){const w=myDeck().w[id];if(w)playAudio(w.t,w.p||undefined);}
 function renderMy(){
   const host=document.getElementById('vMy'); if(!host)return;
   if(MY.mode==='study'){myStudyRender();return;}
-  try{lvCoreIntake();}catch(e){}   /* today's Core 1000 words, once the day's set is done (js/levels.js) */
+  if(MY.mode==='class'){cwRender();return;}   /* the list "From class" (js/classwords.js) */
+  try{lvIntake();}catch(e){}   /* today's class words and Core 1000 words, once the day's set is done (js/levels.js) */
   const d=myDeck(), all=myIds();
   if(MY.tp&&!all.some(id=>myInTopic(d.w[id],MY.tp)))MY.tp=null;      /* the last word left that topic */
   const q=myQueue(MY.tp), name=myScopeName(MY.tp), inTopic=MY.tp?all.filter(id=>myInTopic(d.w[id],MY.tp)).length:all.length;
@@ -143,12 +149,12 @@ function renderMy(){
   const head=`<div class="my-head"><div><h1>My words</h1><div class="sub">Your own deck for words outside class. It is scheduled like the course, and kept separate from it.</div></div>
     <button class="btn" onclick="myOpenAdd()">Add words</button></div>`;
   if(!all.length){
-    host.innerHTML=head+`<div class="card my-empty"><div class="big">生詞</div><div style="font-weight:600;font-size:16px">Nothing here yet</div>
+    host.innerHTML=head+cwCard()+`<div class="card my-empty"><div class="big">生詞</div><div style="font-weight:600;font-size:16px">Nothing here yet</div>
       <div class="small muted" style="max-width:380px;margin:6px auto 16px">A word from a menu, a sign, a show or a friend: add it here and it comes back on the same schedule as your class words, without touching the course deck.</div>
       <button class="btn" onclick="myOpenAdd()">Add your first word</button></div>`;
     return;
   }
-  host.innerHTML=head+`<div class="card">
+  host.innerHTML=head+cwCard()+`<div class="card">
       <div class="row spread" style="margin-bottom:12px"><div><div class="lab" style="margin-bottom:2px">Ready now${name?' · '+esc(name):''}</div>
         <div class="small muted">${q.rev.length} due · ${q.learn.length} learning · ${q.fresh.length} new${q.waiting>q.fresh.length?' ('+(q.waiting-q.fresh.length)+' more waiting)':''}</div></div>
         <div style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em">${ready}</div></div>
@@ -183,7 +189,7 @@ function myRows(ids){
   const d=myDeck();
   if(!ids.length)return '<div class="small muted" style="padding:10px 0">No match.</div>';
   return ids.map(id=>{const w=d.w[id];return `<div class="my-row"><div class="tr">${dcZh(w.t)}</div>
-    <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'} ${lvChipW({t:w.t,mine:1})}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
+    <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'} ${lvChipW({t:w.t,mine:1})}${cwMark(w)}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
     ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}${w.core!==undefined&&!myOnLadder(id)?'':`<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button>`}<button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
 }
 /* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins today's set,

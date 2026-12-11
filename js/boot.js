@@ -94,6 +94,13 @@ function bootMigrate(){
     if(S.settings.coreIntake==null)S.settings.coreIntake=5;
     saveLocal();
   }
+  /* v74, once per deck: the class words' daily number is set. The class words themselves are read from
+     data/classwords.js and enter My words one by one, only when learned: nothing in My words and no card is touched. */
+  if(!S.settings._v74){
+    S.settings._v74=1;
+    if(S.settings.classIntake==null)S.settings.classIntake=5;
+    saveLocal();
+  }
   try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
   try{if(lvCoreFresh())saveLocal();}catch(e){}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
   /* ---------- who and where: name, book and lesson ---------- */

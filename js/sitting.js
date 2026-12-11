@@ -173,7 +173,7 @@ function tmSitRender(){
 function tmSitDone(el,p){
   const today=tmToday(), tom=tmTomorrow(), ev=tmNextDated(), weak=tmWeakest(20);
   let old=0; try{old=dueCount();}catch(e){}
-  try{if(lvCoreIntake())myBadge();}catch(e){}   /* the Core 1000's words come in once the day's set is done (js/levels.js); they wait in My words */
+  try{if(lvIntake())myBadge();}catch(e){}   /* class words and the Core 1000's come in once the day's set is done (js/levels.js); they wait in My words */
   const fin=p.total>0;
   const offer=(t,d,js,on)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm${on?'':' ghost'}" onclick="${js}">${on?'Start':'Open'}</button></div>`;
   const evName=ev?(ev.kind==='test'?'Lesson test':ev.kind==='d1'?'聽寫 1':'聽寫 2')+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';

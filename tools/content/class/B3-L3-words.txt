@@ -1,0 +1,90 @@
+出太陽 | chū tàiyáng | the sun comes out | Weather | 12/11 |  |  | ~Ph
+出大太陽 | chū dà tàiyáng | blazing sun | Weather | 12/11 |  | B3 L3 | Ph
+曬乾 | shàigān | dry in the sun | Weather | 12/11 |  |  | ~Ph
+颳風 | guāfēng | be windy (颳; mainland 刮风) | Weather | 12/11 |  | B3 L3 | Ph
+颱風 | táifēng | typhoon (颱; mainland 台风) | Weather | 12/11 | 🇹🇼 | B1 L14 | N
+颱風天 | táifēngtiān | typhoon day | Weather | 12/11 |  |  | ~N
+海島 | hǎidǎo | island | Weather | 12/11 |  |  | ~N
+冷空氣 | lěngkōngqì | cold air | Weather | 12/11 |  |  | ~N
+穩定 | wěndìng | stable | Weather | 12/11 |  | B3 L3 | Vs
+悶 | mēn | muggy | Weather | 12/11 |  | B3 L3 | Vs
+位置 | wèizhì | location | Weather | 12/11 |  |  | ~N
+停班停課 | tíngbān tíngkè | work and school called off | Weather | 12/11 | 🇹🇼 |  | ~Ph
+許多 | xǔduō | many | Weather | 12/11 |  |  | ~Det
+溫度計 | wēndùjì | thermometer | Weather | 12/11 |  |  | ~N
+氣溫 | qìwēn | air temperature | Weather | 12/11 |  | B3 L3 | N
+體感溫度 | tǐgǎn wēndù | feels-like temperature | Weather | 12/11 |  |  | ~N
+實際 | shíjì | actual | Weather | 12/11 |  | B3 L3 | Vs
+濕度 | shīdù | humidity | Weather | 12/11 |  |  | ~N
+潮濕 | cháoshī | damp, humid | Weather | 12/11 |  | B3 L3 | Vs
+零下 | língxià | below zero | Weather | 12/11 |  | B3 L3 | Vs-attr
+雨季 | yǔjì | rainy season | Weather | 12/11 |  | B3 L3 | N
+說變就變 | shuō biàn jiù biàn | change on a whim | Weather | 12/11 |  |  | ~Ph
+春天後母臉 | chūntiān hòumǔ liǎn | spring weather turns like a stepmother's face | Weather | 12/11 | 🇹🇼 |  | ~Ph
+春天孩子臉 | chūntiān háizi liǎn | the same, kinder | Weather | 12/11 |  |  | ~Ph
+早晚 | zǎowǎn | morning and evening | Weather | 12/11 |  |  | ~N
+櫻花 | yīnghuā | cherry blossom | Weather | 12/11 |  | B3 L3 | N
+情緒 | qíngxù | mood, emotions | People and feelings | 12/11 |  |  | ~N
+情緒穩定 | qíngxù wěndìng | even-tempered | People and feelings | 12/11 |  |  | ~Ph
+玻璃心 | bōlíxīn | thin-skinned | People and feelings | 12/11 | 🇹🇼 |  | ~Vs
+緊張 | jǐnzhāng | nervous | People and feelings | 12/11 |  |  | ~Vs
+地震 | dìzhèn | earthquake | People and feelings | 12/11 |  |  | ~N
+名牌 | míngpái | designer brand | People and feelings | 12/11 |  |  | ~N
+有溫度 | yǒu wēndù | heartfelt, moving | People and feelings | 12/11 |  |  | ~Ph
+抽象 | chōuxiàng | abstract | People and feelings | 12/11 |  |  | ~Vs
+感動 | gǎndòng | moved | People and feelings | 12/11 |  | B3 L4 | Vs
+溫暖 | wēnnuǎn | warm (feeling) | People and feelings | 12/11 |  |  | ~Vs
+文字 | wénzì | the written word | People and feelings | 12/11 |  |  | ~N
+語感 | yǔgǎn | a feel for a language | People and feelings | 12/11 |  |  | ~N
+發明 | fāmíng | invent | People and feelings | 12/11 |  |  | ~V
+年齡 | niánlíng | age | People and feelings | 12/11 |  |  | ~N
+年紀 | niánjì | age | People and feelings | 12/11 |  | B2 L15 | N
+實際年齡 | shíjì niánlíng | real age | People and feelings | 12/11 |  |  | ~N
+亞洲人 | Yàzhōurén | Asians | People and feelings | 12/11 |  |  | ~N
+指甲 | zhǐjiǎ | nail (mainland zhǐjia) | People and feelings | 12/11 | 🇹🇼 |  | ~N
+後母 | hòumǔ | (wicked) stepmother | People and feelings | 12/11 |  |  | ~N
+繼母 | jìmǔ | stepmother | People and feelings | 12/11 |  |  | ~N
+化妝師 | huàzhuāngshī | makeup artist | People and feelings | 12/11 |  |  | ~N
+作家 | zuòjiā | writer | People and feelings | 12/11 |  |  | ~N
+小說 | xiǎoshuō | novel | People and feelings | 12/11 |  |  | ~N
+教授 | jiàoshòu | professor | People and feelings | 12/11 |  | B2 L4 | N
+相反 | xiāngfǎn | the opposite | People and feelings | 12/11 |  |  | ~N
+受到 | shòudào | be subject to | 受到…的影響 | 12/11 |  | B3 L3 | Ph
+負面 | fùmiàn | negative | 受到…的影響 | 12/11 |  |  | ~Vs-attr
+全球 | quánqiú | global | 受到…的影響 | 12/11 |  |  | ~N
+上漲 | shàngzhǎng | go up | 受到…的影響 | 12/11 |  |  | ~Vp
+減少 | jiǎnshǎo | decrease | 受到…的影響 | 12/11 |  |  | ~Vp
+關門 | guānmén | close down | 受到…的影響 | 12/11 |  |  | ~Vp-sep
+發薪水 | fā xīnshuǐ | pay wages | 受到…的影響 | 12/11 |  |  | ~Ph
+抗議 | kàngyì | protest | 受到…的影響 | 12/11 |  |  | ~V
+檢舉 | jiǎnjǔ | report (to the authorities) | 受到…的影響 | 12/11 | 🇹🇼 |  | ~V
+住戶 | zhùhù | residents | 受到…的影響 | 12/11 |  |  | ~N
+衛生 | wèishēng | hygiene | 受到…的影響 | 12/11 |  | B2 L12 | N
+做生意 | zuò shēngyì | do business | 受到…的影響 | 12/11 |  |  | ~V-sep
+士林夜市 | Shìlín yèshì | Shilin Night Market | 受到…的影響 | 12/11 |  |  | ~N
+蓋房子 | gài fángzi | build houses | 受到…的影響 | 12/11 |  |  | ~Ph
+教書 | jiāoshū | teach | 受到…的影響 | 12/11 |  | B2 L14 | V-sep
+難怪 | nánguài | no wonder | 難怪, 幸虧, 躲 | 12/11 |  | B3 L3 | Adv
+幸虧 | xìngkuī | luckily (the book's word) | 難怪, 幸虧, 躲 | 12/11 |  | B3 L3 | Adv
+幸好 | xìnghǎo | luckily | 難怪, 幸虧, 躲 | 12/11 |  |  | ~Adv
+還好 | háihǎo | luckily (what people say) | 難怪, 幸虧, 躲 | 12/11 | 🇹🇼 | B2 L6 | Adv
+抱怨 | bàoyuàn | complain | 難怪, 幸虧, 躲 | 12/11 |  | B2 L8 | Vi
+入場費 | rùchǎngfèi | entry fee | 難怪, 幸虧, 躲 | 12/11 |  |  | ~N
+投影 | tóuyǐng | project (a film) | 難怪, 幸虧, 躲 | 12/11 |  |  | ~V
+躲起來 | duǒ qǐlái | hide | 難怪, 幸虧, 躲 | 12/11 |  |  | ~Ph
+躲在 | duǒ zài | hide in | 難怪, 幸虧, 躲 | 12/11 |  |  | ~Ph
+箱子 | xiāngzi | box | 難怪, 幸虧, 躲 | 12/11 |  |  | ~N
+嚴格 | yángé | strict | 難怪, 幸虧, 躲 | 12/11 |  |  | ~Vs
+環境汙染 | huánjìng wūrǎn | pollution | 難怪, 幸虧, 躲 | 12/11 |  |  | ~N
+熱情 | rèqíng | warm, outgoing | 難怪, 幸虧, 躲 | 12/11 |  | B2 L9 | Vs
+火鍋店 | huǒguōdiàn | hotpot restaurant | Hotpot | 12/11 |  |  | ~N
+素菜鍋 | sùcàiguō | vegetable hotpot | Hotpot | 12/11 |  |  | ~N
+大白菜 | dàbáicài | napa cabbage | Hotpot | 12/11 |  | B2 L10 | N
+高麗菜 | gāolícài | cabbage (mainland 卷心菜／包菜) | Hotpot | 12/11 | 🇹🇼 |  | ~N
+韓國泡菜 | Hánguó pàocài | kimchi | Hotpot | 12/11 |  |  | ~N
+變化 | biànhuà | change (N) | 變 | 12/11 |  | B3 L3 | N
+變得 | biànde | become (+ degree) | 變 | 12/11 |  |  | ~Ph
+變捲 | biànjuǎn | go curly | 變 | 12/11 |  |  | ~Ph
+說謊 | shuōhuǎng | lie | 變 | 12/11 |  |  | ~V-sep
+瞳孔 | tóngkǒng | pupil | 變 | 12/11 |  |  | ~N
+整個人 | zhěngge rén | the whole person | 變 | 12/11 |  |  | ~Ph

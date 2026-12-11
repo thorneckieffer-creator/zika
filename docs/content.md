@@ -162,3 +162,24 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 - **`python3 tools/check_listening.py`** checks them and reports counts per lesson and, for a TOCFL set, its words by TBCL level; `--write` installs `data/listening.js` (214 KB, fetched when Listening or TOCFL practice opens).
 - **What only a reader can check:** that it sounds like Taipei, and that a wrong choice cannot be ruled out by spotting a word. The writers' doubts (words written around characters not met yet, a few inferred answers) are in the v73 handoff.
 - **What there is (11 December 2026):** Book 3 Lessons 1–4 (32 items, 96 questions); TOCFL listening 40 items, 104 questions (TBCL L1 79%, L2 11%, L3 5%, L4+ 5%); TOCFL reading 40 items, 99 questions (L1 72%, L2 13%, L3 8%, L4+ 7%).
+
+## His class words (v74)
+
+`tools/content/class/B3-L<n>-words.txt`, written by his consulting session from the running word lists on his Notion lesson pages: `word | pinyin | meaning | group | class day | 🇹🇼 | course lesson | part of speech`. This session fills only the pinyin where it is empty or partial (from the course's readings, two-reading characters by hand; a reading the file gives is never replaced) and the eighth field; lines `# ?` it could not read into the format it puts in by hand where they are clear (group "Not grouped", no day) and leaves the rest for him. `python3 tools/check_classwords.py` checks a syllable a character, the day, that the course lesson is filled exactly for course words, no word twice, the labels; `--write` installs `data/classwords.js`.
+
+On 11 December: Lesson 1 304 words (109 course words), Lesson 2 434 (97), Lesson 3 90 (24): 828, 598 not in the course; 69 of her groups; 165 with one of her sentences. Pinyin filled: 121 (97 empty, 24 partial). Left as `# ?` for him: 科系 (a course word, listed in Lesson 2 already), 不管 and 除了…以外 (grammar), 有位子可以旁聽嗎？ and 那個小時不算 (sentences), 語法練習 (a heading), 貨物售出，概不退換 (a notice). The tool's warnings he may want to look at: 影響, 麻煩, 習慣, 建議 and 換 name a course lesson other than the one the course teaches them in; 新生／舊生 is a course word with no course lesson given.
+
+## Parts of speech (v74)
+
+The book's labels, a chip row of their own ("## N … row: pos" at the end of `tools/content/categories.txt`, each with its card: what:, ex:, rule:, trap:, and for V-sep, Vs and Vp quiz: lines, eight, six and six). Course words carry the book's label; the 74 the book gives none (names and places) are in `tools/content/course-pos.txt`; class words in their eighth field; the Core 1000's gap words in the fourth field of `tools/content/core-glosses.txt`. A label written by this session starts with `~`: not yet checked by a person. The counts of those, for his consulting session to review (`python3 tools/check_categories.py` prints them):
+
+- class words (598, the ones not in the course): N 295 · Ph 141 · V 46 · V-sep 42 · Vs 31 · Adv 9 · Vp 8 · Vs-attr 7 · Vi 5 · Vp-sep 4 · M 4 · Vst 3 · Vpt 1 · Conj 1 · Vs-sep 1 · Det 1
+- Core 1000 gap words (488): N 323 · Vs 37 · V 25 · M 20 · V-sep 19 · Adv 15 · Ph 10 · Vi 8 · Det 5 · Conj 5 · Vst 4 · Vs-attr 4 · Vaux 4 · Ptc 3 · Vp 3 · Prep 2 · Vpt 1
+- course words with none (74): N 74
+
+Result compounds (收到, 弄丟) and longer phrases were labelled Ph, as the book labels its own (收到, 碰到, 換成).
+
+## Links into Notion (v74)
+
+`tools/content/notion-links.txt` (`lesson | kind | keys | title | url`, kind page, section or grammar), written by his consulting session from his pages; `python3 tools/check_notion.py` checks every url is `https://app.notion.com/p/<32 hex>[#<32 hex>]`, matches every Book 3 grammar point to its heading by the longest key in its pattern (else the lesson's 語法 section, else the page) and writes `data/notionlinks.js`. On 11 December: 3 lesson pages, 13 sections, 21 grammar headings; Lesson 1's seven points and Lesson 2's seven each have their own, Lesson 3 two of seven (the rest its 語法 section), Lesson 4 none (the Book 3 index) until its page exists. Four headings match no point of the course (試 + V, 變, 看起來…, 感覺 vs 覺得) and are kept for her sentences.
+

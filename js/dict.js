@@ -146,6 +146,7 @@ function dcSentRow(s,t){
    character of its words): that is studied in the course's own deck. */
 function dcMine(M){
   if(M.my)return `<span class="small muted">In My words</span> ${myState(M.myId)}`;
+  if(cwReady()&&cwOf(M.t)&&!cwOf(M.t).cid)return '';   /* a class word: its own Learn, in the class part (js/classwords.js) */
   if(M.cws.length||(M.single&&dcIdx().byCh.has(M.t)))return '';
   if(!M.dict&&!DC.map)return '';   /* nothing to save with it yet: the button comes with the dictionary */
   return `<button class="btn sm ghost" onclick="dcAdd()">Add to My words</button>`;
@@ -180,9 +181,10 @@ function dcRender(){
   const names=w=>S.settings.includeNames||!isName(w);
   const n=[...t].length, size=n<=1?64:n<=2?50:n<=4?38:n<=7?28:22;
   /* meanings: the course's own first, each with its lesson; then My words; the dictionary's are filled in by dcFill */
-  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos?`<span class="tag">${esc(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span></div>`).join('');
+  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos&&M.cws.length>1?`<span class="tag">${esc(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span>${bookOf(w.l)===3?' '+notionA(notionSec(w.l,'生詞')):''}</div>`).join('');
   if(!M.cws.length&&M.comp&&M.comp.g)senses+=`<div class="dc-sense">${esc(M.comp.g)}</div>`;
   if(M.my&&!M.cws.length&&M.my.m)senses+=`<div class="dc-sense">${esc(M.my.m)}</div>`;
+  if(!M.p&&!M.cws.length){const r=cwReady()&&cwOf(t);if(r&&r.p){M.p=r.p;DCV.p=r.p;}}   /* a class word the dictionary does not have */
   const mine=dcMine(M);
   const head=`<div class="dc-head"><div class="dc-big zh" lang="zh-Hant" style="font-size:${size}px">${M.single?esc(t):dcZh(t)}</div>
       <div class="dc-id"><div class="row" style="gap:9px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div>${dcStanding(M)}</div></div>
@@ -209,7 +211,7 @@ function dcRender(){
   const sentSec=ss.length?`<div class="dc-sec"><div class="dc-lab">Examples · tap to hear</div>${dcFold(ss.map(s=>dcSentRow(s,t)),3)}</div>`:'';
   m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary">
     <div class="sheet-h"><div class="row" style="gap:8px;flex-wrap:nowrap">${DCV.stack.length>1?`<button class="xbtn" onclick="dcBack()" aria-label="back" title="back">‹</button>`:''}<b>Dictionary</b></div><button class="xbtn" onclick="dcClose()" aria-label="close">✕</button></div>
-    ${head}<div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
+    ${head}<div id="dcClass"></div><div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
     ${M.han.length?`<div class="dc-sec">${lookupRow(t)}</div>`:''}
     <div class="small muted dc-credit">Outside the course: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0)</div></div>`;
   m.style.display='flex';
@@ -221,6 +223,7 @@ function dcRender(){
   }
   dcFill();
   snPageFill(M);   /* a course word's page: 搭配, 句子, 比一比 (js/sentences.js) */
+  cwEntryFill(M);   /* said in class: the mark, her meaning, her sentences, Learn (js/classwords.js) */
 }
 /* the dictionary's part of the entry: its readings and meanings, and more words that contain this one. It is filled in when the
    dictionary is in memory; an entry that has nothing else to go on, or no reading, is painted again once it arrives. */

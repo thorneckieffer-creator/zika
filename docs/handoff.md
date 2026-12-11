@@ -1,4 +1,4 @@
-# Handoff — 11 December 2026
+# Handoff — 12 December 2026
 
 Read [master-plan.md](master-plan.md) first, above all its "Change of direction"; this file says where the work stands. Replace it at the end of each session.
 
@@ -6,31 +6,32 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **What is live:** v69, the term system (pushed 10 December).
 
-**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71), `078fd22` (v72) and the v73 commit below. Nothing is pushed until he says so.
+**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71), `078fd22` (v72), `e3f5621` (v73) and the v74 commit below. Nothing is pushed until he says so.
 
-## v73 (Prompt 06): listening, TOCFL practice, his class's sentences
+## v74 (Prompt 08): his class words, parts of speech, links into Notion
 
-What it does is in the feature map ("聽力 Listening", "TOCFL practice", the Sentences bullet "His class (v73)", the Grammar bullet "v73, corrections") and [content.md](content.md) "His class's sentences (v73)" and "Listening and TOCFL practice (v73)"; the reasons in [decisions.md](decisions.md), 11 December 2026.
+What it does is in the feature map ("From class", "Part of speech", "Notion ↗", the My words bullets) and [content.md](content.md) "His class words", "Parts of speech" and "Links into Notion"; the reasons in [decisions.md](decisions.md), 12 December 2026.
 
-- **聽力 Listening** (`js/listen.js`, `ls*`, replacing the old player of the textbook's dialogue lines): per Book 3 lesson six original dialogues and two passages (`data/listening.js`, 214 KB, loaded when the screen opens). Questions first, then the text line by line with pinyin and English, every word a tap from its entry and from My words; three speeds, a line again, "once more without the text"; space and ← on a keyboard. Results in `S.ls`. The old `S.listen` is left as it was.
-- **TOCFL practice** (`tcf*`): listening and reading sets of twenty questions, 24 minutes, a listening item heard once with one more hearing; the end lists what was missed and puts its TBCL words into My words under "from TOCFL practice". 40 listening items (104 questions) and 40 reading (99), TBCL levels 1–3 mostly. Shaped like the test, said so on the screen, with a link to the real mock tests.
-- **His class:** her 137 sentences are in the sentence lab, first in their lesson and grammar point, tagged 老師 or 同學; her 84 corrections are a sixth mode, 改一改 Fix it, and a list "Corrected in class" on the Book 3 pattern cards. The pinyin was filled from the course's readings and checked by hand; no sentence reworded, no classmate named.
-- **The "sounds wrong" button** now records which voice it was for.
+- **From class** (`js/classwords.js`, `cw*`; `data/classwords.js`, 102 KB, loaded on demand): the 828 words of his class word files (B3 L1 304, L2 434, L3 90; 598 not in the course; 69 groups; 165 with one of her sentences), as a list in My words ("Open the list"), lesson by lesson, day by day, newest first. Learn puts a word into My words under the topic "From class" (`tclass`), with a fixed id `uc<lesson>-<hash of its characters>` (never a counter; the `u` keeps it in the writing ladder's "mine"); a tap on Learn has an Undo. A course word is never copied: it is marked "said in class" and stays the term's.
+- **Class words a day** (Settings, default 5, `S.settings.classIntake`): the newest class day's words come first in the day's intake, before the Core 1000, each source with its own number (`lvIntake`, which replaces `lvCoreIntake`).
+- **The first install** is the migration `_v74`: it sets `classIntake` to 5 if unset and writes nothing else. Nothing already in My words is touched; class marks are worked out from the characters, never stored.
+- **Parts of speech**: every word's chip shows its label (the book's; `~` in the files marks Claude's, not yet checked by a person); Categories has a second row, "Part of speech", 20 labels, each with a card (what it is, an example, the rule, the trap), "Drill this kind" and "Which is right? · five", a five-item quiz that stores nothing.
+- **Notion ↗**: Book 3 lesson headers, grammar points, the review card's grammar, "which pattern?" feedback, her sentences and the home lesson chip link into his Notion notes (`data/notionlinks.js`, 6.6 KB, from `tools/content/notion-links.txt`, written by his consulting session). 23 Book 3 grammar points linked; Lesson 4 has no page yet and falls back to the Book 3 index. Shown only where links are on.
 
-**Tested:** `node tools/check.mjs` OK (new checks of `data/listening.js` and the class rows); the new harness scenario `listening` (20 steps) and `sentences` (25) at phone, tablet and upright, nothing threw, no page errors; the full harness against the v72 golden (598 identical, 395 differ: the version, the drill rows, listening and the sentences; nothing threw; page errors only in the two deliberate cut-in-half scenarios). The checker: FAIL on the first pass (the right choice stored first and shown first, so A always scored; "Words you tapped" not redrawn; end now or the clock filling My words with words of items never reached, three without a meaning, and words made of course words such as 沒有; the SC-TOP link unreadable at night; a TOCFL hearing resetting the Listening speed). Fixed: choices shown in a stable order of their own per question (`lsOrder`), the rest as said; `listening` scenario rerun (60 steps, three sizes, no errors), the full harness not rerun after the fixes (they touch `js/listen.js` and the data only). PASS on the second pass.
-**Not tested:** real speech (headless Chrome has no voices: the second voice and the pitch fallback are untested by ear), Safari and his devices, real touch.
-**Smaller, left:** the shuffle is uneven within a lesson (B3 L1: the right choice at B in 11 of 24) and fixed per question, so a retry can be answered from memory; a numeral cut from a word (八 from 八折) is offered for My words in "Words you tapped"; 晚安 is in a TOCFL word list (not a course word).
-**For him:** `~/Desktop/zika-class-to-check.txt`, six of her sentences that look off, none reworded; the v72 lists as before.
+**Tested:** `node tools/check.mjs` OK (new checks of `CLASSWORDS` ids and `NOTIONLINKS` addresses); the new harness scenario `class-words` (20 steps × phone, tablet, upright, nothing threw, no page errors); the full harness against the v73 golden (every state differs: the migration's setting; pages grew by the Part of speech row; no page errors but the two deliberate cut-in-half scenarios; listening identical; core-1000 identical but for chip counts, the new chip); on a copy of his deck (`term-real`): My words and every card unchanged, Today 29 before and after, the class list not loaded at start-up. The checker: FAIL on pass 1 (`sw.js` stale: the class files changed after the stamp); FAIL on pass 2 (Today's course chip pushed to the middle on the iPad by the new link; two Notion links on a Book 3 Grammar header; "Learn all" took the whole group while the search showed one; the N and Ph sheets scrolled sideways at 390; "learning" and "met" mixed; "In My words" twice in an entry; faint ▸). All fixed; a new harness step measures the sheets (0 px sideways at every size). PASS on pass 3.
+**Smaller, left:** with a search typed in From class, the lessons are held open and a tap on a lesson row does nothing; in the part-of-speech sheets at 390 the meaning column shows 8–10 characters beside the label chip; the meter's legend says "seen in class", its count line "seen in class only"; when two lessons share the newest class day, the intake takes the earlier lesson's words first (the data's order). Letter-spaced capitals (design.md rule 4) are in 18 styles from before and two new ones: v75's design pass settles it.
+**Not tested:** Safari and his devices, real touch; the Notion links open his pages (the addresses were checked for form only).
+**For him:** `~/Desktop/zika-class-words-to-check.txt`: six lines whose "course lesson" disagrees with the course (影響, 麻煩, 習慣, 新生／舊生, 建議, 換; the app follows the course, the files are as written); seven lines left as `# ?` (科系, 不管, 除了…以外, 有位子可以旁聽嗎？, 那個小時不算, 語法練習, 貨物售出，概不退換); the labels not yet checked by a person (class words 599, Core 1000 gap words 488, 74 course words the book gives no label); four Notion headings that match no grammar point.
 
 ## The harness
 
-Recorded again from v73 after its commit (`node tools/snap.mjs record`).
+Recorded again from v74 after its commit (`node tools/snap.mjs record`).
 
 ## Next
 
-1. **Prompt 08 (v74)**: his class words into My words, parts of speech, links into Notion. Its tools and content are in the repository's tools already (`tools/check_classwords.py`, `tools/check_notion.py`, the part-of-speech section of `tools/content/categories.txt`, the class word files' pinyin and labels filled, `tools/content/course-pos.txt`); the app's side is staged outside the repository and applied right after this commit.
-2. Then 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
-3. From him: how v69 to v73 feel; the final exam's date (Settings → Term schedule); the marked lists.
+1. **Prompt 07 (v75)**: the design time-lapse and Brain.
+2. Then 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
+3. From him: how v69 to v74 feel; the final exam's date (Settings → Term schedule); the marked lists.
 4. A private preview page of v72 + v73 on a made-up demo deck was published for him on claude.ai (no voice pack, dictionary list or stroke data in it; it cannot sync).
 
 ## Where the parked work stands
@@ -47,6 +48,6 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md) under App
 - **Book 3 Lessons 5 to 12 are not in the app.**
 - **The room-code sync still swaps whole decks.** If a deck is ever imported: sync and close the iPad and iPhone first, import on the Mac, open them one at a time; if asked, **Use theirs**.
 - **His backup file** is `My Drive/字卡 zika sync/zika-progress.json`. To look at a real deck without touching anything, copy it to a scratch folder and run `ZIKA_DECK=<copy> node tools/snap.mjs run --only term-real --out <folder>`.
-- **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin (and, for the word files, the part of speech). It was read for names (none) before it was committed.
+- **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin and, for the word files, the part of speech (an eighth field; `~` = Claude's). A new word file is installed with `python3 tools/check_classwords.py --write`; a new Notion page with `python3 tools/check_notion.py --write` after his session adds it to `tools/content/notion-links.txt`. Ids in that file are never invented or edited.
 - **The Mac is short of memory.** One browser job at a time; a full harness check takes about eight minutes. A headless Chrome left over from a killed run holds memory until it is closed (`pkill -f zika-snap-`).
 - Files outside the repository: `~/Desktop/zika-archive/`, `~/.cache/zika-voice/`, `~/.cache/zika-levels/` (the TBCL and 八千詞 downloads), recordings in `~/.cache/zika-snap/`.

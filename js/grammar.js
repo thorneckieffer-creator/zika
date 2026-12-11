@@ -161,7 +161,7 @@ function gramPaint(){
   <div class="filters" style="margin-bottom:14px">${lessonsOf(gBook).map(ln=>`<button class="${gramLesson===ln?'on':''}" onclick="gramLesson=${ln};gramOpen={};renderGram()">${lnInBook(ln)}</button>`).join('')}</div>
   <div class="card" style="padding:16px 20px">
     <div class="row spread">
-      <div><b>${lnLabel(gramLesson)} · ${LESSON_TITLES[gramLesson]}</b><div class="small muted">${pts.length} grammar points · drills mix all five exercise types</div></div>
+      <div><b>${lnLabel(gramLesson)} · ${LESSON_TITLES[gramLesson]}</b>${bookOf(gramLesson)===3?' '+notionLink(gramLesson):''}<div class="small muted">${pts.length} grammar points · drills mix all five exercise types</div></div>
       <button class="btn" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill this lesson</button>
     </div>
   </div>
@@ -175,7 +175,7 @@ function gramPaint(){
         <button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();startGramQuiz([GRAMMAR[gramLesson][${i}]])">Drill</button>
       </div>
       ${open?`<div class="gex"><div class="ge" style="margin-bottom:8px">${esc(p.e)}</div>
-        ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}${snPatCard(p)}
+        ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}${bookOf(gramLesson)===3?`<div class="gnl">${notionA(notionGram(p.id,gramLesson),'Notion ↗ this point')}</div>`:''}${snPatCard(p)}
         ${p.s.map(s=>`<div class="gsent"><span class="z zh">${esc(s.zh)}</span>${aud(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py?`<div class="py2" style="width:100%">${tonePinyin(esc(s.py))}</div>`:''}</div>`).join('')}
         ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
         ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
@@ -201,7 +201,7 @@ function renderGram(){
   try{
   const el=document.getElementById('vGram'); const head=el.querySelector('.card');
   const n=gramTrackedCount(gramLesson), tot=gramClozableCount(gramLesson);
-  const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:6px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}${notionLink(gramLesson,'Notion page ↗')}</div>`);}
+  const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:6px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}</div>`);}
   el.querySelectorAll('.gpt').forEach((g,i)=>{const p=(GRAMMAR[gramLesson]||[])[i];if(!p)return;const lv=gramGrasp(p.id);const c=S.cards[gramCid(p.id)];const dots=g.querySelector('.gdots');if(dots)dots.insertAdjacentHTML('beforebegin',`<span class="grasp s${lv}" title="${GRASP_T[lv]}${c?(c.susp?' · parked':''):' · no cloze card'}">${c?(c.susp?'parked':GRASP_T[lv]):'no card'}</span>`);
     if(c&&c.susp){const b=g.querySelector('.gh .btn');if(b)b.insertAdjacentHTML('beforebegin',`<button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();delete S.cards['${gramCid(p.id)}'].susp;save();badge();renderGram()">Un-park</button>`);}});
   el.insertAdjacentHTML('beforeend',graspMap());   /* the map of every lesson's grasp comes after this lesson's points and pairs */
@@ -263,7 +263,7 @@ function renderGramCard(){
     ${s.py?`<div class="pyline" style="font-size:19px">${tonePinyin(esc(s.py))}</div>`:''}
     <div class="meaning">${esc(s.en)}</div>
     <div class="gcard-pt"><b>${esc(p.t)}</b>${p.pat?`<div class="patline" style="margin:6px auto 0">${esc(p.pat)}</div>`:''}
-      <div class="row" style="justify-content:center;gap:8px;margin-top:8px">${spkBtnText(s.zh)}${notionLink(gp.l,'Notion ↗')}</div></div>`;
+      <div class="row" style="justify-content:center;gap:8px;margin-top:8px">${spkBtnText(s.zh)}${notionA(notionGram(gp.id,gp.l))}</div></div>`;
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
     <div class="srow"><span class="small muted">${SES.n} done · ${remaining} left</span>${SES.run>=3?`<span class="runchip">${SES.run} in a row</span>`:''}</div>
     <div class="rev-top"><span class="mtag gram">Grammar · 造句</span>
@@ -413,7 +413,7 @@ function wpRender(){
     ${pick?`<div class="qen" style="font-size:15.5px;color:var(--ink)">Which one says: “${esc(q.en)}”${done?' '+aud(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+aud(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
     <div class="opts ${pick?'sm':''}" ${pick?'style="grid-template-columns:1fr"':''}>${it.opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(WP.chosen===i?'wrong':'')):''}" onclick="wpPick(${i})">${done&&pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${esc(q.why)}</div>
-    <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}</div>
+    <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}${p.pts&&p.pts[q.a]&&GP[p.pts[q.a]]?' '+notionA(notionGram(p.pts[q.a],GP[p.pts[q.a]].l)):''}</div>
     <div class="wp-side">${sides.map(s=>`<div class="wp-row${s[0]===q.a?' on':''}"><b class="zh">${wpOpt(s[0])}</b><span class="z zh">${dcZh(s[1])}</span><span class="e">${esc(s[2])}</span></div>`).join('')}</div>`:''}
   </div>
   <div class="qfoot wp-foot" style="margin-top:12px">${done?`<button class="btn" onclick="wpNext()">Next →</button>`:''}<button class="btn ghost sm" onclick="wpHome()">Stop</button></div>`;

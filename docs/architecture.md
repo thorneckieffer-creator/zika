@@ -37,6 +37,7 @@ Because the scope is shared, a function in any file can call a function in any o
 | `tone-analysis.js`, `tone.js` | The tone coach: pitch tracking and tone classification (pure, loaded by the tools as it is), then the coach itself. |
 | `my-words.js` | My words. |
 | `levels.js` | Word levels (`lv*`, v71): the TBCL level of any word (`data/levels.js`), the level chips, where a word stands (not met · met · can read · can write), the Core 1000 and its daily intake into My words, categories (`data/categories.js`) with their sheet and drill scope, the TOCFL dates, and Brain → TOCFL. |
+| `classwords.js` | His class words (`cw*`, v74): loads `data/classwords.js` on demand (`cwLoad`), the list "From class" in My words (`cwRender`), Learn and Write it too, the class part of a dictionary entry (`cwEntryFill`) and the Library's search; the daily intake is `lvIntake` in `levels.js`, shared with the Core 1000. |
 | `sentences.js` | 句子 Sentences (`sn*`, v72): loads `data/sentences.js` on demand (`snLoad`: a script added to the page the first time a screen asks), the five-mode drill (a full-screen drill, `DRILL_SCREENS.sn`), the day's log `S.sn.log[day] = {n, ok}`, the word page in a dictionary entry, the 搭配 line on answer sides, the pattern card on a Book 3 grammar point, Today's offer once the set is done. |
 | `boot.js` | Start-up. |
 

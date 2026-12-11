@@ -203,7 +203,10 @@ function snBoth(){const q=snCur();if(!q)return;snSpeak(q.s.zh,0.85,()=>setTimeou
 const snSrc=s=>s&&s.src?`<span class="sn-src" title="${s.src==='老師'?'said in class by the teacher':'a classmate’s sentence the teacher accepted'}">${s.src}</span>`:'';
 function snSentHtml(s){return `<div class="sn-model"><div class="zh sn-zh">${snSrc(s)}${dcZh(s.zh)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>
   ${S.settings.showPy!==false?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}<div class="small muted">${esc(s.en)}</div></div>`;}
-function snGramLine(s){const p=s.g&&GP[s.g]&&GP[s.g].p;return p?`<div class="small muted sn-g">pattern: <b>${esc(p.t)}</b>${p.pat?' · '+esc(p.pat):''}</div>`:'';}
+function snGramLine(s){
+  const p=s.g&&GP[s.g]&&GP[s.g].p, n=s.src?notionA(p?notionGram(s.g,GP[s.g].l):notionLesson(s.L)):'';   /* hers: its heading in his Notion notes */
+  return p||n?`<div class="small muted sn-g">${p?`pattern: <b>${esc(p.t)}</b>${p.pat?' · '+esc(p.pat):''}`:''}${n?' '+n:''}</div>`:'';
+}
 function snRender(){
   const el=document.getElementById('vDrill'); if(!el)return;
   if(!snReady()){el.innerHTML=`<div class="rev-top"><span class="mtag rec">句子 Sentences</span><span><span class="link" onclick="snExit()">← drills</span></span></div><div class="card"><div class="small muted">Loading the sentences…</div></div>`;return;}

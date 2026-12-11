@@ -28,7 +28,7 @@ export function stampedPage() {
   return readFileSync(join(root, 'index.html'), 'utf8').replace(TAG, (all, a, f, z) => f.startsWith('assets/') ? all : `${a}${f}?v=${v}${z}`);
 }
 export function pageIsStamped() { return stampedPage() === readFileSync(join(root, 'index.html'), 'utf8'); }
-const LATER = ['data/sentences.js', 'data/listening.js'];
+const LATER = ['data/sentences.js', 'data/listening.js', 'data/classwords.js'];
 export function shellFiles() {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   const loaded = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => !f.startsWith('assets/'));

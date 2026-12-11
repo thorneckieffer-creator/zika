@@ -1,0 +1,43 @@
+# Links from the app into Thorne's Notion notes. Written 11 December 2026 by his consulting session, which read the
+# block ids off the pages; the developer session never invents one. A link with #... opens the page at that block.
+# lesson | kind | keys | title | url
+#   kind: page (the lesson page) · section (a part of it) · grammar (one grammar point's own heading)
+#   keys: the words that tie a grammar point or section to things in the app, separated by spaces; - means none
+B3 | page | - | Book 3 index | https://app.notion.com/p/4296bf9d39958101a14ec439a3ffbbc0
+B3 L1 | page | - | B3 L1 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268
+B3 L1 | section | 語法 | 語法 · Grammar | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d39958104a319f38b437e716d
+B3 L1 | section | 課本語法 | 📘 課本語法 · the book's grammar list | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d399581a9be25cc0283cebd65
+B3 L1 | section | 課堂紀錄 | 📅 課堂紀錄 · Class log | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d3995819986cecbbe370ce68f
+B3 L1 | section | 新詞 | 🆕 新詞 · Running word list | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d399581158506d738fb716867
+B3 L1 | section | 生詞 | 生詞 · 課本 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d39958181af57cca9e3cb1b7e
+B3 L1 | grammar | 的話 | 語法 I · ……的話 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42a6bf9d399581ccb861e5fd787d0d34
+B3 L1 | grammar | 不到 將近 | 語法 II · 不到 ／ 將近 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#4296bf9d3995814cab4ed662775bf973
+B3 L1 | grammar | 差一點 | 語法 III · 差一點（就）… | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42a6bf9d399581c29350f5b381f5fc54
+B3 L1 | grammar | 恐怕 怕 | 語法 IV · 恐怕 ／ 怕 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42a6bf9d3995813a82d0cf207e49bb7f
+B3 L1 | grammar | 好不容易 | 語法 V · 好不容易（才）… | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42b6bf9d39958125ab41f3ca4c5b846c
+B3 L1 | grammar | 說 就 | 語法 VI · 說 V 就 V | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42c6bf9d3995816f8983eb4b6f7e7600
+B3 L1 | grammar | 不管 | 語法 VII · 不管…都 | https://app.notion.com/p/4296bf9d39958182a751d76d53888268#42c6bf9d3995810b8059d90714b9c7cf
+B3 L2 | page | - | B3 L2 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437
+B3 L2 | section | 語法 | 語法 · Grammar | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581e69404e4c5739e477d
+B3 L2 | section | 課本語法 | 📘 課本語法 · the book's grammar list | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581e894e0ca1f5e4b2fca
+B3 L2 | section | 課堂紀錄 | 📅 課堂紀錄 · Class log | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581c8abf9feddfa1f64f5
+B3 L2 | section | 新詞 | 🆕 新詞 · Running word list | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d39958104a979e94953f879ec
+B3 L2 | section | 生詞 | 生詞 · 課本 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581ee9862c3451bf1aab0
+B3 L2 | grammar | 一般來說 | 語法 I · 一般來說 (in the book's grammar list) | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581e894e0ca1f5e4b2fca
+B3 L2 | grammar | 弄 | 語法 II · 弄 + result | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4326bf9d39958199b9cbc56e1becfea7
+B3 L2 | grammar | 試 | 試 + one-syllable V | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#42f6bf9d399581408d58cbf9b63869a7
+B3 L2 | grammar | 再說 | 語法 III · 再說 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4326bf9d399581f0bedbe24ad209b90a
+B3 L2 | grammar | 成 | 語法 IV · V + 成 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4336bf9d399581a18c9ee4ad7fd54fbb
+B3 L2 | grammar | 並 | 語法 V · 並 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4336bf9d399581f99ab3f2b8ba9a94dc
+B3 L2 | grammar | 尤其是 尤其 | 語法 VI · 尤其是 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4326bf9d3995813baf84ee571c53d020
+B3 L2 | grammar | 只好 | 語法 VII · 只好 | https://app.notion.com/p/42f6bf9d3995817a8117e014ddd0a437#4326bf9d3995813e81e7d1749c95ac9e
+B3 L3 | page | - | B3 L3 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8
+B3 L3 | section | 語法 | 語法 · Grammar | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d399581598d3be79132ee0db6
+B3 L3 | section | 課堂紀錄 | 📅 課堂紀錄 · Class log | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d399581fbb825fd839be27986
+B3 L3 | section | 新詞 | 🆕 新詞 · Running word list | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d3995812d8356e3b76490266b
+B3 L3 | grammar | 受到 影響 | 受到…的影響 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d39958106b31dd2a7cb7b81e0
+B3 L3 | grammar | 難怪 | 難怪 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d399581a69cf9e2874dd975fc
+B3 L3 | grammar | 幸虧 還好 幸好 | 幸虧 ／ 還好 ／ 幸好 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d39958146b2b8e36982c75652
+B3 L3 | grammar | 變 變得 變化 | 變 ／ 變得 ／ 變化 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d39958133b7f6e9b48879d8c7
+B3 L3 | grammar | 實際 年齡 | 看起來比實際年齡小 ／ 大 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d3995817aa96be8228b2bac3a
+B3 L3 | grammar | 感覺 覺得 | 感覺 vs 覺得 | https://app.notion.com/p/4336bf9d399581fb9a15fea5699d40a8#4336bf9d3995814e91bbf6b16407c459

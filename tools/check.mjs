@@ -119,6 +119,30 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
     (SN.x || []).forEach((x, i) => { if (!Array.isArray(x) || !x[0] || !Array.isArray(x[1]) || !x[1].length || !(x[2] > 0) || (x[3] && !gids.has(x[3]))) fail(`data/sentences.js: correction ${i} is not [said, [her version], lesson, grammar id]`); });
   }
 }
+/* the class words (v74): loaded on demand; ids unique and of the form the app gives them, every course word real,
+   every sentence index inside the list. The Notion links (v74): every url of the form Notion gives, every grammar id real */
+{ const CW = data('CLASSWORDS'), N3 = data('NOTIONLINKS'), ids = new Set((WORDS || []).map(w => w.id)), gids = new Set(Object.values(GRAMMAR || {}).flat().map(g => g.id));
+  if (srcs.includes('data/classwords.js')) fail('index.html: data/classwords.js is loaded on demand (js/classwords.js), never at start-up');
+  if (!srcs.includes('data/notionlinks.js')) fail('index.html: data/notionlinks.js must be loaded (the Notion links)');
+  if (CW) {
+    const seen = new Set(), ns = (CW.s || []).length;
+    if (!(CW.w || []).length) fail('data/classwords.js: no words');
+    (CW.w || []).forEach(r => {
+      if (!Array.isArray(r) || r.length !== 11 || !r[1] || !r[3]) fail(`data/classwords.js: ${JSON.stringify(r).slice(0, 60)} is not [id, word, pinyin, meaning, lesson, day, group, tw, course id, pos, sentences]`);
+      if (seen.has(r[0])) fail(`data/classwords.js: the id ${r[0]} twice`); seen.add(r[0]);
+      if (r[8] ? (r[0] !== r[8] || !ids.has(r[8])) : !/^uc\d+-[0-9a-z]+$/.test(r[0])) fail(`data/classwords.js: ${r[1]} has the id ${r[0]}: a course word keeps its own, a class word is uc<lesson>-<hash> (a My words id: it starts with u)`);
+      if (r[5] && !/^\d{4}-\d\d-\d\d$/.test(r[5])) fail(`data/classwords.js: ${r[1]} has the day ${r[5]}`);
+      (r[10] || []).forEach(i => { if (!(i >= 0 && i < ns)) fail(`data/classwords.js: ${r[1]} points past her sentences`); });
+    });
+  }
+  if (N3) {
+    const U = /^https:\/\/app\.notion\.com\/p\/[0-9a-f]{32}(#[0-9a-f]{32})?$/, urls = [N3.i];
+    for (const l in N3.L || {}) { urls.push(N3.L[l].p, ...Object.values(N3.L[l].s || {})); }
+    for (const g in N3.g || {}) { if (!gids.has(g)) fail(`data/notionlinks.js: a link for ${g}, which is not a grammar point`); urls.push(N3.g[g]); }
+    for (const l in N3.k || {}) N3.k[l].forEach(x => urls.push(x[1]));
+    urls.forEach(u => { if (!U.test(u || '')) fail(`data/notionlinks.js: "${u}" is not a Notion link`); });
+  } else fail('data/notionlinks.js: NOTIONLINKS is missing');
+}
 /* the listening (v73): loaded on demand; every item has lines, questions of four choices with one right, a lesson or a set */
 { const LI = data('LISTENING');
   if (srcs.includes('data/listening.js')) fail('index.html: data/listening.js is loaded on demand (js/listen.js), never at start-up');

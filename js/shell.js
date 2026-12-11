@@ -128,8 +128,20 @@ const NOTION={
 };
 /* app lesson number → Notion lesson page (B1 L1–L9 have no page; the Grammar Index is their record) */
 const NOTION_LESSON={10:'3d36bf9d399581b6b464cdeb1d51efb7',11:'3d36bf9d399581deb910ffd3acfb8a42',12:'3d36bf9d3995815a8dfdec362e430d6e',13:'3d36bf9d3995817fb37fcbf6235dcca7',14:'3d36bf9d399581159e3dde3fd2fecb56',15:'3d36bf9d399581edbeb5d6fa40271af8',16:'3d36bf9d399581a5a577d28e1299beb8',17:'3d36bf9d3995819ca642df9fcfbb22e9',18:'3d36bf9d39958158a7f0f97fdcfbdbc7',19:'3d36bf9d3995810ba90cd7782264a696',20:'3d36bf9d399581d78edfdca54d0a13de',21:'3d36bf9d399581488639c55d7dcff58c',22:'3d36bf9d39958192862fe0b3ce623643'};
-function notionLesson(ln){return NOTION_LESSON[ln]?('https://app.notion.com/p/'+NOTION_LESSON[ln]):NOTION.index;}
-function notionLink(ln,txt){return `<a class="nlink" href="${notionLesson(ln)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${txt||'Notion ↗'}</a>`;}
+/* Book 3's links are data (data/notionlinks.js, NOTIONLINKS: tools/check_notion.py from tools/content/notion-links.txt, block
+   ids read off his pages, never made up): each lesson page, its sections (語法, 課本語法, 課堂紀錄, 新詞, 生詞) and each
+   grammar point's own heading. Whatever has no exact link falls back to its lesson page, then the Book 3 index. A link
+   opens in a new tab; on the iPhone and iPad it is a plain link, so the Notion app takes it if it is there. */
+const notion3=()=>typeof NOTIONLINKS!=='undefined'&&NOTIONLINKS&&NOTIONLINKS.L?NOTIONLINKS:null;
+function notionLesson(ln){
+  const N=notion3();
+  if(N&&bookOf(ln)===3)return (N.L[ln]&&N.L[ln].p)||N.i||NOTION.index;
+  return NOTION_LESSON[ln]?('https://app.notion.com/p/'+NOTION_LESSON[ln]):NOTION.index;
+}
+function notionSec(ln,k){const N=notion3(), r=N&&N.L[ln];return (r&&r.s&&r.s[k])||notionLesson(ln);}
+function notionGram(id,ln){const N=notion3();return (N&&N.g&&N.g[id])||notionLesson(ln);}
+function notionA(url,txt){return url?`<a class="nlink" href="${esc(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${txt||'Notion ↗'}</a>`:'';}
+function notionLink(ln,txt){return notionA(notionLesson(ln),txt);}
 function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function isStandalone(){return !!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
 

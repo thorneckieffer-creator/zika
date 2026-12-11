@@ -62,3 +62,212 @@ words: 餐廳 菜單 點菜 點 好吃 好喝 飯 麵 牛肉麵 小籠包 外帶
 words: 坐 搭 公車 捷運 火車 高鐵 計程車 機車 腳踏車 開車 騎 站 車站 機場 路 地圖 轉 左轉 右轉 直走 下車 上車 換車 票 悠遊卡 公車站 捷運站 紅綠燈 路口 塞車 遠 近 走路 方向 迷路 停車
 
 ## Golf
+
+# ---------- Part of speech (v74) ----------
+# The second row of chips. "row: pos" puts a category there. Its pos: line gathers every word with that label: course
+# words (the book's own label; tools/content/course-pos.txt for the words the book gives none), his class words
+# (tools/content/class/*-words.txt, eighth field) and the Core 1000's gap words (tools/content/core-glosses.txt,
+# fourth field). A label marked ~ in those files is not yet checked by a person; it counts all the same.
+# Its card: what: (what it is, in plain words) · ex: (two words he knows) · rule: (the one rule that follows from it)
+# · trap: (the mistake it prevents). quiz: right | wrong — a "which is right?" item, in words he has met; a label with
+# quiz: lines has the drill (five a round).
+
+## N
+key: pos-N
+row: pos
+pos: N
+what: a thing or a person
+ex: 發票 品質
+rule: counted with a measure word: 一張發票, 兩個人
+trap: ✗ 一發票 · ✗ 很發票
+
+## V
+key: pos-V
+row: pos
+pos: V
+what: an action done to something
+ex: 買 退 換
+rule: its object comes straight after it: 換一件衣服
+trap: ✗ 很買 · an action takes no 很
+
+## Vi
+key: pos-Vi
+row: pos
+pos: Vi
+what: an action with no object
+ex: 哭 跑
+rule: nothing follows it; a person comes in before it, with 為 or 跟: 為他哭
+trap: ✗ 哭他
+
+## V-sep
+key: pos-V-sep
+row: pos
+pos: V-sep
+what: a verb that splits (離合詞): a verb and its own object
+ex: 請假 見面 刷卡
+rule: the amount or 了 goes inside: 請了三天假; a person needs 跟: 跟他見面
+trap: ✗ 請假了三天 · ✗ 見面他
+quiz: 我請了三天假。 | 我請假了三天。
+quiz: 我明天跟朋友見面。 | 我明天見面朋友。
+quiz: 昨天我睡了十個小時的覺。 | 昨天我睡覺了十個小時。
+quiz: 我們聊了一個小時的天。 | 我們聊天了一個小時。
+quiz: 你可以幫我一個忙嗎？ | 你可以幫忙我嗎？
+quiz: 這個月我刷了五次卡。 | 這個月我刷卡了五次。
+quiz: 我們在那裡照了很多相。 | 我們在那裡照相了很多。
+quiz: 今天上了三個小時的課。 | 今天上課了三個小時。
+
+## Vp-sep
+key: pos-Vp-sep
+row: pos
+pos: Vp-sep
+what: a change that happens in an instant, and splits
+ex: 畢業 結婚
+rule: 了 and how long ago go inside or after it, never an object: 他結婚了 · 他畢了業就回國
+trap: ✗ 結婚他 · ✗ 畢業大學 (from a university: 從大學畢業)
+
+## Vs
+key: pos-Vs
+row: pos
+pos: Vs
+what: a describing word
+ex: 貴 暖和 清楚
+rule: takes 很 and 不, never 是: 他很高 · 不貴
+trap: ✗ 他是高
+quiz: 他很高。 | 他是高。
+quiz: 這件衣服不貴。 | 這件衣服沒貴。
+quiz: 今天很暖和。 | 今天是暖和。
+quiz: 老師說得很清楚。 | 老師說得是清楚。
+quiz: 這家店的東西很便宜。 | 這家店的東西是便宜。
+quiz: 晚上的夜市很熱鬧。 | 晚上的夜市是熱鬧。
+
+## Vs-attr
+key: pos-Vs-attr
+row: pos
+pos: Vs-attr
+what: describes only before a noun
+ex: 公共 一般
+rule: it stands straight before the noun: 公共汽車 · 一般的人
+trap: ✗ 很公共 · ✗ 這輛車很公共
+
+## Vs-pred
+key: pos-Vs-pred
+row: pos
+pos: Vs-pred
+what: describes only after, as what is said about something
+ex: 夠
+rule: it comes after: 錢不夠 · 時間夠了
+trap: ✗ 夠的錢
+
+## Vs-sep
+key: pos-Vs-sep
+row: pos
+pos: Vs-sep
+what: a describing word that splits
+ex: 生氣 放心
+rule: the person goes inside, with 的: 生他的氣
+trap: ✗ 生氣他
+
+## Vst
+key: pos-Vst
+row: pos
+pos: Vst
+what: a feeling or a state about something
+ex: 喜歡 怕 羨慕 擔心
+rule: takes an object and 很 both: 很怕蟑螂 · 很擔心他
+trap: ✗ 怕很蟑螂 · 很 goes before the verb, not before the object
+
+## Vp
+key: pos-Vp
+row: pos
+pos: Vp
+what: a change that happens in an instant
+ex: 忘 到 壞 開學
+rule: takes 了, not 很; "not yet" is 沒: 還沒到
+trap: ✗ 還不到 · ✗ 很壞了
+quiz: 公車還沒到。 | 公車還不到。
+quiz: 我的手機壞了。 | 我的手機很壞了。
+quiz: 下星期就開學了。 | 下星期就很開學了。
+quiz: 我忘了帶錢。 | 我很忘帶錢。
+quiz: 電影已經開始了。 | 電影已經很開始了。
+quiz: 他今天又遲到了。 | 他今天又很遲到。
+
+## Vpt
+key: pos-Vpt
+row: pos
+pos: Vpt
+what: a change in an instant, with an object
+ex: 發現 考上
+rule: 了 and then the object: 發現了問題
+trap: ✗ 很發現 · ✗ 不發現了 (not yet: 沒發現)
+
+## Vaux
+key: pos-Vaux
+row: pos
+pos: Vaux
+what: a helper before another verb
+ex: 會 能 可以 應該
+rule: negated with 不, and the main verb follows: 不應該去
+trap: ✗ 會了開車 · ✗ 應該去不
+
+## Adv
+key: pos-Adv
+row: pos
+pos: Adv
+what: goes before the verb, never last
+ex: 幾乎 並 恐怕 難怪 尤其
+rule: before the verb, or at the head of the sentence: 我幾乎每天去 · 恐怕會下雨
+trap: ✗ 我每天去幾乎
+
+## Conj
+key: pos-Conj
+row: pos
+pos: Conj
+what: joins two clauses
+ex: 雖然 不但 再說
+rule: at the head of its clause, often with a partner: 雖然…但是… · 不但…還…
+trap: ✗ 雖然很貴，所以… · 雖然 goes with 但是 or 可是
+
+## Prep
+key: pos-Prep
+row: pos
+pos: Prep
+what: brings in a noun before the verb
+ex: 把 被 跟 對 從
+rule: the preposition and its noun come before the verb: 跟他見面 · 從家裡出發
+trap: ✗ 見面跟他
+
+## M
+key: pos-M
+row: pos
+pos: M
+what: a measure word
+ex: 件 輛 頓 趟
+rule: number, measure word, noun: 一件衣服 · 去一趟
+trap: ✗ 一衣服
+
+## Det
+key: pos-Det
+row: pos
+pos: Det
+what: points or counts
+ex: 這 那 每 各
+rule: before the measure word and the noun: 這件衣服 · 每個人
+trap: ✗ 每個天 · 天 needs no measure word: 每天
+
+## Ptc
+key: pos-Ptc
+row: pos
+pos: Ptc
+what: a particle, with no meaning on its own
+ex: 了 嗎 吧 啊
+rule: at the end of a sentence or after a verb; it adds the tone, not the meaning
+trap: ✗ 你是學生嗎呢 · one question particle at a time
+
+## Ph
+key: pos-Ph
+row: pos
+pos: Ph
+what: a set phrase, learned whole
+ex: 一般來說 沒辦法 嚇一跳
+rule: learned and said as a whole, the way it is given
+trap: ✗ 沒有辦法很 · a set phrase takes nothing inside it
