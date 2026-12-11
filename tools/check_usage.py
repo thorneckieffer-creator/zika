@@ -293,6 +293,7 @@ class Reader:
                     t[1] = 'yì'
             elif t[3] == '不' and nxt and tone(nxt) == 4:
                 t[1] = 'bú'
+        self.toks = toks      # the words as read, for a caller that wants them (check_sentences.py cuts tiles from them)
         # lay the tokens out
         out = []
         for k, t in enumerate(toks):

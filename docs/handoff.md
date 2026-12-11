@@ -6,31 +6,30 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **What is live:** v69, the term system (pushed 10 December).
 
-**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70: every write counts once, the tabs around the term; checker PASS on the third pass) and the v71 commit below. Nothing is pushed until he says so.
+**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71) and the v72 commit below. Nothing is pushed until he says so.
 
-## v71 (Prompt 04): word levels, the Core 1000, categories
+## v72 (Prompt 05): the sentence lab
 
-What it does is in the feature map (Brain → TOCFL, Categories, My words → Core 1000, the chips) and [content.md](content.md) "Word levels and the Core 1000"; the reasons in [decisions.md](decisions.md), 11 December 2026.
+What it does is in the feature map (句子 Sentences, Dictionary → the word page, Grammar → the pattern card, Today's offer) and [content.md](content.md) "Sentences and word pages (v72)"; the reasons in [decisions.md](decisions.md), 11 December 2026.
 
-- **Levels** (`data/levels.js`, from `tools/import_levels.py`): every course word's TBCL 2026 level (and 八千詞 band) as a chip on answer sides, Library rows, the dictionary and My words. Chips are blue, plum, gold or grey, never green. Each word counts once (`lvIdx().list`).
-- **Brain → TOCFL**: the TOCFL dates (term schedule fields `tocfl`, `tocfl2`, `tocflReg`, `tocflReg2`, put in by the `_v71` migration), the Core 1000 meter (1,256 words), levels 1–5, Book 3 lessons by level, kinds of word. TOCFL rows join Today's "Coming up" from 30 days out.
-- **The Core 1000**: TBCL levels 1–3. Its 488 words the course does not teach come into My words (topic "Core 1000") at `coreIntake` a day (5) once the day's set is done, with hand-written meanings (`tools/content/core-glosses.txt`); a reading card that day, a listening card from the next day, no write card, never in Today's numbers.
-- **Categories** (`data/categories.js` from `tools/content/categories.txt`): Kinds of word chips in My words and the Library, a sheet per kind, Drill this category → the 聽寫 rehearsal. Golf is filled from a My words topic called Golf.
-- **Settings**: Core 1000 words a day; TOCFL dates in the term schedule; an About card with the credits.
+- **句子 Sentences** (`js/sentences.js`, `sn*`): one Drill tile in place of Sentence dictation and 造句. Five modes in rounds of ten (排一排 build, 填一填 fill, 聽一聽 hear and write, 說一說 say back, 翻一翻 say it in Chinese), scoped to this week's words, a lesson, or the Core 1000 words in My words. Only 聽一聽 moves the ladder, once a day per word (tmWrite). A day's log in `S.sn.log`.
+- **The content** (`tools/check_sentences.py` → `data/sentences.js`, 571 KB, loaded on demand, not at start-up): 2,395 sentences for Book 3 Lessons 1–4 (three a word, eight a grammar point, 328 other ways) and the Core 1000's gap words; a trap for each of the 31 points; 236 word pages (搭配, 比一比). Eleven new Book 3 pairs in Which pattern? (`data/pairs.js`, 36 pairs).
+- **Elsewhere:** the dictionary's word page; the pattern card on a Book 3 point (the trap, three models, Build 5) from its lesson on; a 搭配 line on answer sides; Today's "10 sentences · today's words" once the set is done.
 
-**Tested:** `node tools/check.mjs` OK (with new checks of both data files); the harness against the v70 golden (28 steps identical, 830 differ: version, chips, migration; nothing threw; page errors only in the two deliberate cut-in-half scenarios); new scenario `core-1000` at phone, tablet and upright; `term-real` on a copy of his backup (untouched; levels and Core meter read sensibly). The checker: FAIL on the first pass (wrong first-gloss meanings, green chips, words counted twice, 以後 twice in a category drill, Golf's text, the listening card answered from the reading card, ✍ on Core rows, letter-spaced capitals, the credit twice), PASS on the second.
-**Not tested:** Safari and his devices; the next day's intake after a real finished set; the TOCFL "registration closes" and test-day lines on Today; the upgrade run of `tools/swtest.mjs --from`.
-**Small things the checker found, for a later release:** a category of one word says "1 words"; the "met" tag on a category sheet picks up a general `.s1` tint and looks like highlighted text; a comment in `css/app.css` still names the old band colours; the My words study card's answer side has no level chip; at phone width the chip in the day's set answer wraps onto its own line; on the phone the More tab shows no My words count (older).
+**Tested:** `node tools/check.mjs` OK (new checks of `data/sentences.js`); the new harness scenario `sentences` (75 steps at phone, tablet and upright, nothing threw, no page errors, after the fixes); the full harness against the v71 golden before the fixes (440 identical, 495 differ: the version, the drill tiles, answer sides' 搭配 line, the new pairs; nothing threw; page errors only in the two deliberate cut-in-half scenarios) and again after them (440 identical, 501 differ, 255 only in the picture; nothing threw; the same two deliberate page errors). The checker: FAIL on the first pass (Check cut off at 390 in 填一填 Hard, tab keys leaving a round, a lesson not reached showing its models, the trap with no red edge, 排一排 marking by position, thin keyboard use, "counted" when nothing moved, Today's offer wrapping, the English twice), PASS on the second.
+**Not tested:** Safari and his devices, real touch, real audio and microphone; the "did not load" message offline with no service worker. Once, twice in a row, the checker saw "A file did not arrive (js/core.js)" on a local server and could not repeat it in 165 reloads: watch for it on a device.
+**For him:** `~/Desktop/zika-sentences-to-check.txt` and `~/Desktop/zika-pairs-to-check.txt`, every sentence and pair numbered to mark. Before this release: 待 is dāi in the word list but dài in the publisher's 注音 and in the new sentences (word data; to settle). "Missed characters ✗" wraps at 390 (older).
 
 ## The harness
 
-The golden is recorded again from v71 after its commit (`node tools/snap.mjs record`); recordings from before cannot be compared with it.
+Recorded from v71; it is recorded again from v72 after its commit (`node tools/snap.mjs record`).
 
 ## Next
 
-1. **Prompt 05 (v72)**: the sentence lab and word pages. Its content is written and checked outside the app (`python3 tools/check_sentences.py`: 2,395 sentences, 236 word pages, 0 problems): `tools/content/sentences/` (Book 3 Lessons 1–4, the Core 1000, the other ways to say a sentence, the traps), `tools/content/wordpages/`, eleven new pairs in `tools/content/pairs.txt` (not yet installed with `--write`). The lists for a native speaker are on his Desktop: `zika-sentences-to-check.txt`, `zika-pairs-to-check.txt`.
-2. Then 06, 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded** (only their cover images are on the Mac). He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
-3. From him: how v69 to v71 feel; the final exam's date (Settings → Term schedule); the marked sentence and pair lists.
+1. **Prompt 06 (v73)**: listening, TOCFL practice, his class's sentences. Built and staged outside the repository, applied right after this commit. Its content is in the repository's tools already: `tools/content/listening/` (Book 3 L1–4: 32 items, 96 questions), `tools/content/tocfl/` (40 listening, 40 reading items), `tools/check_listening.py`; the class files' pinyin filled and written back; `~/Desktop/zika-class-to-check.txt` lists six of her sentences that look off (none reworded).
+2. Then 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
+3. From him: how v69 to v72 feel; the final exam's date (Settings → Term schedule); the marked lists.
+4. A private preview page of v72 + v73 on a made-up demo deck was published for him on claude.ai (no voice pack, dictionary list or stroke data in it; it cannot sync).
 
 ## Where the parked work stands
 
@@ -46,6 +45,6 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md) under App
 - **Book 3 Lessons 5 to 12 are not in the app.**
 - **The room-code sync still swaps whole decks.** If a deck is ever imported: sync and close the iPad and iPhone first, import on the Mac, open them one at a time; if asked, **Use theirs**.
 - **His backup file** is `My Drive/字卡 zika sync/zika-progress.json`. To look at a real deck without touching anything, copy it to a scratch folder and run `ZIKA_DECK=<copy> node tools/snap.mjs run --only term-real --out <folder>`.
-- **`tools/content/class/`** is untracked: material for Prompt 06; read it before anything of it is committed (it may hold classmates' names).
+- **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin. It was read for names (none) before it was committed.
 - **The Mac is short of memory.** One browser job at a time; a full harness check takes about eight minutes.
 - Files outside the repository: `~/Desktop/zika-archive/`, `~/.cache/zika-voice/`, `~/.cache/zika-levels/` (the TBCL and 八千詞 downloads), recordings in `~/.cache/zika-snap/`.

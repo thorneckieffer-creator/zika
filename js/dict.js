@@ -209,7 +209,7 @@ function dcRender(){
   const sentSec=ss.length?`<div class="dc-sec"><div class="dc-lab">Examples · tap to hear</div>${dcFold(ss.map(s=>dcSentRow(s,t)),3)}</div>`:'';
   m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary">
     <div class="sheet-h"><div class="row" style="gap:8px;flex-wrap:nowrap">${DCV.stack.length>1?`<button class="xbtn" onclick="dcBack()" aria-label="back" title="back">‹</button>`:''}<b>Dictionary</b></div><button class="xbtn" onclick="dcClose()" aria-label="close">✕</button></div>
-    ${head}${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
+    ${head}<div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
     ${M.han.length?`<div class="dc-sec">${lookupRow(t)}</div>`:''}
     <div class="small muted dc-credit">Outside the course: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0)</div></div>`;
   m.style.display='flex';
@@ -220,6 +220,7 @@ function dcRender(){
       el.textContent=' · '+x.strokes.length+' stroke'+(x.strokes.length===1?'':'s')+(x.radStrokes&&x.radStrokes.length?' · radical in green':'');});
   }
   dcFill();
+  snPageFill(M);   /* a course word's page: 搭配, 句子, 比一比 (js/sentences.js) */
 }
 /* the dictionary's part of the entry: its readings and meanings, and more words that contain this one. It is filled in when the
    dictionary is in memory; an entry that has nothing else to go on, or no reading, is painted again once it arrives. */

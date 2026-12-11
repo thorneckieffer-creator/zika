@@ -93,6 +93,7 @@ Pairs of patterns that both look as if they fit, each with the one-line test tha
 - **A pair's key never changes** once it has shipped: the tally is kept under it.
 - **Pick-type sentences** (`pick:`) ask for the whole sentence instead of a word, for word order: where 了 goes, and time-when against duration.
 - Wording follows the course: Taiwan usage, plain English, no linguistics terms beyond the course's own (Vs).
+- **Book 3 Lessons 1–4 (v72):** eleven pairs written from those lessons (的時候／的話, 不管／雖然, 差一點／好不容易, V成／V到, 一般／一般來說, 原來／難怪, 幾乎／差一點, 再…也／不管…都, 說／談, 而是／而且, 從來／一直), under a note in the file that they are not yet read by Thorne or his teacher; the list for that reading is `~/Desktop/zika-pairs-to-check.txt`.
 
 
 ## Word levels and the Core 1000 (v71)
@@ -133,3 +134,15 @@ Kinds of word (function words, measure words, time words, eating out …) across
 - **`python3 tools/check_categories.py`** reports what each category holds and every listed word neither the course nor the Core 1000 has (it stays, for My words to fill); **`--write`** installs it as `CATEGORIES` in `data/categories.js`. It needs `data/levels.js` first.
 - **A category's key never changes** once it has shipped: it is written from the name, so to rename one, give it its old key on a `key:` line.
 - **Golf** is empty on purpose: Thorne fills it from My words, by putting words under a My words topic called Golf (any category shows the My words under a topic of its own name).
+
+## Sentences and word pages (v72)
+
+Original sentences around every word and grammar point, for 句子 Sentences (five drills), the dictionary's word pages and the pattern cards in Grammar. Written at build time from each lesson's vocabulary; nothing is generated in the app.
+
+- **The sources** are `tools/content/sentences/` and `tools/content/wordpages/`; each folder's `00-format.txt` describes its lines. A sentence: `Chinese | pinyin | English | target | grammar id | other way`. A file is a lesson (`# lesson: B3 L1`) or the Core 1000 (`# core`). The trap of each grammar point is one line of `sentences/traps.txt`. A word page: `## 清楚` (or `## 分 | w1246`, `## 當 | dàng` where two words are written alike; a lesson's file means that lesson's word), then `搭配:` chunks and `比一比: other word | the test`.
+- **`python3 tools/check_sentences.py`** checks everything and reports the counts; `--fill FILE` writes the course's pinyin into empty pinyin columns; `--list` prints every sentence numbered (with its other way) for a native speaker; `--write` installs `data/sentences.js`.
+- **What the tool enforces:** only characters met by the sentence's lesson (numerals exempt; a Core 1000 sentence: the course's characters and its own word's); the target really in it (a separable verb may be split; a grammar sentence's target is its pattern, pieces in order); the pinyin equals the course's reading, and no character without one (force a reading in place: 得(děi)); no wording `check_register.py` flags; no sentence twice; English present; three sentences a word, one short (6–10 characters), one middle (10–16), one long (16–24, two clauses); eight a grammar point; a trap for every grammar point of a covered lesson; 搭配 chunks that hold the word and use taught characters.
+- **What only a reader can check:** that a person in Taipei would say it. `~/Desktop/zika-sentences-to-check.txt` lists all of them; a sentence he marks is removed, not argued with. The writers' own doubts were noted when they were written (already-formal words such as 已, 所, 房屋; 早點 as breakfast; 地鐵 left out because the register check flags it).
+- **What there is (11 December 2026):** 2,395 sentences: Book 3 Lessons 1–4 (934, with 260 for its 31 grammar points and 328 other ways), the Core 1000's 488 gap words (1,461), 236 word pages.
+- **The file is loaded on demand** (`snLoad`, js/sentences.js): 571 KB, 208 KB compressed, parsed in about 5 ms, fetched the first time a screen needs it and kept by the service worker with the release (`tools/stamp.mjs` lists it among the shell files).
+- **Next lessons:** Lesson 5 on, written the same way once its words are imported.

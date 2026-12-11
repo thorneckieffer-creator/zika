@@ -1,0 +1,37 @@
+# The trap of each Book 3 grammar point: one line, the mistake a learner really makes with it. Shown on the point's
+# pattern card in Grammar, under the pattern. Checked by tools/check_sentences.py (every point of a covered lesson has
+# one; its Chinese uses only characters met by that lesson).
+#
+#     grammar id | the trap
+
+g31-1 | 的話 closes the "if" clause, it does not open it: 你想去的話, not 的話你想去.
+g31-2 | 不到 goes before the amount: 不到一千塊 is "under a thousand"; 一千塊不到 is not said.
+g31-3 | 差一點 is for what did NOT happen: 我差一點遲到 means I was on time.
+g31-4 | 恐怕 is a guess about something unwelcome, not fear of a thing: for "I'm scared of dogs" use 怕.
+g31-5 | 好不容易 means it DID happen, after a struggle, and usually takes 才: 好不容易才找到.
+g31-6 | The same verb goes in both slots: 說走就走, never 說走就去.
+g31-7 | 不管 needs an open question (多不多, 什麼, 誰) and 都 after it: not 不管很忙.
+g32-1 | 一般來說 opens the whole sentence, with a comma; inside a sentence say 一般: 我一般七點起床.
+g32-2 | 弄 almost always needs its result: 弄丟, 弄壞, 弄錯; 我弄了手機 on its own says nothing.
+g32-3 | 再說 adds a second reason to the first; it does not mean "say it again" here.
+g32-4 | 成 is what the thing turns into; for where it goes use 到: 翻譯成英文 but 搬到樓上.
+g32-5 | 並 only strengthens a negative and corrects a guess: 並不 or 並沒有, never 並好.
+g32-6 | 尤其是 comes in the second half, after the general statement; it cannot open the sentence alone.
+g32-7 | 只好 means there was no other choice; for a free choice use 可以 or 就.
+g33-1 | The source sits between 受到 and 的影響: 受到他的影響, not 受到影響他.
+g33-2 | 幸虧 is for luck that kept something bad from happening, and 要不然 often follows; it is not plain "happily".
+g33-3 | 算是 judges against similar things ("counts as"): 算是暖和的; it is not 是 with 算 added for show.
+g33-4 | This 是 is unstressed and gives the point away before 可是 or 不過; without the "but" it sounds unfinished.
+g33-5 | 難怪 opens what is now explained, not the fact you just found out: 原來下雨了，難怪這麼涼.
+g33-6 | 死了 goes after a state, mostly to complain: 累死了, 熱死了; it is not said of good things to strangers.
+g33-7 | 幾乎 goes before the verb or 都, not after it: 幾乎都去了.
+g33-8 | This 多少 is not "how many": 多少會買一點 is "will buy at least a little".
+g33-9 | 再 here is "however much", not "again", and the result takes 也: 再忙也要去.
+g34-1 | Both halves share one subject, and the second goes further: 不但便宜，還很好吃.
+g34-2 | 說 reports what was said; 談 is talking a topic over with someone: 跟老師談一談, not 跟老師說一說 for a discussion.
+g34-3 | 而是 only follows 不是: first what it is not, then what it is.
+g34-4 | 從來沒 takes 過 for "never so far": 從來沒去過; 從來不 is for habit: 從來不喝酒.
+g34-5 | 上 has many uses and each one goes with its own object: 上課, 上班, 上車, 上網; learn the pair, not the verb alone.
+g34-6 | 非 and 不可 come together: 非去不可; drop 不可 and the sentence turns into its opposite.
+g34-7 | It is 對…來說, with the person in the middle: 對我來說; 對我說 means "said to me".
+g34-8 | 講究 takes its object with 對 before it: 對吃很講究, not 講究吃很.

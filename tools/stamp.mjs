@@ -28,10 +28,12 @@ export function stampedPage() {
   return readFileSync(join(root, 'index.html'), 'utf8').replace(TAG, (all, a, f, z) => f.startsWith('assets/') ? all : `${a}${f}?v=${v}${z}`);
 }
 export function pageIsStamped() { return stampedPage() === readFileSync(join(root, 'index.html'), 'utf8'); }
+const LATER = ['data/sentences.js'];
 export function shellFiles() {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   const loaded = [...html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => !f.startsWith('assets/'));
-  return ['index.html', 'manifest.webmanifest', 'voice.html', ...loaded];
+  /* data fetched on demand, after start-up (js/sentences.js: snLoad), is part of the release all the same */
+  return ['index.html', 'manifest.webmanifest', 'voice.html', ...loaded, ...LATER];
 }
 export function stampBlock() {
   const files = shellFiles().map(f => [f, sha(readFileSync(join(root, f)))]);

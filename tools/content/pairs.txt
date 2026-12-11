@@ -420,3 +420,152 @@ side: 或是 | 茶或是咖啡都可以。 | Tea or coffee, either is fine. A st
 你可以坐公車___坐捷運去學校。 | 或是 | You can take the bus or the MRT to school. | Statement → 或是.
 你是美國人___日本人？ | 還是 | Are you American or Japanese? | A question → 還是.
 今天___明天，我都有空。 | 或是 | Today or tomorrow, I'm free on both. | A statement → 或是.
+
+# Book 3 Lessons 1 to 4 (v72). Written from the vocabulary and grammar of those lessons, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md).
+== dehua | 的時候／的話 | 1.7 → 3.1
+choices: 的時候 / 的話
+test: It will happen and you are saying when → 的時候. It might not happen at all → 的話 (= if).
+points: 的時候=g7-6 的話=g31-1
+side: 的時候 | 你到台北的時候，打電話給我。 | When you get to Taipei, call me: you are coming, the only question is when.
+side: 的話 | 你到台北的話，打電話給我。 | If you come to Taipei, call me: you may not come at all.
+明天下雨___，我們就不去夜市了。 | 的話 | If it rains tomorrow, we won't go to the night market. | It may not rain at all → 的話.
+我小___很怕一個人在家。 | 的時候 | When I was little I was scared of being home alone. | A time that really was → 的時候.
+你不喜歡這個工作___，可以換一個。 | 的話 | If you don't like this job, you can find another. | Maybe you do, maybe you don't → 的話.
+上課___不要一直看手機。 | 的時候 | Don't keep looking at your phone during class. | Class will happen; this is during it → 的時候.
+房租太貴___，我們就找別的地方。 | 的話 | If the rent is too high, we'll look somewhere else. | It might not be → 的話.
+昨天我回家___，室友已經睡了。 | 的時候 | When I got home yesterday, my roommate was already asleep. | It happened; this says when → 的時候.
+
+== buguan | 不管／雖然 | 3.1 → 3.1
+choices: 不管 / 雖然
+test: An open condition, a question form (A不A, 誰, 什麼, 多) with 都 → 不管. One known fact you grant, then 但是 or 還是 → 雖然.
+points: 不管=g31-7
+side: 不管 | 不管貴不貴，我都要買。 | Whether it's expensive or not, I'm buying it: any price at all.
+side: 雖然 | 雖然很貴，但是我還是要買。 | It's expensive, but I'm buying it anyway: one fact, granted.
+___下不下雨，我們都要去。 | 不管 | Rain or shine, we're going. | A不A, any outcome, with 都 → 不管.
+___他很用功，但是成績不太好。 | 雖然 | He works hard, but his grades aren't great. | One known fact, then 但是 → 雖然.
+___你說什麼，他都不聽。 | 不管 | Whatever you say, he won't listen. | 什麼 with 都 → 不管.
+___房子有點小，可是離捷運很近。 | 雖然 | The apartment is a bit small, but it's close to the MRT. | A fact you grant, then 可是 → 雖然.
+___誰遲到，老師都會生氣。 | 不管 | Whoever is late, the teacher gets angry. | 誰 with 都 → 不管.
+___口試很難，我還是考過了。 | 雖然 | The oral test was hard, but I still passed. | One fact that was so → 雖然.
+
+== chayidian | 差一點／好不容易 | 3.1 → 3.1
+choices: 差一點 / 好不容易
+test: It nearly happened but did not → 差一點. It did happen, but only after a struggle or a long wait (often with 才) → 好不容易.
+points: 差一點=g31-3 好不容易=g31-5
+side: 差一點 | 我差一點就沒趕上捷運。 | I almost missed the MRT: missing it nearly happened, but didn't.
+side: 好不容易 | 我好不容易才趕上捷運。 | I only just made the MRT: I caught it, after a rush.
+我昨天熬夜，今天早上___遲到。 | 差一點 | I stayed up last night and was nearly late this morning. | Nearly happened, didn't → 差一點.
+找了兩個月，我___才找到理想的房子。 | 好不容易 | After two months of looking, I finally found the right place. | It happened after a struggle, with 才 → 好不容易.
+我___把手機忘在捷運上。 | 差一點 | I almost left my phone on the MRT. | Nearly happened, didn't → 差一點.
+他考了三次，___才考上台大。 | 好不容易 | He took the exam three times before he finally got into NTU. | Got there after a struggle → 好不容易.
+我___就忘了今天有口試。 | 差一點 | I very nearly forgot there's an oral test today. | Nearly happened, didn't → 差一點.
+等了半個小時，___才等到公車。 | 好不容易 | After half an hour the bus finally came. | Happened after a long wait → 好不容易.
+
+== chengdao | V成／V到 | 2.6 → 3.2
+choices: 成 / 到
+test: 成 = what the thing turns into (it is now something else); 到 = where it ends up (the same thing, somewhere else).
+points: 到=n21-1 成=g32-4
+side: 成 | 我把這段話翻譯成英文。 | I translated this passage into English: it became English.
+side: 到 | 我把這些書搬到樓上。 | I moved these books upstairs: same books, new place.
+我想把預付卡換___月租型。 | 成 | I'd like to switch from a prepaid card to a monthly plan. | One plan becomes another → 換成.
+請你把這張桌子搬___客廳。 | 到 | Please move this table to the living room. | The table goes somewhere → 搬到.
+我剛剛把「十四」聽___「四十」了。 | 成 | I just misheard fourteen as forty. | What I heard turned into something else → 聽成.
+你可以把車開___捷運站嗎？ | 到 | Can you drive the car to the MRT station? | Moving to a place → 開到.
+我們把這個蛋糕分___八塊吧。 | 成 | Let's cut this cake into eight pieces. | One cake becomes eight pieces → 分成.
+你可以把這句話寫___英文嗎？ | 成 | Could you write this sentence in English? | The sentence comes out as English → 寫成.
+他一直把我當___日本人。 | 成 | He keeps taking me for Japanese. | Seeing me as something I'm not → 當成.
+我們從台北騎機車騎___台中。 | 到 | We rode a scooter from Taipei all the way to Taichung. | 從…V到… — the end point → 到.
+店員把七折算___三折了。 | 成 | The clerk worked out 30% off as 70% off. | One discount taken for another → 算成.
+我把行李拿___樓下了。 | 到 | I've taken the luggage downstairs. | Same luggage, new place → 拿到.
+
+== yiban | 一般／一般來說 | 3.2 → 3.2
+choices: 一般 / 一般來說
+test: 一般來說 opens the sentence, with a comma, and covers the whole statement; 一般 sits after the subject, before the verb, or before a noun (一般人, 一般的).
+points: 一般來說=g32-1
+side: 一般來說 | 一般來說，台灣人吃晚飯吃得比較早。 | Generally speaking, people in Taiwan eat dinner early.
+side: 一般 | 我一般七點吃晚飯。 | I usually eat dinner at seven.
+___，夜市的東西比百貨公司便宜。 | 一般來說 | Generally speaking, things at night markets are cheaper than in department stores. | At the head of the sentence, with a comma → 一般來說.
+我___搭捷運去公司。 | 一般 | I usually take the MRT to work. | After the subject, before the verb → 一般.
+這不是___的外套，是羊毛的。 | 一般 | This isn't an ordinary coat; it's wool. | Before a noun, "ordinary" → 一般的.
+___，台灣的冬天不會下雪。 | 一般來說 | Generally speaking, it doesn't snow in Taiwan in winter. | Opens the sentence → 一般來說.
+週末我___在家做飯。 | 一般 | At weekends I usually cook at home. | Before the verb → 一般.
+___，大學生都睡得很晚。 | 一般來說 | Generally speaking, university students go to bed very late. | The whole statement, sentence-first → 一般來說.
+
+== nanguai | 原來／難怪 | 3.1 → 3.3
+choices: 原來 / 難怪
+test: 原來 opens the fact you have just found out; 難怪 opens the thing that fact now explains.
+points: 難怪=g33-5
+side: 原來 | 原來你是台南人。 | So you're from Tainan: the news itself.
+side: 難怪 | 難怪你台語說得這麼好。 | No wonder your Taiwanese is so good: what the news explains.
+___冷氣壞了，難怪房間這麼熱。 | 原來 | So the AC is broken; no wonder the room is so hot. | The fact just found out → 原來.
+外面在下雨，___今天這麼涼快。 | 難怪 | It's raining outside; no wonder it's so cool today. | What the rain explains → 難怪.
+我找了半天，___手機在包包裡。 | 原來 | I looked everywhere, and it turns out my phone was in my bag. | The truth just found out, nothing explained → 原來.
+你昨天熬夜了？___你上課一直想睡覺。 | 難怪 | You stayed up last night? No wonder you kept nodding off in class. | What the late night explains → 難怪.
+___這家店今天打折，難怪人這麼多。 | 原來 | So this place has a sale today; no wonder it's packed. | The discovery comes first → 原來.
+他在日本住過五年，___日文說得這麼好。 | 難怪 | He lived in Japan for five years; no wonder his Japanese is so good. | What the five years explain → 難怪.
+
+== jihu | 幾乎／差一點 | 3.1 → 3.3
+choices: 幾乎 / 差一點
+test: Close to all, every or completely → 幾乎. Something that nearly happened and then did not → 差一點.
+points: 幾乎=g33-7 差一點=g31-3
+side: 幾乎 | 這個月幾乎天天下雨。 | It rained nearly every day this month: close to every day.
+side: 差一點 | 我今天差一點遲到。 | I was nearly late today: it almost happened, but didn't.
+我們班的同學___都會騎機車。 | 幾乎 | Almost everyone in our class can ride a scooter. | Close to all → 幾乎.
+我___忘了今天要交報告，幸虧室友跟我說。 | 差一點 | I nearly forgot the report was due today; luckily my roommate told me. | It nearly happened and didn't → 差一點.
+這家店的東西我___都吃過了。 | 幾乎 | I've tried nearly everything at this place. | Close to everything → 幾乎.
+下車的時候，我___把手機忘在計程車上。 | 差一點 | Getting out, I nearly left my phone in the taxi. | It nearly happened → 差一點.
+他忙得___沒時間吃飯。 | 幾乎 | He's so busy he hardly has time to eat. | Close to none at all → 幾乎.
+我___就趕不上最後一班高鐵了。 | 差一點 | I very nearly missed the last high-speed train. | 差一點就…了: nearly happened → 差一點.
+
+== zaiye | 再…也／不管…都 | 3.1 → 3.3
+choices: 再 / 不管
+test: 再 takes a plain adjective (再忙…也); 不管 takes a question form (不管多忙、不管誰、不管去不去…都).
+points: 再=g33-9 不管=g31-7
+side: 再 | 我再忙也會回家吃飯。 | However busy I am, I'll come home for dinner: 再 + plain 忙.
+side: 不管 | 不管多忙，我都會回家吃飯。 | However busy I am, I'll come home for dinner: 不管 + 多忙.
+外面___冷，我也要去跑步。 | 再 | However cold it is outside, I'm still going running. | A plain adjective, 冷 → 再.
+___天氣多熱，他都不開冷氣。 | 不管 | No matter how hot it is, he never turns on the AC. | 多熱 is a question form → 不管.
+___你去不去，我都要去。 | 不管 | Whether or not you go, I'm going. | 去不去 is a question form → 不管.
+這件衣服___便宜，我也不會買。 | 再 | However cheap this shirt is, I won't buy it. | A plain adjective, 便宜 → 再.
+___誰打電話來，都說我不在。 | 不管 | Whoever calls, say I'm not in. | 誰 is a question word → 不管.
+我___累，也會先把功課寫完。 | 再 | However tired I am, I finish my homework first. | A plain adjective, 累 → 再.
+
+== shuotan | 說／談 | 1.5 → 3.4
+choices: 說 / 談
+test: Words or news passed one way → 說. Two people going over a topic together (跟 + person + 談) → 談.
+points: 說=g34-2 談=g34-2
+side: 說 | 老師說明天不上課。 | The teacher said there's no class tomorrow: words passed one way.
+side: 談 | 我想跟老師談一下考試的事。 | I want to talk the exam over with the teacher: the two of us discuss it.
+你剛剛___什麼？我沒聽清楚。 | 說 | What did you just say? I didn't catch it. | Reporting the words themselves → 說.
+這件事很複雜，我們見面再___吧。 | 談 | This is complicated; let's talk it over when we meet. | Going over a matter together → 談.
+我媽___她明天要來台北。 | 說 | My mom said she's coming to Taipei tomorrow. | Passing on news, one way → 說.
+老闆想跟我___薪水的事。 | 談 | The boss wants to discuss my pay with me. | 跟 + person + a topic to work out → 談.
+你可以___慢一點嗎？ | 說 | Can you speak a bit slower? | The act of speaking itself → 說.
+他們兩個在咖啡店___了一個下午。 | 談 | The two of them talked things over in the café all afternoon. | A long two-way conversation about something → 談.
+
+== erqie | 而是／而且 | 2.6 → 3.4
+choices: 而是 / 而且
+test: Throwing out the first idea and putting the right one in its place (不是…) → 而是. Adding a second fact on top of the first (不但…) → 而且.
+points: 而是=g34-3 而且=g29-2
+side: 而是 | 我說的不是今天，而是明天。 | I didn't mean today, I meant tomorrow: the first one is wrong.
+side: 而且 | 這家店不但便宜，而且很好吃。 | This place is cheap, and the food's good too: both are true.
+他不是生氣，___太累了。 | 而是 | He's not angry; he's just too tired. | 不是… throws the first idea out → 而是.
+這間套房不但很大，___離捷運站很近。 | 而且 | This studio is not only big, it's close to the MRT too. | 不但… adds a second fact → 而且.
+我喜歡台南不是因為古蹟，___因為人情味。 | 而是 | I like Tainan not for the historic sites but for how warm the people are. | The real reason replaces the wrong one → 而是.
+這支手機很輕，___訊號很好。 | 而且 | This phone is light, and the reception's good too. | A second good point on top of the first → 而且.
+我們要去的不是夜市，___一家老餐廳。 | 而是 | We're not going to the night market; we're going to an old restaurant. | Puts the right place in → 而是.
+老師不但很有耐心，___說話很清楚。 | 而且 | The teacher is patient and speaks clearly as well. | 不但… → 而且.
+
+== conglai | 從來／一直 | 1.15 → 3.4
+choices: 從來 / 一直
+test: Never, up to now, with 不 or 沒…過 → 從來. Without a break, all along, or over and over → 一直 (and it needs no negative).
+points: 從來=g34-4
+side: 從來 | 我從來沒坐過高鐵。 | I've never taken the high-speed rail: not once, ever.
+side: 一直 | 我一直想去平溪。 | I've been wanting to go to Pingxi all along: the wish has never stopped.
+外面___在下雨，我們只好待在家裡。 | 一直 | It's been raining non-stop, so we're stuck at home. | Going on without a break → 一直.
+他___沒來過我家。 | 從來 | He's never once been to my place. | 沒…過, not once ever → 從來.
+我___沒看過這麼漂亮的夜景。 | 從來 | I've never seen such a beautiful night view. | 沒…過, not once ever → 從來.
+我室友___在玩手機，都不跟我說話。 | 一直 | My roommate keeps playing on her phone and won't talk to me. | Non-stop → 一直.
+我___很喜歡台南，所以每年都去。 | 一直 | I've always loved Tainan, so I go every year. | Positive, all along → 一直 (從來 wants a negative).
+我們老師___不遲到，今天怎麼還沒來？ | 從來 | Our teacher is never late, so why isn't she here yet today? | Never, as a rule → 從來不.

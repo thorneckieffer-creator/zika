@@ -8,8 +8,9 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 2. `04-tocfl-core1000-categories.md`
 3. `05-sentence-lab-word-pages.md`
 4. `06-listening-tocfl-class-sentences.md`
-5. `07-design-timelapse-brain.md`
-6. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so.
+5. `08-class-words-parts-of-speech-notion-links.md` (added late on 11 December; if `07` is already under way, run this straight after it)
+6. `07-design-timelapse-brain.md`
+7. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so.
 
 ## Running them one after another, with Thorne away
 
@@ -24,4 +25,5 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 
 ## Also here
 
-- `tools/content/class/` holds his teacher's sentences and corrections for Book 3 Lessons 1–3 (see its README). Prompt 6 reads them.
+- `tools/content/class/` holds his teacher's sentences, corrections and class words for Book 3 Lessons 1–3 (see its README). Prompts 6 and 8 read them.
+- `tools/content/notion-links.txt` holds the links into his Notion notes. Prompt 8 reads it.

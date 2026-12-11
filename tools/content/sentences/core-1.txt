@@ -1,0 +1,367 @@
+# core
+我只喝了一杯咖啡。 | Wǒ zhǐ hē le yì bēi kāfēi. | I only had one cup of coffee. | 一 | 
+這個月我只休息了一天。 | Zhège yuè wǒ zhǐ xiūxí le yì tiān. | I only had one day off this month. | 一 | 
+我室友一回家就打開電腦，一直玩到半夜。 | Wǒ shìyǒu yì huí jiā jiù dǎkāi diànnǎo, yìzhí wán dào bànyè. | As soon as my roommate gets home he turns on his computer and plays until midnight. | 一 | 
+這件事先別管它(tā)了。 | Zhè jiàn shì xiān bié guǎn tā le. | Don't worry about that for now. | 它 | 
+這支手機很舊了，可是我還不想換掉它(tā)。 | Zhè zhī shǒujī hěn jiù le, kěshì wǒ hái bù xiǎng huàn diào tā. | This phone is old, but I don't want to replace it yet. | 它 | 
+我在夜市買了一個小燈，它(tā)不但很好看，而且很便宜。 | Wǒ zài yèshì mǎi le yí ge xiǎo dēng, tā búdàn hěn hǎokàn, érqiě hěn piányí. | I bought a little lamp at the night market; it's not only pretty but cheap too. | 它 | 
+我今天沒有帶傘。 | Wǒ jīntiān méiyǒu dài sǎn. | I didn't bring an umbrella today. | 沒有 | 
+這家店沒有冷氣，夏天很熱。 | Zhè jiā diàn méiyǒu lěngqì, xiàtiān hěn rè. | This shop has no air conditioning, so it's hot in summer. | 沒有 | 
+我昨天晚上沒有睡好，所以今天上課的時候一直想睡覺。 | Wǒ zuótiān wǎnshàng méiyǒu shuì hǎo, suǒyǐ jīntiān shàngkè de shíhòu yìzhí xiǎng shuìjiào. | I didn't sleep well last night, so I kept nodding off in class today. | 沒有 | 
+下課後我們去吃飯吧。 | Xiàkè hòu wǒmen qù chīfàn ba. | Let's go eat after class. | 後 | 
+我搬到台北後，每天都坐捷運上班。 | Wǒ bān dào Táiběi hòu, měitiān dōu zuò jiéyùn shàngbān. | Since I moved to Taipei I take the MRT to work every day. | 後 | 
+吃完飯後最好不要馬上睡覺，不然對身體不好。 | Chī wán fàn hòu zuìhǎo búyào mǎshàng shuìjiào, bù rán duì shēntǐ bù hǎo. | Better not to go to sleep right after eating; it's bad for you. | 後 | 
+吃飯時別看手機。 | Chīfàn shí bié kàn shǒujī. | Don't look at your phone while you eat. | 時 | 
+我第一次來台北時，什麼都不懂。 | Wǒ dìyī cì lái Táiběi shí, shénme dōu bù dǒng. | When I first came to Taipei I didn't understand a thing. | 時 | 
+下雨時騎機車要特別小心，最好穿上雨衣。 | Xiàyǔ shí qí jīchē yào tèbié xiǎoxīn, zuìhǎo chuān shàng yǔyī. | Be extra careful riding a scooter in the rain; you'd better put on a raincoat. | 時 | 
+其實我不太會做菜。 | Qíshí wǒ bútài huì zuòcài. | Actually, I'm not much of a cook. | 其實 | 
+這件衣服看起來很貴，其實很便宜。 | Zhè jiàn yīfú kàn qǐlái hěn guì, qíshí hěn piányí. | This top looks expensive, but it was actually cheap. | 其實 | 
+大家都以為他是台灣人，其實他是在日本長大的。 | Dàjiā dōu yǐwéi tā shì Táiwān rén, qíshí tā shì zài Rìběn zhǎngdà de. | Everyone thinks he's Taiwanese, but actually he grew up in Japan. | 其實 | 
+我的手機在包包裡。 | Wǒ de shǒujī zài bāobāo lǐ. | My phone is in my bag. | 裡 | 
+我房間裡沒有冷氣，晚上很熱。 | Wǒ fángjiān lǐ méiyǒu lěngqì, wǎnshàng hěn rè. | There's no air conditioning in my room, so it's hot at night. | 裡 | 
+我室友常常在房間裡唱歌，我在客廳都聽得(de)到。 | Wǒ shìyǒu chángcháng zài fángjiān lǐ chànggē, wǒ zài kètīng dōu tīng de dào. | My roommate often sings in his room; I can hear it from the living room. | 裡 | 
+喝茶或者咖啡都可以。 | Hē chá huòzhě kāfēi dōu kěyǐ. | Tea or coffee, either is fine. | 或者 | 
+週末我們去看電影或者去逛夜市吧。 | Zhōumò wǒmen qù kàn diànyǐng huòzhě qù guàng yèshì ba. | This weekend let's go to a movie or wander around a night market. | 或者 | 
+如果你明天沒空(kòng)，我們可以改到星期五或者下個週末。 | Rúguǒ nǐ míngtiān méi kòng, wǒmen kěyǐ gǎi dào xīngqí wǔ huòzhě xià ge zhōumò. | If you're not free tomorrow, we can move it to Friday or next weekend. | 或者 | 
+睡覺前別喝咖啡。 | Shuìjiào qián bié hē kāfēi. | Don't drink coffee before bed. | 前 | 
+我家前面有一家便利商店。 | Wǒ jiā qiánmiàn yǒu yì jiā biànlì shāngdiàn. | There's a convenience store in front of my place. | 前 | 
+三年前我第一次來台灣，那時候一句中文都不會說。 | Sān nián qián wǒ dìyī cì lái Táiwān, nà shíhòu yí jù Zhōngwén dōu búhuì shuō. | Three years ago I came to Taiwan for the first time, and back then I couldn't say a word of Chinese. | 前 | 
+我哥在念研究所。 | Wǒ gē zài niàn yánjiùsuǒ. | My brother is in grad school. | 所 | 
+這附近有兩所大學，年輕人很多。 | Zhè fùjìn yǒu liǎng suǒ dàxué, niánqīng rén hěn duō. | There are two universities around here, so there are lots of young people. | 所 | 
+我所認識的台灣人都很熱情，常常請我吃東西。 | Wǒ suǒ rènshì de Táiwān rén dōu hěn rèqíng, chángcháng qǐng wǒ chī dōngxi. | The Taiwanese people I know are all really warm and often treat me to food. | 所 | 
+我下個月要搬家。 | Wǒ xià ge yuè yào bān jiā. | I'm moving next month. | 月 | 
+這個月的電費比上個月貴很多。 | Zhège yuè de diàn fèi bǐ shàng ge yuè guì hěn duō. | This month's electricity bill is a lot higher than last month's. | 月 | 
+中秋節的晚上，我們全家人一起在外面烤肉看月亮。 | Zhōngqiū jié de wǎnshàng, wǒmen quánjiā rén yìqǐ zài wàimiàn kǎo ròu kàn yuèliàng. | On the night of the Moon Festival, my whole family barbecued outside and looked at the moon. | 月 | 
+我每天喝三杯水。 | Wǒ měitiān hē sān bēi shuǐ. | I drink three glasses of water a day. | 三 | 
+我們三個人一起租了一間公寓。 | Wǒmen sān ge rén yìqǐ zū le yì jiān gōngyù. | The three of us rent an apartment together. | 三 | 
+這家店的便當買三個送一個，難怪中午人那麼多。 | Zhè jiā diàn de biàndāng mǎi sān ge sòng yí ge, nánguài zhōngwǔ rén nàme duō. | This place does buy three lunch boxes, get one free; no wonder it's so crowded at noon. | 三 | 
+你的訂單已送出。 | Nǐ de dìng dān yǐ sòng chū. | Your order has been sent. | 已 | 
+今天的便當已賣完，明天請早。 | Jīntiān de biàndāng yǐ mài wán, míngtiān qǐng zǎo. | Today's lunch boxes are sold out; come early tomorrow. | 已 | 
+房東傳訊息給我，說這個月的房租已收到了。 | Fángdōng chuán xùn xí gěi wǒ, shuō zhège yuè de fángzū yǐ shōudào le. | My landlord texted me to say this month's rent has been received. | 已 | 
+我們全家都喜歡吃辣。 | Wǒmen quánjiā dōu xǐhuān chī là. | My whole family likes spicy food. | 全 | 
+今天出門忘了帶傘，結果全身都濕了。 | Jīntiān chūmén wàngle dài sǎn, jiéguǒ quán shēn dōu shī le. | I forgot my umbrella today and ended up soaked from head to toe. | 全 | 
+這次考試全班都考得不錯，老師說下課請大家喝飲料。 | Zhè cì kǎoshì quán bān dōu kǎo de búcuò, lǎoshī shuō xiàkè qǐng dàjiā hē yǐnliào. | The whole class did well on this test, so the teacher said she'd buy everyone drinks after class. | 全 | 
+這杯咖啡六十元。 | Zhè bēi kāfēi liùshí yuán. | This coffee is sixty dollars. | 元 | 
+坐一次捷運大概要三十元。 | Zuò yí cì jiéyùn dàgài yào sānshí yuán. | One MRT ride costs about thirty dollars. | 元 | 
+這支手機原來要兩萬元，現在打折只要一萬五。 | Zhè zhī shǒujī yuánlái yào liǎngwàn yuán, xiànzài dǎzhé zhǐyào yíwàn wǔ. | This phone was twenty thousand dollars, but on sale it's only fifteen thousand. | 元 | 
+你看到我的手機了嗎？ | Nǐ kàndào wǒ de shǒujī le ma? | Have you seen my phone? | 看到 | 
+我在捷運上看到我們老師了。 | Wǒ zài jiéyùn shàng kàndào wǒmen lǎoshī le. | I saw our teacher on the MRT. | 看到 | 
+我一看到那家店的牛肉麵，就馬上決定走進去吃一碗。 | Wǒ yí kàndào nà jiā diàn de niúròu miàn, jiù mǎshàng juédìng zǒu jìn qù chī yì wǎn. | The moment I saw that shop's beef noodles, I decided to go in and have a bowl. | 看到 | 
+我的生日是七月二日。 | Wǒ de shēngrì shì qī yuè èr rì. | My birthday is July 2nd. | 日 | 
+房租每個月五日以前要付。 | Fángzū měi ge yuè wǔ rì yǐqián yào fù. | Rent has to be paid by the 5th of every month. | 日 | 
+這家店從十二月一日開始打折，很多東西都只要半價。 | Zhè jiā diàn cóng shí'èr yuè yí rì kāishǐ dǎzhé, hěn duō dōngxi dōu zhǐyào bàn jià. | This shop's sale starts on December 1st, and lots of things are half price. | 日 | 
+請在一週內交報告。 | Qǐng zài yì zhōu nèi jiāo bàogào. | Please hand in your report within a week. | 內 | 
+下雨天我們就在室內運動吧。 | Xiàyǔ tiān wǒmen jiù zài shìnèi yùndòng ba. | On rainy days let's just exercise indoors. | 內 | 
+這種藥要在吃飯後半小時內吃，不然對胃不好。 | Zhè zhǒng yào yào zài chīfàn hòu bàn xiǎoshí nèi chī, bù rán duì wèi bù hǎo. | Take this medicine within half an hour after a meal, or it's hard on your stomach. | 內 | 
+這是我第一次吃臭豆腐。 | Zhè shì wǒ dìyī cì chī chòu dòufǔ. | This is my first time eating stinky tofu. | 第一 | 
+我第一天上班就遲到了，好丟臉。 | Wǒ dìyī tiān shàngbān jiù chídào le, hǎo diū liǎn. | I was late on my very first day at work. So embarrassing. | 第一 | 
+她這次考試考了全班第一名，媽媽高興得請全家吃大餐。 | Tā zhè cì kǎoshì kǎo le quán bān dìyī míng, māma gāoxìng de qǐng quánjiā chī dà cān. | She came first in her class on this test, and her mom was so happy she took the whole family out for a big meal. | 第一 | 
+你講慢一點好嗎？ | Nǐ jiǎng màn yìdiǎn hǎo ma? | Could you speak a bit slower? | 講 | 
+老師講的話我只聽懂一半。 | Lǎoshī jiǎng de huà wǒ zhǐ tīng dǒng yībàn. | I only understood half of what the teacher said. | 講 | 
+我室友講電話的聲音很大，我在房間裡都聽得很清楚。 | Wǒ shìyǒu jiǎng diànhuà de shēngyīn hěn dà, wǒ zài fángjiān lǐ dōu tīng de hěn qīngchǔ. | My roommate talks so loudly on the phone that I can hear every word from my room. | 講 | 
+你報名那個課了嗎？ | Nǐ bào míng nàge kè le ma? | Have you signed up for that class? | 名 | 
+這家餐廳很有名，週末都要等很久。 | Zhè jiā cāntīng hěn yǒumíng, zhōumò dōu yào děng hěn jiǔ. | This restaurant is famous; on weekends you have to wait a long time. | 名 | 
+這個中文班只收十名學生，所以你最好早一點報名。 | Zhège Zhōngwén bān zhǐ shōu shí míng xuéshēng, suǒyǐ nǐ zuìhǎo zǎo yìdiǎn bào míng. | This Chinese class only takes ten students, so you'd better sign up early. | 名 | 
+出站後向(xiàng)右走。 | Chū zhàn hòu xiàng yòu zǒu. | Turn right after you leave the station. | 向 | 
+從捷運站出來，向(xiàng)左走就到了。 | Cóng jiéyùn zhàn chūlái, xiàng zuǒ zǒu jiù dào le. | Come out of the MRT station, go left, and you're there. | 向 | 
+我們都應該向(xiàng)他學習，他每天都很早起來念書。 | Wǒmen dōu yīnggāi xiàng tā xuéxí, tā měitiān dōu hěn zǎo qǐlái niànshū. | We should all learn from him; he gets up early every day to study. | 向 | 
+你在這裡等我一下。 | Nǐ zài zhèlǐ děng wǒ yíxià. | Wait here for me a moment. | 一下 | 
+我可以用一下你的手機嗎？ | Wǒ kěyǐ yòng yíxià nǐ de shǒujī ma? | Could I use your phone for a second? | 一下 | 
+這件事我得(děi)想一下，明天再告訴你我的決定。 | Zhè jiàn shì wǒ děi xiǎng yíxià, míngtiān zài gàosù nǐ wǒ de juédìng. | I need to think about this a bit; I'll tell you my decision tomorrow. | 一下 | 
+我很高興能夠來台灣。 | Wǒ hěn gāoxìng nénggòu lái Táiwān. | I'm really glad I was able to come to Taiwan. | 能夠 | 
+我希望能夠留在台灣工作。 | Wǒ xīwàng nénggòu liú zài Táiwān gōngzuò. | I hope I can stay and work in Taiwan. | 能夠 | 
+如果能夠找到便宜一點的房子，我就想自己一個人住。 | Rúguǒ nénggòu zhǎodào piányí yìdiǎn de fángzi, wǒ jiù xiǎng zìjǐ yí ge rén zhù. | If I can find a cheaper place, I'd like to live on my own. | 能夠 | 
+孩子們都在公園裡玩。 | Háizimen dōu zài gōngyuán lǐ wán. | The kids are all playing in the park. | 們 | 
+老師帶學生們去博物館參觀。 | Lǎoshī dài xuéshēngmen qù bówùguǎn cānguān. | The teacher took the students to visit a museum. | 們 | 
+謝謝朋友們今天來幫我搬家，晚上我請大家吃飯。 | Xièxie péngyǒumen jīntiān lái bāng wǒ bān jiā, wǎnshàng wǒ qǐng dàjiā chīfàn. | Thanks, everyone, for helping me move today; dinner's on me tonight. | 們 | 
+我整天都在家睡覺。 | Wǒ zhěngtiān dōu zài jiā shuìjiào. | I slept at home all day. | 整 | 
+我室友整個週末都在房間打電動。 | Wǒ shìyǒu zhěng ge zhōumò dōu zài fángjiān dǎ diàn dòng. | My roommate spent the whole weekend in his room playing video games. | 整 | 
+我昨天整個晚上都在寫報告，所以今天一直很想睡。 | Wǒ zuótiān zhěng ge wǎnshàng dōu zài xiě bàogào, suǒyǐ jīntiān yìzhí hěn xiǎng shuì. | I spent all last night writing a report, so I've been sleepy all day. | 整 | 
+過馬路要小心。 | Guò mǎlù yào xiǎoxīn. | Be careful crossing the street. | 心 | 
+他說他沒事，可是我知道他心裡很難過。 | Tā shuō tā méi shì, kěshì wǒ zhīdào tā xīn lǐ hěn nánguò. | He says he's fine, but I know he's upset inside. | 心 | 
+聽到你考上大學的消息，我真的很替你開心。 | Tīngdào nǐ kǎoshàng dàxué de xiāoxí, wǒ zhēnde hěn tì nǐ kāixīn. | When I heard you got into university, I was really happy for you. | 心 | 
+夜市裡有許多小吃。 | Yèshì lǐ yǒu xǔduō xiǎochī. | There are lots of snacks at the night market. | 許多 | 
+這幾年有許多年輕人搬到台北工作。 | Zhè jǐ nián yǒu xǔduō niánqīng rén bān dào Táiběi gōngzuò. | In recent years many young people have moved to Taipei for work. | 許多 | 
+這本書幫了我許多忙，讓我更了解台灣的文化。 | Zhè běn shū bāng le wǒ xǔduō máng, ràng wǒ gèng liǎojiě Táiwān de wénhuà. | This book has helped me a lot and given me a better understanding of Taiwanese culture. | 許多 | 
+你必須準時到。 | Nǐ bìxū zhǔn shí dào. | You have to be on time. | 必須 | 
+明天的考試很重要，我必須早點睡。 | Míngtiān de kǎoshì hěn zhòngyào, wǒ bìxū zǎodiǎn shuì. | Tomorrow's exam is important; I have to get to bed early. | 必須 | 
+搬家以前你必須先跟房東說，不然他可能會不高興。 | Bān jiā yǐqián nǐ bìxū xiān gēn fángdōng shuō, bù rán tā kěnéng huì bù gāoxìng. | Before you move out you have to tell the landlord first, or he might be upset. | 必須 | 
+我住在這棟樓的二樓。 | Wǒ zhù zài zhè dòng lóu de èr lóu. | I live on the second floor of this building. | 二 | 
+二月的時候台北常常下雨。 | Èr yuè de shíhòu Táiběi chángcháng xiàyǔ. | It rains a lot in Taipei in February. | 二 | 
+這是我第二次來這家店，上次點的牛肉麵很好吃。 | Zhè shì wǒ dì èr cì lái zhè jiā diàn, shàng cì diǎn de niúròu miàn hěn hǎochī. | This is my second time at this place; the beef noodles I ordered last time were great. | 二 | 
+他是從大陸來的學生。 | Tā shì cóng dàlù lái de xuéshēng. | He's a student from mainland China. | 大陸 | 
+我朋友下個月要去大陸出差(chāi)。 | Wǒ péngyǒu xià ge yuè yào qù dàlù chū chāi. | My friend is going to mainland China on a business trip next month. | 大陸 | 
+大陸的朋友常說台灣的小吃很好吃，每次來都吃很多。 | Dàlù de péngyǒu cháng shuō Táiwān de xiǎochī hěn hǎochī, měi cì lái dōu chī hěn duō. | My friends from the mainland always say Taiwanese snacks are delicious, and they eat loads every time they come. | 大陸 | 
+這部分我還不太懂。 | Zhè bùfèn wǒ hái bútài dǒng. | I still don't really get this part. | 部分 | 
+大部分的學生都住在學校附近。 | Dà bùfèn de xuéshēng dōu zhù zài xuéxiào fùjìn. | Most of the students live near the school. | 部分 | 
+我的薪水大部分都拿去付房租，所以很難存錢。 | Wǒ de xīnshuǐ dà bùfèn dōu ná qù fù fángzū, suǒyǐ hěn nán cún qián. | Most of my salary goes on rent, so it's hard to save money. | 部分 | 
+外面下大雨了，別出去。 | Wàimiàn xià dà yǔ le, bié chūqù. | It's pouring outside; don't go out. | 外 | 
+很多外國人住在這附近。 | Hěn duō wàiguó rén zhù zài zhè fùjìn. | Lots of foreigners live around here. | 外 | 
+除了上課以外，我每天還會自己在家練習一個小時。 | Chúle shàngkè yǐwài, wǒ měitiān hái huì zìjǐ zài jiā liànxí yí ge xiǎoshí. | Besides going to class, I also practice at home for an hour every day. | 外 | 
+我們四個人一起去。 | Wǒmen sì ge rén yìqǐ qù. | The four of us will go together. | 四 | 
+這家店星期四公休，你別白跑一趟。 | Zhè jiā diàn xīngqí sì gōng xiū, nǐ bié bái pǎo yí tàng. | This shop is closed on Thursdays, so don't make the trip for nothing. | 四 | 
+從我家到公司要坐四站捷運，大概十分鐘就到了。 | Cóng wǒ jiā dào gōngsī yào zuò sì zhàn jiéyùn, dàgài shí fēnzhōng jiù dào le. | From my place to the office is four MRT stops, about ten minutes. | 四 | 
+我正要出門，你就來了。 | Wǒ zhèng yào chūmén, nǐ jiù lái le. | I was just about to head out when you showed up. | 正 | 
+你來得正好，我們正在吃飯。 | Nǐ lái de zhènghǎo, wǒmen zhèngzài chīfàn. | You came at just the right time; we're eating. | 正 | 
+我打電話給他的時候，他正在捷運上，所以沒接。 | Wǒ dǎ diànhuà gěi tā de shíhòu, tā zhèngzài jiéyùn shàng, suǒyǐ méi jiē. | When I called him he was on the MRT, so he didn't pick up. | 正 | 
+結果他還是沒來。 | Jiéguǒ tā háishì méi lái. | In the end he still didn't come. | 結果 | 
+我等了半個小時，結果公車都沒來。 | Wǒ děng le bàn ge xiǎoshí, jiéguǒ gōngchē dōu méi lái. | I waited half an hour, and the bus never came. | 結果 | 
+我以為今天不會下雨，就沒帶傘，結果下午下了一場大雨。 | Wǒ yǐwéi jīntiān búhuì xiàyǔ, jiù méi dài sǎn, jiéguǒ xiàwǔ xià le yì chǎng dà yǔ. | I thought it wouldn't rain today so I didn't bring an umbrella, and then it poured in the afternoon. | 結果 | 
+我很喜歡學習新東西。 | Wǒ hěn xǐhuān xuéxí xīn dōngxi. | I love learning new things. | 學習 | 
+在台灣學習中文的外國人越來越多。 | Zài Táiwān xuéxí Zhōngwén de wàiguó rén yuèláiyuè duō. | More and more foreigners are learning Chinese in Taiwan. | 學習 | 
+他工作很忙，可是每天晚上還是會花一個小時學習日文。 | Tā gōngzuò hěn máng, kěshì měitiān wǎnshàng háishì huì huā yí ge xiǎoshí xuéxí Rìwén. | He's busy at work, but he still spends an hour every night studying Japanese. | 學習 | 
+我們去看一場電影吧。 | Wǒmen qù kàn yì chǎng diànyǐng ba. | Let's go see a movie. | 場 | 
+這附近的停車場都很貴。 | Zhè fùjìn de tíngchēchǎng dōu hěn guì. | The parking lots around here are all expensive. | 場 | 
+昨天那場球賽打得很好看，我們一直看到半夜才睡。 | Zuótiān nà chǎng qiú sài dǎ de hěn hǎokàn, wǒmen yìzhí kàndào bànyè cái shuì. | Yesterday's game was great to watch; we stayed up till midnight watching it. | 場 | 
+你去過幾個國家？ | Nǐ qù guò jǐ ge guójiā? | How many countries have you been to? | 國 | 
+我今年夏天想出國玩一個星期。 | Wǒ jīnnián xiàtiān xiǎng chūguó wán yí ge xīngqí. | This summer I want to go abroad for a week. | 國 | 
+我在台灣認識了很多不同國家的朋友，大家常常一起吃飯。 | Wǒ zài Táiwān rènshì le hěn duō bùtóng guójiā de péngyǒu, dàjiā chángcháng yìqǐ chīfàn. | In Taiwan I've made friends from lots of different countries, and we often eat together. | 國 | 
+你坐這邊，我坐那邊。 | Nǐ zuò zhè biān, wǒ zuò nàbiān. | You sit here, I'll sit over there. | 邊 | 
+我家旁邊有一家很好喝的咖啡店。 | Wǒ jiā pángbiān yǒu yì jiā hěn hǎohē de kāfēidiàn. | There's a café next to my place with really good coffee. | 邊 | 
+我習慣一邊吃早餐一邊看新聞，可是我媽說這樣不好。 | Wǒ xíguàn yìbiān chī zǎocān yìbiān kàn xīnwén, kěshì wǒ mā shuō zhèyàng bù hǎo. | I'm used to reading the news while I eat breakfast, but my mom says it's a bad habit. | 邊 | 
+這些書其中一本是我的。 | Zhèxiē shū qízhōng yì běn shì wǒ de. | One of these books is mine. | 其中 | 
+我有三個室友，其中一個是日本人。 | Wǒ yǒu sān ge shìyǒu, qízhōng yí ge shì Rìběn rén. | I have three roommates, and one of them is Japanese. | 其中 | 
+這次考試我錯了五題，其中三題是我不小心看錯的。 | Zhè cì kǎoshì wǒ cuò le wǔ tí, qízhōng sān tí shì wǒ bù xiǎoxīn kàn cuò de. | I got five questions wrong on this test, and three of them were because I misread them. | 其中 | 
+我們同時到了。 | Wǒmen tóngshí dào le. | We arrived at the same time. | 同時 | 
+他同時在兩家公司上班，非常忙。 | Tā tóngshí zài liǎng jiā gōngsī shàngbān, fēicháng máng. | He works at two companies at the same time, so he's very busy. | 同時 | 
+開車的時候不要同時講電話，這樣很容易出事。 | Kāichē de shíhòu búyào tóngshí jiǎng diànhuà, zhèyàng hěn róngyì chū shì. | Don't talk on the phone while you're driving; it's an easy way to have an accident. | 同時 | 
+他是教育系的學生。 | Tā shì jiàoyù xì de xuéshēng. | He's a student in the education department. | 教育 | 
+台灣的父母都很重視孩子的教育。 | Táiwān de fùmǔ dōu hěn zhòngshì háizi de jiàoyù. | Parents in Taiwan take their children's education very seriously. | 教育 | 
+我爸媽覺得教育很重要，所以花了很多錢讓我出國念書。 | Wǒ bàmā juéde jiàoyù hěn zhòngyào, suǒyǐ huā le hěn duō qián ràng wǒ chūguó niànshū. | My parents think education is important, so they spent a lot of money sending me to study abroad. | 教育 | 
+市場的菜比較便宜。 | Shìchǎng de cài bǐjiào piányí. | Vegetables are cheaper at the market. | 市場 | 
+我媽每天早上去市場買菜。 | Wǒ mā měitiān zǎoshàng qù shìchǎng mǎi cài. | My mom goes to the market every morning to buy groceries. | 市場 | 
+我家附近的傳統市場很熱鬧，週末早上人特別多。 | Wǒ jiā fùjìn de chuántǒng shìchǎng hěn rènào, zhōumò zǎoshàng rén tèbié duō. | The traditional market near my place is really lively, especially on weekend mornings. | 市場 | 
+我住在市中心。 | Wǒ zhù zài shì zhōngxīn. | I live downtown. | 中心 | 
+學校的語言中心在三樓。 | Xuéxiào de yǔyán zhōngxīn zài sān lóu. | The school's language center is on the third floor. | 中心 | 
+市中心的房租太貴了，所以我住在比較遠的地方。 | Shì zhōngxīn de fángzū tài guì le, suǒyǐ wǒ zhù zài bǐjiào yuǎn de dìfāng. | Rent downtown is too expensive, so I live farther out. | 中心 | 
+老師的要求很高。 | Lǎoshī de yāoqiú hěn gāo. | The teacher has high standards. | 要求 | 
+房東要求我們每個月五號以前付房租。 | Fángdōng yāoqiú wǒmen měi ge yuè wǔ hào yǐqián fù fángzū. | The landlord requires us to pay rent before the 5th of every month. | 要求 | 
+我們公司要求大家早上八點半以前要到，遲到就要扣錢。 | Wǒmen gōngsī yāoqiú dàjiā zǎoshàng bā diǎn bàn yǐqián yào dào, chídào jiù yào kòu qián. | Our company requires everyone to be in by 8:30, and if you're late they dock your pay. | 要求 | 
+這家店的服務很好。 | Zhè jiā diàn de fúwù hěn hǎo. | The service at this shop is really good. | 服務 | 
+這家飯店的服務不錯，下次還想再來。 | Zhè jiā fàndiàn de fúwù búcuò, xià cì hái xiǎng zài lái. | The service at this hotel is good; I'd like to come back. | 服務 | 
+這家餐廳要另外加一成的服務費，所以比較貴一點。 | Zhè jiā cāntīng yào lìngwài jiā yì chéng de fúwù fèi, suǒyǐ bǐjiào guì yìdiǎn. | This restaurant adds a ten percent service charge, so it's a bit pricier. | 服務 | 
+你說得很自然。 | Nǐ shuō de hěn zìrán. | You sound very natural. | 自然 | 
+我喜歡去山上，接近大自然。 | Wǒ xǐhuān qù shānshàng, jiē jìn dà zìrán. | I like going up into the mountains to be close to nature. | 自然 | 
+剛開始說中文的時候不習慣，多練習就會越來越自然了。 | Gāng kāishǐ shuō Zhōngwén de shíhòu bù xíguàn, duō liànxí jiù huì yuèláiyuè zìrán le. | Speaking Chinese feels strange at first, but with practice it gets more and more natural. | 自然 | 
+別管別人怎麼說。 | Bié guǎn biérén zěnme shuō. | Don't worry about what other people say. | 別人 | 
+我不喜歡別人用我的東西。 | Wǒ bù xǐhuān biérén yòng wǒ de dōngxi. | I don't like other people using my things. | 別人 | 
+在捷運上講電話要小聲一點，不然會吵到別人。 | Zài jiéyùn shàng jiǎng diànhuà yào xiǎo shēng yìdiǎn, bù rán huì chǎo dào biérén. | Keep your voice down when you're on the phone on the MRT, or you'll bother other people. | 別人 | 
+這條路晚上車很多。 | Zhè tiáo lù wǎnshàng chē hěn duō. | There's a lot of traffic on this road at night. | 路 | 
+你知道怎麼走嗎？我有點迷路了。 | Nǐ zhīdào zěnme zǒu ma? wǒ yǒu diǎn mílù le. | Do you know the way? I'm a bit lost. | 路 | 
+下班時間路上車很多，坐捷運會比較快一點。 | Xiàbān shíjiān lùshàng chē hěn duō, zuò jiéyùn huì bǐjiào kuài yìdiǎn. | The roads are busy at rush hour, so the MRT is a bit faster. | 路 | 
+我家有兩隻(zhī)貓。 | Wǒ jiā yǒu liǎng zhī māo. | We have two cats at home. | 隻 | 
+公園裡有一隻(zhī)小貓一直跟著我。 | Gōngyuán lǐ yǒu yì zhī xiǎo māo yìzhí gēn zhe wǒ. | A little cat in the park kept following me. | 隻 | 
+我昨天打球的時候不小心，一隻(zhī)手到現在還在痛。 | Wǒ zuótiān dǎ qiú de shíhòu bù xiǎoxīn, yì zhī shǒu dào xiànzài hái zài tòng. | I wasn't careful playing ball yesterday, and one of my hands still hurts. | 隻 | 
+他的家庭很幸福。 | Tā de jiātíng hěn xìng fú. | He has a happy family. | 家庭 | 
+我住在一個台灣家庭裡，學了很多。 | Wǒ zhù zài yí ge Táiwān jiātíng lǐ, xué le hěn duō. | I live with a Taiwanese family and have learned a lot. | 家庭 | 
+現在很多家庭只有一個孩子，所以父母都很照顧他。 | Xiànzài hěn duō jiātíng zhǐyǒu yí ge háizi, suǒyǐ fùmǔ dōu hěn zhàogù tā. | Lots of families now have just one child, so the parents look after them very closely. | 家庭 | 
+我們合作得很好。 | Wǒmen hézuò de hěn hǎo. | We work really well together. | 合作 | 
+這個報告要跟同學合作完成。 | Zhège bàogào yào gēn tóngxué hézuò wán chéng. | This report has to be done together with classmates. | 合作 | 
+我們公司下個月要跟一家日本公司合作，所以最近特別忙。 | Wǒmen gōngsī xià ge yuè yào gēn yì jiā Rìběn gōngsī hézuò, suǒyǐ zuìjìn tèbié máng. | Our company is starting to work with a Japanese company next month, so we've been especially busy lately. | 合作 | 
+這家餐廳今天客滿了。 | Zhè jiā cāntīng jīntiān kèmǎn le. | This restaurant is fully booked today. | 滿 | 
+我對現在住的地方很滿(mǎn)意，房東也很好。 | Wǒ duì xiànzài zhù de dìfāng hěn mǎn yì, fángdōng yě hěn hǎo. | I'm happy with where I live now, and the landlord is nice too. | 滿 | 
+下班時間捷運上擠滿(mǎn)了人，我常常要等兩三班車。 | Xiàbān shíjiān jiéyùn shàng jǐ mǎn le rén, wǒ chángcháng yào děng liǎngsān bān chē. | At rush hour the MRT is packed, and I often have to wait for two or three trains. | 滿 | 
+他工作很努力。 | Tā gōngzuò hěn nǔlì. | He works very hard. | 努力 | 
+我會繼續努力，不會放棄的。 | Wǒ huì jìxù nǔlì, búhuì fàngqì de. | I'll keep working at it; I won't give up. | 努力 | 
+他每天都努力練習說中文，現在已經可以跟台灣人聊天了。 | Tā měitiān dōu nǔlì liànxí shuō Zhōngwén, xiànzài yǐjīng kěyǐ gēn Táiwān rén liáotiān le. | He works hard at speaking Chinese every day, and now he can chat with Taiwanese people. | 努力 | 
+小朋友，你幾歲了？ | Xiǎopéngyǒu, nǐ jǐ suì le? | How old are you, little one? | 小朋友 | 
+公園裡有很多小朋友在玩。 | Gōngyuán lǐ yǒu hěn duō xiǎopéngyǒu zài wán. | There are lots of kids playing in the park. | 小朋友 | 
+這部電影很適合小朋友看，週末可以帶孩子去看。 | Zhè bù diànyǐng hěn shìhé xiǎopéngyǒu kàn, zhōumò kěyǐ dài háizi qù kàn. | This movie is good for kids; you could take yours this weekend. | 小朋友 | 
+這個人的臉我好像看過。 | Zhège rén de liǎn wǒ hǎoxiàng kàn guò. | I think I've seen this person's face before. | 臉 | 
+我早上起床先洗臉刷牙。 | Wǒ zǎoshàng qǐchuáng xiān xǐ liǎn shuā yá. | When I get up in the morning I wash my face and brush my teeth first. | 臉 | 
+他聽到老師叫他的名字，臉一下子就紅了，說不出話來。 | Tā tīngdào lǎoshī jiào tā de míngzi, liǎn yíxià zi jiù hóng le, shuō bù chū huà lái. | When he heard the teacher call his name, his face went red and he couldn't get a word out. | 臉 | 
+你的車子停在哪裡？ | Nǐ de chēzi tíng zài nǎlǐ? | Where did you park your car? | 車子 | 
+我的車子壞了，今天得(děi)坐公車。 | Wǒ de chēzi huài le, jīntiān děi zuò gōngchē. | My car broke down, so I have to take the bus today. | 車子 | 
+在台北其實不需要車子，捷運和公車都很方便。 | Zài Táiběi qíshí bù xūyào chēzi, jiéyùn hàn gōngchē dōu hěn fāngbiàn. | You don't really need a car in Taipei; the MRT and buses are very convenient. | 車子 | 
+我明天要去醫院看病。 | Wǒ míngtiān yào qù yīyuàn kànbìng. | I'm going to the hospital to see a doctor tomorrow. | 醫院 | 
+我室友發燒了，我陪他去醫院。 | Wǒ shìyǒu fāshāo le, wǒ péi tā qù yīyuàn. | My roommate has a fever, so I'm going with him to the hospital. | 醫院 | 
+這家醫院離我家很近，晚上看病也很方便。 | Zhè jiā yīyuàn lí wǒ jiā hěn jìn, wǎnshàng kànbìng yě hěn fāngbiàn. | This hospital is close to my place, so it's easy to see a doctor even at night. | 醫院 | 
+祝你這次面試成功！ | Zhù nǐ zhè cì miàn shì chénggōng! | Good luck with your interview! | 成功 | 
+試了很多次，他最後還是成功了。 | Shì le hěn duō cì, tā zuìhòu háishì chénggōng le. | He tried many times, and in the end he succeeded. | 成功 | 
+想學好一個語言沒有什麼特別的方法，多練習才會成功。 | Xiǎng xué hǎo yí ge yǔyán méiyǒu shénme tèbié de fāngfǎ, duō liànxí cái huì chénggōng. | There's no special trick to learning a language well; you only get there by practicing a lot. | 成功 | 
+我要一片蛋糕。 | Wǒ yào yí piàn dàngāo. | I'd like a slice of cake. | 片 | 
+我早上只吃了兩片麵包。 | Wǒ zǎoshàng zhǐ chī le liǎng piàn miànbāo. | I only had two slices of bread this morning. | 片 | 
+窗外是一片綠綠的山，住在這裡心情很好。 | Chuāng wài shì yí piàn lǜ lǜ de shān, zhù zài zhèlǐ xīnqíng hěn hǎo. | Outside the window it's all green hills; living here puts you in a good mood. | 片 | 
+我等了你十分鐘。 | Wǒ děng le nǐ shí fēnzhōng. | I waited ten minutes for you. | 十 | 
+我們班有十個學生，大部分是日本人。 | Wǒmen bān yǒu shí ge xuéshēng, dà bùfèn shì Rìběn rén. | There are ten students in our class, and most are Japanese. | 十 | 
+我在台灣已經住了快十年，可是還是吃不慣臭豆腐。 | Wǒ zài Táiwān yǐjīng zhù le kuài shí nián, kěshì háishì chī bú guàn chòu dòufǔ. | I've lived in Taiwan almost ten years, but I still can't get used to stinky tofu. | 十 | 
+我父親是醫生。 | Wǒ fùqīn shì yīshēng. | My father is a doctor. | 父親 | 
+他的父親在台南開了一家小吃店。 | Tā de fùqīn zài Táinán kāi le yì jiā xiǎochī diàn. | His father runs a little snack shop in Tainan. | 父親 | 
+父親節快到了，我想買一個禮物送給我爸。 | Fùqīn jié kuài dào le, wǒ xiǎng mǎi yí ge lǐwù sòng gěi wǒ bà. | Father's Day is coming up, and I want to buy my dad a present. | 父親 | 
+他剛出去買東西了。 | Tā gāng chūqù mǎi dōngxi le. | He just went out to buy something. | 出 | 
+每天早上七點出門，晚上很晚才回家。 | Měitiān zǎoshàng qī diǎn chūmén, wǎnshàng hěn wǎn cái huí jiā. | I leave home at seven every morning and don't get back until late at night. | 出 | 
+我從房間裡走出來的時候，室友已經把早餐做好了。 | Wǒ cóng fángjiān lǐ zǒu chūlái de shíhòu, shìyǒu yǐjīng bǎ zǎocān zuò hǎo le. | By the time I came out of my room, my roommate had already made breakfast. | 出 | 
+一百加上五十是多少？ | Yìbǎi jiāshàng wǔshí shì duōshǎo? | What's a hundred plus fifty? | 加上 | 
+房租加上水電，一個月一萬五。 | Fángzū jiāshàng shuǐ diàn, yí ge yuè yíwàn wǔ. | Rent plus utilities comes to fifteen thousand a month. | 加上 | 
+今天下大雨，加上又是下班時間，所以計程車很難叫。 | Jīntiān xià dà yǔ, jiāshàng yòu shì xiàbān shíjiān, suǒyǐ jìchéngchē hěn nán jiào. | It's pouring today, and on top of that it's rush hour, so it's hard to get a taxi. | 加上 | 
+這方面我不太懂。 | Zhè fāngmiàn wǒ bútài dǒng. | I don't know much about this. | 方面 | 
+這家店在價錢方面還算合理。 | Zhè jiā diàn zài jiàqián fāngmiàn hái suàn hélǐ. | This shop is pretty reasonable when it comes to prices. | 方面 | 
+我在台灣的生活很好，只是吃的方面還有一點不習慣。 | Wǒ zài Táiwān de shēnghuó hěn hǎo, zhǐ shì chī de fāngmiàn háiyǒu yìdiǎn bù xíguàn. | Life in Taiwan is good; it's just the food I'm still not quite used to. | 方面 | 
+謝謝你照顧我。 | Xièxie nǐ zhàogù wǒ. | Thanks for taking care of me. | 照顧 | 
+我出國的時候，室友幫我照顧貓。 | Wǒ chūguó de shíhòu, shìyǒu bāng wǒ zhàogù māo. | When I go abroad, my roommate looks after my cat for me. | 照顧 | 
+我媽生病住院了，我這個星期得(děi)請假回家照顧她。 | Wǒ mā shēngbìng zhù yuàn le, wǒ zhège xīngqí děi qǐng jià huí jiā zhàogù tā. | My mom is sick in the hospital, so I have to take time off this week to go home and look after her. | 照顧 | 
+他得到了很多人的幫助。 | Tā dédào le hěn duō rén de bāngzhù. | He got help from a lot of people. | 得到 | 
+這次比賽她得到了一萬元的獎金。 | Zhè cì bǐsài tā dédào le yíwàn yuán de jiǎngjīn. | She won ten thousand dollars in prize money in this competition. | 得到 | 
+只要每天認真練習，你一定會得到好的結果。 | Zhǐyào měitiān rènzhēn liànxí, nǐ yídìng huì dédào hǎo de jiéguǒ. | As long as you practice hard every day, you'll definitely get good results. | 得到 | 
+我不相信他說的話。 | Wǒ bù xiāngxìn tā shuō de huà. | I don't believe what he says. | 相信 | 
+你要相信自己，你一定可以的。 | Nǐ yào xiāngxìn zìjǐ, nǐ yídìng kěyǐ de. | Believe in yourself; you can do it. | 相信 | 
+我說我在路上看到明星，可是我室友怎麼都不相信。 | Wǒ shuō wǒ zài lùshàng kàndào míng xīng, kěshì wǒ shìyǒu zěnme dōu bù xiāngxìn. | I said I saw a celebrity on the street, but my roommate just wouldn't believe me. | 相信 | 
+我每天睡不到六個小時。 | Wǒ měitiān shuì bú dào liù ge xiǎoshí. | I get less than six hours of sleep a night. | 六 | 
+我們晚上六點在捷運站見吧。 | Wǒmen wǎnshàng liù diǎn zài jiéyùn zhàn jiàn ba. | Let's meet at the MRT station at six this evening. | 六 | 
+這家店每天早上六點就開門了，很多人上班前來買早餐。 | Zhè jiā diàn měitiān zǎoshàng liù diǎn jiù kāi mén le, hěn duō rén shàngbān qián lái mǎi zǎocān. | This place opens at six every morning, and lots of people come by for breakfast before work. | 六 | 
+今天熱死了，我不想出門。 | Jīntiān rè sǐ le, wǒ bù xiǎng chūmén. | It's boiling today; I don't want to go out. | 死 | 
+我養的魚死了，我好難過。 | Wǒ yǎng de yú sǐ le, wǒ hǎo nánguò. | My fish died and I'm really sad. | 死 | 
+我今天走了一整天的路，累死了，現在只想躺在床上。 | Wǒ jīntiān zǒu le yì zhěngtiān de lù, lèi sǐ le, xiànzài zhǐ xiǎng tǎng zài chuáng shàng. | I walked all day today and I'm dead tired; I just want to lie in bed. | 死 | 
+你知道原因嗎？ | Nǐ zhīdào yuányīn ma? | Do you know why? | 原因 | 
+他一直沒告訴我他生氣的原因。 | Tā yìzhí méi gàosù wǒ tā shēngqì de yuányīn. | He never told me why he was angry. | 原因 | 
+我搬家的原因很簡單，就是這裡離公司比較近。 | Wǒ bān jiā de yuányīn hěn jiǎndān, jiù shì zhèlǐ lí gōngsī bǐjiào jìn. | The reason I moved is simple: this place is closer to work. | 原因 | 
+我找到我的手機了！ | Wǒ zhǎodào wǒ de shǒujī le! | I found my phone! | 找到 | 
+我在網路上找到一間很便宜的房子。 | Wǒ zài wǎnglù shàng zhǎodào yì jiān hěn piányí de fángzi. | I found a really cheap place online. | 找到 | 
+他畢業以後找了半年，最後找到一份很喜歡的工作。 | Tā bìyè yǐhòu zhǎo le bàn nián, zuìhòu zhǎodào yí fèn hěn xǐhuān de gōngzuò. | After graduating he looked for half a year, and in the end he found a job he really likes. | 找到 | 
+他母親是老師。 | Tā mǔqīn shì lǎoshī. | His mother is a teacher. | 母親 | 
+母親節的時候我會打電話給我媽。 | Mǔqīn jié de shíhòu wǒ huì dǎ diànhuà gěi wǒ mā. | On Mother's Day I'll call my mom. | 母親 | 
+我的母親是台灣人，所以我小時候常常回台灣過年。 | Wǒ de mǔqīn shì Táiwān rén, suǒyǐ wǒ xiǎoshíhòu chángcháng huí Táiwān guò nián. | My mother is Taiwanese, so as a kid I often went back to Taiwan for Chinese New Year. | 母親 | 
+我老闆的兒子三歲了。 | Wǒ lǎobǎn de érzi sān suì le. | My boss's son is three. | 兒子 | 
+他兒子在美國念大學，很少回來。 | Tā érzi zài Měiguó niàn dàxué, hěn shǎo huílái. | His son is at university in the US and rarely comes home. | 兒子 | 
+我們房東有兩個兒子，大兒子結婚了，小兒子還在念書。 | Wǒmen fángdōng yǒu liǎng ge érzi, dà érzi jiéhūn le, xiǎo érzi hái zài niànshū. | Our landlord has two sons; the older one is married and the younger one is still in school. | 兒子 | 
+十八歲以上才能喝酒。 | Shíbā suì yǐshàng cái néng hē jiǔ. | You have to be eighteen or older to drink. | 以上 | 
+這家店買五百元以上可以打九折。 | Zhè jiā diàn mǎi wǔbǎi yuán yǐshàng kěyǐ dǎ jiǔ zhé. | At this shop you get ten percent off if you spend five hundred dollars or more. | 以上 | 
+我每天要坐一個小時以上的捷運，所以常常在車上看書。 | Wǒ měitiān yào zuò yí ge xiǎoshí yǐshàng de jiéyùn, suǒyǐ chángcháng zài chē shàng kànshū. | I spend over an hour on the MRT every day, so I often read on the train. | 以上 | 
+我的錢包在桌子底下。 | Wǒ de qiánbāo zài zhuōzi dǐxia. | My wallet is under the table. | 底 | 
+我月底就沒錢了，只能吃泡麵。 | Wǒ yuèdǐ jiù méi qián le, zhǐ néng chī pàomiàn. | By the end of the month I'm broke and can only eat instant noodles. | 底 | 
+我們打算年底去日本玩，現在已經開始找便宜的機票了。 | Wǒmen dǎsuàn nián dǐ qù Rìběn wán, xiànzài yǐjīng kāishǐ zhǎo piányí de jī piào le. | We're planning a trip to Japan at the end of the year and have already started looking for cheap flights. | 底 | 
+我不太會畫畫。 | Wǒ bútài huì huà huà. | I'm not very good at drawing. | 畫 | 
+他畫的貓很可愛，像真的一樣。 | Tā huà de māo hěn kě'ài, xiàng zhēnde yíyàng. | The cat he drew is really cute; it looks real. | 畫 | 
+我妹妹從小就很喜歡畫畫，現在想去法國學畫畫。 | Wǒ mèimei cóng xiǎo jiù hěn xǐhuān huà huà, xiànzài xiǎng qù Fǎguó xué huà huà. | My sister has loved drawing since she was little, and now she wants to study painting in France. | 畫 | 
+一切都很順利。 | Yīqiè dōu hěn shùnlì. | Everything went smoothly. | 一切 | 
+搬到新家以後，一切都還習慣嗎？ | Bān dào xīn jiā yǐhòu, yīqiè dōu hái xíguàn ma? | Are you settling in to everything since you moved? | 一切 | 
+剛來台灣的時候一切都很新鮮，每天都想出去走走。 | Gāng lái Táiwān de shíhòu yīqiè dōu hěn xīnxiān, měitiān dōu xiǎng chūqù zǒuzou. | When I'd just arrived in Taiwan everything felt new, and I wanted to go out and explore every day. | 一切 | 
+我不敢(gǎn)吃臭豆腐。 | Wǒ bù gǎn chī chòu dòufǔ. | I don't dare eat stinky tofu. | 敢 | 
+你敢(gǎn)一個人晚上去爬山嗎？ | Nǐ gǎn yí ge rén wǎnshàng qù páshān ma? | Would you dare go hiking alone at night? | 敢 | 
+我中文說得不好，所以剛開始不太敢(gǎn)跟台灣人說話。 | Wǒ Zhōngwén shuō de bù hǎo, suǒyǐ gāng kāishǐ bútài gǎn gēn Táiwān rén shuōhuà. | My Chinese wasn't good, so at first I didn't really dare talk to Taiwanese people. | 敢 | 
+我身上只有一百元。 | Wǒ shēn shàng zhǐyǒu yìbǎi yuán. | I only have a hundred dollars on me. | 只有 | 
+這個問題只有你能幫我了。 | Zhège wèntí zhǐyǒu nǐ néng bāng wǒ le. | You're the only one who can help me with this. | 只有 | 
+我們家附近只有一家便利商店，晚上想買東西很不方便。 | Wǒmen jiā fùjìn zhǐyǒu yì jiā biànlì shāngdiàn, wǎnshàng xiǎng mǎi dōngxi hěn bù fāngbiàn. | There's only one convenience store near us, so it's a pain to buy anything at night. | 只有 | 
+我們老師是女的。 | Wǒmen lǎoshī shì nǚ de. | Our teacher is a woman. | 女 | 
+我們班的女生比男生多。 | Wǒmen bān de nǚshēng bǐ nánshēng duō. | There are more girls than boys in our class. | 女 | 
+我有一個女同事每天都自己帶便當，說這樣比較健康。 | Wǒ yǒu yí ge nǚ tóngshì měitiān dōu zìjǐ dài biàndāng, shuō zhèyàng bǐjiào jiànkāng. | A woman I work with brings her own lunch every day; she says it's healthier. | 女 | 
+這種袋子很環保。 | Zhè zhǒng dàizi hěn huánbǎo. | These bags are good for the environment. | 環保 | 
+用環保杯買咖啡可以便宜五元。 | Yòng huánbǎo bēi mǎi kāfēi kěyǐ piányí wǔ yuán. | If you bring a reusable cup, your coffee is five dollars cheaper. | 環保 | 
+我現在都自己帶筷子出門，這樣比較環保，也比較衛生。 | Wǒ xiànzài dōu zìjǐ dài kuàizi chūmén, zhèyàng bǐjiào huánbǎo, yě bǐjiào wèishēng. | I always carry my own chopsticks now; it's better for the environment and cleaner too. | 環保 | 
+這座橋晚上很漂亮。 | Zhè zuò qiáo wǎnshàng hěn piàoliàng. | This bridge is beautiful at night. | 座 | 
+台北附近有好幾座山可以爬。 | Táiběi fùjìn yǒu hǎo jǐ zuò shān kěyǐ pá. | There are quite a few mountains to hike near Taipei. | 座 | 
+捷運上的座位不多，所以我每天早上都只能站著。 | Jiéyùn shàng de zuòwèi bù duō, suǒyǐ wǒ měitiān zǎoshàng dōu zhǐ néng zhàn zhe. | There aren't many seats on the MRT, so every morning I have to stand. | 座 | 
+你有聽到外面的聲音嗎？ | Nǐ yǒu tīngdào wàimiàn de shēngyīn ma? | Did you hear that noise outside? | 聽到 | 
+我剛剛好像聽到有人在叫我。 | Wǒ gānggang hǎoxiàng tīngdào yǒu rén zài jiào wǒ. | I think I just heard someone calling me. | 聽到 | 
+我在房間裡沒聽到手機響，所以錯過了朋友的電話。 | Wǒ zài fángjiān lǐ méi tīngdào shǒujī xiǎng, suǒyǐ cuòguò le péngyǒu de diànhuà. | I didn't hear my phone ring in my room, so I missed my friend's call. | 聽到 | 
+這家醫院病人好多。 | Zhè jiā yīyuàn bìngrén hǎo duō. | This hospital has so many patients. | 病人 | 
+醫生說病人要多休息、多喝水。 | Yīshēng shuō bìngrén yào duō xiūxí, duō hē shuǐ. | The doctor says the patient should rest and drink plenty of water. | 病人 | 
+那位醫生對病人非常好，所以很多人都特別找他看病。 | Nà wèi yīshēng duì bìngrén fēicháng hǎo, suǒyǐ hěn duō rén dōu tèbié zhǎo tā kànbìng. | That doctor is really good to his patients, so lots of people go to him specially. | 病人 | 
+我也點同樣的。 | Wǒ yě diǎn tóngyàng de. | I'll have the same. | 同樣 | 
+他每天都穿同樣的衣服去上班。 | Tā měitiān dōu chuān tóngyàng de yīfú qù shàngbān. | He wears the same clothes to work every day. | 同樣 | 
+同樣的東西在網路上買比較便宜，所以我很少去店裡買。 | Tóngyàng de dōngxi zài wǎnglù shàng mǎi bǐjiào piányí, suǒyǐ wǒ hěn shǎo qù diàn lǐ mǎi. | The same things are cheaper online, so I rarely buy in stores. | 同樣 | 
+我朋友在教育部上班。 | Wǒ péngyǒu zài jiàoyù bù shàngbān. | My friend works at the Ministry of Education. | 部 | 
+他在人事部工作，常常要面試新人。 | Tā zài rén shì bù gōngzuò, chángcháng yào miàn shì xīnrén. | He works in HR and often has to interview new hires. | 部 | 
+這部電影我已經看過兩次了，可是還是想再看一次。 | Zhè bù diànyǐng wǒ yǐjīng kàn guò liǎng cì le, kěshì háishì xiǎng zài kàn yí cì. | I've already seen this movie twice, but I still want to see it again. | 部 | 
+我早上吃了兩顆(kē)蛋。 | Wǒ zǎoshàng chī le liǎng kē dàn. | I had two eggs this morning. | 顆 | 
+醫生說這種藥一天吃三顆(kē)。 | Yīshēng shuō zhè zhǒng yào yì tiān chī sān kē. | The doctor says to take three of these pills a day. | 顆 | 
+我昨天去看牙醫，醫生說我有一顆(kē)牙壞了，得(děi)馬上處(chǔ)理。 | Wǒ zuótiān qù kàn yá yī, yīshēng shuō wǒ yǒu yì kē yá huài le, děi mǎshàng chǔ lǐ. | I went to the dentist yesterday, and he said one of my teeth is bad and has to be dealt with right away. | 顆 | 
+我喜歡吃水果，例如芒果。 | Wǒ xǐhuān chī shuǐguǒ, lìrú mángguǒ. | I like fruit, mangoes for example. | 例如 | 
+我週末常做運動，例如跑步和游泳。 | Wǒ zhōumò cháng zuò yùndòng, lìrú pǎobù hàn yóuyǒng. | I often exercise on weekends, like running and swimming. | 例如 | 
+台灣有很多好吃的小吃，例如臭豆腐和牛肉麵。 | Táiwān yǒu hěn duō hǎochī de xiǎochī, lìrú chòu dòufǔ hàn niúròu miàn. | Taiwan has lots of great snacks, like stinky tofu and beef noodles. | 例如 | 
+我妹妹在念國小。 | Wǒ mèimei zài niàn guóxiǎo. | My little sister is in elementary school. | 國小 | 
+我家對面就是一所國小，早上很吵。 | Wǒ jiā duìmiàn jiù shì yì suǒ guóxiǎo, zǎoshàng hěn chǎo. | There's an elementary school right across from my place, so mornings are noisy. | 國小 | 
+我在一所國小教英文，那裡的小朋友都很可愛。 | Wǒ zài yì suǒ guóxiǎo jiāo Yīngwén, nàlǐ de xiǎopéngyǒu dōu hěn kě'ài. | I teach English at an elementary school, and the kids there are all adorable. | 國小 | 
+我每天七點起床。 | Wǒ měitiān qī diǎn qǐchuáng. | I get up at seven every day. | 七 | 
+我已經連續上班七天了，好累。 | Wǒ yǐjīng lián xù shàngbān qī tiān le, hǎo lèi. | I've worked seven days in a row; I'm exhausted. | 七 | 
+我們七個人一起去吃火鍋，每個人只花了三百多元。 | Wǒmen qī ge rén yìqǐ qù chī huǒguō, měi ge rén zhǐ huā le sānbǎi duō yuán. | Seven of us went out for hot pot, and each person only paid a bit over three hundred dollars. | 七 | 
+她的眼睛很漂亮。 | Tā de yǎnjīng hěn piàoliàng. | She has beautiful eyes. | 眼睛 | 
+我看電腦看太久，眼睛很累。 | Wǒ kàn diànnǎo kàn tài jiǔ, yǎnjīng hěn lèi. | I've been looking at the computer too long and my eyes are tired. | 眼睛 | 
+我的眼睛不太好，所以坐在教室後面看不清楚老師寫的字。 | Wǒ de yǎnjīng bútài hǎo, suǒyǐ zuò zài jiàoshì hòumiàn kàn bù qīngchǔ lǎoshī xiě de zì. | My eyes aren't great, so from the back of the classroom I can't read what the teacher writes. | 眼睛 | 
+謝謝你帶來的蛋糕。 | Xièxie nǐ dàilái de dàngāo. | Thanks for the cake you brought. | 帶來 | 
+颱風帶來很多雨，明天可能不用上班。 | Táifēng dàilái hěn duō yǔ, míngtiān kěnéng búyòng shàngbān. | The typhoon is bringing lots of rain, so we might not have to work tomorrow. | 帶來 | 
+便利商店給大家的生活帶來很多方便，半夜也能買東西。 | Biànlì shāngdiàn gěi dàjiā de shēnghuó dàilái hěn duō fāngbiàn, bànyè yě néng mǎi dōngxi. | Convenience stores make everyone's life much easier; you can buy things even in the middle of the night. | 帶來 | 
+我每天工作八個小時。 | Wǒ měitiān gōngzuò bā ge xiǎoshí. | I work eight hours a day. | 八 | 
+這件衣服打八折，只要四百元。 | Zhè jiàn yīfú dǎ bā zhé, zhǐyào sìbǎi yuán. | This top is twenty percent off, only four hundred dollars. | 八 | 
+我星期一早上八點有課，所以七點以前就得(děi)出門。 | Wǒ xīngqíyī zǎoshàng bā diǎn yǒu kè, suǒyǐ qī diǎn yǐqián jiù děi chūmén. | I have class at eight on Monday mornings, so I have to leave before seven. | 八 | 
+這些全部多少錢？ | Zhèxiē quánbù duōshǎo qián? | How much is all of this together? | 全部 | 
+我把房間全部打掃乾淨了。 | Wǒ bǎ fángjiān quánbù dǎsǎo gānjìng le. | I cleaned my whole room. | 全部 | 
+這次的作業我全部都寫完了，明天可以好好休息一下。 | Zhè cì de zuòyè wǒ quánbù dōu xiě wán le, míngtiān kěyǐ hǎohǎo xiūxí yíxià. | I've finished all of this homework, so tomorrow I can have a good rest. | 全部 | 
+有的菜太辣了。 | Yǒude cài tài là le. | Some of the dishes are too spicy. | 有的 | 
+有的人喜歡，有的人不喜歡。 | Yǒude rén xǐhuān, yǒude rén bù xǐhuān. | Some people like it and some don't. | 有的 | 
+我們班的同學有的住宿舍，有的在外面租房子。 | Wǒmen bān de tóngxué yǒude zhù sùshè, yǒude zài wàimiàn zū fángzi. | Some of my classmates live in the dorms and some rent places off campus. | 有的 | 
+我看了一眼(yǎn)就喜歡了。 | Wǒ kàn le yì yǎn jiù xǐhuān le. | I liked it at first glance. | 眼 | 
+他看了我一眼(yǎn)，什麼話都沒說。 | Tā kàn le wǒ yì yǎn, shénme huà dōu méi shuō. | He glanced at me and didn't say a word. | 眼 | 
+出門以前記得再看一眼(yǎn)窗戶有沒有關好，不然下雨會進水。 | Chūmén yǐqián jìde zài kàn yì yǎn chuānghù yǒu méiyǒu guān hǎo, bù rán xiàyǔ huì jìn shuǐ. | Before you go out, take another look to check the windows are shut, or the rain will get in. | 眼 | 
+不用了，謝謝你。 | Búyòng le, xièxie nǐ. | No need, thank you. | 不用 | 
+你不用來接我，我自己坐捷運回去。 | Nǐ búyòng lái jiē wǒ, wǒ zìjǐ zuò jiéyùn huíqù. | You don't need to pick me up; I'll take the MRT back myself. | 不用 | 
+這家餐廳不用訂位，可是週末去最好早一點，不然要等。 | Zhè jiā cāntīng búyòng dìngwèi, kěshì zhōumò qù zuìhǎo zǎo yìdiǎn, bù rán yào děng. | You don't need to book at this restaurant, but on weekends you'd better go early or you'll wait. | 不用 | 
+這種水果叫做什麼？ | Zhè zhǒng shuǐguǒ jiàozuò shénme? | What's this fruit called? | 叫做 | 
+在台灣，摩托車叫做機車。 | Zài Táiwān, mótuōchē jiàozuò jīchē. | In Taiwan, a motorbike is called a jīchē. | 叫做 | 
+學校附近有一家咖啡店叫做小日子，那裡的蛋糕很好吃。 | Xuéxiào fùjìn yǒu yì jiā kāfēidiàn jiàozuò xiǎo rìzi, nàlǐ de dàngāo hěn hǎochī. | There's a café near school called Little Days, and its cakes are delicious. | 叫做 | 
+一個人住很自由。 | Yí ge rén zhù hěn zìyóu. | Living on your own gives you a lot of freedom. | 自由 | 
+我喜歡一個人旅行，比較自由。 | Wǒ xǐhuān yí ge rén lǚxíng, bǐjiào zìyóu. | I like traveling alone; I'm freer that way. | 自由 | 
+我們公司上班時間很自由，只要做完工作，幾點來都可以。 | Wǒmen gōngsī shàngbān shíjiān hěn zìyóu, zhǐyào zuò wán gōngzuò, jǐ diǎn lái dōu kěyǐ. | Our company's hours are flexible; as long as you get your work done, you can come in whenever you like. | 自由 | 
+你今天辛苦了！ | Nǐ jīntiān xīnkǔ le! | Thanks for all your hard work today! | 辛苦 | 
+每天這麼早起床上班，真的很辛苦。 | Měitiān zhème zǎo qǐchuáng shàngbān, zhēnde hěn xīnkǔ. | Getting up this early for work every day is really tough. | 辛苦 | 
+我媽一個人把我們三個孩子帶大，真的很辛苦。 | Wǒ mā yí ge rén bǎ wǒmen sān ge háizi dài dà, zhēnde hěn xīnkǔ. | My mom raised the three of us on her own; it was really hard for her. | 辛苦 | 
+公園裡有很多樹(shù)。 | Gōngyuán lǐ yǒu hěn duō shù. | There are lots of trees in the park. | 樹 | 
+我家前面的那些樹(shù)已經很老了。 | Wǒ jiā qiánmiàn de nàxiē shù yǐjīng hěn lǎo le. | The trees in front of my house are already very old. | 樹 | 
+夏天很熱的時候，我喜歡坐在公園的樹(shù)下看書。 | Xiàtiān hěn rè de shíhòu, wǒ xǐhuān zuò zài gōngyuán de shù xià kànshū. | When it's really hot in summer, I like to sit under the trees in the park and read. | 樹 | 
+你有什麼困難嗎？ | Nǐ yǒu shénme kùnnán ma? | Are you having any trouble? | 困難 | 
+如果有困難，隨時可以找我。 | Rúguǒ yǒu kùnnán, suí shí kěyǐ zhǎo wǒ. | If you run into any trouble, come find me anytime. | 困難 | 
+對外國人來說，在台北找到便宜的房子很困難。 | Duì wàiguó rén lái shuō, zài Táiběi zhǎodào piányí de fángzi hěn kùnnán. | For foreigners, finding a cheap place in Taipei is hard. | 困難 | 
+你喜歡哪類音樂？ | Nǐ xǐhuān nǎ lèi yīnyuè? | What kind of music do you like? | 類 | 
+在台灣，垃圾一定要分類才能丟。 | Zài Táiwān, lèsè yídìng yào fēnlèi cái néng diū. | In Taiwan you have to sort your rubbish before you can throw it out. | 類 | 
+我比較喜歡看這類輕鬆的電影，看完心情會很好。 | Wǒ bǐjiào xǐhuān kàn zhè lèi qīngsōng de diànyǐng, kàn wán xīnqíng huì hěn hǎo. | I prefer light movies like this; they put me in a good mood. | 類 | 
+也許他忘了吧。 | Yěxǔ tā wàngle ba. | Maybe he forgot. | 也許 | 
+也許明天會下雨，你最好帶傘。 | Yěxǔ míngtiān huì xiàyǔ, nǐ zuìhǎo dài sǎn. | It might rain tomorrow; you'd better take an umbrella. | 也許 | 
+他今天沒來上課，也許是生病了，我下課打電話問問他。 | Tā jīntiān méi lái shàngkè, yěxǔ shì shēngbìng le, wǒ xiàkè dǎ diànhuà wèn wèn tā. | He didn't come to class today, maybe he's sick; I'll call him after class. | 也許 | 
+走了一天，我的腳好痛。 | Zǒu le yì tiān, wǒ de jiǎo hǎo tòng. | After walking all day, my feet really hurt. | 腳 | 
+我的腳太大，很難買到合適的鞋子。 | Wǒ de jiǎo tài dà, hěn nán mǎi dào héshì de xiézi. | My feet are too big; it's hard to find shoes that fit. | 腳 | 
+昨天踢球的時候腳被踢到了，現在走路還有一點痛。 | Zuótiān tī qiú de shíhòu jiǎo bèi tī dào le, xiànzài zǒulù háiyǒu yìdiǎn tòng. | My foot got kicked playing soccer yesterday, and it still hurts a bit to walk. | 腳 | 
+你男朋友是哪裡人？ | Nǐ nánpéngyǒu shì nǎlǐ rén? | Where's your boyfriend from? | 男 | 
+我們公司的男同事比女同事多。 | Wǒmen gōngsī de nán tóngshì bǐ nǚ tóngshì duō. | There are more men than women at my company. | 男 | 
+我們宿舍分男生和女生，男生住一樓到三樓。 | Wǒmen sùshè fēn nánshēng hàn nǚshēng, nánshēng zhù yī lóu dào sān lóu. | Our dorm is split into men and women, and the men live on floors one to three. | 男 | 
+這家的牛肉麵好吃極了！ | Zhè jiā de niúròu miàn hǎochī jí le! | The beef noodles here are amazing! | 極 | 
+今天天氣好極了，我們去爬山吧。 | Jīntiān tiānqì hǎo jí le, wǒmen qù páshān ba. | The weather is fantastic today; let's go hiking. | 極 | 
+他平常極少請假，今天沒來一定是有什麼特別的事。 | Tā píngcháng jí shǎo qǐng jià, jīntiān méi lái yídìng shì yǒu shénme tèbié de shì. | He almost never takes time off, so if he didn't come today something must have come up. | 極 | 
+這些都是生活小知識。 | Zhèxiē dōu shì shēnghuó xiǎo zhīshì. | These are all handy everyday tips. | 知識 | 
+我想多學一點電腦方面的知識。 | Wǒ xiǎng duō xué yìdiǎn diànnǎo fāngmiàn de zhīshì. | I want to learn more about computers. | 知識 | 
+上網可以學到很多知識，可是也要小心有些消息不是真的。 | Shàngwǎng kěyǐ xué dào hěn duō zhīshì, kěshì yě yào xiǎoxīn yǒu xiē xiāoxí búshì zhēnde. | You can learn a lot online, but you have to watch out because some of what you read isn't true. | 知識 | 
+我今天心情很好。 | Wǒ jīntiān xīnqíng hěn hǎo. | I'm in a good mood today. | 心情 | 
+下雨天我的心情就不太好。 | Xiàyǔ tiān wǒ de xīnqíng jiù bútài hǎo. | Rainy days put me in a bad mood. | 心情 | 
+他最近工作壓力很大，心情不好，你別跟他開玩笑。 | Tā zuìjìn gōngzuò yālì hěn dà, xīnqíng bù hǎo, nǐ bié gēn tā kāi wánxiào. | He's under a lot of pressure at work lately and in a bad mood, so don't joke around with him. | 心情 | 
+你以前騎過馬嗎？ | Nǐ yǐqián qí guò mǎ ma? | Have you ever ridden a horse? | 馬 | 
+我小時候在農場騎過一次馬。 | Wǒ xiǎoshíhòu zài nóng chǎng qí guò yí cì mǎ. | I rode a horse once on a farm when I was little. | 馬 | 
+我弟弟很喜歡馬，每次去動物園都要在那裡看很久。 | Wǒ dìdi hěn xǐhuān mǎ, měi cì qù dòng wù yuán dōu yào zài nàlǐ kàn hěn jiǔ. | My little brother loves horses; every time we go to the zoo he watches them for ages. | 馬 | 
+你怎麼現在才來呀(ya)？ | Nǐ zěnme xiànzài cái lái ya? | Why are you only getting here now? | 呀 | 
+好呀(ya)，我們明天一起去吃吧！ | Hǎo ya, wǒmen míngtiān yìqǐ qù chī ba! | Sure, let's go eat together tomorrow! | 呀 | 
+這家店的東西這麼好吃呀(ya)，難怪每天都有那麼多人。 | Zhè jiā diàn de dōngxi zhème hǎochī ya, nánguài měitiān dōu yǒu nàme duō rén. | So the food here is this good! No wonder it's packed every day. | 呀 | 
+除了他，大家都來了。 | Chúle tā, dàjiā dōu lái le. | Everyone came except him. | 除 | 
+除非下大雨，不然我每天都騎機車上班。 | Chú fēi xià dà yǔ, bù rán wǒ měitiān dōu qí jīchē shàngbān. | Unless it's pouring, I ride my scooter to work every day. | 除 | 
+這家店除了牛肉麵以外，小籠包也很有名，一定要試試。 | Zhè jiā diàn chúle niúròu miàn yǐwài, xiǎolóngbāo yě hěn yǒumíng, yídìng yào shì shì. | Besides the beef noodles, this place is famous for its soup dumplings; you have to try them. | 除 | 
+你可以給我一個例子嗎？ | Nǐ kěyǐ gěi wǒ yí ge lìzi ma? | Could you give me an example? | 例子 | 
+老師用了很多例子，所以大家都聽懂了。 | Lǎoshī yòng le hěn duō lìzi, suǒyǐ dàjiā dōu tīng dǒng le. | The teacher used lots of examples, so everyone understood. | 例子 | 
+這個語法我還是不太會用，你可以再多說幾個例子嗎？ | Zhège yǔfǎ wǒ háishì bútài huì yòng, nǐ kěyǐ zài duō shuō jǐ ge lìzi ma? | I still can't really use this grammar; could you give me a few more examples? | 例子 | 
+你可以讀(dú)一下這段嗎？ | Nǐ kěyǐ dú yíxià zhè duàn ma? | Could you read this paragraph out loud? | 讀 | 
+我弟弟現在在台北讀(dú)大學。 | Wǒ dìdi xiànzài zài Táiběi dú dàxué. | My little brother is at university in Taipei now. | 讀 | 
+老師要我們每天大聲讀(dú)課文十分鐘，這樣發音會比較好。 | Lǎoshī yào wǒmen měitiān dà shēng dú kè wén shí fēnzhōng, zhèyàng fāyīn huì bǐjiào hǎo. | The teacher wants us to read the lesson aloud for ten minutes a day, so our pronunciation will improve. | 讀 | 
+我們走錯方向了！ | Wǒmen zǒu cuò fāngxiàng le! | We're going the wrong way! | 方向 | 
+你知道捷運站在哪個方向嗎？ | Nǐ zhīdào jiéyùn zhàn zài nǎge fāngxiàng ma? | Do you know which way the MRT station is? | 方向 | 
+我是一個沒有方向感的人，在台北常常走錯路。 | Wǒ shì yí ge méiyǒu fāngxiàng gǎn de rén, zài Táiběi chángcháng zǒu cuò lù. | I have no sense of direction, so I often go the wrong way in Taipei. | 方向 | 
+這裡的水很深(shēn)。 | Zhèlǐ de shuǐ hěn shēn. | The water here is deep. | 深 | 
+我比較喜歡深(shēn)藍色的外套。 | Wǒ bǐjiào xǐhuān shēn lánsè de wàitào. | I prefer dark blue jackets. | 深 | 
+這條河看起來不深(shēn)，可是其實很深(shēn)，不要在這裡游泳。 | Zhè tiáo hé kàn qǐlái bù shēn, kěshì qíshí hěn shēn, búyào zài zhèlǐ yóuyǒng. | This river doesn't look deep, but it actually is, so don't swim here. | 深 | 
+我的電腦壞了。 | Wǒ de diànnǎo huài le. | My computer is broken. | 電腦 | 
+我每天用電腦工作八個小時。 | Wǒ měitiān yòng diànnǎo gōngzuò bā ge xiǎoshí. | I work on a computer eight hours a day. | 電腦 | 
+這台電腦是我上大學的時候買的，現在已經有點慢了。 | Zhè tái diànnǎo shì wǒ shàng dàxué de shíhòu mǎi de, xiànzài yǐjīng yǒu diǎn màn le. | I bought this computer when I started university, and it's getting a bit slow now. | 電腦 | 
+我每天走一萬步。 | Wǒ měitiān zǒu yíwàn bù. | I walk ten thousand steps a day. | 步 | 
+上了三個月的課，你的中文進步很多。 | Shàng le sān ge yuè de kè, nǐ de Zhōngwén jìnbù hěn duō. | After three months of classes, your Chinese has improved a lot. | 步 | 
+我們先別急，一步一步慢慢來，一定可以做完。 | Wǒmen xiān bié jí, yí bù yí bù mànmàn lái, yídìng kěyǐ zuò wán. | Let's not rush; one step at a time, and we'll definitely get it done. | 步 | 
+你先別動，我幫你拍張照。 | Nǐ xiān bié dòng, wǒ bāng nǐ pāi zhāng zhào. | Don't move, I'll take a picture of you. | 動 | 
+我搬不動這個桌子，你可以幫我嗎？ | Wǒ bān bú dòng zhège zhuōzi, nǐ kěyǐ bāng wǒ ma? | I can't move this table on my own; can you help me? | 動 | 
+我今天走了太多路，現在腳痛得一步都走不動了。 | Wǒ jīntiān zǒu le tài duō lù, xiànzài jiǎo tòng de yí bù dōu zǒu bú dòng le. | I walked too much today; my feet hurt so much I can't take another step. | 動 | 
+他上班經常遲到。 | Tā shàngbān jīngcháng chídào. | He's often late for work. | 經常 | 
+我經常在家附近的夜市吃晚餐。 | Wǒ jīngcháng zài jiā fùjìn de yèshì chī wǎncān. | I often have dinner at the night market near my place. | 經常 | 
+台北夏天經常下午下大雨，所以出門最好帶一把傘。 | Táiběi xiàtiān jīngcháng xiàwǔ xià dà yǔ, suǒyǐ chūmén zuìhǎo dài yì bǎ sǎn. | In Taipei summers it often pours in the afternoon, so you'd better take an umbrella when you go out. | 經常 | 

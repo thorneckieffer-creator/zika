@@ -106,6 +106,7 @@ function homeSet(T,M,today,p){
       ${sub?`<div class="small muted" style="margin-top:3px">${sub}</div>`:''}${rolled}
       ${left?`<div style="margin-top:12px"><button class="btn big" onclick="go('rev')">${done?'Keep going':'Start'}</button></div>`:''}
       <div style="margin-top:${left?10:12}px">${open}</div>
+      ${fin&&snTodayIds().length?`<div style="margin-top:10px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
     </div></div>`;
 }
 /* 3. yesterday, when it was left unfinished; or how long it has been */

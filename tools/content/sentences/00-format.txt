@@ -1,0 +1,17 @@
+# Sentences around every word and grammar point (v72). Checked and installed by tools/check_sentences.py.
+#
+# A file starts with "# lesson: B3 L1" (its sentences use only characters met by the end of that lesson), or with
+# "# core" (sentences for the Core 1000 words the course does not teach: the course's characters and the target's).
+# Then one sentence a line:
+#
+#     Chinese | pinyin | English | target | grammar point
+#
+#   Chinese   traditional, Taiwan usage, ending in 。？！; a reading can be forced in place: 你得(děi)去
+#   pinyin    leave it empty and run  python3 tools/check_sentences.py --fill FILE : the course's own reading is written in
+#   English   plain, natural English for what the sentence means
+#   target    the course word the sentence is for (as WORDS writes it); for a grammar point's own sentence, the pattern
+#             with … between its pieces (不管…都); for a Core 1000 sentence, the Core 1000 word
+#   grammar   the grammar point's id (g31-1) when the sentence shows one; empty otherwise
+#
+# Every word of a covered lesson (not a name) has three sentences: short 6–10 characters, middle 10–16, long 16–24 with
+# a comma (two clauses). Every grammar point has eight. Lines starting with # are notes.

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 const tabs = ['home', 'rev', 'drill', 'gram', 'brain', 'lib', 'set', 'catch', 'my'];
-const drills = ['reh', 'rec', 'tone', 'dict', 'sent', 'speak', 'wp', 'read', 'listen', 'sdict', 'mtest', 'tcoach', 'story', 'usage'];
+const drills = ['reh', 'rec', 'tone', 'dict', 'speak', 'wp', 'read', 'listen', 'sn', 'mtest', 'tcoach', 'story', 'usage'];
 const CODE = 'zika-test01';   /* a made-up sync code: the harness's cloud is in memory */
 const SHEETS = ', .modal-card, #syncModal';   /* sheets and modals sit outside the view they belong to */
 
@@ -589,6 +589,71 @@ export const scenarios = [
         C.ok(/CC BY 4.0/.test(document.getElementById('aboutCard').textContent), 'no credit in About'); return [...t.querySelectorAll('input[aria-label^="TOCFL"]')].map(i => i.value)` },
     { name: 'today-in-march', js: `__setNow(Date.parse('2027-03-10T09:30:00+08:00')); tmDayTurn(); go('home'); const c = document.querySelector('#vHome .coming');
         C.ok(/TOCFL registration opens/.test(c.textContent), 'the registration is not on Today 30 days out'); return c.textContent.replace(/ +/g, ' ').slice(0, 200)` }] },
+
+  /* v72: 句子 Sentences. On the fixture deck on the first day of Book 3: the data loads on demand, a round of each of the
+     five modes (tiles tapped into order, a wrong order, four choices, typing, 聽一聽, 說一說, 翻一翻 with its other way),
+     the day's log, 聽一聽 moving a word on the ladder once and only once, Today's offer once the set is done, the word page
+     in the dictionary, the pattern card and Build 5 in Grammar, the 搭配 line on the answer side. */
+  { name: 'sentences', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
+    { name: 'not-at-start-up', js: `
+        window.C = { ok(c, msg) { if (!c) throw new Error('sentences: ' + msg); return c; },
+          wait: () => new Promise(r => __realSetTimeout(r, 60)),
+          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
+          answer() { const q = snCur(); if (!q) return; if (q.mode === 'build') { q.words.forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck(); }
+            else if (q.mode === 'fill') snPick(q.t); else { if (q.state === 'ask') snShow(); snMark(true); } },
+          round(mode) { SN.mode = mode; SN.scope = 'week'; snStart(); } };
+        C.ok(typeof SENTENCES === 'undefined', 'the sentences were loaded at start-up');
+        C.ok(![...document.scripts].some(s => /data\\/sentences\\.js/.test(s.src)), 'data/sentences.js is in the page at start-up');
+        return C.sit()`, noShot: true },
+    { name: 'menu', js: `go('drill'); C.ok(document.querySelector('#vDrill [onclick*="startDrill(\\'sn\\')"]'), 'no Sentences tile'); startDrill('sn'); await snLoad(); await C.wait();
+        C.ok(snReady(), 'the sentences did not load'); const t = document.getElementById('vDrill').textContent;
+        C.ok(/排一排/.test(t) && /填一填/.test(t) && /聽一聽/.test(t) && /說一說/.test(t) && /翻一翻/.test(t), 'a mode is missing');
+        C.ok(snIdx().list.every(s => s.key.startsWith('c:') || s.L <= shLesson() || !snOk(s)), 'a sentence before its lesson');
+        return [snIdx().list.length, snLessons(), snChoose('build', 'week', 10).length]` },
+    { name: 'build-tiles', js: `C.round('build'); await C.wait(); const q = snCur(); C.ok(q && q.mode === 'build', 'no build round');
+        C.ok(q.tiles.length - q.words.length >= 1, 'no tile that does not belong'); C.ok(SN.R.qs.length === 10, 'a round of ' + SN.R.qs.length);
+        const b = document.querySelector('#vDrill .sn-tiles button').getBoundingClientRect(); C.ok(b.height >= 44 && b.width >= 44, 'a tile too small to tap: ' + [b.width, b.height]);
+        return [q.s.en, q.tiles]` },
+    { name: 'build-right', js: `const q = snCur(); q.words.forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck();
+        C.ok(q.ok === true, 'the right order was marked wrong'); C.ok(document.querySelector('#vDrill .sn-model'), 'the sentence is not shown'); return q.mine.join(' ')` },
+    { name: 'build-extra-tile', js: `const q = snCur(); C.ok(snInOrder(['我', '很', '多', '好'], ['我', '很', '好']).join() === 'true,true,false,true', 'an extra tile marks the rest wrong'); return snInOrder(['我', '很', '多', '好'], ['我', '很', '好'])`, noShot: true },
+    { name: 'build-wrong', js: `snNext(); const q = snCur(); q.words.slice().reverse().forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck();
+        C.ok(q.words.length < 2 || q.ok === false, 'a reversed order was marked right'); C.ok(q.words.length < 2 || document.querySelector('#vDrill .sn-line .no'), 'what went wrong is not shown'); return [q.ok, q.mine.join(' ')]` },
+    { name: 'build-done', js: `while (SN.R.k < SN.R.qs.length) { if (snCur().state !== 'done') C.answer(); snNext(); }
+        const t = document.getElementById('vDrill').textContent; C.ok(/right first time/.test(t), 'no end of round'); return t.replace(/\\s+/g, ' ').slice(0, 160)` },
+    { name: 'fill-easy', js: `snExit(); startDrill('sn'); SN.hard = false; C.round('fill'); await C.wait(); const q = snCur(); C.ok(q.opts.length === 4 && q.opts.includes(q.t), 'not four choices with the word'); return [q.pre + '＿' + q.post, q.opts]` },
+    { name: 'fill-easy-answer', js: `const q = snCur(); snPick(q.t); C.ok(q.ok, 'the right choice was marked wrong'); return q.t` },
+    { name: 'fill-hard', js: `snExit(); startDrill('sn'); SN.hard = true; C.round('fill'); await C.wait(); const q = snCur(), i = document.getElementById('snIn'); C.ok(i, 'no box to type in'); C.ok(document.activeElement === i, 'the box is not ready to type in');
+        const bx = document.querySelector('#vDrill .sn-type .btn').getBoundingClientRect(), card = document.querySelector('#vDrill .sn-box').getBoundingClientRect(); C.ok(bx.right <= card.right + 1, 'Check runs off the card: ' + [bx.right, card.right]);
+        i.value = q.t; snType();
+        C.ok(q.ok, 'the typed word was marked wrong'); SN.hard = false; return q.t` },
+    { name: 'hear', js: `snExit(); startDrill('sn'); C.round('hear'); await C.wait(); const q = snCur(); C.ok(q.mode === 'hear' && !document.querySelector('#vDrill .sn-model'), 'the sentence shows before it is asked for'); return q.s.en` },
+    { name: 'hear-shown', js: `snShow(); C.ok(document.querySelector('#vDrill .sn-model'), 'the sentence is not shown'); return document.querySelector('#vDrill .sn-model .zh').textContent` },
+    { name: 'hear-moves-once', js: `C.next(); C.sit(); C.next(); go('drill'); startDrill('sn'); SN.mode = 'hear'; SN.scope = 'week'; snStart(); await C.wait();
+        const q = snCur(), id = q.s.key; C.ok(byId[id] && tmOnLadder(id), 'the first 聽一聽 sentence is not of a word on the ladder: ' + id);
+        const before = JSON.stringify(tmWordSt(id)); snShow(); snMark(true); const mid = JSON.stringify(tmWordSt(id));
+        C.ok(before !== mid, 'a written sentence did not count as a write');
+        const again = snIdx().list.find(s => s.key === id && s !== q.s); SN.R.qs.splice(SN.R.k + 1, 0, snQ('hear', again)); snNext(); snShow(); snMark(true);
+        C.ok(JSON.stringify(tmWordSt(id)) === mid, 'the same word moved twice in a day'); return [id, before, mid]`, noShot: true },
+    { name: 'say', js: `snExit(); startDrill('sn'); C.round('say'); await C.wait(); const q = snCur(); C.ok(q.mode === 'say' && document.querySelector('#vDrill .sn-model'), 'no sentence to say'); return q.s.zh` },
+    { name: 'say-marked', js: `snMark(true); return snLogOf(dkey(new Date()))` },
+    { name: 'translate', js: `snExit(); startDrill('sn'); C.round('tran'); await C.wait(); const q = snCur(); C.ok(!document.querySelector('#vDrill .sn-model'), 'the Chinese shows before it is asked for'); C.ok(q.s.alt, 'the first 翻一翻 sentence has no other way'); return q.s.en` },
+    { name: 'translate-shown', js: `snShow(); C.ok(document.querySelectorAll('#vDrill .sn-model').length === 2, 'not two ways to say it'); return [...document.querySelectorAll('#vDrill .sn-model .zh')].map(e => e.textContent)` },
+    { name: 'the-log', js: `snMark(true); const L = snLogOf(dkey(new Date())); C.ok(L.n === 4 && L.ok === 4, 'the day log is wrong: ' + JSON.stringify(L)); snExit(); startDrill('sn'); return document.querySelector('#vDrill .card').textContent.match(/Today: [^·]*(· \\d+ right first time)?/)[0]` },
+    { name: 'today-offer', js: `snExit(); C.sit(); go('home'); C.ok(tmLeft() === 0, 'the day set is not done'); const b = [...document.querySelectorAll('#vHome button')].find(x => /10 sentences · today/.test(x.textContent));
+        C.ok(b, 'Today does not offer the sentences'); C.ok(!b.classList.contains('big') || b.classList.contains('ghost'), 'the offer is a second filled button');
+        C.ok(b.getBoundingClientRect().height < 44, 'the offer wraps onto two lines'); b.click(); await snLoad(); await C.wait();
+        C.ok(view === 'drill' && SN.R && SN.R.title === 'Today’s words', 'the offer did not start a round'); return [SN.R.qs.length, SN.R.mode]` },
+    { name: 'word-page', js: `snExit(); dcOpen('開學'); await snLoad(); await C.wait(); const p = document.getElementById('dcPage'); C.ok(p && /搭配/.test(p.textContent) && /句子/.test(p.textContent) && /比一比/.test(p.textContent), 'the word page is not in the entry');
+        p.scrollIntoView(); return p.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
+    { name: 'pattern-card', js: `dcClose(); go('gram'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await snLoad(); await C.wait(); const c = document.querySelector('#vGram .sn-pat');
+        C.ok(c && /The trap/.test(c.textContent) && c.querySelectorAll('.gsent').length === 3, 'no pattern card'); c.scrollIntoView(); return c.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
+    { name: 'pattern-card-later', js: `const L = shLesson() + 1; gramLesson = L; gramOpen = { 0: true }; renderGram(); await C.wait(); const c = document.querySelector('#vGram .sn-pat');
+        C.ok(!c || !c.querySelector('.gsent'), 'a later lesson shows its sentences'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await C.wait(); return [L, c ? c.textContent.replace(/\\s+/g, ' ').slice(0, 120) : '']`, noShot: true },
+    { name: 'build-five', js: `document.querySelector('#vGram .sn-pat .btn').click(); await C.wait(); C.ok(view === 'drill' && SN.R && SN.R.qs.length === 5 && SN.R.mode === 'build', 'Build 5 did not start five'); C.ok(SN.R.qs.every(q => q.s.g === 'g31-1' || q.s.key === 'g:g31-1'), 'a sentence of another point'); return SN.R.title` },
+    { name: 'answer-side', js: `snExit(); C.next(); go('rev'); let n = 0, seen = ''; while (TS.on && TS.cur && n < 200) { tmSitReveal(); const c = document.querySelector('#vRev .sn-collo'); if (c) { seen = c.textContent; break; } tmSitKey(3); __tick(8000); n++; }
+        C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },
 
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
   { name: 'roam-b', fixture: 'deck', sizes: ['tablet'], monkeys: [{ name: 'roam', steps: 260, seed: 8, dayEvery: 90 }] },

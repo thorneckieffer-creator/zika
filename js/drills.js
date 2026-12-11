@@ -1,6 +1,6 @@
 /* The Drill tab: the list of drills (DMODES), the full-screen ones that paint the tab themselves (DRILL_SCREENS),
-   and the drills that live here: recognition, tones, dictation, sentences, speaking and recording, 口試, which-one,
-   the reading sprint and sentence dictation. */
+   and the drills that live here: recognition, tones, dictation, speaking and recording, 口試, which-one and the
+   reading sprint. Sentences (句子, five modes) are js/sentences.js. */
 
 /* A miss in a drill, of a word that is not on the ladder (a word on it takes the miss as a write: tmWrite). It goes
    on the hard list, and a word of the older books missed in recognition has its read card marked missed. A hit
@@ -16,7 +16,7 @@ function drillMiss(wid,mode){
 /* the drills, in the order their tiles are shown: [mode, name, what it is] */
 const DMODES=[
   ['reh','聽寫 rehearsal','a set, as in class · hear it all, write it all, mark it'],
-  ['sdict','句子聽寫 Sentence dictation','hear a sentence · write all of it'],
+  ['sn','句子 Sentences','排一排 · 填一填 · 聽一聽 · 說一說 · 翻一翻 · rounds of ten'],
   ['rec','認字 Recognition','see it · know it'],
   ['wp','句型 Which pattern?','他十點＿＿來 · 就 or 才？ · the test that decides'],
   ['dict','聽寫 Dictation','one word at a time · pinyin → write it'],
@@ -24,7 +24,6 @@ const DMODES=[
   ['mtest','寫字測驗 Crash course','English + pinyin → write it · sort into six piles'],
   ['listen','聽力 Listening','dialogue lines read aloud · hide text · shadow'],
   ['read','閱讀 Reading sprint','ten sentences, tap what you don’t know'],
-  ['sent','造句 Sentences','build with the grammar'],
   ['speak','口說 Speaking','say it · record it'],
   ['tcoach','聲調教練 Tone coach','record yourself · see your tones against a native speaker'],
   ['story','短文 Stories','short readings from the words you know · tap for meanings'],
@@ -56,8 +55,6 @@ function startDrill(mode){
   recKill();if(mode!=='listen')try{lpStop();}catch(e){}
   /* the mastery test */
   if(mode==='mtest')return mtResume();
-  /* sentence dictation */
-  if(mode==='sdict')return startSdict();
   /* the listening player, on the lesson in scope */
   if(mode==='listen'){LP.ln=drillScope==='lesson'?drillLesson:(S.settings.curLesson||23);LP.src=DIALOGUES[LP.ln]?'dlg':'sent';return startListen();}
   /* the reading sprint */
@@ -91,9 +88,6 @@ function startDrill(mode){
       if(distr.length<3)distr=distr.concat(distinct(bank).slice(0,3-distr.length));
       qs.push({mode:'rec',kind,w,opts:shuf([w,...distr])});
     }
-  } else if(mode==='sent'){
-    const pts=drillPoints().filter(p=>p.s&&p.s.length);
-    for(const p of shuf(pts).slice(0,10)) qs.push({mode:'sent',p});
   } else if(mode==='speak'){
     const pts=drillPoints().filter(p=>p.s&&p.s.length);
     const lines=[];
@@ -204,11 +198,10 @@ function drillRenderInner(){
   drillRenderScreens();
   drillAnswerFlash();
 }
-/* the mastery test, a sentence-dictation question and the listening player paint themselves; anything else is the
+/* the mastery test and the listening player paint themselves; anything else is the
    card below followed by the dictation repaint. Its early returns come back to drillRenderInner's last two steps. */
 function drillRenderScreens(){
   if(drillMode==='mtest'&&!dq){mtRender();return;}
-  const el=document.getElementById('vDrill');if(dq&&dq.i<dq.qs.length&&dq.qs[dq.i].mode==='sdict'){renderSdict(el);return;}
   if(drillMode==='listen'&&!dq){lpRender();return;}
   drillRenderCard();
   drillDictCard();
@@ -289,18 +282,6 @@ function drillRenderBase(){
       ${done?`<div class="revealbox"><span class="pyline" style="font-size:24px">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}</div>`:''}`;
   } else if(q.mode==='dict'){
     body='';                                   /* drillDictCard paints it */
-  } else if(q.mode==='sent'){
-    const p=q.p;
-    body=`<div class="gp-head"><b>${esc(p.t)}</b>${p.src?`<span class="tag mtc">${esc(p.src)}</span>`:''}</div>
-      ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:`<div class="small muted">${esc(p.e||'')}</div>`}
-      <div class="hint">造句 — write your own sentence with ${p.tgt&&p.tgt.length?`「<b class="zh">${esc(p.tgt[0])}</b>」`:'this pattern'}</div>
-      ${dq.state==='ask'?`<textarea class="gtxt zh" placeholder="寫一個句子…"></textarea>
-        <div class="qfoot"><button class="btn" onclick="dq.qs[dq.i].mine=(document.querySelector('#vDrill .gtxt')||{}).value||'';dq.state='reveal';renderDrill()">Compare with the models</button></div>`:''}
-      ${dq.state!=='ask'&&q.mine?`<div class="revealbox" style="margin-bottom:8px"><div class="gsent"><span class="z zh">${esc(q.mine)}</span><span class="e">your sentence</span></div></div>`:''}
-      ${dq.state!=='ask'?`<div class="revealbox">${p.s.slice(0,4).map(s=>`<div class="gsent"><span class="z zh">${esc(s.zh)}</span><button class="spk" onclick="playAudio('${esc(s.zh).replace(/'/g,"\\'")}')">${SPK_SVG}</button><span class="e">${esc(s.en)}</span>${s.py?`<div class="py2" style="width:100%">${tonePinyin(esc(s.py))}</div>`:''}</div>`).join('')}
-        ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
-        ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}</div>`:''}
-      ${dq.state==='reveal'?`<div class="qfoot"><button class="btn ghost" onclick="drillAnswer(false)">Needs work</button><button class="btn" onclick="drillAnswer(true)">Mine works ✓</button></div>`:''}`;
   } else if(q.mode==='speak'){
     const s=q.s;
     body=`<div class="gp-head"><b>${esc(q.p.t)}</b></div>
@@ -384,32 +365,9 @@ function renderRead(el){
   </div>`;
 }
 
-/* ---- 3. sentence dictation ---- */
-function startSdict(){
-  const ln=drillScope==='lesson'?drillLesson:(S.settings.curLesson||23);
-  /* a sentence whose grammar point's target is a word on the ladder carries it: writing the sentence writes the word */
-  const target=(p,zh)=>{for(const t of (p.tgt||[])){const w=WORD_BY_T[t];if(w&&zh.includes(t)&&tmOnLadder(w.id))return w.id;}return '';};
-  const pool=[];(GRAMMAR[ln]||[]).forEach(p=>p.s.forEach(s=>{if(s.zh.length>=6&&s.zh.length<=22)pool.push({mode:'sdict',zh:s.zh,en:s.en,py:s.py||'',p:p.t,tw:target(p,s.zh)});}));
-  if(!pool.length){toast('No sentences for that lesson yet');return;}
-  drillMode='sdict';dq={qs:shuf(pool).slice(0,8),i:0,ok:0,state:'ask',chosen:null};go('drill');
-}
-function sdSpeak(){if(!dq||!dq.qs||!dq.qs[dq.i]||dq.qs[dq.i].mode!=='sdict')return;const q=dq.qs[dq.i];const r=LP.rate;LP.rate=Math.min(LP.rate,0.85);lpSpeak(q.zh);LP.rate=r;}
-function sdMark(ok){const q=dq.qs[dq.i];if(ok)dq.ok++;if(q&&q.tw)tmWrite(q.tw,ok?3:1);haptic(ok?'good':'again');dq.state='done';drillNext();}
-function renderSdict(el){
-  const q=dq.qs[dq.i], st=dq.state;
-  el.innerHTML=`<div class="rev-top"><span class="qtype">句子聽寫 · Sentence dictation</span><span class="qprog">${dq.i+1} / ${dq.qs.length}</span></div>
-  <div class="qbox">
-    <div class="hint">listen twice, write the whole sentence on paper, then check</div>
-    <div style="text-align:center;margin:6px 0"><button class="spk lg" onclick="sdSpeak()">${SPK_SVG}</button></div>
-    ${st==='ask'?`<div class="qen">${esc(q.en)}</div><div class="qfoot"><button class="btn" onclick="dq.state='reveal';renderDrill()">Show the sentence</button></div>`
-    :`<div class="qzh zh">${esc(q.zh)}</div>${q.py?`<div class="py2">${tonePinyin(esc(q.py))}</div>`:''}<div class="qen">${esc(q.en)}</div><div class="small muted">pattern: ${esc(q.p)}${q.tw?' · counts as a write of <span class="zh">'+esc(byId[q.tw].t)+'</span>':''}</div>
-      <div class="qfoot"><button class="btn ghost" onclick="sdMark(false)">Missed characters ✗</button><button class="btn" onclick="sdMark(true)">All correct ✓</button></div>`}
-  </div>`;
-  if(st==='ask'&&!q._played){q._played=1;setTimeout(sdSpeak,200);}
-}
 function recKill(){try{if(REC_ACTIVE&&REC_ACTIVE.state!=='inactive')REC_ACTIVE.stop();}catch(e){}}
 /* ---- the menu: four drills on top, the rest in one fold ---- */
-const DRILL_TOP=['reh','sdict','rec','wp'];
+const DRILL_TOP=['reh','sn','rec','wp'];
 let moreDrills=false;
 /* Full-screen drill modes register here instead of wrapping startDrill / renderDrill again:
    DRILL_SCREENS[mode] = {start, render}. start() sets drillMode and calls go('drill'); render() paints #vDrill while dq is null. */

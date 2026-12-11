@@ -216,7 +216,7 @@ function bootListen(){
     else if(dq.state==='reveal'&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='2'&&!tmOnLadder(q.w.id))return;drillGrade(+e.key);}
   },true);
   document.addEventListener('keydown',rhKey,true);   /* 聽寫 rehearsal (js/rehearse.js) */
-  document.addEventListener('keydown',e=>{if(view!=='drill'||!dq||dq.i>=dq.qs.length)return;const q=dq.qs[dq.i];if(q.mode!=='sdict')return;if(e.code==='Space'&&dq.state==='ask'){e.preventDefault();e.stopImmediatePropagation();dq.state='reveal';renderDrill();}},true);
+  document.addEventListener('keydown',snKey,true);   /* 句子 Sentences (js/sentences.js) */
   document.addEventListener('keydown',e=>{if(view!=='drill'||drillMode!=='mtest'||dq)return;const T=mtGet();if(!T.order[T.i])return;
     if(e.code==='Space'&&!MT.revealed){e.preventDefault();e.stopImmediatePropagation();MT.revealed=true;mtRender();}
     else if(MT.revealed&&MT_GRADES[+e.key-1]){e.preventDefault();e.stopImmediatePropagation();mtMark(MT_GRADES[+e.key-1].r);}
@@ -241,7 +241,7 @@ function bootListen(){
     else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();wpHome();}
   },true);
   /* keyboard map: never while a drill is running, never a no-op restart of the same view */
-  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if((view==='drill'&&dq)||(KEYMAP[e.key]===view)||(view==='drill'&&drillMode==='mtest')||(view==='drill'&&drillMode==='wp'&&WP.qs&&WP.i<WP.qs.length))e.stopImmediatePropagation();} },true);
+  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if((view==='drill'&&dq)||(KEYMAP[e.key]===view)||(view==='drill'&&drillMode==='mtest')||(view==='drill'&&drillMode==='wp'&&WP.qs&&WP.i<WP.qs.length)||(view==='drill'&&drillMode==='sn'&&SN.R&&SN.R.k<SN.R.qs.length))e.stopImmediatePropagation();} },true);
   /* ---- 2. swipe grading (touch only) ---- */
   (function(){
     let sx=0,sy=0,t0=0,active=false;

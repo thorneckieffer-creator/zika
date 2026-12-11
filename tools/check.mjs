@@ -104,6 +104,20 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
   }
 }
 
+/* the sentences (v72): loaded on demand, not by index.html, but part of the release; every key and index it names exists */
+{ const SN = data('SENTENCES'), ids = new Set((WORDS || []).map(w => w.id)), gids = new Set(Object.values(GRAMMAR || {}).flat().map(g => g.id));
+  if (srcs.includes('data/sentences.js')) fail('index.html: data/sentences.js is loaded on demand (js/sentences.js), never at start-up');
+  if (SN) {
+    const n = (SN.s || []).length, key = k => k.startsWith('c:') || (k.startsWith('g:') ? gids.has(k.slice(2)) : ids.has(k));
+    if (!n) fail('data/sentences.js: no sentences');
+    (SN.s || []).forEach((r, i) => { if (!Array.isArray(r) || r.length < 6 || !r[0] || !r[2] || !key(r[4]) || (r[5] && !gids.has(r[5]))) fail(`data/sentences.js: sentence ${i} is not [words, pinyin, English, lesson, key, grammar id]`); });
+    for (const k in SN.w || {}) { if (!key(k)) fail(`data/sentences.js: an index for ${k}, which is not a word or a point`); SN.w[k].forEach(i => { if (!(i >= 0 && i < n)) fail(`data/sentences.js: ${k} points past the sentences`); }); }
+    for (const g in SN.g || {}) if (!gids.has(g)) fail(`data/sentences.js: sentences for ${g}, which is not a grammar point`);
+    for (const g in SN.t || {}) if (!gids.has(g)) fail(`data/sentences.js: a trap for ${g}, which is not a grammar point`);
+    for (const id in SN.p || {}) if (!ids.has(id)) fail(`data/sentences.js: a word page for ${id}, which is not a course word`);
+  }
+}
+
 const booksSrc = (course.match(/const BOOKS\s*=\s*(\[[^\n]*\]);/) || [])[1];
 let BOOKS = null;
 try { BOOKS = booksSrc ? Function('"use strict";return (' + booksSrc + ')')() : null; } catch (e) { /* reported below */ }

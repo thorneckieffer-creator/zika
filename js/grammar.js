@@ -175,7 +175,7 @@ function gramPaint(){
         <button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();startGramQuiz([GRAMMAR[gramLesson][${i}]])">Drill</button>
       </div>
       ${open?`<div class="gex"><div class="ge" style="margin-bottom:8px">${esc(p.e)}</div>
-        ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}
+        ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}${snPatCard(p)}
         ${p.s.map(s=>`<div class="gsent"><span class="z zh">${esc(s.zh)}</span>${aud(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py?`<div class="py2" style="width:100%">${tonePinyin(esc(s.py))}</div>`:''}</div>`).join('')}
         ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
         ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
