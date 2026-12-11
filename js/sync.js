@@ -169,12 +169,12 @@ function fbConflict(r,why){
   SYNC.blocked=true;
   host.innerHTML=`<div class="modal-card">
     <div class="lab">Sync conflict</div>
-    <div style="font-size:14px;margin-bottom:14px">${msg}</div>
+    <div style="font-size:var(--fs2);margin-bottom:12px">${msg}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap">
       <button class="btn" id="cfUse">Use ${esc(theirs)}'s version</button>
       <button class="btn ghost" id="cfKeep">Keep ${esc(mine)}'s version</button>
     </div>
-    <div class="small muted" style="margin-top:10px">Whichever you pick becomes the cloud copy. The other is kept for one Undo in Settings → Cloud sync.</div>
+    <div class="small muted" style="margin-top:8px">Whichever you pick becomes the cloud copy. The other is kept for one Undo in Settings → Cloud sync.</div>
   </div>`;
   host.style.display='flex';
   document.getElementById('cfUse').onclick=()=>{SYNC.blocked=false;host.style.display='none';fbAdopt(r,'manual');};
@@ -279,7 +279,7 @@ function syncStatusHtml(){
   if(SYNC.at)s+=` · last sync ${esc(ago(SYNC.at))} (${esc(fmtT(SYNC.at))})`;
   if(SYNC.remoteDev&&SYNC.remoteDev!==DEVICE.name&&SYNC.remoteAt)s+=` · cloud copy from <b>${esc(SYNC.remoteDev)}</b> ${esc(fmtT(SYNC.remoteAt))}`;
   if(SYNC.dirty&&st!=='syncing')s+=` · <span style="color:var(--amber)">unsent changes</span>`;
-  if(st==='error'&&SYNC.lastErr)s+=`<div class="small" style="color:var(--red);margin-top:3px">${esc(SYNC.lastErr)}</div>`;
+  if(st==='error'&&SYNC.lastErr)s+=`<div class="small" style="color:var(--red);margin-top:4px">${esc(SYNC.lastErr)}</div>`;
   return s;
 }
 function syncLogHtml(){return SYNC.log.length?SYNC.log.slice(0,12).map(l=>`<div>${esc(fmtT(l.at))} · ${esc(l.kind)}${l.extra?' · '+esc(l.extra):''}</div>`).join(''):'<div class="muted">nothing yet</div>';}
@@ -291,11 +291,11 @@ function syncPanel(){
   let h=`<div class="card" id="syncCard"><div class="lab">Cloud sync</div>
     <div id="syncStatusLine" class="small" style="margin-bottom:12px">${syncStatusHtml()}</div>
     ${!cfg?`<div class="set-row"><div><b>Firebase config</b><div class="d">Paste the web-app config from the Firebase console (Project settings → Your apps → the <code>firebaseConfig</code> object). It only names your project — the database rules do the protecting.</div></div></div>
-      <textarea id="fbCfgInp" class="gtxt" style="max-width:none;font-size:12px;min-height:80px;margin-bottom:8px" placeholder='{ apiKey: "…", authDomain: "…", databaseURL: "…", projectId: "…", appId: "…" }'></textarea>
-      <div class="row" style="margin-bottom:10px"><button class="btn sm" onclick="fbSaveConfig(document.getElementById('fbCfgInp').value)">Save config</button></div>`
+      <textarea id="fbCfgInp" class="gtxt" style="max-width:none;font-size:var(--fs1);min-height:80px;margin-bottom:8px" placeholder='{ apiKey: "…", authDomain: "…", databaseURL: "…", projectId: "…", appId: "…" }'></textarea>
+      <div class="row" style="margin-bottom:8px"><button class="btn sm" onclick="fbSaveConfig(document.getElementById('fbCfgInp').value)">Save config</button></div>`
     :`<div class="set-row"><div><b>Sync code</b><div class="d">${SYNC.code?`Both devices on <b>${esc(SYNC.code)}</b> share one deck. Type the same code on the other device.`:'Generate a code here, then type it on the other device. Anyone with the code can read the deck, so keep it private.'}</div></div>
-        <div class="row" style="gap:6px">
-          <input id="syncCodeInp" class="search" style="margin:0;width:150px;padding:7px 10px;font-size:13px" value="${esc(SYNC.code)}" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="row" style="gap:4px">
+          <input id="syncCodeInp" class="search" style="margin:0;width:150px;padding:8px 8px;font-size:var(--fs1)" value="${esc(SYNC.code)}" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
           ${SYNC.code?`<button class="btn ghost sm" onclick="fbCopyCode()">Copy</button><button class="btn ghost sm" onclick="fbSetCode(document.getElementById('syncCodeInp').value)">Change</button><button class="btn ghost sm" onclick="fbUnlink()">Unlink</button>`
           :`<button class="btn sm" onclick="fbSetCode(document.getElementById('syncCodeInp').value)">Link</button><button class="btn ghost sm" onclick="fbNewCode()">Generate</button>`}
         </div></div>
@@ -304,7 +304,7 @@ function syncPanel(){
           ${['Mac','iPad','iPhone','PC','Android','Web'].map(n=>`<option ${dev===n?'selected':''}>${n}</option>`).join('')}
         </select></div>
       <div class="set-row"><div><b>Now</b><div class="d">Push sends this device's state up; Pull replaces it with the cloud copy${SYNC.revert?`; Undo restores what was here before the last pull (from ${esc(SYNC.revert.dev)}, ${esc(fmtT(SYNC.revert.at))})`:''}.</div></div>
-        <div class="row" style="gap:6px"><button class="btn ghost sm" onclick="SYNC.dirty=true;fbPush()" ${SYNC.code?'':'disabled'}>Push</button><button class="btn ghost sm" onclick="fbPullNow()" ${SYNC.code?'':'disabled'}>Pull</button>${SYNC.revert?`<button class="btn ghost sm" onclick="fbRevert()">Undo pull</button>`:''}</div></div>
+        <div class="row" style="gap:4px"><button class="btn ghost sm" onclick="SYNC.dirty=true;fbPush()" ${SYNC.code?'':'disabled'}>Push</button><button class="btn ghost sm" onclick="fbPullNow()" ${SYNC.code?'':'disabled'}>Pull</button>${SYNC.revert?`<button class="btn ghost sm" onclick="fbRevert()">Undo pull</button>`:''}</div></div>
       ${hard?'':`<div class="set-row"><div><b>Firebase config</b><div class="d">stored in this browser · project <b>${esc(cfg.projectId||'?')}</b></div></div><button class="btn ghost sm" onclick="if(confirm('Forget the Firebase config on this device?'))fbSaveConfig('')">Forget</button></div>`}
       <details class="guide"><summary>Sync log ›</summary><div id="syncLogBox" class="gd small" style="font-variant-numeric:tabular-nums">${syncLogHtml()}</div></details>`}
   </div>`;
@@ -314,7 +314,7 @@ function syncPanel(){
     add=`<div class="set-row linkrow"><div><b>Link another device</b>
         <div class="d">On an iPhone or iPad: point the Camera at this code, tap the link, and the app opens already linked.
         Then <b>Share ↑ → Add to Home Screen</b>. The home-screen app keeps its own storage, so open it once and type <b>${esc(SYNC.code)}</b> when it asks — after that it stays linked.</div>
-        <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" onclick="fbCopyLink()">Copy link</button></div></div>
+        <div class="row" style="gap:4px;margin-top:8px"><button class="btn ghost sm" onclick="fbCopyLink()">Copy link</button></div></div>
         <div class="qrbox" title="${esc(syncLink())}">${qrSvg(syncLink(),4)}</div></div>`;
   }else{
     add=`<div class="set-row"><div><b>Start here</b><div class="d">First device: tap <b>Generate</b>. Every other device: type that same code and tap <b>Link</b> — or open the link the first device shows.</div></div></div>`;

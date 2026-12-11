@@ -18,6 +18,38 @@ Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md]
 - **Content written for the app is original**, in traditional characters and Taiwan wording, and never the publisher's text.
 - **His progress is untouched.** The seven rules that protect it (CLAUDE.md) and the term system's rules hold. No word id changes. Old-book cards and Book 3 write cards are not rescheduled by anything new.
 
+## One look (v75, Thorne's design pass of 11 December)
+
+Prompt 07 asked for it, so this is the restyle he asked for; the standing instruction above still holds for anything
+after it.
+
+**Scales** (variables at the end of `css/app.css`; use them, never a literal):
+
+- **Type, four sizes for interface text:** `--fs1` 12px (captions, chips, labels, the key line), `--fs2` 15px (body,
+  rows, buttons), `--fs3` 17px (card titles, a group's heading, a big button), `--fs4` 22px (a screen's title, a
+  number that matters). Larger sizes are display sizes and belong to study characters and big numbers only; Chinese
+  is always set larger than the English beside it, and pinyin shown beside it is tone-coloured (`tonePinyin`).
+- **Spacing:** steps of 4px (4, 8, 12, 16, 20, 24, 32); 1px and 2px only for hairlines and tiny gaps.
+- **Corners:** one radius, `--r` 12px, for every surface, button, field and sheet; marks smaller than a button
+  (tiles, bars, swatches, small chips) take half of it, `--rs`; pills (99px) and circles (50%) are shapes, not radii.
+- **Colour:** one accent, `--brand` (see "Colours with jobs" below).
+- **No letter-spaced capitals.** v75 removed the last of them.
+
+**Rules:**
+
+- Each tab opens on its one job with one filled button; everything secondary is a quiet text button or lives in a
+  sheet that slides up.
+- Lists, not stacks of cards: a card is for the one thing that matters on the screen.
+- Every empty state says what to do next in one line, with one button where there is something to do.
+- Settings in five groups, each a heading over its cards: You and the term · Study · Sound · Backup and sync ·
+  About (`SET_GROUPS`, js/settings.js). A setting that no longer does anything is deleted.
+- A short round (the sheet quizzes, a family drill): a thin progress line on top, right or wrong shown on the item
+  itself, one screen at the end.
+- Keys on the Mac: every sitting, drill and sheet quiz answers to the keyboard; the small key line under a card shows
+  until a key is first used on that device, and never on a touch screen.
+- An inline `style=""` may only place things (a width worked out from data, a colour from data); sizes, spacing and
+  corners come from the scales.
+
 ## Principles
 
 1. **One thing to do next.** Today opens on the greeting, where you are in the book, and one filled button. Everything else on that screen is secondary and most of it is folded away.

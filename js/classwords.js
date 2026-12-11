@@ -126,10 +126,10 @@ function cwCard(){
   }
   const rows=cwIdx().list; if(!rows.length)return '';
   const o=cwMeter(rows), per=S.settings.classIntake??5;
-  return `<div class="card cw-card"><div class="row spread" style="gap:10px"><div style="min-width:0"><div class="lab" style="margin-bottom:2px">From class</div>
+  return `<div class="card cw-card"><div class="row spread" style="gap:8px"><div style="min-width:0"><div class="lab" style="margin-bottom:2px">From class</div>
       <div class="small muted">${o.n} words your teacher used · ${o.m} met · ${o.r} can read · ${o.w} can write</div></div>
       <button class="btn ghost sm" onclick="cwShow()">Open the list</button></div>
-    ${lvBar(o,CW_SEG)}<div class="small muted" style="margin-top:6px">${per?per+' a day come in once the day’s set is done, newest class first':'None come in by themselves: Learn them from the list'}</div></div>`;
+    ${lvBar(o,CW_SEG)}<div class="small muted" style="margin-top:4px">${per?per+' a day come in once the day’s set is done, newest class first':'None come in by themselves: Learn them from the list'}</div></div>`;
 }
 function cwShow(){MY.mode='class';CW.q='';renderMy();window.scrollTo(0,0);}
 function cwBack(){MY.mode='list';renderMy();window.scrollTo(0,0);}
@@ -147,7 +147,7 @@ function cwRender(){
       <div class="small muted" style="margin:8px 0 4px">${o.n} words · ${o.g} seen in class only · ${o.m} met · ${o.r} can read · ${o.w} can write</div>
       <div class="set-row"><div><b>New class words a day</b><div class="d">into My words once the day’s set is done, newest class first: read that day, heard from the next. Never in Today’s numbers. 0 stops them.</div></div>
         <input type="number" min="0" max="50" aria-label="New class words a day" value="${per}" onchange="const v=parseInt(this.value);S.settings.classIntake=Math.max(0,Math.min(50,isNaN(v)?5:v));save();cwRender()"></div>
-      <div class="small muted" style="margin-top:6px">A word the course teaches is never copied: it stays in the course, marked “said in class”.</div></div>
+      <div class="small muted" style="margin-top:4px">A word the course teaches is never copied: it stays in the course, marked “said in class”.</div></div>
     <div class="card"><input class="search" id="cwQ" placeholder="Search characters, pinyin, meaning or her group" value="${esc(CW.q).replace(/"/g,'&quot;')}" oninput="CW.q=this.value;cwListOnly()">
       <div id="cwList">${cwList()}</div></div>`;
 }
@@ -159,7 +159,7 @@ function cwHit(r){
   return !f||(r.t+' '+r.p+' '+r.m+' '+r.g).toLowerCase().includes(f)||plain(r.p).replace(/\s/g,'').includes(f.replace(/\s/g,''));
 }
 function cwList(){
-  const f=CW.q.trim().toLowerCase(), rows=cwIdx().list.filter(cwHit); if(!rows.length)return '<div class="small muted" style="padding:10px 0">No match.</div>';
+  const f=CW.q.trim().toLowerCase(), rows=cwIdx().list.filter(cwHit); if(!rows.length)return '<div class="small muted" style="padding:8px 0">No match.</div>';
   const mine=lvMine(), ls=[...new Set(rows.map(r=>r.l))].sort((a,b)=>b-a), newest=Math.max(...cwIdx().list.map(r=>r.l));
   return ls.map(l=>{
     const inL=rows.filter(r=>r.l===l), open=!!f||(CW.open[l]??l===newest);
@@ -205,7 +205,7 @@ function cwEntryHtml(M){
   return `<div class="dc-sec cw-sec"><div class="dc-lab">From class · ${esc(lnLabel(r.l))} · ${esc(cwDay(r.day))} · ${esc(r.g)}${link}</div>
     <div class="dc-sense">${r.tw?'<span class="cw-tw" title="Taiwan usage">🇹🇼</span> ':''}${esc(r.m)}</div>
     <div class="row dc-my">${acts}</div>
-    ${sentRows?`<div class="dc-lab" style="margin-top:10px">Her sentences</div>${sentRows}`:''}</div>`;
+    ${sentRows?`<div class="dc-lab" style="margin-top:8px">Her sentences</div>${sentRows}`:''}</div>`;
 }
 /* painted after the entry, once the list is here */
 function cwEntryFill(M){
@@ -225,6 +225,6 @@ function cwFindHtml(q){
   const rs=cwFind(q,12); if(!rs.length)return '';
   return `<div class="card"><div class="lab">From class</div><div class="wl">${rs.map(r=>`<div class="wrow dc-row" onclick="cwOpen('${r.id}')"><div class="tr zh">${esc(r.t)}</div>
       <div class="info"><div class="py">${tonePinyin(esc(r.p))}${r.tw?' 🇹🇼':''}</div><div class="mn">${esc(r.m)}</div></div></div>`).join('')}</div>
-    <div class="small muted" style="margin-top:10px">Words your teacher used in class. Tap one for its entry.</div></div>`;
+    <div class="small muted" style="margin-top:8px">Words your teacher used in class. Tap one for its entry.</div></div>`;
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

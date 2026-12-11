@@ -153,7 +153,7 @@ function showInstallHint(force){
   const host=document.getElementById('syncModal'); if(!host)return;
   host.innerHTML=`<div class="modal-card">
     <div class="lab">Put 字卡 on your Home Screen</div>
-    <div style="font-size:14px;line-height:1.55;margin-bottom:12px">
+    <div style="font-size:var(--fs2);line-height:1.55;margin-bottom:12px">
       ① Tap <b>Share</b> (the square with the arrow, top right in Safari)<br>
       ② Tap <b>Add to Home Screen</b> → <b>Add</b><br>
       ③ Open 字卡 from the Home Screen. It starts with its own empty storage — type <b>${esc(SYNC.code||'your sync code')}</b> on the card it shows and tap <b>Link</b>.</div>
@@ -178,6 +178,7 @@ function toggleKeyHelp(){
       <div><kbd>space</kbd> show the answer</div><div><kbd>m</kbd> the meaning, on a write</div><div><kbd>1</kbd> missed · <kbd>2</kbd> shaky · <kbd>3</kbd> wrote it</div><div><kbd>f</kbd> focus mode in review</div><div><kbd>esc</kbd> close</div>
       <div><kbd>space</kbd> 聽寫 rehearsal: hear it again · <kbd>p</kbd> pinyin, then meaning · <kbd>←</kbd> <kbd>→</kbd></div>
       <div><kbd>1</kbd>–<kbd>4</kbd> older books: Again → Easy</div>
+      <div><kbd>1</kbd>–<kbd>4</kbd> <kbd>enter</kbd> a quiz in a sheet: which is right?, which reading?</div>
       <div><kbd>1</kbd>–<kbd>6</kbd> crash course: ✗ don’t know → ★ wrote it</div><div><kbd>u</kbd> undo the last grade</div><div><kbd>?</kbd> this card</div>
     </div></div>`;
   h.style.display='flex';
@@ -309,11 +310,11 @@ function shWelcome(){
   const ln=WELCOME.ln, m=shHost();
   m.innerHTML=`<div class="modal-card" id="shWelcomeCard">
     <div class="sheet-h"><b>Welcome to 字卡</b></div>
-    <div class="small muted" style="margin:-4px 0 14px">Flashcards for <i>A Course in Contemporary Chinese</i>, timed so that each word comes back just before you would forget it. Two things to set; both can be changed later.</div>
+    <div class="small muted" style="margin:-4px 0 12px">Flashcards for <i>A Course in Contemporary Chinese</i>, timed so that each word comes back just before you would forget it. Two things to set; both can be changed later.</div>
     <div class="frow"><label for="shWelName">Your name</label><input id="shWelName" class="myin" value="${esc(WELCOME.name).replace(/"/g,'&quot;')}" placeholder="Shown in the greeting" autocomplete="off" oninput="WELCOME.name=this.value"></div>
     <div class="frow"><label>Your class is on</label>${lessonPick(ln,'WELCOME.ln=v;shWelcome()')}</div>
-    <div style="font-size:15px;font-weight:600;margin-bottom:14px">${esc(LESSON_TITLES[ln]||'')}</div>
-    ${ln>1?`<div class="set-row" style="padding:0 0 14px"><div><b>I know the lessons before this one</b><div class="d">their words skip learning and come back for a check in about three weeks</div></div>
+    <div style="font-size:var(--fs2);font-weight:600;margin-bottom:12px">${esc(LESSON_TITLES[ln]||'')}</div>
+    ${ln>1?`<div class="set-row" style="padding:0 0 12px"><div><b>I know the lessons before this one</b><div class="d">their words skip learning and come back for a check in about three weeks</div></div>
       <button class="tgl ${WELCOME.known?'on':''}" onclick="WELCOME.known=!WELCOME.known;shWelcome()" aria-label="I know the lessons before this one"><i></i></button></div>`:''}
     <button class="btn big" onclick="shWelcomeDone()">Start with Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</button>
     <div class="small muted" style="text-align:center;margin-top:12px"><span class="link" onclick="shWelcomeLink()">I already use 字卡 on another device</span></div>
@@ -347,14 +348,14 @@ function shCourse(){
   m.innerHTML=`<div class="modal-card">
     <div class="sheet-h"><b>Where you are</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="frow"><label>Your class is on</label>${lessonPick(ln,'shSetLesson(v)')}</div>
-    <div style="font-size:15px;font-weight:600">${esc(LESSON_TITLES[ln]||'')}</div>
+    <div style="font-size:var(--fs2);font-weight:600">${esc(LESSON_TITLES[ln]||'')}</div>
     <div class="small muted" style="margin:2px 0 8px">Book ${b.n} · Lesson ${lnInBook(ln)} · ${p.started} of ${p.total} words started</div>
-    <div class="sbar" style="margin-bottom:14px"><i style="width:${pct}%"></i></div>
+    <div class="sbar" style="margin-bottom:12px"><i style="width:${pct}%"></i></div>
     <div class="row" style="gap:8px;margin-bottom:16px">
       <button class="btn sm ghost" ${ln<=1?'disabled':''} onclick="shSetLesson(${ln-1})">← Previous lesson</button>
       <button class="btn sm" ${ln>=MAX_LN?'disabled':''} onclick="shSetLesson(${ln+1})">Class moved on →</button>
     </div>
-    <div class="small muted" style="margin-bottom:14px">Where drills, the Library and grammar open. It follows the term schedule (Settings → Term schedule); a lesson chosen here holds until the schedule moves on.${ln>=MAX_LN?' Book '+b.n+' · Lesson '+lnInBook(ln)+' is the last lesson in the app so far.':''}</div>
+    <div class="small muted" style="margin-bottom:12px">Where drills, the Library and grammar open. It follows the term schedule (Settings → Term schedule); a lesson chosen here holds until the schedule moves on.${ln>=MAX_LN?' Book '+b.n+' · Lesson '+lnInBook(ln)+' is the last lesson in the app so far.':''}</div>
     <div class="frow"><label for="shNameIn">Your name</label><input id="shNameIn" class="myin" value="${esc(shName()).replace(/"/g,'&quot;')}" placeholder="Shown in the greeting" autocomplete="off"
       onchange="S.settings.userName=this.value.trim();save();if(view==='home')renderHome();"></div>
     <button class="btn big" onclick="shClose()">Done</button>
@@ -372,4 +373,26 @@ function shTabIcons(){
 
 /* the Library, opened at one lesson */
 function shOpenLesson(ln){try{libBook=bookOf(ln);openLessons[ln]=true;}catch(e){}go('lib');}
+/* ---------- the keys, shown once (v75) ---------- */
+/* The small key line under a card (.kbh) shows until a key is first used in a sitting, a drill or a sheet quiz on
+   this device; then it stays hidden there. Touch screens never show it (css). */
+function shKbhInit(){try{if(localStorage.getItem('zika_kbh'))document.documentElement.dataset.kbh='seen';}catch(e){}}
+function shKbhSeen(e){
+  if(e.metaKey||e.ctrlKey||e.altKey||!/^([1-6]|Enter| )$/.test(e.key))return;
+  if(!document.querySelector('.kbh'))return;
+  const tg=e.target; if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+  try{localStorage.setItem('zika_kbh','1');}catch(x){}
+  document.documentElement.dataset.kbh='seen';
+}
+/* a quiz in a sheet turns over in place: its card keeps its element (and so does not replay the sheet's entry), only
+   what is inside it changes */
+function shCard(m,html){const c=m.firstElementChild;if(m.style.display==='flex'&&c&&c.classList.contains('modal-card')&&c.classList.contains('lvsheet'))c.innerHTML=html;else m.innerHTML=`<div class="modal-card lvsheet">${html}</div>`;}
+/* keys in a sheet that holds a quiz (which is right?, which reading?): 1–4 choose, Enter or space goes on */
+function shSheetKey(e){
+  const m=document.getElementById('shSheet'); if(!m||m.style.display!=='flex'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  const tg=e.target; if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+  const opts=[...m.querySelectorAll('.lvq button')]; if(!opts.length&&!m.querySelector('.lvq-score'))return;
+  if(/^[1-4]$/.test(e.key)){const b=opts[+e.key-1];if(b&&!b.disabled){e.preventDefault();e.stopImmediatePropagation();b.click();}return;}
+  if(e.key==='Enter'||e.key===' '){const b=m.querySelector('.btn.big');if(b){e.preventDefault();e.stopImmediatePropagation();b.click();}}
+}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

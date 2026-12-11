@@ -183,12 +183,12 @@ function lvCatOpen(k){
   m.innerHTML=`<div class="modal-card lvsheet">
     <div class="sheet-h"><b>${esc(c.n)}${pos?' · '+esc(c.d):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${pos?lvPosCard(c):''}
-    ${ws.length?`${lvBar(o,LV_CAT_SEG)}<div class="small muted" style="margin:6px 0 10px">${ws.length} words · ${o.w+o.r+o.m} met · ${o.w+o.r} can read · ${o.w} can write · ${o.g} not met</div>`
-      :`<div class="small muted" style="margin:0 0 10px">Empty for now. Words you put in My words under a topic called “${esc(c.n)}” show here.</div>`}
+    ${ws.length?`${lvBar(o,LV_CAT_SEG)}<div class="small muted" style="margin:4px 0 8px">${ws.length} words · ${o.w+o.r+o.m} met · ${o.w+o.r} can read · ${o.w} can write · ${o.g} not met</div>`
+      :`<div class="small muted" style="margin:0 0 8px">Empty for now. Words you put in My words under a topic called “${esc(c.n)}” show here.</div>`}
     <div class="lvlist">${ws.map(row).join('')}</div>
     ${course?`<button class="btn big" style="margin-top:12px" onclick="lvCatDrill('${c.k}')">${pos?'Drill this kind':'Drill this category'}</button>
-      <div class="small muted" style="margin-top:6px;text-align:center">Its ${course} course word${course===1?'':'s'}: recognition first, then a 聽寫 rehearsal.</div>`:''}
-    ${c.q?`<button class="btn ghost" style="margin-top:10px;width:100%" onclick="lvQuiz('${c.k}')">Which is right? · five</button>`:''}</div>`;
+      <div class="small muted" style="margin-top:4px;text-align:center">Its ${course} course word${course===1?'':'s'}: recognition first, then a 聽寫 rehearsal.</div>`:''}
+    ${c.q?`<button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvQuiz('${c.k}')">Which is right? · five</button>`:''}</div>`;
   m.style.display='flex';
 }
 /* ---------- parts of speech (v74) ---------- */
@@ -232,17 +232,18 @@ function lvQuizRender(){
   const c=lvCat(LVQ.k), m=shHost(); m.dataset.cat='';
   const head=`<div class="sheet-h"><b>Which is right? · ${esc(c.n)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>`;
   if(LVQ.i>=LVQ.qs.length){
-    m.innerHTML=`<div class="modal-card lvsheet">${head}<div class="lvq-score">${LVQ.ok} / ${LVQ.qs.length}</div>
-      <div class="small muted" style="text-align:center;margin-bottom:14px">${dcZh(c.r||'')}</div>
+    shCard(m,`${head}<div class="lvq-score">${LVQ.ok} / ${LVQ.qs.length}</div>
+      <div class="small muted" style="text-align:center;margin-bottom:12px">${dcZh(c.r||'')}</div>
       <button class="btn big" onclick="lvQuiz('${c.k}')">Five more</button>
-      <button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvCatOpen('${c.k}')">Back to ${esc(c.n)}</button></div>`;
+      <button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvCatOpen('${c.k}')">Back to ${esc(c.n)}</button>`);
     m.style.display='flex'; return;
   }
   const q=LVQ.qs[LVQ.i], opts=q.sw?[q.b,q.a]:[q.a,q.b], done=LVQ.pick>=0, right=done&&opts[LVQ.pick]===q.a;
-  m.innerHTML=`<div class="modal-card lvsheet">${head}<div class="small muted" style="margin-bottom:10px">${LVQ.i+1} of ${LVQ.qs.length} · one of them is wrong</div>
+  shCard(m,`${head}<div class="small muted" style="margin-bottom:8px">${LVQ.i+1} of ${LVQ.qs.length} · one of them is wrong</div>
     <div class="lvq">${opts.map((o,i)=>`<button class="zh${done?(o===q.a?' right':LVQ.pick===i?' wrong':''):''}"${done?' disabled':''} onclick="lvQuizPick(${i})">${esc(o)}</button>`).join('')}</div>
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${dcZh(c.r||'')}</div>
-      <button class="btn big" style="margin-top:12px" onclick="LVQ.i++;LVQ.pick=-1;lvQuizRender()">${LVQ.i+1<LVQ.qs.length?'Next':'See how it went'}</button>`:''}</div>`;
+      <button class="btn big" style="margin-top:12px" onclick="LVQ.i++;LVQ.pick=-1;lvQuizRender()">${LVQ.i+1<LVQ.qs.length?'Next':'See how it went'}</button>`
+      :`<div class="why hold" aria-hidden="true"><b>✓</b> ${dcZh(c.r||'')}</div><button class="btn big hold" style="margin-top:12px" tabindex="-1" aria-hidden="true">Next</button>`}`);
   m.style.display='flex';
 }
 function lvQuizPick(i){
@@ -304,15 +305,15 @@ function lvBrain(el,ctrl){
   <div class="card">${lvTopLine()}</div>
   <div class="card"><div class="lab">Core 1000 · TBCL levels 1–3</div>
     ${lvBar(core,LV_CAT_SEG)}
-    <div class="row spread" style="margin-top:6px;gap:10px;flex-wrap:wrap"><span class="small muted">${core.n} words · ${core.w+core.r+core.m} met · ${core.w+core.r} can read · ${core.w} can write · ${core.g} never met</span>
+    <div class="row spread" style="margin-top:4px;gap:8px;flex-wrap:wrap"><span class="small muted">${core.n} words · ${core.w+core.r+core.m} met · ${core.w+core.r} can read · ${core.w} can write · ${core.g} never met</span>
       <span class="small muted">${waiting?waiting+' not taught in class are waiting · '+(per?per+' a day join My words once today’s set is done':'none join (Settings → Card strategy)'):'every word not taught in class is in My words'}</span></div>
-    ${myIds().some(id=>myDeck().w[id].core!==undefined)?`<div style="margin-top:10px"><button class="btn sm ghost" onclick="MY.tp='${LV_CORE_TOPIC}';go('my')">Core 1000 in My words</button></div>`:''}</div>
+    ${myIds().some(id=>myDeck().w[id].core!==undefined)?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="MY.tp='${LV_CORE_TOPIC}';go('my')">Core 1000 in My words</button></div>`:''}</div>
   <div class="card"><div class="lab">TBCL levels 1–5 · tap one for its words</div>${lvLegend()}<div class="lvlevels">${lvRowsH}</div></div>
   ${lsH?`<div class="card"><div class="lab">Where my NTNU words fall · Book 3</div>
     <div class="lvleg"><span><i class="b1"></i>L1–2</span><span><i class="b2"></i>L3–4</span><span><i class="b3"></i>L5–7</span><span><i class="b0"></i>class only</span></div>${lsH}</div>`:''}
   <div class="card"><div class="lab">Kinds of word</div>${lvCats().map(c=>{const ws=lvCatWords(c), o=lvCatMeter(ws);
     return `<button class="lvcat" onclick="lvCatOpen('${c.k}')"><span class="lvl">${esc(c.n)}</span><span class="lvb">${ws.length?lvBar(o,LV_CAT_SEG):'<span class="small muted">empty</span>'}</span><span class="small muted">${ws.length?o.w+o.r+o.m+' / '+ws.length:''}</span></button>`;}).join('')}</div>
-  <div class="small muted" style="margin:4px 2px 14px">Levels: 《TBCL華語文詞表2026修訂版》, 國家教育研究院, CC BY 4.0 (Settings → About).</div>`;
+  <div class="small muted" style="margin:4px 2px 12px">Levels: 《TBCL華語文詞表2026修訂版》, 國家教育研究院, CC BY 4.0 (Settings → About).</div>`;
 }
 /* a level's words: mine (with the lesson and the state) and those not met yet */
 function lvLevelLists(lv){
@@ -323,7 +324,7 @@ function lvLevelLists(lv){
     return `<div class="lvrow" onclick="dcOpen('${name(x)}')"><span class="zh">${name(x)}</span><span class="py">${tonePinyin(esc(x.r.p))}</span><span class="mn">${where}</span>${lvStTag(s)}</div>`;}).join('');
   const LIM=240, nt=not.slice(0,LIM).map(x=>`<span class="lvz zh${x.e.k==='a'?' ahead':''}" onclick="dcOpen('${name(x)}')" title="${x.e.k==='a'?'in a later lesson':'not in the course'}">${name(x)}</span>`).join('');
   return `<div class="lvopen"><div class="dc-lab">Mine · ${have.length}</div><div class="lvlist">${hv||'<div class="small muted">None yet.</div>'}</div>
-    <div class="dc-lab" style="margin-top:10px">Not met yet · ${not.length}</div><div class="lvzs">${nt}${not.length>LIM?`<span class="small muted"> … and ${not.length-LIM} more</span>`:''}</div></div>`;
+    <div class="dc-lab" style="margin-top:8px">Not met yet · ${not.length}</div><div class="lvzs">${nt}${not.length>LIM?`<span class="small muted"> … and ${not.length-LIM} more</span>`:''}</div></div>`;
 }
 
 if(typeof zikaWhole==='function')zikaWhole();

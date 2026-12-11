@@ -21,12 +21,12 @@ function renderCatch(){
   const ladLine=!cp.waiting&&!tmCrashIds().length?'No crash-course word is waiting'+(todo?': sort more in the test below.':'.')
     :`${cp.waiting} crash-course word${cp.waiting===1?'':'s'} you could not write ${cp.waiting===1?'is':'are'} waiting. ${intake?intake+' join the ladder a day,':'None join (Settings → Card strategy),'} once today’s set is done${cp.open?'':' — it is not done yet'}. They are never in today’s numbers.`;
   el.innerHTML=`
-  <div class="card hero" style="padding:22px 24px">
+  <div class="card hero" style="padding:20px 24px">
     ${tot.n?`<div class="hero-ring">${ringSvg(tot.m/tot.n,112,9,'')}<div class="hero-n"><b data-count="${tot.m}">0</b><span>★ of ${tot.n}</span></div></div>`:''}
     <div class="hero-body"><div class="lab" style="margin-bottom:4px">追進度 · Catch-up · ${esc(tmOlderName())}</div>
       <div class="hero-line">${old?old+' card'+(old===1?'':'s')+' ready today':'Nothing from the older books today'}</div>
-      <div class="small muted" style="margin-top:3px">At most ${oldCap()} a day, the most-forgotten first. Never part of today’s set.</div>
-      ${old?`<div style="margin-top:14px"><button class="btn" onclick="revOld()">Review ${old}</button></div>`:''}
+      <div class="small muted" style="margin-top:4px">At most ${oldCap()} a day, the most-forgotten first. Never part of today’s set.</div>
+      ${old?`<div style="margin-top:12px"><button class="btn" onclick="revOld()">Review ${old}</button></div>`:''}
     </div>
   </div>
   <div class="card" id="crashLadder"><div class="row spread"><div><div class="lab" style="margin-bottom:4px">Onto the writing ladder</div>

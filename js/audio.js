@@ -141,7 +141,7 @@ function awPaint(){
 function awRow(){
   const n=awList().length;
   return '<div class="set-row" id="awRow"><div><b>Sounds wrong · '+n+'</b><div class="d">Words you marked “Sounds wrong” on a card’s answer side or in a dictionary entry. Kept on this device only. Copy list gives one line a word: the word, its pinyin, the voice, the date.</div></div>'
-    +'<div class="row" style="gap:6px"><button class="btn ghost sm" onclick="awCopy()" '+(n?'':'disabled')+'>Copy list</button><button class="btn ghost sm" onclick="awClear()" '+(n?'':'disabled')+'>Clear</button></div></div>';
+    +'<div class="row" style="gap:4px"><button class="btn ghost sm" onclick="awCopy()" '+(n?'':'disabled')+'>Copy list</button><button class="btn ghost sm" onclick="awClear()" '+(n?'':'disabled')+'>Clear</button></div></div>';
 }
 function awText(){return awList().map(x=>[x.t,x.p||'',awVoiceName(x.v),dkey(new Date(x.at))].join('\t')).join('\n');}
 function awCopy(){
@@ -153,7 +153,7 @@ function awCopy(){
 function awSheet(txt){
   const m=shHost();
   m.innerHTML='<div class="modal-card"><div class="sheet-h"><b>Sounds wrong</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>'
-    +'<div class="small muted" style="margin:-4px 0 10px">Select all of it and copy.</div><textarea id="awBox" class="myin" readonly spellcheck="false" lang="zh-Hant"></textarea></div>';
+    +'<div class="small muted" style="margin:-4px 0 8px">Select all of it and copy.</div><textarea id="awBox" class="myin" readonly spellcheck="false" lang="zh-Hant"></textarea></div>';
   m.style.display='flex';
   const box=document.getElementById('awBox'); box.value=txt; try{box.focus();box.select();}catch(e){}
 }

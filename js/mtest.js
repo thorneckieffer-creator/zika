@@ -76,8 +76,8 @@ function mtRenderBase(){
   const wid=T.order[T.i],w=wid&&byId[wid];
   const tot=mtStats(),lessons=[];for(let l=T.lo;l<=T.hi;l++)lessons.push(l);
   const strip=`<div class="lstrip" style="margin:8px 0 4px">${lessons.map(l=>{const s=mtStats(l);const m={n:s.n,frac:s.n?s.m/s.n:0,lfrac:s.n?s.done/s.n:0};const cur=w&&w.l===l;return `<div class="lmini ${cur?'cur':''}" title="${esc(lnLabel(l))} · ★${s.m} · can’t write ${s.w} · can’t read ${s.x} · ${s.todo} left" onclick="mtJump(${l})">${ring2(m,40,4)}<span class="lm-n">${lnShort(l)}</span><span class="lm-p">${s.done}/${s.n}</span></div>`;}).join('')}</div>`;
-  if(!w){el.innerHTML=`<div class="card done"><div class="zhd zh">寫完了</div><div style="font-weight:600;font-size:16px">Crash course sorted · ${tot.n} words</div>
-    <div class="sum" style="margin-top:14px">${MT_GRADES.slice().reverse().map(g=>`<div><b>${tot[g.r]}</b><span>${g.s}</span></div>`).join('')}</div>
+  if(!w){el.innerHTML=`<div class="card done"><div class="zhd zh">寫完了</div><div style="font-weight:600;font-size:var(--fs3)">Crash course sorted · ${tot.n} words</div>
+    <div class="sum" style="margin-top:12px">${MT_GRADES.slice().reverse().map(g=>`<div><b>${tot[g.r]}</b><span>${g.s}</span></div>`).join('')}</div>
     <div class="small muted" style="margin-top:12px">Every word but the ★ ones is in your deck and in the Catch-up tab. The ones you cannot read yet are on the hard list; the ones you did not know at all are on tonight’s paper too. ★ words are parked and resurface in about three months.</div>
     <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="if(confirm('Restart the whole test? Results stay applied to the deck.'))mtRestart()">Restart</button></div></div>`;return;}
   const r=MT.revealed, s=mtStats(w.l);
@@ -87,13 +87,13 @@ function mtRenderBase(){
   <div class="stage ${animOn()?(r?'flip-in':'slide-in'):''}" style="min-height:300px">
     <div class="hint">read it · write the 字 on paper · say the tones · then check</div>
     ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
-    <div class="meaning" style="font-size:23px">${esc(w.m)}</div>
-    <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:24px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
+    <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
+    <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
   </div>
   ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
-    <div class="small muted" style="text-align:center;margin-top:10px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
-  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:10px"><span class="kbh"><kbd>space</kbd> · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
+    <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
+  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
   if(!r&&S.settings.autoplayAudio&&MT.lastSpoken!==wid){MT.lastSpoken=wid;setTimeout(()=>speakWord(wid),200);}
 }

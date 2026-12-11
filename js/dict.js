@@ -187,7 +187,7 @@ function dcRender(){
   if(!M.p&&!M.cws.length){const r=cwReady()&&cwOf(t);if(r&&r.p){M.p=r.p;DCV.p=r.p;}}   /* a class word the dictionary does not have */
   const mine=dcMine(M);
   const head=`<div class="dc-head"><div class="dc-big zh" lang="zh-Hant" style="font-size:${size}px">${M.single?esc(t):dcZh(t)}</div>
-      <div class="dc-id"><div class="row" style="gap:9px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div>${dcStanding(M)}</div></div>
+      <div class="dc-id"><div class="row" style="gap:8px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div>${dcStanding(M)}</div></div>
     <div class="dc-senses">${senses}<div id="dcDefs">${M.bare&&!M.dict&&!DC.map?'<div class="small muted">Looking it up…</div>':''}</div></div>
     ${M.han.length?`<div id="dcMy" class="row dc-my">${mine}</div>`:''}`;
   /* a word: its characters, each one tap from its own entry */
@@ -241,7 +241,7 @@ function dcFill(){
   }
   const M=dcModel(t), flat=s=>libStrip(s).replace(/[^a-z]/g,''), own=M.cws.length||(M.comp&&M.comp.g)||(M.my&&M.my.m);
   const mine=document.getElementById('dcMy'); if(mine)mine.innerHTML=dcMine(M);   /* the button waits for the dictionary: it saves the reading and meaning from it */
-  if(M.dict)defs.innerHTML=(own?'<div class="dc-lab" style="margin:10px 0 2px">In the dictionary</div>':'')
+  if(M.dict)defs.innerHTML=(own?'<div class="dc-lab" style="margin:8px 0 2px">In the dictionary</div>':'')
     +M.dict.map(x=>`<div class="dc-sense">${M.dict.length>1||flat(x.p)!==flat(M.p)?`<span class="dc-rp">${tonePinyin(esc(x.p))}</span> `:''}${esc(x.m)}</div>`).join('');
   else defs.innerHTML=M.bare?`<div class="small muted">${M.han.length?'Not in the dictionary as one word.':'Not in the dictionary.'}</div>`:'';
   if(!M.han.length){more.innerHTML='';return;}

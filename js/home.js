@@ -95,7 +95,7 @@ function homeSet(T,M,today,p){
   if(fin){line='Done for today';sub=tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?' · '+tom.newTotal+' new':''} · ${tmAbout(tom.total,tom.newTotal)}`:'Nothing is due tomorrow';}
   else if(!total){line='Nothing to write today';sub=tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?' · '+tom.newTotal+' new':''}`:(next?'Open the next set to start':'Every word in the app is on its way');}
   else{line=`${left} to write${newLeft?' · '+newLeft+' new':''} · ${tmAbout(left,p.fresh.length)}`;sub=done?`${done} of ${total} done`:'';}
-  const rolled=p.rolled?`<div class="small muted" style="margin-top:6px">${p.rolled} more moved to tomorrow: today stops at ${p.cap}. Nothing is lost.</div>`:'';
+  const rolled=p.rolled?`<div class="small muted" style="margin-top:4px">${p.rolled} more moved to tomorrow: today stops at ${p.cap}. Nothing is lost.</div>`:'';
   const open=next?`<span class="link small" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span>`:`<span class="small muted">Every set in the app is open</span>`;
   return `<div class="card hero today">
     <div class="hero-ring">${ringSvg(total?done/total:0,92,8,fin?'full':'')}
@@ -103,10 +103,10 @@ function homeSet(T,M,today,p){
     <div class="hero-body">
       <div class="lab" style="margin-bottom:4px">Today’s set</div>
       <div class="hero-line">${line}</div>
-      ${sub?`<div class="small muted" style="margin-top:3px">${sub}</div>`:''}${rolled}
+      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}
       ${left?`<div style="margin-top:12px"><button class="btn big" onclick="go('rev')">${done?'Keep going':'Start'}</button></div>`:''}
       <div style="margin-top:${left?10:12}px">${open}</div>
-      ${fin&&snTodayIds().length?`<div style="margin-top:10px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
+      ${fin&&snTodayIds().length?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
     </div></div>`;
 }
 /* 3. yesterday, when it was left unfinished; or how long it has been */
@@ -149,7 +149,7 @@ function homePaper(){
   return `<div class="card"><div class="row spread"><div class="lab" style="margin-bottom:0">Tonight's paper list · day 1 ×${S.settings.writeTarget} · day 2 ×5 · day 3 ×1</div>
     <button class="btn sm ghost" onclick="printPaperSheet()">Print 田字格 sheet</button></div>
     <div class="paper-chips" style="margin-top:12px">${pl.map(it=>`<div class="pchip"><span class="tag2">${it.tag} ×${it.reps}</span><span class="c zh">${esc(it.w.t.split('（')[0])}</span><span class="p">${esc(it.w.p)}</span></div>`).join('')}</div>
-    <div class="small muted" style="margin-top:10px">Words learned today get the full ×${S.settings.writeTarget}; yesterday's come back for a few; the third day once. A word missed today is ×10. ✓ and ★ words never appear here.</div>
+    <div class="small muted" style="margin-top:8px">Words learned today get the full ×${S.settings.writeTarget}; yesterday's come back for a few; the third day once. A word missed today is ×10. ✓ and ★ words never appear here.</div>
     </div>`;
 }
 /* what is outside today's set: Catch-up (the older books, served only there), the crash course while it has words
@@ -185,7 +185,7 @@ function homeStats(){
       <div class="stat wk"><div class="n">${a}<span class="d"> / ${b}</span></div><div class="l">this week / last</div></div>
     </div>
     <div class="fc">${fc.map((v,i)=>`<div class="bar ${i===0?'t':''}"><i style="height:${Math.round(v/fmax*44)+2}px"></i><span>${names[i]}</span><b>${v}</b></div>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px;text-align:center">cards coming due over the next week</div>
+    <div class="small muted" style="margin-top:4px;text-align:center">cards coming due over the next week</div>
     ${heatmapHtml()}
     <details class="guide"><summary>How this app works ›</summary><div class="gd">
       <p><b>The term.</b> Your class schedule is in Settings → Term schedule: for each lesson a 聽寫 date for each of its two word sets, a workbook date and a lesson test. A set opens three days before its 聽寫: half its words are new the first day, the other half the second, and on the eve every word of the set is written once. The day before a lesson test, every word of the lesson is written once unless you wrote it right in the last two days.</p>
@@ -209,11 +209,11 @@ function homeLinkCard(){return homeUnlinked()&&!localEmpty()?homeLinkHtml(false)
 function homeLinkHtml(first){
   if((typeof isIOS==='function')&&isIOS())return ipadPanel();
   return `<div class="card linkcard" id="linkCard"><div class="lab">☁️ Cloud sync is off on this ${esc(DEVICE.name)}</div>
-    <div style="font-size:14px;margin-bottom:10px">${first
+    <div style="font-size:var(--fs2);margin-bottom:8px">${first
       ?'Nothing has been studied on this device yet. Type the sync code from your Mac (Settings → Cloud sync on the Mac) and tap <b>Link</b> — your whole deck comes across.'
       :'Your progress lives only on this device. Already linked another device? Type its code and tap <b>Link</b>. First device? Tap <b>Generate</b> — then link the other one from Settings → Cloud sync.'}</div>
-    <div class="row" style="gap:6px;flex-wrap:wrap">
-      <input id="homeCodeInp" class="search" style="margin:0;width:160px;padding:7px 10px;font-size:13px" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="row" style="gap:4px;flex-wrap:wrap">
+      <input id="homeCodeInp" class="search" style="margin:0;width:160px;padding:8px 8px;font-size:var(--fs1)" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
       <button class="btn sm ghost" onclick="fbSetCode(document.getElementById('homeCodeInp').value);setTimeout(()=>go('home'),50)">Link</button>
       <button class="btn ghost sm" onclick="fbPasteCode('homeCodeInp')">Paste</button>
       ${first?'':`<button class="btn ghost sm" onclick="fbNewCode();go('set');setTimeout(()=>{const c=document.getElementById('syncCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},60)">Generate</button>`}

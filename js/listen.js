@@ -184,7 +184,7 @@ function lsMenu(el,head){
   const live=shLesson(), done=lsState().done;
   const ls=[...new Set(lsItems().filter(x=>x.L&&x.L<=live).map(x=>x.L))].sort((a,b)=>b-a);
   el.innerHTML=head+`<div class="card ls-menu">
-    <div class="small muted" style="margin-bottom:10px">Listen with the text hidden, answer the questions, then read it as it is said. Every word in the text opens its entry.</div>
+    <div class="small muted" style="margin-bottom:8px">Listen with the text hidden, answer the questions, then read it as it is said. Every word in the text opens its entry.</div>
     ${ls.length?ls.map(L=>`<div class="lab">${esc(lnLabel(L))}</div>${lsItems().filter(x=>x.L===L).map(x=>{const d=done[x.id];
       return `<button class="ls-row" onclick="lsStart('${x.id}')"><span class="zh">${x.k==='d'?'對話':'短文'}</span><span class="ls-rt">${esc(x.t)}</span><span class="small ${d&&d[0]===d[1]?'ok':'muted'}">${d?d[0]+'/'+d[1]:''}</span></button>`;}).join('')}`).join('')
       :`<div class="small muted">Listening starts with Book 3 Lesson 1.</div>`}
@@ -289,9 +289,9 @@ function tcfRender(){
 function tcfEnd(el,head){
   const R=T.run;
   el.innerHTML=head+`<div class="card done"><div class="zhd zh">${R.ok>=R.n*0.8?'太好了！':R.ok>=R.n*0.6?'不錯！':'加油！'}</div>
-    <div style="font-weight:600;font-size:16px">${R.ok} of ${R.n} · ${tcfMMSS(Math.min(R.sec,Math.round((R.end-R.t0)/1000)))}</div>
-    ${R.saved?`<div class="small muted" style="margin-top:6px">${R.saved} word${R.saved===1?'':'s'} from what you missed put in My words · from TOCFL practice</div>`:''}
-    <div class="row" style="justify-content:center;gap:8px;margin-top:14px"><button class="btn ghost" onclick="T.run=null;renderDrill()">Done</button><button class="btn" onclick="tcfStart('${R.s}')">Another set</button></div></div>
+    <div style="font-weight:600;font-size:var(--fs3)">${R.ok} of ${R.n} · ${tcfMMSS(Math.min(R.sec,Math.round((R.end-R.t0)/1000)))}</div>
+    ${R.saved?`<div class="small muted" style="margin-top:4px">${R.saved} word${R.saved===1?'':'s'} from what you missed put in My words · from TOCFL practice</div>`:''}
+    <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost" onclick="T.run=null;renderDrill()">Done</button><button class="btn" onclick="tcfStart('${R.s}')">Another set</button></div></div>
     ${R.missed.length?`<div class="card"><div class="lab">What you missed</div>${R.missed.map(([i,q])=>{const it=lsItem(R.items[i].id),Q=it.q[q],a=R.ans[i][q];
       return `<div class="tcf-miss"><div class="small muted">${esc(it.t)}</div><div class="zh tcf-mt">${it.l.map(l=>dcZh(lsZh(l))).join('<br>')}</div>
         <div class="zh">${esc(Q[0])}</div><div class="small"><span class="no">${a>=0?'yours: '+esc(Q[2][a]):'not answered'}</span> · <span class="ok">${esc(Q[2][Q[3]])}</span></div><div class="small muted">${esc(Q[1])}</div></div>`;}).join('')}</div>`:''}`;

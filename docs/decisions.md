@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-12 — v75, one look, the time-lapse and Brain: the calls made on the way
+
+- **The scales were applied by one script, not by hand** (every `font-size`, spacing and corner in `css/app.css` and in the inline styles of `js/`, snapped to the scale; display sizes over 26px left alone). The alternative, page by page, would have taken many releases and left the scales half-used. The pictures of every tab before and after, day and night, at three sizes, are in `~/Desktop/zika-v75-pictures/` for him to judge.
+- **The time-lapse records three counts a day (`S.hist.c`, by date) and nothing else new.** The stages `S.hist` already held say what was met but not what could be read or written, and the prompt forbids inventing a past, so the read and write lines start on the day v75 first ran. Keyed by date, not by position, so a device writing the stages alone (an older release) can never misalign them. This is the one thing v75 adds to the saved deck; no card changes.
+- **The film runs by day, not by record**: a day without a record shows the last record before it, which is what the deck was that day as far as anyone knows.
+- **The big data files were not moved to load on demand.** Measured on a copy of his deck, from the service worker, headless Chrome: Today in 48 ms on the Mac and 122 ms with the phone's CPU slowed four times (v74: the same). Making usage, levels, grammar and components lazy touches every screen that reads them and buys nothing he would feel; it waits until a measurement on his phone says otherwise.
+- **The spot-check of ★ words claimed and never written is the shelf's "claimed" mark, not a new queue.** A daily check would have to reschedule old-book cards, which the house rules forbid; the shelf shows which ★ were never proved, and the term already checks a claimed term word on its next write.
+- **The reading view and the drill frame were not merged in this release.** Stories and Listening each have a player that works; folding them into one view, and every drill into one frame, is a rebuild of two screens and the drills, and the prompt's "done when" does not ask for it. It is on the roadmap.
+
 ## 2026-12-11 — v71, word levels, the Core 1000 and categories: the calls made on the way
 
 The brief ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-categories.md)) fixed what it does; these are the choices it left open.

@@ -100,7 +100,7 @@ function bkStale(){
 function bkPanel(){
   const on=S.settings.autoBackup&&bkHandle;
   return `<div class="card"><div class="lab">Backup</div>
-    ${!bkSupported()?`<div class="small muted" style="margin-bottom:10px">Automatic file backup needs desktop Chrome or Edge. On this browser, use Export below.</div>`:''}
+    ${!bkSupported()?`<div class="small muted" style="margin-bottom:8px">Automatic file backup needs desktop Chrome or Edge. On this browser, use Export below.</div>`:''}
     <div class="set-row"><div><b>Automatic backup</b><div class="d">${on?`Writing to <b>${esc(S.settings.bkName||'your file')}</b> after every session — nothing for you to do.`:'Pick a file once (put it in iCloud Drive or Dropbox). The app then saves your progress into it automatically, every session, forever.'}</div></div>
       ${on?`<button class="btn ghost sm" onclick="bkForget()">Turn off</button>`:`<button class="btn sm" onclick="bkChoose()" ${bkSupported()?'':'disabled'}>Choose file…</button>`}</div>
     ${on?`<div class="set-row"><div><b>Status</b><div class="d" id="bkStamp">${esc(bkAgo())}</div></div>

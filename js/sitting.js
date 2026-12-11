@@ -132,21 +132,21 @@ function tmSitRender(){
       ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:21px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
+      <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}</div>
       <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
   const grades=kind==='new'
     ?(capped?`<div class="grades g1w"><button onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> learn it</div>`
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it</div>`
       :`<div class="grades g2"><button onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button>
         <button onclick="tmSitCold()"><span class="g3">✓ Wrote it cold</span><span class="iv">back in 3 days</span></button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> learn it · <kbd>3</kbd> wrote it</div>`)
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it · <kbd>3</kbd> wrote it</div>`)
     :kind==='again'
     ?`<div class="grades g2"><button onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button>${capped?`<button onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>`:`<button onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
-      <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> missed · <kbd>${capped?2:3}</kbd> ${capped?'shaky':'wrote it'}</div>`
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>${capped?2:3}</kbd> ${capped?'shaky':'wrote it'}</div>`
     :`<div class="grades ${capped?'g2':'g3'}"><button onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button><button onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>${capped?'':`<button onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
-      <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>`;
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>`;
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
     <div class="srow"><span class="small muted">${done} done · ${left} left</span><span class="link small focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></div>
     <div class="rev-top ts-top">
@@ -155,7 +155,7 @@ function tmSitRender(){
     </div>
     <div class="stage${TS.revealed?' ts':''}">${TS.revealed?back:front}</div>
     ${TS.revealed?grades+cap:`<div style="margin-top:16px"><button class="btn big" onclick="tmSitReveal()">Show answer</button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>space</kbd> · <kbd>m</kbd> meaning</div>`}`;
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> · <kbd>m</kbd> meaning</div>`}`;
   if(TS.revealed){
     if(S.settings.strokeAnim&&document.getElementById('strokeHost'))renderStrokes('strokeHost',zh,{});
     try{const st=el.querySelector('.stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(w.t));}catch(e){}
@@ -183,14 +183,14 @@ function tmSitDone(el,p){
     old?offer('Older books',`${old} ready · at most ${S.settings.oldCap??15} a day, most-forgotten first`,'revOld()',!ev&&!weak.length):''].join('');
   el.innerHTML=`<div class="card done">
     <div class="zhd zh">${!fin?'今天':p.missed?'做得好':'太棒了'}</div>
-    <div style="font-weight:600;font-size:16px;margin-bottom:14px">${fin?'Done for today':'Nothing to write today'}</div>
+    <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${fin?'Done for today':'Nothing to write today'}</div>
     ${fin?`<div class="sum">
       <div><b data-count="${p.done}">0</b><span>written</span></div>
       ${p.newDone?`<div><b data-count="${p.newDone}">0</b><span>new words</span></div>`:''}
       ${p.missed?`<div><b data-count="${p.missed}">0</b><span>missed</span></div>`:''}
       <div><b data-count="${tom.total}">0</b><span>tomorrow</span></div>
     </div>`:''}
-    <div class="small muted" style="margin-top:14px">${tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?', '+tom.newTotal+' of them new':''}, ${tmAbout(tom.total,tom.newTotal)}.`:'Nothing is due tomorrow.'}${p.rolled?` ${p.rolled} more moved to tomorrow, over today’s limit of ${p.cap}.`:''}</div>
+    <div class="small muted" style="margin-top:12px">${tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?', '+tom.newTotal+' of them new':''}, ${tmAbout(tom.total,tom.newTotal)}.`:'Nothing is due tomorrow.'}${p.rolled?` ${p.rolled} more moved to tomorrow, over today’s limit of ${p.cap}.`:''}</div>
     </div>
     ${offers?`<div class="card offers"><div class="lab">Next, if you have time</div>${offers}</div>`:''}`;
   countUp(el);
@@ -200,9 +200,9 @@ function tmSitDone(el,p){
 function tmCrashDone(el,p){
   el.innerHTML=`<div class="card done">
     <div class="zhd zh">${p.done?'做得好':'追進度'}</div>
-    <div style="font-weight:600;font-size:16px;margin-bottom:6px">${p.done?'Catch-up writes done':'Nothing to write in Catch-up now'}</div>
+    <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">${p.done?'Catch-up writes done':'Nothing to write in Catch-up now'}</div>
     <div class="small muted">${p.done?p.done+' written today. ':''}${p.waiting?(p.open?p.waiting+' crash-course words still wait; '+(S.settings.crashIntake??5)+' join a day.':'New ones join once today’s set is done.'):'No crash-course word is waiting.'}</div>
-    <div style="margin-top:18px"><button class="btn" onclick="go('catch')">Back to Catch-up</button></div></div>`;
+    <div style="margin-top:16px"><button class="btn" onclick="go('catch')">Back to Catch-up</button></div></div>`;
   countUp(el);
   if(TS.n>0&&!TS.party){TS.party=1;if(animOn())confetti();haptic('done');}
 }

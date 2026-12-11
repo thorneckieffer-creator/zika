@@ -39,7 +39,7 @@ function wrowHtml(w,showLn){
   const started=cs.filter(c=>c.st!==undefined); let txt;
   if(tmOnLadder(w.id))txt=tmNextLine(w.id);  /* a word on the ladder: the day it is written next */
   else if(!started.length)txt='queued · not started'; else {const due=Math.min(...started.map(c=>c.due)); txt=due<=Date.now()?'due now':'back '+fmtDay(due);}
-  h=h.replace(/(<div class="mn">[\s\S]*?<\/div>)/,'$1<div class="small muted" style="font-size:11px">'+txt+'</div>');
+  h=h.replace(/(<div class="mn">[\s\S]*?<\/div>)/,'$1<div class="small muted" style="font-size:var(--fs1)">'+txt+'</div>');
   }catch(e){}return h;
 }
 /* a term lesson's dates, from the schedule: "聽寫 1 Tue 15 Dec · 聽寫 2 Wed 16 Dec · test Fri 18 Dec · " */
@@ -85,9 +85,9 @@ function renderTriage(){
   if(tri.i>=total){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">分類完成</div>
-      <div style="font-weight:600;font-size:16px;margin-bottom:6px">${lnLabel(tri.ln)} triaged</div>
+      <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">${lnLabel(tri.ln)} triaged</div>
       <div class="muted small">${tri.n.hard} hard · ${tri.n.learn} learning · ${tri.n.know} known · ${tri.n.mast} mastered · ${tri.n.skip} skipped</div>
-      <div class="qfoot" style="margin-top:18px">
+      <div class="qfoot" style="margin-top:16px">
         <button class="btn ghost" onclick="endTriage()">Back to Library</button>
         ${tri.n.hard?`<button class="btn" onclick="const l=tri.ln;endTriage();drillScope='hard';drillLesson=l;go('drill')">Drill the hard ones →</button>`:''}
       </div></div>`;
@@ -100,10 +100,10 @@ function renderTriage(){
     <span class="mtag rec">Triage · ${esc(lnLabel(tri.ln))}</span>
     <span>${tri.i+1} / ${total}${tri.i?` · <span class="link" onclick="triageBack()">← back</span>`:''} · <span class="link" onclick="endTriage()">exit</span></span>
   </div>
-  <div class="prog" style="margin-bottom:14px;border-radius:3px"><i style="width:${Math.round(tri.i/total*100)}%"></i></div>
+  <div class="prog" style="margin-bottom:12px;border-radius:var(--rs)"><i style="width:${Math.round(tri.i/total*100)}%"></i></div>
   <div class="stage" style="min-height:300px">
     <div class="bigzh zh">${dcZh(w.t)}</div>
-    <div class="row" style="justify-content:center;gap:9px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
+    <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
     <div class="meaning">${esc(w.m)}</div>
     ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}
@@ -117,7 +117,7 @@ function renderTriage(){
     <button class="tbn ok" onclick="triageAct('mast')"><b>4</b> Mastered ★</button>
     <button class="tbn skip" onclick="triageAct('skip')"><b>5</b> Skip</button>
   </div>
-  <div class="small muted kbh" style="text-align:center;margin-top:10px">keys <kbd>1</kbd>–<kbd>5</kbd> · <kbd>space</kbd> hear it again</div>`;
+  <div class="small muted kbh" style="text-align:center;margin-top:8px">keys <kbd>1</kbd>–<kbd>5</kbd> · <kbd>space</kbd> hear it again</div>`;
   if(S.settings.autoplayAudio)setTimeout(()=>speakWord(w.id),120);
 }
 
@@ -273,7 +273,7 @@ function libResultsPaint(){
   if(q){
     const hits=libMatches(q);
     if(!hits.length){
-      box.innerHTML=`<div class="card"><div class="small muted" style="text-align:center;padding:18px 0">
+      box.innerHTML=`<div class="card"><div class="small muted" style="text-align:center;padding:16px 0">
         No course word matches <b>${esc(q)}</b>${libFilter!=='all'?` among <b>${({tracked:'In deck',due:'Due',untracked:'Not started',simp:'Trad ≠ Simp'})[libFilter]||esc(libFilter)}</b>`:''}.
         ${libFilter!=='all'?`<div style="margin-top:8px"><span class="link" onclick="libFilter='all';libSyncChrome();renderLibResults()">search all words instead</span></div>`:''}
       </div></div><div id="libDict"></div>`;
@@ -287,7 +287,7 @@ function libResultsPaint(){
         ${hits.length>LIB_PAGE&&!libShowAll?`<button class="btn sm ghost" onclick="libShowAll=true;renderLibResults()">Show all ${hits.length}</button>`:''}
       </div>
       <div class="wl" id="libRows"></div>
-      <div class="small muted" id="libMore" style="margin-top:10px"></div>
+      <div class="small muted" id="libMore" style="margin-top:8px"></div>
     </div><div id="libDict"></div>`;
     libDictPaint(q,tok);
     const rows=document.getElementById('libRows');
@@ -353,12 +353,12 @@ function libDictPaint(q,tok){
     box.innerHTML=cwFindHtml(q)+(DCV.found.length?`<div class="card"><div class="lab">From the dictionary</div>
       <div class="wl">${DCV.found.map((x,i)=>`<div class="wrow dc-row" onclick="dcOpen(DCV.found[${i}].t)"><div class="tr zh">${esc(x.t)}</div>
         <div class="info"><div class="py">${tonePinyin(esc(x.p))}</div><div class="mn">${esc(x.m)}</div></div></div>`).join('')}</div>
-      <div class="small muted" style="margin-top:10px">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'');
+      <div class="small muted" style="margin-top:8px">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'');
   };
   if(!cwReady())cwLoad().then(ok=>{if(ok&&DC.ix)paint();});   /* his class words are searched too (js/classwords.js) */
   if(DC.ix){paint();return;}
-  box.innerHTML='<div class="small muted" style="text-align:center;padding:6px 0 14px">Looking in the dictionary…</div>';
-  dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted" style="text-align:center;padding:6px 0 14px">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});
+  box.innerHTML='<div class="small muted" style="text-align:center;padding:4px 0 12px">Looking in the dictionary…</div>';
+  dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted" style="text-align:center;padding:4px 0 12px">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});
 }
 function renderLibResults(){
   libResultsPaint();
@@ -377,7 +377,7 @@ function renderLibResults(){
   }
   bookChars.forEach(ch=>{if((csm[ch]||0)>=3)bookKnown++;});
   const pct=bookChars.size?Math.round(bookKnown/bookChars.size*100):0;
-  box.insertAdjacentHTML('afterbegin',`<div class="card lmap"><div class="row spread" style="margin-bottom:10px"><div class="lab" style="margin:0">Book ${(BOOKS.find(b=>b.n===libBook)||BOOKS[0]).zh} · characters you know</div><div class="small muted"><b data-count="${bookKnown}">0</b> of ${bookChars.size} · ${pct}%</div></div>
+  box.insertAdjacentHTML('afterbegin',`<div class="card lmap"><div class="row spread" style="margin-bottom:8px"><div class="lab" style="margin:0">Book ${(BOOKS.find(b=>b.n===libBook)||BOOKS[0]).zh} · characters you know</div><div class="small muted"><b data-count="${bookKnown}">0</b> of ${bookChars.size} · ${pct}%</div></div>
     <div class="lstrip">${strip}</div>
     <div class="small muted" style="margin-top:8px">Dark arc = characters that hold for 3 weeks or more. Pale arc = met and still learning. A character counts once you know it in any word, so later lessons fill in before you reach them.</div></div>`);
   /* per-lesson ring in each accordion head */
@@ -437,7 +437,7 @@ function confPanel(){
   const n=confCounts();
   return `<div class="card"><div class="lab">Confidence · shared with Notion</div>
     <div class="confrow">${[1,2,3,4].map(l=>`<div class="stat"><div class="n">${n[l]}</div><div class="l"><span class="tag ${CONF[l].c}">${l} · ${CONF[l].t}</span></div></div>`).join('')}</div>
-    <div class="small muted" style="margin-bottom:10px">The same four levels as the <b>Confidence</b> column of the Notion Characters table. They come from your real card state — Triage sets them, and reviews move them: stable 3+ weeks → Know, 2+ months → Mastered, a lapse → back to Learning. Hard always wins while a word is on the hard list. Your automatic backup file carries these levels, so Claude can read it and update Notion.</div>
+    <div class="small muted" style="margin-bottom:8px">The same four levels as the <b>Confidence</b> column of the Notion Characters table. They come from your real card state — Triage sets them, and reviews move them: stable 3+ weeks → Know, 2+ months → Mastered, a lapse → back to Learning. Hard always wins while a word is on the hard list. Your automatic backup file carries these levels, so Claude can read it and update Notion.</div>
     <div class="set-row"><div><b>Sync file</b><div class="d">Just the levels, keyed by word and lesson. Copy or download it and hand it to Claude to update Notion right now.</div></div>
       <div class="row"><button class="btn ghost sm" onclick="confCopy()">Copy</button><button class="btn ghost sm" onclick="confDownload()">Download</button></div></div>
   </div>`;

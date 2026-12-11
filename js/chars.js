@@ -23,7 +23,7 @@ function charStoryHtml(ch){ // how a character is built, for its dictionary entr
   const e=COMPONENTS[ch]; if(!e)return'';
   const kids=(e.d||[]).filter(c=>COMPONENTS[c]), to=c=>'<span class="link zh" onclick="dcOpen(\''+c+'\')">'+esc(c)+'</span>';
   let html='';
-  if(kids.length)html+='<div class="row" style="gap:2px">'+kids.map(c=>compChip(c)).join('<span class="muted" style="margin:0 3px">＋</span>')+'<span class="muted" style="margin:0 6px">→</span><span class="cchip zh on" style="cursor:default">'+esc(ch)+'</span></div>';
+  if(kids.length)html+='<div class="row" style="gap:2px">'+kids.map(c=>compChip(c)).join('<span class="muted" style="margin:0 4px">＋</span>')+'<span class="muted" style="margin:0 4px">→</span><span class="cchip zh on" style="cursor:default">'+esc(ch)+'</span></div>';
   const ex=charExpl(ch);
   if(ex)html+='<div class="small" style="margin-top:8px;color:var(--mut)">'+esc(ex)+'</div>';
   if(e.ph){
@@ -32,7 +32,7 @@ function charStoryHtml(ch){ // how a character is built, for its dictionary entr
   }
   html+=(e.d||[]).map(c=>{
     const sibs=(CIDX[c]||[]).filter(x=>x!==ch).slice(0,8);
-    return sibs.length?'<div class="small" style="margin-top:5px"><span class="muted">you\'ve met '+esc(c)+' in:</span> '+sibs.map(to).join(' ')+'</div>':'';
+    return sibs.length?'<div class="small" style="margin-top:4px"><span class="muted">you\'ve met '+esc(c)+' in:</span> '+sibs.map(to).join(' ')+'</div>':'';
   }).join('');
   return html;
 }
@@ -148,12 +148,65 @@ function anatomyHtml(word){
   const rows=chars.map(ch=>{
     const e=COMPONENTS[ch]||{};
     const part=c=>{const i=COMPONENTS[c]||{};const role=c===e.s?'meaning':c===e.ph?'sound':'';return `<span class="apart ${role}" onclick="event.stopPropagation();dcOpen('${c}')" title="${c} in the dictionary"><b class="zh">${esc(c)}</b><i>${esc(i.p||'')}${i.g?(i.p?' · ':'')+esc(i.g.split(',')[0]):''}</i>${role?`<u>${role}</u>`:''}</span>`;};
-    const fam=e.ph?BCHARS.filter(c2=>c2!==ch&&(COMPONENTS[c2]||{}).ph===e.ph).slice(0,6):[];
         return `<div class="arow"><span class="ahead zh" onclick="event.stopPropagation();dcOpen('${ch}')" title="${ch} in the dictionary">${esc(ch)}<i>${esc(e.p||'')}</i></span>${(e.d||[]).length?(e.d.map(part).join('<span class="aplus">＋</span>')):'<span class="small muted">single-part character</span>'}
       ${e.t&&ETYPE[e.t]?`<span class="atype">${esc(ETYPE[e.t])}</span>`:''}<button class="infobtn" onclick="event.stopPropagation();dcOpen('${ch}')" title="${ch} in the dictionary: strokes, parts, words, examples">ⓘ</button>
-      ${fam.length?`<span class="afam">same sound part: ${fam.map(c=>`<b class="zh" onclick="event.stopPropagation();dcOpen('${c}')">${esc(c)}</b>`).join(' ')}</span>`:''}</div>`;
+      ${phLine(ch)}</div>`;
   });
   return rows.length?`<div class="anatomy">${rows.join('')}</div>`:'';
 }
+
+/* ============ v75: SOUND FAMILIES WHERE THEY HELP ============ */
+/* A family is the course's characters that share a sound part (COMPONENTS[ch].ph). The answer side of a card shows a
+   character's sound part and its siblings, the ones already met lit; a tap opens the family as a sheet, and from there
+   a short drill: a character of the family, which reading? Nothing is stored. */
+let PH_MET=null;
+function phMet(){if(PH_MET&&PH_MET.v===QV)return PH_MET.m;PH_MET={v:QV,m:charStageMap()};return PH_MET.m;}
+function phFam(ph){return BCHARS.filter(c=>(COMPONENTS[c]||{}).ph===ph);}
+/* the line under a character on an answer side: the sound part, then the siblings, met ones first and lit */
+function phLine(ch){
+  const e=COMPONENTS[ch]||{}; if(!e.ph)return '';
+  const met=phMet(), sib=phFam(e.ph).filter(c=>c!==ch).sort((a,b)=>(met[b]!==undefined)-(met[a]!==undefined));
+  if(!sib.length)return '';
+  const pp=(COMPONENTS[e.ph]||{}).p||'';
+  return `<span class="afam" onclick="event.stopPropagation();phOpen('${e.ph}')" title="the ${e.ph} family"><span class="muted">sound part</span> <b class="zh">${esc(e.ph)}</b>${pp?`<i>${tonePinyin(esc(pp))}</i>`:''} <span class="muted">→</span> ${sib.slice(0,8).map(c=>`<b class="zh${met[c]!==undefined?' lit':''}">${esc(c)}</b>`).join(' ')}${sib.length>8?' <span class="muted">+'+(sib.length-8)+'</span>':''}</span>`;
+}
+function phOpen(ph){
+  const fam=phFam(ph), met=phMet(), m=shHost(), pp=(COMPONENTS[ph]||{}).p||'';
+  const known=fam.filter(c=>met[c]!==undefined);
+  m.innerHTML=`<div class="modal-card lvsheet"><div class="sheet-h"><b><span class="zh">${esc(ph)}</span> family${pp?' · '+tonePinyin(esc(pp)):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="small muted" style="margin-bottom:8px">${fam.length} characters of the course share this sound part; ${known.length} met so far.</div>
+    <div class="phlist">${fam.map(c=>{const i=COMPONENTS[c]||{};return `<div class="lvrow" onclick="dcOpen('${c}')"><span class="zh tile s${met[c]||0}">${esc(c)}</span><span class="py">${tonePinyin(esc(i.p||''))}</span><span class="mn">${esc((i.g||'').split(',')[0])}</span></div>`;}).join('')}</div>
+    ${phReadings(fam).length>=2?`<button class="btn ghost" style="margin-top:12px;width:100%" onclick="phDrill('${ph}')">Which reading? · ${Math.min(10,fam.length)}</button>`:''}</div>`;
+  m.style.display='flex';
+}
+/* the family's different readings (toneless syllable + tone, as written) */
+function phReadings(fam){return [...new Set(fam.map(c=>(COMPONENTS[c]||{}).p).filter(Boolean))];}
+let PHQ=null;
+function phDrill(ph){
+  const fam=phFam(ph).filter(c=>(COMPONENTS[c]||{}).p), met=phMet(), rs=phReadings(fam);
+  const pool=fam.slice().sort((a,b)=>(met[b]!==undefined)-(met[a]!==undefined)||Math.random()-.5).slice(0,10);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  PHQ={ph,qs:pool.map(c=>{const right=COMPONENTS[c].p, others=rs.filter(r=>r!==right);for(let i=others.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[others[i],others[j]]=[others[j],others[i]];}
+    const opts=[right,...others.slice(0,3)];for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}return {c,right,opts};}),i:0,pick:-1,ok:0};
+  phDrillRender();
+}
+function phDrillRender(){
+  const m=shHost(), Q=PHQ, head=`<div class="sheet-h"><b><span class="zh">${esc(Q.ph)}</span> family · which reading?</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>`;
+  const line=`<div class="qline"><i style="width:${(100*Q.i/Q.qs.length).toFixed(1)}%"></i></div>`;
+  if(Q.i>=Q.qs.length){
+    shCard(m,`${head}${line}<div class="lvq-score">${Q.ok} / ${Q.qs.length}</div>
+      <button class="btn big" onclick="phDrill('${Q.ph}')">Again</button><button class="btn ghost" style="margin-top:8px;width:100%" onclick="phOpen('${Q.ph}')">Back to the family</button>`);
+    m.style.display='flex'; return;
+  }
+  const q=Q.qs[Q.i], done=Q.pick>=0;
+  shCard(m,`${head}${line}<div class="small muted">${Q.i+1} of ${Q.qs.length}</div>
+    <div class="phq zh">${esc(q.c)}</div>
+    <div class="lvq">${q.opts.map((o,i)=>`<button class="${done?(o===q.right?'right':Q.pick===i?'wrong':''):''}"${done?' disabled':''} onclick="phPick(${i})">${tonePinyin(esc(o))}</button>`).join('')}</div>
+    ${done?`<div class="why ${q.opts[Q.pick]===q.right?'ok':'bad'}"><b>${q.opts[Q.pick]===q.right?'✓':'✗'}</b> ${dcZh(q.c)} ${tonePinyin(esc(q.right))} · ${esc(((COMPONENTS[q.c]||{}).g||'').split(',')[0])}</div>
+      <button class="btn big" style="margin-top:12px" onclick="PHQ.i++;PHQ.pick=-1;phDrillRender()">${Q.i+1<Q.qs.length?'Next':'See how it went'}</button>`
+      :`<div class="why hold" aria-hidden="true"><b>✓</b> ${dcZh(q.c)} ${tonePinyin(esc(q.right))} · ${esc(((COMPONENTS[q.c]||{}).g||'').split(',')[0])}</div><button class="btn big hold" style="margin-top:12px" tabindex="-1" aria-hidden="true">Next</button>`}`);
+  m.style.display='flex';
+}
+function phPick(i){if(!PHQ||PHQ.pick>=0)return;const q=PHQ.qs[PHQ.i];PHQ.pick=i;if(q.opts[i]===q.right)PHQ.ok++;phDrillRender();}
 
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

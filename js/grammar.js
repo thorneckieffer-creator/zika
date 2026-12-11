@@ -108,7 +108,7 @@ function gramPaint(){
     if(gq.i>=gq.qs.length){
       const pct=Math.round(gq.ok/gq.qs.length*100);
       el.innerHTML=`<div class="card done"><div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-        <div style="font-weight:600;font-size:16px">${gq.ok} / ${gq.qs.length} correct · ${pct}%</div>
+        <div style="font-weight:600;font-size:var(--fs3)">${gq.ok} / ${gq.qs.length} correct · ${pct}%</div>
         <div class="muted small" style="margin-top:4px">every answer updates the mastery dots on the grammar points</div>
         <div class="qfoot" style="margin-top:16px"><button class="btn ghost" onclick="gq=null;renderGram()">Back to points</button><button class="btn" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill again</button></div></div>`;
       return;
@@ -120,28 +120,28 @@ function gramPaint(){
       <div class="qen">${esc(q.s.en)}</div>
       <div class="opts">${q.opts.map((o,i)=>`<button class="zh ${done?(o===q.t?'right':(gq.chosen===i?'wrong':'')):''}" onclick="gramPick(${i})">${esc(o)}</button>`).join('')}</div>`;
     } else if(q.type==='mc'){
-      body=`<div class="qen" style="font-size:15.5px;color:var(--ink)">Which one says: “${esc(q.s.en)}”</div>
+      body=`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one says: “${esc(q.s.en)}”</div>
       <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="zh ${done?(o===q.correct?'right':(gq.chosen===i?'wrong':'')):''}" onclick="gramPick(${i})">${esc(o)}</button>`).join('')}</div>`;
     } else if(q.type==='build'){
       body=`<div class="qen">Build: “${esc(q.s.en)}”</div>
       <div class="answer-line">${q.picked.map((x,k)=>`<span class="zh" onclick="gramUnchunk(${k})">${esc(q.shuffled[x])}</span>`).join('')||'<span style="border:0;background:none;color:var(--mut2)">tap the pieces in order…</span>'}</div>
       <div class="chunks">${q.shuffled.map((c,i)=>`<button class="zh" ${q.picked.includes(i)?'disabled':''} onclick="gramChunk(${i})">${esc(c)}</button>`).join('')}</div>
-      ${done?`<div class="qzh zh" style="font-size:20px">${esc(q.s.zh)} ${aud(q.s.zh)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))}</div>`:''}`:''}`;
+      ${done?`<div class="qzh zh" style="font-size:var(--fs4)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))}</div>`:''}`:''}`;
     } else if(q.type==='finish'){
       body=`<div class="qen">Finish it: “${esc(q.s.en)}”</div>
       <div class="qzh zh">${esc(q.head)}<span class="blank">…</span></div>
       ${done?`<div class="qzh zh" style="color:var(--acc)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>`
-      :gq.state==='reveal'?(q.mine?`<div class="small muted" style="text-align:center;margin:6px 0">yours: <span class="zh">${esc(q.head+q.mine)}</span></div>`:'')
+      :gq.state==='reveal'?(q.mine?`<div class="small muted" style="text-align:center;margin:4px 0">yours: <span class="zh">${esc(q.head+q.mine)}</span></div>`:'')
       :`<textarea class="gtxt zh" id="gramInp" placeholder="say it aloud or type the rest…"></textarea>
         <div class="qfoot"><button class="btn" onclick="gq.qs[gq.i].mine=(document.getElementById('gramInp')||{}).value||'';gq.state='reveal';renderGram()">Reveal</button></div>`}
       ${gq.state==='reveal'?`<div class="qzh zh" style="color:var(--acc)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>
         <div class="qfoot"><button class="btn ghost" onclick="gramAnswer(false)">Missed it</button><button class="btn" onclick="gramAnswer(true)">Got it ✓</button></div>`:''}`;
     } else { // create
-      body=`<div class="qen" style="font-size:15px;color:var(--ink)">${esc(p.cy||(p.tgt&&p.tgt.length?'Write your own sentence using 「'+p.tgt[0]+'」':'Write your own sentence with this pattern'))}</div>
+      body=`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">${esc(p.cy||(p.tgt&&p.tgt.length?'Write your own sentence using 「'+p.tgt[0]+'」':'Write your own sentence with this pattern'))}</div>
       ${p.tgt&&p.tgt.length?`<div class="qen">pattern: <b class="zh" style="color:var(--acc)">${p.tgt.map(esc).join(' / ')}</b></div>`:''}
       ${gq.state==='ask'?`<textarea class="gtxt zh" id="gramInp" placeholder="寫你自己的句子…"></textarea>
         <div class="qfoot"><button class="btn" onclick="gq.qs[gq.i].mine=(document.getElementById('gramInp')||{}).value||'';gq.state='reveal';renderGram()">Compare with model</button></div>`:''}
-      ${gq.state==='reveal'?`${q.mine?`<div class="small muted" style="text-align:center;margin:6px 0">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}<div class="gsent" style="justify-content:center"><span class="z zh">${esc(q.s.zh)}</span>${aud(q.s.zh)}</div><div class="qen">${esc(q.s.en)}</div>
+      ${gq.state==='reveal'?`${q.mine?`<div class="small muted" style="text-align:center;margin:4px 0">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}<div class="gsent" style="justify-content:center"><span class="z zh">${esc(q.s.zh)}</span>${aud(q.s.zh)}</div><div class="qen">${esc(q.s.en)}</div>
         <div class="qfoot"><button class="btn ghost" onclick="gramAnswer(false)">Needs work</button><button class="btn" onclick="gramAnswer(true)">Mine works ✓</button></div>`:''}`;
     }
     el.innerHTML=`
@@ -158,7 +158,7 @@ function gramPaint(){
   <div class="segbar"><span class="cap">Book</span>
     ${bookButtons(gBook,b=>'gramLesson='+b.first+';gramOpen={};renderGram()')}
   </div>
-  <div class="filters" style="margin-bottom:14px">${lessonsOf(gBook).map(ln=>`<button class="${gramLesson===ln?'on':''}" onclick="gramLesson=${ln};gramOpen={};renderGram()">${lnInBook(ln)}</button>`).join('')}</div>
+  <div class="filters" style="margin-bottom:12px">${lessonsOf(gBook).map(ln=>`<button class="${gramLesson===ln?'on':''}" onclick="gramLesson=${ln};gramOpen={};renderGram()">${lnInBook(ln)}</button>`).join('')}</div>
   <div class="card" style="padding:16px 20px">
     <div class="row spread">
       <div><b>${lnLabel(gramLesson)} · ${LESSON_TITLES[gramLesson]}</b>${bookOf(gramLesson)===3?' '+notionLink(gramLesson):''}<div class="small muted">${pts.length} grammar points · drills mix all five exercise types</div></div>
@@ -169,7 +169,7 @@ function gramPaint(){
     const open=!!gramOpen[i];
     return `<div class="gpt">
       <div class="gh" onclick="gramOpen[${i}]=!gramOpen[${i}];renderGram()">
-        <span class="car" style="color:var(--mut2);font-size:11px">${open?'▼':'▶'}</span>
+        <span class="car" style="color:var(--mut2);font-size:var(--fs1)">${open?'▼':'▶'}</span>
         <div><div class="gt">${esc(p.t)}${p.src?` <span class="tag mtc">MTC</span>`:''}</div>${open?'':`<div class="ge">${esc(p.e)}</div>`}</div>
         ${gDots(p.id)}
         <button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();startGramQuiz([GRAMMAR[gramLesson][${i}]])">Drill</button>
@@ -189,7 +189,7 @@ function gramPaint(){
 function gramPairs(ln){return PAIRS.filter(p=>p.from===ln||p.to===ln||Object.values(p.pts||{}).some(id=>GP[id]&&GP[id].l===ln));}
 function gramPairsCard(ln){
   const ps=gramPairs(ln);
-  if(!ps.length)return `<div class="small muted" style="margin:14px 2px">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
+  if(!ps.length)return `<div class="small muted" style="margin:12px 2px">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
   return `<div class="card wp-here"><div class="row spread"><div class="lab" style="margin:0">句型 Which pattern? · the pairs this lesson touches</div>${ps.length>1?`<button class="btn sm ghost" onclick="WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">All ${ps.length}</button>`:''}</div>
     ${ps.map(p=>`<div class="orow"><div><b class="zh">${esc(p.zh)}</b><div class="small muted">${esc(p.test)}</div></div><button class="btn sm ghost" onclick="wpFrom('${p.k}')">Practise</button></div>`).join('')}</div>`;
 }
@@ -201,7 +201,7 @@ function renderGram(){
   try{
   const el=document.getElementById('vGram'); const head=el.querySelector('.card');
   const n=gramTrackedCount(gramLesson), tot=gramClozableCount(gramLesson);
-  const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:6px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}</div>`);}
+  const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:4px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}</div>`);}
   el.querySelectorAll('.gpt').forEach((g,i)=>{const p=(GRAMMAR[gramLesson]||[])[i];if(!p)return;const lv=gramGrasp(p.id);const c=S.cards[gramCid(p.id)];const dots=g.querySelector('.gdots');if(dots)dots.insertAdjacentHTML('beforebegin',`<span class="grasp s${lv}" title="${GRASP_T[lv]}${c?(c.susp?' · parked':''):' · no cloze card'}">${c?(c.susp?'parked':GRASP_T[lv]):'no card'}</span>`);
     if(c&&c.susp){const b=g.querySelector('.gh .btn');if(b)b.insertAdjacentHTML('beforebegin',`<button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();delete S.cards['${gramCid(p.id)}'].susp;save();badge();renderGram()">Un-park</button>`);}});
   el.insertAdjacentHTML('beforeend',graspMap());   /* the map of every lesson's grasp comes after this lesson's points and pairs */
@@ -254,15 +254,15 @@ function renderGramCard(){
   const p=gp.p, c=S.cards[cur]||{}, isNew=c.st===undefined, s=gramSentence(p,c), b=gramBlank(p,s);
   const remaining=rq.learn.length+rq.rev.length+rq.fresh.length, tot=SES.n+remaining, frac=tot?SES.n/tot:0;
   const shown=s.zh.split(b.t).map(dcZh).join('<b class="hit">'+dcZh(b.t)+'</b>');
-  const front=`<div class="qtype" style="margin-bottom:6px">語法 · ${esc(lnLabel(gp.l))}</div>
+  const front=`<div class="qtype" style="margin-bottom:4px">語法 · ${esc(lnLabel(gp.l))}</div>
     <div class="bigzh zh cloze">${b.html}</div>
     <div class="meaning">${esc(s.en)}</div>
     <div class="hint">what fills the blank? say the whole sentence aloud</div>`;
-  const back=`<div class="qtype" style="margin-bottom:6px">語法 · ${esc(lnLabel(gp.l))}</div>
+  const back=`<div class="qtype" style="margin-bottom:4px">語法 · ${esc(lnLabel(gp.l))}</div>
     <div class="bigzh zh cloze">${shown}</div>
-    ${s.py?`<div class="pyline" style="font-size:19px">${tonePinyin(esc(s.py))}</div>`:''}
+    ${s.py?`<div class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(s.py))}</div>`:''}
     <div class="meaning">${esc(s.en)}</div>
-    <div class="gcard-pt"><b>${esc(p.t)}</b>${p.pat?`<div class="patline" style="margin:6px auto 0">${esc(p.pat)}</div>`:''}
+    <div class="gcard-pt"><b>${esc(p.t)}</b>${p.pat?`<div class="patline" style="margin:4px auto 0">${esc(p.pat)}</div>`:''}
       <div class="row" style="justify-content:center;gap:8px;margin-top:8px">${spkBtnText(s.zh)}${notionA(notionGram(gp.id,gp.l))}</div></div>`;
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
     <div class="srow"><span class="small muted">${SES.n} done · ${remaining} left</span>${SES.run>=3?`<span class="runchip">${SES.run} in a row</span>`:''}</div>
@@ -274,8 +274,8 @@ function renderGramCard(){
       <button onclick="grade(2)"><span class="g2">Hard</span><span class="iv">${previewIv(isNew?null:c,cur,2)}</span></button>
       <button onclick="grade(3)"><span class="g3">Good</span><span class="iv">${previewIv(isNew?null:c,cur,3)}</span></button>
       <button onclick="grade(4)"><span class="g4">Easy</span><span class="iv">${previewIv(isNew?null:c,cur,4)}</span></button></div>
-    <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
-    :`<div style="margin-top:16px"><button class="btn big" onclick="reveal()">Show answer</button></div><div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>space</kbd></div>`}`;
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
+    :`<div style="margin-top:16px"><button class="btn big" onclick="reveal()">Show answer</button></div><div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
   if(animOn()){const st=el.querySelector('.stage');st.classList.add(revealed?'flip-in':'slide-in');if(lastGrade&&!revealed){st.classList.add(lastGrade===1?'from-again':lastGrade===2?'from-hard':'from-good');lastGrade=0;}st.addEventListener('animationend',()=>st.classList.remove('slide-in','flip-in'),{once:true});}
   if(revealed&&S.settings.autoplayAudio)setTimeout(()=>playAudio(s.zh),150);
 }
@@ -367,7 +367,7 @@ function wpStop(){WP.qs=null;drillMode=null;renderDrill();}
 function wpOpt(o){return o===WP_NONE?'∅ nothing':esc(o);}
 function wpRender(){
   const el=document.getElementById('vDrill');if(!el||drillMode!=='wp')return;
-  const top=(l,r)=>`<div class="rev-top"><span class="qtype">句型 · Which pattern?${l?' · '+l:''}</span><span class="row" style="gap:10px"><span class="qprog">${r}</span></span></div>`;
+  const top=(l,r)=>`<div class="rev-top"><span class="qtype">句型 · Which pattern?${l?' · '+l:''}</span><span class="row" style="gap:8px"><span class="qprog">${r}</span></span></div>`;
   /* ---- the pairs ---- */
   if(!WP.qs){
     const [lo,hi]=wpRange(), list=wpPairs(), later=PAIRS.filter(p=>p.to>hi).length;
@@ -378,9 +378,9 @@ function wpRender(){
       <button class="${WP.mode==='range'?'on':''}" onclick="wpSet('range',${lo},${hi})">From … to …</button>
       ${WP.mode==='range'?lessonPick(WP.lo,"wpSet('range',v,0)")+'<span class="small muted">to</span>'+lessonPick(WP.hi,"wpSet('range',0,v)"):''}
     </div>
-    <div class="card"><div class="row spread" style="margin-bottom:6px"><div><div class="lab" style="margin:0">Pick a pair</div><div class="small muted">Both look as if they fit. One test decides. The weaker pairs come up more often.</div></div>${list.length?`<button class="btn sm" onclick="wpBegin(null)">Mixed set · ${Math.min(12,list.reduce((a,x)=>a+x.qs.length,0))}</button>`:''}</div>
+    <div class="card"><div class="row spread" style="margin-bottom:4px"><div><div class="lab" style="margin:0">Pick a pair</div><div class="small muted">Both look as if they fit. One test decides. The weaker pairs come up more often.</div></div>${list.length?`<button class="btn sm" onclick="wpBegin(null)">Mixed set · ${Math.min(12,list.reduce((a,x)=>a+x.qs.length,0))}</button>`:''}</div>
       ${list.length?`<div class="cfgrid">${list.map(x=>{const lv=wpLevel(x.p.k),s=wpStat(x.p.k);return `<button class="cftile s${lv}" onclick="wpGo('${x.p.k}')"><b class="zh">${esc(x.p.zh)}</b><span>Book ${bookOf(x.p.to)} · Lesson ${lnInBook(x.p.to)}</span><i>${s.n?Math.round(s.ok/s.n*100)+'% · '+s.n:'new'}</i></button>`;}).join('')}</div>`
-        :`<div class="small muted" style="margin-top:10px">No pair becomes a real choice in these lessons. Try a wider range.</div>`}
+        :`<div class="small muted" style="margin-top:8px">No pair becomes a real choice in these lessons. Try a wider range.</div>`}
       ${later&&WP.mode==='mine'?`<div class="small muted" style="margin-top:12px">${later} more pair${later===1?'':'s'} come with later lessons.</div>`:''}
     </div>
     <div class="qfoot"><button class="btn ghost sm" onclick="wpStop()">← All drills</button></div>`;
@@ -392,9 +392,9 @@ function wpRender(){
     WP.qs.forEach(it=>{const b=by[it.p.k]=by[it.p.k]||{p:it.p,n:0};b.n++;});
     const missed=[...new Set(WP.qs.filter(it=>it.again).map(it=>it.p))];
     el.innerHTML=`<div class="card done"><div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-      <div style="font-weight:600;font-size:16px">${WP.ok} / ${n} · ${pct}%</div>
-      ${missed.length?`<div class="wp-side" style="margin-top:12px">${missed.map(p=>`<div class="wp-row"><b class="zh">${esc(p.zh)}</b><span class="e" style="font-size:13.5px;color:var(--ink)">${esc(p.test)}</span></div>`).join('')}</div>`:''}
-      <div class="qfoot" style="margin-top:14px"><button class="btn" onclick="wpBegin(WP.ks)">Again</button><button class="btn ghost" onclick="wpHome()">Pairs</button></div></div>`;
+      <div style="font-weight:600;font-size:var(--fs3)">${WP.ok} / ${n} · ${pct}%</div>
+      ${missed.length?`<div class="wp-side" style="margin-top:12px">${missed.map(p=>`<div class="wp-row"><b class="zh">${esc(p.zh)}</b><span class="e" style="font-size:var(--fs2);color:var(--ink)">${esc(p.test)}</span></div>`).join('')}</div>`:''}
+      <div class="qfoot" style="margin-top:12px"><button class="btn" onclick="wpBegin(WP.ks)">Again</button><button class="btn ghost" onclick="wpHome()">Pairs</button></div></div>`;
     partyIfDone('#vDrill');
     return;
   }
@@ -410,7 +410,7 @@ function wpRender(){
   if(!pick){const [a,b]=q.zh.split('⬚');zh=done?dcZh(a)+(ans?'<span class="blank">'+dcZh(ans)+'</span>':'')+dcZh(b||''):esc(a)+'<span class="blank">&nbsp;&nbsp;&nbsp;</span>'+esc(b||'');}
   el.innerHTML=top(esc(p.zh),(WP.i+1)+' / '+WP.qs.length+(it.again?' · again':''))+`
   <div class="qbox wp">
-    ${pick?`<div class="qen" style="font-size:15.5px;color:var(--ink)">Which one says: “${esc(q.en)}”${done?' '+aud(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+aud(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
+    ${pick?`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one says: “${esc(q.en)}”${done?' '+aud(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+aud(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
     <div class="opts ${pick?'sm':''}" ${pick?'style="grid-template-columns:1fr"':''}>${it.opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(WP.chosen===i?'wrong':'')):''}" onclick="wpPick(${i})">${done&&pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${esc(q.why)}</div>
     <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}${p.pts&&p.pts[q.a]&&GP[p.pts[q.a]]?' '+notionA(notionGram(p.pts[q.a],GP[p.pts[q.a]].l)):''}</div>

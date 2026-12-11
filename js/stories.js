@@ -40,20 +40,20 @@ function rdRender(){
         <div class="small muted" style="margin-top:8px">Each story uses only characters you have met by the end of its lesson, so it is all review plus that lesson's new words.</div></div>
       <div class="card"><div class="lab">${esc(lnLabel(RD.ln))} · ${esc(LESSON_TITLES[RD.ln]||'')}</div>
         ${list.map((p,i)=>`<div class="rd-item" onclick="rdOpen(${i})"><div><b class="zh">${esc(p.t)}</b><div class="small muted">${esc(p.en)} · ${[...p.zh].filter(c=>/[㐀-鿿]/.test(c)).length} characters</div></div><span class="rd-go">${R[RD.ln+':'+i]?'✓ read '+R[RD.ln+':'+i]+'×':'Read →'}</span></div>`).join('')}</div>
-      <div class="row" style="justify-content:center;margin-top:6px"><button class="btn ghost" onclick="drillMode=null;renderDrill()">Back to drills</button></div>`;
+      <div class="row" style="justify-content:center;margin-top:4px"><button class="btn ghost" onclick="drillMode=null;renderDrill()">Back to drills</button></div>`;
     return;
   }
   const p=list[RD.i], sel=RD.sel>=0?RD.segs[RD.sel]:null;
-  const gloss=sel?(sel.w?`<b class="zh" style="font-size:20px">${dcZh(sel.t)}</b> <span class="pyline">${tonePinyin(esc(sel.w.p))}</span> ${spkBtn(sel.w.id)}<div>${esc(sel.w.m)} <span class="small muted">· ${esc(lnLabel(sel.w.l))}</span></div>`
-      :`<b class="zh" style="font-size:20px">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
+  const gloss=sel?(sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="pyline">${tonePinyin(esc(sel.w.p))}</span> ${spkBtn(sel.w.id)}<div>${esc(sel.w.m)} <span class="small muted">· ${esc(lnLabel(sel.w.l))}</span></div>`
+      :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
     :'<span class="small muted">tap any word for its reading and meaning · tapped words are marked to review</span>';
   el.innerHTML=head+`<div class="stage rd-stage">
       <div class="rd-title zh">${esc(p.t)}</div><div class="small muted" style="margin-bottom:12px">${esc(p.en)}</div>
       <div class="rd-text zh" lang="zh-Hant">${RD.segs.map((s,i)=>s.p?esc(s.t):`<span class="rd-w ${RD.unk.has(i)?'unk':''} ${RD.sel===i?'sel':''} ${s.w&&s.w.l===RD.ln?'new':''}" onclick="rdTap(${i})">${esc(s.t)}</span>`).join('')}</div>
       <div class="rd-gloss">${gloss}</div>
       ${RD.en?`<div class="rd-en">${esc(p.tr)}</div>`:''}
-      <div class="row" style="justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost sm" onclick="rdListen()">▶ Listen</button><button class="btn ghost sm" onclick="RD.en=!RD.en;rdRender()">${RD.en?'Hide':'Show'} English</button><button class="btn" onclick="rdDone()">Done ✓${RD.unk.size?' · '+RD.unk.size+' to review':''}</button></div>
-      <div class="small muted" style="text-align:center;margin-top:10px">underlined = this lesson's new words · <span class="link" onclick="rdQuiet();RD.i=-1;rdRender()">back to the list</span></div></div>`;
+      <div class="row" style="justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" onclick="rdListen()">▶ Listen</button><button class="btn ghost sm" onclick="RD.en=!RD.en;rdRender()">${RD.en?'Hide':'Show'} English</button><button class="btn" onclick="rdDone()">Done ✓${RD.unk.size?' · '+RD.unk.size+' to review':''}</button></div>
+      <div class="small muted" style="text-align:center;margin-top:8px">underlined = this lesson's new words · <span class="link" onclick="rdQuiet();RD.i=-1;rdRender()">back to the list</span></div></div>`;
 }
 DRILL_SCREENS.story={start:rdStart,render:rdRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

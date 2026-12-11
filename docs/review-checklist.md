@@ -63,6 +63,9 @@ From [term-system.md](term-system.md). Since v70.
 33. The listening (`data/listening.js`) is fetched only when 聽力 Listening or TOCFL practice opens; an item's text stays hidden until its questions are answered; nothing in either moves the writing ladder; the voice stops when the tab changes; no classmate's name appears in a class sentence or correction.
 34. His class words (`data/classwords.js`) are fetched only when My words, the From class list, a dictionary entry or a Library search needs them; installing v74 changes nothing in My words and no card (the migration `_v74` only sets `classIntake`); a class word is a card only once learned, never in Today's numbers; every "Notion ↗" on a Book 3 thing is a url of `data/notionlinks.js`.
 
+35. One look (v75): interface text uses the four sizes `--fs1`–`--fs4`, spacing steps of 4px, corners `--r` or `--rs` (pills and circles aside); no letter-spaced capitals; a new inline style that sets a size, a gap or a radius is a fail. Settings show the five group headings. The key line under a card goes away once a key is used and stays away after a reload.
+36. The Brain opens on its three bars; the time-lapse never draws a day before the first record or a line where nothing was recorded (read and write from 12 December 2026 on).
+
 ## Standing notes from Thorne
 
 Seeded from [design.md](design.md) and [architecture.md](architecture.md). Add to this list; do not rewrite it.

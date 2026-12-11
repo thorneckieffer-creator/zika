@@ -68,6 +68,12 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
   - **V4**: the tone coach measured on Thorne's own voice against a native ear, with a "not sure" verdict. Nothing larger on the coach before this.
 - **Stories** cover Book 3 Lessons 1–4; Books 1–2 lessons and more settings per lesson are still to write ([content.md](content.md)).
 
+## Left from prompt 07 (v75)
+
+- One reading view for Stories and the listening player (the text alone, a tap for a small sheet, a quiet toggle for level underlines, the audio bar fixed at the bottom, the spoken line lit).
+- One frame for every drill: ten items, a thin progress line, right or wrong on the item, a one-screen result. The sheet quizzes and the family drill already use it.
+- The big data files (usage, levels, grammar, components) loaded when their screen opens, if a measurement on his phone ever says start-up is slow (v75 measured 122 ms with the CPU slowed four times).
+
 ## App
 
 *Parked on 10 December 2026: other users, the backend's steps 7 to 11, the move of his deck and the removal of the room code wait, exactly as written here. The version numbers in these entries (v70, v71) were the plan of 25 November; each takes the number that is free when it comes back.*

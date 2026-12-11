@@ -230,12 +230,12 @@ function drillRenderBase(){
     const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
     el.innerHTML=scopeBar+`
     <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="small muted" style="margin-top:14px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points. Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</div>
+      <div class="small muted" style="margin-top:12px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points. Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</div>
     </div>
     <details class="guide fold-drills"${moreDrills?' open':''} ontoggle="moreDrills=this.open"><summary>More drills · one word at a time, tones, the crash course, listening, speaking, stories, 口試 ›</summary>
-      <div class="dgrid" style="margin-top:10px">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="card" style="margin-top:14px"><div class="lab">口試 · Exam simulator</div>
-        <div class="small muted" style="margin-bottom:10px">Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</div>
+      <div class="dgrid" style="margin-top:8px">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
+      <div class="card" style="margin-top:12px"><div class="lab">口試 · Exam simulator</div>
+        <div class="small muted" style="margin-bottom:8px">Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</div>
         <button class="btn ghost" onclick="makeExam()">Generate a prompt</button>
         ${examP?examCard():''}
       </div>
@@ -247,7 +247,7 @@ function drillRenderBase(){
     const pct=Math.round(dq.ok/dq.qs.length*100);
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-      <div style="font-weight:600;font-size:16px">${dq.ok} / ${dq.qs.length} · ${pct}%</div>
+      <div style="font-weight:600;font-size:var(--fs3)">${dq.ok} / ${dq.qs.length} · ${pct}%</div>
       <div class="muted small" style="margin-top:4px">${drillMode==='dict'?'Each write counted as today’s write of its word, as in today’s set. A missed word outside the term went on your hard list.':'Missed words went on your hard list.'}</div>
       <div class="qfoot" style="margin-top:16px">
         <button class="btn ghost" onclick="dq=null;renderDrill()">Back</button>
@@ -264,35 +264,35 @@ function drillRenderBase(){
       body=`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">what does it mean?</div>
       <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="${done?(o.id===w.id?'right':(dq.chosen===i?'wrong':'')):''}" onclick="drillPick(${i})">${esc(o.m)}</button>`).join('')}</div>`;
     } else if(q.kind==='m2c'){
-      body=`<div class="meaning" style="font-size:19px">${esc(w.m)}</div><div class="hint">which character?</div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:24px" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
+      body=`<div class="meaning" style="font-size:var(--fs3)">${esc(w.m)}</div><div class="hint">which character?</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
     } else {
       body=`<div class="hint">listen — which word is it?</div>
       <div style="text-align:center"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:24px" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
+      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
     }
-    if(done)body+=`<div class="revealbox"><span class="zh" style="font-size:28px">${dcZh(w.t)}</span> <span class="pyline" style="font-size:18px">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div class="small muted">${esc(w.m)}</div>${compLines(w.t)}</div>`;
+    if(done)body+=`<div class="revealbox"><span class="zh" style="font-size:28px">${dcZh(w.t)}</span> <span class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div class="small muted">${esc(w.m)}</div>${compLines(w.t)}</div>`;
   } else if(q.mode==='tone'){
     const w=q.w;
     body=`<div class="bigzh zh" style="font-size:56px">${esc(w.t)}</div>
       <div class="small muted">${esc(w.m)}</div><div class="hint">which tone pattern?</div>
       <div class="opts">${q.opts.map((o,i)=>`<button class="tonebtn ${done?(o===q.correct?'right':(dq.chosen===i?'wrong':'')):''}" onclick="drillPick(${i})">${esc(toneLabel(o.split('-').map(Number)))}</button>`).join('')}</div>
-      ${done?`<div class="revealbox"><span class="pyline" style="font-size:24px">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}</div>`:''}`;
+      ${done?`<div class="revealbox"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}</div>`:''}`;
   } else if(q.mode==='dict'){
     body='';                                   /* drillDictCard paints it */
   } else if(q.mode==='speak'){
     const s=q.s;
     body=`<div class="gp-head"><b>${esc(q.p.t)}</b></div>
-      <div class="qzh zh" style="font-size:22px">${esc(s.zh)}</div>
+      <div class="qzh zh" style="font-size:var(--fs4)">${esc(s.zh)}</div>
       ${s.py?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}
       <div class="small muted">${esc(s.en)}</div>
-      <div class="qfoot" style="margin-top:10px">
+      <div class="qfoot" style="margin-top:8px">
         <button class="btn ghost" onclick="playAudio('${esc(s.zh).replace(/'/g,"\\'")}')">▶ Model</button>
         ${recState&&recState.rec?`<button class="btn rec-on" onclick="recStop()">■ Stop</button>`:`<button class="btn ghost" onclick="recStart()">● Record</button>`}
         ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button>`:''}
       </div>
       ${recState&&recState.err?`<div class="small" style="color:var(--red)">${esc(recState.err)}</div>`:''}
-      <div class="qfoot" style="margin-top:6px"><button class="btn ghost" onclick="drillAnswer(false)">Rough</button><button class="btn" onclick="drillAnswer(true)">Clean ✓</button></div>`;
+      <div class="qfoot" style="margin-top:4px"><button class="btn ghost" onclick="drillAnswer(false)">Rough</button><button class="btn" onclick="drillAnswer(true)">Clean ✓</button></div>`;
   }
   el.innerHTML=`
   <div class="rev-top">
@@ -310,7 +310,7 @@ function drillDictCard(){
     const w=q.w, st=dq.state, box=document.querySelector('#vDrill .qbox'); if(!box)return;
     const shown=st==='reveal'||st==='done', lad=tmOnLadder(w.id);
     const answer=`<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
+      <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
       <div class="meaning">${esc(w.m)}</div>${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`;
     const grades=lad
       ?`<div class="grades ${q.peek?'g2':'g3'}" style="margin-top:12px"><button onclick="drillGrade(1)"><span class="g1">✗ Missed</span></button><button onclick="drillGrade(2)"><span class="g2">~ Shaky</span></button>${q.peek?'':`<button onclick="drillGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
@@ -318,7 +318,7 @@ function drillDictCard(){
       :`<div class="qfoot"><button class="btn ghost" onclick="drillGrade(1)">Missed it ✗</button><button class="btn" onclick="drillGrade(3)">Wrote it right ✓</button></div>`;
     box.innerHTML=`<div class="hint">聽寫 — listen, write it on paper, then check</div>
       ${shown?answer:tmFront(w,!!q.peek,'dq.qs[dq.i].peek=1;renderDrill()')+`<div class="qfoot"><button class="btn" onclick="dq.state='reveal';renderDrill()">Show the character</button></div>`}
-      ${st==='reveal'?grades+(q.peek&&lad?'<div class="small muted" style="text-align:center;margin-top:6px">You looked at the meaning: ~ Shaky is the best this write can get.</div>':''):''}`;
+      ${st==='reveal'?grades+(q.peek&&lad?'<div class="small muted" style="text-align:center;margin-top:4px">You looked at the meaning: ~ Shaky is the best this write can get.</div>':''):''}`;
     if(st==='ask'&&!q._played){q._played=1;setTimeout(()=>speakWord(w.id),150);}
   }catch(e){}
 }
@@ -331,7 +331,7 @@ function examCard(){
   return `<div class="examcard">
     <div class="row spread"><div><b>${esc(lnLabel(p.ln))} · ${esc(p.title)}</b><div class="small muted">${p.spoke!=null&&!examT?`You spoke for ${Math.floor(p.spoke/60)}:${String(p.spoke%60).padStart(2,'0')}${p.spoke>=180?' — the full three minutes':''}.`:'Talk for three minutes.'}</div></div>
       <div class="clock" id="examClock">${Math.floor(p.left/60)}:${String(p.left%60).padStart(2,'0')}</div></div>
-    <div class="small" style="margin-top:10px"><b>Use these grammar points:</b></div>
+    <div class="small" style="margin-top:8px"><b>Use these grammar points:</b></div>
     <ul class="exlist">${p.g.map(g=>`<li>${esc(g.t)}${g.tgt&&g.tgt.length?` <span class="zh">「${esc(g.tgt[0])}」</span>`:''}</li>`).join('')}</ul>
     <div class="small"><b>Use these words:</b> <span class="zh">${p.v.map(w=>esc(w.t)).join('、')}</span></div>
     <div class="qfoot" style="margin-top:12px">
@@ -358,7 +358,7 @@ function renderRead(el){
   <div class="qbox">
     <div class="readline">${q.segs.map((c,i)=>c==='，'?'<span class="pun">，</span>':`<button class="seg zh ${q.unk.has(i)?'unk':''} ${WORD_BY_T[c]?'':'nw'}" onclick="readTap(${i})">${esc(c)}</button>`).join('')}</div>
     <div class="qen">${ask?'read it aloud · tap any word you don’t know · then reveal':''}</div>
-    ${!ask?`<div class="qen" style="color:var(--ink);font-size:15.5px">${esc(q.s.en)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))} ${spkBtnText(q.s.zh)}</div>`:''}<div class="small muted" style="margin-top:6px">pattern: <b>${esc(q.p.t)}</b> ${notionLink(q.l)}</div>`:''}
+    ${!ask?`<div class="qen" style="color:var(--ink);font-size:var(--fs2)">${esc(q.s.en)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))} ${spkBtnText(q.s.zh)}</div>`:''}<div class="small muted" style="margin-top:4px">pattern: <b>${esc(q.p.t)}</b> ${notionLink(q.l)}</div>`:''}
     <div class="qfoot">${ask?`<button class="btn" onclick="readReveal()">Reveal</button>`:`<button class="btn ghost" onclick="readMark(false)">Didn’t get it</button><button class="btn" onclick="readMark(true)">Understood ✓</button>`}</div>
   </div>`;
 }

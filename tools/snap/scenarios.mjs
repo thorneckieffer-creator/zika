@@ -670,6 +670,51 @@ export const scenarios = [
     { name: 'answer-side', js: `snExit(); C.next(); go('rev'); let n = 0, seen = ''; while (TS.on && TS.cur && n < 200) { tmSitReveal(); const c = document.querySelector('#vRev .sn-collo'); if (c) { seen = c.textContent; break; } tmSitKey(3); __tick(8000); n++; }
         C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },
 
+  /* v75: one look. The Brain's three bars, the time-lapse (scrub, play, save as picture, the counts it records a
+     day), the mastered shelf by lesson, the sound families (the answer side's line, the family sheet, its drill, keys),
+     Settings in five groups, the key line shown once */
+  { name: 'one-look', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-11T09:30:00+08:00'), steps: [
+    { name: 'brain-bars', js: `
+        window.C = { ok(c, msg) { if (!c) throw new Error('one-look: ' + msg); return c; }, wait: (ms) => new Promise(r => __realSetTimeout(r, ms || 60)) };
+        brainView = 'chars'; go('brain'); await C.wait();
+        const bars = [...document.querySelectorAll('#vBrain .brbar .brbar-h b')].map(b => b.textContent);
+        C.ok(bars.length === 3 && bars[0] === 'Book 3' && bars[1] === 'Core 1000' && /^TOCFL level [1-5]$/.test(bars[2]), 'the three bars: ' + bars.join(', '));
+        C.ok(document.querySelector('#vBrain > .card') === document.querySelector('#vBrain .brbars'), 'the Brain does not open on the bars');
+        return bars` },
+    { name: 'time-lapse', js: `const sp = tlSpan(), cv = document.getElementById('tlGrid'); C.ok(sp && cv && cv.height > 0, 'no time-lapse grid');
+        const c = S.hist.c[dkey(new Date())]; C.ok(c && c.length === 3 && c[0] >= c[1] && c[1] >= c[2], 'counts of today: ' + JSON.stringify(c));
+        document.getElementById('tlCard').scrollIntoView(); return { days: sp.z - sp.a, records: S.hist.d.length, counts: c, marks: tlMarks().length }` },
+    { name: 'scrub-to-the-start', js: `const sp = tlSpan(); tlGo(sp.a); C.ok(TL.day === sp.a && document.getElementById('tlDate').textContent === tlDayLabel(sp.a), 'scrub'); return document.getElementById('tlDate').textContent + document.getElementById('tlNote').textContent` },
+    { name: 'play', js: `const a = TL.day; tlToggle(); await C.wait(400); tlToggle(); C.ok(TL.day > a && !TL.play, 'play did not move the day'); return [a, TL.day]` },
+    { name: 'save-as-picture', noShot: true, js: `window.__saved = 0; navigator.canShare = () => true; navigator.share = async o => { window.__saved = o.files[0].size; window.__savedName = o.files[0].name; };
+        tlSave(); for (let i = 0; i < 40 && !window.__saved; i++) await C.wait(50); C.ok(window.__saved > 2000, 'no picture'); tlGo(tlSpan().z); return [window.__savedName, window.__saved > 2000]` },
+    { name: 'shelf', js: `const rows = document.querySelectorAll('#vBrain .shrow'); C.ok(rows.length || /Nothing mastered yet/.test(document.getElementById('vBrain').textContent), 'no shelf');
+        if (rows[0]) rows[0].scrollIntoView(); return { lessons: rows.length, chips: document.querySelectorAll('#vBrain .shchip').length, claimed: document.querySelectorAll('#vBrain .shchip.claimed').length }` },
+    { name: 'answer-side-family', noShot: true, js: `const h = anatomyHtml('請'); C.ok(/sound part/.test(h) && h.includes("phOpen('青')"), 'no sound-part line under 請'); return h.length` },
+    { name: 'family-sheet', js: `phOpen('青'); await C.wait(); const rows = document.querySelectorAll('#shSheet .phlist .lvrow'); C.ok(rows.length >= 3, 'the 青 family has ' + rows.length); return rows.length` },
+    { name: 'family-drill', js: `phDrill('青'); await C.wait(); C.ok(document.querySelectorAll('#shSheet .lvq button').length >= 2 && document.querySelector('#shSheet .qline'), 'no drill');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); await C.wait(); C.ok(document.querySelector('#shSheet .why'), 'the key 1 did not answer'); return PHQ.ok` },
+    { name: 'family-drills-hold-still', noShot: true, js: `const fams = [...new Set(BCHARS.map(c => (COMPONENTS[c] || {}).ph).filter(Boolean))].filter(ph => phReadings(phFam(ph)).length >= 2);
+        let items = 0, moved = [], blinked = 0;
+        for (const ph of fams) { phDrill(ph); await C.wait(5); const card = document.querySelector('#shSheet .modal-card');
+          while (PHQ.i < PHQ.qs.length) { const b = document.querySelector('#shSheet .lvq button'), top = b.getBoundingClientRect().top;
+            phPick(0); const b2 = document.querySelector('#shSheet .lvq button'); if (Math.abs(b2.getBoundingClientRect().top - top) > 0.5) moved.push(PHQ.qs[PHQ.i].c);
+            if (document.querySelector('#shSheet .modal-card') !== card) blinked++;
+            PHQ.i++; PHQ.pick = -1; phDrillRender(); if (document.querySelector('#shSheet .modal-card') !== card) blinked++; items++; } }
+        shClose(); C.ok(!moved.length && !blinked, 'moved: ' + moved.join(' ') + ' · sheet redrawn ' + blinked + ' times'); return { families: fams.length, items }` },
+    { name: 'family-drill-next-by-key', noShot: true, js: `phDrill('青'); await C.wait(); document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); await C.wait(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await C.wait(); C.ok(PHQ.i === 1 && PHQ.pick === -1, 'Enter did not go on'); shClose(); return PHQ.i` },
+    { name: 'keys-in-a-drill', noShot: true, js: `localStorage.removeItem('zika_kbh'); delete document.documentElement.dataset.kbh;
+        const h = document.createElement('div'); h.className = 'kbh'; h.id = '__kbh'; document.body.appendChild(h); const inp = document.createElement('div'); document.body.appendChild(inp);
+        const stop = e => e.stopImmediatePropagation(); document.addEventListener('keydown', stop, true);
+        inp.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true })); document.removeEventListener('keydown', stop, true); h.remove(); inp.remove();
+        C.ok(localStorage.getItem('zika_kbh') === '1', 'a key stopped on the page did not put the key line away'); return true` },
+    { name: 'settings-groups', js: `go('set'); await C.wait(); const h = [...document.querySelectorAll('#vSet > h2.setgrp')].map(x => x.textContent);
+        C.ok(h.join('|') === 'You and the term|Study|Sound|Backup and sync|About', 'groups: ' + h.join('|')); return h` },
+    { name: 'keys-shown-once', noShot: true, js: `go('rev'); await C.wait(); const had = !!document.querySelector('#vRev .kbh'); C.ok(had, 'no key line in the sitting');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })); await C.wait();
+        C.ok(document.documentElement.dataset.kbh === 'seen' && localStorage.getItem('zika_kbh') === '1', 'the key line is not put away'); return true` },
+    { name: 'keys-stay-away', reload: true },
+    { name: 'after-reload', noShot: true, js: `if (document.documentElement.dataset.kbh !== 'seen') throw new Error('one-look: the key line came back after a reload'); return true` }] },
   { name: 'class-words', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-11T09:30:00+08:00'), steps: [
     { name: 'not-at-start-up', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('class-words: ' + msg); return c; },

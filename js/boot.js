@@ -110,6 +110,7 @@ function bootMigrate(){
 }
 
 function bootMount(){
+  shKbhInit();   /* the key line: hidden once a key has been used on this device (js/shell.js) */
   (function mountSyncUI(){
     const mast=document.querySelector('.mast');
     if(mast&&!document.getElementById('syncPill')){
@@ -296,6 +297,9 @@ function bootListen(){
     if(e.code==='Space'||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(MY.shown)myGrade(3);else myReveal();return;}
     if(MY.shown&&/^[1-4]$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();myGrade(+e.key);}
   },true);
+  window.addEventListener('resize',tlResize);   /* the time-lapse grid, drawn for its width (js/brain.js) */
+  document.addEventListener('keydown',shSheetKey,true);   /* the quizzes in a sheet (js/shell.js) */
+  window.addEventListener('keydown',shKbhSeen,true);      /* the key line, shown until a key is used (js/shell.js); on the window, so that no handler on the page can stop it first */
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.getElementById('shSheet');if(s&&s.style.display==='flex'){shClose();if(view==='my')renderMy();}}});
   document.addEventListener('keydown',e=>{
     if(view!=='drill'||drillMode!=='usage'||UQ.scr!=='quiz'||!UQ.q||UQ.i>=UQ.q.length||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;

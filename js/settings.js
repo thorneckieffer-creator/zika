@@ -56,7 +56,7 @@ function renderSet(){
   /* Leeches row, retention wording (helper: early return) */
   renderSetLeeches();
   /* keyboard hint line last */
-  try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:4px 0 10px">Press <kbd>?</kbd> anywhere for keyboard shortcuts · look-up links on every card back: 萌典 · MDBG · Pleco · Skritter</div>`);}catch(e){}
+  try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:4px 0 8px">Press <kbd>?</kbd> anywhere for keyboard shortcuts · look-up links on every card back: 萌典 · MDBG · Pleco · Skritter</div>`);}catch(e){}
   /* Audio source wording, Bundled voice row (helper: early return) */
   renderSetVoices();
   /* iPad / Term schedule / Offline cards first, drop the grammar card's own allowance row (it is in Card strategy), drop empty cards, order */
@@ -66,11 +66,6 @@ function renderSet(){
   [...v.querySelectorAll('.set-row')].forEach(r=>{const b=r.querySelector('b');if(b&&b.textContent.trim()==='New grammar cards per day'&&!r.closest('#stratCard'))r.remove();});
   /* cards with nothing left go too */
   [...v.querySelectorAll('.card')].forEach(c=>{if(c.id!=='termCard'&&!c.querySelector('.set-row')&&!c.querySelector('.istep')&&!c.querySelector('button')&&!c.querySelector('.confrow'))c.remove();});
-  /* order */
-  const cards=[...v.querySelectorAll(':scope > .card')];
-  const rank=c=>{const l=c.querySelector('.lab');const t=l?l.textContent.trim():'';const i=SET_ORDER.findIndex(k=>t.startsWith(k));return i<0?SET_ORDER.length:i;};
-  cards.sort((a,b)=>rank(a)-rank(b)).forEach(c=>v.appendChild(c));
-  const tail=[...v.children].find(x=>x.className&&/small muted/.test(x.className)&&/keyboard/.test(x.textContent)); if(tail)v.appendChild(tail);
 }catch(e){}
   /* the sources the app stands on, and their licences */
   try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="card" id="aboutCard"><div class="lab">About</div>
@@ -80,7 +75,7 @@ function renderSet(){
       <p style="margin:0" class="muted">Word lists follow <i>A Course in Contemporary Chinese</i> (NTNU MTC). A personal study tool, not affiliated with NTNU, the publisher or the TOCFL.</p></div></div>`);}catch(e){}
   /* version line last */
   try{
-  document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:0 0 10px">字卡 v${APP_VERSION} · ${WORDS.length} words · ${BOOKS.length} books · this device: ${esc(DEVICE.name)}</div>`);
+  document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:0 0 8px">字卡 v${APP_VERSION} · ${WORDS.length} words · ${BOOKS.length} books · this device: ${esc(DEVICE.name)}</div>`);
 }catch(e){}
   /* Look rows, You card first */
   try{
@@ -99,6 +94,17 @@ function renderSet(){
       <button class="btn sm ghost" onclick="shCourse()">Change</button></div>
     ${look?'':rows}</div>`);
 }catch(e){console.error(e);}
+  setGroups(document.getElementById('vSet'));
+}
+/* the page in its five groups (SET_GROUPS), each under its heading, the cards in the order the group lists them; the
+   keyboard line and the version line stay last */
+function setGroups(v){
+  const cards=[...v.querySelectorAll(':scope > .card')], tails=[...v.children].filter(x=>!x.classList.contains('card'));
+  const place=c=>{const l=c.querySelector('.lab');const t=l?l.textContent.trim():'';for(let g=0;g<SET_GROUPS.length;g++){const i=SET_GROUPS[g][1].findIndex(k=>t.startsWith(k));if(i>=0)return [g,i];}return [1,99];};
+  const at=new Map(cards.map(c=>[c,place(c)]));
+  cards.sort((a,b)=>at.get(a)[0]-at.get(b)[0]||at.get(a)[1]-at.get(b)[1]);
+  let g=-1; cards.forEach(c=>{const p=at.get(c);if(p[0]!==g){g=p[0];v.insertAdjacentHTML('beforeend',`<h2 class="setgrp">${SET_GROUPS[g][0]}</h2>`);}v.appendChild(c);});
+  tails.forEach(x=>v.appendChild(x));
 }
 /* a function of its own, so that its `if(!strat)return;` ends only this step */
 function renderSetLeeches(){try{
@@ -117,7 +123,7 @@ function renderSetVoices(){try{
   if(d)d.insertAdjacentHTML('beforeend',' <a href="voice.html" style="color:var(--blue);white-space:nowrap">Record your own voice ↗</a>');
   const voices=Object.keys(VOICE_PACKS).filter(v=>VOICE_OK[v]);
   if(voices.length>1)row.insertAdjacentHTML('beforebegin',`<div class="set-row"><div><b>Bundled voice</b><div class="d">Tap a voice to switch and hear a sample; the choice follows you to your other devices.</div></div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${voices.map(v=>`<button class="btn sm ${voiceId()===v?'':'ghost'}" onclick="setVoice('${v}')">${VOICE_PACKS[v].name} · ${VOICE_PACKS[v].who}</button>`).join('')}</div></div>`);
+    <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${voices.map(v=>`<button class="btn sm ${voiceId()===v?'':'ghost'}" onclick="setVoice('${v}')">${VOICE_PACKS[v].name} · ${VOICE_PACKS[v].who}</button>`).join('')}</div></div>`);
 }catch(e){}}
 /* A manual export says when it was made and on which device (zika-progress-2026-12-14-iPhone.json), so that three
    devices' copies cannot be taken for one another. The automatic backup file is another thing and keeps its one
@@ -209,14 +215,14 @@ function ipadPanel(){
       ${step(2,'Scan the QR code with the iPhone or iPad camera','It opens the app in Safari already linked to this deck. If it asks which copy wins, pick <b>Mac</b>.',false)}
       ${step(3,'Add it to the Home Screen','In Safari: Share ↑ → Add to Home Screen. The Home Screen app keeps its own storage — open it once and tap <b>Paste</b> (the code is copied for you).',false)}
       ${step(4,'Download the voice pack on that device','Settings → Offline & audio → Download now, on Wi-Fi. Then it works on the MRT.',false)}
-      ${linked?`<div class="row" style="gap:12px;align-items:flex-start;margin-top:10px;flex-wrap:wrap"><div class="qrbox">${qrSvg(syncLink(),4)}</div><div class="small muted" style="flex:1;min-width:200px">Code <b style="font-size:15px;color:var(--ink)">${esc(SYNC.code)}</b><br>Point the camera here, or <span class="link" onclick="fbCopyLink()">copy the link</span> and AirDrop it.<br><br>Status: ${esc(SYNC_LABEL[SYNC.status]||SYNC.status)}${SYNC.remoteDev&&SYNC.remoteDev!==DEVICE.name?` · last write from <b>${esc(SYNC.remoteDev)}</b> ${esc(ago(SYNC.remoteAt))}`:''}</div></div>`:`<div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" onclick="fbNewCode();renderSet()">Generate the code</button></div>`}
+      ${linked?`<div class="row" style="gap:12px;align-items:flex-start;margin-top:8px;flex-wrap:wrap"><div class="qrbox">${qrSvg(syncLink(),4)}</div><div class="small muted" style="flex:1;min-width:200px">Code <b style="font-size:var(--fs2);color:var(--ink)">${esc(SYNC.code)}</b><br>Point the camera here, or <span class="link" onclick="fbCopyLink()">copy the link</span> and AirDrop it.<br><br>Status: ${esc(SYNC_LABEL[SYNC.status]||SYNC.status)}${SYNC.remoteDev&&SYNC.remoteDev!==DEVICE.name?` · last write from <b>${esc(SYNC.remoteDev)}</b> ${esc(ago(SYNC.remoteAt))}`:''}</div></div>`:`<div class="row" style="gap:4px;margin-top:8px"><button class="btn sm" onclick="fbNewCode();renderSet()">Generate the code</button></div>`}
     </div>`;
   }
   /* the iPad side */
   const kind=guessDevice();
   return `<div class="card" id="ipadCard"><div class="lab">This ${esc(kind)}</div>
     ${step(1,'Linked to the shared deck',linked?'Code <b>'+esc(SYNC.code)+'</b> · '+esc(SYNC_LABEL[SYNC.status]||SYNC.status):'Scan the QR code on the Mac (Settings → Set up your iPhone or iPad), or paste the code below.',linked)}
-    ${linked?'':`<div class="row" style="gap:6px;margin:6px 0 10px"><input id="ipadCodeInp" class="search" style="margin:0;width:160px;padding:7px 10px;font-size:13px" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm" onclick="fbSetCode(document.getElementById('ipadCodeInp').value)">Link</button><button class="btn ghost sm" onclick="fbPasteCode('ipadCodeInp')">Paste</button></div>`}
+    ${linked?'':`<div class="row" style="gap:4px;margin:4px 0 8px"><input id="ipadCodeInp" class="search" style="margin:0;width:160px;padding:8px 8px;font-size:var(--fs1)" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm" onclick="fbSetCode(document.getElementById('ipadCodeInp').value)">Link</button><button class="btn ghost sm" onclick="fbPasteCode('ipadCodeInp')">Paste</button></div>`}
     ${step(2,'On the Home Screen',standalone?'You’re in the Home Screen app.':'In Safari: Share ↑ → Add to Home Screen. Open it from there; it keeps its own storage, so paste the code once more if it asks.',standalone)}
     ${step(3,'Voice pack stored for offline',S.settings.preloadedAt?'Ready ✓':'Settings → Offline & audio → Download now, on Wi-Fi.',!!S.settings.preloadedAt)}
     ${step(4,'Device name',DEVICE.name===kind?'Shows as '+esc(kind)+' on your other devices.':'Showing as '+esc(DEVICE.name)+' — set it to '+esc(kind)+' in Cloud sync → This device.',DEVICE.name===kind)}
@@ -242,15 +248,15 @@ function termPanel(){
   }).join('');
   const off=(T.off||[]).map(o=>(o[0]===o[1]?tmWhen(o[0],'1970-01-01'):tmWhen(o[0],'1970-01-01')+' – '+tmWhen(o[1],'1970-01-01'))+(o[2]?' '+o[2]:'')).join(' · ');
   return `<div class="card" id="termCard" onfocusout="tmSetLeave()"><div class="lab">Term schedule</div>
-    <div class="small muted" style="margin-bottom:6px">The dates your teacher gave. Each lesson has two word sets, each with its own 聽寫. A set opens by itself so many days before its 聽寫; the day before a 聽寫 or a test its words are written once more. Every date can be changed or left empty; a set with no date opens when you open it on Today.</div>
+    <div class="small muted" style="margin-bottom:4px">The dates your teacher gave. Each lesson has two word sets, each with its own 聽寫. A set opens by itself so many days before its 聽寫; the day before a 聽寫 or a test its words are written once more. Every date can be changed or left empty; a set with no date opens when you open it on Today.</div>
     ${row('Name','shown on Today',`<input class="myin tsn" aria-label="Term name" value="${esc(T.name||'').replace(/"/g,'&quot;')}" placeholder="Winter term" onchange="tmSetField('name',this.value)">`)}
-    ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
+    ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
     ${row('Final exam','optional; empty until there is a date',date(T.final,"tmSetField('final',this)",'Final exam'))}
-    ${row('TOCFL test','optional; first and last day. On Today from 30 days out, and in Brain → TOCFL',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocfl,"tmSetField('tocfl',this)",'TOCFL test first day')}${date(T.tocfl2,"tmSetField('tocfl2',this)",'TOCFL test last day')}</div>`)}
-    ${row('TOCFL registration','optional; opens and closes',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocflReg,"tmSetField('tocflReg',this)",'TOCFL registration opens')}${date(T.tocflReg2,"tmSetField('tocflReg2',this)",'TOCFL registration closes')}</div>`)}
+    ${row('TOCFL test','optional; first and last day. On Today from 30 days out, and in Brain → TOCFL',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocfl,"tmSetField('tocfl',this)",'TOCFL test first day')}${date(T.tocfl2,"tmSetField('tocfl2',this)",'TOCFL test last day')}</div>`)}
+    ${row('TOCFL registration','optional; opens and closes',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocflReg,"tmSetField('tocflReg',this)",'TOCFL registration opens')}${date(T.tocflReg2,"tmSetField('tocflReg2',this)",'TOCFL registration closes')}</div>`)}
     ${row('A set opens','days before its 聽寫: its words are new over the first of them, and the last one is the eve',num(T.lead||TM_LEAD,1,7,"tmSetNum('lead',this.value,1,7,"+TM_LEAD+")",'Lead days'))}
     <div class="tsched">${rows}</div>
-    ${off?`<div class="small muted" style="margin-top:10px">No class: ${esc(off)}. The writing goes on through them.</div>`:''}
+    ${off?`<div class="small muted" style="margin-top:8px">No class: ${esc(off)}. The writing goes on through them.</div>`:''}
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
       <button class="btn sm ghost" onclick="tmAddLesson()">Add a lesson</button>
       ${last&&tmCanDrop(last)?`<button class="btn sm ghost" onclick="tmDropLesson()">Remove ${esc(lnLabel(last))}</button>`:''}
@@ -297,5 +303,11 @@ function tmSetSplit(l,v){const L=tmGet().lessons[l];if(!L)return;const n=parseIn
 function tmCanDrop(l){const L=tmGet().lessons[l]||{};if(['d1','d2','wb','test'].some(k=>tmIsDay(L[k])))return false;return !(LESSON_WORDS[l]||[]).some(w=>tmWordSt(w.id));}
 function tmAddLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);const l=ks.length?Math.max(...ks)+1:shLesson();T.lessons[l]={};tmEdited();tmSetDrawn();}
 function tmDropLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);if(!ks.length)return;const l=Math.max(...ks);if(!tmCanDrop(l))return;delete T.lessons[l];tmEdited();tmSetDrawn();}
-const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper','Confidence · shared with Notion','About'];
+/* Settings in five groups, each a heading over its cards (docs/design.md); a card goes by the start of its title */
+const SET_GROUPS=[
+  ['You and the term',['You','Term schedule','Look & feel']],
+  ['Study',['Card strategy','Card types','Grammar in the queue','Paper','Confidence · shared with Notion']],
+  ['Sound',['Audio & strokes','Offline & audio']],
+  ['Backup and sync',['Set up your iPhone or iPad','This iPhone','This iPad','Cloud sync','Backup']],
+  ['About',['About']]];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

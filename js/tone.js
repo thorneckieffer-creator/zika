@@ -201,8 +201,8 @@ function tcRender(){
   if(TC.i>=TC.list.length){
     if(TC.host){tcQuickClose();return;}
     tcRelease();
-    el.innerHTML=`<div class="card done"><div class="zhd zh">練完了</div><div style="font-weight:600;font-size:16px">${TC.total?Math.round(TC.right/TC.total*100):0}% of tones on target · ${TC.list.length} ${TC.kind==='phr'?'phrases':'words'}</div>
-      <div class="small muted" style="margin-top:10px">${tcSummary()}</div>
+    el.innerHTML=`<div class="card done"><div class="zhd zh">練完了</div><div style="font-weight:600;font-size:var(--fs3)">${TC.total?Math.round(TC.right/TC.total*100):0}% of tones on target · ${TC.list.length} ${TC.kind==='phr'?'phrases':'words'}</div>
+      <div class="small muted" style="margin-top:8px">${tcSummary()}</div>
       <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="tcStart(${TC.kind==='phr'?"'phr'":''})">Another ten</button>${TC.kind==='phr'?'':`<button class="btn ghost" onclick="tcStart('phr')">Short phrases</button>`}<button class="btn ghost" onclick="drillMode=null;renderDrill()">Back to drills</button></div></div>`;
     return;
   }
@@ -210,17 +210,17 @@ function tcRender(){
   const head=TC.host?'':`<div class="rev-top"><span class="qtype">聲調教練 · Tone coach${TC.kind==='phr'?' · phrases':''} <span class="tc-beta">beta</span></span><span class="qprog">${TC.i+1} / ${TC.list.length}</span></div>`;
   if(st==='cal'||(TC.cal&&(st==='rec'||st==='think'))){
     el.innerHTML=head+`<div class="stage" style="min-height:300px"><div class="hint">first, let the coach hear your voice</div>
-      <div class="zh" style="font-size:22px;line-height:1.7;margin:10px 0 6px">${esc(TC_CAL)}</div>
+      <div class="zh" style="font-size:var(--fs4);line-height:1.7;margin:8px 0 4px">${esc(TC_CAL)}</div>
       <div class="small muted">Read it aloud at your normal pace. From this the coach learns how high and low your voice goes, so every tone is judged against your own range. It keeps learning with each recording.</div>
       ${TC.err?`<div class="tc-err">${esc(TC.err)}</div>`:''}
       <div class="row" style="justify-content:center;margin-top:16px"><button class="btn tc-rec ${st==='rec'?'on':''}" onclick="tcRecord()" ${st==='think'?'disabled':''}>${st==='rec'?'■ Stop':st==='think'?'Listening…':'● Record'}</button></div>
-      <div class="small muted" style="text-align:center;margin-top:10px">${st==='rec'?'recording — press Stop when you finish':'<span class="link" onclick="TC.state=\'ask\';TC.cal=false;tcRender()">skip for now</span>'}</div></div>`;
+      <div class="small muted" style="text-align:center;margin-top:8px">${st==='rec'?'recording — press Stop when you finish':'<span class="link" onclick="TC.state=\'ask\';TC.cal=false;tcRender()">skip for now</span>'}</div></div>`;
     return;
   }
   const shown=st==='done'&&res;        /* the result is the tall state: the word shrinks to make room for it */
   const word=`<div class="bigzh zh" style="font-size:${shown?38:54}px${shown?';margin:0 0 2px':''}">${esc(w.t.split('（')[0])}</div>
-    <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:${shown?19:23}px">${tonePinyin(esc(w.p))}</span>${w.phr?`<button class="spk" title="pronounce" onclick="tcSay()">${SPK_SVG}</button>`:spkBtn(w.id)}</div>
-    ${shown?'':`<div class="meaning" style="font-size:15px;margin-top:2px">${esc(w.m)}</div>`}`;
+    <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:${shown?19:23}px">${tonePinyin(esc(w.p))}</span>${w.phr?`<button class="spk" title="pronounce" onclick="tcSay()">${SPK_SVG}</button>`:spkBtn(w.id)}</div>
+    ${shown?'':`<div class="meaning" style="font-size:var(--fs2);margin-top:2px">${esc(w.m)}</div>`}`;
   let body;
   if(st==='done'&&res){
     const cls=s=>s.ok===null?'na':s.ok?'ok':s.close?'close':'no';
@@ -232,12 +232,12 @@ function tcRender(){
       <div class="tc-acts">${TC.url?`<button class="btn ghost sm" onclick="tcPlayMine()">▶ Mine</button>`:''}<button class="btn ghost sm" onclick="tcSay()">▶ Native</button><button class="btn ghost sm" onclick="tcAgain()">Again</button><button class="btn sm" onclick="tcNext()">${TC.host?'Done':'Next →'}</button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>enter</kbd> ${TC.host?'done':'next'} · <kbd>A</kbd> again · <kbd>L</kbd> listen</div>`;
   }else{
-    body=`<div class="hint" style="margin-top:10px">listen · then record yourself saying it${w.phr?' · the system voice reads phrases':''}</div>
-      ${TC.focus&&TC.i===0?`<div class="small muted" style="text-align:center;margin-top:6px">${TC.focus.manual?`This round: ten words of ${tcFocusName(TC.focus)}.`:`This round leans on ${tcFocusName(TC.focus)} — your hardest so far.`}</div>`:''}
+    body=`<div class="hint" style="margin-top:8px">listen · then record yourself saying it${w.phr?' · the system voice reads phrases':''}</div>
+      ${TC.focus&&TC.i===0?`<div class="small muted" style="text-align:center;margin-top:4px">${TC.focus.manual?`This round: ten words of ${tcFocusName(TC.focus)}.`:`This round leans on ${tcFocusName(TC.focus)} — your hardest so far.`}</div>`:''}
       ${TC.err?`<div class="tc-err">${esc(TC.err)}</div>`:''}
-      <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="btn ghost" onclick="tcSay()">▶ Listen</button>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost" onclick="tcSay()">▶ Listen</button>
         <button class="btn tc-rec ${st==='rec'?'on':''}" onclick="tcRecord()" ${st==='think'?'disabled':''}>${st==='rec'?'■ Stop':st==='think'?'Listening…':'● Record'}</button></div>
-      <div class="small muted" style="text-align:center;margin-top:10px">${st==='rec'?'recording — it stops by itself':TC.host?'':'<span class="link" onclick="tcNext()">skip this '+(w.phr?'phrase':'word')+'</span>'}</div>
+      <div class="small muted" style="text-align:center;margin-top:8px">${st==='rec'?'recording — it stops by itself':TC.host?'':'<span class="link" onclick="tcNext()">skip this '+(w.phr?'phrase':'word')+'</span>'}</div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> record · <kbd>L</kbd> listen</div>`;
   }
   el.innerHTML=head+`<div class="stage" style="min-height:300px">${word}${body}</div>`;

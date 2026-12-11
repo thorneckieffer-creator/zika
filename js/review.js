@@ -47,9 +47,9 @@ function renderRevBase(){
   if(!cur){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">做得好</div>
-      <div style="font-weight:600;font-size:16px;margin-bottom:4px">All caught up</div>
+      <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">All caught up</div>
       <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books or the grammar cards today: they come at most ${oldCap()} a day.</div>
-      <div style="margin-top:18px"><button class="btn ghost" onclick="go('home')">Back to Today</button></div>
+      <div style="margin-top:16px"><button class="btn ghost" onclick="go('home')">Back to Today</button></div>
     </div>`;return;
   }
   const w=wordOf(cur), m=modeOf(cur), c=S.cards[cur]||{};
@@ -61,21 +61,21 @@ function renderRevBase(){
     back=`<div class="rv-main"><div class="bigzh zh" style="font-size:56px">${dcZh(w.t)}</div>
       ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
       <div class="meaning">${esc(w.m)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
+      <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}
       ${compLines(w.t)}</div>
       ${window.usBlock?usBlock(w):''}`;
   } else {
     front=`${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
-      <div class="meaning" style="font-size:23px">${esc(w.m)}</div>
-      ${hintShown?`<div class="pyline" style="font-size:26px">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin hint</span></div>`}
+      <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
+      ${hintShown?`<div class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin hint</span></div>`}
       ${window.usHint?usHint(w):''}
       <div class="hint">which 字? — say it aloud with the tones, then check</div>`;
     back=`<div class="rv-main"><div class="bigzh zh" style="font-size:56px">${dcZh(w.t)}</div>
       ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:21px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
+      <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}
       ${compLines(w.t)}</div>
       ${window.usBlock?usBlock(w):''}`;
@@ -92,9 +92,9 @@ function renderRevBase(){
       <button onclick="grade(3)"><span class="g3">Good</span><span class="iv">${previewIv(isNew?null:c,cur,3)}</span></button>
       <button onclick="grade(4)"><span class="g4">Easy</span><span class="iv">${previewIv(isNew?null:c,cur,4)}</span></button>
     </div>
-    <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
   :`<div style="margin-top:16px"><button class="btn big" onclick="reveal()">Show answer</button></div>
-    <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>space</kbd></div>`}`;
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
   if(revealed){
     if(S.settings.autoplayAudio)setTimeout(()=>speakWord(w.id),120);
     if(m==='prod'&&S.settings.strokeAnim&&document.getElementById('strokeHost')){
@@ -122,7 +122,7 @@ function renderRevSession(){try{
     const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000)), streak=streakCount();
     const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length
     done.innerHTML=`<div class="zhd zh">${acc>=90?'太棒了':acc>=70?'做得好':'加油'}</div>
-      <div style="font-weight:600;font-size:16px;margin-bottom:14px">${soon?'Session done — '+soon+' more ready':'All caught up'}</div>
+      <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${soon?'Session done — '+soon+' more ready':'All caught up'}</div>
       <div class="sum">
         <div><b data-count="${SES.n}">0</b><span>cards</span></div>
         <div><b data-count="${acc}" data-suf="%">0</b><span>recalled</span></div>
@@ -130,7 +130,7 @@ function renderRevSession(){try{
         <div><b data-count="${SES.best}">0</b><span>best run</span></div>
         ${SES.newN?`<div><b data-count="${SES.newN}">0</b><span>new words</span></div>`:''}
       </div>
-      <div class="hero-meta" style="justify-content:center;margin-top:14px">
+      <div class="hero-meta" style="justify-content:center;margin-top:12px">
         <span class="chip ${streak?'hot':''}">${streak?'🔥 '+streak+'-day streak':'streak starts tomorrow'}</span>
         ${nextDueText()?`<span class="chip">${esc(nextDueText())}</span>`:''}
         ${SES.g[1]?`<span class="chip warn">${SES.g[1]} to revisit</span>`:''}
@@ -150,8 +150,8 @@ function renderRevDictation(){
     st.innerHTML=`<div class="hint">聽寫 · listen, then write it on paper</div>
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
       ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
-      <div class="meaning" style="font-size:21px">${esc(w.m)}</div>
-      ${hintShown?`<div class="pyline" style="font-size:24px">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin</span></div>`}
+      <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
+      ${hintShown?`<div class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin</span></div>`}
       ${window.usHint?usHint(w):''}
       <div class="hint">which 字? write it, say the tones, then check</div>`;
     const tag=document.querySelector('#vRev .mtag.prod'); if(tag)tag.textContent='聽寫 · Write';

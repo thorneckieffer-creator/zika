@@ -232,7 +232,7 @@ function snRender(){
   }else if(q.mode==='hear'){
     const w=byId[s.key], lad=w&&tmOnLadder(s.key), wt=lad&&tmWordSt(s.key), already=!!(wt&&wt.l===tmToday());
     body=`<div class="hint">listen, write the whole sentence on paper, then check</div>
-      <div style="text-align:center;margin:6px 0"><button class="spk lg" onclick="snHearIt()" title="hear it again (space)">${SPK_SVG}</button></div>
+      <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="snHearIt()" title="hear it again (space)">${SPK_SVG}</button></div>
       ${q.state==='ask'?`<div class="qfoot"><button class="btn big" onclick="snShow()">Show the sentence</button></div>`
       :`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${done?(q.wrote?'counted as a write of':'written already today, not counted again:'):already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}
         ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Missed characters ✗</button><button class="btn" onclick="snMark(true)">All correct ✓</button></div>`}`}`;
@@ -264,7 +264,7 @@ function snRender(){
   }
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*R.k/R.qs.length)}%"></i></div>
     <div class="rev-top"><span class="mtag rec">${esc(M[1]+' · '+M[2])}</span><span>${R.k+1} / ${R.qs.length} · ${R.ok} right · <span class="link" onclick="snExit()">exit</span></span></div>
-    <div class="qbox sn-box">${R.title?`<div class="small muted" style="text-align:center;margin-bottom:6px">${esc(R.title)}</div>`:''}${body}
+    <div class="qbox sn-box">${R.title?`<div class="small muted" style="text-align:center;margin-bottom:4px">${esc(R.title)}</div>`:''}${body}
       ${done?`<div class="qfoot"><button class="btn big" onclick="snNext()">${R.k+1<R.qs.length?'Next':'Finish'}</button></div>`:''}</div>`;
   if(q.mode==='fill'&&SN.hard&&!done){const i=document.getElementById('snIn');if(i&&document.activeElement!==i)i.focus({preventScroll:true});}
 }
@@ -279,20 +279,20 @@ function snMenu(el){
     <div class="card">
       <div class="lab">${hasFix?'Six':'Five'} ways with a sentence · rounds of ten</div>
       <div class="sn-modes">${SN_MODES.filter(m=>m[0]!=='fix'||hasFix).map(([k,zh,en,d])=>`<button class="sn-mode${SN.mode===k?' on':''}" onclick="SN.mode='${k}';renderDrill()"><b class="zh">${zh}</b><span><b>${en}</b><span class="small muted">${d}</span></span></button>`).join('')}</div>
-      ${SN.mode==='fill'?`<div class="seg" style="margin:10px 0 0"><button class="${SN.hard?'':'on'}" onclick="SN.hard=false;renderDrill()">Easy · four choices</button><button class="${SN.hard?'on':''}" onclick="SN.hard=true;renderDrill()">Hard · type it</button></div>`:''}
-      <div class="lab" style="margin-top:14px">Sentences from</div>
+      ${SN.mode==='fill'?`<div class="seg" style="margin:8px 0 0"><button class="${SN.hard?'':'on'}" onclick="SN.hard=false;renderDrill()">Easy · four choices</button><button class="${SN.hard?'on':''}" onclick="SN.hard=true;renderDrill()">Hard · type it</button></div>`:''}
+      <div class="lab" style="margin-top:12px">Sentences from</div>
       <div class="filters sn-scope">${scopes.map(([k,t])=>`<button class="${String(SN.scope)===k?'on':''}" onclick="SN.scope='${k}';renderDrill()">${esc(t)}</button>`).join('')}</div>
-      <div class="small muted" style="margin:8px 0 14px">${SN.mode==='fix'?'Her corrections from class: '+(SN.scope==='week'?'this lesson’s first, then the earlier ones.':'this lesson’s.'):SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately, then the rest of '+esc(lnLabel(shLesson()))+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
+      <div class="small muted" style="margin:8px 0 12px">${SN.mode==='fix'?'Her corrections from class: '+(SN.scope==='week'?'this lesson’s first, then the earlier ones.':'this lesson’s.'):SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately, then the rest of '+esc(lnLabel(shLesson()))+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
       <button class="btn big" ${n?'':'disabled'} onclick="snStart()">${n?'Start · '+n+' sentence'+(n===1?'':'s'):'No sentences here yet'}</button>
-      <div class="small muted" style="text-align:center;margin-top:10px">Today: ${today.n} sentence${today.n===1?'':'s'}${today.n?' · '+today.ok+' right first time':''}</div>
+      <div class="small muted" style="text-align:center;margin-top:8px">Today: ${today.n} sentence${today.n===1?'':'s'}${today.n?' · '+today.ok+' right first time':''}</div>
     </div>`;
 }
 function snEnd(el){
   const R=SN.R, t=snLogOf(dkey(new Date())), wrote=R.qs.filter(q=>q.wrote).length;
   el.innerHTML=`<div class="card done"><div class="zhd zh">${R.ok>=R.qs.length*0.8?'太好了！':R.ok>=R.qs.length/2?'不錯！':'加油！'}</div>
-    <div style="font-weight:600;font-size:16px">${R.ok} of ${R.qs.length} right first time</div>
-    <div class="small muted" style="margin-top:6px">Today: ${t.n} sentences · ${t.ok} right first time${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:18px"><button class="btn ghost" onclick="snExit()">Done</button><button class="btn" onclick="snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)">Another round</button></div></div>`;
+    <div style="font-weight:600;font-size:var(--fs3)">${R.ok} of ${R.qs.length} right first time</div>
+    <div class="small muted" style="margin-top:4px">Today: ${t.n} sentences · ${t.ok} right first time${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn ghost" onclick="snExit()">Done</button><button class="btn" onclick="snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)">Another round</button></div></div>`;
   partyIfDone('#vDrill');
 }
 /* keys: space hears it again in 聽一聽 and 說一說; Enter goes on once a question is done */
@@ -342,7 +342,7 @@ function snPatCard(p){
   if(!ids.length&&!trap&&!fx.length)return '';
   const ss=ids.map(i=>snIdx().list[i]).filter(snOk).sort((a,b)=>!!b.src-!!a.src).slice(0,3), head=p.t.split(' · ')[0];
   return `<div class="sn-pat">${trap?`<div class="notebox trap"><b>The trap</b> ${esc(trap)}</div>`:''}
-    ${ss.length?`<div class="dc-lab" style="margin-top:10px">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
+    ${ss.length?`<div class="dc-lab" style="margin-top:8px">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
     <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
     ${fx.length?`<div class="dc-lab" style="margin-top:12px">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
     <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;

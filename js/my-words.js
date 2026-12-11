@@ -149,8 +149,8 @@ function renderMy(){
   const head=`<div class="my-head"><div><h1>My words</h1><div class="sub">Your own deck for words outside class. It is scheduled like the course, and kept separate from it.</div></div>
     <button class="btn" onclick="myOpenAdd()">Add words</button></div>`;
   if(!all.length){
-    host.innerHTML=head+cwCard()+`<div class="card my-empty"><div class="big">生詞</div><div style="font-weight:600;font-size:16px">Nothing here yet</div>
-      <div class="small muted" style="max-width:380px;margin:6px auto 16px">A word from a menu, a sign, a show or a friend: add it here and it comes back on the same schedule as your class words, without touching the course deck.</div>
+    host.innerHTML=head+cwCard()+`<div class="card my-empty"><div class="big">生詞</div><div style="font-weight:600;font-size:var(--fs3)">Nothing here yet</div>
+      <div class="small muted" style="max-width:380px;margin:4px auto 16px">A word from a menu, a sign, a show or a friend: add it here and it comes back on the same schedule as your class words, without touching the course deck.</div>
       <button class="btn" onclick="myOpenAdd()">Add your first word</button></div>`;
     return;
   }
@@ -165,7 +165,7 @@ function renderMy(){
         <button class="tgl${d.both?' on':''}" aria-label="both directions" onclick="myDeck().both=!myDeck().both;save();renderMy()"><i></i></button></div>
     </div>
     <div class="card"><div class="lab">${MY.tp?inTopic+' of ':''}${all.length} word${all.length===1?'':'s'}</div>
-      ${gaps?`<div class="small muted" style="margin:6px 0 2px">${gaps} word${gaps===1?' is':'s are'} missing pinyin or a meaning · <span class="link" onclick="myFillMissing()">Fill in from the dictionary</span></div>`:''}
+      ${gaps?`<div class="small muted" style="margin:4px 0 2px">${gaps} word${gaps===1?' is':'s are'} missing pinyin or a meaning · <span class="link" onclick="myFillMissing()">Fill in from the dictionary</span></div>`:''}
       ${myTopicBar()}${lvCatBar()}
       ${all.length>6?`<input class="search" id="myQ" placeholder="Search characters, pinyin, meaning or topic" value="${esc(MY.q).replace(/"/g,'&quot;')}" oninput="MY.q=this.value;myListOnly()">`:''}
       <div id="myList">${myRows(myShown())}</div></div>`;
@@ -187,7 +187,7 @@ function myTopicBar(){
 function mySetTopic(f){MY.tp=f||null;renderMy();}
 function myRows(ids){
   const d=myDeck();
-  if(!ids.length)return '<div class="small muted" style="padding:10px 0">No match.</div>';
+  if(!ids.length)return '<div class="small muted" style="padding:8px 0">No match.</div>';
   return ids.map(id=>{const w=d.w[id];return `<div class="my-row"><div class="tr">${dcZh(w.t)}</div>
     <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'} ${lvChipW({t:w.t,mine:1})}${cwMark(w)}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
     ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}${w.core!==undefined&&!myOnLadder(id)?'':`<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button>`}<button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
@@ -247,7 +247,7 @@ function myAddRender(){
     <button class="btn" style="width:100%" onclick="mySaveMany()">Add all</button>`;
   m.innerHTML=`<div class="modal-card">
     <div class="sheet-h"><b>${w?'Edit word':'Add to My words'}</b><button class="xbtn" onclick="shClose();renderMy()" aria-label="close">✕</button></div>
-    ${w?'':`<div class="seg" style="margin-bottom:14px"><button class="${MY.tab==='one'?'on':''}" onclick="MY.tab='one';myAddRender()">One word</button><button class="${MY.tab==='many'?'on':''}" onclick="MY.tab='many';myAddRender()">Paste a list</button></div>`}
+    ${w?'':`<div class="seg" style="margin-bottom:12px"><button class="${MY.tab==='one'?'on':''}" onclick="MY.tab='one';myAddRender()">One word</button><button class="${MY.tab==='many'?'on':''}" onclick="MY.tab='many';myAddRender()">Paste a list</button></div>`}
     ${w||MY.tab==='one'?one:many}
     <div class="small muted" style="margin-top:12px;text-align:center">Pinyin and meanings from <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0)</div></div>`;
   m.style.display='flex';
@@ -346,7 +346,7 @@ function myTopicsSheet(){
   const m=shHost(), d=myDeck(), c=myTopicCounts(), q=s=>esc(s||'').replace(/"/g,'&quot;');
   m.innerHTML=`<div class="modal-card">
     <div class="sheet-h"><b>Topics</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="small muted" style="margin:-6px 0 12px">The parts of life your words belong to. A word can sit in more than one: choose them when you add a word, or from its ✎.</div>
+    <div class="small muted" style="margin:-4px 0 12px">The parts of life your words belong to. A word can sit in more than one: choose them when you add a word, or from its ✎.</div>
     <div class="my-tlist">${d.tp.map(t=>`<div class="my-trow"><input class="myin" maxlength="30" value="${q(t.n)}" aria-label="topic name" autocomplete="off" onchange="myTopicRename('${t.id}',this.value)">
       <span class="n">${c[t.id]||0}</span><button class="wbtn" title="delete topic" aria-label="delete topic" onclick="myTopicDelete('${t.id}')">✕</button></div>`).join('')||'<div class="small muted" style="padding:4px 0 8px">No topics yet.</div>'}</div>
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><input id="myNewT" class="myin" maxlength="30" placeholder="New topic" autocomplete="off" aria-label="new topic" onkeydown="if(event.key==='Enter'){event.preventDefault();myTopicNew();}"><button class="btn" style="flex:none" onclick="myTopicNew()">Add</button></div></div>`;
@@ -408,9 +408,9 @@ function myStudyRender(){
   if(!MY.cur||!myWord(MY.cur)){
     /* a topic that is finished is not a dead end: the rest of the deck is one button away */
     const rest=name?(r=>r.learn.length+r.rev.length+r.fresh.length)(myQueue()):0;
-    host.innerHTML=top+`<div class="stage"><div class="done"><div class="zhd zh">做完了</div><div style="font-weight:600;font-size:17px">${name?esc(name)+' is':'My words are'} done for now</div>
-      <div class="small muted" style="margin-top:6px">${MY.done} card${MY.done===1?'':'s'} this session${q.waiting?' · '+q.waiting+' new card'+(q.waiting===1?'':'s')+' waiting for tomorrow':''}</div></div></div>
-      <div class="row" style="gap:8px;margin-top:14px">${rest?`<button class="btn" style="flex:1" onclick="myStart()">Study the rest · ${rest}</button><button class="btn ghost" onclick="myStop()">My words</button>`
+    host.innerHTML=top+`<div class="stage"><div class="done"><div class="zhd zh">做完了</div><div style="font-weight:600;font-size:var(--fs3)">${name?esc(name)+' is':'My words are'} done for now</div>
+      <div class="small muted" style="margin-top:4px">${MY.done} card${MY.done===1?'':'s'} this session${q.waiting?' · '+q.waiting+' new card'+(q.waiting===1?'':'s')+' waiting for tomorrow':''}</div></div></div>
+      <div class="row" style="gap:8px;margin-top:12px">${rest?`<button class="btn" style="flex:1" onclick="myStart()">Study the rest · ${rest}</button><button class="btn ghost" onclick="myStop()">My words</button>`
         :`<button class="btn" style="flex:1" onclick="myStop()">Back to My words</button><button class="btn ghost" onclick="go('home')">Today</button>`}</div>`;
     return;
   }
@@ -420,16 +420,16 @@ function myStudyRender(){
   const py=w.p?`<div class="pyline">${tonePinyin(esc(w.p))}</div>`:'';
   const mean=`<div class="meaning" style="font-family:inherit">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>`;
   const front=prod?`${mean}${py}<div class="hint">write it on paper, then check</div>`
-    :lis?`<div class="row" style="justify-content:center;margin:18px 0 8px"><button class="spk big" title="hear it again" onclick="event.stopPropagation();mySay('${id}')">${SPK_SVG}</button></div><div class="hint">listen · recall the word and its meaning</div>`
+    :lis?`<div class="row" style="justify-content:center;margin:16px 0 8px"><button class="spk big" title="hear it again" onclick="event.stopPropagation();mySay('${id}')">${SPK_SVG}</button></div><div class="hint">listen · recall the word and its meaning</div>`
     :`${zh}<div class="hint">say it and recall the meaning</div>`;
   const back=prod?`${zh}${py}${mean}`:`${zh}${py}${mean}`;
-  const tag=`<div class="mtag ${prod?'prod':'rec'}" style="margin-bottom:6px">${prod?'Write':lis?'Listen':'Recognise'} · ${w.core!==undefined?'Core 1000':'My words'}${!c||c.st===undefined?' · new':''}</div>`;
+  const tag=`<div class="mtag ${prod?'prod':'rec'}" style="margin-bottom:4px">${prod?'Write':lis?'Listen':'Recognise'} · ${w.core!==undefined?'Core 1000':'My words'}${!c||c.st===undefined?' · new':''}</div>`;
   if(lis&&!MY.shown&&MY.said!==MY.cur){MY.said=MY.cur;playAudio(w.t,w.p||undefined);}   /* a listening card says its word once, as it is shown */
   host.innerHTML=top+`<div class="stage" ${MY.shown?'':'onclick="myReveal()" style="cursor:pointer"'}>${tag}${MY.shown?back+myTopicPills(w):front}
       ${MY.shown?`<div class="row" style="justify-content:center;gap:8px">${mySpk(id)}<button class="btn sm ghost" onclick="event.stopPropagation();myStrokes('${id}')">Strokes</button><button class="btn sm ghost" onclick="event.stopPropagation();MY.mode='list';myOpenAdd('${id}')">Edit</button></div><div id="myStrokeHost" class="strokerow"></div>`:''}</div>
     ${MY.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="g${g}" onclick="myGrade(${g})">${l}<span class="iv">${previewIv(c,'x:rec',g)}</span></button>`).join('')}</div>`
-      :`<button class="btn big" style="margin-top:14px" onclick="myReveal()">Show answer</button>`}
-    <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>space</kbd> show · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>esc</kbd> stop</div>`;
+      :`<button class="btn big" style="margin-top:12px" onclick="myReveal()">Show answer</button>`}
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> show · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>esc</kbd> stop</div>`;
 }
 function myStrokes(id){const w=myDeck().w[id];if(!w)return;try{renderStrokes('myStrokeHost',w.t,{});}catch(e){}}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

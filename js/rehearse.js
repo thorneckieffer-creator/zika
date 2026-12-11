@@ -79,8 +79,8 @@ function rhRender(){
     const lesson=drillScope==='lesson', Lm=lesson&&tmM().lessons.find(x=>x.l===drillLesson), n=rhPool(RH.k).length;
     el.innerHTML=`<div class="rev-top"><span class="mtag prod">聽寫 rehearsal</span><span><span class="link" onclick="rhExit()">← drills</span></span></div>
     <div class="card"><div class="lab">${lesson?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+' · '+esc(LESSON_TITLES[drillLesson]||''):'From '+(drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'the whole deck')}</div>
-      ${Lm?`<div class="seg" style="margin:6px 0 12px">${[[1,tmSetName(1)+' · '+Lm.sets[0].ids.length],[2,tmSetName(2)+' · '+Lm.sets[1].ids.length],[0,'Whole lesson · '+Lm.n]].map(([k,t])=>`<button class="${RH.k===k?'on':''}" onclick="RH.k=${k};rhRender()">${t}</button>`).join('')}</div>`:''}
-      <div class="small muted" style="margin-bottom:14px">Each word is only heard, in a random order. Write the whole run on paper; ask for the pinyin, then the meaning, only if you need them. At the end you mark each word ✓ ~ ✗ on one screen, and each mark counts as that word’s write for today.</div>
+      ${Lm?`<div class="seg" style="margin:4px 0 12px">${[[1,tmSetName(1)+' · '+Lm.sets[0].ids.length],[2,tmSetName(2)+' · '+Lm.sets[1].ids.length],[0,'Whole lesson · '+Lm.n]].map(([k,t])=>`<button class="${RH.k===k?'on':''}" onclick="RH.k=${k};rhRender()">${t}</button>`).join('')}</div>`:''}
+      <div class="small muted" style="margin-bottom:12px">Each word is only heard, in a random order. Write the whole run on paper; ask for the pinyin, then the meaning, only if you need them. At the end you mark each word ✓ ~ ✗ on one screen, and each mark counts as that word’s write for today.</div>
       <button class="btn big" ${n?'':'disabled'} onclick="rhGo()">Start · ${n} word${n===1?'':'s'}</button></div>`;
     return;
   }
@@ -96,25 +96,25 @@ function rhRender(){
       ${seen<2?`<div><span class="link small" onclick="rhShow()">${seen?'meaning':'pinyin'}</span></div>`:''}
     </div>
     <div class="row" style="gap:8px;margin-top:16px">${RH.i?`<button class="btn ghost" onclick="rhStep(-1)">←</button>`:''}<button class="btn big" style="flex:1" onclick="rhStep(1)">${RH.i+1<RH.ids.length?'Next':'Done · mark them'}</button></div>
-    <div class="small muted kbh" style="text-align:center;margin-top:10px"><kbd>space</kbd> again · <kbd>p</kbd> pinyin, then meaning · <kbd>→</kbd> next · <kbd>←</kbd> back</div>`;
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> again · <kbd>p</kbd> pinyin, then meaning · <kbd>→</kbd> next · <kbd>←</kbd> back</div>`;
     if(RH.played!==id+':'+RH.i){RH.played=id+':'+RH.i;setTimeout(()=>{if(RH.phase==='play'&&RH.ids[RH.i]===id&&view==='drill')rhSay();},150);}
     return;
   }
   if(RH.phase==='mark'){
     el.innerHTML=`<div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span><span class="link" onclick="RH.phase='play';RH.i=RH.ids.length-1;rhRender()">← back to the words</span></span></div>
-    <div class="card"><div class="row spread" style="margin-bottom:6px"><div class="lab" style="margin:0">Mark what you wrote</div><span class="link small" onclick="rhRest()">the rest ✓</span></div>
+    <div class="card"><div class="row spread" style="margin-bottom:4px"><div class="lab" style="margin:0">Mark what you wrote</div><span class="link small" onclick="rhRest()">the rest ✓</span></div>
       <div class="small muted" style="margin-bottom:8px">✓ wrote it · ~ shaky · ✗ missed. A word left unmarked is not counted.</div>
       <div class="rh-list">${RH.ids.map(rhRow).join('')}</div>
-      <button class="btn big" id="rhSave" style="margin-top:14px" onclick="rhSave()">Save</button></div>`;
+      <button class="btn big" id="rhSave" style="margin-top:12px" onclick="rhSave()">Save</button></div>`;
     rhCount();
     return;
   }
   const s=RH.saved||{c:{1:0,2:0,3:0},n:0,before:0,after:0};
   el.innerHTML=`<div class="card done"><div class="zhd zh">${s.c[1]?'加油':'太好了'}</div>
-    <div style="font-weight:600;font-size:16px;margin-bottom:12px">${s.n} written</div>
+    <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${s.n} written</div>
     <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
     <div class="small muted" style="margin-top:12px">${s.before!==s.after?`Today’s set: ${s.before} left before, ${s.after} now.`:`Today’s set: ${s.after} left.`} A miss comes back at the end of today’s set, as it would there.</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:18px"><button class="btn" onclick="rhExit()">Done</button><button class="btn ghost" onclick="rhRun(RH.ids,RH.title,RH.back)">Again</button></div></div>`;
+    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="rhExit()">Done</button><button class="btn ghost" onclick="rhRun(RH.ids,RH.title,RH.back)">Again</button></div></div>`;
 }
 /* keys while a run is playing: space hears it again, p shows the pinyin then the meaning, the arrows move */
 function rhKey(e){

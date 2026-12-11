@@ -99,7 +99,7 @@ function usRender(){
     el.innerHTML=top(esc(lnLabel(ln)))+`<div class="us-bar"><div><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><div class="small muted">${esc(title)} · ${ws.length} words · tap a phrase to hear it</div></div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="usBegin('lesson',false)">Quiz me</button><button class="btn ghost sm" onclick="usHome()">Back</button></div></div>
       <div class="us-browse">${ws.map(usWordCard).join('')}</div>
-      <div class="row" style="justify-content:center;gap:8px;margin-top:14px"><button class="btn" onclick="usBegin('lesson',false)">Quiz me on these</button><button class="btn ghost" onclick="usHome()">Back</button></div>`;
+      <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn" onclick="usBegin('lesson',false)">Quiz me on these</button><button class="btn ghost" onclick="usHome()">Back</button></div>`;
     return;
   }
   if(UQ.scr==='start'||!UQ.q){
@@ -112,21 +112,21 @@ function usRender(){
           <div class="us-prog"><div class="sbar"><i style="width:${Math.round(pr.ok/pr.n*100)}%"></i></div><span class="small muted">${pr.seen?`${pr.ok} of ${pr.n} words right the last time you met them`:'not practised yet'}</span></div>
           <div class="us-acts"><button class="btn" onclick="usBegin('lesson',false)">Quiz · ${Math.min(US_ROUND,ws.length)} phrases</button><button class="btn ghost" onclick="usBegin('lesson',true)">Whole lesson · ${ws.length} words</button><button class="btn ghost" onclick="usBrowse()">Browse the phrases</button></div>
           <div class="small muted" style="margin-top:12px">You get the English and the phrase with the word left out. Say the whole phrase, then check.</div>`
-        :`<div class="small muted" style="margin-top:6px">No phrases for this lesson yet.</div>`}
+        :`<div class="small muted" style="margin-top:4px">No phrases for this lesson yet.</div>`}
       </div>
-      ${hard||due?`<div class="card"><div class="us-lab" style="margin-bottom:10px">Or practise the words that need it</div><div class="us-acts" style="margin-top:0">
+      ${hard||due?`<div class="card"><div class="us-lab" style="margin-bottom:8px">Or practise the words that need it</div><div class="us-acts" style="margin-top:0">
         ${hard?`<button class="btn ghost" onclick="usBegin('hard',false)">My hard list · ${hard} word${hard>1?'s':''}</button>`:''}${due?`<button class="btn ghost" onclick="usBegin('due',false)">Due now · ${due} word${due>1?'s':''}</button>`:''}</div></div>`:''}
-      <div class="row" style="justify-content:center;margin-top:6px"><button class="btn ghost" onclick="usStop()">Back to drills</button></div>`;
+      <div class="row" style="justify-content:center;margin-top:4px"><button class="btn ghost" onclick="usStop()">Back to drills</button></div>`;
     return;
   }
   const n=UQ.q.length;
   if(UQ.i>=n){
     const got=n-UQ.miss.length, miss=UQ.miss.map(id=>byId[id]).filter(Boolean);
     el.innerHTML=top(esc(usSrcName()))+`<div class="card done"><div class="zhd zh">${got===n?'太棒了':got>=n*0.7?'做得好':'加油'}</div>
-        <div style="font-weight:600;font-size:16px;margin-bottom:6px">${got} of ${n} phrases</div>
+        <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">${got} of ${n} phrases</div>
         ${miss.length?`<div class="small muted" style="margin-bottom:8px">To go over again:</div><div class="us-missed">${miss.map(w=>`<span class="zh" lang="zh-Hant">${esc(w.t.split('（')[0])}</span>`).join('')}</div>
           <div style="margin-top:12px">${UQ.added?'<span class="small muted">Added to your hard list.</span>':`<button class="btn ghost sm" onclick="usAddHard()">Add ${miss.length===1?'it':'these '+miss.length} to my hard list</button>`}</div>`:'<div class="small muted">Every phrase came back.</div>'}
-        <div class="row" style="justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn" onclick="usBegin(UQ.src,false)">Another round</button><button class="btn ghost" onclick="usHome()">Pick a lesson</button><button class="btn ghost" onclick="usStop()">Back to drills</button></div></div>`;
+        <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" onclick="usBegin(UQ.src,false)">Another round</button><button class="btn ghost" onclick="usHome()">Pick a lesson</button><button class="btn ghost" onclick="usStop()">Back to drills</button></div></div>`;
     return;
   }
   const c=UQ.q[UQ.i], w=c.w, p=usOf(w.id)[c.k], others=usOrder(w).filter(k=>k!==c.k);
@@ -135,14 +135,14 @@ function usRender(){
       <div class="hint">${UQ.shown?'did you say all of it?':'say it in Chinese, then check'}</div>
       <div class="us-en">${esc(p[2])}</div>
       <div class="us-big zh" lang="zh-Hant">${usMark(p[0],w,!UQ.shown)}</div>
-      ${UQ.shown?`<div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:19px">${tonePinyin(esc(p[1]))}</span><button class="spk" title="pronounce" onclick="usSay('${w.id}',${c.k})">${SPK_SVG}</button></div>
+      ${UQ.shown?`<div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(p[1]))}</span><button class="spk" title="pronounce" onclick="usSay('${w.id}',${c.k})">${SPK_SVG}</button></div>
         <div class="us-word"><b class="zh" lang="zh-Hant">${dcZh(w.t)}</b> <span>${tonePinyin(esc(w.p))}</span> · ${esc(w.m)}</div>`:''}</div>
       ${UQ.shown&&others.length?`<div class="us-box"><div class="us-h">also</div>${others.map(k=>usRow(w,k)).join('')}</div>`:''}
     </div>
     ${UQ.shown?`<div class="grades us-grades"><button onclick="usGrade(0)"><span class="g1">Missed</span><span class="iv">go over it again</span></button><button onclick="usGrade(1)"><span class="g3">Got it</span><span class="iv">next phrase</span></button></div>
-      <div class="small muted" style="text-align:center;margin-top:10px"><kbd>1</kbd> missed · <kbd>2</kbd> got it · <span class="link" onclick="usHome()">stop</span></div>`
+      <div class="small muted" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> got it · <span class="link" onclick="usHome()">stop</span></div>`
     :`<div style="margin-top:16px"><button class="btn big" onclick="usShow()">Show answer</button></div>
-      <div class="small muted" style="text-align:center;margin-top:10px"><span class="kbh"><kbd>space</kbd> · </span><span class="link" onclick="usHome()">stop</span></div>`}`;
+      <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span><span class="link" onclick="usHome()">stop</span></div>`}`;
 }
 DRILL_SCREENS.usage={start:usStart,render:usRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

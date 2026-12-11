@@ -6,33 +6,35 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **What is live:** v69, the term system (pushed 10 December).
 
-**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71), `078fd22` (v72), `e3f5621` (v73) and the v74 commit below. Nothing is pushed until he says so.
+**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70), `98a6ba7` (v71), `078fd22` (v72), `e3f5621` (v73) `71e60c4` (v74, his class words, parts of speech, Notion links) and the v75 commit below. Nothing is pushed until he says so.
 
-## v74 (Prompt 08): his class words, parts of speech, links into Notion
+## v75 (Prompt 07): one look, the time-lapse, Brain
 
-What it does is in the feature map ("From class", "Part of speech", "Notion ↗", the My words bullets) and [content.md](content.md) "His class words", "Parts of speech" and "Links into Notion"; the reasons in [decisions.md](decisions.md), 12 December 2026.
+What it does is in [design.md](design.md) "One look (v75)", the feature map's Brain, Settings and Keyboard entries, and checklist items 35–36; the reasons in [decisions.md](decisions.md), 12 December 2026.
 
-- **From class** (`js/classwords.js`, `cw*`; `data/classwords.js`, 102 KB, loaded on demand): the 828 words of his class word files (B3 L1 304, L2 434, L3 90; 598 not in the course; 69 groups; 165 with one of her sentences), as a list in My words ("Open the list"), lesson by lesson, day by day, newest first. Learn puts a word into My words under the topic "From class" (`tclass`), with a fixed id `uc<lesson>-<hash of its characters>` (never a counter; the `u` keeps it in the writing ladder's "mine"); a tap on Learn has an Undo. A course word is never copied: it is marked "said in class" and stays the term's.
-- **Class words a day** (Settings, default 5, `S.settings.classIntake`): the newest class day's words come first in the day's intake, before the Core 1000, each source with its own number (`lvIntake`, which replaces `lvCoreIntake`).
-- **The first install** is the migration `_v74`: it sets `classIntake` to 5 if unset and writes nothing else. Nothing already in My words is touched; class marks are worked out from the characters, never stored.
-- **Parts of speech**: every word's chip shows its label (the book's; `~` in the files marks Claude's, not yet checked by a person); Categories has a second row, "Part of speech", 20 labels, each with a card (what it is, an example, the rule, the trap), "Drill this kind" and "Which is right? · five", a five-item quiz that stores nothing.
-- **Notion ↗**: Book 3 lesson headers, grammar points, the review card's grammar, "which pattern?" feedback, her sentences and the home lesson chip link into his Notion notes (`data/notionlinks.js`, 6.6 KB, from `tools/content/notion-links.txt`, written by his consulting session). 23 Book 3 grammar points linked; Lesson 4 has no page yet and falls back to the Book 3 index. Shown only where links are on.
+- **One look:** four type sizes (`--fs1`–`--fs4`), spacing in steps of 4px, one corner (`--r`, half for small marks), no letter-spaced capitals, applied to the whole stylesheet and every inline style by one script. Settings in five headed groups.
+- **Brain** opens on three bars (Book 3, Core 1000, his TOCFL level); the **time-lapse** plays the deck from its first record to today on a grid, scrubs, names each 聽寫 and test as it passes, charts met / can read / can write (read and write recorded from 12 December, `S.hist.c`, the only new saved data) with "met, a month before", and saves the frame as a picture; the **mastered shelf** goes by lesson with the day a write last proved each word, or "claimed".
+- **Sound families** on every answer side (the sound part and its siblings, met ones lit), as a sheet, with a "which reading?" drill.
+- **Keys:** the key line shows until a key is used on the device; the sheet quizzes take 1–4 and Enter.
+- **Speed, measured:** Today in ~50 ms on the Mac and ~125 ms with the phone's CPU slowed four times, from the service worker, on a copy of his deck (v74 the same). Not changed.
+- **Not done** (decisions.md, roadmap.md "Left from prompt 07"): one reading view for Stories and Listening; one frame for every drill; lazy loading of the big data files; a daily spot-check of claimed ★ words (the shelf marks them instead).
 
-**Tested:** `node tools/check.mjs` OK (new checks of `CLASSWORDS` ids and `NOTIONLINKS` addresses); the new harness scenario `class-words` (20 steps × phone, tablet, upright, nothing threw, no page errors); the full harness against the v73 golden (every state differs: the migration's setting; pages grew by the Part of speech row; no page errors but the two deliberate cut-in-half scenarios; listening identical; core-1000 identical but for chip counts, the new chip); on a copy of his deck (`term-real`): My words and every card unchanged, Today 29 before and after, the class list not loaded at start-up. The checker: FAIL on pass 1 (`sw.js` stale: the class files changed after the stamp); FAIL on pass 2 (Today's course chip pushed to the middle on the iPad by the new link; two Notion links on a Book 3 Grammar header; "Learn all" took the whole group while the search showed one; the N and Ph sheets scrolled sideways at 390; "learning" and "met" mixed; "In My words" twice in an entry; faint ▸). All fixed; a new harness step measures the sheets (0 px sideways at every size). PASS on pass 3.
-**Smaller, left:** with a search typed in From class, the lessons are held open and a tap on a lesson row does nothing; in the part-of-speech sheets at 390 the meaning column shows 8–10 characters beside the label chip; the meter's legend says "seen in class", its count line "seen in class only"; when two lessons share the newest class day, the intake takes the earlier lesson's words first (the data's order). Letter-spaced capitals (design.md rule 4) are in 18 styles from before and two new ones: v75's design pass settles it.
-**Not tested:** Safari and his devices, real touch; the Notion links open his pages (the addresses were checked for form only).
-**For him:** `~/Desktop/zika-class-words-to-check.txt`: six lines whose "course lesson" disagrees with the course (影響, 麻煩, 習慣, 新生／舊生, 建議, 換; the app follows the course, the files are as written); seven lines left as `# ?` (科系, 不管, 除了…以外, 有位子可以旁聽嗎？, 那個小時不算, 語法練習, 貨物售出，概不退換); the labels not yet checked by a person (class words 599, Core 1000 gap words 488, 74 course words the book gives no label); four Notion headings that match no grammar point.
+**Pictures for him:** `~/Desktop/zika-v75-pictures/before` (v74) and `after` (v75): every tab at phone, iPad on its side and upright, by day and by night, on a copy of his deck (57 each).
+**Tested:** `node tools/check.mjs` OK; the new harness scenario `one-look` (three sizes); the full harness against the v74 golden: every scenario's results identical, the only difference in the 1056 saved states is `S.hist.c`, no throws, page errors only in the two deliberate cut-in-half scenarios. The checker: FAIL on pass 1 (the family sheet showed no readings on the phone, the TOCFL list's phone rule hiding them; the grid not redrawn when the window turns; the choices jumping when an answer shows; read/write points possible before the first record after six months). All fixed, and a crash-course ★ counts as proven on the shelf. FAIL on pass 2 (the quiz sheets replayed their entry on every answer; three long reading lines still shifted the choices at 390; a key stopped by a drill's own handler never reached the key line; a plural). Fixed: the sheet quizzes turn over in place (`shCard`), the placeholder is the answer's own line, the key line listens on the window; a harness step answers all 229 family items at three sizes and measures no movement. PASS on pass 3.
+**Smaller, left (from before v75, the checker's notes):** 們's gloss cut off in `data/components.js`; the Recognition drill's question character small (15px); the TOCFL list's "can write" tag picks up a teal fill; the Easy interval wraps on the phone; My words' empty screen has two filled buttons, and the Library a filled Triage on every lesson.
+**Not tested:** Safari and his devices, real touch; "Save as picture" on iOS (the share sheet); the film over a long history (his deck holds 30 records since August).
+
+**From v74, for him:** `~/Desktop/zika-class-words-to-check.txt` (six lines whose course lesson disagrees with the course, seven `# ?` lines, the labels Claude gave, four Notion headings matching no point). v74 itself is described in the feature map ("From class", "Part of speech", "Notion ↗") and decisions.md, 11–12 December.
 
 ## The harness
 
-Recorded again from v74 after its commit (`node tools/snap.mjs record`).
+Recorded again from v75 after its commit (`node tools/snap.mjs record`).
 
 ## Next
 
-1. **Prompt 07 (v75)**: the design time-lapse and Brain.
-2. Then 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
-3. From him: how v69 to v74 feel; the final exam's date (Settings → Term schedule); the marked lists.
-4. A private preview page of v72 + v73 on a made-up demo deck was published for him on claude.ai (no voice pack, dictionary list or stroke data in it; it cannot sync).
+1. Prompt 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded**. He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
+2. From him: how v69 to v75 feel, and the v75 pictures; the final exam's date (Settings → Term schedule); the marked lists.
+3. A private preview page of v72 + v73 on a made-up demo deck was published for him on claude.ai (no voice pack, dictionary list or stroke data in it; it cannot sync).
 
 ## Where the parked work stands
 
