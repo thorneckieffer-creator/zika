@@ -79,9 +79,10 @@ function homeComing(T,M,today){
     const name=e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam', L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
     if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
     const ready=tmReady(S.cards,e.ids), go=e.kind==='final'?`rhRun(tmM().lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),'Final exam')`:`rhStartEvent('${e.day}','${e.kind}',${e.l})`;
-    /* a row opens the 聽寫 rehearsal for its set (for a test, its lesson) */
-    return `<button class="ev go" onclick="${go}" title="聽寫 rehearsal for this set">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
-      <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">聽寫 ›</span></button>`;
+    /* a row opens the 聽寫 rehearsal for its set; a lesson test from three days out, the mock test (js/rehearse.js) */
+    const mock=e.kind==='test'&&rhMockOn(e.day,today,e.l);
+    return `<button class="ev go" onclick="${go}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
+      <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
   }).join('');
   return `<div class="card coming"><div class="lab">Coming up</div>${rows}</div>`;
 }
@@ -96,6 +97,7 @@ function homeSet(T,M,today,p){
   else if(!total){line='Nothing to write today';sub=tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?' · '+tom.newTotal+' new':''}`:(next?'Open the next set to start':'Every word in the app is on its way');}
   else{line=`${left} to write${newLeft?' · '+newLeft+' new':''} · ${tmAbout(left,p.fresh.length)}`;sub=done?`${done} of ${total} done`:'';}
   const rolled=p.rolled?`<div class="small muted" style="margin-top:4px">${p.rolled} more moved to tomorrow: today stops at ${p.cap}. Nothing is lost.</div>`:'';
+  const sw=p.sweep, swLine=sw?`<div class="small muted swline" style="margin-top:4px"><b>Review sweep</b> · ${esc(homeSwName(sw))} · ${tmWhen(sw.from,'1970-01-01')} to ${tmWhen(sw.to,'1970-01-01')}: ${sw.done} of ${sw.n} written since it began${sw.extra?` · ${sw.extra} of today’s are for it`:''}.${sw.cap?` Today goes to ${sw.cap} instead of ${p.cap} for it.`:''}</div>`:'';
   const open=next?`<span class="link small" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span>`:`<span class="small muted">Every set in the app is open</span>`;
   return `<div class="card hero today">
     <div class="hero-ring">${ringSvg(total?done/total:0,92,8,fin?'full':'')}
@@ -103,11 +105,17 @@ function homeSet(T,M,today,p){
     <div class="hero-body">
       <div class="lab" style="margin-bottom:4px">Today’s set</div>
       <div class="hero-line">${line}</div>
-      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}
+      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}${swLine}
       ${left?`<div style="margin-top:12px"><button class="btn big" onclick="go('rev')">${done?'Keep going':'Start'}</button></div>`:''}
       <div style="margin-top:${left?10:12}px">${open}</div>
       ${fin&&snTodayIds().length?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
     </div></div>`;
+}
+/* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */
+function homeSwName(sw){
+  if(sw.final)return 'every lesson, before the final';
+  const a=bookOf(sw.lo), b=bookOf(sw.hi);
+  return a===b?`Book ${a} Lessons ${lnInBook(sw.lo)}–${lnInBook(sw.hi)}`:`Book ${a} Lesson ${lnInBook(sw.lo)} to Book ${b} Lesson ${lnInBook(sw.hi)}`;
 }
 /* 3. yesterday, when it was left unfinished; or how long it has been */
 function homeYesterday(T,today,p){
@@ -127,16 +135,18 @@ function homeStrip(T,today){
 /* 5. the term: one bar a lesson */
 function homeTerm(T,M,today){
   if(!M.lessons.length)return '';
-  const live=shLesson();
+  const live=shLesson(), sw=tmSweepOn(T,today);
   const bars=M.lessons.map(Lm=>{
-    const b=tmBar(S.cards,Lm), n=lnInBook(Lm.l), name='Book '+bookOf(Lm.l)+' Lesson '+n, pct=x=>b.n?(100*x/b.n).toFixed(1):0;
-    const tip=b.n?`${name}: ${b.far} beyond the first three writes · ${b.early} in them · ${b.miss} last written wrong · ${b.none} not started`:`${name}: not in the app yet`;
+    const b=tmBar(S.cards,Lm,sw), n=lnInBook(Lm.l), name='Book '+bookOf(Lm.l)+' Lesson '+n, pct=x=>b.n?(100*x/b.n).toFixed(1):0, started=b.n-b.none;
+    const tip=(b.n?`${name}: ${b.far} beyond the first three writes · ${b.early} in them · ${b.miss} last written wrong · ${b.none} not started`:`${name}: not in the app yet`)+(b.sw>=0&&started?` · ${b.sw} of ${started} written since the sweep began`:'');
+    /* in a sweep, a tick on the bar: how far up its started words the sweep has reached */
+    const mark=b.sw>=0&&started?`<i class="swm${b.sw>=started?' full':''}" style="bottom:${(100*b.sw/b.n).toFixed(1)}%"></i>`:'';
     return `<button class="tbar${b.n?'':' empty'}${Lm.l===live?' live':''}" title="${tip}" aria-label="${tip}" ${Lm.l<=MAX_LN?`onclick="shOpenLesson(${Lm.l})"`:'disabled'}>
-      <span class="tb"><i class="far" style="height:${pct(b.far)}%"></i><i class="early" style="height:${pct(b.early)}%"></i><i class="miss" style="height:${pct(b.miss)}%"></i></span><span class="tn">${n}</span></button>`;
+      <span class="tb"><i class="far" style="height:${pct(b.far)}%"></i><i class="early" style="height:${pct(b.early)}%"></i><i class="miss" style="height:${pct(b.miss)}%"></i>${mark}</span><span class="tn">${n}</span></button>`;
   }).join('');
   return `<div class="card term"><div class="row spread"><div class="lab" style="margin:0">${esc(T.name||'The term · Book '+bookOf(M.lessons[0].l))}</div><div class="small muted">${T.end?'to '+tmWhen(T.end,today):''}</div></div>
     <div class="tbars" style="grid-template-columns:repeat(${M.lessons.length},1fr)">${bars}</div>
-    <div class="tlegend"><span><i class="far"></i>past the first three writes</span><span><i class="early"></i>first three</span><span><i class="miss"></i>last write missed</span><span><i class="none"></i>not started</span></div></div>`;
+    <div class="tlegend"><span><i class="far"></i>past the first three writes</span><span><i class="early"></i>first three</span><span><i class="miss"></i>last write missed</span><span><i class="none"></i>not started</span>${sw?`<span><i class="swk"></i>written since the sweep began (${tmWhen(sw.from,'1970-01-01')})</span>`:''}</div></div>`;
 }
 /* the fold: tonight's paper, the older books, My words, statistics, the heatmap */
 function homeFold(){

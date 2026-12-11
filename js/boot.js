@@ -15,7 +15,7 @@ function bootLoad(){
   try{if(store.getItem(KEY)===null&&store.getItem('shida_b1_fsrs_v1')===null)bootFresh();}catch(e){}
   /* where sync stood when the app was last open */
   (function(){
-    try{const m=JSON.parse(store.getItem(FB_META_KEY)||'{}');SYNC.at=m.at||0;SYNC.dirty=!!m.dirty;SYNC.remoteDev=m.remoteDev||'';SYNC.had=m.had;}catch(e){}
+    try{const m=JSON.parse(store.getItem(FB_META_KEY)||'{}');SYNC.at=m.at||0;SYNC.dirty=!!m.dirty;SYNC.remoteDev=m.remoteDev||'';SYNC.had=m.had;SYNC.rep=!!m.rep;}catch(e){}
     SYNC.code=(store.getItem(FB_ROOM_KEY)||'').trim();
   })();
 }
@@ -101,6 +101,11 @@ function bootMigrate(){
     if(S.settings.classIntake==null)S.settings.classIntake=5;
     saveLocal();
   }
+  /* v76: Thorne's winter term gets its review sweep over 春假 (3 to 14 February, Lessons 1–10), as a new deck's
+     winter term already has. Not behind a flag but on what the deck holds, so that a deck taken from a device still on
+     an older release gets it too: a term with `sweeps` (an emptied list included) or that is not his teacher's is
+     left alone. No card is touched. */
+  try{if(tmSeedSweeps())saveLocal();}catch(e){}
   try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
   try{if(lvCoreFresh())saveLocal();}catch(e){}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
   /* ---------- who and where: name, book and lesson ---------- */

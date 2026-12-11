@@ -178,7 +178,9 @@ function tmSitDone(el,p){
   const offer=(t,d,js,on)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm${on?'':' ghost'}" onclick="${js}">${on?'Start':'Open'}</button></div>`;
   const evName=ev?(ev.kind==='test'?'Lesson test':ev.kind==='d1'?'聽寫 1':'聽寫 2')+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';
   const offers=[
-    ev?offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`,true):'',
+    ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
+      ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}, then the lesson’s patterns`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`,true)
+      :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`,true)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`,!ev):'',
     old?offer('Older books',`${old} ready · at most ${S.settings.oldCap??15} a day, most-forgotten first`,'revOld()',!ev&&!weak.length):''].join('');
   el.innerHTML=`<div class="card done">

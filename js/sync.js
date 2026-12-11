@@ -1,6 +1,9 @@
 /* Cloud sync (Firebase Realtime Database). Devices that share a sync code share one deck: every save writes the
-   whole state to rooms/<code>/study_state, the newest write wins, and a device with unsent work is asked before it is
-   replaced. localStorage stays the working copy, so the app is the same offline. What other users need: docs/multi-user.md. */
+   whole state to rooms/<code>/study_state, and a device takes the newest copy. When both copies hold work the other
+   lacks (this device has changes it never sent, or the copy that came is behind this one: a device pushed an old deck)
+   they are made one card by card (js/merge.js) and the result is sent back, so no day of writes is lost to a sync. A
+   device that has never synced is still asked which copy to keep. localStorage stays the working copy, so the app is
+   the same offline. What other users need: docs/multi-user.md. */
 
 /* ---- 1. config ---- */
 /* Paste the web-app config from Firebase console → Project settings → Your apps here.
@@ -38,7 +41,11 @@ function fbSaveConfig(txt){
 /* ---- 3. sync state ---- */
 const SYNC={status:'off',code:'',at:0,remoteAt:0,remoteDev:'',dirty:false,timer:null,fb:null,unsub:null,uid:null,
   online:navigator.onLine,lastErr:'',pushing:false,again:false,revert:null,applying:false,first:true,retry:0,log:[],okTimer:null,quietTimer:null};
-function syncMetaSave(){try{store.setItem(FB_META_KEY,JSON.stringify({at:SYNC.at,dirty:SYNC.dirty,remoteDev:SYNC.remoteDev,had:SYNC.had}));}catch(e){}}
+function syncMetaSave(){try{store.setItem(FB_META_KEY,JSON.stringify({at:SYNC.at,dirty:SYNC.dirty,remoteDev:SYNC.remoteDev,had:SYNC.had,rep:SYNC.rep?1:0}));}catch(e){}}
+/* The learner replaced this device's deck on purpose (Import, a snapshot restored, Erase all progress, Undo of a sync):
+   the next push says so, and a device that receives it takes it whole, even when it is behind that device's own copy.
+   Without the mark another device would read a deliberate step back as a roll-back and merge its later work back in. */
+function fbReplaced(){SYNC.rep=true;syncMetaSave();}
 /* SYNC.had remembers whether the deck this device last sent or took had cards in it: true, false (a new learner who has
    none yet, or a deck erased on purpose), or undefined on a device linked before this was kept, which counts as true. */
 function syncSaw(){if(Object.keys(S.cards||{}).length)SYNC.had=true;else if(DECK_EMPTY_OK||SYNC.had===undefined)SYNC.had=false;}
@@ -52,7 +59,7 @@ function fbPayload(at){
   const json=JSON.stringify(S);
   const conf={}; try{const w=(S.conf&&S.conf.words)||{};for(const k in w)conf[k.replace(/[.#$\[\]\/]/g,'_')]=w[k];}catch(e){}
   let due=0,started=0; try{const q=buildQueue();due=q.learn.length+q.rev.length+q.fresh.length;started=Object.values(S.cards).filter(c=>c.st!==undefined).length;}catch(e){}
-  return {v:18,json,device:DEVICE.name,device_id:DEVICE.id,synced_at:at,bytes:json.length,
+  return {v:18,json,device:DEVICE.name,device_id:DEVICE.id,synced_at:at,bytes:json.length,replace:SYNC.rep?1:0,
     conf,hard_list:(S.hard||[]).slice(),summary:{cards:Object.keys(S.cards).length,started,due,streak:streakCount()}};
 }
 
@@ -114,25 +121,21 @@ function fbInitial(r){
   if(ours){ if(SYNC.dirty)fbPush(); else {SYNC.remoteAt=r.synced_at;SYNC.remoteDev=r.device;syncUI('ok');} return; }
   /* another device wrote since we last synced */
   if(localEmpty()||(!SYNC.dirty&&SYNC.at>0)){ fbAdopt(r,'quiet'); return; }
-  /* both sides hold something: this device has unsynced work, or it has never synced */
-  fbConflict(r,SYNC.at?'unsynced':'first');
+  /* both sides hold something: this device has unsynced work (the two are merged), or it has never synced (asked) */
+  if(SYNC.at)fbAdopt(r,'merge'); else fbConflict(r);
 }
 function fbOnRemote(r){
   if(!r||!r.json)return;
   if(r.device_id===DEVICE.id){SYNC.remoteAt=r.synced_at;SYNC.remoteDev=r.device;if(!SYNC.dirty)syncUI('ok');return;}
-  if(SYNC.dirty){
-    /* real-time clash: the other device saved while this one has unsent changes — this device's push wins (last write), offer the other side */
-    SYNC.clash={r,at:Date.now()}; SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0);
-    fbLogLocal('clash',r.device+' @ '+fmtT(r.synced_at));
-    toast(`${esc(r.device)} also saved at ${fmtT(r.synced_at)} — ${esc(DEVICE.name)} wins`,{action:'Use '+r.device+"'s",onAction:()=>fbAdopt(r,'manual'),ms:7000});
-    fbSchedulePush();
-    return;
-  }
-  fbAdopt(r,'live');
+  /* the other device saved while this one has unsent changes: the two are merged and the result sent */
+  fbAdopt(r,SYNC.dirty?'merge':'live');
 }
 function fbAdopt(r,how){
   let p=null; try{p=JSON.parse(r.json);}catch(e){}
   if(!p||!p.cards){SYNC.lastErr='Cloud state unreadable';syncUI('error');try{shLook();}catch(e){}return;}
+  /* merged instead of taken: a clash with unsent work here, or a copy behind this one (a later review here of a card
+     both hold). Taking the cloud's copy by hand (Settings, the first-sync question) always takes it whole. */
+  if(how!=='manual'&&!r.replace&&!localEmpty()&&(how==='merge'||mgRolledBack(S,p))){fbMerge(r,p,how==='merge'?'clash':'behind');return;}
   const before=JSON.stringify(S), keep={}, prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   const own=strictLocalGet();
@@ -153,19 +156,35 @@ function fbAdopt(r,how){
   else toast(`↓ synced from ${esc(r.device)}`,{ms:2500});
   try{shLook();}catch(e){}   /* the adopted deck may carry another palette, accent or character face */
 }
+/* Both copies made one (js/merge.js): this device's deck is the base, so its settings and schedule stay; the other
+   copy's later reviews, days, marks and words come in. The result is stored and sent like any change, and the deck as
+   it was just before is kept for one Undo. */
+function fbMerge(r,p,why){
+  const before=JSON.stringify(S), m=mgDecks(S,p), says=mgSays(m.report);
+  SYNC.revert={json:before,dev:r.device,at:r.synced_at};
+  S=m.deck; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]};
+  SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0); SYNC.remoteDev=r.device; SYNC.clash=null;
+  fbLogLocal('merge',r.device+' @ '+fmtT(r.synced_at)+(says?' · '+says:'')+(why==='behind'?' · theirs was behind':''));
+  save();            /* stored, marked unsent and pushed: the room gets the merged deck */
+  rerenderAfterSync();
+  const msg=why==='behind'
+    ?`${esc(r.device)} sent an older copy · this ${esc(DEVICE.name)}’s later work is kept${says?' · '+says+' came in':''}`
+    :`Merged with ${esc(r.device)}’s changes${says?' · '+says+' came in':''}`;
+  toast(msg,{action:'Undo',onAction:fbRevert,ms:7000});
+}
 function fbRevert(){
   const rv=SYNC.revert; if(!rv)return;
   let p=null; try{p=JSON.parse(rv.json);}catch(e){return;}
   const keep={}, own=strictLocalGet(); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
-  S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); SYNC.revert=null;
+  S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); SYNC.revert=null; fbReplaced();
   save(); rerenderAfterSync(); toast('Reverted — this device\'s version is now the cloud version');
 }
-function fbConflict(r,why){
+/* a device joining a room for the first time with a deck of its own: which of the two decks both use is the learner's
+   choice (merging two unrelated decks could join two learners' progress) */
+function fbConflict(r){
   const host=document.getElementById('syncModal'); if(!host)return;
   const mine=DEVICE.name, theirs=r.device||'the other device';
-  const msg=why==='first'
-    ?`The cloud already holds <b>${esc(theirs)}</b>'s progress (saved ${fmtT(r.synced_at)}), and this <b>${esc(mine)}</b> has its own. Which one should both devices use from now on?`
-    :`<b>${esc(theirs)}</b> synced a newer version at ${fmtT(r.synced_at)}, but this <b>${esc(mine)}</b> has changes it never sent (last synced ${fmtT(SYNC.at)}).`;
+  const msg=`The cloud already holds <b>${esc(theirs)}</b>'s progress (saved ${fmtT(r.synced_at)}), and this <b>${esc(mine)}</b> has its own. Which one should both devices use from now on?`;
   SYNC.blocked=true;
   host.innerHTML=`<div class="modal-card">
     <div class="lab">Sync conflict</div>
@@ -201,7 +220,7 @@ async function fbPush(){
   const f=SYNC.fb, p=fbPayload(at), gen0=SYNC.gen||0;
   try{
     await f.set(f.ref(f.db,fbPath()),p);
-    SYNC.at=at; SYNC.remoteAt=at; SYNC.remoteDev=DEVICE.name; SYNC.dirty=(SYNC.gen||0)!==gen0; SYNC.retry=0; syncSaw(); syncMetaSave(); if(SYNC.dirty)SYNC.again=true;
+    SYNC.at=at; SYNC.remoteAt=at; SYNC.remoteDev=DEVICE.name; SYNC.dirty=(SYNC.gen||0)!==gen0; SYNC.retry=0; if(p.replace)SYNC.rep=false; syncSaw(); syncMetaSave(); if(SYNC.dirty)SYNC.again=true;
     fbLogLocal('push',Math.round(p.bytes/1024)+' KB');
     try{f.push(f.ref(f.db,'rooms/'+SYNC.code+'/sync_log'),{device:DEVICE.name,device_id:DEVICE.id,at,bytes:p.bytes,due:p.summary.due});}catch(e){}
     fbPruneLog();
@@ -210,7 +229,7 @@ async function fbPush(){
     SYNC.lastErr=String(e&&e.message||e); fbLogLocal('error',SYNC.lastErr);
     if(/PERMISSION_DENIED|permission/i.test(SYNC.lastErr)){
       /* the rules rejected an older write — someone else is ahead; pull and ask */
-      try{const snap=await f.get(f.ref(f.db,fbPath()));const r=snap.val();if(r&&r.json&&r.device_id!==DEVICE.id){fbConflict(r,'unsynced');}else syncUI('error');}catch(e2){syncUI('error');}
+      try{const snap=await f.get(f.ref(f.db,fbPath()));const r=snap.val();if(r&&r.json&&r.device_id!==DEVICE.id){fbAdopt(r,'merge');}else syncUI('error');}catch(e2){syncUI('error');}
     } else {
       syncUI(SYNC.online?'error':'offline');
       SYNC.retry=Math.min(30000,Math.max(1000,SYNC.retry*2||1000));

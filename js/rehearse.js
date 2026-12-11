@@ -6,9 +6,14 @@
    puts it on the hard list, a hit changes nothing.
 
    It is a full-screen drill (DRILL_SCREENS.reh), started from the Drill tab, from Today's "Coming up" rows, from a
-   lesson in the Library and from the end of the day's set. Nothing about a run is stored. */
+   lesson in the Library and from the end of the day's set. Nothing about a run is stored.
 
-const RH={ids:[],i:0,phase:'pick',seen:{},marks:{},title:'',scope:null,k:0,back:'',saved:null};
+   The mock test (v76) is a run of the same shape for a lesson whose test is three days away or less: its 25 weakest
+   words (lowest rung, most misses, longest since written right), each shown by its pinyin and English and written
+   cold, with no voice; marked the same way; then a list of what was missed and the lesson's Which pattern? sentences. */
+
+const RH={ids:[],i:0,phase:'pick',seen:{},marks:{},title:'',scope:null,k:0,back:'',saved:null,mock:null};
+const RH_MOCK=25, RH_MOCK_DAYS=3;
 
 /* the words a run can take from the Drill tab's scope: a term lesson's set, the whole lesson, or the drill's list */
 function rhPool(k){
@@ -26,16 +31,33 @@ function rhOpen(){
   go('drill');
 }
 /* a run over given words, straight to the first one */
-function rhRun(ids,title,back){
+function rhRun(ids,title,back,mock){
   ids=ids.filter(id=>tmW(id)); if(!ids.length){toast('No words to rehearse');return;}
-  RH.ids=shuf(ids); RH.i=0; RH.phase='play'; RH.seen={}; RH.marks={}; RH.title=title||'聽寫 rehearsal'; RH.back=back||view; RH.saved=null; RH.played='';
+  RH.ids=shuf(ids); RH.i=0; RH.phase='play'; RH.seen={}; RH.marks={}; RH.title=title||'聽寫 rehearsal'; RH.back=back||view; RH.saved=null; RH.played=''; RH.mock=mock||null;
   drillMode='reh'; dq=null; go('drill');
 }
 /* one dated thing on Today: its set, or the whole lesson for a test */
 function rhStartEvent(day,kind,l){
   const Lm=tmM().lessons.find(x=>x.l===l); if(!Lm)return;
+  if(kind==='test'&&rhMockOn(day,tmToday(),l)){rhMock(l);return;}
   const k=kind==='d1'?1:kind==='d2'?2:0, ids=k?Lm.sets[k-1].ids:Lm.sets[0].ids.concat(Lm.sets[1].ids);
   rhRun(ids,(k?'聽寫 '+k:'Lesson test')+' · Book '+bookOf(l)+' Lesson '+lnInBook(l),view);
+}
+/* a lesson test is close enough for the mock test */
+function rhMockDue(day,today){const n=tmNum(day)-tmNum(today);return n>=0&&n<=RH_MOCK_DAYS;}
+/* …and the lesson has words written already: until then its test line opens the whole lesson's rehearsal, as before */
+function rhMockOn(day,today,l){return rhMockDue(day,today)&&rhMockIds(l).length>0;}
+/* the lesson's weakest words: the lowest rung, then the most misses, then the longest since a write marked right */
+function rhMockIds(l){
+  const Lm=tmM().lessons.find(x=>x.l===l); if(!Lm)return [];
+  const since=t=>t.g===3&&t.l?t.l:'';
+  return Lm.sets[0].ids.concat(Lm.sets[1].ids).map(id=>({id,t:tmWordSt(id),c:tmDeckOf(id)[id+':prod']||{}})).filter(x=>x.t&&x.t.r>0)
+    .sort((a,b)=>a.t.r-b.t.r||(b.c.lapses||0)-(a.c.lapses||0)||(since(a.t)<since(b.t)?-1:since(a.t)>since(b.t)?1:0)||(a.id<b.id?-1:1))
+    .slice(0,RH_MOCK).map(x=>x.id);
+}
+function rhMock(l){
+  const ids=rhMockIds(l); if(!ids.length){toast('None of this lesson’s words has been written yet');return;}
+  rhRun(ids,'Mock test · Book '+bookOf(l)+' Lesson '+lnInBook(l),view,{l});
 }
 function rhLesson(l,k){
   const Lm=tmM().lessons.find(x=>x.l===l), ids=Lm?(k?Lm.sets[k-1].ids:Lm.sets[0].ids.concat(Lm.sets[1].ids)):(LESSON_WORDS[l]||[]).filter(w=>S.settings.includeNames||!isName(w)).map(w=>w.id);
@@ -45,7 +67,7 @@ function rhGo(){
   const ids=rhPool(RH.k), name=drillScope==='lesson'?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+(RH.k?' · '+tmSetName(RH.k):''):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?lvCatName():'the whole deck';
   rhRun(drillScope==='lesson'?ids:shuf(ids).slice(0,40),'聽寫 rehearsal · '+name,'drill');
 }
-function rhSay(){const id=RH.ids[RH.i];if(id)speakWord(id);}
+function rhSay(){const id=RH.ids[RH.i];if(id&&!RH.mock)speakWord(id);}
 function rhShow(){const id=RH.ids[RH.i];if(!id)return;RH.seen[id]=Math.min(2,(RH.seen[id]||0)+1);rhRender();}
 function rhStep(d){
   const n=RH.i+d; if(n<0)return;
@@ -84,6 +106,20 @@ function rhRender(){
       <button class="btn big" ${n?'':'disabled'} onclick="rhGo()">Start · ${n} word${n===1?'':'s'}</button></div>`;
     return;
   }
+  if(RH.phase==='play'&&RH.mock){
+    const id=RH.ids[RH.i], w=tmW(id);
+    el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*RH.i/RH.ids.length)}%"></i></div>
+    <div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span>${RH.i+1} / ${RH.ids.length} · <span class="link" onclick="rhExit()">exit</span></span></div>
+    <div class="stage rh-stage">
+      <div class="rh-num">${RH.i+1}</div>
+      <div class="pyline wfront">${tonePinyin(esc(w.p))}</div>
+      <div class="meaning">${esc(w.m)}</div>
+      <div class="small muted">Write it on paper, from memory.</div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:16px">${RH.i?`<button class="btn ghost" onclick="rhStep(-1)">←</button>`:''}<button class="btn big" style="flex:1" onclick="rhStep(1)">${RH.i+1<RH.ids.length?'Next':'Done · mark them'}</button></div>
+    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>→</kbd> next · <kbd>←</kbd> back</div>`;
+    return;
+  }
   if(RH.phase==='play'){
     const id=RH.ids[RH.i], w=tmW(id), seen=RH.seen[id]||0, twin=seen?tmHomophone(w):'';
     el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*RH.i/RH.ids.length)}%"></i></div>
@@ -110,17 +146,30 @@ function rhRender(){
     return;
   }
   const s=RH.saved||{c:{1:0,2:0,3:0},n:0,before:0,after:0};
+  if(RH.mock){el.innerHTML=rhMockDone(s);return;}
   el.innerHTML=`<div class="card done"><div class="zhd zh">${s.c[1]?'加油':'太好了'}</div>
     <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${s.n} written</div>
     <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
     <div class="small muted" style="margin-top:12px">${s.before!==s.after?`Today’s set: ${s.before} left before, ${s.after} now.`:`Today’s set: ${s.after} left.`} A miss comes back at the end of today’s set, as it would there.</div>
     <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="rhExit()">Done</button><button class="btn ghost" onclick="rhRun(RH.ids,RH.title,RH.back)">Again</button></div></div>`;
 }
+/* the mock test's result: the score, what was missed and what was shaky, and the lesson's patterns to go on with */
+function rhMockDone(s){
+  const l=RH.mock.l, miss=RH.ids.filter(id=>RH.marks[id]===1), shaky=RH.ids.filter(id=>RH.marks[id]===2), pats=wpLessonCount(l);
+  const list=(ids,cap)=>ids.length?`<div class="lab" style="margin-top:12px">${cap} · ${ids.length}</div><div class="rh-list">${ids.map(id=>{const w=tmW(id);return `<div class="rh-row"><div class="rh-w"><span class="zh">${w.mine?esc(w.t):dcZh(w.t)}</span><span class="pyline">${tonePinyin(esc(w.p))}</span><span class="small muted">${esc(w.m)}</span></div></div>`;}).join('')}</div>`:'';
+  return `<div class="card"><div class="lab">${esc(RH.title)}</div>
+    <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
+    ${!miss.length&&!shaky.length?`<div class="small muted" style="margin-top:12px">${s.n?'Nothing missed.':'Nothing was marked.'}</div>`:''}
+    ${list(miss,'Missed')}${list(shaky,'Shaky')}
+    <div class="small muted" style="margin-top:12px">Each mark was that word’s write for today: a miss is back at the end of today’s set and on the first rungs, as always.</div>
+    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">${pats?`<button class="btn" onclick="RH.mock=null;wpLesson(${l})">Which pattern? · ${pats} sentence${pats===1?'':'s'}</button><button class="btn ghost" onclick="rhExit()">Done</button>`:`<button class="btn" onclick="rhExit()">Done</button>`}</div></div>`;
+}
 /* keys while a run is playing: space hears it again, p shows the pinyin then the meaning, the arrows move */
 function rhKey(e){
   if(view!=='drill'||drillMode!=='reh'||dq||RH.phase!=='play'||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
   if(document.querySelector('.tabs.more'))return;
+  if(RH.mock&&(e.code==='Space'||e.key==='p'||e.key==='m')){e.preventDefault();e.stopImmediatePropagation();return;}   /* nothing to hear or show in a mock test, and the keys go nowhere else */
   if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();rhSay();}
   else if(e.key==='p'||e.key==='m'){e.preventDefault();e.stopImmediatePropagation();rhShow();}
   else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();rhStep(1);}

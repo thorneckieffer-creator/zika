@@ -180,12 +180,40 @@ What the cap does to his deck (the copy of 11 December, `node tools/term_sim.mjs
 
 89 days · before: 1487 cards, most in a day 500 · v70: 739 served, never more than 15 a day, 8 still waiting on 2027-03-09. The overdue pile is gone by 30 December. The February wall (9 to 20 February, up to 81 a day in the week before the final) becomes 15 a day; about 150 cards wait at its peak, and they are cleared by 10 March without any day over the cap.
 
+### The mock test (v76)
+
+From three days before a lesson's test, its line on Today says **Mock test ›** instead of 聽寫, and Review's first offer after the set says so too. It is a run of the rehearsal's shape (`rhMock` in `js/rehearse.js`): the lesson's 25 weakest started words (lowest rung, then most misses, then longest since a write marked right), in a random order, each shown by its pinyin and English only, with no voice, written cold on paper. The marks are writes, as in the rehearsal, so a miss drops on the ladder as always. The result lists what was missed and what was shaky, and offers the lesson's **Which pattern?** sentences (every pair's sentences from that lesson, up to twelve; `wpLesson` in `js/grammar.js`).
+
+### The review sweep (v76)
+
+A sweep is a window of days in which every term word of its lessons that has been started by then is written at least once; a word with three or more misses in its history (`lapses`) twice, at least five days apart. The schedule keeps them in `S.term.sweeps`, `[{from, to, lo, hi}]` (lo and hi are lessons as `S.term.lessons` numbers them). Seeded once on his deck (`tmSeedSweeps`, run at start-up on what the deck holds, not behind a flag, so a deck taken from an older device gets it too): **Wednesday 3 February to Sunday 14 February 2027, Book 3 Lessons 1–10**, 春假 and the days around it. Settings → Term schedule → Review sweep shows its two days; emptying both leaves an empty list, which is never seeded again.
+
+With a **final exam** date a second sweep is made, never stored: the 14 days that end two days before the exam, over every lesson. After the final no term word is scheduled. With no final there is no second sweep.
+
+How it works in `tmPlan`: on a sweep day each started word of its lessons owes it 0 (written since it began, and not hard or already twice five days apart), 1 (its write) or 2 (a hard word's second write, five days after its first in the sweep, which the card's `t.s` keeps). The words owing a write are shared evenly over the window: on day j of n, enough to bring the words written since it began to ⌈N·(j+1)/n⌉, less what today's set already writes for it (a write that was due anyway counts). They are taken hard words first, then lesson by lesson from the first, and come **on top of** the normal set, which is worked out as before; if that takes the day over the ceiling, the ceiling rises for it (`plan.sweep.cap`) and Today says so with the number. A miss in a sweep goes back to the first rungs as always. Today's hero adds a line ("Review sweep · Book 3 Lessons 1–10 · Wed 3 Feb to Sun 14 Feb: 62 of 245 written since it began"), and each bar of the sweep's lessons carries a tick at how far up its started words the sweep has reached, with a key under the bars.
+
+What the run of the real term gives (harness scenario `term-sweep`, the harness's deck, every day's set done): 245 started words of Lessons 1–4 (the only Book 3 lessons in the app), all written in the window, three hard words each written on the 3rd and the 8th; the normal set alone covers the even share there, about 20 writes a day, so the sweep adds nothing on most days. With the ceiling set to 5 on a sweep day it rises to 21 for it.
+
 ### The records
 
 - `S.log` keeps counting every graded card by calendar day, as the heatmap and his nightly Notion job read it. A word counts as new on the day it is learned and first written from memory (or written cold); a word he had marked ✓ or ★ by hand counts as a review when it is first written.
 - `S.term.days` holds one line per term day: due, done, new, missed, rolled, finished.
 - The confidence snapshot (`S.conf`) keeps its 1 to 4 scale and its keys. For a term word: hard list → 1; rungs 1 to 3 → 2; rungs 4 and 5 → 3; rung 6 and up → 4.
-- The backup file keeps its name. The room sync is not changed.
+- The backup file keeps its name.
+- **For the nightly Notion job** (v76): `S.term.nj`, written with every day's record (`tmRecord` → `tmDigest`), so the backup file always carries it:
+
+  ```
+  nj = { v: 1, at: 'YYYY-MM-DD',                    the day it was written
+         days: [ 14 entries, oldest first, the last one `at` itself:
+                 { day, due, done, new, miss, rolled, fin }   that day's record (fin 1 = the set was finished)
+                 { day, none: 1 }                            no record that day ],
+         next: [ up to 3, soonest first, from `at` on: 聽寫 1, 聽寫 2, lesson tests and the final (no workbooks)
+                 { day, kind: 'd1'|'d2'|'test'|'final', what: '聽寫 1 · Book 3 Lesson 5', book: 3, lesson: 5,
+                   words: N, ready: N } ] }               ready = last write right and written on two days or more
+  ```
+
+  A day with nothing written has no record and the block is not rewritten that day: the job reads `at` to know how old it is. `words: 0` means the lesson's words are not in the app yet.
+- Since v76 the room sync merges instead of replacing whenever both copies hold work (below, and [architecture.md](architecture.md#sync)): a day of writes is no longer lost to a sync.
 
 ## The move to the ladder
 

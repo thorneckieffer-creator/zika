@@ -65,6 +65,8 @@ From [term-system.md](term-system.md). Since v70.
 
 35. One look (v75): interface text uses the four sizes `--fs1`–`--fs4`, spacing steps of 4px, corners `--r` or `--rs` (pills and circles aside); no letter-spaced capitals; a new inline style that sets a size, a gap or a radius is a fail. Settings show the five group headings. The key line under a card goes away once a key is used and stays away after a reload.
 36. The Brain opens on its three bars; the time-lapse never draws a day before the first record or a line where nothing was recorded (read and write from 12 December 2026 on).
+37. A sync never loses a write (v76): with unsent work on both sides, or a copy behind this device's, the result holds every card's later review, every day's larger count and both sides' new words, and goes to the room; Undo gives back the deck as it was; a device joining a room for the first time with its own deck is still asked. The harness scenario `sync-merge` and `node tools/merge_deck.mjs selftest` both pass.
+38. The review sweep (v76): in its window every started word of its lessons is written (hard words twice, five days apart), only its own extra words take the day over the ceiling and Today says so; nothing of it shows outside the window; the mock test shows no characters and no voice before marking. `term-sweep` passes.
 
 ## Standing notes from Thorne
 

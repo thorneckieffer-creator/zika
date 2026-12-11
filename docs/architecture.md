@@ -144,7 +144,13 @@ FSRS-5 with the default weights, for every word outside the term schedule, the g
 
 ## Sync
 
-Whole-state, last-write-wins. `save()` → debounce 700 ms → `set(rooms/<code>/study_state, {json, synced_at, device, …})`. The database rejects a write whose `synced_at` is not newer. A device with no study history adopts silently; otherwise a conflict modal blocks pushes until the user picks. `rooms/<code>/sync_log` keeps the last 50 pushes.
+Whole-state. `save()` → debounce 700 ms → `set(rooms/<code>/study_state, {json, synced_at, device, …})`. The database rejects a write whose `synced_at` is not newer. `rooms/<code>/sync_log` keeps the last 50 pushes. What a device does with a copy that came from another device (`js/sync.js`):
+
+- **It takes it whole** when this device has nothing to lose: its deck is empty, or it has no unsent work and the copy is not behind it.
+- **It merges, card by card** (v76, `fbMerge` with `mgDecks` from `js/merge.js`), when both hold work the other lacks: this device has unsent changes (on opening, or when the other device saves while these are waiting, or when the database refuses this device's write because another is ahead), or the copy is behind this one (`mgRolledBack`: this device holds a later review of a card both have, which is what a device pushing an old deck looks like). This device's deck is the base, so its settings and schedule stay; the other's later reviews, days, term days, marks, tallies, hard-list entries, time-lapse days and My words come in. The merged deck is stored and sent, and the one before it is kept for one **Undo** (`SYNC.revert`).
+- **It asks** only when a device with a deck of its own joins a room for the first time (merging two unrelated decks could join two learners), and when the learner takes the cloud's copy by hand (Settings → Pull), which is always taken whole.
+
+A deck replaced on purpose (Import, a snapshot restored, Erase all progress, Undo of a sync) marks its next push `replace: 1` (`fbReplaced`, kept in the sync meta until it has gone): a device that receives it takes it whole, even though it is behind its own copy; otherwise the step back would be merged away. The empty-deck refusal (`deckStore`, `fbPush`) and the revert are unchanged. What a merge cannot know: something deleted on the other side (a word taken out of My words) comes back. The same merge runs on files in `tools/merge_deck.mjs`.
 
 ## Audio playback
 

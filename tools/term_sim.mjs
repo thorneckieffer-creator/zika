@@ -221,5 +221,29 @@ function selftest() {
   /* what is coming, and readiness */
   { const X = mk([[4, 4]], [[1, 2, 3, 4]]); const ev = tm.tmEvents(X.T, X.M, D).map(e => e.kind).join(','); ok(ev === 'd1,d2,wb,test', 'the events of a lesson are ' + ev);
     for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"'); }
+  /* the review sweep (v76): every started word of its lessons written in the window, a hard word twice five days
+     apart, spread over the days, the ceiling raised only for it; the final's sweep, and nothing after the final */
+  { const X = mk([[10, 10], [10, 10], [10, 10]], [[0, 1, 2, 3], [7, 8, 9, 10], [14, 15, 16, 17]]);
+    for (let i = -3; i <= 20; i++) doDay(X, add(i));
+    X.cards['w1_0:prod'].lapses = 3; X.cards['w2_5:prod'].lapses = 4;
+    const from = add(30), to = add(41); X.T.sweeps = [{ from, to, lo: 1, hi: 2 }];
+    ok(tm.tmSweepOn(X.T, add(29)) === null && tm.tmSweepOn(X.T, from).lo === 1 && tm.tmSweepOn(X.T, to).hi === 2, 'the sweep does not hold exactly its days');
+    { const Y = JSON.parse(JSON.stringify(X)); Y.M = X.M; Y.T.cap = 3; const p = tm.tmPlan(Y.T, Y.M, Y.cards, [], from);
+      ok(p.sweep && p.sweep.cap > 3 && p.total === p.sweep.cap && p.due.filter(x => x.sw).length >= Math.ceil(40 / 12), 'a sweep day over the ceiling did not raise it for the sweep: ' + JSON.stringify(p.sweep)); }
+    const on = {}, extra = [], outside = [];
+    for (let n = tm.tmNum(from); n <= tm.tmNum(to); n++) { const day = tm.tmStr(n), p = doDay(X, day); extra.push(p.sweep.extra); p.due.filter(x => x.sw && x.l > 2).forEach(x => outside.push(x.id)); p.due.concat(p.fresh, p.pend).forEach(x => { (on[x.id] = on[x.id] || []).push(day); }); }
+    const ids12 = X.M.lessons.slice(0, 2).flatMap(L => L.sets.flatMap(s => s.ids)), ids3 = X.M.lessons[2].sets.flatMap(s => s.ids);
+    ok(ids12.every(id => (on[id] || []).length >= 1), 'a word of the sweep\'s lessons was not written in the window: ' + ids12.filter(id => !on[id]).join(' '));
+    const apart = id => { const d = on[id] || []; return d.length >= 2 && tm.tmNum(d[d.length - 1]) - tm.tmNum(d[0]) >= 5; };
+    ok(apart('w1_0') && apart('w2_5'), 'a word missed three times was not written twice, five days apart: ' + JSON.stringify([on.w1_0, on.w2_5]));
+    ok(Math.max(...extra) <= Math.ceil(40 / 12) + 2, 'the sweep\'s words bunch up: ' + extra.join(','));
+    ok(!outside.length, 'the sweep asked for words of a lesson outside it: ' + outside.join(' '));
+    ok(tm.tmBar(X.cards, X.M.lessons[0], tm.tmSweepOn(X.T, to)).sw === 20 && tm.tmBar(X.cards, X.M.lessons[2], tm.tmSweepOn(X.T, to)).sw === -1, 'the bars do not count the words written since the sweep began');
+    X.T.final = add(60); const fs = tm.tmSweeps(X.T).find(s => s.final);
+    ok(fs && fs.from === add(45) && fs.to === add(58) && fs.lo === 1 && fs.hi === 3, 'the final exam does not bring the 14-day sweep that ends two days before it: ' + JSON.stringify(fs));
+    for (let i = 42; i <= 60; i++) doDay(X, add(i));
+    ok(X.M.lessons.flatMap(L => L.sets.flatMap(s => s.ids)).every(id => X.cards[id + ':prod'].t.l >= add(45)), 'a word was not written in the final\'s sweep');
+    ok(tm.tmPlan(X.T, X.M, X.cards, [], add(61)).total === 0 && tm.tmPlan(X.T, X.M, X.cards, [], add(70)).total === 0, 'a term word is scheduled after the final');
+    X.T.final = ''; ok(tm.tmSweeps(X.T).length === 1, 'with no final there is a second sweep'); }
   return bad;
 }

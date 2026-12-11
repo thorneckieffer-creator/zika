@@ -148,7 +148,7 @@ function importData(inp){
     const keep={}; LOCAL_SETTINGS.concat(STRICT_LOCAL).forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
     p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
     delete p._app; delete p._savedAt;
-    S=p; DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null;
+    S=p; DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null; fbReplaced();
     save(); alert('Imported ✓'); renderSet(); badge();
   };
   r.readAsText(f);
@@ -230,7 +230,7 @@ function ipadPanel(){
 }
 /* ---- the term schedule: a plain table of dates ---- */
 function termPanel(){
-  const T=tmGet(), M=tmM(), today=tmToday();
+  const T=tmGet(), M=tmM(), today=tmToday(), sw0=(T.sweeps||[])[0];
   /* a date is taken when the field is left (or Enter), never while it is being typed: Chrome reports a "change" after every
      key that happens to leave a whole date in the field */
   const date=(v,js,label)=>`<input type="date" class="tsd" aria-label="${label}" value="${tmIsDay(v)?v:''}" min="2000-01-01" max="2099-12-31" onblur="${js}" onkeydown="if(event.key==='Enter')this.blur()">`;
@@ -251,7 +251,8 @@ function termPanel(){
     <div class="small muted" style="margin-bottom:4px">The dates your teacher gave. Each lesson has two word sets, each with its own 聽寫. A set opens by itself so many days before its 聽寫; the day before a 聽寫 or a test its words are written once more. Every date can be changed or left empty; a set with no date opens when you open it on Today.</div>
     ${row('Name','shown on Today',`<input class="myin tsn" aria-label="Term name" value="${esc(T.name||'').replace(/"/g,'&quot;')}" placeholder="Winter term" onchange="tmSetField('name',this.value)">`)}
     ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
-    ${row('Final exam','optional; empty until there is a date',date(T.final,"tmSetField('final',this)",'Final exam'))}
+    ${row('Final exam','optional; empty until there is a date. With one, the 14 days that end two days before it are a review sweep of every lesson, and nothing is scheduled after it',date(T.final,"tmSetField('final',this)",'Final exam'))}
+    ${row('Review sweep',sw0&&sw0.from?`every word of ${esc(homeSwName(sw0))} met by then is written once more between these days (twice, five days apart, if it has been missed three times); the day’s ceiling rises for it if it has to`:'optional; a window of days in which every word met so far is written once more',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(sw0&&sw0.from,"tmSetSweep('from',this)",'Review sweep first day')}${date(sw0&&sw0.to,"tmSetSweep('to',this)",'Review sweep last day')}</div>`)}
     ${row('TOCFL test','optional; first and last day. On Today from 30 days out, and in Brain → TOCFL',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocfl,"tmSetField('tocfl',this)",'TOCFL test first day')}${date(T.tocfl2,"tmSetField('tocfl2',this)",'TOCFL test last day')}</div>`)}
     ${row('TOCFL registration','optional; opens and closes',`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocflReg,"tmSetField('tocflReg',this)",'TOCFL registration opens')}${date(T.tocflReg2,"tmSetField('tocflReg2',this)",'TOCFL registration closes')}</div>`)}
     ${row('A set opens','days before its 聽寫: its words are new over the first of them, and the last one is the eve',num(T.lead||TM_LEAD,1,7,"tmSetNum('lead',this.value,1,7,"+TM_LEAD+")",'Lead days'))}
@@ -295,6 +296,17 @@ function tmSetField(k,x){
   if(k==='name'){const n=String(x||'').trim().slice(0,60);if(n===(T.name||''))return;T.name=n;tmEdited();return;}
   const v=tmFieldDay(x); if(v===null){TM_SET_DIRTY=true;tmSetLeave();return;}
   if((T[k]||'')===v)return; T[k]=v; tmEdited();
+}
+/* the review sweep's first or last day. A new sweep covers the lessons whose test comes before its first day (every
+   lesson, if none does); emptying both days takes it away. */
+function tmSetSweep(k,x){
+  const T=tmGet(), v=tmFieldDay(x); if(v===null){TM_SET_DIRTY=true;tmSetLeave();return;}
+  const sw=(T.sweeps||[])[0]||{from:'',to:''}; if((sw[k]||'')===v)return;
+  sw[k]=v;
+  const ls=Object.keys(T.lessons||{}).map(Number).sort((a,b)=>a-b);
+  if(sw.lo==null&&ls.length){const before=ls.filter(l=>tmIsDay(T.lessons[l].test)&&sw.from&&T.lessons[l].test<sw.from);sw.lo=ls[0];sw.hi=before.length?before[before.length-1]:ls[ls.length-1];}
+  T.sweeps=sw.from||sw.to?[sw]:[];
+  tmEdited();
 }
 function tmSetNum(k,v,min,max,def){const n=parseInt(v);tmGet()[k]=Math.min(max,Math.max(min,isNaN(n)?def:n));tmEdited();}
 /* the split point: the first so many of the lesson's words are 生詞一; empty gives the book's own split back */

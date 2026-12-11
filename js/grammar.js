@@ -336,9 +336,9 @@ function wpStart(){
   drillMode='wp';dq=null;WP.qs=null;go('drill');
 }
 /* a round: one pair (up to eight of its sentences) or a mixed twelve, the weaker pairs more often */
-function wpBegin(ks){
-  /* named pairs or every pair in scope; either way no sentence past the last lesson in scope */
-  const hi=wpRange()[1], pool=ks?PAIRS.filter(p=>ks.includes(p.k)).map(p=>({p,qs:p.q.filter(q=>q.l<=hi)})):wpPairs();
+function wpBegin(ks,given){
+  /* named pairs or every pair in scope; either way no sentence past the last lesson in scope (or the pairs given) */
+  const hi=wpRange()[1], pool=given||(ks?PAIRS.filter(p=>ks.includes(p.k)).map(p=>({p,qs:p.q.filter(q=>q.l<=hi)})):wpPairs());
   const items=[];
   pool.forEach(x=>{const lv=wpLevel(x.p.k),wt=lv===0?3:lv===1?4:lv===2?2:1;x.qs.forEach(q=>items.push({p:x.p,q,wt}));});
   if(!items.length){toast('No pairs in these lessons yet');return;}
@@ -350,6 +350,10 @@ function wpBegin(ks){
   window.scrollTo(0,0);
 }
 function wpGo(k){wpBegin([k]);}
+/* one lesson's sentences, of every pair that has some there: the end of the mock test (js/rehearse.js) */
+function wpLessonPool(l){return PAIRS.map(p=>({p,qs:p.q.filter(q=>q.l===l)})).filter(x=>x.qs.length);}
+function wpLessonCount(l){return Math.min(12,wpLessonPool(l).reduce((a,x)=>a+x.qs.length,0));}
+function wpLesson(l){const pool=wpLessonPool(l);if(!pool.length){toast('No pattern sentences in this lesson yet');return;}drillMode='wp';dq=null;wpBegin(null,pool);}
 /* from the Grammar tab: the pair of a family, held to the learner's own lesson whatever range the drill was left on */
 function wpFrom(k){WP.mode='mine';wpBegin([k]);}
 function wpReached(){const cl=S.settings.curLesson||22;return PAIRS.filter(p=>p.to<=cl&&p.q.some(q=>q.l<=cl)).map(p=>p.k);}

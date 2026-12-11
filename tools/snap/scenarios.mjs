@@ -867,6 +867,104 @@ export const scenarios = [
     { name: 'grammar-fix-it', js: `const c = [...document.querySelectorAll('#vGram .sn-pat')].find(x => /Corrected in class/.test(x.textContent)); [...c.querySelectorAll('.btn')].find(b => /改一改/.test(b.textContent)).click(); await C.wait();
         C.ok(view === 'drill' && SN.R && SN.R.mode === 'fix' && SN.R.qs.every(q => q.s.fix), 'Fix it did not start from the card'); return [SN.R.title, SN.R.qs.length]` }] },
 
+  /* ---- v76, lesson tests, the review sweep, not losing a day to sync ---- */
+  /* The whole term on the teacher's 進度表, day by day, every day's set done: the mock test three days before Lesson 1's
+     test, then the 春假 sweep (3 to 14 February, Lessons 1–10): every word started by then written in it, the words
+     missed three times twice and five days apart, the ceiling raised only for it, and the block for the Notion job. */
+  { name: 'term-sweep', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-11-29T09:30:00+08:00'), steps: [
+    { name: 'seeded', js: `
+        window.SW = { ok(c, m) { if (!c) throw new Error('sweep: ' + m); return c; }, on: {}, over: [],
+          day(grade) { const T = tmGet(), M = tmM(), day = tmToday(), now = Date.now(), p = tmPlan(T, M, S.cards, S.hard, day);
+            p.due.forEach(x => tmGrade(T, M, S.cards, x.id, grade ? grade(x, day) : 3, day, now));
+            p.fresh.forEach(x => { tmLearn(S.cards, x.id, day, now); tmGrade(T, M, S.cards, x.id, 3, day, now); });
+            p.pend.forEach(x => tmGrade(T, M, S.cards, x.id, 3, day, now));
+            if (p.sweep) p.due.concat(p.fresh, p.pend).forEach(x => { (SW.on[x.id] = SW.on[x.id] || []).push(day); });
+            if (p.total > ((p.sweep && p.sweep.cap) || p.cap)) SW.over.push(day);
+            QV++; tmRecord(); return p; },
+          next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); return tmToday(); },
+          to(last, grade) { const rows = []; while (tmToday() < last) { SW.next(); const p = SW.day(grade); rows.push([p.day, p.total, p.sweep ? p.sweep.extra : '-']); } save(); return rows; } };
+        go('home'); const T = tmGet(); SW.ok(T.sweeps && T.sweeps.length === 1 && T.sweeps[0].from === '2027-02-03' && T.sweeps[0].to === '2027-02-14' && T.sweeps[0].lo === 31 && T.sweeps[0].hi === 40, 'the 春假 sweep is not in the schedule: ' + JSON.stringify(T.sweeps));
+        return [T.sweeps, tmSweeps(T).length]`, noShot: true },
+    { name: 'to-the-mock-test', js: `go('lib'); const rows = SW.to('2026-12-05'); go('home');
+        const row = [...document.querySelectorAll('#vHome .ev')].find(e => /Lesson test/.test(e.textContent));
+        SW.ok(row && /Mock test/.test(row.textContent), 'three days before the lesson test, Today does not offer the mock test'); row.scrollIntoView(); return [rows.length, row.textContent.replace(/ +/g, ' ').trim()]` },
+    { name: 'mock-test', js: `rhStartEvent('2026-12-08', 'test', 31); SW.ok(view === 'drill' && RH.mock && RH.mock.l === 31 && RH.ids.length > 0 && RH.ids.length <= 25, 'the mock test did not start: ' + RH.ids.length);
+        SW.ok(RH.ids.every(id => byId[id].l === 31), 'a word of another lesson is in the mock test');
+        const el = document.getElementById('vDrill'); SW.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
+        for (const key of ['m', 'p', ' ']) document.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : 'Key' + key.toUpperCase(), bubbles: true, cancelable: true }));
+        SW.ok(view === 'drill' && RH.phase === 'play' && RH.i === 0, 'a key took the mock test somewhere else: ' + view);
+        SW.ok(!rhMockOn('2026-12-08', '2026-12-05', 35) && rhMockDue('2026-12-08', '2026-12-05'), 'a lesson with no written words is offered a mock test');
+        return [RH.ids.length, RH.title]` },
+    { name: 'mock-marked', js: `for (let i = 0; i < 40 && RH.phase === 'play'; i++) rhStep(1); SW.ok(RH.phase === 'mark', 'the end of the words did not lead to marking'); rhRest(); window.SW.miss = RH.ids[0]; rhMark(RH.ids[0], 1); rhMark(RH.ids[1], 2);
+        const t0 = tmWordSt(SW.miss); rhSave(); const t = tmWordSt(SW.miss); SW.ok(t.r === 1 && t.g === 1, 'a miss in the mock test did not drop the word to the first rung');
+        const txt = document.getElementById('vDrill').textContent; SW.ok(/Missed · 1/.test(txt) && /Shaky · 1/.test(txt) && txt.includes(byId[SW.miss].p), 'the result does not list what was missed');
+        return [t0.r, t.r, [...document.querySelectorAll('#vDrill .btn')].map(b => b.textContent.trim())]` },
+    { name: 'mock-patterns', js: `const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /Which pattern/.test(x.textContent)); SW.ok(b, 'no Which pattern? after the mock test'); b.click();
+        SW.ok(drillMode === 'wp' && WP.qs && WP.qs.length > 0 && WP.qs.every(it => it.q.l === 31), 'the patterns after the mock test are not this lesson\\'s'); return [WP.qs.length, WP.qs.map(it => it.p.k)]` },
+    { name: 'to-the-sweep', js: `wpStop(); go('lib'); const rows = SW.to('2027-02-02', (x, day) => tmHash(x.id + day) % 23 === 0 ? 1 : 3);
+        const started = tmM().lessons.slice(0, 10).flatMap(L => L.sets.flatMap(s => s.ids)).filter(id => tmWordSt(id));
+        window.SW.hard = started.filter(id => (S.cards[id + ':prod'].lapses || 0) >= 3);
+        if (SW.hard.length < 3) started.filter(id => !SW.hard.includes(id)).slice(0, 3 - SW.hard.length).forEach(id => { S.cards[id + ':prod'].lapses = 3; SW.hard.push(id); });
+        window.SW.started = started; save(); return [rows.length, started.length, SW.hard.length, SW.over]`, noShot: true },
+    { name: 'sweep-today', js: `SW.to('2027-02-05'); go('home'); const p = tmNow(), line = document.querySelector('#vHome .swline');
+        SW.ok(p.sweep && line && /Review sweep/.test(line.textContent) && /Book 3 Lessons 1–10/.test(line.textContent), 'Today does not say the sweep is on');
+        SW.ok(document.querySelectorAll('#vHome .tbar .swm').length >= 4 && /written since the sweep began/.test(document.querySelector('#vHome .tlegend').textContent), 'the term bars have no sweep marks');
+        document.querySelector('#vHome .term').scrollIntoView(); return [p.sweep, line.textContent.trim()]` },
+    { name: 'sweep-raises-the-ceiling', js: `const T = tmGet(), cap = T.cap; T.cap = 5; QV++; const p = tmNow(); T.cap = cap; QV++; go('home');
+        SW.ok(p.sweep.cap > 5 && p.total === p.sweep.cap, 'a ceiling below the sweep\\'s share was not raised for it'); return [p.sweep.cap, p.total]`, noShot: true },
+    { name: 'sweep-done', js: `SW.to('2027-02-14'); const miss = SW.started.filter(id => !(SW.on[id] || []).length);
+        SW.ok(!miss.length, miss.length + ' words started before the sweep were not written in it: ' + miss.slice(0, 5).map(id => byId[id].t).join(' '));
+        const apart = id => { const d = SW.on[id] || []; return d.length >= 2 && tmNum(d[d.length - 1]) - tmNum(d[0]) >= 5; };
+        SW.ok(SW.hard.every(apart), 'a word missed three times was not written twice, five days apart: ' + SW.hard.filter(id => !apart(id)).map(id => JSON.stringify(SW.on[id])).join(' '));
+        SW.ok(!SW.over.length, 'a day over its ceiling: ' + SW.over.join(' '));
+        return [SW.started.length, SW.hard.map(id => SW.on[id]), Object.values(tmGet().days).slice(-12).map(d => d.due)]`, noShot: true },
+    { name: 'after-the-sweep', js: `SW.to('2027-02-16'); go('home'); SW.ok(!tmNow().sweep && !document.querySelector('#vHome .swline') && !document.querySelector('#vHome .swm'), 'the sweep is still shown after its last day'); return tmNow().total` },
+    { name: 'to-the-end', js: `const rows = SW.to('2027-02-26'); SW.ok(!SW.over.length, 'a day over its ceiling: ' + SW.over.join(' '));
+        const nj = tmGet().nj; SW.ok(nj && nj.v === 1 && nj.at === '2027-02-26' && nj.days.length === 14 && nj.days[13].day === '2027-02-26' && nj.days.every(d => d.none || ['due', 'done', 'new', 'miss', 'rolled'].every(k => typeof d[k] === 'number')), 'the Notion block is not the last fourteen days: ' + JSON.stringify(nj && nj.days.slice(-2)));
+        return [rows.length, nj.days.slice(-3), nj.next]`, noShot: true },
+    { name: 'the-block-for-notion', js: `__setNow(Date.parse('2027-01-02T10:00:00+08:00')); TM_SEEN = ''; tmDayTurn(); QV++; tmRecord(); const nj = tmGet().nj;
+        SW.ok(nj.next.length === 3 && nj.next.every(e => e.what && typeof e.ready === 'number' && typeof e.words === 'number' && e.book === 3), 'the next three dated things are not in the block: ' + JSON.stringify(nj.next));
+        SW.ok(nj.next.every(e => !/Lesson 3[0-9]/.test(e.what)), 'the block names a lesson by its inside number'); return nj.next`, noShot: true },
+    { name: 'no-sweep-after-the-final', js: `const T = tmGet(); T.final = '2027-02-04'; const a = tmSweepOn(T, '2027-02-05'), b = tmSweepOn(T, '2027-02-04'); T.final = '';
+        SW.ok(a === null && b && b.from === '2027-02-03', 'a sweep runs after the final, or not on its day'); return [a, b && b.from]`, noShot: true },
+    { name: 'settings-sweep', js: `go('set'); const c = document.getElementById('termCard'); c.scrollIntoView(); const r = [...c.querySelectorAll('.set-row')].find(x => /Review sweep/.test(x.textContent));
+        SW.ok(r && r.querySelectorAll('input[type=date]').length === 2 && r.querySelector('input').value === '2027-02-03', 'Settings does not show the sweep\\'s days'); r.scrollIntoView(); return r.textContent.replace(/ +/g, ' ').trim()` },
+    { name: 'sweep-emptied', js: `tmSetSweep('from', ''); tmSetSweep('to', ''); const a = JSON.stringify(tmGet().sweeps); tmSetSweep('from', '2027-02-03'); tmSetSweep('to', '2027-02-14'); return [a, tmGet().sweeps]`, noShot: true },
+    { name: 'open-again', reload: true },
+    { name: 'kept', js: `return [tmGet().sweeps, tmGet().nj.at]`, noShot: true }] },
+
+  /* Two devices with days the other has not seen. This one studies with its pushes held back (as when it is offline);
+     the iPad saves its own day; the two are merged card by card, the result goes to the room, and an Undo takes this
+     device back. Then the iPad sends an old copy (a roll-back): this device keeps its later work and sends it back. */
+  { name: 'sync-merge', fixture: 'deck', sizes: ['phone'], local: linkedIdle, cloud: { code: CODE }, steps: [
+    { name: 'base', js: `window.MG = { ok(c, m) { if (!c) throw new Error('merge: ' + m); return c; }, base: JSON.parse(JSON.stringify(S)) }; __tick(5000); return [SYNC.status, SYNC.dirty]`, noShot: true },
+    { name: 'this-device-studies-unsent', js: `SYNC.blocked = true; revOld(); const mine = []; for (let i = 0; i < 4 && cur; i++) { mine.push(cur); reveal(); grade(3); __tick(20000); } go('home'); __tick(3000);
+        await new Promise(r => __realSetTimeout(r, 30)); window.MG.mine = mine; MG.mineReps = mine.map(c => S.cards[c].reps); MG.ok(SYNC.dirty && mine.length === 4, 'this device has no unsent work'); return [mine, MG.mineReps, SYNC.dirty]`, noShot: true },
+    { name: 'ipad-saves-its-day', js: `SYNC.blocked = false; const o = JSON.parse(JSON.stringify(MG.base)), theirs = Object.keys(o.cards).filter(k => o.cards[k].st === 'rev' && !MG.mine.includes(k)).slice(0, 5);
+        theirs.forEach(k => { o.cards[k].reps += 10; o.cards[k].last = Date.now() - 1000; }); o.log['2026-11-19'] = { rev: 37, new: 3 }; o.my = o.my || { w: {}, c: {} }; o.my.w = Object.assign({}, o.my.w, { 'uipad-1': { t: '夜市', p: 'yèshì', m: 'night market', at: Date.now() } });
+        window.MG.theirs = theirs; __cloud.other(o, 'iPad', Date.now() + 1000); __tick(3000); await new Promise(r => __realSetTimeout(r, 60)); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        MG.ok(MG.mine.every((c, i) => S.cards[c].reps === MG.mineReps[i]), 'this device\\'s unsent writes were lost'); MG.ok(theirs.every(k => S.cards[k].reps === MG.base.cards[k].reps + 10), 'the iPad\\'s writes did not come in');
+        MG.ok(S.log['2026-11-19'] && S.log['2026-11-19'].rev === 37 && S.my.w['uipad-1'], 'the iPad\\'s day or word did not come in');
+        const room = JSON.parse(__cloud.read('rooms/' + SYNC.code + '/study_state').json); MG.ok(room.cards[MG.mine[0]].reps === MG.mineReps[0] && room.cards[theirs[0]].reps === S.cards[theirs[0]].reps, 'the room does not hold the merged deck');
+        return [document.getElementById('toastHost').textContent.trim(), SYNC.dirty, SYNC.log.slice(0, 3).map(l => l.kind)]` },
+    { name: 'undo', js: `fbRevert(); __tick(3000); MG.ok(!S.cards[MG.theirs[0]] || S.cards[MG.theirs[0]].reps === MG.base.cards[MG.theirs[0]].reps, 'Undo did not take the merge back'); return S.cards[MG.mine[0]].reps`, noShot: true },
+    { name: 'merge-again', js: `const o = JSON.parse(JSON.stringify(MG.base)); MG.theirs.forEach(k => { o.cards[k].reps += 10; o.cards[k].last = Date.now() - 1000; }); SYNC.blocked = true; revOld(); reveal(); grade(3); __tick(3000); SYNC.blocked = false;
+        __cloud.other(o, 'iPad', Date.now() + 100000); __tick(3000); await new Promise(r => __realSetTimeout(r, 60)); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        MG.ok(MG.theirs.every(k => S.cards[k].reps === MG.base.cards[k].reps + 10) && MG.mine.every((c, i) => S.cards[c].reps === MG.mineReps[i]), 'the second merge lost a side'); return SYNC.dirty`, noShot: true },
+    { name: 'ipad-sends-an-old-copy', js: `__tick(60000); const now = JSON.parse(JSON.stringify(S)); __cloud.other(MG.base, 'iPad', Date.now() + 200000); __tick(3000); await new Promise(r => __realSetTimeout(r, 60)); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        MG.ok(MG.mine.every((c, i) => S.cards[c].reps === MG.mineReps[i]), 'an old copy from the iPad rolled this device back');
+        const room = JSON.parse(__cloud.read('rooms/' + SYNC.code + '/study_state').json); MG.ok(room.cards[MG.mine[0]].reps === MG.mineReps[0] && room.device_id !== 'other-device', 'the later work was not sent back to the room');
+        return [document.getElementById('toastHost').textContent.trim(), SYNC.log.slice(0, 2).map(l => l.kind + ' ' + l.extra)]` },
+    { name: 'a-replacement-is-taken-whole', js: `const undo = JSON.parse(__cloud.read('rooms/' + SYNC.code + '/study_state').json); __tick(60000);
+        __cloud.put('rooms/' + SYNC.code + '/study_state', { v: 18, json: JSON.stringify(MG.base), device: 'iPad', device_id: 'other-device', synced_at: Date.now() + 250000, bytes: 1, replace: 1 }); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        MG.ok(SYNC.log[0].kind === 'pull' && S.cards[MG.mine[0]].reps === MG.base.cards[MG.mine[0]].reps, 'a deck replaced on purpose on the iPad was merged instead of taken'); fbRevert(); await new Promise(r => __realSetTimeout(r, 30)); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        const room = __cloud.read('rooms/' + SYNC.code + '/study_state'); MG.ok(room.replace === 1 && JSON.parse(room.json).cards[MG.mine[0]].reps === MG.mineReps[0] && !SYNC.rep, 'Undo did not go to the room marked as a replacement: ' + JSON.stringify([room.replace, room.device, JSON.parse(room.json).cards[MG.mine[0]].reps, MG.mineReps[0], SYNC.rep, SYNC.log.slice(0, 3)]));
+        return [SYNC.log.slice(0, 3).map(l => l.kind), room.replace]`, noShot: true },
+    { name: 'a-newer-copy-is-taken-whole', js: `__tick(60000); const o = JSON.parse(JSON.stringify(S)); o.settings.curLesson = 27; o.cards[MG.mine[0]].reps += 1; o.cards[MG.mine[0]].last = Date.now(); __cloud.other(o, 'iPad', Date.now() + 300000); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
+        MG.ok(S.settings.curLesson === 27 && SYNC.log[0].kind === 'pull', 'a copy ahead of this one was not simply taken'); return SYNC.log.slice(0, 2).map(l => l.kind)`, noShot: true },
+    { name: 'open-again', reload: true },
+    { name: 'after-reload', js: `__tick(5000); return [SYNC.dirty, S.settings.curLesson, SYNC.log.length]`, noShot: true }] },
+
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
   { name: 'roam-b', fixture: 'deck', sizes: ['tablet'], monkeys: [{ name: 'roam', steps: 260, seed: 8, dayEvery: 90 }] },
 ];

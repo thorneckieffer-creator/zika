@@ -1348,4 +1348,10 @@ html[data-kbh="seen"] .kbh{display:none}
 @media (hover:none){.kbh{display:none}}
 .setgrp{font-size:var(--fs3);font-weight:700;margin:24px 4px 8px}
 .setgrp:first-child{margin-top:4px}
+/* v76: the review sweep on Today's term bars (a tick at how far up its started words the sweep has reached), and its line */
+.tbar .tb{position:relative}
+.tbar .tb i.swm{position:absolute;left:0;right:0;height:2px;margin-bottom:-1px;background:var(--ink);opacity:.75}
+.tbar .tb i.swm.full{opacity:1}
+.tlegend .swk{height:2px;width:12px;border-radius:0;background:var(--ink);opacity:.75}
+.swline b{font-weight:600;color:var(--ink)}
 html{--zika-css-whole:1}

@@ -33,7 +33,7 @@ function snapRestore(k){
     const s=JSON.parse(store.getItem(SNAPKEY)||'{}');
     if(!s[k])return;
     if(!confirm('Restore your progress as it was on '+k+'? This replaces what is in this browser now.'))return;
-    S=JSON.parse(s[k]);DECK_EMPTY_OK=true;normalizeState(); save(); alert('Restored '+k); renderSet(); badge();
+    S=JSON.parse(s[k]);DECK_EMPTY_OK=true;normalizeState(); fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
   }catch(e){alert('Could not restore that snapshot.');}
 }
 
@@ -112,7 +112,7 @@ function bkPanel(){
         <button class="btn ghost sm" onclick="exportData()">Export</button>
         <button class="btn ghost sm" onclick="document.getElementById('impFile').click()">Import</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importData(this)">
-        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[]};save();renderSet();badge();}">Reset</button>
+        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[]};save();renderSet();badge();}">Reset</button>
       </div></div>
   </div>`;
 }
