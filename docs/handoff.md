@@ -6,33 +6,31 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **What is live:** v69, the term system (pushed 10 December).
 
-**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December) and the v70 commit below. Nothing is pushed until he says so.
+**Local and unpushed, waiting for his yes:** `8923f55` (notes: the prompts of 11 December), `27a75f5` (v70: every write counts once, the tabs around the term; checker PASS on the third pass) and the v71 commit below. Nothing is pushed until he says so.
 
-## v70 (Prompt 02): every write counts once, and the tabs around the term
+## v71 (Prompt 04): word levels, the Core 1000, categories
 
-What it does is in [term-system.md](term-system.md) (the v70 sections) and the feature map; the reasons in [decisions.md](decisions.md), 11 December 2026.
+What it does is in the feature map (Brain → TOCFL, Categories, My words → Core 1000, the chips) and [content.md](content.md) "Word levels and the Core 1000"; the reasons in [decisions.md](decisions.md), 11 December 2026.
 
-- **One record per word.** Every write of a term word — today's set, a drill, the 聽寫 rehearsal, the crash course — goes through `tmWrite` onto its one ladder record (`wNNN:prod`, field `t`). The crash course's words outside the term that it takes in carry `t.c=1`; a rung without it on a word outside the term is ignored (the v69 welcome sheet left 569 of those on some decks; since v70 it writes none).
-- **The write front** is the pinyin and the speaker; "meaning" shows the English and caps the grade. A word whose pinyin another term word shares shows a short gloss of the one meant, until the meaning is shown.
-- **The 聽寫 rehearsal** (`js/rehearse.js`, `rh*`): from Today's coming rows and the Drill tab; it says the words, shows them, and marks each; a miss counts as a write.
-- **The older books under a cap**: at most `oldCap` (15) grades a day, counted by the day stamp `c.rd` that `rate()` sets; marking known, the crash course and Catch-up's writes do not count. Served from Catch-up and Review's third offer only. On his deck copy: before v70 1,487 cards over 89 days, 500 on 11 December and up to 81 a day from 9 to 20 February; with v70 15 a day, the overdue cleared by 30 December and the wall by 10 March (`node tools/term_sim.mjs oldcap --deck <copy>`).
-- **Tabs**: Today · Review · Drill · Catch-up · More on the phone; Catch-up names what lies before the term (`tmOlderName`) and holds none of the term's lessons.
+- **Levels** (`data/levels.js`, from `tools/import_levels.py`): every course word's TBCL 2026 level (and 八千詞 band) as a chip on answer sides, Library rows, the dictionary and My words. Chips are blue, plum, gold or grey, never green. Each word counts once (`lvIdx().list`).
+- **Brain → TOCFL**: the TOCFL dates (term schedule fields `tocfl`, `tocfl2`, `tocflReg`, `tocflReg2`, put in by the `_v71` migration), the Core 1000 meter (1,256 words), levels 1–5, Book 3 lessons by level, kinds of word. TOCFL rows join Today's "Coming up" from 30 days out.
+- **The Core 1000**: TBCL levels 1–3. Its 488 words the course does not teach come into My words (topic "Core 1000") at `coreIntake` a day (5) once the day's set is done, with hand-written meanings (`tools/content/core-glosses.txt`); a reading card that day, a listening card from the next day, no write card, never in Today's numbers.
+- **Categories** (`data/categories.js` from `tools/content/categories.txt`): Kinds of word chips in My words and the Library, a sheet per kind, Drill this category → the 聽寫 rehearsal. Golf is filled from a My words topic called Golf.
+- **Settings**: Core 1000 words a day; TOCFL dates in the term schedule; an About card with the credits.
 
-**Tested:** `node tools/check.mjs` OK; the full harness against the golden recorded before v70 (18 steps identical, 772 differ, as intended: migration, navigation, version; nothing threw; page errors only in the two deliberate cut-in-half scenarios); new scenarios `one-record` (phone, tablet, upright), `older-books`, `first-run-book-3`, and the stale-rung step of `first-run-book-2`; `term-real` on a copy of his backup (untouched, 1,844 cards, today's set 38, older books 15); the checker: FAIL twice (the cap, the hint, stale rungs, the crash course as a write, Catch-up's heading; then Catch-up on a new learner's deck), PASS on the third.
-**Not tested:** Safari and his real devices; his real deck in the app (only a copy, in the harness); the cap and the ladder over several real days; sync between devices with v70.
-
-**Found by the checker's last pass, for a later release:** Catch-up's "N cards ready today" counts the term's own grammar cards (they share the older books' cap) while the heading names only the books before the term; reword or split it. Once, a reload showed "字卡 could not start. A file did not arrive (js/shell.js)" and did not happen again in 24 loads; the loading code is unchanged since v69 — worth knowing if it is ever seen on a device.
-**Left as designed:** every non-★ word a new learner sorts in a term lesson is owed in the next day's set; grades made in v69 on the day of the update carry no `rd`, so the cap starts from 0 that day.
+**Tested:** `node tools/check.mjs` OK (with new checks of both data files); the harness against the v70 golden (28 steps identical, 830 differ: version, chips, migration; nothing threw; page errors only in the two deliberate cut-in-half scenarios); new scenario `core-1000` at phone, tablet and upright; `term-real` on a copy of his backup (untouched; levels and Core meter read sensibly). The checker: FAIL on the first pass (wrong first-gloss meanings, green chips, words counted twice, 以後 twice in a category drill, Golf's text, the listening card answered from the reading card, ✍ on Core rows, letter-spaced capitals, the credit twice), PASS on the second.
+**Not tested:** Safari and his devices; the next day's intake after a real finished set; the TOCFL "registration closes" and test-day lines on Today; the upgrade run of `tools/swtest.mjs --from`.
+**Small things the checker found, for a later release:** a category of one word says "1 words"; the "met" tag on a category sheet picks up a general `.s1` tint and looks like highlighted text; a comment in `css/app.css` still names the old band colours; the My words study card's answer side has no level chip; at phone width the chip in the day's set answer wraps onto its own line; on the phone the More tab shows no My words count (older).
 
 ## The harness
 
-The golden was recorded again from v70 (`node tools/snap.mjs record`); recordings from before cannot be compared with it.
+The golden is recorded again from v71 after its commit (`node tools/snap.mjs record`); recordings from before cannot be compared with it.
 
 ## Next
 
-1. **Prompt 04 (v71)**: TOCFL levels, the Core 1000 and categories. Ready outside the app: `tools/import_levels.py` (reads `~/.cache/zika-levels/`, report in [content.md](content.md) "Word levels"), `tools/content/categories.txt` and `tools/check_categories.py`.
-2. Then 05, 06, 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded** (only their cover images are on the Mac). He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
-3. From him: how v69 and v70 feel; the final exam's date (Settings → Term schedule).
+1. **Prompt 05 (v72)**: the sentence lab and word pages. Its content is written and checked outside the app (`python3 tools/check_sentences.py`: 2,395 sentences, 236 word pages, 0 problems): `tools/content/sentences/` (Book 3 Lessons 1–4, the Core 1000, the other ways to say a sentence, the traps), `tools/content/wordpages/`, eleven new pairs in `tools/content/pairs.txt` (not yet installed with `--write`). The lists for a native speaker are on his Desktop: `zika-sentences-to-check.txt`, `zika-pairs-to-check.txt`.
+2. Then 06, 07, and 03 without its Book 3 Lessons 5–12 part: **volumes `MBLCECC009` and `MBLCECC010` are not downloaded** (only their cover images are on the Mac). He downloads them in the DangDai app; Lesson 5's first set opens on 26 December.
+3. From him: how v69 to v71 feel; the final exam's date (Settings → Term schedule); the marked sentence and pair lists.
 
 ## Where the parked work stands
 

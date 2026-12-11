@@ -24,7 +24,7 @@ function bootLoad(){
    history: Book 2 Lesson 11, his exam, his name. Now it starts clean at Book 1 Lesson 1 with every migration marked
    as done, and bootStart opens the welcome sheet. `born` marks a deck made this way; it travels with the deck, so
    what is personal to the first learner (his name as the default, the links to his notes) is tied to decks without it. */
-const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69','_v70'];
+const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69','_v70','_v71'];
 function bootFresh(){
   const s=S.settings;
   BOOT_FLAGS.forEach(f=>{s[f]=1;});
@@ -86,7 +86,16 @@ function bootMigrate(){
     if(S.settings.crashIntake==null)S.settings.crashIntake=5;
     saveLocal();
   }
+  /* v71, once per deck: the TOCFL dates of May 2027 go into the term schedule (each can be changed or emptied in
+     Settings → Term schedule), and the Core 1000's daily number is set. No card and no word is touched. */
+  if(!S.settings._v71){
+    S.settings._v71=1;
+    const T=tmGet(); for(const k in LV_TOCFL)if(T[k]===undefined)T[k]=LV_TOCFL[k];
+    if(S.settings.coreIntake==null)S.settings.coreIntake=5;
+    saveLocal();
+  }
   try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
+  try{if(lvCoreFresh())saveLocal();}catch(e){}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
   /* ---------- who and where: name, book and lesson ---------- */
   /* Decks that existed before names were a setting belong to Thorne. Runs on every start (not behind a flag),
      so a deck adopted from a device that has not updated yet is named too. */
@@ -354,7 +363,7 @@ function bootLost(){
   const got=window.zikaGot||{};
   for(const s of document.scripts){const src=s.getAttribute('src')||''; if(/^js\//.test(src)&&!/^js\/boot\.js/.test(src)&&!got[src])return src.split('?')[0];}
   const data=[['data/course.js',typeof BOOKS!=='undefined'&&typeof LESSON_TITLES!=='undefined'&&typeof DLGMAP!=='undefined'],['data/words.js',typeof WORDS!=='undefined'],
-    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/readings.js',typeof READINGS!=='undefined'],['data/usage.js',typeof USAGE!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined']];
+    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/readings.js',typeof READINGS!=='undefined'],['data/usage.js',typeof USAGE!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined'],['data/levels.js',typeof LEVELS!=='undefined'],['data/categories.js',typeof CATEGORIES!=='undefined']];
   for(const [f,whole] of data)if(!whole)return f;
   if(typeof qrcode==='undefined')return 'assets/qrcode.min.js';
   /* the stylesheet's last rule sets this; a stylesheet that arrived empty or cut short has not got that far. Where

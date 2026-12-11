@@ -16,7 +16,7 @@ function wrowTagged(w,showLn){
   const h=`<div class="wrow">
     <div class="tr zh">${dcZh(w.t)}</div>
     <div class="info dcl" onclick="dcOpenWord('${w.id}')" title="open its dictionary entry">
-      <div class="py">${tonePinyin(esc(w.p))}${w.pos?` <span class="tag">${esc(w.pos)}</span>`:''}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
+      <div class="py">${tonePinyin(esc(w.p))}${w.pos?` <span class="tag">${esc(w.pos)}</span>`:''} ${lvChipW(w)}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
       <div class="mn">${esc(w.m)}${showLn?` <span class="lnchip">${esc(lnLabel(w.l))}${dlgTag(w.id)}</span>`:''}</div>
     </div>
     ${lad?tmDots(w.id):st?`<span class="tag ${kn&&st.k!=='due'?'known':st.k}">${kn&&st.k!=='due'?'known':st.t}</span>`:''}
@@ -231,7 +231,8 @@ function libEnsureChrome(){
     <div class="filters">
       ${[['all','All'],['tracked','In deck'],['due','Due'],['untracked','Not started'],['simp','Trad ≠ Simp']]
         .map(([k,t])=>`<button data-f="${k}">${t}</button>`).join('')}
-    </div>`;
+    </div>
+    ${lvCatBar()}`;
   const inp=document.getElementById('libQ');
   inp.addEventListener('compositionstart',()=>{libComposing=true;});
   inp.addEventListener('compositionend',()=>{libComposing=false;libQueue(inp.value);});

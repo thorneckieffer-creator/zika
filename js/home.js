@@ -67,12 +67,14 @@ function homeHello(){
 }
 /* 1. what is coming: the next three dated things */
 function homeComing(T,M,today){
-  const ev=tmEvents(T,M,today).slice(0,3);
+  /* the TOCFL dates join from 30 days out (js/levels.js) */
+  const ev=tmEvents(T,M,today).concat(lvEvents(today)).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0).slice(0,3);
   if(!ev.length)return `<div class="card coming"><div class="lab">Coming up</div><div class="small muted">No dates ahead in the term schedule. Put in your 聽寫 and test dates in <span class="link" onclick="go('set');setTimeout(()=>{const c=document.getElementById('termCard');if(c)c.scrollIntoView({block:'start'});},40)">Settings → Term schedule</span> and each set opens by itself, three days before.</div></div>`;
   const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], wds=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const rows=ev.map(e=>{
     const d=new Date(tmNum(e.day)*86400000), n=tmNum(e.day)-tmNum(today), when=tmWhen(e.day,today), cap=when.charAt(0).toUpperCase()+when.slice(1);
     const date=`<div class="ev-d${n<=1?' soon':''}"><b>${n===0?'Today':n===1?'Tmrw':wds[d.getUTCDay()]}</b><span>${d.getUTCDate()} ${mon[d.getUTCMonth()]}</span></div>`;
+    if(e.kind==='tocfl')return `<button class="ev go" onclick="brainView='tocfl';go('brain')" title="Brain → TOCFL">${date}<div class="ev-b"><b>${e.name}</b><div class="small muted">${cap} · ${e.sub}</div></div><span class="ev-r">TOCFL ›</span></button>`;
     if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
     const name=e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam', L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
     if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;

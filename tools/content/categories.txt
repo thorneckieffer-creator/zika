@@ -1,0 +1,64 @@
+# Categories: kinds of word, across the course, My words and the Core 1000.
+#
+# A category is a tag on a word, never a copy of it. Edit this file and run
+#     python3 tools/check_categories.py           (reports what each category holds and what it could not find)
+#     python3 tools/check_categories.py --write   (installs it into data/categories.js)
+#
+# Each category starts with a line "## Name" (the name shown in the app). Under it:
+#     words: 的 得 地 …      words, by their characters, separated by spaces. A word is found among the course's words,
+#                            the Core 1000 (TBCL levels 1 to 3) and, in the app, among My words.
+#     pos: M                 every course word with this part of speech (the course's own labels: N, V, Vs, M, Adv …);
+#                            a category may have both lines
+# A word the course and the Core 1000 do not have is reported, and stays in the category for My words to fill.
+# A category with nothing under it is kept, empty (Golf).
+# Lines starting with # are notes.
+
+## Function words
+words: 的 得 地 了 著 過 把 被 讓 就 才 還 再 又 也 都 給 跟 和 對 從 向 往 為了 嗎 呢 吧 啊
+
+## Measure words
+pos: M
+
+## Question words
+words: 什麼 誰 哪 哪裡 哪兒 幾 多少 怎麼 怎麼樣 為什麼 多久 什麼時候 哪個 是不是
+
+## Time words
+words: 今天 明天 昨天 後天 前天 早上 上午 中午 下午 晚上 現在 以前 以後 的時候 時候 剛才 剛 已經 馬上 最近 週末 每天 去年 明年 今年 星期 禮拜 小時 分鐘 半 刻 年 月 號 天 先 然後 後來 一會兒 一下 平常 那時候 將來 未來 過去
+
+## Place and direction
+words: 上 下 前 後 左 右 裡 外 旁邊 對面 中間 附近 這裡 那裡 哪裡 東 西 南 北 上面 下面 前面 後面 裡面 外面 左邊 右邊 樓上 樓下 地方 離 遠 近 到處
+
+## Connectors
+words: 因為 所以 雖然 但是 可是 不但 而且 如果 要是 除了 以外 還是 或是 或者 然後 只要 只有 不管 既然 不過 於是 另外 而 否則 不然 無論 即使
+
+## Degree and frequency
+words: 很 非常 比較 有一點 一點 常常 常 一直 太 真 最 更 有時候 總是 從來 經常 每次 特別 十分 挺 越來越 稍微 幾乎 差不多 完全 根本 老是
+
+## Can / will / must
+words: 會 能 可以 要 得 應該 想 必須 需要 願意 敢 打算 可能 一定 不用 不必
+
+## Verb endings
+words: 完 好 到 見 懂 起來 下去 出來 過來 過去 進來 進去 回來 回去 上來 下來 掉 住 走 錯 清楚 成 給 在
+
+## Numbers and amounts
+words: 一 二 三 四 五 六 七 八 九 十 百 千 萬 億 兩 零 半 幾 多少 些 一些 每 各 多 少 第 一共 全部 大概 左右 以上 以下 多半
+
+## Describing words (Vs)
+pos: Vs Vs-attr Vs-pred Vs-sep
+
+## Everyday verbs
+words: 吃 喝 看 聽 說 寫 讀 買 賣 去 來 走 跑 坐 住 睡覺 起床 洗澡 上班 下班 上課 下課 工作 學 學習 做 打 玩 開 關 用 找 等 給 拿 帶 送 穿 洗 回家 出去 進來 休息 準備 幫 叫 問 告訴 知道 覺得 認識 喜歡 愛 想 希望 開始 結束 決定 參加 換 借 還 搬 寄 收 放 掛 選 試
+
+## Set phrases
+words: 沒關係 不好意思 辛苦了 加油 隨便 算了 怎麼辦 謝謝 不客氣 對不起 請問 沒問題 好久不見 恭喜 歡迎 再見 慢走 小心 沒事 真的嗎 好啊 不錯 沒辦法 糟糕 好險 哪裡 太好了 一路平安 生日快樂 新年快樂
+
+## Classroom language
+words: 老師 同學 學生 上課 下課 考試 功課 作業 問題 回答 練習 複習 預習 聽寫 生詞 課文 句子 意思 懂 念 學期 筆試 口試 報告 成績 分數 教室 黑板 筆記 翻譯 發音 聲調 拼音 漢字 字 詞 語法 文法 例子 請假 遲到 放假 開學
+
+## Eating out
+words: 餐廳 菜單 點菜 點 好吃 好喝 飯 麵 牛肉麵 小籠包 外帶 內用 買單 結帳 服務生 杯 碗 盤 筷子 湯 茶 咖啡 飲料 甜 辣 鹹 酸 苦 菜 肉 雞 魚 蛋 水果 早餐 午餐 晚餐 吃飯 夜市 小吃 自助餐 餓 飽 渴 冰 熱
+
+## Getting around
+words: 坐 搭 公車 捷運 火車 高鐵 計程車 機車 腳踏車 開車 騎 站 車站 機場 路 地圖 轉 左轉 右轉 直走 下車 上車 換車 票 悠遊卡 公車站 捷運站 紅綠燈 路口 塞車 遠 近 走路 方向 迷路 停車
+
+## Golf

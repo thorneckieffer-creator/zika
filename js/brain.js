@@ -109,10 +109,14 @@ function tlChart(){
   });
   return '<svg class="tl-chart" viewBox="0 0 '+Wd+' '+Hh+'" preserveAspectRatio="none">'+polys+'</svg>';
 }
+const BRAIN_VIEWS=[['chars','Characters'],['words','Words'],['tocfl','TOCFL']];
+function brainViewBar(){return BRAIN_VIEWS.map(v=>'<button class="'+(brainView===v[0]?'on':'')+'" onclick="brainView=\''+v[0]+'\';renderBrain()">'+v[1]+'</button>').join('');}
 function renderBrain(){
   renderBrain._in=true;try{
   const el=document.getElementById('vBrain');
   takeSnapshot();
+  /* the TOCFL map (js/levels.js) has no scope or grouping of its own */
+  if(brainView==='tocfl'){lvBrain(el,'<div class="segbar"><span class="cap">View</span>'+brainViewBar()+'</div>');return;}
   const nSnap=S.hist.d.length;
   const past=brainTime!==null&&nSnap&&brainTime<nSnap-1;
   const snap=past?S.hist.s[brainTime]:null;
@@ -153,7 +157,7 @@ function renderBrain(){
   const ctrlHtml='<div class="segbar"><span class="cap">Scope</span>'
     +BOOKS.map(b=>[b.n,'Book '+b.n]).concat([['all','Everything']]).map(v=>'<button class="'+(brainScope===v[0]?'on':'')+'" onclick="brainScope='+(typeof v[0]==='string'?'\'all\'':v[0])+';renderBrain()">'+v[1]+'</button>').join('')
     +'</div><div class="segbar"><span class="cap">View</span>'
-    +[['chars','Characters'],['words','Words']].map(v=>'<button class="'+(brainView===v[0]?'on':'')+'" onclick="brainView=\''+v[0]+'\';renderBrain()">'+v[1]+'</button>').join('')
+    +brainViewBar()
     +'</div><div class="segbar"><span class="cap">Group</span>'
     +groups.map(g=>'<button class="'+(brainGroup===g[0]?'on':'')+'" onclick="brainGroup=\''+g[0]+'\';renderBrain()">'+g[1]+'</button>').join('')+'</div>';
   // ----- grouped walls -----

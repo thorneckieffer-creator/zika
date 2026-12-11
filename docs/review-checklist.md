@@ -51,13 +51,14 @@ From [term-system.md](term-system.md). Since v70.
 24. A write card's front shows the pinyin and the speaker, never the characters and never the meaning until "meaning" is tapped; after that ✓ is not offered for that write. The one exception is by design: when another word of the term has the same pinyin, a short gloss of the word meant ("class?") shows under it, and goes once the meaning is shown.
 25. A word written in any drill or the rehearsal moves its rung at most once that day, and leaves the day's set; only a later miss changes it again. Recognition, the tone drills and the tone coach never move it.
 26. Nothing from Books 1 and 2 is counted on Today; the older books never serve more than the cap in Settings → Card strategy in a day; their write cards are not served.
+27. Core 1000 words come into My words only once the day's set is done, at most the daily number, and never change Today's numbers, any course card or any word id; no course word is copied into My words.
 
 ## When the change adds or edits content
 
-27. New words appear under the right book and lesson in Library, with pinyin and meaning, and can be studied.
-28. A new word and each of its characters plays audio, or falls back to the system voice with no error.
-29. A new character opens its stroke order and components. A gap is listed in the report, not hidden.
-30. A file under `assets/` that changed under the same name reaches a device that already holds the old one: its `?v=` was raised where the app and `sw.js` ask for it, or `ASSETS` in `sw.js` was bumped. Assets are served from the cache first, so without that the devices keep the old file for good. This is the one line checked by reading the diff: the checker's browser does not hold the old file at the same address.
+28. New words appear under the right book and lesson in Library, with pinyin and meaning, and can be studied.
+29. A new word and each of its characters plays audio, or falls back to the system voice with no error.
+30. A new character opens its stroke order and components. A gap is listed in the report, not hidden.
+31. A file under `assets/` that changed under the same name reaches a device that already holds the old one: its `?v=` was raised where the app and `sw.js` ask for it, or `ASSETS` in `sw.js` was bumped. Assets are served from the cache first, so without that the devices keep the old file for good. This is the one line checked by reading the diff: the checker's browser does not hold the old file at the same address.
 
 ## Standing notes from Thorne
 

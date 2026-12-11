@@ -27,6 +27,8 @@ function myDeck(){
 }
 const myIds=()=>Object.keys(myDeck().w);
 const myModes=()=>myDeck().both?['rec','prod']:['rec'];
+/* a Core 1000 word (js/levels.js) has a reading card and a listening card, and no writing card: the TOCFL test has no handwriting */
+const myModesOf=w=>w&&w.core!==undefined?['rec','lis']:myModes();
 const myWord=cid=>myDeck().w[cid.split(':')[0]];
 function myAdd(t,p,m,g){
   t=String(t||'').trim(); if(!t)return null;
@@ -73,22 +75,28 @@ function myFillMissing(){
   });
 }
 function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of new cards is the deck's, whatever the filter */
-  const d=myDeck(), now=Date.now(), learn=[], rev=[], fresh=[], ahead=[];
-  for(const id in d.w){ if(f&&!myInTopic(d.w[id],f))continue; for(const m of myModes()){
+  const d=myDeck(), now=Date.now(), learn=[], rev=[], fresh=[], ahead=[], core=[];
+  for(const id in d.w){ if(f&&!myInTopic(d.w[id],f))continue; for(const m of myModesOf(d.w[id])){
     const cid=id+':'+m, c=d.c[cid];
     if(c&&c.t)continue;                              /* a write card on the ladder is the day's set's (js/term.js) */
-    if(!c||c.st===undefined){fresh.push(cid);continue;}
+    if(!c||c.st===undefined){
+      /* a Core 1000 word's listening card waits for the day after it came in, so its first hearing is not answered from the reading card just seen */
+      if(d.w[id].core!==undefined){if(m==='lis'&&!(tmToday()>(d.w[id].cd||'')))continue;core.push(cid);}
+      else fresh.push(cid);
+      continue;
+    }
     if(c.due<=now)(c.st==='rev'?rev:learn).push(cid); else if(c.st!=='rev')ahead.push(cid);
   }}
   const by=(a,b)=>d.c[a].due-d.c[b].due; learn.sort(by); rev.sort(by); ahead.sort(by);
   const left=Math.max(0,(d.perDay??10)-(d.intro[dkey(new Date())]||0));
-  return {learn,rev,fresh:fresh.slice(0,left),waiting:fresh.length,ahead};
+  /* the Core 1000's words came in at their own daily number (lvCoreIntake), so their new cards are not held back by this one */
+  return {learn,rev,fresh:core.concat(fresh.slice(0,left)),waiting:core.length+fresh.length,ahead};
 }
 function myRate(cid,g){
   const d=myDeck(), now=Date.now(), today=dkey(new Date()); let c=d.c[cid];
   const sched=days=>{c.due=now+fuzz(days)*DAY;c.days=(c.days||0)+1;};
   if(!c||c.st===undefined){
-    d.intro[today]=(d.intro[today]||0)+1;
+    if((myWord(cid)||{}).core===undefined)d.intro[today]=(d.intro[today]||0)+1;   /* a Core 1000 card does not use up the deck's own new cards */
     c=d.c[cid]={st:'learn',S:initS(g),D:initD(g),due:0,last:now,reps:1,lapses:0,days:0};
     if(g===1)c.due=now+MIN; else if(g===2)c.due=now+5*MIN; else if(g===3)c.due=now+10*MIN; else{c.st='rev';sched(nextIntervalDays(c.S));}
   }else if(c.st==='learn'||c.st==='relearn'){
@@ -120,6 +128,7 @@ function mySay(id){const w=myDeck().w[id];if(w)playAudio(w.t,w.p||undefined);}
 function renderMy(){
   const host=document.getElementById('vMy'); if(!host)return;
   if(MY.mode==='study'){myStudyRender();return;}
+  try{lvCoreIntake();}catch(e){}   /* today's Core 1000 words, once the day's set is done (js/levels.js) */
   const d=myDeck(), all=myIds();
   if(MY.tp&&!all.some(id=>myInTopic(d.w[id],MY.tp)))MY.tp=null;      /* the last word left that topic */
   const q=myQueue(MY.tp), name=myScopeName(MY.tp), inTopic=MY.tp?all.filter(id=>myInTopic(d.w[id],MY.tp)).length:all.length;
@@ -151,7 +160,7 @@ function renderMy(){
     </div>
     <div class="card"><div class="lab">${MY.tp?inTopic+' of ':''}${all.length} word${all.length===1?'':'s'}</div>
       ${gaps?`<div class="small muted" style="margin:6px 0 2px">${gaps} word${gaps===1?' is':'s are'} missing pinyin or a meaning · <span class="link" onclick="myFillMissing()">Fill in from the dictionary</span></div>`:''}
-      ${myTopicBar()}
+      ${myTopicBar()}${lvCatBar()}
       ${all.length>6?`<input class="search" id="myQ" placeholder="Search characters, pinyin, meaning or topic" value="${esc(MY.q).replace(/"/g,'&quot;')}" oninput="MY.q=this.value;myListOnly()">`:''}
       <div id="myList">${myRows(myShown())}</div></div>`;
 }
@@ -174,8 +183,8 @@ function myRows(ids){
   const d=myDeck();
   if(!ids.length)return '<div class="small muted" style="padding:10px 0">No match.</div>';
   return ids.map(id=>{const w=d.w[id];return `<div class="my-row"><div class="tr">${dcZh(w.t)}</div>
-    <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
-    ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button><button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
+    <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'} ${lvChipW({t:w.t,mine:1})}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
+    ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}${w.core!==undefined&&!myOnLadder(id)?'':`<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button>`}<button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
 }
 /* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins today's set,
    then the same rungs as a class word's. Taken off, the card goes, with an Undo. */
@@ -399,14 +408,17 @@ function myStudyRender(){
         :`<button class="btn" style="flex:1" onclick="myStop()">Back to My words</button><button class="btn ghost" onclick="go('home')">Today</button>`}</div>`;
     return;
   }
-  const w=myWord(MY.cur), id=MY.cur.split(':')[0], prod=MY.cur.endsWith(':prod'), c=myDeck().c[MY.cur];
+  const w=myWord(MY.cur), id=MY.cur.split(':')[0], prod=MY.cur.endsWith(':prod'), lis=MY.cur.endsWith(':lis'), c=myDeck().c[MY.cur];
   const len=[...w.t].length, size=len<=2?78:len<=4?60:len<=6?44:32;
   const zh=`<div class="bigzh" style="font-size:${size}px">${MY.shown?dcZh(w.t):esc(w.t)}</div>`;   /* the answer side's characters open the dictionary */
   const py=w.p?`<div class="pyline">${tonePinyin(esc(w.p))}</div>`:'';
   const mean=`<div class="meaning" style="font-family:inherit">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>`;
-  const front=prod?`${mean}${py}<div class="hint">write it on paper, then check</div>`:`${zh}<div class="hint">say it and recall the meaning</div>`;
+  const front=prod?`${mean}${py}<div class="hint">write it on paper, then check</div>`
+    :lis?`<div class="row" style="justify-content:center;margin:18px 0 8px"><button class="spk big" title="hear it again" onclick="event.stopPropagation();mySay('${id}')">${SPK_SVG}</button></div><div class="hint">listen · recall the word and its meaning</div>`
+    :`${zh}<div class="hint">say it and recall the meaning</div>`;
   const back=prod?`${zh}${py}${mean}`:`${zh}${py}${mean}`;
-  const tag=`<div class="mtag ${prod?'prod':'rec'}" style="margin-bottom:6px">${prod?'Write':'Recognise'} · My words${!c||c.st===undefined?' · new':''}</div>`;
+  const tag=`<div class="mtag ${prod?'prod':'rec'}" style="margin-bottom:6px">${prod?'Write':lis?'Listen':'Recognise'} · ${w.core!==undefined?'Core 1000':'My words'}${!c||c.st===undefined?' · new':''}</div>`;
+  if(lis&&!MY.shown&&MY.said!==MY.cur){MY.said=MY.cur;playAudio(w.t,w.p||undefined);}   /* a listening card says its word once, as it is shown */
   host.innerHTML=top+`<div class="stage" ${MY.shown?'':'onclick="myReveal()" style="cursor:pointer"'}>${tag}${MY.shown?back+myTopicPills(w):front}
       ${MY.shown?`<div class="row" style="justify-content:center;gap:8px">${mySpk(id)}<button class="btn sm ghost" onclick="event.stopPropagation();myStrokes('${id}')">Strokes</button><button class="btn sm ghost" onclick="event.stopPropagation();MY.mode='list';myOpenAdd('${id}')">Edit</button></div><div id="myStrokeHost" class="strokerow"></div>`:''}</div>
     ${MY.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="g${g}" onclick="myGrade(${g})">${l}<span class="iv">${previewIv(c,'x:rec',g)}</span></button>`).join('')}</div>`

@@ -37,6 +37,7 @@ function drillWords(){
   if(drillScope==='hard') pool=(S.hard||[]).map(id=>byId[id]).filter(Boolean);
   else if(drillScope==='due') pool=WORDS.filter(w=>MODES.some(m=>{const c=S.cards[cardId(w.id,m)];return c&&c.st!==undefined&&c.due<=Date.now();}));
   else if(drillScope==='deck') pool=WORDS.filter(w=>tracked(w.id));
+  else if(drillScope==='cat'){const c=lvCat(drillCat),seen=new Set();pool=c?c.w.map(id=>byId[id]).filter(w=>w&&!seen.has(w.t)&&seen.add(w.t)):[];}   /* a category's class words, each once (js/levels.js) */
   else pool=WORDS.filter(w=>w.l===drillLesson);
   return pool.filter(w=>S.settings.includeNames||!isName(w));
 }
@@ -230,6 +231,7 @@ function drillRenderBase(){
     <button class="${drillScope==='hard'?'on':''}" onclick="drillScope='hard';dq=null;renderDrill()">My hard list (${(S.hard||[]).length})</button>
     <button class="${drillScope==='due'?'on':''}" onclick="drillScope='due';dq=null;renderDrill()">Due now</button>
     <button class="${drillScope==='deck'?'on':''}" onclick="drillScope='deck';dq=null;renderDrill()">Whole deck</button>
+    ${drillScope==='cat'?`<button class="on">${esc(lvCatName())}</button>`:''}
     ${drillScope==='lesson'?lessonPick(drillLesson,'drillLesson=v;dq=null;renderDrill()'):''}
   </div>`;
 
@@ -237,7 +239,7 @@ function drillRenderBase(){
     const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
     el.innerHTML=scopeBar+`
     <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="small muted" style="margin-top:14px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points. Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</div>
+      <div class="small muted" style="margin-top:14px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points. Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</div>
     </div>
     <details class="guide fold-drills"${moreDrills?' open':''} ontoggle="moreDrills=this.open"><summary>More drills · one word at a time, tones, the crash course, listening, speaking, stories, 口試 ›</summary>
       <div class="dgrid" style="margin-top:10px">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
@@ -258,7 +260,8 @@ function drillRenderBase(){
       <div class="muted small" style="margin-top:4px">${drillMode==='dict'?'Each write counted as today’s write of its word, as in today’s set. A missed word outside the term went on your hard list.':'Missed words went on your hard list.'}</div>
       <div class="qfoot" style="margin-top:16px">
         <button class="btn ghost" onclick="dq=null;renderDrill()">Back</button>
-        ${dq.title?'':`<button class="btn" onclick="startDrill('${drillMode}')">Again</button>`}
+        ${drillScope==='cat'&&drillMode==='rec'?`<button class="btn ghost" onclick="startDrill('rec')">Again</button><button class="btn" onclick="dq=null;startDrill('reh')">聽寫 rehearsal · ${esc(lvCatName())}</button>`
+          :dq.title?'':`<button class="btn" onclick="startDrill('${drillMode}')">Again</button>`}
       </div></div>`;
     return;
   }
@@ -328,7 +331,7 @@ function drillDictCard(){
     const w=q.w, st=dq.state, box=document.querySelector('#vDrill .qbox'); if(!box)return;
     const shown=st==='reveal'||st==='done', lad=tmOnLadder(w.id);
     const answer=`<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}</div>
+      <div class="row" style="justify-content:center;gap:9px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
       <div class="meaning">${esc(w.m)}</div>${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`;
     const grades=lad
       ?`<div class="grades ${q.peek?'g2':'g3'}" style="margin-top:12px"><button onclick="drillGrade(1)"><span class="g1">✗ Missed</span></button><button onclick="drillGrade(2)"><span class="g2">~ Shaky</span></button>${q.peek?'':`<button onclick="drillGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>

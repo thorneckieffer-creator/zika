@@ -132,7 +132,7 @@ function tmSitRender(){
       ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
-      <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:21px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}</div>
+      <div class="row" style="justify-content:center;gap:9px"><span class="pyline" style="font-size:21px">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}</div>
       <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
@@ -173,6 +173,7 @@ function tmSitRender(){
 function tmSitDone(el,p){
   const today=tmToday(), tom=tmTomorrow(), ev=tmNextDated(), weak=tmWeakest(20);
   let old=0; try{old=dueCount();}catch(e){}
+  try{if(lvCoreIntake())myBadge();}catch(e){}   /* the Core 1000's words come in once the day's set is done (js/levels.js); they wait in My words */
   const fin=p.total>0;
   const offer=(t,d,js,on)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm${on?'':' ghost'}" onclick="${js}">${on?'Start':'Open'}</button></div>`;
   const evName=ev?(ev.kind==='test'?'Lesson test':ev.kind==='d1'?'聽寫 1':'聽寫 2')+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';

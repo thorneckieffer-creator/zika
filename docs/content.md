@@ -94,3 +94,42 @@ Pairs of patterns that both look as if they fit, each with the one-line test tha
 - **Pick-type sentences** (`pick:`) ask for the whole sentence instead of a word, for word order: where 了 goes, and time-when against duration.
 - Wording follows the course: Taiwan usage, plain English, no linguistics terms beyond the course's own (Vs).
 
+
+## Word levels and the Core 1000 (v71)
+
+Every course word carries Taiwan's official level, so the app can show where it stands against the TOCFL test, and the words of the first three levels that the course does not teach (the **gap words**) can come in through My words.
+
+- **The lists.** 《TBCL華語文詞表2026修訂版》 (13,290 words, levels 1 to 7) and 《通用詞頻表》 (frequency ranks), both from 國家教育研究院 at https://coct.naer.edu.tw/page.jsp?ID=41 under **CC BY 4.0**: they may be shipped with credit, and the credit is in Settings → About and the README. The TOCFL is built on TBCL from 2027, so TBCL is the level the app shows. 《華語八千詞表》 (華測會, tocfl.edu.tw) comes with **no licence**, so only its band number per course word is kept; the list itself is not shipped and My words take TBCL only ([decisions.md](decisions.md), 11 December 2026).
+- **Where they are kept.** Downloaded by hand into `~/.cache/zika-levels/` (`tbcl2026.xlsx`, `freq.xlsx`, `8000.xlsx`), outside the repository. `python3 tools/import_levels.py` reports, `--md` prints the tables below, `--write` writes `data/levels.js` (`LEVELS`). The tool reads the spreadsheets with Python's standard library alone; its header describes the file it writes.
+- **The rules.** A form is a word as written without the homograph number (筆1 → 筆); "爸爸／爸" is two forms and the variant column adds more; a course word "故宮博物院（故宮）" is two forms, "忘（了）" is 忘了 and 忘; a form ending in 兒 also matches it without (一會兒 ↔ 一會); a word listed twice takes its lowest level; a course word found in neither list is **class only**. A course word not in the main list may take its level from the list's appendices (附錄一, 附錄二: names, places, set phrases).
+- **The Core 1000** is TBCL levels 1 to 3: 1,269 words (why, rather than 八千詞 入門 + 基礎: [decisions.md](decisions.md), 11 December 2026). A gap word's reading is the list's, checked against `assets/dict.txt`; where the two differ (78 words) the list's Taiwan reading is kept (血 xiě). Its meaning is hand-written in `tools/content/core-glosses.txt` (`forms | pinyin | meaning`, one line for each of the 488 gap words, the everyday sense first: 裡 "in, inside", 月 "month; moon"); the importer reports any gap word without one, and only then falls back on the first gloss `dict.txt` gives for that reading. After changing the file: `python3 tools/import_levels.py --write`.
+
+What the import found (11 December 2026). The third column counts course words, and several course words can share one list entry (的 is three course words), so it can be more than the entries matched: at level 1, 399 course words match 326 of the 400 entries, which leaves 74 gap words.
+
+| TBCL level | Words in the list | Course words at this level | Gap words (no course word) |
+|---|---|---|---|
+| 1 | 400 | 399 | 74 |
+| 2 | 402 | 267 | 148 |
+| 3 | 467 | 216 | 266 |
+| 4 | 1440 | 231 | 1205 |
+| 5 | 2642 | 65 | 2572 |
+| 6 | 3854 | 11 | 3835 |
+| 7 | 4085 | 5 | 4078 |
+| all | 13290 | 1194 | 12178 |
+
+| Book | Course words | In the TBCL list | Class only (TBCL) |
+|---|---|---|---|
+| 1 | 569 | 469 | 100 |
+| 2 | 659 | 532 | 127 |
+| 3 | 250 | 193 | 57 |
+
+Of the 1,478 course words, 1,194 have a TBCL level (35 of them from an appendix), 1,113 have a 八千詞 band, and 259 are in neither list. Of the Core 1000, 781 are course words and 488 are gap words.
+
+## Categories (v71)
+
+Kinds of word (function words, measure words, time words, eating out …) across the course, the Core 1000 and My words. A category is a tag, never a copy: it names course word ids, places in the TBCL list for gap words, and the forms it lists, by which the app finds the learner's own words.
+
+- **The source is `tools/content/categories.txt`**; its first lines describe the format (`## Name`, then `words:` and `pos:` lines). A category is added or changed there and nowhere else.
+- **`python3 tools/check_categories.py`** reports what each category holds and every listed word neither the course nor the Core 1000 has (it stays, for My words to fill); **`--write`** installs it as `CATEGORIES` in `data/categories.js`. It needs `data/levels.js` first.
+- **A category's key never changes** once it has shipped: it is written from the name, so to rename one, give it its old key on a `key:` line.
+- **Golf** is empty on purpose: Thorne fills it from My words, by putting words under a My words topic called Golf (any category shows the My words under a topic of its own name).

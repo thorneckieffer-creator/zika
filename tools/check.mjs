@@ -30,7 +30,7 @@ for (const f of styles.filter(f => existsSync(join(root, f)))) { const css = rea
   if (srcs[firstJs] !== 'js/core.js') fail('index.html: js/core.js must be the first script of the app (it defines the deck and reads the saved one)'); }
 /* what the worker fetches into its long-lived cache exists */
 for (const m of (read('sw.js').match(/const ASSET_FILES = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'\.\/([^'?]+)/g)) if (!onDiskExactly(m[1])) fail(`sw.js: ASSET_FILES names ${m[1]}, which does not exist`);
-for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/readings.js', 'data/usage.js', 'data/pairs.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
+for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/readings.js', 'data/usage.js', 'data/pairs.js', 'data/levels.js', 'data/categories.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
 if (!/window\.zikaStarted=true/.test(read('js/boot.js'))) fail('js/boot.js: the last line must set window.zikaStarted (index.html reports a failed start by its absence)');
 for (const f of onDisk) if (!code.includes(f)) fail(`${f} is not loaded by index.html`);
 if (code[code.length - 1] !== 'js/boot.js') fail('index.html: js/boot.js must be the last script (it starts the app once everything is defined)');
@@ -84,6 +84,25 @@ const data = name => {
 };
 const WORDS = data('WORDS'), GRAMMAR = data('GRAMMAR'), COMPONENTS = data('COMPONENTS'), READINGS = data('READINGS');
 if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no stories');
+/* the word levels and the categories (v71): every id they name is a course word, every place they name is in the list */
+{ const LEVELS = data('LEVELS'), CATEGORIES = data('CATEGORIES'), ids = new Set((WORDS || []).map(w => w.id));
+  if (LEVELS) {
+    const n = (LEVELS.n || []).reduce((a, b) => a + b, 0);
+    if (!Array.isArray(LEVELS.L) || LEVELS.L.length !== n) fail(`data/levels.js: ${LEVELS.L && LEVELS.L.length} list entries, but the levels add up to ${n}`);
+    for (const id in LEVELS.w || {}) if (!ids.has(id)) fail(`data/levels.js: a level for ${id}, which is not a course word`);
+    (LEVELS.L || []).forEach((r, i) => { const a = String(r).split('|'); if (a.length !== 5 || !(+a[2] >= 1 && +a[2] <= 7) || (a[4] && !ids.has(a[4]))) fail(`data/levels.js: entry ${i} is not forms|pinyin|level|rank|course id`); });
+    for (const i in LEVELS.m || {}) { const a = String((LEVELS.L || [])[i] || '').split('|'); if (!(+a[2] <= 3) || a[4]) fail(`data/levels.js: a meaning for entry ${i}, which is not a Core 1000 gap word`); }
+    if (!/CC BY 4\.0/.test(LEVELS.src || '')) fail('data/levels.js: the credit line (src) must name the licence');
+  }
+  if (CATEGORIES) {
+    const keys = new Set();
+    CATEGORIES.forEach(c => {
+      if (!c.k || keys.has(c.k)) fail(`data/categories.js: the key "${c.k}" is missing or used twice`); keys.add(c.k);
+      (c.w || []).forEach(id => { if (!ids.has(id)) fail(`data/categories.js: ${c.n} names ${id}, which is not a course word`); });
+      (c.g || []).forEach(i => { const a = String(((LEVELS && LEVELS.L) || [])[i] || '').split('|'); if (!(+a[2] <= 3) || a[4]) fail(`data/categories.js: ${c.n} names list entry ${i}, which is not a Core 1000 gap word`); });
+    });
+  }
+}
 
 const booksSrc = (course.match(/const BOOKS\s*=\s*(\[[^\n]*\]);/) || [])[1];
 let BOOKS = null;

@@ -528,9 +528,68 @@ export const scenarios = [
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
     { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `go('set'); document.getElementById('termCard').scrollIntoView()` },
-    { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]` }] }] : []),
+    { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]` },
+    /* v71: the TOCFL map on that deck */
+    { name: 'tocfl', js: `brainView = 'tocfl'; lvOpenLv = 0; go('brain'); const L = lvLevels(5), c = lvCoreMeter();
+        return { levels: [1, 2, 3, 4, 5].map(l => [l, L[l].n, L[l].w, L[l].r, L[l].m, L[l].a, L[l].g].join('/')), core: [c.n, c.w, c.r, c.m, c.g].join('/'), my: Object.keys(myDeck().w).length, code: SYNC.code }` },
+    { name: 'tocfl-level-1', js: `lvOpenLv = 1; renderBrain()` }, { name: 'tocfl-lessons', js: `[...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` }] }] : []),
 
   /* the whole app under random use, with days passing */
+  /* v71: the Core 1000's gap words come into My words at the daily number, only once the day's set is done, and never
+     touch Today's set; the TOCFL map, a category, its drill, the chips, the dates */
+  { name: 'core-1000', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
+    { name: 'before-the-set', js: `
+        window.C = { ok(c, msg) { if (!c) throw new Error('core-1000: ' + msg); return c; },
+          core() { const d = myDeck(); return Object.keys(d.w).filter(id => d.w[id].core !== undefined); },
+          today() { const d = myDeck(), t = tmToday(); return Object.keys(d.w).filter(id => d.w[id].cd === t); },
+          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
+          course: new Set(WORDS.flatMap(w => [w.t, w.t.split('（')[0]])) };
+        go('home'); const p = tmNow(); C.ok(p.left > 0, 'the day set is empty: nothing to wait for');
+        C.ok(lvCoreIntake() === 0, 'Core 1000 words came in before the day set was done'); go('my');
+        C.ok(C.core().length === 0, 'Core 1000 words are in My words before the day set was done');
+        return [p.day, p.total, p.left, S.settings.coreIntake, tmGet().tocfl, tmGet().tocflReg]`, noShot: true },
+    { name: 'the-set-done', js: `const n = C.sit(), p = tmNow(); C.ok(tmLeft() === 0, 'the day set is not done'); window.C.total = p.total; window.C.done = p.done; return [n, p.total, p.done]`, noShot: true },
+    { name: 'my-words-takes-five', js: `go('my'); const ids = C.today(), d = myDeck();
+        C.ok(ids.length === 5, 'took ' + ids.length + ' Core 1000 words, not 5');
+        C.ok(ids.every(id => !C.course.has(d.w[id].t)), 'a course word was copied into My words');
+        C.ok(ids.every(id => (d.w[id].g || []).includes('tcore')), 'a Core 1000 word is not in its topic');
+        const p = tmNow(); C.ok(p.total === C.total && p.left === 0 && p.done === C.done, 'Today set changed: ' + [p.total, p.left, p.done]);
+        return ids.map(id => d.w[id].t + ' ' + d.w[id].p + ' · ' + d.w[id].m)` },
+    { name: 'none-twice', js: `C.ok(lvCoreIntake() === 0, 'more came in the same day'); renderMy(); C.ok(C.today().length === 5, 'more came in the same day'); return C.core().length`, noShot: true },
+    { name: 'no-listen-card-today', js: `myStart('tcore'); let n = 0, lis = 0; while (MY.cur && n < 40) { if (MY.cur.endsWith(':lis')) lis++; myReveal(); myGrade(3); n++; }
+        C.ok(lis === 0, 'a listening card came the day its word came in'); myStop(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return n`, noShot: true },
+    { name: 'next-day-none', js: `myStop(); S.settings.coreIntake = 0; save(); const day = C.next(); C.sit(); go('my'); C.ok(C.today().length === 0, 'words came in with the number at 0'); return [day, C.core().length]`, noShot: true },
+    { name: 'next-day-five', js: `S.settings.coreIntake = 5; save(); const day = C.next(); go('my'); const before = C.today().length; C.sit(); go('my'); const ids = C.today(), rows = lvIdx().rows, d = myDeck();
+        C.ok(before === 0 || tmLeft() === 0, 'words came in before the set was done'); C.ok(ids.length === 5, 'took ' + ids.length);
+        const ranks = C.core().map(id => rows[d.w[id].core].rk); C.ok(ranks.every((r, i) => !i || r >= ranks[i - 1]), 'not most frequent first');
+        return [day, C.core().length, ranks.slice(0, 10)]`, noShot: true },
+    { name: 'a-listen-card', js: `C.total = tmNow().total; myStart('tcore'); let n = 0; while (MY.cur && !MY.cur.endsWith(':lis') && n < 40) { myReveal(); myGrade(3); n++; }
+        C.ok(MY.cur && MY.cur.endsWith(':lis'), 'no listening card'); const st = document.querySelector('#vMy .stage');
+        C.ok(!st.textContent.includes(myWord(MY.cur).t), 'the listening card shows the word on its front');
+        return [n, MY.cur.split(':')[1], st.querySelector('.mtag').textContent]` },
+    { name: 'a-listen-answer', js: `myReveal(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return document.querySelector('#vMy .stage .bigzh').textContent` },
+
+    { name: 'brain-tocfl', js: `brainView = 'tocfl'; lvOpenLv = 0; go('brain'); const t = document.getElementById('vBrain').textContent;
+        C.ok(/Core 1000/.test(t) && /TBCL levels 1–5/.test(t) && /TOCFL · listening and reading/.test(t), 'the TOCFL view is missing a part');
+        const f = lvIdx().list.flatMap(r => r.f); C.ok(new Set(f).size === f.length, 'a word is counted twice in the levels');
+        const c = lvCoreMeter(); return [c.n, c.w, c.r, c.m, c.g]` },
+    { name: 'brain-level-2', js: `lvOpenLv = 2; renderBrain(); return document.querySelectorAll('#vBrain .lvopen .lvrow').length` },
+    { name: 'brain-categories', js: `[...document.querySelectorAll('#vBrain .card')].pop().scrollIntoView()` },
+    { name: 'category-sheet', js: `lvCatOpen('time-words'); const m = document.getElementById('shSheet'); C.ok(m.style.display === 'flex', 'no sheet');
+        return [m.querySelectorAll('.lvrow').length, m.querySelector('.small.muted').textContent, !!m.querySelector('.btn.big')]` },
+    { name: 'category-drill', js: `lvCatDrill('time-words'); C.ok(drillScope === 'cat' && dq && dq.qs.length, 'the category drill did not start');
+        const ws = drillWords(); C.ok(new Set(ws.map(w => w.t)).size === ws.length, 'a word twice in the category drill'); return [drillMode, dq.qs.length, ws.length]` },
+    { name: 'category-drill-done', js: `dq.i = dq.qs.length; renderDrill(); const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)); C.ok(b, 'no rehearsal offered'); return b.textContent` },
+    { name: 'category-rehearsal', js: `[...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)).click(); return document.getElementById('vDrill').textContent.slice(0, 160)` },
+    { name: 'my-words-chips', js: `drillScope = 'lesson'; go('my'); C.ok(document.querySelector('#vMy .lvcats'), 'no category row'); C.ok(document.querySelector('#vMy .lvc'), 'no level chip'); return document.querySelectorAll('#vMy .lvcats button').length` },
+    { name: 'library-chips', js: `shOpenLesson(31); C.ok(document.querySelector('#vLib .lvcats'), 'no category row'); C.ok(document.querySelector('#vLib .lvc'), 'no level chip'); return [...document.querySelectorAll('#vLib .lvc')].slice(0, 6).map(e => e.textContent)` },
+    { name: 'dictionary-chip', js: `dcOpen('學生'); return (document.querySelector('.dc-head .lvc') || {}).textContent` },
+    { name: 'settings-dates', js: `dcClose(); go('set'); const t = document.getElementById('termCard'); t.scrollIntoView(); C.ok(t.querySelector('[aria-label="TOCFL test first day"]').value === '2027-05-15', 'no TOCFL date');
+        C.ok(/CC BY 4.0/.test(document.getElementById('aboutCard').textContent), 'no credit in About'); return [...t.querySelectorAll('input[aria-label^="TOCFL"]')].map(i => i.value)` },
+    { name: 'today-in-march', js: `__setNow(Date.parse('2027-03-10T09:30:00+08:00')); tmDayTurn(); go('home'); const c = document.querySelector('#vHome .coming');
+        C.ok(/TOCFL registration opens/.test(c.textContent), 'the registration is not on Today 30 days out'); return c.textContent.replace(/ +/g, ' ').slice(0, 200)` }] },
+
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
   { name: 'roam-b', fixture: 'deck', sizes: ['tablet'], monkeys: [{ name: 'roam', steps: 260, seed: 8, dayEvery: 90 }] },
 ];

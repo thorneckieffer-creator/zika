@@ -42,7 +42,7 @@ function rhLesson(l,k){
   rhRun(ids,'聽寫 rehearsal · Book '+bookOf(l)+' Lesson '+lnInBook(l)+(k?' · '+tmSetName(k):''),view);
 }
 function rhGo(){
-  const ids=rhPool(RH.k), name=drillScope==='lesson'?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+(RH.k?' · '+tmSetName(RH.k):''):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':'the whole deck';
+  const ids=rhPool(RH.k), name=drillScope==='lesson'?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+(RH.k?' · '+tmSetName(RH.k):''):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?lvCatName():'the whole deck';
   rhRun(drillScope==='lesson'?ids:shuf(ids).slice(0,40),'聽寫 rehearsal · '+name,'drill');
 }
 function rhSay(){const id=RH.ids[RH.i];if(id)speakWord(id);}
@@ -78,7 +78,7 @@ function rhRender(){
   if(RH.phase==='pick'){
     const lesson=drillScope==='lesson', Lm=lesson&&tmM().lessons.find(x=>x.l===drillLesson), n=rhPool(RH.k).length;
     el.innerHTML=`<div class="rev-top"><span class="mtag prod">聽寫 rehearsal</span><span><span class="link" onclick="rhExit()">← drills</span></span></div>
-    <div class="card"><div class="lab">${lesson?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+' · '+esc(LESSON_TITLES[drillLesson]||''):'From '+(drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':'the whole deck')}</div>
+    <div class="card"><div class="lab">${lesson?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+' · '+esc(LESSON_TITLES[drillLesson]||''):'From '+(drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'the whole deck')}</div>
       ${Lm?`<div class="seg" style="margin:6px 0 12px">${[[1,tmSetName(1)+' · '+Lm.sets[0].ids.length],[2,tmSetName(2)+' · '+Lm.sets[1].ids.length],[0,'Whole lesson · '+Lm.n]].map(([k,t])=>`<button class="${RH.k===k?'on':''}" onclick="RH.k=${k};rhRender()">${t}</button>`).join('')}</div>`:''}
       <div class="small muted" style="margin-bottom:14px">Each word is only heard, in a random order. Write the whole run on paper; ask for the pinyin, then the meaning, only if you need them. At the end you mark each word ✓ ~ ✗ on one screen, and each mark counts as that word’s write for today.</div>
       <button class="btn big" ${n?'':'disabled'} onclick="rhGo()">Start · ${n} word${n===1?'':'s'}</button></div>`;

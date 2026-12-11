@@ -1,0 +1,492 @@
+# Core 1000 glosses: hand-written meanings for the Core 1000 words the course does not teach.
+# Read by tools/import_levels.py in place of the dictionary's first gloss (CC-CEDICT's first sense is often not the everyday one).
+# One line a word: forms | pinyin | meaning. Forms and pinyin as in the level list (alternatives joined by ／).
+# Meanings: plain English, most common sense first, a second common sense after "; ".
+八 | bā | eight
+車子／車 | chēzi | car; vehicle
+二 | èr | two
+兒子 | érzi | son
+國 | guó | country
+號 | hào | number; day of the month
+後 | hòu | after; behind, back
+腳 | jiǎo | foot
+九 | jiǔ | nine
+六 | liù | six
+路 | lù | road
+沒有 | méiyǒu | to not have; did not
+們 | men | plural suffix for people
+七 | qī | seven
+前 | qián | in front; before, ago
+日 | rì | day; sun
+三 | sān | three
+十 | shí | ten
+四 | sì | four
+臺灣人 | táiwānrén | Taiwanese person
+外 | wài | outside
+晚安 | wǎn'ān | good night
+姓名 | xìngmíng | full name
+星期天／星期日 | xīngqítiān | Sunday
+星期一 | xīngqíyī | Monday
+一 | yī | one
+一月 | yīyuè | January
+元 | yuán | dollar (unit of money)
+月 | yuè | month; moon
+早安 | zǎo'ān | good morning
+杯子 | bēizi | cup, glass
+邊 | biān | side
+病 | bìng | illness; to be ill
+鼻子／鼻 | bízi | nose
+唱 | chàng | to sing
+出 | chū | to go out; to come out
+打開 | dǎkāi | to open; to turn on
+電腦 | diànnǎo | computer
+讀 | dú | to read; to study
+耳朵 | ěrduǒ | ear
+飯 | fàn | cooked rice; meal
+歌 | gē | song
+黑 | hēi | black; dark
+紅 | hóng | red
+後年 | hòunián | the year after next
+畫 | huà | to draw, to paint; picture
+雞 | jī | chicken
+進 | jìn | to enter, to come in
+酒 | jiǔ | alcohol, liquor
+句子 | jùzi | sentence
+開車 | kāichē | to drive (a car)
+看到 | kàndào | to see
+裡 | lǐ | in, inside
+禮拜天 | lǐbàitiān | Sunday
+男 | nán | male; man
+牛 | niú | cow, ox
+牛奶 | niúnǎi | milk
+女 | nǚ | female; woman
+前年 | qiánnián | the year before last
+前天 | qiántiān | the day before yesterday
+球 | qiú | ball
+雙 | shuāng | pair; measure word for pairs
+它 | tā | it
+跳 | tiào | to jump
+跳舞 | tiàowǔ | to dance
+外國 | wàiguó | foreign country
+外頭 | wàitou | outside
+星期 | xīngqí | week
+眼睛 | yǎnjīng | eye
+右 | yòu | right (side)
+早餐／早飯 | zǎocān | breakfast
+豬 | zhū | pig
+嘴巴／嘴 | zuǐbā | mouth
+左 | zuǒ | left (side)
+棒 | bàng | great, excellent; stick
+北 | běi | north
+別人 | biérén | other people
+病人 | bìngrén | patient, sick person
+部 | bù | part; measure word for films, cars
+部分 | bùfèn | part
+場 | chǎng | measure word for events, games; field
+電子郵件／電郵 | diànzǐ yóujiàn | email
+第一 | dìyī | first
+敢 | gǎn | to dare
+狗 | gǒu | dog
+火 | huǒ | fire
+講 | jiǎng | to speak, to say
+家庭 | jiātíng | family; home
+計劃 | jìhuà | plan; to plan
+緊張 | jǐnzhāng | nervous
+可愛 | kě'ài | cute, adorable
+苦 | kǔ | bitter; hard (of life)
+哭 | kū | to cry
+拉 | lā | to pull
+老人 | lǎorén | old person
+臉 | liǎn | face
+綠 | lǜ | green
+馬 | mǎ | horse
+貓 | māo | cat
+名 | míng | name; place (in a ranking)
+南 | nán | south
+鳥 | niǎo | bird
+努力 | nǔlì | to work hard; hard-working
+片 | piàn | slice; measure word for flat pieces
+全 | quán | all, whole
+全部 | quánbù | all, whole
+聲 | shēng | sound, voice
+市場 | shìchǎng | market
+樹 | shù | tree
+所 | suǒ | measure word for schools; place
+臺 | tái | measure word for machines; stage
+聽到 | tīngdào | to hear
+圖 | tú | picture, diagram; map
+屋子／屋 | wūzi | house; room
+西 | xī | west
+相信 | xiāngxìn | to believe
+小時候 | xiǎoshíhòu | as a child, in childhood
+小朋友 | xiǎopéngyǒu | child, kid
+信 | xìn | letter (mail); to believe
+心 | xīn | heart
+辛苦 | xīnkǔ | hard, tiring; to work hard
+學習 | xuéxí | to learn, to study
+呀 | ya | particle like 啊 (after a vowel)
+一半 | yībàn | half
+一下／一下子 | yīxià | a moment; (after a verb) a little
+醫院 | yīyuàn | hospital
+有的 | yǒude | some
+語 | yǔ | language, speech
+找到 | zhǎodào | to find
+隻 | zhī | measure word for animals; one of a pair
+重 | zhòng | heavy; important
+中間 | zhōngjiān | the middle; between
+阿姨 | āyí | aunt; auntie (polite for older woman)
+笨 | bèn | stupid
+冰塊 | bīngkuài | ice cube
+冰淇淋 | bīngqílín | ice cream
+冰箱 | bīngxiāng | refrigerator, fridge
+不見了 | bùjiànle | to be missing, to be gone
+菜單 | càidān | menu
+草 | cǎo | grass
+炒 | chǎo | to stir-fry
+叉子／叉 | chāzi | fork
+匙 | chí | spoon
+臭 | chòu | smelly, stinky
+聰明 | cōngmíng | clever, smart
+從前 | cóngqián | in the past; once upon a time
+袋 | dài | bag, sack
+大門 | dàmén | main gate, front door
+刀子／刀 | dāozi | knife
+大衣 | dàyī | overcoat
+燈 | dēng | light, lamp
+電梯 | diàntī | elevator
+點心 | diǎnxīn | snack, light refreshment
+地址 | dìzhǐ | address
+東 | dōng | east
+飯店 | fàndiàn | hotel; restaurant
+飛 | fēi | to fly
+罐 | guàn | can, tin; measure word for cans
+罐子 | guànzi | jar, can
+果汁 | guǒzhī | fruit juice
+號碼 | hàomǎ | number
+河 | hé | river
+盒 | hé | small box; measure word for boxes
+盒子 | hézi | box
+火腿 | huǒtuǐ | ham
+護士 | hùshì | nurse
+寄 | jì | to mail, to send
+渴 | kě | thirsty
+課本 | kèběn | textbook
+可樂 | kělè | cola
+客氣 | kèqì | polite; to be overly polite
+褲子／褲 | kùzi | trousers, pants
+藍 | lán | blue
+零 | líng | zero
+樓上 | lóushàng | upstairs
+樓梯 | lóutī | stairs
+慢跑 | mànpǎo | to jog; jogging
+饅頭 | mántou | steamed bun
+帽子／帽 | màozi | hat, cap
+門票 | ménpiào | admission ticket
+奶茶 | nǎichá | milk tea
+奶奶 | nǎinai | grandma (father's mother)
+難過 | nánguò | sad, upset
+男生 | nánshēng | boy, male student; guy
+女生 | nǚshēng | girl, female student
+盤 | pán | plate; measure word for dishes
+盤子 | pánzi | plate, dish
+跑步 | pǎobù | to run (for exercise)
+瓶 | píng | bottle; measure word for bottles
+蘋果 | píngguǒ | apple
+汽水 | qìshuǐ | soda, soft drink
+裙子／裙 | qúnzi | skirt
+熱狗 | règǒu | hot dog
+三明治 | sānmíngzhì | sandwich
+色 | sè | color
+上學 | shàngxué | to go to school
+市 | shì | city
+十字路口 | shí zì lù kǒu | crossroads, intersection
+書包 | shūbāo | schoolbag
+書店 | shūdiàn | bookstore
+書房 | shūfáng | study (room)
+叔叔／叔 | shúshu | uncle (father's younger brother)
+司機 | sījī | driver
+湯匙 | tāngchí | spoon
+頭髮／髮 | tóufǎ | hair (on the head)
+下班 | xiàbān | to get off work
+香蕉 | xiāngjiāo | banana
+信用卡 | xìnyòngkǎ | credit card
+洗手間 | xǐshǒujiān | restroom, toilet
+洗澡 | xǐzǎo | to bathe, to shower
+雪 | xuě | snow
+眼鏡 | yǎnjìng | glasses
+野餐 | yěcān | picnic; to have a picnic
+爺爺 | yéye | grandpa (father's father)
+一塊 | yīkuài | a piece; one dollar
+游 | yóu | to swim
+郵票 | yóupiào | postage stamp
+有錢 | yǒuqián | rich
+有用 | yǒuyòng | useful
+週日 | zhōurì | Sunday
+週一 | zhōuyī | Monday
+字典 | zìdiǎn | dictionary
+背 | bèi | back (of the body)
+背 | bēi | to carry on the back
+便當 | biàndāng | boxed meal, bento
+餅 | bǐng | flat cake, pancake
+餅乾 | bǐnggān | cookie, cracker
+必須／須 | bìxū | must, to have to
+不用 | bùyòng | no need to
+草莓 | cǎoméi | strawberry
+廁所 | cèsuǒ | toilet, restroom
+出國 | chūguó | to go abroad
+出口 | chūkǒu | exit; to export
+詞 | cí | word
+大學生 | dàxuéshēng | university student
+電影院 | diànyǐngyuàn | movie theater
+地鐵 | dìtiě | subway, metro
+底下 | dǐxia | under, beneath
+豆腐 | dòufǔ | tofu
+豆漿 | dòujiāng | soy milk
+讀書 | dúshū | to study; to read books
+耳機 | ěrjī | headphones, earphones
+番茄 | fānqié | tomato
+肥皂 | féizào | soap
+封 | fēng | measure word for letters
+鳳梨 | fènglí | pineapple
+父親 | fùqīn | father
+服務 | fúwù | service; to serve
+剛才 | gāngcái | just now
+逛街 | guàngjiē | to go shopping, to walk around town
+寒假 | hánjià | winter vacation
+黑板 | hēibǎn | blackboard
+壞處 | huàichù | harm, downside
+華語 | huáyǔ | Chinese language (Mandarin)
+回答／答 | huídá | to answer, to reply
+回信 | huíxìn | to write back; a reply
+或者／或 | huòzhě | or
+急 | jí | urgent; anxious, in a hurry
+假 | jià | vacation, time off
+醬 | jiàng | sauce, paste; jam
+教育 | jiàoyù | education; to educate
+加上 | jiāshàng | plus, on top of that; to add
+顆 | kē | measure word for small round things
+客滿 | kèmǎn | full, no seats left
+口袋 | kǒudài | pocket
+零錢 | língqián | small change, coins
+鄰居 | línjū | neighbor
+流汗 | liúhàn | to sweat
+流行 | liúxíng | popular, fashionable; to spread
+例子／例 | lìzi | example
+亂 | luàn | messy, in disorder; randomly
+滿 | mǎn | full
+毛巾 | máojīn | towel
+毛衣 | máoyī | sweater
+夢 | mèng | dream; to dream
+木瓜 | mùguā | papaya
+母親 | mǔqīn | mother
+沐浴乳 | mùyùrǔ | body wash, shower gel
+鬧鐘 | nàozhōng | alarm clock
+那樣 | nàyàng | like that, that kind of
+內 | nèi | inside, within
+能夠 | nénggòu | to be able to
+牛排 | niúpái | steak
+排隊 | páiduì | to line up, to queue
+拍照 | pāizhào | to take a picture
+泡麵 | pàomiàn | instant noodles
+皮鞋 | píxié | leather shoes
+葡萄 | pútáo | grape
+簽證 | qiānzhèng | visa
+巧克力 | qiǎokèlì | chocolate
+球拍 | qiúpāi | racket, paddle
+認真 | rènzhēn | conscientious, serious; earnestly
+入口 | rùkǒu | entrance
+沙發 | shāfā | sofa
+上床 | shàngchuáng | to go to bed
+手套 | shǒutào | gloves
+死 | sǐ | to die; dead
+太陽 | tàiyáng | sun
+糖果 | tángguǒ | candy
+套 | tào | set; measure word for sets, suits
+停車場 | tíngchēchǎng | parking lot
+頭痛 | tóutòng | to have a headache; headache
+哇 | wā | wow
+忘記 | wàngjì | to forget
+襪子／襪 | wàzi | socks
+衛生紙 | wèishēngzhǐ | toilet paper, tissue
+危險 | wéixiǎn | dangerous; danger
+聞 | wén | to smell
+文法 | wénfǎ | grammar
+舞 | wǔ | dance
+向 | xiàng | towards, to (a direction)
+校園 | xiàoyuán | campus
+洗髮精 | xǐfǎjīng | shampoo
+行李 | xínglǐ | luggage
+信箱 | xìnxiāng | mailbox; email inbox
+洗衣機 | xǐyījī | washing machine
+學生證 | xuéshēngzhèng | student ID card
+牙膏 | yágāo | toothpaste
+洋蔥 | yángcōng | onion
+鑰匙 | yàoshi | key
+牙刷 | yáshuā | toothbrush
+已 | yǐ | already
+遊戲 | yóuxì | game
+雨傘 | yǔsǎn | umbrella
+雨衣 | yǔyī | raincoat
+髒 | zāng | dirty
+長大 | zhǎngdà | to grow up
+照顧 | zhàogù | to take care of, to look after
+只有 | zhǐyǒu | only, just; only if
+只好 | zhǐhǎo | to have no choice but to
+中心 | zhōngxīn | center
+週 | zhōu | week
+倍 | bèi | times (as much), -fold
+標準 | biāozhǔn | standard; correct, proper
+伯父 | bófù | uncle (father's elder brother)
+步 | bù | step
+不停 | bùtíng | without stopping, nonstop
+不只 | bùzhǐ | not only
+餐桌 | cānzhuō | dining table
+乘 | chéng | to ride (a vehicle); to multiply
+程度 | chéngdù | level, degree
+成功 | chénggōng | to succeed; success
+除 | chú | except; to divide (math)
+春季 | chūnjì | spring (season)
+出生 | chūshēng | to be born
+從來 | cónglái | always; (with 不/沒) never
+答案 | dá'àn | answer
+帶來 | dàilái | to bring
+大陸 | dàlù | mainland China; continent
+得到 | dédào | to get, to obtain
+等到 | děngdào | by the time, when; to wait until
+底 | dǐ | bottom; end (of a month, year)
+動 | dòng | to move
+東方 | dōngfāng | east; the East
+豆子／豆 | dòuzi | bean
+朵 | duǒ | measure word for flowers, clouds
+多麼 | duōme | how (good, etc.)!
+煩 | fán | annoyed; annoying
+房 | fáng | room; house
+方 | fāng | side, direction; square
+方面 | fāngmiàn | aspect, side, respect
+房屋 | fángwū | house, housing
+方向 | fāngxiàng | direction
+改 | gǎi | to change, to correct
+剛好 | gānghǎo | just right; as it happens
+公路 | gōnglù | highway, road
+工人 | gōngrén | worker
+姑姑／姑 | gūgu | aunt (father's sister)
+櫃子／櫃 | guìzi | cabinet, cupboard
+姑媽 | gūmā | aunt (father's sister)
+國小 | guóxiǎo | elementary school
+害怕 | hàipà | to be afraid
+汗 | hàn | sweat
+合作 | hézuò | to cooperate; cooperation
+畫家 | huàjiā | painter, artist
+環保 | huánbǎo | environmental protection; eco-friendly
+極 | jí | extremely
+加班 | jiābān | to work overtime
+減 | jiǎn | to reduce; to subtract, minus
+叫做 | jiàozuò | to be called
+假日 | jiàrì | holiday, day off
+結果 | jiéguǒ | result; in the end
+接著 | jiēzhe | next, then; to follow
+經常 | jīngcháng | often, frequently
+金色 | jīnsè | gold (color), golden
+開會 | kāihuì | to have a meeting
+開玩笑 | kāi wánxiào | to joke, to kid
+看法 | kànfǎ | opinion, view
+咳 | ké | to cough
+咳嗽 | késòu | to cough
+困難 | kùnnán | difficult; difficulty
+籃 | lán | basket
+籃子 | lánzi | basket
+老闆娘 | lǎobǎnniáng | female owner; the boss's wife
+老太太 | lǎotàitai | old lady
+類 | lèi | kind, type
+涼 | liáng | cool, cold
+禮貌 | lǐmào | manners, courtesy; polite
+零用錢 | língyòngqián | pocket money, allowance
+例如 | lìrú | for example
+毛 | máo | hair, fur
+米 | mǐ | rice (uncooked); meter
+母語 | mǔyǔ | native language, mother tongue
+爬 | pá | to climb; to crawl
+派對 | pàiduì | party
+拼音 | pīnyīn | pinyin, phonetic spelling
+氣 | qì | air, gas; anger
+淺 | qiǎn | shallow; light (of colors)
+晴天 | qíngtiān | sunny day
+其實 | qíshí | actually, in fact
+其中 | qízhōng | among them, of which
+日記 | rìjì | diary
+散步 | sànbù | to take a walk
+商人 | shāngrén | businessperson, merchant
+上衣 | shàngyī | top, upper garment
+深 | shēn | deep; dark (of colors)
+身邊 | shēnbiān | by one's side
+身高 | shēngāo | height
+時 | shí | time; when
+時差 | shíchā | time difference; jet lag
+時鐘／鐘 | shízhōng | clock
+熟 | shóu | cooked, ripe; familiar
+數 | shǔ | to count
+刷 | shuā | to brush; brush
+睡衣 | shuìyī | pajamas
+書架 | shūjià | bookshelf
+書桌 | shūzhuō | desk
+孫女 | sūnnǚ | granddaughter
+孫子 | sūnzi | grandson
+鎖 | suǒ | to lock; lock
+套餐 | tàocān | set meal, combo
+題 | tí | question, problem (on a test)
+題目 | tímù | question (on a test); title
+廳 | tīng | hall; (living) room
+同班 | tóngbān | in the same class
+同時 | tóngshí | at the same time
+同樣 | tóngyàng | the same; likewise
+拖鞋 | tuōxié | slippers
+外公 | wàigōng | grandpa (mother's father)
+外婆 | wàipó | grandma (mother's mother)
+蚊子／蚊 | wénzi | mosquito
+臥房 | wòfáng | bedroom
+臥室 | wòshì | bedroom
+箱 | xiāng | box, case
+香味 | xiāngwèi | fragrance, nice smell
+箱子 | xiāngzi | box; suitcase
+小費 | xiǎofèi | tip (gratuity)
+信封 | xìnfēng | envelope
+星星 | xīngxing | star
+心情 | xīnqíng | mood
+許多 | xǔduō | many, a lot of
+眼 | yǎn | eye
+藥房 | yàofáng | pharmacy
+要求 | yāoqiú | to require, to ask for; demand
+夜 | yè | night
+夜晚 | yèwǎn | night, nighttime
+也許 | yěxǔ | perhaps, maybe
+衣架 | yījià | clothes hanger
+意見 | yìjiàn | opinion, view; suggestion
+陰天 | yīntiān | cloudy day, overcast
+一切 | yīqiè | everything, all
+以上 | yǐshàng | above, over; the above
+以下 | yǐxià | below, under; the following
+用法 | yòngfǎ | usage, how to use
+有效 | yǒuxiào | effective; valid
+原因 | yuányīn | reason, cause
+院子／院 | yuànzi | yard, courtyard
+約會 | yuēhuì | date, appointment
+月臺 | yuètái | (train) platform
+早點 | zǎodiǎn | breakfast
+雜誌 | zázhì | magazine
+正 | zhèng | just (doing); upright, correct
+整 | zhěng | whole; exactly (of time)
+枕頭 | zhěntou | pillow
+汁 | zhī | juice
+知識 | zhīshì | knowledge
+鐘 | zhōng | clock; bell
+中式 | zhōngshì | Chinese-style
+中學 | zhōngxué | secondary school
+抓 | zhuā | to grab, to catch
+主人 | zhǔrén | host; owner
+住址 | zhùzhǐ | address
+子 | zǐ | child; son
+自然 | zìrán | nature; natural
+自由 | zìyóu | freedom; free
+座 | zuò | measure word for buildings, mountains
+做生意 | zuò shēngyi | to do business
+作文 | zuòwén | essay, composition

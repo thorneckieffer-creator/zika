@@ -72,6 +72,12 @@ function renderSet(){
   cards.sort((a,b)=>rank(a)-rank(b)).forEach(c=>v.appendChild(c));
   const tail=[...v.children].find(x=>x.className&&/small muted/.test(x.className)&&/keyboard/.test(x.textContent)); if(tail)v.appendChild(tail);
 }catch(e){}
+  /* the sources the app stands on, and their licences */
+  try{document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="card" id="aboutCard"><div class="lab">About</div>
+    <div class="small" style="line-height:1.55">
+      <p style="margin:0 0 8px">${esc((typeof LEVELS!=='undefined'&&LEVELS.src)||'').replace(/https?:\/\/\S+?(?=,)/,'<a class="link" href="https://coct.naer.edu.tw/page.jsp?ID=41" target="_blank" rel="noopener">coct.naer.edu.tw</a>').replace('CC BY 4.0','<a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>')}</p>
+      <p style="margin:0 0 8px">Dictionary: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0). Stroke order: <a class="link" href="https://hanziwriter.org/" target="_blank" rel="noopener">Hanzi Writer</a> and Make Me a Hanzi. Scheduling: FSRS-5.</p>
+      <p style="margin:0" class="muted">Word lists follow <i>A Course in Contemporary Chinese</i> (NTNU MTC). A personal study tool, not affiliated with NTNU, the publisher or the TOCFL.</p></div></div>`);}catch(e){}
   /* version line last */
   try{
   document.getElementById('vSet').insertAdjacentHTML('beforeend',`<div class="small muted" style="text-align:center;margin:0 0 10px">字卡 v${APP_VERSION} · ${WORDS.length} words · ${BOOKS.length} books · this device: ${esc(DEVICE.name)}</div>`);
@@ -170,6 +176,7 @@ function cardStratPanel(){
     ${row('Most writes in a day','the ceiling of the day’s set',`<input type="number" aria-label="Daily ceiling" min="20" max="400" value="${T.cap||TM_CAP}" onchange="tmSetNum('cap',this.value,20,400,${TM_CAP});renderSet()">`)}
     ${row('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first; the rest waits for the next day',num('oldCap',0,200,15,'Older books a day'))}
     ${row('Crash-course words onto the ladder','a day, in Catch-up, once today’s set is done; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
+    ${row('Core 1000 words a day','words of TOCFL levels 1–3 the course does not teach, into My words once today’s set is done, most frequent first; read and listen, never written; 0 stops them',num('coreIntake',0,50,5,'Core 1000 words a day'))}
     ${row('New grammar cards a day','cloze cards; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4,'New grammar cards a day'))}
     ${row('Desired retention','the older books and the grammar cards only; 85–90% is the sweet spot, 95% roughly doubles their load',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" aria-label="Desired retention" onchange="S.settings.retention=this.value/100;save()" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
   </div>`;
@@ -238,6 +245,8 @@ function termPanel(){
     ${row('Name','shown on Today',`<input class="myin tsn" aria-label="Term name" value="${esc(T.name||'').replace(/"/g,'&quot;')}" placeholder="Winter term" onchange="tmSetField('name',this.value)">`)}
     ${row('Starts and ends','the ladder runs through weekends and holidays until the last day',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.start,"tmSetField('start',this)",'Term starts')}${date(T.end,"tmSetField('end',this)",'Term ends')}</div>`)}
     ${row('Final exam','optional; empty until there is a date',date(T.final,"tmSetField('final',this)",'Final exam'))}
+    ${row('TOCFL test','optional; first and last day. On Today from 30 days out, and in Brain → TOCFL',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocfl,"tmSetField('tocfl',this)",'TOCFL test first day')}${date(T.tocfl2,"tmSetField('tocfl2',this)",'TOCFL test last day')}</div>`)}
+    ${row('TOCFL registration','optional; opens and closes',`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${date(T.tocflReg,"tmSetField('tocflReg',this)",'TOCFL registration opens')}${date(T.tocflReg2,"tmSetField('tocflReg2',this)",'TOCFL registration closes')}</div>`)}
     ${row('A set opens','days before its 聽寫: its words are new over the first of them, and the last one is the eve',num(T.lead||TM_LEAD,1,7,"tmSetNum('lead',this.value,1,7,"+TM_LEAD+")",'Lead days'))}
     <div class="tsched">${rows}</div>
     ${off?`<div class="small muted" style="margin-top:10px">No class: ${esc(off)}. The writing goes on through them.</div>`:''}
@@ -287,5 +296,5 @@ function tmSetSplit(l,v){const L=tmGet().lessons[l];if(!L)return;const n=parseIn
 function tmCanDrop(l){const L=tmGet().lessons[l]||{};if(['d1','d2','wb','test'].some(k=>tmIsDay(L[k])))return false;return !(LESSON_WORDS[l]||[]).some(w=>tmWordSt(w.id));}
 function tmAddLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);const l=ks.length?Math.max(...ks)+1:shLesson();T.lessons[l]={};tmEdited();tmSetDrawn();}
 function tmDropLesson(){const T=tmGet(),ks=Object.keys(T.lessons).map(Number);if(!ks.length)return;const l=Math.max(...ks);if(!tmCanDrop(l))return;delete T.lessons[l];tmEdited();tmSetDrawn();}
-const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper','Confidence · shared with Notion'];
+const SET_ORDER=['Set up your iPhone or iPad','This iPhone','This iPad','Term schedule','Cloud sync','Card strategy','Offline & audio','Audio & strokes','Backup','Look & feel','Card types','Paper','Confidence · shared with Notion','About'];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */
