@@ -4,7 +4,15 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**What is live:** v76, pushed on 12 December on his word (`main` = `origin/main` = `09d9a01`).
+**What is live:** v76. All eight commits, v69 to v76, were pushed together on 12 December at about 10:00 Taipei on his word (`origin/main` = `09d9a01`). His three devices went from v69 straight to v76.
+
+**What no one has tested on a real device:** every release from v69 to v77 was tested in desktop Chrome and in headless Chrome at phone and tablet sizes, with synthetic touch, and nowhere else. Not tested:
+- Safari on the Mac;
+- his iPhone or his iPad;
+- real fingers;
+- VoiceOver;
+- the v76 sync merge against the real room (only a stand-in for it);
+- the v69 term migration on a deck other than a copy of his backup.
 
 **Local and unpushed, waiting for his yes:** v77, one commit on `main` (`v77 — less on every page, and more of it answers a tap`), passed by the checker on its fourth pass. The work commits are kept on the branches `prompt-10-wip` and `v77`.
 
