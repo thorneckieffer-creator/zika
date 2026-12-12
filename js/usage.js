@@ -139,7 +139,7 @@ function usRender(){
         <div class="us-word"><b class="zh" lang="zh-Hant">${dcZh(w.t)}</b> <span>${tonePinyin(esc(w.p))}</span> · ${esc(w.m)}</div>`:''}</div>
       ${UQ.shown&&others.length?`<div class="us-box"><div class="us-h">also</div>${others.map(k=>usRow(w,k)).join('')}</div>`:''}
     </div>
-    ${UQ.shown?`<div class="grades us-grades"><button onclick="usGrade(0)"><span class="g1">Missed</span><span class="iv">go over it again</span></button><button onclick="usGrade(1)"><span class="g3">Got it</span><span class="iv">next phrase</span></button></div>
+    ${UQ.shown?`<div class="grades us-grades"><button data-sw="l" onclick="usGrade(0)"><span class="g1">Missed</span><span class="iv">go over it again</span></button><button data-sw="r" onclick="usGrade(1)"><span class="g3">Got it</span><span class="iv">next phrase</span></button></div>
       <div class="small muted" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> got it · <span class="link" onclick="usHome()">stop</span></div>`
     :`<div style="margin-top:16px"><button class="btn big" onclick="usShow()">Show answer</button></div>
       <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span><span class="link" onclick="usHome()">stop</span></div>`}`;

@@ -11,6 +11,8 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 5. `08-class-words-parts-of-speech-notion-links.md` (added late on 11 December; if `07` is already under way, run this straight after it)
 6. `07-design-timelapse-brain.md`
 7. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so.
+8. `10-less-on-every-page.md` (12 December; run as v77 on his word, before `09`).
+9. `09-harden-what-is-live.md` (12 December; not run yet. Its part 1 touches the same pages as `10`, so it starts from v77.)
 
 ## Running them one after another, with Thorne away
 

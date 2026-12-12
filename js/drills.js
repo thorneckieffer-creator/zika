@@ -215,27 +215,19 @@ function drillRenderCard(){
 /* the menu, the score card, or one question of a rec / tone / dict / sent / speak drill */
 function drillRenderBase(){
   const el=document.getElementById('vDrill');
-  /* the menu's only bar is where the words come from; the drills themselves are the tiles below it */
-  const scopeBar=`
-  <div class="segbar"><span class="cap">From</span>
-    <button class="${drillScope==='lesson'?'on':''}" onclick="drillScope='lesson';dq=null;renderDrill()">A lesson</button>
-    <button class="${drillScope==='hard'?'on':''}" onclick="drillScope='hard';dq=null;renderDrill()">My hard list (${(S.hard||[]).length})</button>
-    <button class="${drillScope==='due'?'on':''}" onclick="drillScope='due';dq=null;renderDrill()">Due now</button>
-    <button class="${drillScope==='deck'?'on':''}" onclick="drillScope='deck';dq=null;renderDrill()">Whole deck</button>
-    ${drillScope==='cat'?`<button class="on">${esc(lvCatName())}</button>`:''}
-    ${drillScope==='lesson'?lessonPick(drillLesson,'drillLesson=v;dq=null;renderDrill()'):''}
-  </div>`;
-
   if(!drillMode||!dq){
+    /* the menu: where the words come from, on one line that opens its sheet; the drills themselves are the tiles */
     const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
-    el.innerHTML=scopeBar+`
-    <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="small muted" style="margin-top:12px">Scope: <b>${drillScope==='lesson'?esc(lnLabel(drillLesson)):drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'whole deck'}</b> · ${drillWords().length} words, ${drillPoints().length} grammar points. Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</div>
-    </div>
+    const a=shAbout('drillMenu','What a drill counts for',
+      `<p>Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</p>
+       <p>The scope is where a drill takes its words and grammar points from: one lesson, your hard list, the cards due now, or the whole deck. Tap the line to change it.</p>`);
+    const ex=shAbout('drillExam','口試 · Exam simulator','<p>Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</p>');
+    el.innerHTML=`
+    <div class="rwl dr-scope">${shRow({on:'drScopeSheet()',t:'Scope: '+esc(drScopeName(drillScope)),d:drScopeCount(drillScope),ctl:a.q})}</div>${a.note}
+    <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div></div>
     <details class="guide fold-drills"${moreDrills?' open':''} ontoggle="moreDrills=this.open"><summary>More drills · one word at a time, tones, the crash course, listening, speaking, stories, 口試 ›</summary>
-      <div class="dgrid" style="margin-top:8px">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="card" style="margin-top:12px"><div class="lab">口試 · Exam simulator</div>
-        <div class="small muted" style="margin-bottom:8px">Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</div>
+      <div class="dgrid">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
+      <div class="card dr-exam"><div class="lab">口試 · Exam simulator${ex.q}</div>${ex.note}
         <button class="btn ghost" onclick="makeExam()">Generate a prompt</button>
         ${examP?examCard():''}
       </div>
@@ -313,9 +305,9 @@ function drillDictCard(){
       <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
       <div class="meaning">${esc(w.m)}</div>${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`;
     const grades=lad
-      ?`<div class="grades ${q.peek?'g2':'g3'}" style="margin-top:12px"><button onclick="drillGrade(1)"><span class="g1">✗ Missed</span></button><button onclick="drillGrade(2)"><span class="g2">~ Shaky</span></button>${q.peek?'':`<button onclick="drillGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
+      ?`<div class="grades ${q.peek?'g2':'g3'}" style="margin-top:12px"><button data-sw="l" onclick="drillGrade(1)"><span class="g1">✗ Missed</span></button><button data-sw="u" onclick="drillGrade(2)"><span class="g2">~ Shaky</span></button>${q.peek?'':`<button data-sw="r" onclick="drillGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
         <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${q.peek?'':' · <kbd>3</kbd> wrote it'}</div>`
-      :`<div class="qfoot"><button class="btn ghost" onclick="drillGrade(1)">Missed it ✗</button><button class="btn" onclick="drillGrade(3)">Wrote it right ✓</button></div>`;
+      :`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="drillGrade(1)">Missed it ✗</button><button class="btn" data-sw="r" onclick="drillGrade(3)">Wrote it right ✓</button></div>`;
     box.innerHTML=`<div class="hint">聽寫 — listen, write it on paper, then check</div>
       ${shown?answer:tmFront(w,!!q.peek,'dq.qs[dq.i].peek=1;renderDrill()')+`<div class="qfoot"><button class="btn" onclick="dq.state='reveal';renderDrill()">Show the character</button></div>`}
       ${st==='reveal'?grades+(q.peek&&lad?'<div class="small muted" style="text-align:center;margin-top:4px">You looked at the meaning: ~ Shaky is the best this write can get.</div>':''):''}`;
@@ -367,6 +359,28 @@ function recKill(){try{if(REC_ACTIVE&&REC_ACTIVE.state!=='inactive')REC_ACTIVE.s
 /* ---- the menu: four drills on top, the rest in one fold ---- */
 const DRILL_TOP=['reh','sn','rec','wp'];
 let moreDrills=false;
+/* ---- the scope (v77): one line on the menu, its choices in a sheet ---- */
+function drScopeName(s){return s==='lesson'?'Book '+bookOf(drillLesson)+' · Lesson '+lnInBook(drillLesson):s==='hard'?'My hard list':s==='due'?'Due now':s==='cat'?lvCatName():'Whole deck';}
+/* what a scope holds, in the words of the line: worked out as the drills themselves would (drillWords, drillPoints) */
+function drScopeCount(s){
+  const was=drillScope; let n=0,g=0;
+  try{drillScope=s;n=drillWords().length;g=drillPoints().length;}finally{drillScope=was;}
+  return n+' word'+(n===1?'':'s')+' · '+g+' grammar point'+(g===1?'':'s');
+}
+/* The sheet: a row for each place the words can come from (a tap chooses it and closes the sheet), and under
+   "A lesson" its book and lesson, which change the line on the page at once and leave the sheet up. */
+function drScopeSheet(){
+  const row=(s,t,d)=>shRow({on:`drScopeSet('${s}')`,t,d:(d?d+' · ':'')+drScopeCount(s),r:drillScope===s?'✓':''});
+  gramSheet('dr-scope-s',`<div class="sheet-h"><b>Scope</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="small muted dr-sub">Where a drill takes its words and grammar points from.</div>
+    ${row('lesson','A lesson',esc(drScopeName('lesson')))}
+    <div class="dr-pick">${lessonPick(drillLesson,'drScopeLesson(v)')}</div>
+    ${row('hard','My hard list')}${row('due','Due now')}${row('deck','Whole deck')}${lvCat(drillCat)?row('cat',esc(lvCatName()),'a category'):''}
+    <div class="sacts"><button class="btn ghost" onclick="shClose()">Done</button></div>`);
+}
+function drScopeSet(s){drillScope=s;dq=null;shClose();renderDrill();}
+function drScopeLesson(v){drillScope='lesson';drillLesson=v;dq=null;renderDrill();drScopeSheet();}
+
 /* Full-screen drill modes register here instead of wrapping startDrill / renderDrill again:
    DRILL_SCREENS[mode] = {start, render}. start() sets drillMode and calls go('drill'); render() paints #vDrill while dq is null. */
 const DRILL_SCREENS={};

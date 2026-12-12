@@ -110,7 +110,7 @@ const DCV={stack:[],      /* the entries opened one from another; the last is on
   p:'',was:null};         /* the reading the speaker button says; where the focus was before the sheet opened */
 const dcTop=()=>DCV.stack[DCV.stack.length-1]||'';
 function dcHost(){let m=document.getElementById('dcSheet');if(!m){m=document.createElement('div');m.id='dcSheet';m.className='modal';
-  m.addEventListener('click',e=>{if(e.target===m)dcClose();});document.body.appendChild(m);}return m;}
+  document.body.appendChild(m);shGuard(m,dcClose);}return m;}
 function dcIsOpen(){const m=document.getElementById('dcSheet');return !!m&&m.style.display==='flex';}
 function dcOpen(t){
   t=dcHead(t); if(!t)return;
@@ -209,7 +209,7 @@ function dcRender(){
   const usingSec=using.length?`<div class="dc-sec"><div class="dc-lab">${M.single?'Words with '+esc(t)+' in your course':'Course words that contain it'}</div>${dcFold(using.map(dcWordRow),6)}</div>`:'';
   const ss=dcSents(t,M.single);
   const sentSec=ss.length?`<div class="dc-sec"><div class="dc-lab">Examples · tap to hear</div>${dcFold(ss.map(s=>dcSentRow(s,t)),3)}</div>`:'';
-  m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary">
+  m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary" data-peek>
     <div class="sheet-h"><div class="row" style="gap:8px;flex-wrap:nowrap">${DCV.stack.length>1?`<button class="xbtn" onclick="dcBack()" aria-label="back" title="back">‹</button>`:''}<b>Dictionary</b></div><button class="xbtn" onclick="dcClose()" aria-label="close">✕</button></div>
     ${head}<div id="dcClass"></div><div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
     ${M.han.length?`<div class="dc-sec">${lookupRow(t)}</div>`:''}
@@ -262,7 +262,8 @@ function dcRank(t,known){
 function dcAdd(){
   const t=dcTop(); if(!t)return;
   const g=myGuess(t), r=myAdd(t,g.p,g.m); if(!r)return;
-  const paint=()=>{if(view==='my'&&MY.mode!=='study')renderMy(); else myBadge(); if(dcIsOpen()&&dcTop()===t){const box=document.getElementById('dcMy'); if(box)box.innerHTML=dcMine(dcModel(t));}};
+  const paint=()=>{if(view==='my'){if(MY.mode!=='study')renderMy();else myBadge();}else if(view==='brain'||view==='lib'||view==='home')shRepaint();else myBadge();   /* the counts on the page behind follow at once */
+    if(dcIsOpen()&&dcTop()===t){const box=document.getElementById('dcMy'); if(box)box.innerHTML=dcMine(dcModel(t));}};
   if(r.dup){paint();return;}
   save(); paint();
   toast('Added '+esc(t)+' to My words',{action:'Undo',ms:7000,onAction:()=>{const d=myDeck(); delete d.w[r.id]; for(const k in d.c)if(k.split(':')[0]===r.id)delete d.c[k]; save(); paint();}});
@@ -309,5 +310,102 @@ function dcFind(q,max){
   /* the word itself first; then what the learner can read before what they cannot (xue: 學位 before 乴), each by how well it matches */
   const top=h=>h.s===100?0:h.r<100?1:2;
   return hits.sort((a,b)=>top(a)-top(b)||b.s-a.s||a.r-b.r||a.k-b.k).slice(0,max).map(h=>{const t=ix.t[h.k], d=dcEntry(t)||[{p:'',m:''}];return {t,p:d[0].p,m:d[0].m};});
+}
+/* ---- the quick entry (v77): press and hold a Chinese word, or hover it with Option held ---- */
+/* Where: on the tappable characters (dcZh) and inside anything marked data-peek (a list of words, an answer, a
+   sentence that is not a question); never inside data-nopeek. What: the longest word around the character under the
+   finger that the course, My words or the dictionary knows; its pinyin, meaning, level, part of speech, a speaker
+   and "open". Let go and it closes; let go over the speaker or "open" and that is pressed. */
+const PK={t:0,on:false,word:'',x:0,y:0,el:null,alt:false,eat:0};
+function pkOk(el){return !!el&&!!el.closest&&!!el.closest('.dcc,[data-peek]')&&!el.closest('[data-nopeek],input,textarea,select,#dcPeek');}
+/* the text around a point and the place of the character under it: the run of tappable characters, or the text node */
+function pkTextAt(el,x,y){
+  const c=el.closest('.dcc');
+  if(c&&c.parentNode){let a=c,b=c,i=0,s=c.textContent;
+    while(a.previousSibling&&a.previousSibling.nodeType===1&&a.previousSibling.classList.contains('dcc')){a=a.previousSibling;s=a.textContent+s;i+=[...a.textContent].length;}
+    while(b.nextSibling&&b.nextSibling.nodeType===1&&b.nextSibling.classList.contains('dcc')){b=b.nextSibling;s+=b.textContent;}
+    return {s:[...s],i};}
+  let node=null,off=0;
+  try{if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset;}}
+    else if(document.caretPositionFromPoint){const r=document.caretPositionFromPoint(x,y);if(r){node=r.offsetNode;off=r.offset;}}}catch(e){}
+  if(!node||node.nodeType!==3||!pkOk(node.parentElement))return null;
+  const txt=node.textContent, han=ch=>/\p{Script=Han}/u.test(ch||'');
+  /* the caret sits between two characters: the one under the finger is the nearer of the two that is Chinese */
+  let k=han(txt[off])?off:han(txt[off-1])?off-1:-1; if(k<0)return null;
+  try{const r=document.createRange();r.setStart(node,k);r.setEnd(node,k+1);const b=r.getBoundingClientRect();if(x<b.left-2&&han(txt[k-1]))k--;else if(x>b.right+2&&han(txt[k+1]))k++;}catch(e){}
+  return {s:[...txt],i:[...txt.slice(0,k)].length};
+}
+function pkKnown(t){return !!(myCourseWord(t)||dcEntry(t)||(typeof cwReady==='function'&&cwReady()&&cwOf(t))||Object.values(myDeck().w).some(w=>w.t===t));}
+function pkWordAt(s,i){
+  if(!s||!/\p{Script=Han}/u.test(s[i]||''))return '';
+  for(let n=Math.min(6,s.length);n>1;n--)for(let a=Math.max(0,i-n+1);a<=i&&a+n<=s.length;a++){const t=s.slice(a,a+n).join('');if(/^\p{Script=Han}+$/u.test(t)&&pkKnown(t))return t;}
+  return s[i];
+}
+function pkHost(){let h=document.getElementById('dcPeek');if(!h){h=document.createElement('div');h.id='dcPeek';h.setAttribute('role','tooltip');document.body.appendChild(h);}return h;}
+function pkShow(word,x,y){
+  if(!word)return; PK.on=true; PK.word=word; PK.x=x; PK.y=y;
+  const paint=()=>{
+    if(!PK.on||PK.word!==word)return;
+    const M=dcModel(word), cw=M.cws[0]||null, look=!cw&&!M.my&&!M.dict?dcLook(word):null;
+    const cl=!cw&&cwReady()?cwOf(word):null;      /* a word from his class: her pinyin and meaning, before the dictionary's */
+    const m=cw?cw.m:M.my&&M.my.m?M.my.m:cl&&cl.m?cl.m:M.dict?M.dict[0].m:look&&look.m?look.m:M.comp&&M.comp.g?M.comp.g:'';
+    const p=M.p||(cl&&cl.p)||(look?look.p:''), W=cw?cw:{t:word,mine:1};
+    const h=pkHost();
+    h.innerHTML=`<div class="pk-t"><b class="zh" lang="zh-Hant">${esc(word)}</b><span class="pk-p">${p?tonePinyin(esc(p)):''}</span></div>
+      <div class="pk-m">${m?esc(m):'<span class="muted">'+(DC.map||DC.failed?'not in the dictionary':'looking it up…')+'</span>'}</div>
+      <div class="pk-f"><span class="pk-c">${lvChipW(W)}</span><button class="spk" type="button" data-pk="say" title="pronounce" aria-label="pronounce">${SPK_SVG}</button><button class="btn sm ghost" type="button" data-pk="open">Open ›</button></div>`;
+    h.querySelectorAll('.lvpos').forEach(e=>{e.removeAttribute('onclick');e.removeAttribute('onkeydown');e.removeAttribute('role');e.removeAttribute('tabindex');});
+    h.style.display='block';
+    const r=h.getBoundingClientRect(), W2=window.innerWidth, left=Math.max(8,Math.min(W2-r.width-8,x-r.width/2)), top=y-r.height-22;
+    h.style.left=left+'px'; h.style.top=(top<8?Math.min(window.innerHeight-r.height-8,y+28):top)+'px';
+  };
+  paint(); if(!DC.map&&!DC.failed)dcLoad().then(paint).catch(()=>{});
+}
+function pkHide(){PK.on=false;PK.word='';const h=document.getElementById('dcPeek');if(h)h.style.display='none';document.querySelectorAll('.pk-hot').forEach(e=>e.classList.remove('pk-hot'));}
+function pkAct(el){
+  const b=el&&el.closest&&el.closest('[data-pk]'), w=PK.word, M=w?dcModel(w):null; if(!b||!w)return false;
+  if(b.dataset.pk==='say')playAudio(w,(M&&M.p)||undefined); else{pkHide();dcOpen(w);}
+  return true;
+}
+/* touch: hold still for a moment and the entry shows; while it shows the finger can slide onto its two buttons */
+function pkStart(e){
+  clearTimeout(PK.t); if(PK.on)pkHide(); if(e.touches.length!==1||!pkOk(e.target))return;
+  const x=e.touches[0].clientX, y=e.touches[0].clientY, el=e.target; PK.x=x; PK.y=y;
+  PK.t=setTimeout(()=>{const at=pkTextAt(el,x,y), w=at?pkWordAt(at.s,at.i):''; if(!w)return; SP.on=false; haptic('good'); pkShow(w,x,y);},380);
+}
+function pkMove(e){
+  const t=e.touches[0]; if(!t)return;
+  if(!PK.on){if(Math.abs(t.clientX-PK.x)>8||Math.abs(t.clientY-PK.y)>8)clearTimeout(PK.t);return;}
+  if(e.cancelable)e.preventDefault();
+  const over=document.elementFromPoint(t.clientX,t.clientY), b=over&&over.closest&&over.closest('[data-pk]');
+  document.querySelectorAll('.pk-hot').forEach(x=>{if(x!==b)x.classList.remove('pk-hot');}); if(b)b.classList.add('pk-hot');
+}
+function pkEnd(e){
+  clearTimeout(PK.t); if(!PK.on)return;
+  const t=e.changedTouches&&e.changedTouches[0], over=t&&e.type==='touchend'?document.elementFromPoint(t.clientX,t.clientY):null;
+  if(e.cancelable)e.preventDefault();          /* the hold was not a tap: no click follows it */
+  PK.eat=Date.now();
+  pkAct(over); pkHide();
+}
+/* the Mac: hover a word with Option held; the entry stays while Option is down, so its buttons can be clicked */
+function pkHover(e){
+  if(!e.altKey){if(PK.alt){PK.alt=false;pkHide();}return;}
+  if(e.target.closest&&e.target.closest('#dcPeek'))return;
+  if(!pkOk(e.target)){return;}
+  const at=pkTextAt(e.target,e.clientX,e.clientY), w=at?pkWordAt(at.s,at.i):''; if(!w||(PK.on&&PK.word===w))return;
+  PK.alt=true; pkShow(w,e.clientX,e.clientY);
+}
+function pkInit(){
+  document.addEventListener('touchstart',pkStart,{passive:true});
+  document.addEventListener('touchmove',pkMove,{passive:false});
+  document.addEventListener('touchend',pkEnd,{passive:false}); document.addEventListener('touchcancel',pkEnd,{passive:false});
+  document.addEventListener('mousemove',pkHover,{passive:true});
+  document.addEventListener('keyup',e=>{if(e.key==='Alt'&&PK.alt){PK.alt=false;pkHide();}});
+  document.addEventListener('click',e=>{
+    if(Date.now()-PK.eat<500){e.stopPropagation();e.preventDefault();PK.eat=0;return;}     /* the click a browser still sends after a hold */
+    if(PK.on&&e.target.closest&&e.target.closest('#dcPeek')){e.stopPropagation();pkAct(e.target);}
+  },true);
+  window.addEventListener('scroll',()=>{if(PK.on&&!PK.alt)pkHide();},{passive:true});
+  document.addEventListener('contextmenu',e=>{if(PK.on||(pkOk(e.target)&&('ontouchstart' in window)))e.preventDefault();});   /* the hold is ours on a touch screen, not the copy menu's */
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

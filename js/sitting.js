@@ -137,16 +137,17 @@ function tmSitRender(){
       <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
   const grades=kind==='new'
-    ?(capped?`<div class="grades g1w"><button onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button></div>
+    ?(capped?`<div class="grades g1w"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it</div>`
-      :`<div class="grades g2"><button onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button>
-        <button onclick="tmSitCold()"><span class="g3">✓ Wrote it cold</span><span class="iv">back in 3 days</span></button></div>
+      :`<div class="grades g2"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button>
+        <button data-sw="r" onclick="tmSitCold()"><span class="g3">✓ Wrote it cold</span><span class="iv">back in 3 days</span></button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it · <kbd>3</kbd> wrote it</div>`)
     :kind==='again'
-    ?`<div class="grades g2"><button onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button>${capped?`<button onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>`:`<button onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
+    ?`<div class="grades g2"><button data-sw="l" onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button>${capped?`<button data-sw="u" onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>`:`<button data-sw="r" onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>${capped?2:3}</kbd> ${capped?'shaky':'wrote it'}</div>`
-    :`<div class="grades ${capped?'g2':'g3'}"><button onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button><button onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>${capped?'':`<button onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
-      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>`;
+    :`<div class="grades ${capped?'g2':'g3'}"><button data-sw="l" onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button><button data-sw="u" onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>${capped?'':`<button data-sw="r" onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>
+      <div class="small muted swh" style="text-align:center;margin-top:8px">or swipe the card: ← missed · ↑ shaky${capped?'':' · → wrote it'}</div>`;
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
     <div class="srow"><span class="small muted">${done} done · ${left} left</span><span class="link small focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></div>
     <div class="rev-top ts-top">

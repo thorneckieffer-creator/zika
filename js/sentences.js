@@ -235,7 +235,7 @@ function snRender(){
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="snHearIt()" title="hear it again (space)">${SPK_SVG}</button></div>
       ${q.state==='ask'?`<div class="qfoot"><button class="btn big" onclick="snShow()">Show the sentence</button></div>`
       :`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${done?(q.wrote?'counted as a write of':'written already today, not counted again:'):already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Missed characters ✗</button><button class="btn" onclick="snMark(true)">All correct ✓</button></div>`}`}`;
+        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Missed characters ✗</button><button class="btn" data-sw="r" onclick="snMark(true)">All correct ✓</button></div>`}`}`;
     if(q.state==='ask'&&!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snHearIt();},250);}
   }else if(q.mode==='say'){
     body=`${snSentHtml(s)}
@@ -245,7 +245,7 @@ function snRender(){
         ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button><button class="btn ghost" onclick="snBoth()">▶ Both</button>`:''}
       </div>
       ${recState&&recState.err?`<div class="small" style="color:var(--red);text-align:center">${esc(recState.err)}</div>`:''}
-      ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Rough</button><button class="btn" onclick="snMark(true)">Clean ✓</button></div>`}`;
+      ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Rough</button><button class="btn" data-sw="r" onclick="snMark(true)">Clean ✓</button></div>`}`;
     if(!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snSpeak(s.zh,0.85);},250);}
   }else if(q.mode==='fix'){
     body=`<div class="hint">said in class · put it right</div><div class="zh sn-wrong">✗ ${esc(s.wrong)}</div>
@@ -253,14 +253,14 @@ function snRender(){
         <div class="qfoot"><button class="btn big" onclick="snShow()">Show how she put it</button></div>`
       :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}
         <div class="sn-right">${s.right.map(r=>`<div class="zh">${snSrc(s)}✓ ${dcZh(r)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(r).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>`).join('')}</div>${snGramLine(s)}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Not yet</button><button class="btn" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
+        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
   }else{
     body=`<div class="qen sn-en">${esc(s.en)}</div>
       ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it aloud, or write it…"></textarea>
         <div class="qfoot"><button class="btn big" onclick="snShow()">Show two ways to say it</button></div>`
       :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}${snSentHtml(s)}
         ${s.alt?`<div class="sn-alt"><div class="lab">another way</div>${snSentHtml({zh:s.alt,py:s.apy,en:''})}</div>`:''}${snGramLine(s)}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" onclick="snMark(false)">Not yet</button><button class="btn" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
+        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
   }
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*R.k/R.qs.length)}%"></i></div>
     <div class="rev-top"><span class="mtag rec">${esc(M[1]+' · '+M[2])}</span><span>${R.k+1} / ${R.qs.length} · ${R.ok} right · <span class="link" onclick="snExit()">exit</span></span></div>
@@ -335,17 +335,18 @@ function snCollo(w){
 }
 
 /* ---------- the pattern card, in Grammar ---------- */
-/* A Book 3 point: its trap in one line, three model sentences, and Build 5 (排一排 on its sentences). */
+/* A Book 3 point, inside the row Grammar opens (gramCard, js/grammar.js): its trap in one line, three model sentences,
+   Build 5 (排一排 on its sentences), and what the teacher corrected in class with 改一改. Its spacing is the stylesheet's. */
 function snPatCard(p){
   if(!snReady()){snLoad().then(ok=>{if(ok&&view==='gram'&&!gq)renderGram();});return '';}
   const ids=SENTENCES.g[p.id]||[], trap=SENTENCES.t&&SENTENCES.t[p.id], fx=snIdx().fix.filter(f=>f.g===p.id&&snOk(f));
   if(!ids.length&&!trap&&!fx.length)return '';
   const ss=ids.map(i=>snIdx().list[i]).filter(snOk).sort((a,b)=>!!b.src-!!a.src).slice(0,3), head=p.t.split(' · ')[0];
   return `<div class="sn-pat">${trap?`<div class="notebox trap"><b>The trap</b> ${esc(trap)}</div>`:''}
-    ${ss.length?`<div class="dc-lab" style="margin-top:8px">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
-    <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
-    ${fx.length?`<div class="dc-lab" style="margin-top:12px">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
-    <button class="btn sm ghost" style="margin-top:8px" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;
+    ${ss.length?`<div class="dc-lab">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
+    <button class="btn sm ghost" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
+    ${fx.length?`<div class="dc-lab">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
+    <button class="btn sm ghost" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;
 }
 
 DRILL_SCREENS.sn={start:snOpen,render:snRender};   /* 句子 Sentences (js/drills.js) */

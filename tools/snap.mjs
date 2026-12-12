@@ -65,6 +65,17 @@ const prelude = (t0, storage) => `(() => {
       fired++; try { best.fn(...best.args); } catch (e) { window.__errors.push('timer: ' + (e && e.message || e)); } }
     if (until > now) now = until; try { sessionStorage.setItem('__harness', String(now)); } catch (e) {} return fired; };
   window.__setNow = t => { if (t > now) window.__run(t); else now = t; }; window.__tick = ms => window.__run(now + ms);
+  /* a finger and a key, for the scenarios: __swipe(el, dx, dy) drags a finger across el and lets go; __hold(el) puts a
+     finger down on it and gives back {x, y, move(x, y), up(x, y)} (tick the clock in between); __key(key, el) presses a key
+     on el, or on whatever has the focus */
+  const touchAt = (el, type, x, y) => { const t = new Touch({ identifier: 1, target: el, clientX: x, clientY: y, pageX: x + scrollX, pageY: y + scrollY }); const on = type === 'touchend' || type === 'touchcancel' ? [] : [t];
+    return el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, composed: true, touches: on, targetTouches: on, changedTouches: [t] })); };
+  window.__swipe = (el, dx, dy, steps = 6) => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 120); touchAt(el, 'touchstart', x, y);
+    for (let i = 1; i <= steps; i++) touchAt(el, 'touchmove', x + dx * i / steps, y + dy * i / steps); touchAt(el, 'touchend', x + dx, y + dy); };
+  window.__hold = (el, dxIn) => { const r = el.getBoundingClientRect(), x = r.left + (dxIn === undefined ? r.width / 2 : dxIn), y = r.top + r.height / 2; touchAt(el, 'touchstart', x, y);
+    return { x, y, move: (nx, ny) => touchAt(document.elementFromPoint(nx, ny) || el, 'touchmove', nx, ny), up: (nx, ny) => touchAt(el, 'touchend', nx === undefined ? x : nx, ny === undefined ? y : ny) }; };
+  window.__key = (key, el) => { const t = el || (document.activeElement && document.activeElement !== document.body ? document.activeElement : document);
+    return t.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : key, bubbles: true, cancelable: true })); };
   /* a seeded Math.random (mulberry32) */
   let seed = 12345;
   Math.random = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

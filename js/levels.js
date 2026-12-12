@@ -147,6 +147,65 @@ function lvCoreFresh(){
     if(r&&r.m&&w.cm!==undefined&&w.m===w.cm&&r.m!==w.m){w.m=r.m;w.cm=r.m;n++;}}
   return n>0;
 }
+/* ---------- the list "Core 1000", in My words (v77) ---------- */
+/* a word of My words that this list holds (it shows here, not in "My own"): one that came in from the Core 1000 and still has its characters */
+let LVCF=null;
+function lvCoreIs(w){
+  if(!w||w.core===undefined)return false;
+  if(!LVCF)LVCF=new Set(lvCoreAll().flatMap(r=>r.f));
+  return LVCF.has(lvPlain(w.t));
+}
+/* its row on the first view of My words */
+function lvCoreHomeRow(){
+  const c=lvCoreMeter(); if(!c.n)return '';
+  return shRow({on:'lvCoreShow()',cls:'my-src my-core',t:'Core 1000 · '+myNum(c.n),d:`${c.w} can write · ${c.r} can read · ${c.m} met`+myThin(c.w+c.r+c.m,c.n)});
+}
+const LVC={q:'',open:'',n:60};   /* the list's search box, the group that is open ('in', 'wait', 'course'), and how many of its rows show */
+function lvCoreShow(){MY.mode='core';MY.tp=null;myFilterReset();LVC.q='';LVC.open='';LVC.n=60;renderMy();window.scrollTo(0,0);}
+/* every word of the Core 1000 as the list holds it: {r: its row, e: how the learner holds it (lvEntry), st: 0 not met … 3 can write} */
+function lvCoreRows(){const mine=lvMine();return lvCoreAll().map(r=>{const e=lvEntry(r,mine);return {r,e,st:{w:3,r:2,m:1,a:0,g:0}[e.k]};});}
+const lvCoreCourse=x=>x.r.cid&&byId[x.r.cid]?byId[x.r.cid]:null;
+/* a row the list shows: the search box, then the filter (where it stands, kind of word, part of speech) */
+function lvCoreHit(x){
+  const f=LVC.q.trim().toLowerCase(), c=lvCoreCourse(x);
+  if(f){const p=c?c.p:x.r.p, plain=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s/g,'');
+    if(!((x.r.f.join(' ')+' '+p+' '+(c?c.m:x.r.m)).toLowerCase().includes(f)||plain(p).includes(f.replace(/\s/g,''))))return false;}
+  if(MY.st!==null&&x.st!==MY.st)return false;
+  return [MY.kind,MY.pos].every(k=>{if(!k)return true;const cat=lvCat(k);return !!cat&&lvCatHolds(cat,c?x.r.cid:'',x.r.f);});
+}
+function lvCoreShown(){return lvCoreRows().filter(lvCoreHit);}
+function lvCoreRender(host){
+  const c=lvCoreMeter(), per=S.settings.coreIntake??5, waiting=lvCoreWaiting().length;
+  const A=shAbout('myCore','The Core 1000',`<p>The Core 1000 is the words of TBCL levels 1 to 3, Taiwan’s official list for the first TOCFL bands. Most of them are taught in the course.</p>
+    <p>Those the course does not teach come into My words by the daily number once the day’s set is done, most frequent first: a reading card that day and a listening card from the next. They have no writing card, as the TOCFL has no handwriting, and they are never in Today’s numbers. The gear opens the daily number; 0 stops them.</p>
+    <p>The bar, left to right: can write · can read · met · not met. Tap a part of it, or a count, for those words.</p>`);
+  host.innerHTML=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>Core 1000${A.q}${shGear('stratCard','Core 1000 words a day')}</h1></div></div>${A.note}
+    <div class="card my-meter">${myBar(c,LV_CAT_SEG)}${myCounts(c,[[c.w,'can write',3],[c.r,'can read',2],[c.m,'met',1]])}
+      <div class="small muted">${waiting?myNum(waiting)+' waiting · '+(per?per+' a day come in, most frequent first':'none come in by themselves'):'Every word not taught in class is in My words'}</div></div>
+    <div class="my-tools"><input class="search" id="lvQ" placeholder="Search characters, pinyin or meaning" value="${esc(LVC.q).replace(/"/g,'&quot;')}" oninput="LVC.q=this.value;LVC.n=60;lvCoreListOnly()">
+      <button class="btn sm ghost" onclick="myFilterSheet()">Filter</button></div>
+    ${myFilterChips()}
+    <div id="lvCoreList">${lvCoreList()}</div>`;
+}
+function lvCoreListOnly(){const el=document.getElementById('lvCoreList');if(el)el.innerHTML=lvCoreList();}
+function lvCoreOpen(k){LVC.open=LVC.open===k?'':k;LVC.n=60;lvCoreListOnly();}
+/* With nothing typed and no filter: three rows that open in place, what is in My words (newest first), what is
+   waiting (in the order it will come in) and what the course teaches (by lesson). With a search or a filter: the
+   words that match. A long list shows sixty rows and "Show more". */
+function lvCoreList(){
+  const all=lvCoreShown(), d=myDeck();
+  const row=x=>{const c=lvCoreCourse(x);return myRow('#'+x.r.i,x.r.f[0],c?c.p:x.r.p,c?c.m:x.r.m);};
+  const some=xs=>xs.slice(0,LVC.n).map(row).join('')+(xs.length>LVC.n?shRow({on:'LVC.n+=60;lvCoreListOnly()',cls:'my-more',t:'Show more',d:myNum(xs.length-LVC.n)+' more',r:''}):'');
+  if(LVC.q.trim()||myFilterOn())
+    return all.length?`<div class="small muted my-line">${myCountLine(all.length,lvCoreAll().length)}</div><div class="rwl" data-peek>${some(all)}</div>`:'<div class="small muted my-none">No match.</div>';
+  const per=S.settings.coreIntake??5, at=x=>(d.w[x.e.id]||{}).at||0;
+  const G=[['in','In My words',all.filter(x=>!lvCoreCourse(x)&&x.e.id).sort((a,b)=>at(b)-at(a)),'read, and heard from the day after; newest first'],
+    ['wait','Waiting',all.filter(x=>!lvCoreCourse(x)&&!x.e.id).sort((a,b)=>a.r.rk-b.r.rk||a.r.i-b.r.i),per?per+' a day once the day’s set is done':'none come in: the daily number is 0'],
+    ['course','Taught in the course',all.filter(x=>lvCoreCourse(x)).sort((a,b)=>lvCoreCourse(a).l-lvCoreCourse(b).l||a.r.i-b.r.i),'by lesson']];
+  return G.map(([k,t,xs,line])=>{const open=LVC.open===k;
+    return `<div class="rwl"${open?' data-peek':''}>${shRow({cls:'lv-grp',on:`lvCoreOpen('${k}')`,t:t+' · '+myNum(xs.length),d:line,r:`<span class="chev">${open?'▾':'▸'}</span>`})}${open?(xs.length?some(xs):'<div class="small muted my-none">None yet.</div>'):''}</div>`;
+  }).join('');
+}
 
 /* ---------- categories ---------- */
 const lvCats=()=>(typeof CATEGORIES!=='undefined'&&CATEGORIES)||[];
@@ -164,6 +223,13 @@ function lvCatWords(c){
   if(tp)for(const id in d.w){const w=d.w[id], t=lvPlain(w.t);if(!(w.g||[]).includes(tp.id)||seen.has(t))continue;seen.add(t);out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1})});}
   (c.g||[]).forEach(i=>{const r=rows[i];if(!r||r.f.some(f=>seen.has(f)))return;seen.add(r.f[0]);out.push({id:'',t:r.f[0],p:r.p,m:r.m,src:'gap',st:0,chip:lvChipOf(r.lv,0)});});
   return out;
+}
+/* is a word of a category? a course word by its id; any other by its characters (forms: the ways it is written),
+   against the category's own forms and its Core 1000 rows. What the filter of My words asks (js/my-words.js). */
+const LVH={};
+function lvCatHolds(c,cid,forms){
+  const s=LVH[c.k]||(LVH[c.k]=(()=>{const rows=lvIdx().rows, f=new Set(c.f||[]);(c.g||[]).forEach(i=>{const r=rows[i];if(r)r.f.forEach(x=>f.add(x));});return {w:new Set(c.w||[]),f};})());
+  return cid?s.w.has(cid):(forms||[]).some(x=>s.f.has(x));
 }
 function lvCatMeter(ws){const o={n:ws.length,w:0,r:0,m:0,a:0,g:0};ws.forEach(x=>{o[['g','m','r','w'][x.st]]++;});return o;}
 const LV_CAT_SEG=[['w','can write'],['r','can read'],['m','met'],['g','not met']];
@@ -183,9 +249,9 @@ function lvCatOpen(k){
   m.innerHTML=`<div class="modal-card lvsheet">
     <div class="sheet-h"><b>${esc(c.n)}${pos?' · '+esc(c.d):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${pos?lvPosCard(c):''}
-    ${ws.length?`${lvBar(o,LV_CAT_SEG)}<div class="small muted" style="margin:4px 0 8px">${ws.length} words · ${o.w+o.r+o.m} met · ${o.w+o.r} can read · ${o.w} can write · ${o.g} not met</div>`
+    ${ws.length?`${lvBar(o,LV_CAT_SEG)}<div class="small muted" style="margin:4px 0 8px">${ws.length} words · ${o.w} can write · ${o.r} can read · ${o.m} met · ${o.g} not met</div>`
       :`<div class="small muted" style="margin:0 0 8px">Empty for now. Words you put in My words under a topic called “${esc(c.n)}” show here.</div>`}
-    <div class="lvlist">${ws.map(row).join('')}</div>
+    <div class="lvlist" data-peek>${ws.map(row).join('')}</div>
     ${course?`<button class="btn big" style="margin-top:12px" onclick="lvCatDrill('${c.k}')">${pos?'Drill this kind':'Drill this category'}</button>
       <div class="small muted" style="margin-top:4px;text-align:center">Its ${course} course word${course===1?'':'s'}: recognition first, then a 聽寫 rehearsal.</div>`:''}
     ${c.q?`<button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvQuiz('${c.k}')">Which is right? · five</button>`:''}</div>`;
@@ -273,58 +339,82 @@ function lvEvents(today){
   if(D.d&&today<=D.d2&&near(D.d))out.push({day:D.d,kind:'tocfl',name:'TOCFL test',sub:'listening and reading · '+lvSpan(D.d,D.d2)});
   return out;
 }
-/* the line at the top of Brain → TOCFL */
+/* the line at the top of Brain → TOCFL; its dates are set in Settings → Term schedule, which the gear opens */
 function lvTopLine(){
-  const D=lvDates(), today=tmToday();
-  if(!D.d)return '<div class="small muted">No TOCFL date in the term schedule (Settings → Term schedule).</div>';
+  const D=lvDates(), today=tmToday(), gear=shGear('termCard','the TOCFL dates');
+  if(!D.d)return `<div class="br-h lvtt"><div class="small muted">No TOCFL date in the term schedule.</div>${gear}</div>`;
   const left=tmNum(D.d)-tmNum(today);
-  return `<div class="lvtop"><b>TOCFL · listening and reading · ${lvSpan(D.d,D.d2)}</b><span>${left>0?left+' day'+(left===1?'':'s')+' left':left===0?'today':'done'}</span></div>
+  return `<div class="br-h lvtt"><b>TOCFL · listening and reading</b>${gear}</div>
+    <div class="lvwhen"><b>${lvSpan(D.d,D.d2)}</b> · ${left>0?left+' day'+(left===1?'':'s')+' left':left===0?'today':'done'}</div>
     ${D.r?`<div class="small muted">Registration ${lvSpan(D.r,D.r2)}${today<D.r?' · opens in '+(tmNum(D.r)-tmNum(today))+' days':today<=D.r2?' · open now':''}</div>`:''}`;
 }
 
 /* ---------- Brain → TOCFL ---------- */
-let lvOpenLv=0;
+/* Since v77 one screen: the dates, the Core 1000, the five levels, Book 3's lessons by level, and a row for the kinds
+   of word. Every bar is brBar (js/brain.js): a part of it opens its words in the Brain's sheet (brList), and so does
+   its row. The explanations are behind "?". Opening the view still takes in the day's Core 1000 and class words
+   (lvIntake), as it always did. */
 function lvBrain(el,ctrl){
   const took=lvIntake(); if(took)try{myBadge();}catch(e){}
-  const L=lvLevels(5), core=lvCoreMeter(), waiting=lvCoreWaiting().length, per=S.settings.coreIntake??5;
+  const L=lvLevels(5), core=lvCoreMeter(), waiting=lvCoreWaiting().length;
+  const a=shAbout('brainTocfl','TBCL levels 1–5',`<p>The levels of Taiwan’s official word list, which the TOCFL test is built on. The Core 1000 is levels 1 to 3.</p><p>A bar is split five ways: <b>can write</b>, <b>can read</b>, <b>met</b>, <b>ahead in the course</b> (a later lesson teaches it) and <b>never met</b> (the course does not). Tap a level, or a part of its bar, for the words.</p><p class="small muted">《TBCL華語文詞表2026修訂版》, 國家教育研究院, CC BY 4.0 (Settings → About).</p>`);
+  const b=shAbout('brainLessons','Where my NTNU words fall',`<p>Each Book 3 lesson’s words by TBCL level, in three bands. “Class only” words are in neither official list. Tap a lesson, or a part of its bar, for its words.</p>`);
   const lvRowsH=[1,2,3,4,5].map(lv=>{const o=L[lv];
-    return `<button class="lvlv${lvOpenLv===lv?' on':''}" onclick="lvOpenLv=lvOpenLv===${lv}?0:${lv};renderBrain()" aria-expanded="${lvOpenLv===lv}">
-      <span class="lvn">L${lv}</span><span class="lvb">${lvBar(o)}<span class="small muted">${o.n} words · ${o.w+o.r+o.m} met · ${o.w+o.r} can read · ${o.w} can write · ${o.a} ahead · ${o.g} never met</span></span></button>
-      ${lvOpenLv===lv?lvLevelLists(lv):''}`;}).join('');
-  /* Book 3's lessons, each a bar of its words by level */
-  const b3=BOOKS.find(b=>b.n===3), lessons=[];
+    return `<div class="lvlv" role="button" tabindex="0" onclick="lvLevelOpen(${lv})"><span class="lvn">L${lv}</span><span class="lvb">${brBar(o,LV_SEG,k=>`lvLevelOpen(${lv},'${k}')`)}<span class="small muted">${o.n} words · ${o.w} can write · ${o.r} can read · ${o.m} met</span></span></div>`;}).join('');
+  /* Book 3's lessons, each a bar of its words by level: one line a lesson, so that twelve lessons still fit the screen */
+  const b3=BOOKS.find(x=>x.n===3), lessons=[];
   if(b3)for(let l=b3.first;l<b3.first+b3.count;l++)if(LESSON_WORDS[l]&&LESSON_WORDS[l].length)lessons.push(l);
   const lsH=lessons.map(l=>{
-    const ws=LESSON_WORDS[l].filter(w=>!isName(w)), by=[0,0,0,0,0,0,0,0];
-    ws.forEach(w=>{by[lvCourse(w.id).lv]++;});
-    const segs=[1,2,3,4,5,6,7].filter(v=>by[v]).map(v=>`<i class="b${lvBand(v)} lv${v}" style="width:${(100*by[v]/ws.length).toFixed(2)}%" title="L${v}: ${by[v]}">${by[v]/ws.length>=.12?'L'+v:''}</i>`).join('')
-      +(by[0]?`<i class="b0" style="width:${(100*by[0]/ws.length).toFixed(2)}%" title="class only: ${by[0]}">${by[0]/ws.length>=.16?'class':''}</i>`:'');
-    return `<div class="lvles"><span class="lvl">${esc(lnLabel(l))}</span><span class="lvb"><span class="lvbar lvlev">${segs}</span><span class="small muted">${ws.length} words · ${by[0]} class only</span></span></div>`;
+    const ws=LESSON_WORDS[l].filter(w=>!isName(w)), by={n:ws.length||1};
+    ws.forEach(w=>{const v=lvCourse(w.id).lv;by[v]=(by[v]||0)+1;});
+    const segs=[1,2,3,4,5,6,7].map(v=>[v,'at level '+v,'b'+lvBand(v)+' lv'+v,by[v]/by.n>=.12?'L'+v:'']).concat([[0,'class only','b0',by[0]/by.n>=.2?'class':'']]);
+    return `<div class="lvles" role="button" tabindex="0" onclick="lvLessonOpen(${l})"><span class="lvl">${esc(lnLabel(l))}</span>${brBar(by,segs,v=>`lvLessonOpen(${l},${v})`,'lvlev')}<span class="small muted" title="${ws.length} words, ${by[0]||0} of them class only">${ws.length}</span></div>`;
   }).join('');
+  const cats=lvCats();
   el.innerHTML=ctrl+`
   <div class="card">${lvTopLine()}</div>
-  <div class="card"><div class="lab">Core 1000 · TBCL levels 1–3</div>
-    ${lvBar(core,LV_CAT_SEG)}
-    <div class="row spread" style="margin-top:4px;gap:8px;flex-wrap:wrap"><span class="small muted">${core.n} words · ${core.w+core.r+core.m} met · ${core.w+core.r} can read · ${core.w} can write · ${core.g} never met</span>
-      <span class="small muted">${waiting?waiting+' not taught in class are waiting · '+(per?per+' a day join My words once today’s set is done':'none join (Settings → Card strategy)'):'every word not taught in class is in My words'}</span></div>
-    ${myIds().some(id=>myDeck().w[id].core!==undefined)?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="MY.tp='${LV_CORE_TOPIC}';go('my')">Core 1000 in My words</button></div>`:''}</div>
-  <div class="card"><div class="lab">TBCL levels 1–5 · tap one for its words</div>${lvLegend()}<div class="lvlevels">${lvRowsH}</div></div>
-  ${lsH?`<div class="card"><div class="lab">Where my NTNU words fall · Book 3</div>
+  <div class="card lvcore" role="button" tabindex="0" onclick="brCoreOpen()"><div class="br-h"><div class="lab">Core 1000 · TBCL levels 1–3</div>${shGear('stratCard','Core 1000 words a day')}</div>
+    ${brBar(core,BR_SEG,k=>`brCoreOpen('${k}')`)}
+    <div class="small muted">${core.n} words · ${core.w} can write · ${core.r} can read · ${core.m} met${waiting?' · '+waiting+' waiting':''}</div></div>
+  <div class="card"><div class="lab">TBCL levels 1–5${a.q}</div>${a.note}${lvLegend()}<div class="lvlevels">${lvRowsH}</div></div>
+  ${lsH?`<div class="card"><div class="lab">Where my NTNU words fall · Book 3${b.q}</div>${b.note}
     <div class="lvleg"><span><i class="b1"></i>L1–2</span><span><i class="b2"></i>L3–4</span><span><i class="b3"></i>L5–7</span><span><i class="b0"></i>class only</span></div>${lsH}</div>`:''}
-  <div class="card"><div class="lab">Kinds of word</div>${lvCats().map(c=>{const ws=lvCatWords(c), o=lvCatMeter(ws);
-    return `<button class="lvcat" onclick="lvCatOpen('${c.k}')"><span class="lvl">${esc(c.n)}</span><span class="lvb">${ws.length?lvBar(o,LV_CAT_SEG):'<span class="small muted">empty</span>'}</span><span class="small muted">${ws.length?o.w+o.r+o.m+' / '+ws.length:''}</span></button>`;}).join('')}</div>
-  <div class="small muted" style="margin:4px 2px 12px">Levels: 《TBCL華語文詞表2026修訂版》, 國家教育研究院, CC BY 4.0 (Settings → About).</div>`;
+  ${cats.length?`<div class="rwl">${shRow({on:'lvBrKinds()',t:'Kinds of word',d:cats.length+' kinds, each with its words, a bar and a drill'})}</div>`:''}`;
 }
-/* a level's words: mine (with the lesson and the state) and those not met yet */
+/* a list entry as a row of the Brain's words sheet (brList): the word as the list has it, the reading, the meaning
+   (the course's or My words' own, else the list's, else the dictionary's once it is on the device), and where it is */
+function lvRowOf(r,e,tag){
+  const w=e.id?(e.mine?myDeck().w[e.id]:byId[e.id]):null, t=r.f[0], d=!w&&!r.m?dcEntry(t):null;
+  return {zh:t,p:r.p||(w&&w.p)||'',m:(w&&w.m)||r.m||(d?d[0].m:''),on:`dcOpen('${esc(t).replace(/'/g,'')}')`,
+    tag:tag!==undefined?tag:w?(e.mine?'My words':lnLabel(w.l)):''};
+}
+/* a level's words by where they stand: can write, can read, met, ahead in the course, never met */
 function lvLevelLists(lv){
-  const mine=lvMine(), have=[], not=[];
-  lvIdx().list.forEach(r=>{if(r.lv!==lv)return;const e=lvEntry(r,mine);(e.k==='a'||e.k==='g'?not:have).push({r,e});});
-  const name=x=>esc(x.r.f[0]);
-  const hv=have.map(x=>{const w=x.e.mine?myDeck().w[x.e.id]:byId[x.e.id], where=x.e.mine?'My words':esc(lnLabel(w.l)), s={w:3,r:2,m:1}[x.e.k];
-    return `<div class="lvrow" onclick="dcOpen('${name(x)}')"><span class="zh">${name(x)}</span><span class="py">${tonePinyin(esc(x.r.p))}</span><span class="mn">${where}</span>${lvStTag(s)}</div>`;}).join('');
-  const LIM=240, nt=not.slice(0,LIM).map(x=>`<span class="lvz zh${x.e.k==='a'?' ahead':''}" onclick="dcOpen('${name(x)}')" title="${x.e.k==='a'?'in a later lesson':'not in the course'}">${name(x)}</span>`).join('');
-  return `<div class="lvopen"><div class="dc-lab">Mine · ${have.length}</div><div class="lvlist">${hv||'<div class="small muted">None yet.</div>'}</div>
-    <div class="dc-lab" style="margin-top:8px">Not met yet · ${not.length}</div><div class="lvzs">${nt}${not.length>LIM?`<span class="small muted"> … and ${not.length-LIM} more</span>`:''}</div></div>`;
+  const mine=lvMine(), P={w:[],r:[],m:[],a:[],g:[]};
+  lvIdx().list.forEach(r=>{if(r.lv!==lv)return;const e=lvEntry(r,mine);P[e.k].push(lvRowOf(r,e));});
+  return P;
+}
+/* the sheet of a level, on the part asked for. From the Brain's Progress bar (`bar`) it has that bar's four parts and
+   name, its "not yet" being never met and ahead in the course together, so that each part opens what it counts; from
+   Brain → TOCFL, the five parts of the level's row. */
+function lvLevelOpen(lv,k,bar){
+  const P=lvLevelLists(lv);
+  const parts=bar?BR_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:x==='g'?P.g.concat(P.a):P[x]})):LV_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:P[x]}));
+  brList({t:(bar?'TOCFL level ':'TBCL level ')+lv,on:k,parts,
+    acts:brainView==='tocfl'?'':`<button class="btn ghost" onclick="shClose();brGo('tocfl')">The five levels</button>`});
+}
+/* a Book 3 lesson's words by level, each with where it stands */
+function lvLessonOpen(l,v){
+  const P={}; (LESSON_WORDS[l]||[]).filter(w=>!isName(w)).forEach(w=>{const x=lvCourse(w.id).lv;(P[x]=P[x]||[]).push({zh:w.t,p:w.p,m:w.m,on:`dcOpenWord('${w.id}')`,tag:LV_ST[lvState(w.id)]});});
+  brList({t:lnLabel(l)+' · words by level',on:v===undefined?'':'l'+v,parts:[1,2,3,4,5,6,7,0].filter(x=>P[x]).map(x=>({k:'l'+x,l:x?'Level '+x:'Class only',rows:P[x]})),
+    acts:`<button class="btn ghost" onclick="shClose();shOpenLesson(${l})">${lnLabel(l)} in the Library</button>`});
+}
+/* the kinds of word, a bar each; one opens its own sheet (lvCatOpen) */
+function lvBrKinds(){
+  const m=shHost();
+  m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>Kinds of word</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>${lvCats().map(c=>{const ws=lvCatWords(c), o=lvCatMeter(ws);
+    return `<button class="lvcat" onclick="lvCatOpen('${c.k}')"><span class="lvl">${esc(c.n)}</span><span class="lvb">${ws.length?lvBar(o,LV_CAT_SEG):'<span class="small muted">empty</span>'}</span><span class="small muted">${ws.length?o.w+o.r+o.m+' / '+ws.length:''}</span></button>`;}).join('')}</div>`;
+  m.style.display='flex';
 }
 
 if(typeof zikaWhole==='function')zikaWhole();

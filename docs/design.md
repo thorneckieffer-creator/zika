@@ -18,6 +18,52 @@ Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md]
 - **Content written for the app is original**, in traditional characters and Taiwan wording, and never the publisher's text.
 - **His progress is untouched.** The seven rules that protect it (CLAUDE.md) and the term system's rules hold. No word id changes. Old-book cards and Book 3 write cards are not rescheduled by anything new.
 
+## The five rules (v77, Thorne, 12 December 2026)
+
+Given with [prompts/10-less-on-every-page.md](prompts/10-less-on-every-page.md): "the pages are too long, too dense,
+and too much is static". They hold for every screen from now on, and the checker tests them on every release
+([review-checklist.md](review-checklist.md), lines 39–44).
+
+1. **One screen first.** On the phone the first view of any tab fits one screen plus at most one more of scrolling.
+   Everything else is behind a tap: a view of the tab, a row that opens, a sheet.
+2. **No paragraph of explanation on a page.** One line under a heading at most. The rest is behind a small "?" beside
+   the heading, which opens it in a sheet (`shAbout(key, title, html)` gives the "?" and, the first time only, the
+   text itself with "Got it"). A device that already has a deck has seen everything: nothing shows unasked there.
+3. **A row is a row.** One row holds its text and at most one control (`shRow`). Everything else that can be done
+   to it is in the sheet a tap on the row opens.
+4. **Settings live in Settings.** No stepper, switch or number box on a content page. A small gear on the block's
+   heading (`shGear(id, what)`) opens Settings at the card that holds them (`setOpen(id)`).
+5. **If it is a number or a bar, it answers a tap.** It opens what it counts: a day's record, a lesson's sheet, the
+   words behind a figure.
+
+**The parts every page is built from** (js/shell.js; styles at "v77" in `css/app.css`):
+
+- **One sheet.** `shHost()` and the dictionary's host are the same thing to the hand: `.modal` > `.modal-card` comes up
+  from the bottom below 1000px wide and is a 440px panel on the right from there up (the iPad on its side, the Mac).
+  Escape, a pull down on the phone, or a tap outside closes it; the page behind does not move (`shGuard`). A dialog
+  that must be answered (the welcome, a sync conflict) is the same card with `.mid`: in the middle of a wide screen,
+  without a handle on the phone, and closed only by its own buttons. The welcome, in `#shSheet`, is not closed by Escape, a tab's key or a change of tab either (`shAsking()` says it is up); the sync choice and conflict sheets live in `#syncModal`, which `shAsking()` does not look at, so a tab key still works under them, as in v76.
+- **Rows** (`.rwl` > `.rw` from `shRow`): a mark, the text, one line under it, at most one control, `›` or a count.
+  Enter or space on a row does what a tap does.
+- **Views of a tab** are a row of buttons across it (`.seg.wide`); the tab remembers the last one on that device
+  (`shUi(key, value)`, kept in `zika_ui`, which is never synced and never part of the deck).
+- **Filters** are one "Filter" button, a sheet of groups (`.fgroup`, `.fopts`), and the chosen ones on the page as
+  chips a tap takes away (`shChips`).
+- **Press and hold a Chinese word** for its quick entry (pinyin, meaning, level, part of speech, the speaker,
+  "Open"); let go to close, or slide onto a button and let go to press it; on the Mac, hover with Option held. It
+  works on answer text (`.dcc`, what `dcZh` writes) and inside anything marked `data-peek`; never on a question side.
+- **Swipes** in a sitting and every drill: right is "wrote it", left "missed", up "shaky". A grade button says which
+  swipe presses it (`data-sw="r|l|u"`), so a swipe can only ever do what a button on screen does; the buttons and the
+  keys stay. Up counts only when the page has no further to scroll.
+- **Motion** is 150–200 ms (a sheet arriving, a card turning, a ring filling, a bar growing with `.growx`), and none at
+  all where the device asks for reduced motion or Animations is off in Settings.
+- **A count that changes is changed where it shows**, without a reload: after an action in a sheet, `shRepaint()`
+  draws the tab behind it again.
+- **A count says what its sheet splits it into**: "5 can write · 3 can read · 245", each part exclusive and in that
+  order (can write · can read · met), so the numbers on the bar are the numbers on the sheet's parts.
+- **A gear lands with its card's heading in view**, clear of the top bar and, on a tablet, the tab row
+  (`shScrollTop`).
+
 ## One look (v75, Thorne's design pass of 11 December)
 
 Prompt 07 asked for it, so this is the restyle he asked for; the standing instruction above still holds for anything
@@ -41,8 +87,9 @@ after it.
   sheet that slides up.
 - Lists, not stacks of cards: a card is for the one thing that matters on the screen.
 - Every empty state says what to do next in one line, with one button where there is something to do.
-- Settings in five groups, each a heading over its cards: You and the term · Study · Sound · Backup and sync ·
-  About (`SET_GROUPS`, js/settings.js). A setting that no longer does anything is deleted.
+- Settings in five groups: You and the term · Study · Sound · Backup and sync · About (`SET_GROUPS`,
+  js/settings.js). Since v77 the tab opens on the list of the five, each a row that opens its own page, under a box
+  that finds a setting by any word of its name. A setting that no longer does anything is deleted.
 - A short round (the sheet quizzes, a family drill): a thin progress line on top, right or wrong shown on the item
   itself, one screen at the end.
 - Keys on the Mac: every sitting, drill and sheet quiz answers to the keyboard; the small key line under a card shows
@@ -56,7 +103,7 @@ after it.
 2. **Content first, chrome quiet.** Flat surfaces a shade lighter than the page, hairline borders, no shadows, no textures, no hover lift. Colour is reserved for meaning.
 3. **Colours with jobs.** `--brand` fills things you tap (the primary button, toggles, the active tab line) and `--brandInk` is brand-coloured text and strokes on the page (links, the progress ring). With the default *Classic* accent those are ink and tea green; the other accents make both one colour. `--acc` (green) means learned or correct. Never write a result in `--brand`, or fill a button with `--acc`.
 4. **Plain words.** Sentence case. No letter-spaced capitals. Labels say what the thing is.
-5. **Fast.** No full-screen effects, short transitions (160 ms), nothing that re-renders more than its own view.
+5. **Fast.** No full-screen effects, short transitions (150–200 ms), nothing that re-renders more than its own view.
 6. **Book by book.** Always "Book 2 · Lesson 7", never a running lesson number.
 
 ## The shell
@@ -64,7 +111,7 @@ after it.
 - **Top bar** (`.mast`): the mark and name on the left; sync status, refresh, day/night and (on wide screens) Settings on the right. It stays in view.
 - **Navigation**: phones have a bottom bar of four labelled icons — Today, Review, Drill, More — and More opens the rest as a sheet. Tablets and desktop have a text row under the top bar. A new destination gets an entry in `TAB_ICON`.
 - **Today** (rebuilt in v69): greeting and date → course chip (opens *Where you are*) → what is coming (the next three dated things) → today's set with the one filled button → yesterday, only when it was left unfinished → the last fourteen days → the term, a bar per lesson → one fold holding the paper list, the older books, the crash course while it is unsorted, My words and the statistics. Nothing else has a filled button.
-- **Sheets**: `shHost()` gives the modal host; build the card with `.sheet-h`, `.frow`, `.myin`, `.seg`. Do not use browser `alert` / `confirm`; use a sheet, or act and offer Undo in a toast.
+- **Sheets**: `shHost()` gives the modal host; build the card with `.sheet-h`, `.frow`, `.myin`, `.seg`, `.sacts` (the quiet buttons at its foot). Where it sits and how it closes is the shell's business ("One sheet", above). Do not use browser `alert` / `confirm`; use a sheet, or act and offer Undo in a toast.
 
 ## Tokens
 

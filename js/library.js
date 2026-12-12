@@ -1,53 +1,203 @@
-/* The Library: search (the course's words, then the dictionary's: js/dict.js), lesson lists and word rows, triage
-   of a new lesson, confidence levels (hard / learning / know / mastered) and their export, and which dialogue
-   each word belongs to. */
+/* The Library: search (the course's words, then the dictionary's: js/dict.js), its two views (the lessons of a book,
+   the flat list of words under a filter), a lesson's sheet and a word's sheet, triage of a lesson of the older books,
+   confidence levels (hard / learning / know / mastered) and their export, and which dialogue each word belongs to. */
 
 /* ---- LIBRARY ---- */
+/* The page, top to bottom: the search; two views, Lessons (one row a lesson of the chosen book) and Words (the flat
+   list, narrowed by the Filter sheet); under them the rows. A row is its text and one control (rule 3): a lesson's
+   row opens the lesson's sheet (libLessonSheet, the one lesson sheet of the app: Today's bars and Catch-up's rows open
+   it too), a word's row opens the word's sheet (libWordSheet), where everything a row's buttons did before v77 is.
+   What the page remembers is kept while the app is open and no longer: its view, the Words view's filters (the state
+   filter is libFilter, js/shell.js) and how many rows of the flat list are painted. */
+var LIBV={view:'lessons',book:0,cat:'',pos:'',n:0};
+var LIBS=null;            /* the sheet that is up ({k:'lesson',ln,by,ask} · {k:'word',wid,ask} · {k:'filter'}), to paint it again in place */
+var LIBCAT={};            /* a kind of word's course words, as a set, by the kind's key */
+const LIB_STATES=[['tracked','In deck'],['due','Due'],['untracked','Not started'],['c1','Hard'],['c2','Learning'],['c3','Know'],['c4','Mastered'],['simp','Trad ≠ Simp']];
+const LIB_HELP='<p><b>Lessons</b> lists the chosen book. A lesson’s ring is its characters: the dark arc for those that hold for three weeks or more, the pale arc for those met and still being learned. A character counts once you know it in any word, so later lessons fill in before you reach them. Tap a lesson for its words and everything that can be done with it.</p>'
+  +'<p><b>Words</b> is every word of the course in one list. <b>Filter</b> narrows it by book, state, kind of word and part of speech. Tap a word for its sheet: the hard list, known, mastered, into or out of the deck, and its dictionary entry. Tap a character for that character’s entry, or press and hold a word for its quick entry.</p>'
+  +'<p><b>Search</b> takes 字, pinyin with or without tones, or English. The course’s words come first (an exact 字, then pinyin, then meaning), then your class words and the dictionary.</p>';
+
 function renderLib(){
   if(tri)return renderTriage();
   libEnsureChrome(); libSyncChrome(); renderLibResults();
 }
 function togglePick(wid){S.pick=S.pick||[];const i=S.pick.indexOf(wid);if(i>-1)S.pick.splice(i,1);else S.pick.push(wid);save();}
-/* a word's row. A word on the ladder shows its rung as dots in place of FSRS's badge, and the day it is next written. */
-function wrowTagged(w,showLn){
-  const st=wordStatus(w.id), kn=isKnown(w.id), lad=tmOnLadder(w.id)&&!!tmWordSt(w.id);
-  const startable=(!st||st.k==='new')&&!tmHas(w.id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
-  const pi=(S.pick||[]).indexOf(w.id);
-  const h=`<div class="wrow">
-    <div class="tr zh">${dcZh(w.t)}</div>
-    <div class="info dcl" onclick="dcOpenWord('${w.id}')" title="open its dictionary entry">
-      <div class="py">${tonePinyin(esc(w.p))} ${lvChipW(w)}${w.s?` <span class="tag simp">简 ${esc(w.s)}</span>`:''}</div>
-      <div class="mn">${esc(w.m)}${showLn?` <span class="lnchip">${esc(lnLabel(w.l))}${dlgTag(w.id)}</span>`:''}</div>
-    </div>
-    ${lad?tmDots(w.id):st?`<span class="tag ${kn&&st.k!=='due'?'known':st.k}">${kn&&st.k!=='due'?'known':st.t}</span>`:''}
-    ${spkBtn(w.id)}
-    ${startable?`<button class="wbtn ${pi>-1?'on':''}" title="learn this next — jumps the textbook order" onclick="togglePick('${w.id}');if(!tracked('${w.id}'))trackWord('${w.id}');renderLib();badge()">${pi>-1?pi+1:'»'}</button>`:''}
-    <button class="wbtn ${isHard(w.id)?'on':''}" title="hard — put it on the drill list" onclick="toggleHard('${w.id}');renderLib();badge()" style="${isHard(w.id)?'background:var(--lant);border-color:var(--lant);color:#fff':''}">!</button>
-    <button class="wbtn kn ${wordMastAt(w.id)?'on':''}" title="Mastered — straight onto the shelf, resurfaces in ~3 months, no paper reps" onclick="markMastered('${w.id}');renderLib();badge()">★</button>
-    <button class="wbtn kn ${kn?'on':''}" title="I know this — skip learning, verify in ~3 weeks" onclick="markKnown('${w.id}');renderLib();badge()">✓</button>
-    <button class="wbtn ${st?'on':''}" title="${st?'remove from deck':'add to deck'}" onclick="${st?`if(confirm('Remove this word\\'s cards and progress?'))untrackWord('${w.id}')`:`trackWord('${w.id}')`};renderLib();badge()">${st?'−':'+'}</button>
-  </div>`, l=confOf(w.id);
-  if(!l||lad)return h;
-  return h.replace(/<span class="tag (?:known|new|due|ok|mat)">[^<]*<\/span>/, `<span class="tag ${CONF[l].c}" title="${CONF[l].d}">${CONF[l].t}</span>`);
+
+/* ---------- a word's row, and its sheet ---------- */
+/* what stands beside a word: its rung as seven dots when it is on the ladder, otherwise its level (Hard, Learning,
+   Know, Mastered), which pops when it has just changed */
+function libWordMark(w){
+  const l=confOf(w.id), prev=confSeen[w.id]; confSeen[w.id]=l;
+  if(tmOnLadder(w.id)&&tmWordSt(w.id))return tmDots(w.id);
+  if(!l)return '';
+  return `<span class="tag ${CONF[l].c}${prev!==undefined&&prev!==l&&animOn()?' pop':''}" title="${CONF[l].d}">${CONF[l].t}</span>`;
 }
-function wrowHtml(w,showLn){
-  let h=wrowTagged(w,showLn);const l=confOf(w.id);
-  const prev=confSeen[w.id]; confSeen[w.id]=l;
-  if(l&&prev!==undefined&&prev!==l&&animOn())h=h.replace(`class="tag ${CONF[l].c}"`,`class="tag ${CONF[l].c} pop"`);
-  try{
-  const cs=MODES.map(m=>S.cards[cardId(w.id,m)]).filter(Boolean); if(!cs.length&&!tmHas(w.id))return h;
-  const started=cs.filter(c=>c.st!==undefined); let txt;
-  if(tmOnLadder(w.id))txt=tmNextLine(w.id);  /* a word on the ladder: the day it is written next */
-  else if(!started.length)txt='queued · not started'; else {const due=Math.min(...started.map(c=>c.due)); txt=due<=Date.now()?'due now':'back '+fmtDay(due);}
-  h=h.replace(/(<div class="mn">[\s\S]*?<\/div>)/,'$1<div class="small muted" style="font-size:var(--fs1)">'+txt+'</div>');
-  }catch(e){}return h;
+/* the row: the word, its reading with where it stands beside it, its meaning, and the speaker as its one control. A
+   tap opens the word's sheet, or (o.dict: a row inside a sheet) its dictionary entry; o.ln puts the lesson before the
+   meaning; o.mark stands in place of the rung or level. */
+function libWordRow(w,o){
+  o=o||{};
+  return shRow({cls:'lib-w',on:o.dict?`dcOpenWord('${w.id}')`:`libWordSheet('${w.id}')`,
+    mark:`<span class="zh" lang="zh-Hant">${dcZh(w.t)}</span>`,
+    t:`<span class="lib-p">${tonePinyin(esc(w.p))}</span>${o.mark!==undefined?o.mark:libWordMark(w)}`,
+    d:(o.ln?`<span class="lib-ln">${esc(lnLabel(w.l))}</span>`:'')+esc(w.m),
+    ctl:spkBtn(w.id),r:''});
 }
-/* a term lesson's dates, from the schedule: "聽寫 1 Tue 15 Dec · 聽寫 2 Wed 16 Dec · test Fri 18 Dec · " */
+/* when a word comes next: the day it is written (a word on the ladder), or the day its card is due */
+function libWordNext(id){
+  const cs=MODES.map(m=>S.cards[cardId(id,m)]).filter(Boolean);
+  if(!cs.length&&!tmHas(id))return 'not in the deck';
+  if(tmOnLadder(id))return tmNextLine(id);
+  const started=cs.filter(c=>c.st!==undefined);
+  if(!started.length)return 'queued · not started';
+  const due=Math.min(...started.map(c=>c.due));
+  return due<=Date.now()?'due now':'back '+fmtDay(due);
+}
+function libWordSheet(wid){
+  if(!byId[wid])return;
+  LIBS={k:'word',wid,ask:''};
+  const m=shHost(); m.innerHTML=`<div class="modal-card lib-ws" data-peek>${libWordHtml()}</div>`; m.style.display='flex';
+}
+function libWordHtml(){
+  const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), pi=(S.pick||[]).indexOf(id), mast=wordMastAt(id);
+  const startable=(!st||st.k==='new')&&!tmHas(id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
+  const b=(act,label,title,cls)=>`<button class="btn ghost${cls?' '+cls:''}" title="${title}" onclick="libWordAct('${act}')">${label}</button>`;
+  const acts=LIBS.ask?`<div class="lib-ask"><div class="lib-aq">Remove this word’s cards and their progress?</div>
+      <div class="sacts">${b('remove','Yes, remove them','its cards are deleted','warn')}${b('keep','No, keep them','nothing changes')}</div></div>`
+    :`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>
+      ${startable?b('pick',pi>-1?`Learn-next line · place ${pi+1} · take it out`:'Learn this next','it jumps the textbook order',pi>-1?'on':''):''}
+      ${b('hard',isHard(id)?'On the hard list · take it off':'Put on the hard list','the hard list is what the drills take first',isHard(id)?'on':'')}
+      ${b('mast',mast?'Mastered ★ · marked '+esc(fmtAgo(mast)):'Mastered ★','straight onto the shelf: it resurfaces in about three months, with no paper reps',mast?'on':'')}
+      ${b('know','I know this ✓','skip learning it: it is checked in about three weeks',isKnown(id)?'on':'')}
+      ${st?b('ask','Remove from the deck','its cards and their progress are deleted'):b('add','Add to the deck','make its cards')}</div>`;
+  return `<div class="sheet-h"><b>Book ${bookOf(w.l)} · Lesson ${lnInBook(w.l)}${dlgTag(id)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="lib-wh"><div class="lib-wz zh" lang="zh-Hant">${dcZh(w.t)}</div>
+      <div class="lib-wi"><div class="row"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(id)}</div>
+        <div class="row">${lvChipW(w)}${w.s?`<span class="tag simp">简 ${esc(w.s)}</span>`:''}</div></div></div>
+    <div class="lib-wm">${esc(w.m)}</div>
+    <div class="lib-wn">${libWordMark(w)}<span>${esc(libWordNext(id))}</span></div>${acts}`;
+}
+/* one of the word's actions: each changes the deck as the row's small buttons did before v77 */
+function libWordAct(act){
+  const id=LIBS&&LIBS.k==='word'&&LIBS.wid; if(!id)return;
+  if(act==='ask'||act==='keep'){LIBS.ask=act==='ask'?'remove':'';libSheetPaint();return;}
+  if(act==='pick'){togglePick(id);if(!tracked(id))trackWord(id);}
+  else if(act==='hard')toggleHard(id);
+  else if(act==='mast')markMastered(id);
+  else if(act==='know')markKnown(id);
+  else if(act==='add')trackWord(id);
+  else if(act==='remove')untrackWord(id);
+  LIBS.ask=''; libSheetPaint(); shRepaint();
+}
+/* the sheet that is up, painted again where it is (its card keeps its element, so it does not slide in again) */
+function libSheetPaint(){
+  const c=document.querySelector('#shSheet .modal-card'); if(!c||!LIBS)return;
+  if(LIBS.k==='word'&&c.classList.contains('lib-ws'))c.innerHTML=libWordHtml();
+  else if(LIBS.k==='filter'&&c.classList.contains('lib-fs')||LIBS.k==='lesson'&&c.classList.contains('lib-ls')){
+    const part=LIBS.k==='filter'?'.lib-fg':'.lib-wsl', was=c.querySelector(part), y=was?was.scrollTop:0;   /* what scrolls inside the sheet stays where it was */
+    c.innerHTML=LIBS.k==='filter'?libFilterHtml():libLessonHtml(); const l=c.querySelector(part); if(l)l.scrollTop=y;
+  }
+}
+
+/* ---------- a lesson's sheet: the one lesson sheet of the app ---------- */
+/* Top to bottom: the lesson and its name; for a lesson of the term its dates; one line of counts; its words, a term
+   lesson's by rung, an older lesson's by level (by 'crash': by the crash course's piles, as Catch-up counts them),
+   each a row that opens the word's dictionary entry; then what can be done with the lesson. `ln` is the lesson's
+   internal number and is never shown. A lesson whose words are not in the app yet says so. */
+function libLessonSheet(ln,by){
+  LIBS={k:'lesson',ln,by:by||'',ask:''};
+  if(view==='lib'&&!tri&&document.getElementById('libChrome')&&ln<=MAX_LN&&bookOf(ln)!==libBook){libBook=bookOf(ln);libSyncChrome();renderLibResults();}
+  const m=shHost(); m.innerHTML=`<div class="modal-card lib-ls">${libLessonHtml()}</div>`; m.style.display='flex';
+}
+/* a term lesson's dates, from the schedule, each said the way a person would */
 function libTermDates(ln){
-  const L=tmGet().lessons[ln]||{}, today=tmToday(), d=x=>tmIsDay(x)?tmWhen(x,today):'';
-  const parts=[['聽寫 1',L.d1],['聽寫 2',L.d2],['test',L.test]].filter(x=>d(x[1])).map(x=>x[0]+' '+d(x[1]));
-  return parts.length?esc(parts.join(' · '))+' · ':'no dates yet · ';
+  const L=(tmGet().lessons||{})[ln]||{}, today=tmToday();
+  const parts=[['聽寫 1',L.d1],['聽寫 2',L.d2],['workbook',L.wb],['test',L.test]].filter(x=>tmIsDay(x[1]));
+  return parts.length?parts.map(x=>`<span>${x[0]} <b>${esc(tmWhen(x[1],today))}</b></span>`).join(''):'<span>no dates yet</span>';
 }
+/* the next of them still to come, for the lesson's row */
+function libNextDate(ln){
+  const L=(tmGet().lessons||{})[ln]||{}, today=tmToday();
+  const next=[['聽寫 1',L.d1],['聽寫 2',L.d2],['workbook',L.wb],['test',L.test]].filter(x=>tmIsDay(x[1])&&x[1]>=today).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)[0];
+  return next?next[0]+' '+tmWhen(next[1],today):'';
+}
+/* the lesson's words in groups, in the order they are listed */
+function libLessonGroups(ln,by){
+  const ws=(LESSON_WORDS[ln]||[]).filter(w=>S.settings.includeNames||!isName(w)), g={}, put=(k,w)=>{(g[k]=g[k]||[]).push(w);};
+  let order;
+  if(by==='crash'){
+    const T=mtGet(), inIt=w=>!isName(w)&&!/[+＋]|number|noun/i.test(w.t);   /* the words the crash course sorts (catchLessonCounts) */
+    ws.forEach(w=>{const r=T.res[w.id];put(!inIt(w)?'out':!r?'todo':r==='m'?'m':r==='r'||r==='l'?'w':'x',w);});
+    order=[['x','✗ Can’t read it yet','miss'],['w','~ Reads it, can’t write it','mid'],['m','★ Wrote it','far'],['todo','Not sorted','none'],['out','Not in the crash course','none']];
+  }else if((tmGet().lessons||{})[ln]){
+    /* as Today's bar counts them (tmBar, js/term.js) */
+    ws.forEach(w=>{const t=tmWordSt(w.id);put(!t?'none':t.g===1?'miss':t.r<=3?'early':'far',w);});
+    order=[['miss','Last write missed','miss'],['early','First three writes','early'],['far','Past the first three','far'],['none','Not started','none']];
+  }else{
+    ws.forEach(w=>put('c'+confOf(w.id),w));
+    order=[['c1','Hard','miss'],['c2','Learning','mid'],['c3','Know','know'],['c4','Mastered','mast'],['c0','Not in the deck','none']];
+  }
+  return order.filter(o=>g[o[0]]).map(o=>({t:o[1],k:o[2],ws:g[o[0]]}));
+}
+/* how many of a lesson's words the crash course has still to sort; 0 for a lesson it does not cover */
+function libCrashTodo(ln){
+  const T=S.mtest; if(!T||!T.cc||ln<T.lo||ln>T.hi||(tmGet().lessons||{})[ln])return 0;
+  return catchLessonCounts(ln).todo;
+}
+function libLessonHtml(){
+  const ln=LIBS.ln, by=LIBS.by, term=!!(tmGet().lessons||{})[ln], all=LESSON_WORDS[ln]||[], gs=libLessonGroups(ln,by), m=lessonMastery(ln);
+  const chars=m.n?` · ${m.known} of ${m.n} 字 known`:'';
+  let sum;
+  if(!all.length)sum='Its words are not in the app yet.';
+  else if(by==='crash'){const c=catchLessonCounts(ln);sum=`${c.n} words · ${c.todo?c.todo+' not sorted · ':''}★ ${c.m} · ~ ${c.w} · ✗ ${c.x}${c.lad?' · '+c.lad+' on the ladder':''}`;}
+  else if(term)sum=`${all.length} words · ${all.filter(w=>tmWordSt(w.id)).length} started${chars}`;
+  else sum=`${all.length} words · ${all.filter(w=>tracked(w.id)).length} in deck${chars}`;
+  const mark=w=>term||by==='crash'?undefined:(wordStatus(w.id)||{}).k==='due'?'<span class="tag due">due</span>':'';
+  return `<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    ${LESSON_TITLES[ln]?`<div class="lib-lt">${esc(LESSON_TITLES[ln])}</div>`:''}
+    ${term?`<div class="lib-dates">${libTermDates(ln)}<button class="gearb" type="button" onclick="shClose();setOpen('termCard')" title="settings for the term schedule" aria-label="settings for the term schedule">${SVG(ICON.set)}</button></div>`:''}
+    <div class="lib-sum">${sum}</div>
+    ${gs.length?`<div class="lib-wsl" data-peek>${gs.map(g=>`<div class="lib-g"><i class="${g.k}"></i>${g.t}<b>${g.ws.length}</b></div>`+g.ws.map(w=>libWordRow(w,{dict:1,mark:mark(w)})).join('')).join('')}</div>`:''}
+    ${libLessonActs(ln)}`;
+}
+/* what can be done with the lesson. A term lesson's words come in by the schedule, so it has the rehearsal, "try it
+   first" and "know it all"; an older lesson has a 聽寫 round, its crash-course test, the triage choices, "study" and
+   "remove". What cannot be taken back is asked about here, in the sheet. */
+function libLessonActs(ln){
+  const all=LESSON_WORDS[ln]||[], term=!!(tmGet().lessons||{})[ln], name='Book '+bookOf(ln)+' Lesson '+lnInBook(ln), nT=all.filter(w=>tracked(w.id)).length;
+  const b=(js,label,title,cls)=>`<button class="btn ghost${cls?' '+cls:''}" onclick="${js}"${title?` title="${title}"`:''}>${label}</button>`;
+  if(LIBS.ask){
+    const q=LIBS.ask==='remove'?`Remove all ${name} cards and their progress?`
+      :`Mark all of ${name} as already known? `+(term?'Each word skips its first three writes and is asked in three days.':'They skip learning and are checked again in about three weeks.');
+    return `<div class="lib-ask"><div class="lib-aq">${q}</div><div class="sacts">${b(`libLessonDo('${LIBS.ask}')`,LIBS.ask==='remove'?'Yes, remove them':'Yes, I know them all','',LIBS.ask==='remove'?'warn':'')}${b("libLessonAsk('')",'No, leave it as it is')}</div></div>`;
+  }
+  const a=[], u=notionLesson(ln), notion=u?`<a class="btn ghost nl" href="${esc(u)}" target="_blank" rel="noopener">Notion ↗</a>`:'';
+  const pair=(...x)=>{x=x.filter(Boolean);return x.length?`<div class="lib-pair">${x.join('')}</div>`:'';};   /* short ones side by side: more of the words show above them */
+  if(all.length&&term){
+    const fresh=all.filter(w=>!tmWordSt(w.id)&&(S.settings.includeNames||!isName(w))).length;
+    a.push(b(`shClose();rhLesson(${ln},0)`,'聽寫 rehearsal','hear the lesson’s words one by one, write them all, then mark them'));
+    if(fresh)a.push(b(`shClose();libTryFirst(${ln})`,`Try it first · ${fresh} not started`,'write each word not started yet before you see it: written right, it skips its first three writes'));
+    a.push(pair(b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known'),notion));
+  }else if(all.length){
+    const todo=libCrashTodo(ln);
+    a.push(b(`shClose();drillScope='lesson';drillLesson=${ln};go('drill');startDrill('dict')`,'聽寫','a 聽寫 round of the lesson’s words'));
+    if(todo)a.push(b(`shClose();mtResume();mtJump(${ln})`,`Crash-course test · ${todo} not sorted`,'sort the lesson’s words in the writing test'));
+    a.push(pair(b(`libTriage(${ln},0)`,'Triage','step through this lesson word by word and sort it'),hasDlg(ln)&&b(`libTriage(${ln},1)`,'Triage 聽寫一','only the Dialogue I words: the 聽寫一 set'),hasDlg(ln)&&b(`libTriage(${ln},2)`,'Triage 聽寫二','only the Dialogue II words: the 聽寫二 set')));
+    if(nT<all.length)a.push(pair(b("libLessonDo('study')",'Study lesson','put every word of the lesson in the deck'),b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known')));
+    a.push(pair(nT&&b("libLessonAsk('remove')",'Remove','remove the lesson’s cards and their progress'),notion));
+  }else a.push(notion);
+  const h=a.filter(Boolean).join('');
+  return h?`<div class="sacts">${h}</div>`:'';
+}
+function libLessonAsk(k){if(!LIBS||LIBS.k!=='lesson')return;LIBS.ask=k;libSheetPaint();}
+function libLessonDo(k){
+  if(!LIBS||LIBS.k!=='lesson')return; const ws=LESSON_WORDS[LIBS.ln]||[];
+  if(k==='study')ws.forEach(w=>trackWord(w.id));
+  else if(k==='know')ws.forEach(w=>markKnown(w.id));
+  else if(k==='remove')ws.forEach(w=>untrackWord(w.id));
+  LIBS.ask=''; libSheetPaint(); shRepaint();
+}
+function libTriage(ln,dlg){shClose();startTriage(ln,dlg);}
 /* "try it first": each word of the lesson not started yet, written before it is shown. Written right it is a cold
    write (three days out); otherwise it is met today and written from memory in today's set (tmWrite). */
 function libTryFirst(ln){
@@ -61,7 +211,7 @@ function startTriage(ln,dlg){
   const list=WORDS.filter(w=>w.l===ln&&(S.settings.includeNames||!isName(w))
     &&(!dlg||dlgOf(w.id)===dlg)).map(w=>w.id);
   tri={ln,dlg:dlg||0,list,i:0,n:{hard:0,learn:0,know:0,mast:0,skip:0}};
-  renderLib();
+  if(view==='lib')renderLib(); else go('lib');   /* a lesson's sheet starts it from Today and Catch-up too */
 }
 function endTriage(){tri=null;renderLib();badge();}
 function triageBack(){if(tri&&tri.i>0){tri.i--;renderLib();}}
@@ -132,8 +282,9 @@ function dlgWords(ln,d){if(!hasDlg(ln))return [];return WORDS.filter(w=>w.l===ln
 function dlgTag(wid){const d=dlgOf(wid);return d?`<span class="dtag d${d}">聽寫${d===1?'一':'二'}</span>`:'';}
 
 var LIBIDX=null, libTimer=null, libComposing=false, libShowAll=false, libPaintTok=0;
-var LIB_PAGE=45;          /* rows painted synchronously */
-var LIB_CHUNK=60;         /* rows appended per animation frame */
+var LIB_PAGE=18;          /* word rows a list opens with: the rest is behind "Show more" */
+var LIB_SYNC=45;          /* rows painted synchronously */
+var LIB_CHUNK=60;         /* rows appended per animation frame, and per "Show more" */
 var LIB_DICT=20;          /* dictionary words shown under the course's own matches */
 
 function libStrip(s){
@@ -185,15 +336,27 @@ function libScore(e,q,qn){
 function libSense(m,q){
   return String(m).split(/[,;\/()]/).some(s=>s.trim().replace(/^(to|a|an|the) /,'')===q);
 }
+/* ---------- the filters of the Words view ---------- */
+/* They count only where their chips show: in the Words view. A search from the Lessons view looks at every word. */
+function libFiltered(){return LIBV.view==='words'&&(libFilter!=='all'||!!LIBV.book||!!LIBV.cat||!!LIBV.pos);}
+function libCatHas(k,id){
+  let s=LIBCAT[k]; if(!s){const c=lvCat(k); if(!c)return false; s=LIBCAT[k]=new Set(c.w||[]);}
+  return s.has(id);
+}
+function libStateOk(w){
+  const f=libFilter; if(f==='all')return true;
+  if(f==='simp')return !!w.s;
+  if(/^c[1-4]$/.test(f))return confOf(w.id)===+f[1];
+  const st=wordStatus(w.id);
+  return f==='tracked'?!!st:f==='untracked'?!st:f==='due'?!!st&&st.k==='due':true;
+}
 function libPassesFilter(w){
   if(!S.settings.includeNames&&isName(w))return false;
-  if(libFilter==='all')return true;
-  const st=wordStatus(w.id);
-  if(libFilter==='tracked')return !!st;
-  if(libFilter==='untracked')return !st;
-  if(libFilter==='due')return !!st&&st.k==='due';
-  if(libFilter==='simp')return !!w.s;
-  return true;
+  if(LIBV.view!=='words')return true;
+  if(LIBV.book&&bookOf(w.l)!==LIBV.book)return false;
+  if(LIBV.cat&&!libCatHas(LIBV.cat,w.id))return false;
+  if(LIBV.pos&&!libCatHas(LIBV.pos,w.id))return false;
+  return libStateOk(w);
 }
 function libMatches(q){
   const idx=buildLibIdx();
@@ -213,26 +376,52 @@ function libMatches(q){
   hits.sort((a,b)=>b.s-a.s || a.w.l-b.w.l || a.k-b.k);
   return hits;
 }
+/* the chosen filters, as the chips a tap takes away */
+function libChips(){
+  const out=[], st=LIB_STATES.find(x=>x[0]===libFilter);
+  if(LIBV.book)out.push({t:'Book '+LIBV.book,off:"libFilterSet('book',0)"});
+  if(st)out.push({t:st[1],off:"libFilterSet('st','all')"});
+  [['cat',LIBV.cat],['pos',LIBV.pos]].forEach(([k,v])=>{const c=v&&lvCat(v);if(c)out.push({t:c.n,off:`libFilterSet('${k}','')`});});
+  return out;
+}
+/* one choice in a group: choosing the one that is on takes it off */
+function libFilterSet(k,v){
+  if(k==='st')libFilter=libFilter===v?'all':v;
+  else LIBV[k]=LIBV[k]===v?(k==='book'?0:''):v;
+  LIBV.n=0; libShowAll=false; libSheetPaint(); libSyncChrome(); renderLibResults();
+}
+function libFilterClear(){libFilter='all';LIBV.book=0;LIBV.cat='';LIBV.pos='';LIBV.n=0;libShowAll=false;libSheetPaint();libSyncChrome();renderLibResults();}
+function libFilterSheet(){
+  LIBS={k:'filter'};
+  const m=shHost(); m.innerHTML=`<div class="modal-card lib-fs">${libFilterHtml()}</div>`; m.style.display='flex';
+}
+function libFilterHtml(){
+  const cs=lvCats(), n=WORDS.filter(libPassesFilter).length;
+  const o=(on,js,t,ti)=>`<button class="${on?'on':''}" aria-pressed="${on?'true':'false'}" onclick="${js}"${ti?` title="${esc(ti)}"`:''}>${esc(t)}</button>`;
+  const grp=(lab,h)=>h?`<div class="fgroup"><div class="lab">${lab}</div><div class="fopts">${h}</div></div>`:'';
+  return `<div class="sheet-h"><b>Filter</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div><div class="lib-fg">
+    ${grp('Book',o(!LIBV.book,"libFilterSet('book',0)",'All books')+BOOKS.map(b=>o(LIBV.book===b.n,`libFilterSet('book',${b.n})`,'Book '+b.n)).join(''))}
+    ${grp('State',o(libFilter==='all',"libFilterSet('st','all')",'All')+LIB_STATES.map(s=>o(libFilter===s[0],`libFilterSet('st','${s[0]}')`,s[1])).join(''))}
+    ${grp('Kind of word',cs.filter(c=>c.x!=='pos').map(c=>o(LIBV.cat===c.k,`libFilterSet('cat','${c.k}')`,c.n,c.d)).join(''))}
+    ${grp('Part of speech',cs.filter(c=>c.x==='pos').map(c=>o(LIBV.pos===c.k,`libFilterSet('pos','${c.k}')`,c.n,c.d)).join(''))}
+    </div><button class="btn big" onclick="shClose()">Show ${n.toLocaleString('en')} word${n===1?'':'s'}</button>
+    ${libFiltered()?`<div class="lib-clr"><span class="link" role="button" tabindex="0" onclick="libFilterClear()">Clear the filters</span></div>`:''}`;
+}
+/* a count of Settings' Confidence card answers a tap: the Words view on that level */
+function libShowLevel(l){libSearch='';libFilter='c'+l;LIBV.view='words';LIBV.book=0;LIBV.cat='';LIBV.pos='';LIBV.n=0;libShowAll=false;go('lib');}
 
 /* ---------- chrome: built once, never rebuilt while typing ---------- */
 function libEnsureChrome(){
   const el=document.getElementById('vLib');
   if(document.getElementById('libChrome'))return;
-  el.innerHTML=`<div id="libChrome"></div><div id="libResults"></div>`;
-  document.getElementById('libChrome').innerHTML=`
+  el.innerHTML=`<div id="libChrome">
     <div class="searchwrap">
-      <input id="libQ" class="search" placeholder="Search 字 · pinyin · meaning — tones optional"
-             autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(libSearch)}">
-      <button id="libQx" class="searchx" title="clear" style="display:${libSearch?'':'none'}">✕</button>
+      <input id="libQ" class="search" placeholder="Search 字 · pinyin · meaning" aria-label="search the course and the dictionary: 字, pinyin or meaning"
+             autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(libSearch).replace(/"/g,'&quot;')}">
+      <button id="libQx" class="searchx" title="clear" aria-label="clear the search" style="display:${libSearch?'':'none'}">✕</button>
     </div>
-    <div class="segbar"><span class="cap">Book</span>
-      ${bookButtons(libBook)}
-    </div>
-    <div class="filters">
-      ${[['all','All'],['tracked','In deck'],['due','Due'],['untracked','Not started'],['simp','Trad ≠ Simp']]
-        .map(([k,t])=>`<button data-f="${k}">${t}</button>`).join('')}
-    </div>
-    ${lvCatBar()}`;
+    <div class="seg wide" id="libViews"><button data-v="lessons" onclick="libSetView('lessons')">Lessons</button><button data-v="words" onclick="libSetView('words')">Words</button></div>
+    <div id="libBar"></div></div><div id="libResults"></div>`;
   const inp=document.getElementById('libQ');
   inp.addEventListener('compositionstart',()=>{libComposing=true;});
   inp.addEventListener('compositionend',()=>{libComposing=false;libQueue(inp.value);});
@@ -241,21 +430,23 @@ function libEnsureChrome(){
   document.getElementById('libQx').addEventListener('click',()=>{
     inp.value=''; libQueue(''); inp.focus();
   });
-  document.getElementById('libChrome').addEventListener('click',e=>{
-    const b=e.target.closest('button[data-bk],button[data-f]'); if(!b)return;
-    if(b.dataset.bk){libBook=+b.dataset.bk;openLessons={};}
-    else{libFilter=b.dataset.f;}
-    libShowAll=false; libSyncChrome(); renderLibResults();
-  });
 }
+/* the views' buttons, and under them the one control of the view: the book of the Lessons view, the Filter of the
+   Words view with the chosen filters beside it */
 function libSyncChrome(){
   const c=document.getElementById('libChrome'); if(!c)return;
-  c.querySelectorAll('button[data-bk]').forEach(b=>b.classList.toggle('on',+b.dataset.bk===libBook));
-  c.querySelectorAll('button[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===libFilter));
+  c.querySelectorAll('#libViews button').forEach(b=>{const on=b.dataset.v===LIBV.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  const a=shAbout('libPage','The Library',LIB_HELP);
+  document.getElementById('libBar').innerHTML=`<div class="lib-bar">${LIBV.view==='words'
+    ?`<button class="btn sm ghost" onclick="libFilterSheet()">Filter</button>${shChips(libChips())}`
+    :`<div class="seg" role="group" aria-label="Book">${bookButtons(libBook,b=>'libSetBook('+b.n+')')}</div>`}<span class="lib-q">${a.q}</span></div>${a.note}`;
   const x=document.getElementById('libQx'); if(x)x.style.display=libSearch?'':'none';
   const inp=document.getElementById('libQ');
   if(inp&&inp.value!==libSearch&&document.activeElement!==inp)inp.value=libSearch;
 }
+function libSetView(v){LIBV.view=v;LIBV.n=0;libShowAll=false;libSyncChrome();renderLibResults();}
+function libSetBook(n){libBook=n;libSyncChrome();renderLibResults();}
+function libMore(){LIBV.n=(LIBV.n||LIB_PAGE)+LIB_CHUNK;renderLibResults();}
 function libQueue(v){
   libSearch=v; libShowAll=false;
   const x=document.getElementById('libQx'); if(x)x.style.display=v?'':'none';
@@ -264,133 +455,96 @@ function libQueue(v){
 }
 
 /* ---------- results ---------- */
-function libResultsPaint(){
+/* what is under the chrome: a search's matches, or the view's rows */
+function renderLibResults(){
   const box=document.getElementById('libResults'); if(!box)return;
-  const keepScroll=window.scrollY;                 /* row buttons re-render; don't jump */
+  const keepScroll=window.scrollY;                 /* the rows are painted again after a sheet's action: don't jump */
   requestAnimationFrame(()=>{if(Math.abs(window.scrollY-keepScroll)>4)window.scrollTo(0,keepScroll);});
   const tok=++libPaintTok;                     /* cancels any in-flight chunked paint */
   const q=libSearch.trim();
-  if(q){
-    const hits=libMatches(q);
-    if(!hits.length){
-      box.innerHTML=`<div class="card"><div class="small muted" style="text-align:center;padding:16px 0">
-        No course word matches <b>${esc(q)}</b>${libFilter!=='all'?` among <b>${({tracked:'In deck',due:'Due',untracked:'Not started',simp:'Trad ≠ Simp'})[libFilter]||esc(libFilter)}</b>`:''}.
-        ${libFilter!=='all'?`<div style="margin-top:8px"><span class="link" onclick="libFilter='all';libSyncChrome();renderLibResults()">search all words instead</span></div>`:''}
-      </div></div><div id="libDict"></div>`;
-      libDictPaint(q,tok);
-      return;
-    }
-    const cap=libShowAll?hits.length:Math.min(hits.length,LIB_PAGE);
-    box.innerHTML=`<div class="card">
-      <div class="row spread" style="margin-bottom:4px">
-        <div class="lab" style="margin-bottom:0">${hits.length} match${hits.length===1?'':'es'}</div>
-        ${hits.length>LIB_PAGE&&!libShowAll?`<button class="btn sm ghost" onclick="libShowAll=true;renderLibResults()">Show all ${hits.length}</button>`:''}
-      </div>
-      <div class="wl" id="libRows"></div>
-      <div class="small muted" id="libMore" style="margin-top:8px"></div>
-    </div><div id="libDict"></div>`;
+  if(q)libSearchPaint(box,q,tok);
+  else if(LIBV.view==='words')libWordsPaint(box,tok);
+  else libLessonsPaint(box);
+}
+/* word rows into a list: the first ones now, the rest across frames so that a keystroke never blocks */
+function libRowsPaint(rows,ws,cap,tok,o){
+  const first=Math.min(cap,LIB_SYNC);
+  rows.innerHTML=ws.slice(0,first).map(w=>libWordRow(w,o)).join('');
+  if(cap<=first)return;
+  let i=first;
+  const step=()=>{
+    if(tok!==libPaintTok)return;
+    const end=Math.min(i+LIB_CHUNK,cap);
+    rows.insertAdjacentHTML('beforeend',ws.slice(i,end).map(w=>libWordRow(w,o)).join(''));
+    i=end;
+    if(i<cap)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function libSearchPaint(box,q,tok){
+  const hits=libMatches(q), filt=libFiltered();
+  if(!hits.length){
+    box.innerHTML=`<div class="card lib-none">No course word matches <b>${esc(q)}</b>${filt?' among the filtered words':''}.${filt?` <span class="link" role="button" tabindex="0" onclick="libFilterClear()">Search all words instead</span>`:''}</div><div id="libDict"></div>`;
     libDictPaint(q,tok);
-    const rows=document.getElementById('libRows');
-    const first=Math.min(cap,LIB_PAGE);
-    rows.innerHTML=hits.slice(0,first).map(h=>wrowHtml(h.w,true)).join('');
-    if(cap>first){
-      /* paint the rest across frames so the keystroke never blocks */
-      let i=first;
-      const step=()=>{
-        if(tok!==libPaintTok)return;
-        const end=Math.min(i+LIB_CHUNK,cap);
-        rows.insertAdjacentHTML('beforeend',hits.slice(i,end).map(h=>wrowHtml(h.w,true)).join(''));
-        i=end;
-        if(i<cap)requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    const more=document.getElementById('libMore');
-    if(more)more.textContent = hits.length>cap
-      ? `Showing the ${cap} closest matches of ${hits.length}.`
-      : (hits.length>6?`Ranked: exact 字 first, then pinyin, then meaning.`:'');
     return;
   }
-  /* no query — the lesson accordions, unchanged in behaviour */
-  const [lnStart,lnEnd]=bookRange(libBook);
-  let html='';
-  for(let ln=lnStart;ln<=lnEnd;ln++){
-    const all=LESSON_WORDS[ln]||[];
-    const ws=all.filter(libPassesFilter);
-    if(!ws.length&&libFilter!=='all')continue;
-    const nTracked=all.filter(w=>tracked(w.id)).length;
-    const term=!!tmGet().lessons[ln], nStarted=term?all.filter(w=>tmWordSt(w.id)).length:0;   /* a term lesson's words come in by the schedule, not by "Study lesson" */
-    const open=!!openLessons[ln]||libFilter!=='all';
-    html+=`<div class="lesson ${open?'open':''}">
-      <div class="head" onclick="openLessons[${ln}]=!openLessons[${ln}];renderLibResults()">
-        <span class="car">▶</span>
-        <div><div class="ttl">${lnLabel(ln)} · ${LESSON_TITLES[ln]}${bookOf(ln)===3?' '+notionLink(ln):''}</div><div class="sub">${term?libTermDates(ln)+`${nStarted} of ${all.length} started`:`${nTracked} of ${all.length} in deck`}</div></div>
-        <div class="acts">
-          ${term?`<button class="btn sm ghost" onclick="event.stopPropagation();rhLesson(${ln},0)" title="hear the lesson's words one by one, write them all, then mark them">聽寫 rehearsal</button>
-          ${all.some(w=>!tmWordSt(w.id)&&(S.settings.includeNames||!isName(w)))?`<button class="btn sm ghost" onclick="event.stopPropagation();libTryFirst(${ln})" title="write each word not started yet before you see it: written right, it skips its first three writes">Try it first</button>`:''}
-          <button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? Each word skips its first three writes and is asked in three days.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
-          :`<button class="btn sm" onclick="event.stopPropagation();startTriage(${ln})" title="step through this lesson word by word and sort it">Triage</button>
-          ${hasDlg(ln)?`<button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},1)" title="only the Dialogue I words — the 聽寫一 set">Triage 聽寫一</button>
-          <button class="btn sm ghost" onclick="event.stopPropagation();startTriage(${ln},2)" title="only the Dialogue II words — the 聽寫二 set">Triage 聽寫二</button>`:''}`}
-          ${term?'':nTracked<all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();(LESSON_WORDS[${ln}]||[]).forEach(w=>trackWord(w.id));renderLib();badge()">Study lesson</button>
-          <button class="btn sm ghost" title="mark whole lesson as already known" onclick="event.stopPropagation();if(confirm('Mark all of ${lnLabel(ln)} as already known? They skip learning and re-check in about 3 weeks.')){(LESSON_WORDS[${ln}]||[]).forEach(w=>markKnown(w.id));renderLib();badge();}">Know it all</button>`
-          :`<button class="btn sm ghost" onclick="event.stopPropagation();if(confirm('Remove all ${lnLabel(ln)} cards and their progress?')){(LESSON_WORDS[${ln}]||[]).forEach(w=>untrackWord(w.id));renderLib();badge();}">Remove</button>`}
-        </div>
-      </div>
-      <div class="prog"><i style="width:${all.length?Math.round(nTracked/all.length*100):0}%"></i></div>
-      ${open?`<div class="wl">${ws.map(w=>wrowHtml(w)).join('')}</div>`:''}
-    </div>`;
-  }
-  box.innerHTML=html;
+  const cap=libShowAll?hits.length:Math.min(hits.length,LIB_PAGE);
+  box.innerHTML=`<div class="lab lib-cnt">${hits.length} match${hits.length===1?'':'es'}${hits.length>cap?' · the '+cap+' closest':''}</div>
+    <div class="rwl" id="libRows" data-peek></div>
+    ${hits.length>cap?`<button class="btn ghost lib-more" onclick="libShowAll=true;renderLibResults()">Show all ${hits.length}</button>`:''}
+    <div id="libDict"></div>`;
+  libDictPaint(q,tok);
+  libRowsPaint(document.getElementById('libRows'),hits.map(h=>h.w),cap,tok,{ln:1});
+}
+/* the Words view: every word of the course that passes the filters, in the course's order, a page at a time */
+function libWordsPaint(box,tok){
+  const ws=WORDS.filter(libPassesFilter), cap=Math.min(ws.length,LIBV.n||LIB_PAGE), kinds=[LIBV.cat,LIBV.pos].map(k=>k&&lvCat(k)).filter(Boolean);
+  box.innerHTML=`<div class="lab lib-cnt">${ws.length.toLocaleString('en')} word${ws.length===1?'':'s'}</div>
+    ${kinds.length?`<div class="rwl">${kinds.map(c=>shRow({on:`lvCatOpen('${c.k}')`,t:esc(c.n)+' · the whole kind',d:'its words outside the course too, its meter, a drill of it'})).join('')}</div>`:''}
+    ${ws.length?'<div class="rwl" id="libRows" data-peek></div>':`<div class="card lib-none">No word of the course passes these filters. <span class="link" role="button" tabindex="0" onclick="libFilterClear()">Clear the filters</span></div>`}
+    ${ws.length>cap?`<button class="btn ghost lib-more" onclick="libMore()">Show ${Math.min(LIB_CHUNK,ws.length-cap)} more of ${(ws.length-cap).toLocaleString('en')}</button>`:''}`;
+  if(ws.length)libRowsPaint(document.getElementById('libRows'),ws,cap,tok,{ln:1});
+}
+/* the lessons of the chosen book; the last book's list goes on through the lessons the term schedule has and the app
+   has no words for yet */
+function libLessonList(){
+  const [a,z]=bookRange(libBook), out=[]; for(let l=a;l<=z;l++)out.push(l);
+  if(libBook===BOOKS[BOOKS.length-1].n)Object.keys(tmGet().lessons||{}).map(Number).filter(l=>l>z).sort((x,y)=>x-y).forEach(l=>out.push(l));
+  return out;
+}
+/* a lesson's one line of counts: a term lesson's next date and how many words are started; an older lesson's words in the deck and characters known */
+function libLessonLine(ln,m){
+  const all=LESSON_WORDS[ln]||[], term=!!(tmGet().lessons||{})[ln], next=term?libNextDate(ln):'';
+  if(!all.length)return esc((next?next+' · ':'')+'not in the app yet');
+  if(term)return esc((next?next+' · ':'')+all.filter(w=>tmWordSt(w.id)).length+' of '+all.length+' started');
+  return `${all.filter(w=>tracked(w.id)).length} of ${all.length} in deck · ${m.known}/${m.n} 字 known`;
+}
+function libLessonsPaint(box){
+  const csm=charStageMap(), cur=S.settings.curLesson||0;
+  box.innerHTML=`<div class="rwl" id="libLessons">${libLessonList().map(ln=>{
+    const m=lessonMastery(ln,csm);
+    return shRow({on:`libLessonSheet(${ln})`,cls:cur===ln?'cur':'',
+      mark:`<span class="lib-ring" title="${m.known} of ${m.n} characters known: ${m.n?Math.round(m.frac*100):0}%">${ring2(m,40,4)}<span>${m.n?Math.round(m.frac*100):'–'}</span></span>`,
+      t:esc(lnLabel(ln))+(LESSON_TITLES[ln]?' · '+esc(LESSON_TITLES[ln]):''),d:libLessonLine(ln,m)});
+  }).join('')}</div>`;
+  ringArm(box);
 }
 /* under the course's own matches: the same search in the dictionary, for the words the course does not teach. It is painted when
    the dictionary is in memory (the first search fetches it), and only for the search still on screen. */
 function libDictPaint(q,tok){
-  const box=document.getElementById('libDict'); if(!box||libFilter!=='all')return;
+  const box=document.getElementById('libDict'); if(!box||libFiltered())return;
   const paint=()=>{
     if(tok!==libPaintTok||!box.isConnected)return;
     DCV.found=dcFind(q,LIB_DICT);
     box.innerHTML=cwFindHtml(q)+(DCV.found.length?`<div class="card"><div class="lab">From the dictionary</div>
-      <div class="wl">${DCV.found.map((x,i)=>`<div class="wrow dc-row" onclick="dcOpen(DCV.found[${i}].t)"><div class="tr zh">${esc(x.t)}</div>
+      <div class="wl" data-peek>${DCV.found.map((x,i)=>`<div class="wrow dc-row" role="button" tabindex="0" onclick="dcOpen(DCV.found[${i}].t)"><div class="tr zh">${esc(x.t)}</div>
         <div class="info"><div class="py">${tonePinyin(esc(x.p))}</div><div class="mn">${esc(x.m)}</div></div></div>`).join('')}</div>
-      <div class="small muted" style="margin-top:8px">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'');
+      <div class="small muted lib-src">Words outside the course, from CC-CEDICT. Tap one for its entry.</div></div>`:'');
   };
   if(!cwReady())cwLoad().then(ok=>{if(ok&&DC.ix)paint();});   /* his class words are searched too (js/classwords.js) */
   if(DC.ix){paint();return;}
-  box.innerHTML='<div class="small muted" style="text-align:center;padding:4px 0 12px">Looking in the dictionary…</div>';
-  dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted" style="text-align:center;padding:4px 0 12px">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});
-}
-function renderLibResults(){
-  libResultsPaint();
-  try{
-  if(libSearch.trim())return;
-  const box=document.getElementById('libResults'); if(!box)return;
-  const csm=charStageMap();
-  const [lnStart,lnEnd]=bookRange(libBook);
-  /* overview strip: one mini ring per lesson, tap to open it */
-  let strip='', bookChars=new Set(), bookKnown=0;
-  for(let ln=lnStart;ln<=lnEnd;ln++){
-    const m=lessonMastery(ln,csm); lessonChars(ln).forEach(ch=>bookChars.add(ch));
-    const cur=(S.settings.curLesson||0)===ln;
-    strip+=`<div class="lmini ${cur?'cur':''} ${m.known?'':'none'}" title="${esc(lnLabel(ln))} · ${LESSON_TITLES[ln]||''} · ${m.known}/${m.n} characters known" onclick="openLessons[${ln}]=true;renderLibResults();setTimeout(()=>{const e=document.querySelector('.lesson[data-ln=&quot;${ln}&quot;]');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},40)">
-      ${ring2(m,40,4)}<span class="lm-n">${lnInBook(ln)}</span><span class="lm-p">${m.n?Math.round(m.frac*100):0}%</span></div>`;
-  }
-  bookChars.forEach(ch=>{if((csm[ch]||0)>=3)bookKnown++;});
-  const pct=bookChars.size?Math.round(bookKnown/bookChars.size*100):0;
-  box.insertAdjacentHTML('afterbegin',`<div class="card lmap"><div class="row spread" style="margin-bottom:8px"><div class="lab" style="margin:0">Book ${(BOOKS.find(b=>b.n===libBook)||BOOKS[0]).zh} · characters you know</div><div class="small muted"><b data-count="${bookKnown}">0</b> of ${bookChars.size} · ${pct}%</div></div>
-    <div class="lstrip">${strip}</div>
-    <div class="small muted" style="margin-top:8px">Dark arc = characters that hold for 3 weeks or more. Pale arc = met and still learning. A character counts once you know it in any word, so later lessons fill in before you reach them.</div></div>`);
-  /* per-lesson ring in each accordion head */
-  box.querySelectorAll('.lesson').forEach(el=>{
-    const head=el.querySelector('.head'); if(!head)return;
-    const mm=(head.getAttribute('onclick')||'').match(/openLessons\[(\d+)\]/); if(!mm)return;
-    const ln=+mm[1]; el.dataset.ln=ln;
-    const m=lessonMastery(ln,csm);
-    head.insertAdjacentHTML('afterbegin',`<div class="lring" title="${m.known} of ${m.n} characters known">${ring2(m,44,4.5)}<span>${m.n?Math.round(m.frac*100):0}<i>%</i></span></div>`);
-    const sub=el.querySelector('.sub'); if(sub)sub.innerHTML+=` · <b style="color:var(--acc);font-weight:600">${m.known}</b>/${m.n} 字 known${m.learn?` · ${m.learn} learning`:''}`;
-  });
-  countUp(box); ringArm(box);
-  }catch(e){}
+  box.innerHTML='<div class="small muted lib-wait">Looking in the dictionary…</div>';
+  dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted lib-wait">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});
 }
 
 const CONF=[null,
@@ -419,12 +573,11 @@ function confSnapshot(){
   for(const w of WORDS){ const l=confOf(w.id); if(l) words[w.t+'|'+lnLabel(w.l)]=l; }
   return {v:1, at:new Date().toISOString(), scale:{1:'Hard',2:'Learning',3:'Know',4:'Mastered'}, words};
 }
-/* Library rows show the level instead of the old queued/learning/solid tag */
-/* Settings card: counts + the sync file */
+/* the sync file: just the levels */
 function confText(){ return JSON.stringify(confSnapshot()); }
 function confCopy(){
   const t=confText();
-  const done=()=>alert('Copied — paste it to Claude to update the Notion Confidence column.');
+  const done=()=>toast('Copied. Paste it to Claude to update the Notion Confidence column.');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this:',t));}
   else prompt('Copy this:',t);
 }
@@ -433,12 +586,12 @@ function confDownload(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='zika-notion-sync-'+dkey(new Date())+'.json';a.click();
 }
+/* Settings' card (js/settings.js shows it). A count answers a tap with its words, in the Library. */
 function confPanel(){
-  const n=confCounts();
-  return `<div class="card"><div class="lab">Confidence · shared with Notion</div>
-    <div class="confrow">${[1,2,3,4].map(l=>`<div class="stat"><div class="n">${n[l]}</div><div class="l"><span class="tag ${CONF[l].c}">${l} · ${CONF[l].t}</span></div></div>`).join('')}</div>
-    <div class="small muted" style="margin-bottom:8px">The same four levels as the <b>Confidence</b> column of the Notion Characters table. They come from your real card state — Triage sets them, and reviews move them: stable 3+ weeks → Know, 2+ months → Mastered, a lapse → back to Learning. Hard always wins while a word is on the hard list. Your automatic backup file carries these levels, so Claude can read it and update Notion.</div>
-    <div class="set-row"><div><b>Sync file</b><div class="d">Just the levels, keyed by word and lesson. Copy or download it and hand it to Claude to update Notion right now.</div></div>
+  const n=confCounts(), a=shAbout('setConf','Confidence, shared with Notion','<p>The same four levels as the <b>Confidence</b> column of the Notion Characters table. They come from your real card state. Triage sets them, and reviews move them: stable for three weeks or more is Know, for two months or more Mastered, and a lapse goes back to Learning. Hard always wins while a word is on the hard list.</p><p>Your automatic backup file carries these levels, so Claude can read it and update Notion. The sync file is just the levels, keyed by word and lesson: copy or download it and hand it to Claude to update Notion right now.</p>');
+  return `<div class="card" id="confCard"><div class="lab">Confidence · shared with Notion${a.q}</div>${a.note}
+    <div class="confrow">${[1,2,3,4].map(l=>`<div class="stat" role="button" tabindex="0" onclick="libShowLevel(${l})" title="these words, in the Library"><div class="n">${n[l]}</div><div class="l"><span class="tag ${CONF[l].c}">${l} · ${CONF[l].t}</span></div></div>`).join('')}</div>
+    <div class="set-row"><div><b>Sync file</b><div class="d">The levels, to hand to Claude for Notion.</div></div>
       <div class="row"><button class="btn ghost sm" onclick="confCopy()">Copy</button><button class="btn ghost sm" onclick="confDownload()">Download</button></div></div>
   </div>`;
 }

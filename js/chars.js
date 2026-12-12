@@ -175,7 +175,7 @@ function phOpen(ph){
   const known=fam.filter(c=>met[c]!==undefined);
   m.innerHTML=`<div class="modal-card lvsheet"><div class="sheet-h"><b><span class="zh">${esc(ph)}</span> family${pp?' · '+tonePinyin(esc(pp)):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="small muted" style="margin-bottom:8px">${fam.length} characters of the course share this sound part; ${known.length} met so far.</div>
-    <div class="phlist">${fam.map(c=>{const i=COMPONENTS[c]||{};return `<div class="lvrow" onclick="dcOpen('${c}')"><span class="zh tile s${met[c]||0}">${esc(c)}</span><span class="py">${tonePinyin(esc(i.p||''))}</span><span class="mn">${esc((i.g||'').split(',')[0])}</span></div>`;}).join('')}</div>
+    <div class="phlist" data-peek>${fam.map(c=>{const i=COMPONENTS[c]||{};return `<div class="lvrow" onclick="dcOpen('${c}')"><span class="zh tile s${met[c]||0}">${esc(c)}</span><span class="py">${tonePinyin(esc(i.p||''))}</span><span class="mn">${esc((i.g||'').split(',')[0])}</span></div>`;}).join('')}</div>
     ${phReadings(fam).length>=2?`<button class="btn ghost" style="margin-top:12px;width:100%" onclick="phDrill('${ph}')">Which reading? · ${Math.min(10,fam.length)}</button>`:''}</div>`;
   m.style.display='flex';
 }

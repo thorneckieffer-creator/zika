@@ -186,7 +186,7 @@ function fbConflict(r){
   const mine=DEVICE.name, theirs=r.device||'the other device';
   const msg=`The cloud already holds <b>${esc(theirs)}</b>'s progress (saved ${fmtT(r.synced_at)}), and this <b>${esc(mine)}</b> has its own. Which one should both devices use from now on?`;
   SYNC.blocked=true;
-  host.innerHTML=`<div class="modal-card">
+  host.innerHTML=`<div class="modal-card mid">
     <div class="lab">Sync conflict</div>
     <div style="font-size:var(--fs2);margin-bottom:12px">${msg}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap">

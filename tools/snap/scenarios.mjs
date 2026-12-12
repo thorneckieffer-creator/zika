@@ -9,6 +9,12 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import tapsToday from './taps/today.mjs';
+import tapsSettings from './taps/settings.mjs';
+import tapsBrain from './taps/brain.mjs';
+import tapsLibrary from './taps/library.mjs';
+import tapsGrammar from './taps/grammar.mjs';
+import tapsMyWords from './taps/mywords.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -85,10 +91,10 @@ export const scenarios = [
   { name: 'first-run-book-3', sizes: ['phone', 'tablet'], steps: [
     { name: 'pick-lesson', js: `WELCOME.ln = BOOKS.find(b => b.n === 3).first; shWelcome()` }, { name: 'know-earlier', js: `WELCOME.known = true; shWelcome()` },
     { name: 'start', js: `shWelcomeDone()` },
-    { name: 'catch-up', js: `go('catch'); const v = document.getElementById('vCatch'), ring = !!v.querySelector('.hero-ring'), lad = document.getElementById('crashLadder').textContent;
+    { name: 'catch-up', js: `go('catch'); const v = document.getElementById('vCatch'), ring = !!v.querySelector('.hero-ring'); catchLadderSheet(); const lad = document.querySelector('#shSheet .helpb').textContent; shClose();
         if (ring) throw new Error('Catch-up shows a crash-course ring when every crash-course lesson is in the term');
         if (/sort more/.test(lad)) throw new Error('Catch-up points to a test it does not offer');
-        return [v.querySelector('.hero .lab').textContent, v.querySelectorAll('.crow').length, lad.trim().replace(/\\s+/g, ' ')]` }] },
+        return [v.querySelector('.hero .lab').textContent, v.querySelectorAll('#catchLessons .rw').length, lad.trim().replace(/\\s+/g, ' ')]` }] },
   { name: 'first-run-other-device', sizes: ['phone'], steps: [{ name: 'link-instead', js: `shWelcomeLink()` }, { name: 'close-and-reopen', reload: true }] },
   { name: 'fresh-roam', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 150, seed: 5 }] },
 
@@ -174,8 +180,8 @@ export const scenarios = [
      card (keys must not reach the card under the sheet: the grade count stays where it was), the Library's search in the
      dictionary, and a word from outside the course added to My words. */
   { name: 'dictionary', fixture: 'deck', local: unlinked, steps: [
-    { name: 'library-lesson', js: `go('lib'); libBook = 1; openLessons[3] = true; renderLib()`, noShot: true },
-    { name: 'character', js: `document.querySelector('#libResults .wrow .tr .dcc').click()` },
+    { name: 'library-lesson', js: `go('lib'); libLessonSheet(3)`, noShot: true },
+    { name: 'character', js: `document.querySelector('#shSheet .lib-wsl .rw .dcc').click(); shClose()` },
     { name: 'a-word-from-it', js: `document.querySelector('#dcSheet .dc-w').click()` },
     { name: 'back', js: `dcBack(); return dcTop() + ' ' + DCV.stack.length`, noShot: true },
     { name: 'close', js: `dcClose(); return dcIsOpen()`, noShot: true },
@@ -186,7 +192,7 @@ export const scenarios = [
     { name: 'search-results', js: `renderLibResults(); return DCV.found.map(x => x.t).join(' ')` },
     { name: 'outside-the-course', js: `dcOpen(DCV.found[1].t)` },
     { name: 'add-to-my-words', js: `const n = Object.keys(myDeck().w).length; dcAdd(); return Object.keys(myDeck().w).length - n`, noShot: true },
-    { name: 'brain-tile', js: `dcClose(); go('brain'); document.querySelector('#vBrain .wall .tile').click(); return dcTop()` },
+    { name: 'brain-tile', js: `dcClose(); go('brain'); brWall('chars'); document.querySelector('#shSheet .wall .tile').click(); return dcTop()` },   /* v77: the wall is a sheet of Brain → Progress */
     { name: 'night', js: `toggleTheme()` }] },
 
   /* A tap before start-up has run. The page's buttons work as soon as their script has loaded, so with js/boot.js
@@ -230,7 +236,7 @@ export const scenarios = [
   /* Replacing the deck on purpose still works through the guard on empty decks: erase, import (a small deck, then an
      empty one), and a new learner with no cards yet whose settings must still reach the cloud. */
   { name: 'erase', fixture: 'deck', sizes: ['phone'], local: linkedIdle, cloud: { code: CODE, remote: 'deck', remoteAt: T0 - 2 * DAY }, steps: [
-    { name: 'erase', js: `go('set'); [...document.querySelectorAll('#vSet button')].find(b => b.textContent.trim() === 'Reset').click(); __tick(3000)`, noShot: true },
+    { name: 'erase', js: `go('set'); setGroup(3); [...document.querySelectorAll('#vSet button')].find(b => b.textContent.trim() === 'Reset').click(); __tick(3000)`, noShot: true },
     { name: 'open-again', reload: true }, { name: 'home', js: `go('home')`, noShot: true }] },
   { name: 'import', fixture: 'deck', sizes: ['phone'], local: unlinked, steps: [
     { name: 'small-deck', js: `importData({ files: [new File([JSON.stringify({ cards: { 'w10:rec': { st: 'rev', S: 12, D: 5, due: Date.now() - 1000, last: Date.now() - 9 * ${DAY}, reps: 4, lapses: 0, days: 3 }, 'w11:rec': {} }, log: {}, settings: { curLesson: 3 } })], 'deck.json')] }); await new Promise(r => __realSetTimeout(r, 200)); go('home')`, noShot: true },
@@ -280,11 +286,11 @@ export const scenarios = [
         myOpenAdd(id); [...document.querySelectorAll('#myChips button')].find(b => b.textContent === 'Night out').click(); mySaveOne();
         myOpenAdd('u1'); [...document.querySelectorAll('#myChips button')].find(b => b.textContent === 'Night out').click(); mySaveOne();
         return [myDeck().w[id].g, myDeck().w.u1.g]`, noShot: true },
-    { name: 'filter-by-it', js: `[...document.querySelectorAll('#vMy .my-chips.bar button')].find(b => b.textContent.startsWith('Night out')).click(); return [MY.tp, document.querySelectorAll('#myList .my-row').length]` },
+    { name: 'filter-by-it', js: `myOwnShow(); myFilterSheet(); [...document.querySelectorAll('#shSheet .fopts button')].find(b => b.textContent.startsWith('Night out')).click(); shClose(); return [MY.tp, document.querySelectorAll('#myList .rw.mw').length]` },
     { name: 'study-both', js: `document.querySelector('#vMy .btn.big').click(); const seen = []; for (let i = 0; i < 6 && MY.cur; i++) { seen.push(MY.cur); myReveal(); myGrade(i ? 3 : 1); __tick(90000); } return [seen, Object.keys(myDeck().c).sort()]` },
-    { name: 'back-to-the-list', js: `myStop(); mySetTopic(''); document.querySelector('#myList .my-row .spk').click(); document.querySelector('#myList .my-row .info').click(); const open = dcTop(); dcClose(); return open`, noShot: true },
+    { name: 'back-to-the-list', js: `myStop(); mySetTopic(''); document.querySelector('#myList .rw.mw .spk').click(); document.querySelector('#myList .rw.mw').click(); [...document.querySelectorAll('#shSheet .sacts .btn')].find(b => b.textContent === 'Open in the dictionary').click(); const open = dcTop(); dcClose(); shClose(); return open`, noShot: true },
     { name: 'open-again', reload: true },
-    { name: 'after-reload', js: `go('my'); const d = myDeck(); return [Object.keys(d.w), Object.keys(d.c).sort(), d.n, d.tn, d.tp.slice(-2).map(t => t.id), document.querySelectorAll('#myList .my-row').length]`, noShot: true },
+    { name: 'after-reload', js: `go('my'); myOwnShow(); const d = myDeck(); return [Object.keys(d.w), Object.keys(d.c).sort(), d.n, d.tn, d.tp.slice(-2).map(t => t.id), document.querySelectorAll('#myList .rw.mw').length]`, noShot: true },
     { name: 'delete-and-undo', js: `const before = JSON.stringify(myDeck()); myDelete(window.__w || Object.keys(myDeck().w).find(k => k !== 'u1')); const gone = Object.keys(myDeck().w); document.querySelector('#toastHost .tact').click(); return [gone, Object.keys(myDeck().w), JSON.stringify(myDeck()) === before ? 'the deck is as it was' : 'THE DECK DIFFERS']`, noShot: true },
     { name: 'delete-the-topic-and-undo', js: `const id = myDeck().tp[myDeck().tp.length - 1].id, before = JSON.stringify(myDeck()); myTopicDelete(id); const left = myDeck().tp.length; document.querySelector('#toastHost .tact').click(); return [id, left, myDeck().tp.length, JSON.stringify(myDeck()) === before ? 'the deck is as it was' : 'THE DECK DIFFERS']`, noShot: true },
     { name: 'the-room-holds-it', js: `__tick(5000); await new Promise(r => __realSetTimeout(r, 60)); const o = JSON.parse(__cloud.read('rooms/' + SYNC.code + '/study_state').json); return [Object.keys(o.my.w), SYNC.dirty]`, noShot: true },
@@ -346,17 +352,17 @@ export const scenarios = [
     { name: 'keys-1-2-4', js: `const out = []; for (const k of ['1', '2', '4']) { if (!revealed) reveal(); const n = SES.n; document.querySelector('#vRev .awb').click(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); out.push(k + ':' + (SES.n - n)); __tick(20000); } return [out, awList().map(x => x.t + ' ' + x.v)]`, noShot: true },
     { name: 'a-write-card', js: `go('home'); const id = Object.keys(S.cards).find(k => k.endsWith(':prod') && !isGram(k) && byId[k.split(':')[0]]).split(':')[0]; drillDictRun([id], 'one'); const q = document.querySelectorAll('#vDrill .awb').length; dq.state = 'reveal'; renderDrill(); return [drillMode, 'on the question side: ' + q, 'on the answer side: ' + document.querySelectorAll('#vDrill .awb').length]` },
     { name: 'a-grammar-card', js: `go('home'); revOld(); const had = !!cur && isGram(cur); if (cur) reveal(); return [had, cur && isGram(cur) ? document.querySelectorAll('#vRev .awb').length : 'not a grammar card']`, noShot: true },
-    { name: 'dictionary', js: `go('lib'); libBook = 1; openLessons[3] = true; renderLib(); document.querySelector('#libResults .wrow .tr .dcc').click(); const b = document.querySelector('#dcSheet .awb'); const was = b.getAttribute('aria-pressed'); b.click(); return [dcTop(), was, document.querySelector('#dcSheet .awb').getAttribute('aria-pressed'), awList().length]` },
+    { name: 'dictionary', js: `go('lib'); libLessonSheet(3); document.querySelector('#shSheet .lib-wsl .rw .dcc').click(); shClose(); const b = document.querySelector('#dcSheet .awb'); const was = b.getAttribute('aria-pressed'); b.click(); return [dcTop(), was, document.querySelector('#dcSheet .awb').getAttribute('aria-pressed'), awList().length]` },
     { name: 'a-word-in-it', js: `document.querySelector('#dcSheet .dc-w').click(); const b = document.querySelector('#dcSheet .awb'); b.click(); return [dcTop(), b.dataset.p, awList().length]`, noShot: true },
-    { name: 'settings-row', js: `dcClose(); go('set'); const r = document.getElementById('awRow'); r.scrollIntoView({ block: 'center' }); return [r.querySelector('b').textContent, [...r.querySelectorAll('button')].map(b => b.textContent + (b.disabled ? ' (off)' : ''))]` },
+    { name: 'settings-row', js: `dcClose(); setOpen('awRow'); const r = document.getElementById('awRow'); r.scrollIntoView({ block: 'center' }); return [r.querySelector('b').textContent, [...r.querySelectorAll('button')].map(b => b.textContent + (b.disabled ? ' (off)' : ''))]` },
     { name: 'copy', js: `let got = null; navigator.clipboard.writeText = t => { got = t; return Promise.resolve(); }; document.querySelector('#awRow button').click(); await new Promise(r => __realSetTimeout(r, 30)); return [got, document.querySelector('#toastHost').textContent]`, noShot: true },
     { name: 'copy-where-the-browser-will-not', js: `navigator.clipboard.writeText = () => Promise.reject(new Error('not allowed')); awCopy(); await new Promise(r => __realSetTimeout(r, 30)); const box = document.getElementById('awBox'); return [!!box, box && box.value.split('\\n').length]` },
     { name: 'clear', js: `shClose(); document.querySelectorAll('#awRow button')[1].click(); return [awList().length, localStorage.getItem('zika_sounds_wrong_v1'), document.getElementById('awRow').querySelector('b').textContent]`, noShot: true },
     { name: 'undo-clear', js: `document.querySelector('#toastHost .tact').click(); return [awList().length, document.getElementById('awRow').querySelector('b').textContent]`, noShot: true },
     { name: 'open-again', reload: true },
-    { name: 'still-there', js: `go('set'); const n = document.getElementById('awRow').querySelector('b').textContent; revOld(); reveal(); return [n, Object.keys(S).includes('aw'), JSON.stringify(S).includes('zika_sounds_wrong')]`, noShot: true },
+    { name: 'still-there', js: `setOpen('awRow'); const n = document.getElementById('awRow').querySelector('b').textContent; revOld(); reveal(); return [n, Object.keys(S).includes('aw'), JSON.stringify(S).includes('zika_sounds_wrong')]`, noShot: true },
     { name: 'night', js: `toggleTheme(); revOld(); reveal(); document.querySelector('#vRev .awb').click()` },
-    { name: 'night-settings', js: `go('set'); document.getElementById('awRow').scrollIntoView({ block: 'center' })` }] },
+    { name: 'night-settings', js: `setOpen('awRow')` }] },
 
   /* ---- v69, the term system ---- */
   /* A term walked on the real 進度表, from the Sunday before Lesson 1's first set opens. Every step checks what it is
@@ -433,8 +439,8 @@ export const scenarios = [
     { name: 'today', js: `go('home'); window.scrollTo(0, 0); return [...document.querySelectorAll('#vHome > .card, #vHome > .home-top > .card, #vHome > .yline, #vHome > details')].map(e => e.className)` },
     { name: 'today-fold-open', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView(); return [...f.querySelectorAll('.card .lab')].map(e => e.textContent)` },
     { name: 'older-books', js: `revOld(); const old = [TS.on, cur && bookOf(wordOf(cur) ? wordOf(cur).l : 1)]; if (cur) { reveal(); grade(3); } TT.ok(!cur || !wordOf(cur) || !tmHas(wordOf(cur).id), 'a term word is in the older books\\' review'); return [old, dueCount()]`, noShot: true },
-    { name: 'library-lesson', js: `shOpenLesson(31); return [...document.querySelectorAll('#vLib .wrow')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
-    { name: 'settings-term', js: `go('set'); document.getElementById('termCard').scrollIntoView(); return [document.querySelectorAll('#termCard .tsrow').length, document.querySelectorAll('#termCard input[type=date]').length]` },
+    { name: 'library-lesson', js: `shOpenLesson(31); return [...document.querySelectorAll('#shSheet .lib-wsl .rw')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
+    { name: 'settings-term', js: `setOpen('termCard'); return [document.querySelectorAll('#termCard .tsl .rw').length, document.querySelectorAll('#termCard input[type=date]').length]` },
     { name: 'a-date-moves', js: `tmSetDate(34, 'd1', '2026-12-23'); const a = tmGet().lessons[34].d1; tmSetSplit(34, 30); const cut = tmM().lessons[3].sets.map(s => s.ids.length); tmSetSplit(34, ''); tmSetDate(34, 'd1', '2026-12-21');
         return [a, cut, tmM().lessons[3].sets.map(s => s.ids.length), tmGet().lessons[34].d1]`, noShot: true },
     { name: 'open-again', reload: true },
@@ -509,11 +515,11 @@ export const scenarios = [
     { name: 'rehearsal-marks', js: `RH.phase = 'mark'; rhRender(); RH.ids.slice(0, 3).forEach((id, i) => rhMark(id, [3, 2, 1][i])); return [Object.keys(RH.marks).length, document.getElementById('rhSave').textContent]` },
     { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 2 && o.length <= 3, 'Review does not offer the next things: ' + o); return o` },
     { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
-    { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); return [gramLesson, !!document.querySelector('#vGram .wp-here')]` },
+    { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); gramLessonSheet(); const pairs = !!document.querySelector('#shSheet .wp-here'); shClose(); return [gramLesson, pairs]` },   /* v77: the lesson's pairs are in its "…" sheet */
     { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
-    { name: 'library-term-lesson', js: `shOpenLesson(31); const d = document.querySelectorAll('#vLib .wrow .rdots').length; O.ok(d > 0, 'the term rows show no rungs'); return [d, [...document.querySelectorAll('#vLib .btn')].map(b => b.textContent.trim()).slice(0, 4)]` },
-    { name: 'catch-up-tab', js: `go('catch'); return [catchCount(), tmCrashPlan().waiting]` },
-    { name: 'settings-strategy', js: `go('set'); document.getElementById('stratCard').scrollIntoView(); return [...document.querySelectorAll('#stratCard .set-row b')].map(e => e.textContent)` },
+    { name: 'library-term-lesson', js: `shOpenLesson(31); const d = document.querySelectorAll('#shSheet .lib-wsl .rw .rdots').length; O.ok(d > 0, 'the term rows show no rungs'); return [d, [...document.querySelectorAll('#shSheet .sacts .btn')].map(b => b.textContent.trim()).slice(0, 4)]` },
+    { name: 'catch-up-tab', js: `shClose(); go('catch'); return [catchCount(), tmCrashPlan().waiting]` },
+    { name: 'settings-strategy', js: `setOpen('stratCard'); return [...document.querySelectorAll('#stratCard .set-row b')].map(e => e.textContent)` },
     { name: 'older-books-cap-in-march', js: `const out = []; let over = 0; __setNow(Date.parse('2027-02-28T09:30:00+08:00')); tmDayTurn();
         for (let d = 0; d < 31; d++) { O.next(); revOld(); const seen = new Set(); let n = 0; while (cur && n < 400) { seen.add(cur); reveal(); grade(3); __tick(20000); n++; }
           if (seen.size > oldCap()) over++; out.push(tmToday().slice(5) + ' ' + seen.size); go('home'); }
@@ -535,15 +541,15 @@ export const scenarios = [
         return { code: SYNC.code, untouched: bad === 0, moved: !!localStorage.getItem('zika_pre_v69'), oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount(), tomorrow: tmTomorrow().total }` },
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
-    { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `go('set'); document.getElementById('termCard').scrollIntoView()` },
+    { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `setOpen('termCard')` },
     { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]` },
     /* v71: the TOCFL map on that deck */
-    { name: 'tocfl', js: `brainView = 'tocfl'; lvOpenLv = 0; go('brain'); const L = lvLevels(5), c = lvCoreMeter();
+    { name: 'tocfl', js: `brainView = 'tocfl'; go('brain'); const L = lvLevels(5), c = lvCoreMeter();
         return { levels: [1, 2, 3, 4, 5].map(l => [l, L[l].n, L[l].w, L[l].r, L[l].m, L[l].a, L[l].g].join('/')), core: [c.n, c.w, c.r, c.m, c.g].join('/'), my: Object.keys(myDeck().w).length, code: SYNC.code }` },
-    { name: 'tocfl-level-1', js: `lvOpenLv = 1; renderBrain()` }, { name: 'tocfl-lessons', js: `[...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` },
+    { name: 'tocfl-level-1', js: `lvLevelOpen(1)` }, { name: 'tocfl-lessons', js: `shClose(); [...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` },
     /* v74: his class words installed on that deck: the migration twice, the list loaded and opened, entries opened: My words, the cards and Today's numbers as they were */
     { name: 'class-words', js: `const my = JSON.stringify(myDeck()), cards = JSON.stringify(S.cards), p0 = tmNow(), left = tmLeft();
-        delete S.settings._v74; bootMigrate(); bootMigrate(); await cwLoad(); go('my'); cwShow(); const r = cwIdx().list.find(x => x.cid), q = cwIdx().list.find(x => !x.cid); dcOpen(byId[r.cid].t); dcOpen(q.t); dcClose(); cwBack(); go('home');
+        delete S.settings._v74; bootMigrate(); bootMigrate(); await cwLoad(); go('my'); cwShow(); const r = cwIdx().list.find(x => x.cid), q = cwIdx().list.find(x => !x.cid); dcOpen(byId[r.cid].t); dcOpen(q.t); dcClose(); myBack(); go('home');
         const p = tmNow(), d = myDeck(), own = Object.keys(d.w).filter(id => !d.w[id].cls && cwOf(d.w[id].t) && !cwOf(d.w[id].t).cid).map(id => d.w[id].t);
         return { setDone: !left, myUnchanged: JSON.stringify(myDeck()) === my, cardsUnchanged: JSON.stringify(S.cards) === cards, today: [p0.total, p.total, p0.left, p.left], classWords: cwIdx().list.length, hisOwnThatAreClassWords: own, classIntake: S.settings.classIntake }` },
     { name: 'from-class', js: `go('my'); cwShow()` }] }] : []),
@@ -585,23 +591,26 @@ export const scenarios = [
         return [n, MY.cur.split(':')[1], st.querySelector('.mtag').textContent]` },
     { name: 'a-listen-answer', js: `myReveal(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return document.querySelector('#vMy .stage .bigzh').textContent` },
 
-    { name: 'brain-tocfl', js: `brainView = 'tocfl'; lvOpenLv = 0; go('brain'); const t = document.getElementById('vBrain').textContent;
+    { name: 'brain-tocfl', js: `brainView = 'tocfl'; go('brain'); const t = document.getElementById('vBrain').textContent;
         C.ok(/Core 1000/.test(t) && /TBCL levels 1–5/.test(t) && /TOCFL · listening and reading/.test(t), 'the TOCFL view is missing a part');
         const f = lvIdx().list.flatMap(r => r.f); C.ok(new Set(f).size === f.length, 'a word is counted twice in the levels');
         const c = lvCoreMeter(); return [c.n, c.w, c.r, c.m, c.g]` },
-    { name: 'brain-level-2', js: `lvOpenLv = 2; renderBrain(); return document.querySelectorAll('#vBrain .lvopen .lvrow').length` },
-    { name: 'brain-categories', js: `[...document.querySelectorAll('#vBrain .card')].pop().scrollIntoView()` },
+    { name: 'brain-level-2', js: `lvLevelOpen(2); const P = lvLevelLists(2), n = Object.values(P).reduce((a, x) => a + x.length, 0); C.ok(n === lvLevels(5)[2].n && document.querySelector('#shSheet .br-list .rw'), 'level 2 does not list its words'); return ['w', 'r', 'm', 'a', 'g'].map(k => P[k].length)` },   /* v77: a level's words are a sheet */
+    { name: 'brain-categories', js: `lvBrKinds(); return document.querySelectorAll('#shSheet .lvcat').length` },   /* v77: the kinds of word are behind a row */
     { name: 'category-sheet', js: `lvCatOpen('time-words'); const m = document.getElementById('shSheet'); C.ok(m.style.display === 'flex', 'no sheet');
         return [m.querySelectorAll('.lvrow').length, m.querySelector('.small.muted').textContent, !!m.querySelector('.btn.big')]` },
     { name: 'category-drill', js: `lvCatDrill('time-words'); C.ok(drillScope === 'cat' && dq && dq.qs.length, 'the category drill did not start');
         const ws = drillWords(); C.ok(new Set(ws.map(w => w.t)).size === ws.length, 'a word twice in the category drill'); return [drillMode, dq.qs.length, ws.length]` },
     { name: 'category-drill-done', js: `dq.i = dq.qs.length; renderDrill(); const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)); C.ok(b, 'no rehearsal offered'); return b.textContent` },
     { name: 'category-rehearsal', js: `[...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)).click(); return document.getElementById('vDrill').textContent.slice(0, 160)` },
-    { name: 'my-words-chips', js: `drillScope = 'lesson'; go('my'); C.ok(document.querySelector('#vMy .lvcats'), 'no category row'); C.ok(document.querySelector('#vMy .lvc'), 'no level chip'); return document.querySelectorAll('#vMy .lvcats button').length` },
-    { name: 'library-chips', js: `shOpenLesson(31); C.ok(document.querySelector('#vLib .lvcats'), 'no category row'); C.ok(document.querySelector('#vLib .lvc'), 'no level chip'); return [...document.querySelectorAll('#vLib .lvc')].slice(0, 6).map(e => e.textContent)` },
+    { name: 'my-words-chips', js: `drillScope = 'lesson'; go('my'); lvCoreShow(); myFilterSheet(); const groups = [...document.querySelectorAll('#shSheet .fgroup')].map(g => g.querySelector('.lab').textContent + ' ' + g.querySelectorAll('.fopts button').length);
+        C.ok(groups.some(g => /^Kind of word [1-9]/.test(g)) && groups.some(g => /^Part of speech [1-9]/.test(g)), 'no kinds of word or parts of speech in the filter: ' + groups); shClose();
+        lvCoreOpen('in'); const row = document.querySelector('#lvCoreList .rw.mw'); C.ok(row, 'no Core 1000 word under In My words'); row.click(); C.ok(document.querySelector('#shSheet .lvc'), 'no level chip in the word sheet'); shClose(); return groups` },
+    { name: 'library-chips', js: `go('lib'); libSetView('words'); libFilterSheet(); const g = [...document.querySelectorAll('#shSheet .fgroup')].find(x => x.querySelector('.lab').textContent === 'Kind of word'); C.ok(g && g.querySelectorAll('button').length === lvCats().filter(c => c.x !== 'pos').length, 'the Filter sheet does not offer the kinds of word');
+        const out = (LESSON_WORDS[31] || []).slice(0, 12).map(w => { libWordSheet(w.id); const c = document.querySelector('#shSheet .lib-ws .lvc'); return c ? c.textContent : ''; }).filter(Boolean); C.ok(out.length, 'no level chip in the sheet of a word'); shClose(); libSetView('lessons'); return out.slice(0, 6)` },
     { name: 'dictionary-chip', js: `dcOpen('學生'); return (document.querySelector('.dc-head .lvc') || {}).textContent` },
-    { name: 'settings-dates', js: `dcClose(); go('set'); const t = document.getElementById('termCard'); t.scrollIntoView(); C.ok(t.querySelector('[aria-label="TOCFL test first day"]').value === '2027-05-15', 'no TOCFL date');
-        C.ok(/CC BY 4.0/.test(document.getElementById('aboutCard').textContent), 'no credit in About'); return [...t.querySelectorAll('input[aria-label^="TOCFL"]')].map(i => i.value)` },
+    { name: 'settings-dates', js: `dcClose(); setOpen('aboutCard'); C.ok(/CC BY 4.0/.test(document.getElementById('aboutCard').textContent), 'no credit in About'); setOpen('termCard'); const t = document.getElementById('termCard'); C.ok(t.querySelector('[aria-label="TOCFL test first day"]').value === '2027-05-15', 'no TOCFL date');
+        return [...t.querySelectorAll('input[aria-label^="TOCFL"]')].map(i => i.value)` },
     { name: 'today-in-march', js: `__setNow(Date.parse('2027-03-10T09:30:00+08:00')); tmDayTurn(); go('home'); const c = document.querySelector('#vHome .coming');
         C.ok(/TOCFL registration opens/.test(c.textContent), 'the registration is not on Today 30 days out'); return c.textContent.replace(/ +/g, ' ').slice(0, 200)` }] },
 
@@ -681,15 +690,16 @@ export const scenarios = [
         C.ok(bars.length === 3 && bars[0] === 'Book 3' && bars[1] === 'Core 1000' && /^TOCFL level [1-5]$/.test(bars[2]), 'the three bars: ' + bars.join(', '));
         C.ok(document.querySelector('#vBrain > .card') === document.querySelector('#vBrain .brbars'), 'the Brain does not open on the bars');
         return bars` },
-    { name: 'time-lapse', js: `const sp = tlSpan(), cv = document.getElementById('tlGrid'); C.ok(sp && cv && cv.height > 0, 'no time-lapse grid');
+    { name: 'time-lapse', js: `brGo('time'); await C.wait();   /* v77: the time-lapse is a view of its own */
+        const sp = tlSpan(), cv = document.getElementById('tlGrid'); C.ok(sp && cv && cv.height > 0, 'no time-lapse grid');
         const c = S.hist.c[dkey(new Date())]; C.ok(c && c.length === 3 && c[0] >= c[1] && c[1] >= c[2], 'counts of today: ' + JSON.stringify(c));
         document.getElementById('tlCard').scrollIntoView(); return { days: sp.z - sp.a, records: S.hist.d.length, counts: c, marks: tlMarks().length }` },
     { name: 'scrub-to-the-start', js: `const sp = tlSpan(); tlGo(sp.a); C.ok(TL.day === sp.a && document.getElementById('tlDate').textContent === tlDayLabel(sp.a), 'scrub'); return document.getElementById('tlDate').textContent + document.getElementById('tlNote').textContent` },
     { name: 'play', js: `const a = TL.day; tlToggle(); await C.wait(400); tlToggle(); C.ok(TL.day > a && !TL.play, 'play did not move the day'); return [a, TL.day]` },
     { name: 'save-as-picture', noShot: true, js: `window.__saved = 0; navigator.canShare = () => true; navigator.share = async o => { window.__saved = o.files[0].size; window.__savedName = o.files[0].name; };
         tlSave(); for (let i = 0; i < 40 && !window.__saved; i++) await C.wait(50); C.ok(window.__saved > 2000, 'no picture'); tlGo(tlSpan().z); return [window.__savedName, window.__saved > 2000]` },
-    { name: 'shelf', js: `const rows = document.querySelectorAll('#vBrain .shrow'); C.ok(rows.length || /Nothing mastered yet/.test(document.getElementById('vBrain').textContent), 'no shelf');
-        if (rows[0]) rows[0].scrollIntoView(); return { lessons: rows.length, chips: document.querySelectorAll('#vBrain .shchip').length, claimed: document.querySelectorAll('#vBrain .shchip.claimed').length }` },
+    { name: 'shelf', js: `brGo('fam'); const rows = [...document.querySelectorAll('#vBrain .rw')].filter(r => /^B\\d L\\d/.test(r.textContent)); C.ok(rows.length || /Nothing mastered yet/.test(document.getElementById('vBrain').textContent), 'no shelf');   /* v77: the shelf is in Families, a row a lesson, its words in the row's sheet */
+        if (rows[0]) rows[0].click(); return { lessons: rows.length, chips: document.querySelectorAll('#shSheet .shchip').length, claimed: document.querySelectorAll('#shSheet .shchip.claimed').length }` },
     { name: 'answer-side-family', noShot: true, js: `const h = anatomyHtml('請'); C.ok(/sound part/.test(h) && h.includes("phOpen('青')"), 'no sound-part line under 請'); return h.length` },
     { name: 'family-sheet', js: `phOpen('青'); await C.wait(); const rows = document.querySelectorAll('#shSheet .phlist .lvrow'); C.ok(rows.length >= 3, 'the 青 family has ' + rows.length); return rows.length` },
     { name: 'family-drill', js: `phDrill('青'); await C.wait(); C.ok(document.querySelectorAll('#shSheet .lvq button').length >= 2 && document.querySelector('#shSheet .qline'), 'no drill');
@@ -708,7 +718,7 @@ export const scenarios = [
         const stop = e => e.stopImmediatePropagation(); document.addEventListener('keydown', stop, true);
         inp.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true })); document.removeEventListener('keydown', stop, true); h.remove(); inp.remove();
         C.ok(localStorage.getItem('zika_kbh') === '1', 'a key stopped on the page did not put the key line away'); return true` },
-    { name: 'settings-groups', js: `go('set'); await C.wait(); const h = [...document.querySelectorAll('#vSet > h2.setgrp')].map(x => x.textContent);
+    { name: 'settings-groups', js: `go('set'); await C.wait(); const h = [...document.querySelectorAll('#setList .rw b')].map(x => x.textContent);
         C.ok(h.join('|') === 'You and the term|Study|Sound|Backup and sync|About', 'groups: ' + h.join('|')); return h` },
     { name: 'keys-shown-once', noShot: true, js: `go('rev'); await C.wait(); const had = !!document.querySelector('#vRev .kbh'); C.ok(had, 'no key line in the sitting');
         document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })); await C.wait();
@@ -737,23 +747,23 @@ export const scenarios = [
         C.ok(JSON.stringify(S.my) === before, 'the migration touched My words'); C.ok(JSON.stringify(S.cards) === cards, 'the migration touched a card');
         C.ok(JSON.stringify(tmNow()) === plan, 'the migration changed the day set'); return [S.settings._v74, S.settings.classIntake]`, noShot: true },
     { name: 'my-words-card', js: `go('my'); await cwLoad(); await C.wait(); renderMy(); C.ok(cwReady(), 'the class words did not load');
-        const card = document.querySelector('#vMy .cw-card'); C.ok(card, 'no From class card in My words');
+        const card = document.querySelector('#vMy .rw.my-class'); C.ok(card && /From class · \\d/.test(card.textContent), 'no From class row in My words');
         C.ok(C.cls().length === 0, 'class words came in before the day set was done');
-        const mark = [...document.querySelectorAll('#vMy .my-row')].find(r => r.textContent.includes('存錢')); C.ok(mark && mark.querySelector('.cw-m'), 'his own class word has no class mark');
+        myOwnShow(); const mark = [...document.querySelectorAll('#myList .rw.mw')].find(r => r.textContent.includes('存錢')); C.ok(mark, 'his own class word is not in My own'); mark.click(); C.ok(document.querySelector('#shSheet .cw-m'), 'his own class word has no class mark'); shClose(); myBack();
         C.ok(!myDeck().w[Object.keys(myDeck().w).find(id => myDeck().w[id].t === '存錢')].cls, 'his own word was made a class word');
         return card.textContent.replace(/\\s+/g, ' ').trim()` },
     { name: 'from-class-list', js: `cwShow(); await C.wait(); const v = document.getElementById('vMy'), t = v.textContent;
-        C.ok(/From class/.test(t) && v.querySelector('.lvbar') && v.querySelector('input[aria-label="New class words a day"]'), 'no meter or daily number');
+        C.ok(/From class/.test(t) && v.querySelector('.lvbar') && v.querySelector('.my-head .gearb'), 'no meter or gear to the daily number');
         C.ok(v.querySelector('.cw-les') && v.querySelector('.cw-day') && v.querySelector('.cw-grp'), 'no lesson, day or group headers');
         C.ok(v.querySelectorAll('.cw-les').length >= 3 && v.querySelectorAll('.cw-les .chev').length >= 3, 'not every lesson has its header');
         cwIdx().list.forEach(r => { CW.open[r.l] = true; }); cwListOnly(); const days = [...v.querySelectorAll('.cw-day')].map(d => d.textContent); C.ok(days.length > 3, 'the class days are missing');
-        C.ok(/course · B\\d L\\d/.test(v.textContent), 'a course word is not marked as the course\\'s');
+        myWordSheet(cwIdx().list.find(x => x.cid).id); C.ok(/course · B\\d L\\d/.test(document.getElementById('shSheet').textContent), 'a course word is not marked as the course\\'s'); shClose();
         C.ok(!/Lesson 0|w\\.l|lesson 3[0-9]/.test(t), 'an internal lesson number is printed');
         const all = cwIdx().list, course = all.filter(r => r.cid); C.ok(course.every(r => !myDeck().w[r.cid]), 'a course word was copied into My words');
         return [all.length, course.length, days.slice(0, 4)]` },
-    { name: 'search', js: `CW.q = 'qizhong'; cwListOnly(); const rows = [...document.querySelectorAll('#cwList .cw-row')].map(r => r.querySelector('.tr').textContent);
+    { name: 'search', js: `CW.q = 'qizhong'; cwListOnly(); const rows = [...document.querySelectorAll('#cwList .rw.mw .zh')].map(r => r.textContent);
         C.ok(rows.includes('期中考'), 'pinyin search without tones did not find 期中考: ' + rows.join(' '));
-        CW.q = '🇹🇼'; CW.q = 'popcorn'; cwListOnly(); C.ok(document.querySelector('#cwList .cw-tw'), 'the Taiwan mark is not shown');
+        CW.q = '🇹🇼'; CW.q = 'popcorn'; cwListOnly(); document.querySelector('#cwList .rw.mw').click(); C.ok(document.querySelector('#shSheet .cw-tw'), 'the Taiwan mark is not shown'); shClose();
         CW.q = ''; cwListOnly(); return rows` },
     { name: 'learn-by-tap', js: `const plan = JSON.stringify(tmNow()), r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.day); cwLearn(r.id); C.id = r.id;
         const d = myDeck(), w = d.w[r.id]; C.ok(w && w.cls === r.l && w.tap === 1 && w.cd === tmToday() && (w.g || []).includes('tclass'), 'the word did not come into My words as a class word: ' + JSON.stringify(w));
@@ -761,7 +771,7 @@ export const scenarios = [
         const q = myQueue(); C.ok(q.fresh[0] === r.id + ':rec', 'the class word is not first among the new cards: ' + q.fresh.slice(0, 3));
         C.ok(!q.fresh.includes(r.id + ':lis') && !q.fresh.includes(r.id + ':prod'), 'a listening or writing card came the day it was learned');
         C.ok(JSON.stringify(tmNow()) === plan, 'learning a class word changed the day set');
-        C.ok(document.querySelector('#cwList .cw-row .lvst'), 'the learned word shows no state'); return [r.t, r.p, r.m]` },
+        myWordSheet(r.id); C.ok(/in My words/.test(document.querySelector('#shSheet .mw-st').textContent), 'the learned word shows no state'); shClose(); return [r.t, r.p, r.m]` },
     { name: 'learn-a-group', js: `const r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.day && cwIdx().list.filter(y => y.g === x.g && y.day === x.day && !y.cid && !cwMine(y)).length >= 2);
         const n = cwIdx().list.filter(y => y.l === r.l && y.g === r.g && y.day === r.day && !y.cid && !cwMine(y)).length; const before = C.cls().length;
         cwLearnGroup(r.l, r.day, r.g); C.ok(C.cls().length === before + n, 'Learn all did not take the group: ' + (C.cls().length - before) + ' of ' + n); return [r.g, n]`, noShot: true },
@@ -774,7 +784,7 @@ export const scenarios = [
         C.ok(lvIntake() === 0, 'more came in the same day'); const p = tmNow(); C.ok(p.total === plan.total && p.left === 0, 'Today set changed');
         const q = myQueue(); C.ok(q.fresh.slice(0, took.length).every(c => c.split(':')[0] in d.w && d.w[c.split(':')[0]].cls), 'class words are not first among the new cards');
         return took.map(id => d.w[id].t + ' · ' + cwIdx().byId[id].day)` },
-    { name: 'course-word-mark', js: `cwBack(); const r = cwIdx().list.find(x => x.cid && x.m && byId[x.cid] && x.m.toLowerCase() !== byId[x.cid].m.toLowerCase()); dcOpen(byId[r.cid].t); await C.wait();
+    { name: 'course-word-mark', js: `myBack(); const r = cwIdx().list.find(x => x.cid && x.m && byId[x.cid] && x.m.toLowerCase() !== byId[x.cid].m.toLowerCase()); dcOpen(byId[r.cid].t); await C.wait();
         const m = document.querySelector('#dcClass .cw-mark'); C.ok(m && /said in class/.test(m.textContent), 'a course word has no class mark'); C.ok(/her meaning/.test(m.textContent), 'her meaning is not beside the book\\'s');
         return [byId[r.cid].t, m.textContent.trim()]` },
     { name: 'class-word-entry', js: `dcClose(); const r = cwIdx().list.find(x => !x.cid && x.s.length && !cwMine(x)); dcOpen(r.t); await C.wait(); const s = document.querySelector('#dcClass .cw-sec');
@@ -784,7 +794,7 @@ export const scenarios = [
         return [r.t, h[0]]` },
     { name: 'library-search', js: `dcClose(); const r = cwIdx().list.find(x => !x.cid && x.t.length >= 3); go('lib'); libSearch = r.t; renderLib(); await dcIndex(); await C.wait(); libDictPaint(r.t, libPaintTok); await C.wait();
         const t = (document.getElementById('libDict') || {}).textContent || ''; C.ok(/From class/.test(t) && t.includes(r.t), 'the Library search does not find a class word'); libSearch = ''; renderLib(); return r.t` },
-    { name: 'pos-chip', js: `go('lib'); libBook = 3; openLessons[31] = true; renderLib(); await C.wait(); const chip = document.querySelector('#vLib .lvpos'); C.ok(chip, 'no part of speech on a word row');
+    { name: 'pos-chip', js: `go('lib'); libWordSheet((LESSON_WORDS[31] || []).find(w => !isName(w) && lvPosOf(w)).id); await C.wait(); const chip = document.querySelector('#shSheet .lib-ws .lvpos'); C.ok(chip, 'no part of speech in the sheet of a word');
         chip.click(); const sh = document.getElementById('shSheet'); C.ok(sh.style.display === 'flex' && sh.querySelector('.lvposcard'), 'the label did not open its card');
         C.ok(/You know/.test(sh.textContent) && /The rule/.test(sh.textContent) && /It prevents/.test(sh.textContent), 'the card misses a line');
         C.ok(sh.querySelector('.lvrow'), 'the sheet lists no words'); return chip.textContent` },
@@ -798,8 +808,8 @@ export const scenarios = [
     { name: 'pos-drill', js: `shClose(); lvCatDrill('pos-Vs'); await C.wait(); C.ok(view === 'drill' && drillScope === 'cat', 'Drill this kind did not start recognition on the kind'); return document.querySelector('#vDrill .mtag') ? document.querySelector('#vDrill .mtag').textContent : ''` },
     { name: 'notion-links', js: `go('home'); const u = C.urls(), N = NOTIONLINKS, l1 = 31, all = [];
         const home = C.hrefs('#vHome .hello'); C.ok(home.length === 1 && home[0] === notionLesson(shLesson()), 'Today has no link to the lesson page'); if (bookOf(shLesson()) === 3) all.push(...home);
-        go('lib'); libBook = 3; renderLib(); const lib = C.hrefs('#vLib .lesson'); C.ok(lib.includes(N.L[l1].p), 'no lesson page on a Library header'); all.push(...lib);
-        go('gram'); gramLesson = l1; gramOpen = { 0: true }; renderGram(); await C.wait(); const gh = C.hrefs('#vGram .card').filter(h => h !== NOTION.index);   /* the Grasp card's Grammar Index is Books 1 and 2's, as before */ C.ok(gh.includes(N.L[l1].p), 'no lesson page on the Grammar header');
+        go('lib'); libLessonSheet(l1); const lib = [...document.querySelectorAll('#shSheet .sacts a.nl')].map(a => a.getAttribute('href')); shClose(); C.ok(lib.includes(N.L[l1].p), 'no lesson page in the lesson sheet of the Library'); all.push(...lib);
+        go('gram'); gramLesson = l1; gramOpen = { 0: true }; renderGram(); await C.wait(); gramLessonSheet(); const gh = C.hrefs('#shSheet'); shClose();   /* v77: the lesson's page is in its "…" sheet */ C.ok(gh.includes(N.L[l1].p), 'no lesson page in the Grammar lesson sheet');
         const gp = C.hrefs('#vGram .gnl'); C.ok(gp.length === 1 && gp[0] === N.g[GRAMMAR[l1][0].id], 'the grammar point does not link to its heading: ' + gp); all.push(...gh, ...gp);
         const cw = byId[(LESSON_WORDS[l1] || []).find(w => !isName(w)).id]; dcOpen(cw.t); await C.wait(); const ce = C.hrefs('#dcSheet .dc-senses'); C.ok(ce.includes(notionSec(l1, '生詞')), 'a Book 3 word does not link to its 生詞 section'); all.push(...ce); dcClose();
         const has = (p, b3) => p.q.some(q => q.l <= wpRange()[1] && p.pts && p.pts[q.a] && GP[p.pts[q.a]] && (!b3 || GP[p.pts[q.a]].l >= 31)); const pr = PAIRS.find(p => has(p, 1)) || PAIRS.find(p => has(p)); C.ok(pr, 'no pair with a grammar point'); wpBegin([pr.k]);
@@ -927,7 +937,7 @@ export const scenarios = [
         SW.ok(nj.next.every(e => !/Lesson 3[0-9]/.test(e.what)), 'the block names a lesson by its inside number'); return nj.next`, noShot: true },
     { name: 'no-sweep-after-the-final', js: `const T = tmGet(); T.final = '2027-02-04'; const a = tmSweepOn(T, '2027-02-05'), b = tmSweepOn(T, '2027-02-04'); T.final = '';
         SW.ok(a === null && b && b.from === '2027-02-03', 'a sweep runs after the final, or not on its day'); return [a, b && b.from]`, noShot: true },
-    { name: 'settings-sweep', js: `go('set'); const c = document.getElementById('termCard'); c.scrollIntoView(); const r = [...c.querySelectorAll('.set-row')].find(x => /Review sweep/.test(x.textContent));
+    { name: 'settings-sweep', js: `setOpen('termCard'); const c = document.getElementById('termCard'); const r = [...c.querySelectorAll('.set-row')].find(x => /Review sweep/.test(x.textContent));
         SW.ok(r && r.querySelectorAll('input[type=date]').length === 2 && r.querySelector('input').value === '2027-02-03', 'Settings does not show the sweep\\'s days'); r.scrollIntoView(); return r.textContent.replace(/ +/g, ' ').trim()` },
     { name: 'sweep-emptied', js: `tmSetSweep('from', ''); tmSetSweep('to', ''); const a = JSON.stringify(tmGet().sweeps); tmSetSweep('from', '2027-02-03'); tmSetSweep('to', '2027-02-14'); return [a, tmGet().sweeps]`, noShot: true },
     { name: 'open-again', reload: true },
@@ -967,4 +977,12 @@ export const scenarios = [
 
   { name: 'roam-a', fixture: 'deck', sizes: ['phone'], monkeys: [{ name: 'roam', steps: 260, seed: 7, dayEvery: 90 }] },
   { name: 'roam-b', fixture: 'deck', sizes: ['tablet'], monkeys: [{ name: 'roam', steps: 260, seed: 8, dayEvery: 90 }] },
+  /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
+     exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
+     (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
+  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords })
+    .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
+  /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
+     export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */
+  ...(process.env.ZIKA_SCEN ? (await import(process.env.ZIKA_SCEN)).default : []),
 ];

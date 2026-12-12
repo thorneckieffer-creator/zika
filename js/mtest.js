@@ -91,7 +91,7 @@ function mtRenderBase(){
     <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
   </div>
-  ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
+  ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button${g.r==='h'?' data-sw="l"':g.r==='m'?' data-sw="r"':g.r==='r'?' data-sw="u"':''} onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
     <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
   :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
@@ -101,11 +101,11 @@ function mtRenderBase(){
 function mtRenderLookup(){
   try{if(!MT.revealed)return;const T=mtGet(),wid=T.order[T.i];const st=document.querySelector('#vDrill .stage');if(wid&&st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(byId[wid].t));}catch(e){}
 }
-/* one tap: B1 L1–L8 are owned */
+/* B1 L1–L8 are owned: every word not parked yet is marked mastered (the sheet that offers it asks first) */
 function mtOwnEarly(){
-  mtOwnEarlyBase();
-  try{if(view==='catch')renderCatch();}catch(e){}
+  let n=0;
+  WORDS.filter(w=>w.l<=8&&!isName(w)).forEach(w=>{if(!(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt))){markMastered(w.id);n++;}});
+  S.hard=(S.hard||[]).filter(x=>byId[x].l>8); save(); badge(); toast(n+' words parked');
+  shRepaint();
 }
-/* a function of its own, so that its early return ends only this step */
-function mtOwnEarlyBase(){if(!confirm('Mark every B1 L1–L8 word as mastered? They leave the queue and resurface in about three months.'))return;let n=0;WORDS.filter(w=>w.l<=8&&!isName(w)).forEach(w=>{if(!(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt))){markMastered(w.id);n++;}});S.hard=(S.hard||[]).filter(x=>byId[x].l>8);save();badge();toast(n+' words parked');renderHome();}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

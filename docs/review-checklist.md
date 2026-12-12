@@ -63,10 +63,21 @@ From [term-system.md](term-system.md). Since v70.
 33. The listening (`data/listening.js`) is fetched only when 聽力 Listening or TOCFL practice opens; an item's text stays hidden until its questions are answered; nothing in either moves the writing ladder; the voice stops when the tab changes; no classmate's name appears in a class sentence or correction.
 34. His class words (`data/classwords.js`) are fetched only when My words, the From class list, a dictionary entry or a Library search needs them; installing v74 changes nothing in My words and no card (the migration `_v74` only sets `classIntake`); a class word is a card only once learned, never in Today's numbers; every "Notion ↗" on a Book 3 thing is a url of `data/notionlinks.js`.
 
-35. One look (v75): interface text uses the four sizes `--fs1`–`--fs4`, spacing steps of 4px, corners `--r` or `--rs` (pills and circles aside); no letter-spaced capitals; a new inline style that sets a size, a gap or a radius is a fail. Settings show the five group headings. The key line under a card goes away once a key is used and stays away after a reload.
+35. One look (v75): interface text uses the four sizes `--fs1`–`--fs4`, spacing steps of 4px, corners `--r` or `--rs` (pills and circles aside); no letter-spaced capitals; a new inline style that sets a size, a gap or a radius is a fail. Settings opens on its five groups (since v77 a list, each row opening its own page). The key line under a card goes away once a key is used and stays away after a reload.
 36. The Brain opens on its three bars; the time-lapse never draws a day before the first record or a line where nothing was recorded (read and write from 12 December 2026 on).
 37. A sync never loses a write (v76): with unsent work on both sides, or a copy behind this device's, the result holds every card's later review, every day's larger count and both sides' new words, and goes to the room; Undo gives back the deck as it was; a device joining a room for the first time with its own deck is still asked. The harness scenario `sync-merge` and `node tools/merge_deck.mjs selftest` both pass.
 38. The review sweep (v76): in its window every started word of its lessons is written (hard words twice, five days apart), only its own extra words take the day over the ceiling and Today says so; nothing of it shows outside the window; the mock test shows no characters and no voice before marking. `term-sweep` passes.
+
+## The five rules (v77)
+
+From [design.md](design.md#the-five-rules-v77-thorne-12-december-2026). Tested on **every** release, on every tab the change touched, at 390 × 844 with a deck that has cards in it.
+
+39. **One screen first.** Each tab, as it opens on the phone, is no taller than two screens (1688 px at 390 × 844; `document.documentElement.scrollHeight` once the page has settled), measured with its explanations read: the once-only first showing of a "?" explanation on a new device may run past it. Today with its fold open, and a page reached by a tap (a group of Settings, an open lesson, a list after a filter), are not "as it opens".
+40. **No paragraph on a page.** Under a heading there is one line at most; anything longer is behind the "?" beside the heading and opens in a sheet. On a device with a deck no explanation shows unasked; on an empty one it shows once, with "Got it", and is gone after.
+41. **A row is a row.** A row of a list holds its text and at most one control. A second button, a stepper or a menu in a row is a fail: it belongs in the sheet the row opens.
+42. **Settings live in Settings.** No stepper, switch or number box on a content page (a search box and a filter are not settings). A gear on a block's heading opens Settings at the right card, and the search box in Settings finds every setting by a word of its name.
+43. **A number or a bar answers a tap.** Tap each new or changed count, ring and bar: it opens what it counts. One that does nothing is a fail.
+44. **Sheets, holds and swipes.** A sheet comes up from the bottom on the phone and the upright iPad and is a panel on the right at 1180 × 820; Escape, a tap outside and (on the phone) a pull down close it, and the page behind has not moved. Pressing and holding a Chinese word on an answer side shows its quick entry and letting go closes it; never on a question side. In a sitting and a drill a swipe right, left or up does what ✓, ✗ and ~ do, the keys and the buttons still work, and a short swipe does nothing. The harness scenarios `taps-*` pass at the three sizes.
 
 ## Standing notes from Thorne
 

@@ -116,16 +116,17 @@ function bootMigrate(){
 
 function bootMount(){
   shKbhInit();   /* the key line: hidden once a key has been used on this device (js/shell.js) */
+  shHelpInit();  /* which explanations this device has already shown (js/shell.js) */
   (function mountSyncUI(){
     const mast=document.querySelector('.mast');
     if(mast&&!document.getElementById('syncPill')){
       const b=document.createElement('button'); b.id='syncPill'; b.className='syncpill'; b.dataset.state='off'; b.type='button';
       b.innerHTML='<i class="sdot"></i><span class="stxt"></span>'; b.title='Cloud sync';
-      b.onclick=()=>{go('set');setTimeout(()=>{const c=document.getElementById('syncCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},30);};
+      b.onclick=()=>setOpen('syncCard');
       mast.appendChild(b);
     }
     if(!document.getElementById('toastHost')){const t=document.createElement('div');t.id='toastHost';document.body.appendChild(t);}
-    if(!document.getElementById('syncModal')){const m=document.createElement('div');m.id='syncModal';m.className='modal';document.body.appendChild(m);}
+    if(!document.getElementById('syncModal')){const m=document.createElement('div');m.id='syncModal';m.className='modal';document.body.appendChild(m);shGuard(m,null);}
     syncUI(fbConfig()?'connecting':'off');
   })();
   /* tab + container */
@@ -152,7 +153,7 @@ function bootMount(){
     const tabs=document.querySelector('.tabs');
     if(tabs&&!document.getElementById('tabMy')){
       const b=document.createElement('button'); b.id='tabMy'; b.type='button'; b.className='t2';
-      b.innerHTML='My words<span id="bMy" class="b zero">0</span>'; b.onclick=()=>go('my');
+      b.innerHTML='My words<span id="bMy" class="b zero">0</span>'; b.onclick=()=>shTab('my');
       (document.getElementById('tabLib')||tabs.lastElementChild).insertAdjacentElement('afterend',b);
       const v=document.createElement('div'); v.id='vMy'; v.style.display='none';
       document.getElementById('vSet').insertAdjacentElement('afterend',v);
@@ -173,6 +174,7 @@ function bootListen(){
     const sheet=document.getElementById('dcSheet');
     if(!sheet.contains(e.target)&&e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();   /* nor does Enter press a button left focused behind the sheet */
   },true);
+  document.addEventListener('keydown',shRowKey,true);   /* Enter or space on a row is a tap on it (js/shell.js) */
   document.addEventListener('keydown',e=>{
     if(view!=='rev'||!cur||TC.host)return; if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.code==='Space'&&!revealed){e.preventDefault();reveal();}
@@ -256,17 +258,9 @@ function bootListen(){
     else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();wpHome();}
   },true);
   /* keyboard map: never while a drill is running, never a no-op restart of the same view */
-  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if((view==='drill'&&dq)||(KEYMAP[e.key]===view)||(view==='drill'&&drillMode==='mtest')||(view==='drill'&&drillMode==='wp'&&WP.qs&&WP.i<WP.qs.length)||(view==='drill'&&drillMode==='sn'&&SN.R&&SN.R.k<SN.R.qs.length)||(view==='drill'&&drillMode==='listen'&&LS.mode==='item')||(view==='drill'&&drillMode==='tocfl'&&T.run&&!T.run.end))e.stopImmediatePropagation();} },true);
-  /* ---- 2. swipe grading (touch only) ---- */
-  (function(){
-    let sx=0,sy=0,t0=0,active=false;
-    document.addEventListener('touchstart',e=>{if(view!=='rev'||!(cur||(TS.on&&TS.cur))||e.touches.length!==1)return;const st=e.target.closest('#vRev .stage');if(!st||e.target.closest('.wqbox,button,a,input'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();active=true;},{passive:true});
-    document.addEventListener('touchend',e=>{if(!active)return;active=false;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-t0;
-      const sit=TS.on&&!!TS.cur, shown=sit?TS.revealed:revealed;      /* the day's sitting, or the FSRS review */
-      if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<400){if(!shown){sit?tmSitReveal():reveal();}return;}
-      if(!shown||Math.abs(dx)<70||Math.abs(dy)>60||dt>900)return;
-      if(sit)tmSitKey(dx<0?1:3); else if(dx<0)grade(1); else grade(3);},{passive:true});
-  })();
+  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if(shAsking()||(view==='drill'&&dq)||(KEYMAP[e.key]===view)||(view==='drill'&&drillMode==='mtest')||(view==='drill'&&drillMode==='wp'&&WP.qs&&WP.i<WP.qs.length)||(view==='drill'&&drillMode==='sn'&&SN.R&&SN.R.k<SN.R.qs.length)||(view==='drill'&&drillMode==='listen'&&LS.mode==='item')||(view==='drill'&&drillMode==='tocfl'&&T.run&&!T.run.end))e.stopImmediatePropagation();} },true);
+  spInit();   /* swipes on a card whose grade buttons show, and the tap that turns a review card (js/shell.js) */
+  pkInit();   /* press and hold a Chinese word for its quick entry (js/dict.js) */
   document.addEventListener('keydown',e=>{if(view!=='rev'||!cur||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='u'){e.preventDefault();doUndo();}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkForUpdate();tmDayTurn();}});
   /* pull down to refresh inside the Home Screen app, which has no reload button of its own */
@@ -305,7 +299,7 @@ function bootListen(){
   window.addEventListener('resize',tlResize);   /* the time-lapse grid, drawn for its width (js/brain.js) */
   document.addEventListener('keydown',shSheetKey,true);   /* the quizzes in a sheet (js/shell.js) */
   window.addEventListener('keydown',shKbhSeen,true);      /* the key line, shown until a key is used (js/shell.js); on the window, so that no handler on the page can stop it first */
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.getElementById('shSheet');if(s&&s.style.display==='flex'){shClose();if(view==='my')renderMy();}}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.getElementById('shSheet');if(s&&s.style.display==='flex'&&!shAsking()){shClose();if(view==='my')renderMy();}}});
   document.addEventListener('keydown',e=>{
     if(view!=='drill'||drillMode!=='usage'||UQ.scr!=='quiz'||!UQ.q||UQ.i>=UQ.q.length||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
     const tg=e.target; if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;

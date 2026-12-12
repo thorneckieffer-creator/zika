@@ -98,7 +98,7 @@
   window.addEventListener('load',function(){if(!window.zikaStarted)say('Something stopped it part-way.');});
 })();
 </script>
-<link rel="stylesheet" href="css/app.css?v=76">
+<link rel="stylesheet" href="css/app.css?v=77">
 <script>try{var L=JSON.parse(localStorage.getItem('zika_look')||'{}'),R=document.documentElement;if(L.t==='dark'||(L.t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))R.setAttribute('data-theme','dark');if(L.p)R.setAttribute('data-pal',L.p);if(L.a)R.setAttribute('data-accent',L.a);if(L.z)R.setAttribute('data-zh',L.z);}catch(e){}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
     <span class="grow"></span>
     <button class="tbtn rf" id="refreshBtn" title="refresh — sync and load the latest version" aria-label="refresh" onclick="appRefresh()">↻</button>
     <button class="tbtn" id="themeBtn" title="day / night" aria-label="day / night" onclick="toggleTheme()">☾</button>
-    <button class="tbtn" id="setBtn" title="Settings" aria-label="Settings" onclick="go('set')">⚙</button>
+    <button class="tbtn" id="setBtn" title="Settings" aria-label="Settings" onclick="shTab('set')">⚙</button>
   </header>
   <div id="bkBanner" class="banner" style="display:none">No backup in over a week — <b>Settings → Backup</b> → choose a file once and it saves itself from then on.</div>
   <div id="storageBanner" class="banner">Browser storage is unavailable here — progress lives in memory only. Export from Settings before closing.</div>
@@ -119,7 +119,7 @@
     <button id="tabGram" onclick="go('gram')">Grammar</button>
     <button id="tabBrain" onclick="go('brain')">Brain</button>
     <button id="tabLib" onclick="go('lib')">Library</button>
-    <button id="tabSet" onclick="go('set')">Settings</button>
+    <button id="tabSet" onclick="shTab('set')">Settings</button>
   </div>
   <div id="vHome"></div>
   <div id="vDrill" style="display:none"></div>
@@ -128,50 +128,50 @@
   <div id="vLib" style="display:none"></div>
   <div id="vRev" style="display:none"></div>
   <div id="vSet" style="display:none"></div>
-  <div class="foot">FSRS-5 · <span id="appVer"></span></div>
+  <div class="foot">字卡 · <span id="appVer"></span></div>
 </div>
 <div id="printSheet"></div>
-<script src="data/course.js?v=76"></script>
-<script src="data/words.js?v=76"></script>
-<script src="data/grammar.js?v=76"></script>
-<script src="data/components.js?v=76"></script>
-<script src="data/readings.js?v=76"></script>
-<script src="data/usage.js?v=76"></script>
-<script src="data/pairs.js?v=76"></script>
-<script src="data/levels.js?v=76"></script>
-<script src="data/categories.js?v=76"></script>
-<script src="data/notionlinks.js?v=76"></script>
+<script src="data/course.js?v=77"></script>
+<script src="data/words.js?v=77"></script>
+<script src="data/grammar.js?v=77"></script>
+<script src="data/components.js?v=77"></script>
+<script src="data/readings.js?v=77"></script>
+<script src="data/usage.js?v=77"></script>
+<script src="data/pairs.js?v=77"></script>
+<script src="data/levels.js?v=77"></script>
+<script src="data/categories.js?v=77"></script>
+<script src="data/notionlinks.js?v=77"></script>
 <script src="assets/qrcode.min.js"></script>
-<script src="js/core.js?v=76"></script>
-<script src="js/term.js?v=76"></script>
-<script src="js/text.js?v=76"></script>
-<script src="js/shell.js?v=76"></script>
-<script src="js/audio.js?v=76"></script>
-<script src="js/chars.js?v=76"></script>
-<script src="js/dict.js?v=76"></script>
-<script src="js/sync.js?v=76"></script>
-<script src="js/backup.js?v=76"></script>
-<script src="js/home.js?v=76"></script>
-<script src="js/review.js?v=76"></script>
-<script src="js/sitting.js?v=76"></script>
-<script src="js/library.js?v=76"></script>
-<script src="js/brain.js?v=76"></script>
-<script src="js/grammar.js?v=76"></script>
-<script src="js/drills.js?v=76"></script>
-<script src="js/rehearse.js?v=76"></script>
-<script src="js/listen.js?v=76"></script>
-<script src="js/mtest.js?v=76"></script>
-<script src="js/catchup.js?v=76"></script>
-<script src="js/settings.js?v=76"></script>
-<script src="js/tone-analysis.js?v=76"></script>
-<script src="js/tone.js?v=76"></script>
-<script src="js/stories.js?v=76"></script>
-<script src="js/my-words.js?v=76"></script>
-<script src="js/usage.js?v=76"></script>
-<script src="js/levels.js?v=76"></script>
-<script src="js/sentences.js?v=76"></script>
-<script src="js/classwords.js?v=76"></script>
-<script src="js/merge.js?v=76"></script>
-<script src="js/boot.js?v=76"></script>
+<script src="js/core.js?v=77"></script>
+<script src="js/term.js?v=77"></script>
+<script src="js/text.js?v=77"></script>
+<script src="js/shell.js?v=77"></script>
+<script src="js/audio.js?v=77"></script>
+<script src="js/chars.js?v=77"></script>
+<script src="js/dict.js?v=77"></script>
+<script src="js/sync.js?v=77"></script>
+<script src="js/backup.js?v=77"></script>
+<script src="js/home.js?v=77"></script>
+<script src="js/review.js?v=77"></script>
+<script src="js/sitting.js?v=77"></script>
+<script src="js/library.js?v=77"></script>
+<script src="js/brain.js?v=77"></script>
+<script src="js/grammar.js?v=77"></script>
+<script src="js/drills.js?v=77"></script>
+<script src="js/rehearse.js?v=77"></script>
+<script src="js/listen.js?v=77"></script>
+<script src="js/mtest.js?v=77"></script>
+<script src="js/catchup.js?v=77"></script>
+<script src="js/settings.js?v=77"></script>
+<script src="js/tone-analysis.js?v=77"></script>
+<script src="js/tone.js?v=77"></script>
+<script src="js/stories.js?v=77"></script>
+<script src="js/my-words.js?v=77"></script>
+<script src="js/usage.js?v=77"></script>
+<script src="js/levels.js?v=77"></script>
+<script src="js/sentences.js?v=77"></script>
+<script src="js/classwords.js?v=77"></script>
+<script src="js/merge.js?v=77"></script>
+<script src="js/boot.js?v=77"></script>
 </body>
 </html>

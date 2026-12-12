@@ -2,7 +2,11 @@
    filled in from the dictionary (js/dict.js), and its own study sitting. Always reach the deck through myDeck(). */
 
 const MY={mode:'list',cur:null,shown:false,done:0,q:'',edit:null,tab:'one',
-  tp:null,      /* the list's topic filter: null = all, a topic id, or '-' = words with no topic */
+  tp:null,      /* the topic the list "My own" is filtered to: null = none, a topic id, or '-' = words with no topic */
+  kind:null,pos:null,   /* the filter's kind of word and part of speech, in whichever list is showing: a category's key (js/levels.js) */
+  st:null,      /* and, in From class and the Core 1000, where a word stands: 0 not met … 3 can write */
+  sheet:null,   /* the html of the sheet of My words that is open, as a function (mySheet) */
+  back:null,    /* the sheet a word's sheet was opened from: {t: its name, open(), y: its scroll} */
   sel:[],       /* topics ticked in the add / edit sheet */
   auto:{p:'',m:''},   /* what the sheet last filled into Pinyin and Meaning by itself: a field still holding it follows the characters, one you typed in is left alone */
   scope:null};  /* the filter the running study session was started with */
@@ -127,70 +131,126 @@ function myState(id){
   return '<span class="tag ok">in '+days+'d</span>';
 }
 function mySpk(id){return '<button class="spk" title="pronounce" onclick="event.stopPropagation();mySay(\''+id+'\')">'+SPK_SVG+'</button>';}
-function mySay(id){const w=myDeck().w[id];if(w)playAudio(w.t,w.p||undefined);}
+function mySay(id){const w=myDeck().w[id], o=w||myItem(id);if(o)playAudio(w?w.t:lvPlain(o.t),o.p||undefined);}   /* id: a word of My words, or any key myItem knows */
 
-/* ---- list ---- */
+/* ---- the tab (v77): a first view of one block and three rows; the three lists; a word's sheet; the filter ---- */
+/* MY.mode: 'list' the first view · 'own' the words he added himself · 'class' From class (js/classwords.js) ·
+   'core' the Core 1000 (js/levels.js) · 'study' the sitting. A list shows a word as one row (myRow): the word, its
+   pinyin, its meaning and the speaker. Everything else that can be done to it is in its sheet (myWordSheet). */
+const myNum=n=>Number(n||0).toLocaleString('en-US');
+const MY_ST=['not met','met','can read','can write'];
 function renderMy(){
   const host=document.getElementById('vMy'); if(!host)return;
   if(MY.mode==='study'){myStudyRender();return;}
-  if(MY.mode==='class'){cwRender();return;}   /* the list "From class" (js/classwords.js) */
+  if(MY.mode==='class'){cwRender();mySheetSync();return;}   /* the list "From class" (js/classwords.js) */
   try{lvIntake();}catch(e){}   /* today's class words and Core 1000 words, once the day's set is done (js/levels.js) */
-  const d=myDeck(), all=myIds();
-  if(MY.tp&&!all.some(id=>myInTopic(d.w[id],MY.tp)))MY.tp=null;      /* the last word left that topic */
-  const q=myQueue(MY.tp), name=myScopeName(MY.tp), inTopic=MY.tp?all.filter(id=>myInTopic(d.w[id],MY.tp)).length:all.length;
-  const ready=q.learn.length+q.rev.length+q.fresh.length;
-  /* words with a gap; once the dictionary is in memory, only those it can do something for */
-  const gaps=myMissing().filter(id=>{if(!DC.map)return true;const w=d.w[id],g=myGuess(w.t);return (!w.p&&g.p)||(!w.m&&g.m);}).length;
+  /* a topic asked for from outside the list (a study session of one topic that ended, Brain's "Core 1000 in My words") opens the list that holds it */
+  if(MY.mode==='list'&&MY.tp){
+    if(MY.tp===LV_CORE_TOPIC){MY.tp=null;lvCoreShow();return;}
+    MY.mode='own';
+  }
+  const d=myDeck();
+  if(MY.tp&&!myIds().some(id=>myInTopic(d.w[id],MY.tp)))MY.tp=null;      /* the last word left that topic */
   myBadge();
   /* have the dictionary on the device before it is needed offline; once it is here the line about gaps counts only what it can fill */
   if(!DC.map&&!DC.wait&&!DC.warm&&navigator.onLine!==false){DC.warm=true;setTimeout(()=>dcLoad().then(m=>{
     DC.warm=false; const sh=document.getElementById('shSheet'), at=document.activeElement;
-    if(m&&view==='my'&&MY.mode==='list'&&!(sh&&sh.style.display==='flex')&&!(at&&at.id==='myQ'))renderMy();}),1200);}
-  const head=`<div class="my-head"><div><h1>My words</h1><div class="sub">Your own deck for words outside class. It is scheduled like the course, and kept separate from it.</div></div>
-    <button class="btn" onclick="myOpenAdd()">Add words</button></div>`;
-  if(!all.length){
-    host.innerHTML=head+cwCard()+`<div class="card my-empty"><div class="big">生詞</div><div style="font-weight:600;font-size:var(--fs3)">Nothing here yet</div>
-      <div class="small muted" style="max-width:380px;margin:4px auto 16px">A word from a menu, a sign, a show or a friend: add it here and it comes back on the same schedule as your class words, without touching the course deck.</div>
-      <button class="btn" onclick="myOpenAdd()">Add your first word</button></div>`;
-    return;
-  }
-  host.innerHTML=head+cwCard()+`<div class="card">
-      <div class="row spread" style="margin-bottom:12px"><div><div class="lab" style="margin-bottom:2px">Ready now${name?' · '+esc(name):''}</div>
-        <div class="small muted">${q.rev.length} due · ${q.learn.length} learning · ${q.fresh.length} new${q.waiting>q.fresh.length?' ('+(q.waiting-q.fresh.length)+' more waiting)':''}</div></div>
-        <div style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em">${ready}</div></div>
-      <button class="btn big" ${ready||q.ahead.length?'':'disabled'} onclick="myStart(MY.tp)">${ready?'Study '+(name?esc(name):'my words'):q.ahead.length?'Keep going · '+q.ahead.length+' still learning':'All caught up'}</button>
-      <div class="set-row" style="margin-top:8px"><div><b>New cards a day</b><div class="d">how many new cards this deck starts each day</div></div>
-        <input type="number" min="0" max="100" value="${d.perDay??10}" onchange="const v=parseInt(this.value);myDeck().perDay=Math.max(0,isNaN(v)?10:v);save();renderMy()"></div>
-      <div class="set-row"><div><b>Both directions</b><div class="d">also ask from the meaning back to the characters, to write on paper</div></div>
-        <button class="tgl${d.both?' on':''}" aria-label="both directions" onclick="myDeck().both=!myDeck().both;save();renderMy()"><i></i></button></div>
-    </div>
-    <div class="card"><div class="lab">${MY.tp?inTopic+' of ':''}${all.length} word${all.length===1?'':'s'}</div>
-      ${gaps?`<div class="small muted" style="margin:4px 0 2px">${gaps} word${gaps===1?' is':'s are'} missing pinyin or a meaning · <span class="link" onclick="myFillMissing()">Fill in from the dictionary</span></div>`:''}
-      ${myTopicBar()}${lvCatBar()}
-      ${all.length>6?`<input class="search" id="myQ" placeholder="Search characters, pinyin, meaning or topic" value="${esc(MY.q).replace(/"/g,'&quot;')}" oninput="MY.q=this.value;myListOnly()">`:''}
-      <div id="myList">${myRows(myShown())}</div></div>`;
+    if(m&&view==='my'&&MY.mode==='own'&&!(sh&&sh.style.display==='flex')&&!(at&&at.id==='myQ'))renderMy();}),1200);}
+  if(MY.mode==='core')lvCoreRender(host); else if(MY.mode==='own')myOwnRender(host); else myHomeRender(host);
+  mySheetSync();
 }
-/* the words the list shows: the topic filter, then the search box; newest first */
+/* back to the first view, from any of the three lists */
+function myBack(){MY.mode='list';MY.tp=null;myFilterReset();renderMy();window.scrollTo(0,0);}
+function myFilterReset(){MY.kind=null;MY.pos=null;MY.st=null;}
+/* a thin bar under a row's line: how much of the list is met */
+const myThin=(a,n)=>`<span class="rw-bar"><i class="growx" style="width:${n?(100*a/n).toFixed(1):0}%"></i></span>`;
+
+/* ---- the first view ---- */
+/* the block with what is ready and the one filled button; f: a topic (the list "My own" filtered to it), or nothing */
+function myNowCard(f){
+  const q=myQueue(f), name=myScopeName(f), ready=q.learn.length+q.rev.length+q.fresh.length, more=q.waiting-q.fresh.length, arg=f?`'${f}'`:'';
+  return `<div class="card my-now"><div class="my-ready"><div><div class="lab">Ready now${name?' · '+esc(name):''}${shGear('mySetCard','My words')}</div>
+      <div class="small muted">${q.rev.length} due · ${q.learn.length} learning · ${q.fresh.length} new${more>0?' ('+more+' more waiting)':''}</div></div>
+      <button class="my-n" type="button" onclick="myReadySheet(${arg})" title="the words behind this number" aria-label="${ready} ready now: show the words">${ready}</button></div>
+    <button class="btn big" ${ready||q.ahead.length?'':'disabled'} onclick="myStart(${arg})">${ready?'Study'+(name?' '+esc(name):''):q.ahead.length?'Keep going · '+q.ahead.length+' still learning':'All caught up'}</button></div>`;
+}
+function myHomeRender(host){
+  const A=shAbout('myHome','My words',`<p>Your own deck for words outside the textbook. It is scheduled like the course and kept apart from it: nothing here is in Today’s numbers.</p>
+    <p><b>From class</b> is every word your teacher used in class beyond the textbook, from your class notes. <b>Core 1000</b> is Taiwan’s official list for the first TOCFL levels. <b>My own</b> is what you add yourself: a word from a menu, a sign, a show or a friend.</p>
+    <p>Class words and Core 1000 words come in by their daily numbers once the day’s set is done. The gear sets how many new cards of your own start each day, and whether they are also asked from the meaning back to the characters.</p>`);
+  const own=myOwnIds(), s=[0,0,0,0]; own.forEach(id=>{s[lvMyState(id)]++;});
+  const now=myIds().length?myNowCard()
+    :`<div class="card my-now"><div class="lab">Nothing to study yet</div><div class="small muted my-line">Add a word of your own, or learn one from class.</div>
+      <button class="btn big" onclick="myOpenAdd()">Add your first word</button></div>`;
+  host.innerHTML=`<div class="my-head"><h1>My words${A.q}</h1><button class="btn sm ghost" onclick="myOpenAdd()">+ Add</button></div>${A.note}
+    ${now}
+    <div class="rwl my-srcs">${cwHomeRow()}${lvCoreHomeRow()}${shRow({on:'myOwnShow()',cls:'my-src my-own',t:'My own · '+myNum(own.length),
+      d:(own.length?`${s[3]} can write · ${s[2]} can read · ${s[1]} met`:'words you meet outside class')+myThin(own.length-s[0],own.length)})}</div>`;
+}
+
+/* ---- the list "My own" ---- */
+/* a word he added himself: not one the Core 1000's list holds, nor one the class list holds (those show there) */
+function myOwn(id){const w=myDeck().w[id];return !!w&&!lvCoreIs(w)&&!cwIs(id,w);}
+const myOwnIds=()=>myIds().filter(myOwn);
+function myOwnShow(){MY.mode='own';MY.q='';MY.tp=null;myFilterReset();renderMy();window.scrollTo(0,0);}
+/* is a word of My words of this kind (or part of speech)? by its characters, or by a topic of the kind's own name */
+function myOfCat(w,k){
+  if(!k)return true; const c=lvCat(k); if(!c)return false;
+  if(lvCatHolds(c,'',[lvPlain(w.t)]))return true;
+  const tp=myDeck().tp.find(x=>String(x.n||'').trim().toLowerCase()===c.n.toLowerCase());
+  return !!tp&&(w.g||[]).includes(tp.id);
+}
+/* what the list is drawn from: his own words, or, with a topic chosen, every word of that topic */
+function myBase(){const d=myDeck();return MY.tp?myIds().filter(id=>myInTopic(d.w[id],MY.tp)):myOwnIds();}
+/* the words the list shows: of those, the kind, the part of speech and the search box; newest first */
 function myShown(){
   const d=myDeck(), f=MY.q.trim().toLowerCase(), plain=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-  return myIds().filter(id=>myInTopic(d.w[id],MY.tp)).sort((a,b)=>d.w[b].at-d.w[a].at).filter(id=>{
+  return myBase().filter(id=>myOfCat(d.w[id],MY.kind)&&myOfCat(d.w[id],MY.pos)).sort((a,b)=>d.w[b].at-d.w[a].at).filter(id=>{
     if(!f)return true; const w=d.w[id];
     return (w.t+' '+w.p+' '+w.m+' '+myTopicsOf(w).map(t=>t.n).join(' ')).toLowerCase().includes(f)||plain(w.p).includes(f);});
 }
-/* the row of topic filters above the list: only topics that hold a word, then the door to the topic editor */
-function myTopicBar(){
-  const d=myDeck(), c=myTopicCounts(), used=d.tp.filter(t=>c[t.id]);
-  const b=(f,label,n)=>`<button class="${(MY.tp||'')===f?'on':''}" onclick="mySetTopic('${f}')">${esc(label)}<span class="n">${n}</span></button>`;
-  if(!used.length)return `<div class="my-chips bar"><button class="add" onclick="myTopicsSheet()">Topics</button><span class="small muted" style="align-self:center">Sort words by the part of life they belong to: tap a word’s ✎.</span></div>`;
-  return `<div class="my-chips bar">${b('','All',myIds().length)}${used.map(t=>b(t.id,t.n,c[t.id])).join('')}${c['-']?b('-','No topic',c['-']):''}<button class="add" onclick="myTopicsSheet()">Edit topics</button></div>`;
+function myOwnRender(host){
+  const d=myDeck(), own=myOwnIds(), ids=myShown(), base=myBase();
+  const A=shAbout('myOwn','My own',`<p>The words you added yourself. Each comes back on the same schedule as your class words, without touching the course deck.</p>
+    <p>Tap a word for its sheet: put it on the writing ladder, edit it and its topics, see its strokes, open it in the dictionary, delete it.</p>
+    <p><b>Filter</b> narrows the list by topic, kind of word or part of speech. With a topic chosen, the list is every word of that topic and <b>Study</b> studies that topic alone.</p>`);
+  /* words with a gap; once the dictionary is in memory, only those it can do something for */
+  const gaps=myMissing().filter(id=>{if(!DC.map)return true;const w=d.w[id],g=myGuess(w.t);return (!w.p&&g.p)||(!w.m&&g.m);}).length;
+  const head=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>My own${A.q}</h1></div>
+    <button class="btn sm ghost" onclick="myOpenAdd()">+ Add</button></div>${A.note}`;
+  if(!own.length&&!myFilterOn()&&!MY.q){
+    host.innerHTML=head+`<div class="card my-empty"><div class="big">生詞</div><div class="my-empty-t">Nothing here yet</div>
+      <div class="small muted my-line">Words from a menu, a sign, a show or a friend.</div>
+      <button class="btn" onclick="myOpenAdd()">Add your first word</button></div>`;
+    return;
+  }
+  host.innerHTML=head+`<div class="my-tools">${base.length>6||MY.q?`<input class="search" id="myQ" placeholder="Search characters, pinyin, meaning or topic" value="${esc(MY.q).replace(/"/g,'&quot;')}" oninput="MY.q=this.value;myListOnly()">`:''}
+      <button class="btn sm ghost" onclick="myFilterSheet()">Filter</button></div>
+    ${myFilterChips()}
+    ${MY.tp?myNowCard(MY.tp):''}
+    <div class="small muted my-line"><span id="myCount">${myCountLine(ids.length,base.length)}</span>${gaps?` · ${gaps} lack pinyin or a meaning · <span class="link" role="button" tabindex="0" onclick="myFillMissing()">Fill them in</span>`:''}</div>
+    <div id="myList" data-peek>${myRows(ids)}</div>`;
 }
+const myCountLine=(n,of)=>(n<of?myNum(n)+' of ':'')+myNum(of)+' word'+(of===1?'':'s');
+/* the filter's choices: a second tap on the one chosen takes it away */
 function mySetTopic(f){MY.tp=f||null;renderMy();}
+function mySetKind(k){MY.kind=k&&MY.kind!==k?k:null;renderMy();}
+function mySetPos(k){MY.pos=k&&MY.pos!==k?k:null;renderMy();}
+function mySetSt(n){MY.st=n===null||n===undefined||MY.st===n?null:n;renderMy();}
+/* one row of any list of My words: k is the word's key (myItem); sub: the row is in a sheet, and its own sheet has a way back */
+function myRow(k,t,p,m,sub){
+  return shRow({cls:'mw',on:`myWordSheet('${k}'${sub?',1':''})`,r:'',ctl:mySpk(k),
+    t:`<span class="zh" lang="zh-Hant">${esc(lvPlain(t))}</span>${p?`<span class="py">${tonePinyin(esc(p))}</span>`:''}`,d:esc(m)||'no meaning yet'});
+}
 function myRows(ids){
   const d=myDeck();
-  if(!ids.length)return '<div class="small muted" style="padding:8px 0">No match.</div>';
-  return ids.map(id=>{const w=d.w[id];return `<div class="my-row"><div class="tr">${dcZh(w.t)}</div>
-    <div class="info dcl" onclick="dcOpen(myDeck().w['${id}'].t)" title="open its dictionary entry"><div class="py">${w.p?tonePinyin(esc(w.p)):'<span class="muted">no pinyin</span>'} ${lvChipW({t:w.t,mine:1})}${cwMark(w)}</div><div class="mn">${esc(w.m)||'<span class="muted">no meaning yet</span>'}</div>${myTopicPills(w,MY.tp)}</div>
-    ${myOnLadder(id)?tmDots(id):myState(id)}${mySpk(id)}${w.core!==undefined&&!myOnLadder(id)?'':`<button class="wbtn${myOnLadder(id)?' on':''}" title="${myOnLadder(id)?'on the writing ladder: written in today’s set like a class word · tap to take it off':'put on the ladder: write it on the same schedule as your class words'}" aria-label="writing ladder" onclick="myLadder('${id}')">✍</button>`}<button class="wbtn" title="edit" aria-label="edit" onclick="myOpenAdd('${id}')">✎</button></div>`;}).join('');
+  if(!ids.length)return '<div class="small muted my-none">No match.</div>';
+  return '<div class="rwl">'+ids.map(id=>{const w=d.w[id];return myRow(id,w.t,w.p,w.m);}).join('')+'</div>';
+}
+function myListOnly(){
+  const el=document.getElementById('myList'); if(!el)return;
+  const ids=myShown(), n=document.getElementById('myCount'); el.innerHTML=myRows(ids);
+  if(n)n.textContent=myCountLine(ids.length,myBase().length);
 }
 /* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins today's set,
    then the same rungs as a class word's. Taken off, the card goes, with an Undo. */
@@ -198,12 +258,170 @@ function myOnLadder(id){const c=myDeck().c[id+':prod'];return !!(c&&c.t);}
 function myLadder(id){
   const d=myDeck(), w=d.w[id], cid=id+':prod'; if(!w)return;
   if(!w.p){toast('Give it its pinyin first: the write card asks with it');return;}
-  if(myOnLadder(id)){const was=d.c[cid];delete d.c[cid];save();badge();myListOnly();
-    toast('Off the ladder: '+esc(w.t),{action:'Undo',onAction:()=>{d.c[cid]=was;save();badge();myListOnly();}});return;}
-  tmDoLearn(id); badge(); myListOnly();
+  if(myOnLadder(id)){const was=d.c[cid];delete d.c[cid];save();badge();myPaint();
+    toast('Off the ladder: '+esc(w.t),{action:'Undo',onAction:()=>{d.c[cid]=was;save();badge();myPaint();}});return;}
+  tmDoLearn(id); badge(); myPaint();
   toast('On the ladder: '+esc(w.t)+' · written in today’s set');
 }
-function myListOnly(){const el=document.getElementById('myList'); if(el)el.innerHTML=myRows(myShown());}
+/* after something was done to a word: the counts, the list behind, and the sheet that is open */
+function myPaint(){
+  try{myBadge();}catch(e){}
+  if(view==='my'&&MY.mode!=='study')renderMy(); else mySheetSync();
+}
+
+/* ---- a word's sheet, and the sheets of My words that follow what is done from them ---- */
+/* A sheet opened with its html as a function is painted again in place (so it does not slide in a second time, and
+   keeps its scroll) whenever the page behind it is. peek: its words answer a press and hold. */
+function mySheet(cls,html,peek){
+  const h=html(); if(!h)return; MY.sheet=html;
+  const m=shHost(), c=m.firstElementChild, cn='modal-card mysheet '+cls;
+  if(m.style.display==='flex'&&c&&c.classList.contains('mysheet')){c.className=cn;c.innerHTML=h;c.scrollTop=0;}
+  else m.innerHTML=`<div class="${cn}">${h}</div>`;
+  const card=m.firstElementChild; if(peek)card.setAttribute('data-peek','');else card.removeAttribute('data-peek');
+  m.style.display='flex';
+}
+function mySheetSync(){
+  const m=document.getElementById('shSheet'), c=m&&m.style.display==='flex'&&m.firstElementChild;
+  if(!c||!c.classList.contains('mysheet')||!MY.sheet)return;
+  const h=MY.sheet(); if(h)c.innerHTML=h; else shClose();
+}
+/* A word as the lists hold it, by its key: an id of My words; a class word's id (its id in My words too, once it is
+   learned; a course word's own id when the course teaches it); or '#' and its row in the TBCL list (a Core 1000
+   word). Answers {k, t, p, m, my: its id in My words or '', cid: the course word it is or '', cw: its row in the
+   class list or null, row: its row in the TBCL list or null}; null when there is no such word any more. */
+function myItem(k){
+  k=String(k||''); const d=myDeck(), o={k,t:'',p:'',m:'',my:'',cid:'',cw:null,row:null};
+  if(k[0]==='#'){
+    const r=lvIdx().rows[+k.slice(1)]; if(!r)return null; o.row=r;
+    if(r.cid&&byId[r.cid]){o.cid=r.cid;Object.assign(o,{t:r.f[0],p:byId[r.cid].p,m:byId[r.cid].m});}
+    else{const mine=lvMine();o.my=r.f.map(f=>mine[f]).find(Boolean)||'';Object.assign(o,{t:r.f[0],p:r.p,m:r.m});}
+  }else{
+    const r=cwReady()?cwIdx().byId[k]:null;
+    if(r){o.cw=r;Object.assign(o,{t:r.t,p:r.p,m:r.m}); if(r.cid&&byId[r.cid])o.cid=r.cid; else o.my=cwMine(r);}
+    else if(d.w[k])o.my=k;
+    else if(byId[k]){o.cid=k;Object.assign(o,{t:lvPlain(byId[k].t),p:byId[k].p,m:byId[k].m});}
+    else return null;
+  }
+  const w=o.my?d.w[o.my]:null; if(w)Object.assign(o,{t:w.t,p:w.p,m:w.m});   /* his own copy is the one he edits */
+  if(!o.cw&&cwReady())o.cw=cwOf(o.t);
+  if(!o.row)o.row=lvRow(o.t);
+  return o;
+}
+/* sub: opened from a row inside another sheet (a class group, the ready list), which MY.back knows how to open again */
+function myWordSheet(k,sub){
+  if(sub){const c=document.querySelector('#shSheet .mysheet'); if(MY.back&&c)MY.back.y=c.scrollTop;} else MY.back=null;
+  mySheet('mwsheet',()=>myWordHtml(k),true);
+}
+function myBackSheet(){
+  const b=MY.back; if(!b)return; b.open();
+  const c=document.querySelector('#shSheet .mysheet'); if(c)c.scrollTop=b.y||0;
+}
+function myWordHtml(k){
+  const o=myItem(k); if(!o)return '';
+  const d=myDeck(), w=o.my?d.w[o.my]:null, c=o.cid?byId[o.cid]:null, r=o.cw, lad=!!w&&myOnLadder(o.my);
+  const core=!!o.row&&o.row.lv>=1&&o.row.lv<=3, b=MY.back;
+  /* where it stands */
+  let st;
+  if(c)st=`<span class="tag">course · ${esc(lnLabel(c.l))}</span>${lvStTag(lvState(o.cid))}`;
+  else if(w){const s=lvMyState(o.my);st=`<span class="tag">in My words</span>${lad?tmDots(o.my):myState(o.my)}${s>=2?lvStTag(s):''}`;}
+  else if(r)st='<span class="tag">seen in class · not learned yet</span>';
+  else st='<span class="tag">waiting · it comes in by the daily number</span>';
+  const her=c&&r&&r.m&&String(c.m).trim().toLowerCase()!==String(r.m).trim().toLowerCase()?(o.m===r.m?'in the book: '+esc(c.m):'her meaning: '+esc(r.m)):'';
+  const from=r?`<div class="small muted mw-from">Said in class · ${esc(lnLabel(r.l))} · ${esc(cwDay(r.day))} · ${esc(r.g)}${r.tw?' · <span class="cw-tw" title="Taiwan usage">🇹🇼 Taiwan usage</span>':''}${her?' · '+her:''} ${notionA(r.cid?'':notionSec(r.l,'新詞'))}</div>`:'';
+  const sents=r?r.s.map(i=>({i,s:cwSent(i)})).filter(x=>x.s):[];
+  const act=(t,js,cls,title)=>`<button class="btn ghost${cls?' '+cls:''}" type="button" onclick="${js}"${title?` title="${title}"`:''}>${t}</button>`;
+  const acts=[];
+  if(!c&&!w&&r)acts.push(act('Learn',`cwLearn('${r.id}')`,'','into My words: read today, heard from tomorrow'),act('Write it too',`cwWrite('${r.id}')`,'','learn it and put it on the writing ladder'));
+  if(w){
+    /* a Core 1000 word has no write card unless it was put on the ladder: the TOCFL has no handwriting */
+    if(lad||w.core===undefined)acts.push(act(lad?'Take it off the writing ladder':w.cls?'Write it too':'Put it on the writing ladder',`myLadder('${o.my}')`,'',lad?'its write card goes, with an Undo':'written in today’s set, then on the same schedule as a class word'));
+    acts.push(act('Edit · topics',`myOpenAdd('${o.my}')`));
+  }
+  acts.push(act('Strokes',`myStrokes('${k}')`),act('Open in the dictionary',`myDict('${k}')`));
+  if(w)acts.push(act('Delete',`myDelete('${o.my}')`,'my-del'));
+  return `${b?`<div class="small mw-back"><span class="link" role="button" tabindex="0" onclick="myBackSheet()">‹ ${esc(b.t)}</span></div>`:''}
+    <div class="sheet-h"><div class="mw-zh zh" lang="zh-Hant">${dcZh(lvPlain(o.t))}</div><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="mw-py">${o.p?`<span class="pyline">${tonePinyin(esc(o.p))}</span>`:'<span class="muted">no pinyin</span>'}${mySpk(k)}${lvChipW(c||{t:o.t,mine:1})}${core&&!c?'<span class="tag">Core 1000</span>':''}</div>
+    <div class="mw-mn">${esc(o.m)||'<span class="muted">no meaning yet</span>'}</div>
+    <div class="mw-st">${st}${w?cwMark(w):''}</div>${w?myTopicPills(w):''}${from}
+    ${sents.length?`<div class="dc-sec"><div class="dc-lab">Her sentences</div>${sents.map(x=>`<div class="us-row sent" role="button" tabindex="0" onclick="cwSaySent(${x.i})" title="tap to hear it"><div class="us-zh zh" lang="zh-Hant">${esc(x.s.zh)}</div><div class="us-sub">${S.settings.showPy!==false&&x.s.py?`<span class="us-py">${tonePinyin(esc(x.s.py))}</span>`:''}<span>${esc(x.s.en)}</span></div></div>`).join('')}</div>`:''}
+    <div id="myStrokeHost" class="strokerow"></div>
+    <div class="sacts">${acts.join('')}</div>`;
+}
+function myDict(k){const o=myItem(k);if(o)dcOpen(lvPlain(o.t));}
+/* the words behind the number: what is ready now, as Study would take it */
+function myReadySheet(f){
+  MY.back={t:'Ready now',open:()=>myReadySheet(f),y:0};
+  mySheet('mwlist',()=>{
+    const q=myQueue(f), d=myDeck(), name=myScopeName(f);
+    const sec=(lab,cids)=>{const ids=[...new Set(cids.map(c=>c.split(':')[0]))].filter(id=>d.w[id]);
+      return ids.length?`<div class="dc-lab">${lab} · ${cids.length} card${cids.length===1?'':'s'}</div><div class="mw-rows">${ids.map(id=>myRow(id,d.w[id].t,d.w[id].p,d.w[id].m,1)).join('')}</div>`:'';};
+    const body=sec('Due',q.rev)+sec('Learning',q.learn)+sec('New',q.fresh), more=q.waiting-q.fresh.length;
+    return `<div class="sheet-h"><b>Ready now${name?' · '+esc(name):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+      ${body||`<div class="small muted my-line">${q.ahead.length?q.ahead.length+' still learning, not due yet.':'Nothing is ready.'}${more>0?' '+more+' new waiting for another day.':''}</div>`}`;
+  },true);
+}
+
+/* ---- the filter: one sheet for topics (My own), where a word stands (From class, the Core 1000), kinds of word and parts of speech ---- */
+/* the words of the list that is showing, before any filter, each as {cid, f: its forms, w: its word in My words or null} */
+function myUniverse(){
+  const d=myDeck();
+  if(MY.mode==='class')return cwIdx().list.map(r=>({cid:r.cid,f:[lvPlain(r.t)],w:null}));
+  if(MY.mode==='core')return lvCoreAll().map(r=>({cid:r.cid&&byId[r.cid]?r.cid:'',f:r.f,w:null}));
+  return myOwnIds().map(id=>({cid:'',f:[lvPlain(d.w[id].t)],w:d.w[id]}));
+}
+const myStNames=()=>MY.mode==='class'?['seen in class only','met','can read','can write']:MY_ST;
+function myFilterOn(){return !!(MY.kind||MY.pos||(MY.mode==='own'?MY.tp:MY.st!==null));}
+function myFilterClear(){if(MY.mode==='own')MY.tp=null;myFilterReset();renderMy();}
+function myFilterSheet(){mySheet('myfilter',myFilterHtml,false);}
+function myFilterHtml(){
+  const d=myDeck(), U=myUniverse(), own=MY.mode==='own';
+  const opt=(on,js,t,title)=>`<button type="button" class="${on?'on':''}" aria-pressed="${!!on}" onclick="${js}"${title?` title="${esc(title)}"`:''}>${t}</button>`;
+  const grp=(lab,opts,more)=>opts.length||more?`<div class="fgroup"><div class="lab">${lab}</div>${opts.length?`<div class="fopts">${opts.join('')}</div>`:''}${more||''}</div>`:'';
+  const cats=x=>lvCats().filter(c=>(c.x==='pos')===x&&((x?MY.pos:MY.kind)===c.k||U.some(u=>u.w?myOfCat(u.w,c.k):lvCatHolds(c,u.cid,u.f))));
+  const door=k=>{const c=k&&lvCat(k);return c?`<div class="small muted my-line">${esc(c.n)}${c.d?' · '+esc(c.d):''} · <span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">its sheet and drill</span></div>`:'';};
+  let first='';
+  if(own){
+    const c=myTopicCounts(), used=d.tp.filter(t=>c[t.id]), none=myOwnIds().filter(id=>!myTopicsOf(d.w[id]).length).length;
+    first=grp('Topic',used.map(t=>opt(MY.tp===t.id,`mySetTopic('${MY.tp===t.id?'':t.id}')`,esc(t.n)+`<span class="n">${c[t.id]}</span>`))
+        .concat(none?[opt(MY.tp==='-',`mySetTopic('${MY.tp==='-'?'':'-'}')`,'No topic'+`<span class="n">${none}</span>`)]:[]),
+      `<div class="small muted my-line">${used.length?'':'Sort words by the part of life they belong to, in a word’s Edit. '}<span class="link" role="button" tabindex="0" onclick="myTopicsSheet()">Edit topics</span></div>`);
+  }else first=grp('Where it stands',[0,1,2,3].map(n=>opt(MY.st===n,`mySetSt(${n})`,myStNames()[n])));
+  const n=MY.mode==='class'?cwShown().length:MY.mode==='core'?lvCoreShown().length:myShown().length;
+  return `<div class="sheet-h"><b>Filter</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    ${first}
+    ${grp('Kind of word',cats(false).map(c=>opt(MY.kind===c.k,`mySetKind('${c.k}')`,esc(c.n))),door(MY.kind))}
+    ${grp('Part of speech',cats(true).map(c=>opt(MY.pos===c.k,`mySetPos('${c.k}')`,esc(c.n),c.d)),door(MY.pos))}
+    <div class="sacts"><button class="btn" type="button" onclick="shClose()">Show ${myNum(n)} word${n===1?'':'s'}</button>${myFilterOn()?'<button class="btn ghost" type="button" onclick="myFilterClear()">Clear the filter</button>':''}</div>`;
+}
+/* the chosen filters, on the page: each a chip a tap takes away, and the door to a kind's own sheet (its card, its drill) */
+function myFilterChips(){
+  const out=[], own=MY.mode==='own';
+  if(own&&MY.tp)out.push({t:myScopeName(MY.tp),off:"mySetTopic('')"});
+  if(!own&&MY.st!==null)out.push({t:myStNames()[MY.st],off:'mySetSt(null)'});
+  [MY.kind,MY.pos].forEach((k,i)=>{const c=k&&lvCat(k);if(c)out.push({t:c.n,off:i?"mySetPos('')":"mySetKind('')"});});
+  const door=[MY.kind,MY.pos].map(k=>k&&lvCat(k)).filter(Boolean).map(c=>`<span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">${esc(c.n)}: its sheet and drill</span>`).join(' · ');
+  return shChips(out)+(door?`<div class="small muted my-line">${door}</div>`:'');
+}
+/* a stacked bar whose parts answer a tap: each filters the list to the words that stand there (o and segs as lvBar takes them) */
+function myBar(o,segs){
+  const n=o.n||1, st={w:3,r:2,m:1,g:0,a:0};
+  return `<div class="lvbar my-bar">${segs.filter(([k])=>o[k]).map(([k,l])=>`<i class="k${k} growx${MY.st===st[k]?' on':''}" role="button" tabindex="0" style="width:${(100*o[k]/n).toFixed(2)}%" title="${o[k]} ${l}: show them" aria-label="${o[k]} ${l}: show them" onclick="mySetSt(${st[k]})"></i>`).join('')}</div>`;
+}
+/* the counts under it, each one a tap too: parts are [count, its name, the state it filters to] */
+function myCounts(o,parts){
+  return `<div class="small muted my-counts">${myNum(o.n)} words${parts.map(([n,l,st])=>` · <span class="mw-c${MY.st===st?' on':''}" role="button" tabindex="0" onclick="mySetSt(${st})">${myNum(n)} ${l}</span>`).join('')}</div>`;
+}
+
+/* ---- Settings → My words (rule 4: the two settings that stood on the page) ---- */
+function mySetPanel(){
+  const d=myDeck();
+  return `<div class="card" id="mySetCard"><div class="lab">My words</div>
+    <div class="set-row"><div><b>New cards a day</b><div class="d">how many new cards of your own words start each day; class words and the Core 1000 have their own numbers in Card strategy</div></div>
+      <input type="number" min="0" max="100" aria-label="New cards a day in My words" value="${d.perDay??10}" onchange="const v=parseInt(this.value);myDeck().perDay=Math.max(0,isNaN(v)?10:v);save();myBadge();renderSet()"></div>
+    <div class="set-row"><div><b>Both directions</b><div class="d">also ask your own words from the meaning back to the characters, to write on paper</div></div>
+      <button class="tgl${d.both?' on':''}" aria-label="both directions" onclick="myDeck().both=!myDeck().both;save();myBadge();renderSet()"><i></i></button></div></div>`;
+}
 
 /* ---- add / edit ---- */
 function myOpenAdd(id){
@@ -346,7 +564,7 @@ function myTopicsSheet(){
   const m=shHost(), d=myDeck(), c=myTopicCounts(), q=s=>esc(s||'').replace(/"/g,'&quot;');
   m.innerHTML=`<div class="modal-card">
     <div class="sheet-h"><b>Topics</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="small muted" style="margin:-4px 0 12px">The parts of life your words belong to. A word can sit in more than one: choose them when you add a word, or from its ✎.</div>
+    <div class="small muted" style="margin:-4px 0 12px">The parts of life your words belong to. A word can sit in more than one: choose them when you add a word, or in its Edit.</div>
     <div class="my-tlist">${d.tp.map(t=>`<div class="my-trow"><input class="myin" maxlength="30" value="${q(t.n)}" aria-label="topic name" autocomplete="off" onchange="myTopicRename('${t.id}',this.value)">
       <span class="n">${c[t.id]||0}</span><button class="wbtn" title="delete topic" aria-label="delete topic" onclick="myTopicDelete('${t.id}')">✕</button></div>`).join('')||'<div class="small muted" style="padding:4px 0 8px">No topics yet.</div>'}</div>
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><input id="myNewT" class="myin" maxlength="30" placeholder="New topic" autocomplete="off" aria-label="new topic" onkeydown="if(event.key==='Enter'){event.preventDefault();myTopicNew();}"><button class="btn" style="flex:none" onclick="myTopicNew()">Add</button></div></div>`;
@@ -427,9 +645,9 @@ function myStudyRender(){
   if(lis&&!MY.shown&&MY.said!==MY.cur){MY.said=MY.cur;playAudio(w.t,w.p||undefined);}   /* a listening card says its word once, as it is shown */
   host.innerHTML=top+`<div class="stage" ${MY.shown?'':'onclick="myReveal()" style="cursor:pointer"'}>${tag}${MY.shown?back+myTopicPills(w):front}
       ${MY.shown?`<div class="row" style="justify-content:center;gap:8px">${mySpk(id)}<button class="btn sm ghost" onclick="event.stopPropagation();myStrokes('${id}')">Strokes</button><button class="btn sm ghost" onclick="event.stopPropagation();MY.mode='list';myOpenAdd('${id}')">Edit</button></div><div id="myStrokeHost" class="strokerow"></div>`:''}</div>
-    ${MY.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="g${g}" onclick="myGrade(${g})">${l}<span class="iv">${previewIv(c,'x:rec',g)}</span></button>`).join('')}</div>`
+    ${MY.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="g${g}"${g<4?` data-sw="${'lur'[g-1]}"`:''} onclick="myGrade(${g})">${l}<span class="iv">${previewIv(c,'x:rec',g)}</span></button>`).join('')}</div>`
       :`<button class="btn big" style="margin-top:12px" onclick="myReveal()">Show answer</button>`}
     <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> show · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>esc</kbd> stop</div>`;
 }
-function myStrokes(id){const w=myDeck().w[id];if(!w)return;try{renderStrokes('myStrokeHost',w.t,{});}catch(e){}}
+function myStrokes(id){const w=myDeck().w[id], o=w||myItem(id);if(!o)return;try{renderStrokes('myStrokeHost',w?w.t:lvPlain(o.t),{});}catch(e){}}   /* id: a word of My words, or any key myItem knows */
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

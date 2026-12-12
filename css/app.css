@@ -120,14 +120,6 @@ details.guide .gd p{margin-bottom:8px}
 .filters{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
 .filters button{border:1px solid transparent;background:transparent;border-radius:99px;padding:4px 12px;font-size:var(--fs1);cursor:pointer;color:var(--mut);font-weight:600}
 .filters button.on{background:var(--ink);color:var(--bg)}
-.lesson{border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;background:var(--panel);overflow:hidden}
-.lesson>.head{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
-.lesson>.head:hover{background:var(--tint)}
-.lesson .car{color:var(--mut2);font-size:var(--fs1);transition:.15s;flex:none}
-.lesson.open .car{transform:rotate(90deg)}
-.lesson .ttl{font-weight:600;font-size:var(--fs2)}
-.lesson .sub{font-size:var(--fs1);color:var(--mut);margin-top:1px}
-.lesson .acts{margin-left:auto;display:flex;gap:4px;align-items:center;flex:none}
 .prog{height:3px;background:var(--tint)}
 .prog i{display:block;height:100%;background:var(--acc)}
 .wl{border-top:1px solid var(--line)}
@@ -179,15 +171,9 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 .tgl.on i{left:19px}
 .foot{text-align:center;color:var(--mut2);font-size:var(--fs1);margin-top:24px;letter-spacing:.04em}
 /* ---- grammar ---- */
-.gpt{border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;background:var(--panel);overflow:hidden}
-.gpt>.gh{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer}
-.gpt>.gh:hover{background:var(--tint)}
-.gpt .gt{font-weight:600;font-size:var(--fs2)}
-.gpt .ge{font-size:var(--fs1);color:var(--mut);margin-top:1px}
 .gdots{margin-left:auto;display:flex;gap:4px;flex:none}
 .gdot{width:7px;height:7px;border-radius:50%;background:var(--line2)}
 .gdot.on{background:var(--acc)}
-.gex{border-top:1px solid var(--tint);padding:12px 16px}
 .gsent{display:flex;align-items:baseline;gap:8px;padding:4px 0;flex-wrap:wrap}
 .gsent .z{font-size:var(--fs3)}
 .gsent .e{font-size:var(--fs1);color:var(--mut)}
@@ -237,13 +223,7 @@ html[data-theme="dark"] .banner{background:#3a2f1b;border-color:#57431f;color:#d
   #printSheet h1{font-size:14pt;margin-bottom:4mm}
 }
 /* ---- brain ---- */
-.hero-row{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.hero-big .n{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.hero-big .n .of{font-size:var(--fs3);color:var(--mut2);font-weight:600}
-.hero-big .l{font-size:var(--fs1);color:var(--mut);margin-top:4px}
-.hero-sub{font-size:var(--fs1);color:var(--mut);padding-bottom:4px}
 .stagebar{display:flex;height:26px;border-radius:var(--rs);overflow:hidden;gap:2px;margin-top:16px}
-.stagebar i{display:flex;align-items:center;justify-content:center;font-size:var(--fs1);font-weight:700;min-width:2px;font-style:normal;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:var(--fs1);color:var(--mut)}
 .legend .sw{display:inline-block;width:10px;height:10px;border-radius:var(--rs);margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.05)}
 .s0{background:var(--s0bg);color:var(--s0fg)}
@@ -283,10 +263,6 @@ html[data-theme="dark"] .banner{background:#3a2f1b;border-color:#57431f;color:#d
 .strokebox{width:104px;height:104px;border:1px solid var(--line);border-radius:var(--r);background:var(--padbg);position:relative}
 .strokebox svg{display:block}
 .stroketools{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
-.tl-chart{width:100%;height:96px;display:block;margin-top:4px}
-.tl-scrub{width:100%;accent-color:var(--ink);margin-top:8px}
-.tl-cap{display:flex;justify-content:space-between;font-size:var(--fs1);color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
-.tl-banner{background:var(--accT);color:var(--acc);font-size:var(--fs1);font-weight:600;border-radius:var(--r);padding:8px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
 select.vsel{max-width:230px;padding:8px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:var(--fs1);outline:none;color:var(--ink)}
 @media(max-width:560px){.wrow .tr{min-width:70px;font-size:var(--fs4)}.stage .bigzh{font-size:60px}.tabs{gap:20px}}
 /* phone: a word row is two lines, the word with its reading, meaning and state, then the speaker and the buttons. On one line
@@ -352,7 +328,6 @@ select.vsel{max-width:230px;padding:8px 8px;border:1px solid var(--line);border-
 .searchx:hover{background:var(--tint);color:var(--ink)}
 .lnchip{display:inline-block;margin-left:8px;font-size:var(--fs1);color:var(--mut2);letter-spacing:.04em;
   border:1px solid var(--line2);border-radius:99px;padding:1px 8px;vertical-align:1px}
-#libResults .wl{border-top:1px solid var(--line2);margin-top:8px}
 /* v17 — confidence levels (shared scale with Notion) */
 .tag.c1{color:var(--red)} .tag.c2{color:var(--amber)} .tag.c3{color:var(--acc)} .tag.c4{color:var(--blue)}
 .confrow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:4px 0 4px}
@@ -385,17 +360,34 @@ select.vsel{max-width:230px;padding:8px 8px;border:1px solid var(--line);border-
 .toast .tact:hover{background:var(--mut)}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
-.modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:none;align-items:center;justify-content:center;z-index:1300;padding:20px;backdrop-filter:blur(3px)}
-.modal-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:24px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:toastIn .28s cubic-bezier(.2,1.2,.4,1)}
+/* One sheet (v77; js/shell.js, shGuard): up from the bottom on a phone and an upright tablet, a panel at the side on a
+   wide screen. A card marked .mid is a question that must be answered (the welcome, the sync choice) and stays in
+   the middle on a wide screen. */
+.modal{position:fixed;inset:0;background:rgba(9,11,15,.5);display:none;align-items:flex-end;justify-content:center;z-index:1300;overscroll-behavior:contain;touch-action:none}
+.modal-card{position:relative;background:var(--panel);border-radius:var(--r) var(--r) 0 0;padding:28px 20px calc(20px + env(safe-area-inset-bottom));max-width:560px;width:100%;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.modal-card::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:var(--line2)}
+.modal-card.mid::before{display:none}
+.modal.opening .modal-card{animation:sheetUp .18s ease-out}
+@keyframes sheetUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes sheetSide{from{transform:translateX(40%);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:1000px){
+  .modal{justify-content:flex-end;align-items:stretch;background:rgba(9,11,15,.28)}
+  .modal-card{width:440px;max-width:440px;height:100%;max-height:none;border-radius:0;border-left:1px solid var(--line);padding:24px}
+  .modal-card::before{display:none}
+  .modal.opening .modal-card{animation-name:sheetSide}
+  .modal:has(.modal-card.mid){justify-content:center;align-items:center;padding:20px;background:rgba(9,11,15,.5)}
+  .modal-card.mid{height:auto;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);max-width:460px;border:0;border-radius:var(--r)}
+  .modal.opening .modal-card.mid{animation-name:sheetUp}
+}
 /* review card motion */
 .stage{will-change:transform;transition:box-shadow .3s}
-.stage.slide-in{animation:slideIn .32s cubic-bezier(.2,.9,.3,1.1)}
-.stage.flip-in{animation:flipIn .38s cubic-bezier(.2,.9,.3,1);transform-origin:50% 50%}
+.stage.slide-in{animation:slideIn .18s ease-out}
+.stage.flip-in{animation:flipIn .18s ease-out;transform-origin:50% 50%}
 .stage.swipe-right{animation:swipeR .18s ease-in forwards}
 .stage.swipe-left{animation:swipeL .18s ease-in forwards}
-.stage.from-good{box-shadow:inset 0 0 0 2px var(--acc);animation:slideIn .32s cubic-bezier(.2,.9,.3,1.1),edgeFade 1.1s .25s ease-out forwards}
-.stage.from-hard{box-shadow:inset 0 0 0 2px var(--amber);animation:slideIn .32s cubic-bezier(.2,.9,.3,1.1),edgeFade 1.1s .25s ease-out forwards}
-.stage.from-again{box-shadow:inset 0 0 0 2px var(--red);animation:slideIn .32s cubic-bezier(.2,.9,.3,1.1),edgeFade 1.1s .25s ease-out forwards}
+.stage.from-good{box-shadow:inset 0 0 0 2px var(--acc);animation:slideIn .18s ease-out,edgeFade 1.1s .25s ease-out forwards}
+.stage.from-hard{box-shadow:inset 0 0 0 2px var(--amber);animation:slideIn .18s ease-out,edgeFade 1.1s .25s ease-out forwards}
+.stage.from-again{box-shadow:inset 0 0 0 2px var(--red);animation:slideIn .18s ease-out,edgeFade 1.1s .25s ease-out forwards}
 @keyframes slideIn{from{opacity:0;transform:translateX(34px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes flipIn{from{opacity:0;transform:perspective(900px) rotateX(-55deg)}to{opacity:1;transform:none}}
 @keyframes swipeR{to{opacity:0;transform:translateX(70px) rotate(2deg)}}
@@ -424,7 +416,6 @@ html[data-theme="dark"] .hmgrid .hm1{background:#254139}html[data-theme="dark"] 
 /* exam clock */
 .examcard .clock{transition:color 1s linear}
 .examcard .clock.urgent{animation:blink .9s steps(2) infinite}
-@media(prefers-reduced-motion:reduce){.stage,.sdot,.toast,.tag.pop,.opts button.pop{animation:none!important}}
 /* ---- v20: engagement ---- */
 .card.hero{display:flex;gap:24px;align-items:center;padding:24px 28px;background:linear-gradient(135deg,var(--panel),var(--tint));position:relative;overflow:hidden}
 .card.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accT),transparent 70%);opacity:.9;pointer-events:none}
@@ -432,7 +423,7 @@ html[data-theme="dark"] .hmgrid .hm1{background:#254139}html[data-theme="dark"] 
 .ring{transform:rotate(-90deg);display:block}
 .ring circle{fill:none;stroke-linecap:round}
 .ring .bg{stroke:var(--line)}
-.ring .fg{stroke:var(--acc);transition:stroke-dashoffset 1.1s cubic-bezier(.3,.9,.3,1)}
+.ring .fg{stroke:var(--acc);transition:stroke-dashoffset .2s ease-out}
 .ring.full .fg{stroke:var(--gold);filter:drop-shadow(0 0 5px var(--gold))}
 .hero-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .hero-n b{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -449,7 +440,7 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 @media(max-width:560px){.card.hero{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 20px}.hero-line{font-size:var(--fs3)}}
 /* review session chrome */
 .sbar{height:3px;background:var(--tint);border-radius:var(--rs);overflow:hidden;margin-bottom:8px}
-.sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7fbfb3);border-radius:var(--rs);transition:width .45s cubic-bezier(.3,.9,.3,1)}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7fbfb3);border-radius:var(--rs);transition:width .2s ease-out}
 .srow{display:flex;justify-content:space-between;align-items:center;min-height:22px;margin-bottom:2px}
 .runchip{font-size:var(--fs1);font-weight:700;color:var(--acc);background:var(--accT);border-radius:99px;padding:4px 8px;letter-spacing:.02em}
 .runchip.pop{animation:popIn .45s cubic-bezier(.2,1.6,.4,1)}
@@ -471,7 +462,6 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 @keyframes tabIn{from{transform:scaleX(.3)}to{transform:none}}
 .stage{box-shadow:0 12px 34px -22px rgba(0,0,0,.5)}
 .grades button:hover{transform:translateY(-1px)}
-@media(prefers-reduced-motion:reduce){.view-in,.ring .fg,.sbar i{animation:none!important;transition:none!important}}
 /* ---- v21: lesson rings + brain categories ---- */
 .ring .fg.soft{stroke:var(--s2bg);opacity:.55}
 .lstrip{display:flex;gap:4px;overflow-x:auto;padding:4px 2px 4px;scrollbar-width:none}
@@ -482,14 +472,9 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 .lmini .lm-n{position:absolute;top:15px;font-size:var(--fs1);font-weight:800;font-variant-numeric:tabular-nums}
 .lmini .lm-p{font-size:var(--fs1);color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
 .lmini.none .ring .bg{stroke:var(--tint)}
-.lring{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
-.lring .ring{position:absolute;inset:0}
-.lring span{font-size:var(--fs1);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.lring span i{font-style:normal;font-size:var(--fs1);font-weight:600;color:var(--mut)}
 .ring.r2.full .fg:not(.soft){stroke:var(--gold)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}   /* two across on a phone, five on a tablet: wide enough for "Auxiliary verbs" */
 .ctile{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--r);padding:8px 8px;cursor:pointer;background:var(--panel);transition:transform .15s,box-shadow .15s,border-color .15s}
-.ctile:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
 .ctile.on{border-color:var(--acc);background:var(--accT)}
 .ctile .ring{flex:none}
 .ct-b{min-width:0;line-height:1.2}
@@ -498,7 +483,6 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 .ct-b .ct-n{display:block;font-size:var(--fs1);font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--acc)}
 .ct-b .ct-n i{font-style:normal;color:var(--mut2);font-weight:600}
 .ctile.none .ct-n{color:var(--mut2)}
-.catnote{font-size:var(--fs1);color:var(--acc);background:var(--accT);border-radius:var(--r);padding:4px 12px;margin:2px 0 8px;display:inline-block}
 /* ---- v22: learning engine ---- */
 .nlink{font-size:var(--fs1);font-weight:600;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 8px;white-space:nowrap}
 .nlink:hover{background:var(--tint)}
@@ -509,18 +493,7 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 .gcard-pt{border-top:1px dashed var(--line2);margin-top:4px;padding-top:12px;font-size:var(--fs2)}
 .grasp{font-size:var(--fs1);font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;margin-left:auto}
 .grasp.s0{background:var(--s0bg);color:var(--s0fg)}.grasp.s1{background:var(--s1bg);color:var(--s1fg)}.grasp.s2{background:var(--s2bg);color:var(--s2fg)}.grasp.s3{background:var(--s3bg);color:var(--s3fg)}.grasp.s4{background:var(--s4bg);color:var(--s4fg)}
-.gpt>.gh .gdots{margin-left:8px}
 /* grasp map */
-.famlist{display:flex;flex-direction:column;gap:4px}
-.fam{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--tint)}
-.fam:last-child{border-bottom:0}
-.fam-h{display:flex;flex-direction:column;gap:1px}
-.fam-h b{font-size:var(--fs2)}
-.fam-dots{display:flex;flex-wrap:wrap;gap:4px;grid-column:1}
-.fam-dots i{width:14px;height:14px;border-radius:var(--rs);cursor:pointer;transition:transform .1s;display:block}
-.fam-dots i:hover{transform:scale(1.3)}
-.fam-acts{grid-column:2;grid-row:1/3;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:560px){.fam{grid-template-columns:1fr}.fam-acts{grid-column:1;grid-row:auto;justify-content:flex-start}}
 /* which one */
 .cfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
 .cftile{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .15s,box-shadow .15s;color:var(--ink);border-left-width:4px}
@@ -552,12 +525,6 @@ html[data-theme="dark"] .why.bad{background:#3d2420}
 html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .readline .pun{font-size:var(--fs4);color:var(--mut2)}
 /* catch-up tiers */
-.tier{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--tint)}
-.tier:last-of-type{border-bottom:0}
-.tier-b{flex:1;min-width:0}
-.tier-b b{font-size:var(--fs2)}
-.tier-acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none}
-@media(max-width:560px){.tier{flex-wrap:wrap}.tier-acts{width:100%;justify-content:flex-start;padding-left:56px}}
 .cu{margin-top:8px;border-top:1px dashed var(--line2);padding-top:8px;font-size:var(--fs2)}
 /* phonetic series */
 .phgrid{display:flex;flex-wrap:wrap;gap:8px}
@@ -570,11 +537,6 @@ html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .grades.mt3{grid-template-columns:repeat(3,1fr)}
 /* the crash course's six piles: one row on a wide screen, and in reach at the bottom however tall the answer is */
 @media(min-width:701px){.grades.mt3{grid-template-columns:repeat(6,1fr);position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 12px}}
-.clist{display:flex;flex-direction:column}
-.crow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--tint)}
-.crow:last-child{border-bottom:0}
-.crow.done{opacity:.55}
-@media(max-width:560px){.crow{flex-wrap:wrap}.crow .tier-acts{width:100%;justify-content:flex-start;padding-left:56px}}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 /* ---- v32 ---- */
 .lookup{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
@@ -743,8 +705,6 @@ body{font-family:var(--ui);font-size:var(--fs2);line-height:1.5;letter-spacing:-
 .chip{background:var(--tint);border-color:transparent;color:var(--mut)}
 .chip.hot{animation:none}
 .sbar i{background:var(--brandInk)}
-.modal{background:rgba(9,11,15,.5)}
-.modal-card{border:0;border-radius:var(--r);box-shadow:0 24px 70px rgba(0,0,0,.28);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
 .tgl.on,.filters button.on,.segbar button.on,.wbtn.on{background:var(--brand);border-color:var(--brand);color:var(--brandFg)}
 input[type=range],.tl-scrub{accent-color:var(--brand)}
 .search,select.vsel,input[type=number]{border-color:var(--line2);border-radius:var(--r)}
@@ -795,15 +755,8 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 /* ---- my words ---- */
 .my-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
 .my-head h1{font-size:var(--fs4);font-weight:700;letter-spacing:-.02em}
-.my-head .sub{font-size:var(--fs1);color:var(--mut);margin-top:2px}
 .my-empty{text-align:center;padding:32px 16px}
 .my-empty .big{font-size:40px;font-family:var(--cjk);margin-bottom:8px}
-.my-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--tint)}
-.my-row:last-child{border-bottom:0}
-.my-row .tr{font-family:var(--cjk);font-size:var(--fs4);min-width:76px;max-width:46%;line-height:1.3}
-.my-row .info{flex:1;min-width:0}
-.my-row .py{font-size:var(--fs1);font-weight:500}
-.my-row .mn{font-size:var(--fs1);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .my-chips{display:flex;flex-wrap:wrap;gap:4px}
 .my-chips button{border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:99px;padding:4px 12px;min-height:34px;font:inherit;font-size:var(--fs1);font-weight:600;cursor:pointer;white-space:nowrap}
 .my-chips button.on{background:var(--brand);border-color:var(--brand);color:var(--brandFg)}
@@ -811,9 +764,8 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .my-chips button .n{font-weight:500;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
 .my-chips input.myin{width:170px;padding:4px 12px;border-radius:99px}
 .my-chips.bar{margin:8px 0 12px}
-.my-row .tp,.stage .tp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.my-row .tp{flex-wrap:nowrap;overflow:hidden}
-.my-row .tp span,.stage .tp span{font-size:var(--fs1);font-weight:600;color:var(--mut);background:var(--tint);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.stage .tp,.mysheet .tp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.stage .tp span,.mysheet .tp span{font-size:var(--fs1);font-weight:600;color:var(--mut);background:var(--tint);border-radius:99px;padding:1px 8px;white-space:nowrap}
 .stage .tp{justify-content:center;margin:8px 0 2px}
 .my-tlist{max-height:46vh;overflow-y:auto;margin:0 -4px;padding:0 4px}
 .my-trow{display:flex;align-items:center;gap:8px;padding:4px 0}
@@ -825,16 +777,10 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .my-hint{font-size:var(--fs1);color:var(--mut);background:var(--tint);border-radius:var(--r);padding:8px 12px;margin:-4px 0 12px}
 .my-top{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs1);color:var(--mut);margin-bottom:8px}
 @media(max-width:560px){.hello h1,.my-head h1{font-size:var(--fs4)}.card{padding:16px 16px}
-  .my-row .tr{min-width:60px;font-size:var(--fs4)}.my-row{gap:8px}
   .my-chips.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px 12px;padding:0 16px}.my-chips.bar::-webkit-scrollbar{display:none}.my-chips.bar button{flex:none}}
 /* ---- nothing may scroll the page sideways ---- */
 .wrap{overflow-x:clip}
 .mtag{letter-spacing:.04em}
-@media(max-width:900px){
-  .lesson>.head{flex-wrap:wrap}
-  .lesson>.head>div:not(.acts):not(.lring){flex:1;min-width:0}
-  .lesson .acts{flex:1 1 100%;margin-left:0;flex-wrap:wrap}
-}
 @media(max-width:560px){
   .set-row{flex-wrap:wrap}
   .set-row>div:first-child{flex:1 1 170px;min-width:0}
@@ -1017,11 +963,12 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 /* 4. the last fourteen days */
 .card.strip{padding-top:12px;padding-bottom:12px}
 .days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
-.days i{display:block;height:16px;border-radius:var(--rs);background:var(--tint)}
-.days i.d-fin{background:var(--acc)}
-.days i.d-part{background:linear-gradient(90deg,var(--acc) 50%,var(--tint) 50%)}
-.days i.d-miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
-.days i.now{outline:2px solid var(--line2);outline-offset:1px}
+.days button{display:block;position:relative;height:16px;border:0;padding:0;border-radius:var(--rs);background:var(--tint);cursor:pointer}
+.days button::after{content:'';position:absolute;left:0;right:0;top:-12px;bottom:-12px}   /* a finger's height, on a bar that stays thin */
+.days button.d-fin{background:var(--acc)}
+.days button.d-part{background:linear-gradient(90deg,var(--acc) 50%,var(--tint) 50%)}
+.days button.d-miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
+.days button.now{outline:2px solid var(--line2);outline-offset:1px}
 /* 5. the term: one bar a lesson, filled from the bottom */
 .card.term{padding-top:12px;padding-bottom:12px}
 .tbars{display:grid;gap:4px;margin-top:12px}
@@ -1047,23 +994,10 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 .grades.g3{grid-template-columns:repeat(3,1fr)}
 .grades.g2{grid-template-columns:repeat(2,1fr)}
 .grades.g3 button,.grades.g2 button,.grades.g1w button{padding:12px 4px 12px;font-size:var(--fs2)}
-/* Settings: the term schedule, one lesson a row; on a phone the four dates sit two by two under the lesson */
-.tsched{margin-top:12px;border-top:1px solid var(--tint)}
-.tsrow{display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr)) 96px;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--tint)}
-.tsrow.past{opacity:.62}
-.tsl b{display:block;font-size:var(--fs2)}
-.tsl span{font-size:var(--fs1);color:var(--mut)}
-.tsc{display:flex;flex-direction:column;gap:4px;min-width:0}
-.tsc>span{font-size:var(--fs1);color:var(--mut);white-space:nowrap}
-input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);color:var(--ink);font:inherit;font-size:var(--fs1)}
-.set-row input.tsd{width:auto}
+/* Settings: the term schedule's date fields (the card's own, and a lesson's in its sheet) */
+input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);color:var(--ink);font:inherit;font-size:var(--fs2)}
+.set-row input.tsd{width:auto;padding:4px 4px;font-size:var(--fs1)}
 .set-row input.tsn{width:210px;padding:8px 8px;font-size:var(--fs2)}
-@media(max-width:820px){
-  .tsrow{grid-template-columns:1fr 1fr}
-  .tsl{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
-  .tsc.sp{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}
-  .tsc.sp input[type=number]{width:84px}
-}
 @media(max-width:560px){
   .card.hero.today{gap:16px;padding:16px 16px}
   .card.hero.today .hero-ring{width:76px;height:76px}
@@ -1132,7 +1066,6 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .ev-r{flex:none;font-size:var(--fs1);font-weight:600;color:var(--mut);white-space:nowrap}
 .strat3{display:flex;flex-direction:column;gap:4px;margin:2px 0 12px;font-size:var(--fs2);line-height:1.5;color:var(--ink)}
 .strat3 p{margin:0}
-.wp-here{margin-top:12px}
 /* v71: word levels, Brain → TOCFL, the Core 1000, categories (js/levels.js). Bands: L1–2 accent, L3–4 blue, L5–7 plum, class grey */
 .lvc{display:inline-block;font-size:var(--fs1);font-weight:700;letter-spacing:.04em;border-radius:99px;padding:1px 8px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap;line-height:1.5;font-family:var(--ui);font-style:normal}
 .lvc.b1{color:var(--blue)} .lvc.b2{color:var(--plum)} .lvc.b3{color:var(--gold)} .lvc.b0{color:var(--mut)}   /* never --acc: green means learned */
@@ -1148,25 +1081,18 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .lvleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs1);color:var(--mut);margin:2px 0 8px}
 .lvleg span{display:inline-flex;align-items:center;gap:4px}
 .lvleg i{display:inline-block;width:10px;height:10px;border-radius:var(--rs)}
-.lvtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.lvtop span{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .lvlv,.lvcat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;font:inherit;color:inherit;cursor:pointer}
-.lvlv.on{background:var(--ghost)}
 .lvn{font-weight:700;width:30px;flex:none;font-variant-numeric:tabular-nums}
 .lvb{flex:1;min-width:0;display:block}
 .lvles{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:8px 2px}
 .lvl{width:130px;flex:none;font-size:var(--fs1);font-weight:600}
 .lvcat .small{flex:none;width:58px;text-align:right;font-variant-numeric:tabular-nums}
-.lvopen{padding:4px 2px 12px}
 .lvlist{max-height:46vh;overflow:auto}
 .lvrow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:var(--fs1)}
 .lvrow .zh{font-size:var(--fs3);min-width:44px;flex:0 1 auto;max-width:8em;overflow-wrap:anywhere;line-height:1.25}
 .lvrow .py{min-width:64px;flex:none;color:var(--mut)}
 .lvrow .lvc,.lvrow .lvst{flex:none}
 .lvrow .mn{flex:1;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.lvzs{display:flex;flex-wrap:wrap;gap:4px}
-.lvz{font-size:var(--fs3);padding:2px 4px;border-radius:var(--rs);background:var(--tint);cursor:pointer}
-.lvz.ahead{background:transparent;border:1px dashed var(--line2)}
 .lvcats{margin-top:8px}
 .lvcats .cap{align-self:center;white-space:nowrap;font-size:var(--fs1);font-weight:600;color:var(--mut);margin-right:2px}
 .lvsheet .btn.big{width:100%}
@@ -1271,15 +1197,6 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .sn-fixes{display:flex;flex-direction:column;gap:4px;font-size:var(--fs2)}
 .sn-fixes .no{color:var(--red)} .sn-fixes .ok{color:var(--acc)}
 /* v74: his class words (js/classwords.js), parts of speech (js/levels.js), Notion links */
-.cw-card .lvbar{margin-top:8px}
-.cw-les{display:flex;align-items:center;gap:8px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.cw-les b{font-size:var(--fs2)}
-.cw-les .chev{margin-left:auto;color:var(--mut);font-size:var(--fs3);line-height:1;width:20px;text-align:center}
-.cw-day{font-size:var(--fs1);font-weight:700;color:var(--mut);margin:16px 0 2px}
-.cw-grp{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 0 2px;font-size:var(--fs1);font-weight:600}
-.cw-grp .link{font-size:var(--fs1);font-weight:600;white-space:nowrap}
-.cw-row .btn.sm{flex:none}
-.cw-row .tag{flex:none}
 .cw-tw{font-size:var(--fs1)}
 .cw-m{font-size:var(--fs1);font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
 .cw-mark{margin:8px 0 0}
@@ -1296,7 +1213,6 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .lvq button.wrong{border-color:var(--red)}
 .lvq button:disabled{cursor:default;opacity:1}
 .lvq-score{text-align:center;font-size:34px;font-weight:700;margin:8px 0}
-.gnl{margin:4px 0 4px}
 .hello-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 /* ===== v75: one look — the scales (docs/design.md, "Scales"), the Brain's bars, time-lapse and shelf, sound families ===== */
 :root{--fs1:12px;--fs2:15px;--fs3:17px;--fs4:22px;--r:12px;--rs:6px}
@@ -1304,7 +1220,6 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .brbar{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0 8px;cursor:pointer;color:inherit;font:inherit}
 .brbar-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:var(--fs2)}
 .brbar-h span{font-size:var(--fs1);color:var(--mut);font-variant-numeric:tabular-nums}
-.brbar .lvbar{height:12px;margin:4px 0 0}
 .tl-head{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
 .tl-head b{font-size:var(--fs3);font-variant-numeric:tabular-nums}
 .tl-head span{font-size:var(--fs1)}
@@ -1324,9 +1239,6 @@ input.tsd,.tsc input[type=number]{width:100%;min-width:0;padding:4px 4px;border:
 .tl-leg i{display:inline-block;width:12px;height:3px;border-radius:var(--rs);margin-right:4px;vertical-align:middle}
 .tl-leg i.tl-met{background:var(--s2bg)} .tl-leg i.tl-read{background:var(--s3bg)} .tl-leg i.tl-write{background:var(--s4bg)}
 .tl-leg i.tl-ago{background:var(--mut2)} .tl-leg i.tl-mk{background:var(--gold);width:2px;height:10px}
-.shrow{border-top:1px solid var(--line)}
-.shrow summary{display:flex;justify-content:space-between;padding:8px 0;cursor:pointer;font-size:var(--fs2);list-style:none}
-.shrow summary::-webkit-details-marker{display:none}
 .shchips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
 .shchip{display:inline-flex;flex-direction:column;align-items:center;gap:0;background:var(--tint);border-radius:var(--r);padding:8px 12px;cursor:pointer}
 .shchip b{font-size:var(--fs4);font-weight:500;line-height:1.3}
@@ -1354,4 +1266,381 @@ html[data-kbh="seen"] .kbh{display:none}
 .tbar .tb i.swm.full{opacity:1}
 .tlegend .swk{height:2px;width:12px;border-radius:0;background:var(--ink);opacity:.75}
 .swline b{font-weight:600;color:var(--ink)}
+/* ===== v77: less on every page, and more of it answers a tap (docs/design.md, "The five rules"; js/shell.js) ===== */
+/* "?" beside a heading, its sheet, and the same words on the page the first time */
+.qm,.gearb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;padding:0;margin-left:8px;border:1px solid var(--line2);border-radius:50%;background:none;color:var(--mut);font:inherit;font-size:var(--fs1);font-weight:700;line-height:1;vertical-align:middle;cursor:pointer}
+.qm::after,.gearb::after{content:"";position:absolute;inset:-12px}
+.gearb{border:0;width:24px;height:24px}
+.gearb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.qm:hover,.gearb:hover{color:var(--ink);background:var(--tint)}}
+.helpb{font-size:var(--fs2);line-height:1.55}
+.helpb p{margin:0 0 12px}
+.helpb p:last-child{margin-bottom:0}
+.hnote{background:var(--tint);border-radius:var(--r);padding:12px 16px;margin:0 0 12px}
+.hnote .helpb{font-size:var(--fs1);color:var(--mut);margin-bottom:8px}
+/* a row is a row: a mark, its text, at most one control, a tap for its sheet */
+.rwl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.rw{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-top:1px solid var(--tint);color:var(--ink)}
+.rw:first-child{border-top:0}
+.card>.rw,.modal-card .rw{padding-left:0;padding-right:0}
+.rw[role=button]{cursor:pointer}
+@media(hover:hover){.rwl>.rw[role=button]:hover{background:var(--tint)}}
+.rw:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.rw-m{flex:none;display:flex;align-items:center;justify-content:center}
+.rw-b{flex:1;min-width:0;display:block}
+.rw-b>b{display:block;font-size:var(--fs2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-b>.d{display:block;margin-top:2px;font-size:var(--fs1);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-r{flex:none;font-size:var(--fs1);font-weight:600;color:var(--mut);white-space:nowrap}
+.rw-bar{display:block;height:3px;margin-top:8px;background:var(--tint);border-radius:var(--rs);overflow:hidden}
+.rw-bar i{display:block;height:100%;background:var(--brandInk);border-radius:var(--rs)}
+/* the views of a tab, as a row of buttons across it */
+.seg.wide{display:flex;flex-wrap:nowrap;width:100%;margin-bottom:12px}
+.seg.wide button{flex:1;min-width:0;padding:8px 4px;font-size:var(--fs2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a filter sheet: groups of choices; on the page, the chosen ones as chips a tap takes away */
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fchip{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;padding:4px 8px 4px 12px;background:var(--tint);color:var(--ink);font:inherit;font-size:var(--fs1);font-weight:600;cursor:pointer}
+.fchip i{font-style:normal;color:var(--mut)}
+.fgroup{margin-bottom:16px}
+.fopts{display:flex;flex-wrap:wrap;gap:8px}
+.fopts button{border:1px solid var(--line2);border-radius:99px;padding:8px 12px;background:none;color:var(--ink);font:inherit;font-size:var(--fs1);font-weight:600;cursor:pointer}
+.fopts button.on{background:var(--brand);border-color:var(--brand);color:var(--brandFg)}
+/* what can be done to a row, in its sheet: quiet buttons, one under the other */
+.sacts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.sacts .btn{width:100%}
+/* a card that follows the finger; the edge says which grade letting go would give */
+.swiping{transition:none!important}
+.swout{transition:transform .14s ease-in,opacity .14s ease-in!important;opacity:.2}
+[data-swing="r"]{box-shadow:inset 0 0 0 2px var(--acc)}
+[data-swing="l"]{box-shadow:inset 0 0 0 2px var(--red)}
+[data-swing="u"]{box-shadow:inset 0 0 0 2px var(--amber)}
+.swh{display:none;font-size:var(--fs1)}
+@media (hover:none) and (pointer:coarse){.swh{display:block}}
+html[data-swh="seen"] .swh{display:none}
+/* the quick entry: press and hold a word */
+#dcPeek{position:fixed;z-index:1500;display:none;width:min(280px,calc(100vw - 16px));padding:12px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r)}
+.pk-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pk-t b{font-family:var(--cjk);font-size:var(--fs4);font-weight:600}
+.pk-p{font-size:var(--fs2)}
+.pk-m{margin:4px 0 8px;font-size:var(--fs1);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-f{display:flex;align-items:center;gap:8px}
+.pk-c{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.pk-hot{outline:2px solid var(--brand);outline-offset:1px}
+.dcc,[data-peek]{-webkit-touch-callout:none}
+@media(pointer:coarse){.dcc,[data-peek]{-webkit-user-select:none;user-select:none}}
+/* a bar grows as it is drawn */
+.growx{animation:growX .18s ease-out;transform-origin:0 50%}
+.growy{animation:growY .18s ease-out;transform-origin:50% 100%}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes growY{from{transform:scaleY(0)}}
+/* motion is short, and off where the device or the learner asks for none */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+html[data-noanim] *,html[data-noanim] *::before,html[data-noanim] *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+/* ---- v77 · Today ---- */
+/* the ring, a figure of Progress and a bar of the week ahead are buttons: each opens what it counts */
+button.hero-ring{display:block;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:50%}
+button.stat{display:block;border-top:0;border-right:0;border-bottom:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.fc button.bar{border:0;padding:0;background:none;font-family:inherit;cursor:pointer}
+.hmgrid i{cursor:pointer}
+.howb{display:block;margin:16px auto 0;border:0;background:none;font:inherit;font-size:var(--fs1);font-weight:600;cursor:pointer}
+/* a day's record, in its sheet */
+.drow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--tint);font-size:var(--fs2)}
+.drow:first-of-type{border-top:0;padding-top:0}
+.drow b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.dlab{margin-top:16px}
+.dnote{margin-top:12px}
+.dws{display:flex;flex-wrap:wrap;gap:8px}
+.dw{display:inline-flex;align-items:baseline;gap:4px;padding:4px 8px;border-radius:var(--r);background:var(--tint);font-size:var(--fs3)}
+.dw i{font-style:normal;font-size:var(--fs1);font-weight:700;color:var(--acc)}
+.dw.g1 i{color:var(--red)}.dw.g2 i{color:var(--amber)}
+html[data-theme="dark"] .modal-card,html[data-theme="dark"] input[type=date]{color-scheme:dark}
+/* ---- v77 · Settings ---- */
+/* the list of groups, a group's page, what the search found */
+.setback{margin:0 4px 4px}
+.setback .link{border:0;background:none;padding:8px 0;font:inherit;font-size:var(--fs2);font-weight:600;cursor:pointer}
+.settail{text-align:center;margin-top:8px}
+.sethit{animation:setHit 1.6s ease-out}
+@keyframes setHit{0%,40%{background:var(--tint)}}
+.setbtns{flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.aboutb{line-height:1.6}
+.aboutb p{margin:0 0 8px}
+.aboutb p:last-child{margin-bottom:0}
+/* the term schedule: one lesson a row, its dates in its sheet */
+.tslab{margin-top:16px}
+.tsl .rw{padding-left:0;padding-right:0}
+.tsl .rw.past{opacity:.62}
+.tsoff{margin-top:8px}
+.tsacts{gap:8px;margin-top:12px}
+.tsname{margin:-4px 0 12px}
+#tmLsCard .frow input[type=number]{width:84px}
+
+
+/* ---- v77 · Brain ---- */
+/* a block's heading with one quiet control at its right; a line under a sheet's title; one at its foot */
+.br-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.br-h .lab{margin:0}
+.br-sub{margin:0 0 12px}
+.br-foot{margin-top:12px}
+/* the four views: each button as wide as its word needs, so that none is cut short on a phone */
+.seg.wide.br-views button{flex:1 1 auto;padding-left:8px;padding-right:8px}
+/* a bar whose parts answer a tap (brBar, js/brain.js): .lvbar's colours, each part a button with room for a finger */
+.brseg{display:flex;gap:2px;height:16px;margin:4px 0;border-radius:var(--rs);background:var(--tint)}
+.brseg button{position:relative;display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:4px;height:100%;padding:0;border:0;font:inherit;font-size:var(--fs1);font-weight:700;color:var(--panel);white-space:nowrap;cursor:pointer}
+.brseg button::after{content:"";position:absolute;inset:-12px 0}
+.brseg button:first-child{border-top-left-radius:var(--rs);border-bottom-left-radius:var(--rs)}
+.brseg button:last-child{border-top-right-radius:var(--rs);border-bottom-right-radius:var(--rs)}
+.brseg .kw{background:var(--s4bg)} .brseg .kr{background:var(--s3bg)} .brseg .km{background:var(--s1bg)} .brseg .ka{background:var(--line2)} .brseg .kg{background:var(--s0bg)}
+.brseg .b1{background:var(--blue)} .brseg .b2{background:var(--plum)} .brseg .b3{background:var(--gold)} .brseg .b0{background:var(--mut2)}
+.brseg.lvlev{height:20px}
+.brbar .brseg{margin-bottom:0}
+.brseg button:focus-visible,.stagebar button:focus-visible,.br-ring:focus-visible,.brbar:focus-visible,.lvlv:focus-visible,.lvles:focus-visible,.lvcore:focus-visible,.br-pace:focus-visible,.br-count:focus-visible,.tl-day:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Progress: the pace line, the count of characters, the rings */
+.br-pace,.br-count,.tl-day{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:var(--fs1);text-align:left;cursor:pointer}
+.br-pace{margin-top:8px;padding-top:12px;border-top:1px solid var(--tint)}
+.br-pace>span:first-child{font-weight:600}
+.br-pace b{color:var(--ink);font-size:var(--fs2);font-variant-numeric:tabular-nums}
+.br-pace .rw-r,.br-count .rw-r,.tl-day .rw-r{margin-left:auto}
+.br-count{margin-bottom:8px}
+.br-count b{color:var(--ink);font-size:var(--fs4);font-variant-numeric:tabular-nums}
+.br-rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.br-ring{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0;border:0;border-radius:var(--r);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.br-ring.cur{background:var(--accT)}
+.br-ring.none .ring .bg{stroke:var(--tint)}
+.br-ring-n{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:var(--fs1);font-weight:800;font-variant-numeric:tabular-nums}
+.br-ring-p{margin-top:4px;font-size:var(--fs1);color:var(--mut);font-variant-numeric:tabular-nums}
+@media(hover:hover){.br-ring:hover{background:var(--tint)}}
+/* the words behind a bar, a ring or a count (brList): the parts as choices, then a row a word */
+.br-parts{margin-bottom:8px}
+.br-parts button:disabled{opacity:.45;cursor:default}
+.br-more{margin-top:8px}
+.br-sheet .rw{min-height:48px}
+.br-w .rw-b>b{font-weight:500}
+.br-w .rw-b>b .zh{font-size:var(--fs3)}
+.br-w .rw-b>b i{margin-left:8px;font-style:normal;font-weight:400;font-size:var(--fs1);color:var(--mut)}
+.br-w .rw-b>b i:first-child{margin-left:0;font-size:var(--fs2);color:var(--ink)}
+.br-tile{width:36px;height:36px;font-size:var(--fs3);border-radius:var(--rs)}
+.br-days{margin-bottom:16px}
+/* the wall, the word types and the shelf, each in a sheet */
+.br-hero{font-size:var(--fs1);color:var(--mut)}
+.br-hero b{font-size:var(--fs4);color:var(--ink);font-variant-numeric:tabular-nums}
+.stagebar button{display:flex;align-items:center;justify-content:center;min-width:4px;padding:0;border:0;font:inherit;font-size:var(--fs1);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.br-wall .stagebar{margin-top:8px}
+.br-wall .legend{margin-bottom:12px}
+.legend button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.legend button:disabled{cursor:default}
+.br-wall .fchips{margin:0 0 8px}
+.legend .sw.due{width:6px;height:6px;border:0;border-radius:50%;background:var(--red);vertical-align:1px}
+@media(min-width:1000px){.modal-card.br-wall{width:600px;max-width:600px}}
+button.ctile{width:100%;font:inherit;color:inherit;text-align:left}
+.ctile .ct-b{display:block}
+button.shchip{border:0;font:inherit;color:inherit}
+/* Time-lapse: the date opens the day; so do the grid and the chart */
+.tl .tl-head{margin-top:0}
+.tl-day{flex:1;min-width:0;min-height:40px}
+.tl-day b{color:var(--ink)}
+.tl-grid,.tl-tap{cursor:pointer}
+/* TOCFL: rows that open their words */
+.lvtt{align-items:flex-start;margin-bottom:4px}
+.lvtt b{font-size:var(--fs2)}
+.lvwhen{font-size:var(--fs2);margin-bottom:4px}
+.lvcore,.lvles{cursor:pointer}
+.lvcore .br-h{margin-bottom:4px}
+.lvles .lvl{width:56px}
+/* Families: the rows of the grid a little closer, so that 24 families and the shelf fit a phone in two screens */
+.phgrid{row-gap:4px}
+.lvles .brseg{flex:1;min-width:0;margin:0}
+.lvles>.small{flex:none;min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+
+
+/* ---- v77 · Library and Catch-up ---- */
+/* the Library's chrome: under the two views, the view's one control (the book, or Filter and its chips) */
+#libChrome .search{margin-bottom:12px}
+.lib-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:36px;margin-bottom:12px}
+.lib-bar .seg button{padding:8px 12px}
+.lib-bar .fchips{margin:0}
+.lib-q{margin-left:auto}
+.lib-cnt{margin:0 0 8px 4px}
+.lib-more{width:100%;margin-bottom:12px}
+.lib-none{font-size:var(--fs1);color:var(--mut);text-align:center}
+.lib-wait{text-align:center;padding:4px 0 12px}
+.lib-src{margin-top:8px}
+#libDict .wl{border-top:1px solid var(--line2);margin-top:8px}
+/* a lesson's ring with its share inside */
+.lib-ring{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px}
+.lib-ring.sm{width:36px;height:36px}
+.lib-ring .ring{position:absolute;inset:0}
+.lib-ring>span{font-size:var(--fs1);font-weight:700;font-variant-numeric:tabular-nums}
+.lib-ring>span i{font-style:normal;font-weight:600;color:var(--mut)}
+.rw.cur .rw-b>b{color:var(--brandInk)}
+/* a word's row: the word, its reading over its meaning, where it stands, the speaker */
+.lib-w .rw-m{justify-content:flex-start;min-width:72px;max-width:44%}
+.lib-w .rw-m .zh{font-size:var(--fs4);line-height:1.3;overflow-wrap:anywhere}
+.lib-w .rw-b>b{display:flex;align-items:center;gap:8px;font-weight:500}
+.lib-p{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lib-w .tag,.lib-w .rdots{flex:none}
+.lib-ln{margin-right:8px;font-weight:600}
+/* a lesson's sheet: its words scroll inside it, and what can be done stays in reach under them */
+.lib-ls{display:flex;flex-direction:column}
+.lib-ls>*{flex:none}
+.lib-lt{margin:-4px 0 8px;font-size:var(--fs2);font-weight:600}
+.lib-dates{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:8px;font-size:var(--fs1);color:var(--mut)}
+.lib-dates span{white-space:nowrap}
+.lib-dates b{font-weight:600;color:var(--ink)}
+.lib-dates .gearb{margin-left:0}
+.lib-sum{margin-bottom:8px;font-size:var(--fs1);color:var(--mut)}
+.lib-ls .lib-wsl{flex:1 1 auto;min-height:144px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lib-g{display:flex;align-items:center;gap:8px;padding:12px 0 4px;background:var(--panel);font-size:var(--fs1);font-weight:600;color:var(--mut)}
+.lib-ls .lib-g{position:sticky;top:0;z-index:1}
+.lib-g b{font-weight:600;color:var(--ink)}
+.lib-g i{box-sizing:border-box;width:8px;height:8px;border:1px solid var(--line2);border-radius:var(--rs);background:var(--tint)}
+.lib-g i.far{border-color:var(--acc);background:var(--acc)}
+.lib-g i.early{border-color:var(--acc);background:var(--acc);opacity:.42}
+.lib-g i.miss{border-color:var(--red);background:var(--red)}
+.lib-g i.mid{border-color:var(--amber);background:var(--amber)}
+.lib-g i.know{border-color:var(--blue);background:var(--blue)}
+.lib-g i.mast{border-color:var(--gold);background:var(--gold)}
+.lib-pair{display:flex;gap:8px}
+.lib-pair .btn{flex:1;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
+.lib-aq{margin-top:16px;font-size:var(--fs2);font-weight:600}
+.lib-ask .sacts{margin-top:12px}
+.sacts a.btn{text-decoration:none}
+.sacts .btn.warn{color:var(--red)}
+.sacts .btn.on{color:var(--brandInk)}
+/* a word's sheet */
+.lib-wh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.lib-wz{min-width:0;font-size:40px;line-height:1.2;overflow-wrap:anywhere}
+.lib-wi{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lib-wm{margin-bottom:8px;font-size:var(--fs2)}
+.lib-wn{display:flex;align-items:center;gap:8px;font-size:var(--fs1);color:var(--mut)}
+/* the filter sheet: its groups scroll, its button stays in reach */
+.lib-fs{display:flex;flex-direction:column}
+.lib-fs>*{flex:none}
+.lib-fs .lib-fg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-bottom:12px}
+.lib-clr{margin-top:12px;text-align:center;font-size:var(--fs1)}
+/* Catch-up: the top block, the three rows, a row a lesson */
+.card.catch-hero{padding:20px 24px}
+.catch-hero .lab{display:flex;align-items:center;margin-bottom:4px}
+.catch-hero .small{margin-top:4px}
+.catch-hero .btn{margin-top:12px}
+.catch-hero [role=button]{cursor:pointer}
+.catch-hero [role=button]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.catch-lab{display:flex;align-items:center;margin:16px 0 8px 4px}
+.rw.catch-l{min-height:48px;padding-top:4px;padding-bottom:4px;line-height:1.3}
+.rw.catch-l.done{opacity:.55}
+.catch-hd{gap:8px;flex-wrap:nowrap;min-width:0}
+@media(max-width:560px){
+  .card.catch-hero{flex-direction:row;align-items:center;gap:16px;padding:16px}
+  .catch-hero .hero-ring,.catch-hero .hero-ring svg{width:76px;height:76px}
+  .catch-hero .hero-n b{font-size:var(--fs4)}
+}
+
+
+/* ---- v77 · Grammar and Drill ---- */
+/* Grammar: the lesson on one line with its one filled button; a row for each pattern, opened in place; the families */
+.gr-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:8px}
+.gr-head>.rw{flex:1 1 240px;min-width:0}
+.gr-head>.btn.big{flex:1 1 100%}
+@media(min-width:700px){.gr-head{padding-bottom:8px}.gr-head>.btn.big{flex:0 0 auto;width:auto;padding:12px 24px}}
+.gr-more{flex:none;min-width:44px;min-height:36px;font-size:var(--fs3);line-height:1}
+.gr-lab{display:flex;align-items:center;margin:16px 0 8px}
+.gr-famh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gr-none{margin:12px 0}
+.gr-row .rw-b>b{font-size:var(--fs3)}
+.gr-row.gr-fam .rw-b>b{font-size:var(--fs2)}
+.gr-row .rw-r{transition:transform .16s}
+.gr-row.open .rw-r{transform:rotate(90deg)}
+.gr-row.open,.gr-open{border-left:3px solid var(--brandInk);padding-left:13px}
+.gr-dot{display:block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line2)}
+.gr-dot.pk{border-style:dashed;border-color:var(--mut)}
+.gr-open{padding-top:4px;padding-right:16px;padding-bottom:16px}
+.gr-t{font-size:var(--fs2);font-weight:600;margin-bottom:4px}
+.gr-e{font-size:var(--fs2);line-height:1.5}
+.gr-st{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gr-st .grasp,.gr-st .gdots{margin-left:0}
+.gr-open .patline{margin:0 0 8px;max-width:none}
+.gr-open .gsent .py2{width:100%}
+@media(max-width:700px){
+  .gr-open .gsent{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:8px 0}
+  .gr-open .gsent .z,.gr-open .gsent .e,.gr-open .gsent .py2{grid-column:1}
+  .gr-open .gsent .spk{grid-column:2;grid-row:1 / span 2}
+}
+.gr-morel{display:inline-block;margin-top:8px;padding:8px 0;border:0;background:none;font:inherit;font-size:var(--fs1);font-weight:600}
+.gr-acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gr-open>.gr-acts:first-child{margin:4px 0 8px}
+.gr-open .rw{padding-left:0;padding-right:0;min-height:48px}
+.gr-open .rw:first-child{border-top:1px solid var(--tint)}
+.gr-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.gr-strip i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid var(--line2)}
+.gr-shaky{color:var(--red)}
+.sn-pat .dc-lab{margin-top:12px}
+.sn-pat>.btn{margin-top:8px}
+/* Grammar's sheets: the lesson chooser, the lesson's "…" */
+.gr-sub{margin-bottom:4px}
+.gr-sec{display:flex;align-items:center;margin:20px 0 8px}
+.gr-ask{font-size:var(--fs2);font-weight:600}
+.gr-nl{margin-top:20px}
+.wp-here .rw-b>.d{white-space:normal;line-height:1.45}
+/* Drill: the scope on one line, its choices in a sheet */
+.dr-sub{margin-bottom:4px}
+.dr-pick{padding-bottom:12px}
+.dr-pick .lpick{display:flex;flex-wrap:nowrap;gap:8px}
+.dr-pick select.vsel{flex:1;min-width:0;max-width:none;padding:12px 8px;font-size:var(--fs2)}
+.dr-exam{margin-top:12px}
+
+
+/* ---- v77 · My words ---- */
+/* the title row: the name (and, in a list, the way back over it) on the left, "+ Add" on the right */
+.my-head{flex-wrap:nowrap}
+.my-head h1{display:flex;align-items:center}
+.my-head .btn{flex:none}
+/* what is ready: the count answers a tap, the one filled button under it */
+.my-ready{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.my-ready .lab{display:flex;align-items:center;margin-bottom:4px}
+.my-n{position:relative;border:0;background:none;padding:0;color:var(--ink);font:inherit;font-size:var(--fs4);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;cursor:pointer;min-width:32px;text-align:right}
+.my-n::after{content:"";position:absolute;inset:-12px}
+.my-line{margin:4px 0 8px}
+.my-now .my-line{margin-bottom:12px}
+.my-none{padding:8px 16px}
+.my-empty-t{font-weight:600;font-size:var(--fs3)}
+.my-empty .my-line{max-width:380px;margin:4px auto 16px}
+/* a word's row: the word and its pinyin, its meaning under them; the speaker is its one control */
+.rw.mw .rw-b>b{display:flex;align-items:baseline;gap:8px;font-weight:500}
+.rw.mw .zh{flex:0 1 auto;min-width:0;font-size:var(--fs4);line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.rw.mw .py{flex:0 9999 auto;min-width:0;font-size:var(--fs2);overflow:hidden;text-overflow:ellipsis}
+.rw.my-more .rw-b>b{color:var(--brandInk)}
+/* the search box and Filter, on one line */
+.my-tools{display:flex;align-items:stretch;gap:8px;margin-bottom:8px}
+.my-tools .search{flex:1;min-width:0;margin-bottom:0}
+.my-tools .btn{flex:none;min-height:44px;padding:4px 16px}
+.myfilter .fopts .n{font-weight:500;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+/* a list's meter: a stacked bar whose parts answer a tap, its counts (each a tap too), one line */
+.my-meter{padding-top:16px;padding-bottom:16px}
+.my-bar{height:16px;overflow:visible;margin:0 0 8px}
+.my-bar i{position:relative;cursor:pointer}
+.my-bar i::after{content:"";position:absolute;inset:-12px 0}
+.my-bar i:first-child{border-top-left-radius:var(--rs);border-bottom-left-radius:var(--rs)}
+.my-bar i:last-child{border-top-right-radius:var(--rs);border-bottom-right-radius:var(--rs)}
+.my-bar i.on{outline:2px solid var(--ink);outline-offset:1px}
+.my-bar i:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.my-counts{margin-bottom:4px}
+.mw-c{font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.mw-c.on{color:var(--brandInk)}
+/* From class and the Core 1000: a lesson or a group is a row that opens; a class day is a line over its groups */
+.rw .chev{display:inline-block;width:20px;text-align:center;font-size:var(--fs3);line-height:1;color:var(--mut)}
+.cw-day{padding:12px 16px 4px;border-top:1px solid var(--tint);font-size:var(--fs1);font-weight:700;color:var(--mut)}
+.rw.cw-grp{min-height:48px}
+/* a word's sheet: the word large, its pinyin and the speaker, its meaning, where it stands, then what can be done */
+.mwsheet .sheet-h{align-items:flex-start;margin-bottom:4px}
+.mw-zh{font-size:32px;line-height:1.25;overflow-wrap:anywhere}
+.mw-py{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.mw-py .pyline{font-size:var(--fs3);font-weight:500}
+.mw-mn{font-size:var(--fs2);line-height:1.45;margin-bottom:12px}
+.mw-st{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.mw-from{margin-top:8px;line-height:2}
+.mw-back{margin-bottom:8px}
+.mysheet .dc-lab{margin:16px 0 4px}
+.mysheet .dc-sec .dc-lab{margin-top:0}
+.mwlist .btn.big{margin:4px 0 8px}
+.my-del{color:var(--red)}
+
+
 html{--zika-css-whole:1}

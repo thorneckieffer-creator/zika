@@ -1,5 +1,5 @@
-/* Grammar: the Grammar tab and its quiz, grammar points as cards in the review queue, families of patterns and
-   the grasp map. */
+/* Grammar: the Grammar tab (a lesson's patterns as rows that open in place, the lesson's sheet, the families) and its
+   quiz, grammar points as cards in the review queue, and 句型 Which pattern?. */
 
 /* ============ GRAMMAR DRILLS ============ */
 let gramLesson=1, gq=null, gramOpen={};
@@ -151,62 +151,147 @@ function gramPaint(){
     <div class="small muted" style="text-align:center;margin-top:8px">${esc(p.e)}</div>`:''}`;
     return;
   }
-  /* ---- browse mode ---- */
-  const pts=GRAMMAR[gramLesson]||[];
-  const gBook=bookOf(gramLesson);
-  el.innerHTML=`
-  <div class="segbar"><span class="cap">Book</span>
-    ${bookButtons(gBook,b=>'gramLesson='+b.first+';gramOpen={};renderGram()')}
-  </div>
-  <div class="filters" style="margin-bottom:12px">${lessonsOf(gBook).map(ln=>`<button class="${gramLesson===ln?'on':''}" onclick="gramLesson=${ln};gramOpen={};renderGram()">${lnInBook(ln)}</button>`).join('')}</div>
-  <div class="card" style="padding:16px 20px">
-    <div class="row spread">
-      <div><b>${lnLabel(gramLesson)} · ${LESSON_TITLES[gramLesson]}</b>${bookOf(gramLesson)===3?' '+notionLink(gramLesson):''}<div class="small muted">${pts.length} grammar points · drills mix all five exercise types</div></div>
-      <button class="btn" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill this lesson</button>
-    </div>
-  </div>
-  ${pts.map((p,i)=>{
-    const open=!!gramOpen[i];
-    return `<div class="gpt">
-      <div class="gh" onclick="gramOpen[${i}]=!gramOpen[${i}];renderGram()">
-        <span class="car" style="color:var(--mut2);font-size:var(--fs1)">${open?'▼':'▶'}</span>
-        <div><div class="gt">${esc(p.t)}${p.src?` <span class="tag mtc">MTC</span>`:''}</div>${open?'':`<div class="ge">${esc(p.e)}</div>`}</div>
-        ${gDots(p.id)}
-        <button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();startGramQuiz([GRAMMAR[gramLesson][${i}]])">Drill</button>
-      </div>
-      ${open?`<div class="gex"><div class="ge" style="margin-bottom:8px">${esc(p.e)}</div>
-        ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}${bookOf(gramLesson)===3?`<div class="gnl">${notionA(notionGram(p.id,gramLesson),'Notion ↗ this point')}</div>`:''}${snPatCard(p)}
-        ${p.s.map(s=>`<div class="gsent"><span class="z zh">${esc(s.zh)}</span>${aud(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py?`<div class="py2" style="width:100%">${tonePinyin(esc(s.py))}</div>`:''}</div>`).join('')}
-        ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
-        ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
-      </div>`:''}
-    </div>`;
-  }).join('')}
-  ${gramPairsCard(gramLesson)}`;
-}
-/* After a lesson's points: the "Which pattern?" pairs that lesson touches (a pair whose choice it makes real, or one of
-   whose patterns it teaches), each a round of its own. */
-function gramPairs(ln){return PAIRS.filter(p=>p.from===ln||p.to===ln||Object.values(p.pts||{}).some(id=>GP[id]&&GP[id].l===ln));}
-function gramPairsCard(ln){
-  const ps=gramPairs(ln);
-  if(!ps.length)return `<div class="small muted" style="margin:12px 2px">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
-  return `<div class="card wp-here"><div class="row spread"><div class="lab" style="margin:0">句型 Which pattern? · the pairs this lesson touches</div>${ps.length>1?`<button class="btn sm ghost" onclick="WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">All ${ps.length}</button>`:''}</div>
-    ${ps.map(p=>`<div class="orow"><div><b class="zh">${esc(p.zh)}</b><div class="small muted">${esc(p.test)}</div></div><button class="btn sm ghost" onclick="wpFrom('${p.k}')">Practise</button></div>`).join('')}</div>`;
+  /* ---- no quiz: a lesson's patterns, or every pattern by family ---- */
+  if(gramView==='fam')gramFamView(el); else gramLessonView(el);
 }
 function renderGram(){
   if(window.AUDS&&AUDS.length>1500)window.AUDS=[];
   gramPaint();
   partyIfDone('#vGram');
-  if(gq)return;
-  try{
-  const el=document.getElementById('vGram'); const head=el.querySelector('.card');
-  const n=gramTrackedCount(gramLesson), tot=gramClozableCount(gramLesson);
-  const hrow=head&&head.querySelector('.row'); if(hrow){hrow.insertAdjacentHTML('beforeend',`<div class="row" style="gap:4px;flex-basis:100%;margin-top:8px"><span class="small muted">${n}/${tot} patterns in the review queue as cloze cards</span>${n<tot?`<button class="btn sm ghost" onclick="trackGram(${gramLesson});badge();renderGram()">+ Add ${tot-n} cloze card${tot-n>1?'s':''}</button>`:''}${n?`<button class="btn sm ghost" onclick="if(confirm('Remove this lesson\\'s grammar cards and their progress?')){untrackGram(${gramLesson});badge();renderGram();}">Remove</button>`:''}</div>`);}
-  el.querySelectorAll('.gpt').forEach((g,i)=>{const p=(GRAMMAR[gramLesson]||[])[i];if(!p)return;const lv=gramGrasp(p.id);const c=S.cards[gramCid(p.id)];const dots=g.querySelector('.gdots');if(dots)dots.insertAdjacentHTML('beforebegin',`<span class="grasp s${lv}" title="${GRASP_T[lv]}${c?(c.susp?' · parked':''):' · no cloze card'}">${c?(c.susp?'parked':GRASP_T[lv]):'no card'}</span>`);
-    if(c&&c.susp){const b=g.querySelector('.gh .btn');if(b)b.insertAdjacentHTML('beforebegin',`<button class="btn sm ghost" style="flex:none" onclick="event.stopPropagation();delete S.cards['${gramCid(p.id)}'].susp;save();badge();renderGram()">Un-park</button>`);}});
-  el.insertAdjacentHTML('beforeend',graspMap());   /* the map of every lesson's grasp comes after this lesson's points and pairs */
-  }catch(e){}
 }
+
+/* ---------- the tab while no quiz runs (v77) ----------
+   Two views under a row of two buttons. Lessons: the lesson (a tap chooses another, "…" holds what else can be done
+   to it), the one filled button, and a row for each pattern that opens in place to its pattern card, one at a time.
+   Families: every pattern up to the learner's lesson, family by family. Which view shows, which row is open and
+   whether a card shows all its sentences is the page's own memory: none of it is in the deck. */
+let gramView='lesson', gramMore=false, gramFam='';
+function gramViews(){return `<div class="seg wide"><button class="${gramView==='lesson'?'on':''}" onclick="gramSetView('lesson')">Lessons</button><button class="${gramView==='fam'?'on':''}" onclick="gramSetView('fam')">Families</button></div>`;}
+function gramSetView(v){gramView=v;renderGram();}
+/* What a row says: the pattern's Chinese, and a few words of English. Both are cut from the point's own title
+   ("幸虧… · fortunately, luckily", "會 — learned ability"); a title that is all English ("Measure words 樓 and 棟")
+   stands as the English under the words the point drills, and one that is all Chinese takes the start of its
+   explanation. Nothing is written here that the point does not already say. */
+function gramRowText(p){
+  const m=/^(.+?)\s+[·—]\s+(.+)$/.exec(p.t), han=/[㐀-鿿]/;
+  let zh, en;
+  if(m&&han.test(m[1])){zh=m[1];en=m[2];}
+  else if(/[A-Za-z]{2,}/.test(p.t.replace(/\b(vs|and|or)\b/g,''))&&p.tgt&&p.tgt.length){zh=p.tgt.join(' · ');en=p.t;}
+  else{zh=p.t;en=p.e||'';}
+  const w=en.split(/\s+/).filter(Boolean), cut=w.length>6;
+  return {zh,en:cut?w.slice(0,5).join(' ').replace(/[\s,;:·—+(（]+$/,'')+' …':en,whole:!cut&&!!m&&han.test(m[1])};
+}
+/* the mark of a pattern's state: its grasp as a dot, on the scale the review heat uses; dashed while its card is parked */
+function gramDot(id){
+  const lv=gramGrasp(id), c=S.cards[gramCid(id)], tip=GRASP_T[lv]+(c?(c.susp?' · parked':''):' · no cloze card');
+  return `<i class="gr-dot s${lv}${c&&c.susp?' pk':''}" role="img" title="${tip}" aria-label="${tip}"></i>`;
+}
+/* a row that opens in place says so to a screen reader, and can be found again after the list is painted */
+function gramRw(o,key,open){return shRow(o).replace('role="button"',`role="button" aria-expanded="${!!open}" data-k="${key}"`);}
+/* open or close a row and paint: the row stays where the finger (or the focus) is, whatever closed above it */
+function gramKeep(key,change){
+  const find=()=>document.querySelector('#vGram .rw[data-k="'+key+'"]'), was=find(), y=was?was.getBoundingClientRect().top:0;
+  change(); renderGram();
+  const now=find(); if(!now)return;
+  if(was)window.scrollBy(0,now.getBoundingClientRect().top-y);
+  try{now.focus({preventScroll:true});}catch(e){}
+}
+function gramToggle(i){gramKeep('p'+i,()=>{gramOpen=gramOpen[i]?{}:{[i]:true};gramMore=false;});}
+function gramFamToggle(k){gramKeep('f'+k,()=>{gramFam=gramFam===k?'':k;});}
+function gramShowMore(i){gramKeep('p'+i,()=>{gramMore=true;});}
+function gramGo(ln){gramLesson=ln;gramOpen={};gramMore=false;gramView='lesson';shClose();renderGram();}
+/* from a family: the pattern, opened in its own lesson */
+function gramJump(ln,i){
+  gramLesson=ln;gramOpen={[i]:true};gramMore=false;gramView='lesson';renderGram();
+  const r=document.querySelector('#vGram .rw[data-k="p'+i+'"]'); if(r)try{r.scrollIntoView({block:'center'});r.focus({preventScroll:true});}catch(e){}
+}
+function gramUnpark(id){const c=S.cards[gramCid(id)];if(c)delete c.susp;save();badge();renderGram();}
+
+function gramLessonView(el){
+  const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]);
+  const a=shAbout('gramLesson','Grammar, lesson by lesson',
+    `<p>One row for each pattern of the lesson: its Chinese, a few words of English, and a dot that darkens as you hold it better (not started, shaky, getting there, solid, mastered). The dot comes from the pattern’s cloze card and from your answers in the drills and in Which pattern?.</p>
+     <p>Tap a row to open it where it is: the explanation, the pattern, the trap, model sentences, what the teacher corrected in class, Build 5, Notion, and a drill of that one pattern. One row is open at a time. Press and hold a Chinese word for its meaning.</p>
+     <p>“Drill this lesson” mixes five kinds of exercise (fill in the blank, multiple choice, build, finish, create your own); every answer counts toward the pattern’s three dots. The “…” beside the lesson holds the rest: cloze cards for the review queue, its Which pattern? pairs, its Notion page.</p>`);
+  el.innerHTML=gramViews()+`
+  <div class="card gr-head">
+    ${shRow({on:'gramPickSheet()',t:'Book '+bookOf(ln)+' · Lesson '+lnInBook(ln),d:pts.length+' pattern'+(pts.length===1?'':'s')+' · '+esc(LESSON_TITLES[ln]||''),
+      ctl:`<button class="btn sm ghost gr-more" type="button" onclick="event.stopPropagation();gramLessonSheet()" title="more for this lesson" aria-label="more for this lesson">…</button>`})}
+    ${pts.length?`<button class="btn big" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill this lesson</button>`:''}
+  </div>
+  <div class="lab gr-lab">Patterns${a.q}</div>${a.note}
+  ${pts.length?`<div class="rwl gr-list" data-peek>${pts.map((p,i)=>gramRow(p,i,i===open)).join('')}</div>`
+    :`<div class="small muted gr-none">No grammar points are written for Book ${bookOf(ln)} · Lesson ${lnInBook(ln)} yet. Tap the lesson above to choose another.</div>`}`;
+}
+function gramRow(p,i,open){
+  const x=gramRowText(p), c=S.cards[gramCid(p.id)];
+  return gramRw({on:`gramToggle(${i})`,cls:'gr-row'+(open?' open':''),mark:gramDot(p.id),t:`<span class="zh" lang="zh-Hant">${esc(x.zh)}</span>`,d:(c&&c.susp?'parked · ':'')+esc(x.en)},'p'+i,open)
+    +(open?gramCard(p,i,x):'');
+}
+/* The pattern card, under its row: everything the point has. Three sentences show (a Book 3 point's three models
+   where it has them, else its first three examples); the rest come with "more". */
+function gramCard(p,i,x){
+  const ln=GP[p.id]?GP[p.id].l:gramLesson, lv=gramGrasp(p.id), c=S.cards[gramCid(p.id)], g=gStat(p.id);
+  const pat=snPatCard(p), first=/class="gsent"/.test(pat)?0:3, rest=p.s.length-first;
+  const sent=s=>`<div class="gsent"><span class="z zh" lang="zh-Hant">${esc(s.zh)}</span>${spkBtnText(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}</div>`;
+  return `<div class="gr-open">
+    ${x.whole?'':`<div class="gr-t">${esc(p.t)}</div>`}
+    <div class="gr-e">${esc(p.e)}</div>
+    <div class="gr-st"><span class="grasp s${lv}">${GRASP_T[lv]}</span><span class="small muted">${c?(c.susp?'cloze card parked':'cloze card in the queue'):'no cloze card'}${g.n?` · drills ${g.ok} of ${g.n} right`:''}</span>${gDots(p.id)}${p.src?'<span class="tag mtc">MTC</span>':''}
+      ${c&&c.susp?`<button class="btn sm ghost" onclick="gramUnpark('${p.id}')">Un-park</button>`:''}</div>
+    ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}
+    ${pat}
+    ${p.s.slice(0,gramMore?p.s.length:first).map(sent).join('')}
+    ${rest>0&&!gramMore?`<button class="link gr-morel" type="button" onclick="gramShowMore(${i})">${first?rest+' more':rest+' more example'+(rest>1?'s':'')} ›</button>`:''}
+    ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
+    ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
+    <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),'Notion ↗ this point')}</span>`:''}</div>
+  </div>`;
+}
+
+/* ---- the lesson chooser: one line on the page, the books and their lessons in a sheet ---- */
+/* a sheet of this page: painted again while it is up without sliding in again (the card's own class says whose it is) */
+function gramSheet(cls,html){
+  const m=shHost(), c=m.style.display==='flex'?m.querySelector('.modal-card.'+cls):null;
+  if(c)c.innerHTML=html; else{m.innerHTML=`<div class="modal-card ${cls}">${html}</div>`;m.style.display='flex';}
+}
+function gramPickSheet(bk){
+  bk=bk||bookOf(gramLesson);
+  const rows=lessonsOf(bk).map(l=>{
+    const pts=GRAMMAR[l]||[], lv=pts.map(p=>gramGrasp(p.id)), solid=lv.filter(v=>v>=3).length, shaky=lv.filter(v=>v===1).length;
+    return shRow({on:`gramGo(${l})`,t:'Lesson '+lnInBook(l)+' · '+esc(LESSON_TITLES[l]||''),
+      d:pts.length?pts.length+' pattern'+(pts.length===1?'':'s')+' · '+solid+' solid'+(shaky?' · '+shaky+' shaky':''):'no grammar points yet',r:l===gramLesson?'✓':undefined});
+  }).join('');
+  gramSheet('gr-pick',`<div class="sheet-h"><b>Choose a lesson</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="seg wide">${BOOKS.map(b=>`<button class="${b.n===bk?'on':''}" onclick="gramPickSheet(${b.n})">${b.zh} Book ${b.n}</button>`).join('')}</div>
+    ${rows}`);
+}
+
+/* ---- the lesson's "…": cloze cards for the review queue, its "Which pattern?" pairs, its page in Notion ---- */
+/* the pairs a lesson touches: one whose choice it makes real, or one of whose patterns it teaches */
+function gramPairs(ln){return PAIRS.filter(p=>p.from===ln||p.to===ln||Object.values(p.pts||{}).some(id=>GP[id]&&GP[id].l===ln));}
+function gramLessonSheet(ask){
+  const ln=gramLesson, pts=GRAMMAR[ln]||[], n=gramTrackedCount(ln), tot=gramClozableCount(ln), ps=gramPairs(ln), s=k=>k===1?'':'s';
+  const cards=ask==='rm'&&n
+    ?`<div class="gr-ask">Remove this lesson’s ${n} grammar card${s(n)} and ${n===1?'its':'their'} progress?</div>
+      <div class="sacts"><button class="btn ghost" onclick="gramUntrack()">Remove ${n===1?'it':'them'}</button><button class="btn ghost" onclick="gramLessonSheet()">Keep ${n===1?'it':'them'}</button></div>`
+    :`<div class="small muted">${n} of ${tot} pattern${s(tot)} in the review queue as cloze cards</div>
+      ${n<tot||n?`<div class="sacts">${n<tot?`<button class="btn ghost" onclick="gramTrack()">Add ${tot-n} cloze card${s(tot-n)}</button>`:''}${n?`<button class="btn ghost" onclick="gramLessonSheet('rm')">Remove ${n===1?'the cloze card':'the '+n+' cloze cards'}</button>`:''}</div>`:''}`;
+  const pairs=ps.length
+    ?`<div class="wp-here">${ps.map(p=>shRow({on:`shClose();wpFrom('${p.k}')`,cls:'wrap',t:`<span class="zh" lang="zh-Hant">${esc(p.zh)}</span>`,d:esc(p.test)})).join('')}
+      ${ps.length>1?`<div class="sacts"><button class="btn ghost" onclick="shClose();WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">Practise all ${ps.length}</button></div>`:''}</div>`
+    :`<div class="small muted">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
+  const nl=bookOf(ln)===3?notionLink(ln,'Notion ↗ this lesson’s page'):'';
+  gramSheet('gr-less',`<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="small muted gr-sub">${esc(LESSON_TITLES[ln]||'')} · ${pts.length} pattern${s(pts.length)}</div>
+    <div class="lab gr-sec">Cloze cards<button class="gearb" type="button" onclick="shClose();setOpen('gramSetCard')" title="settings for grammar cards" aria-label="settings for grammar cards">${SVG(ICON.set)}</button></div>
+    ${cards}
+    <div class="lab gr-sec">句型 Which pattern? · the pairs this lesson touches</div>
+    <div data-peek>${pairs}</div>
+    ${nl?`<div class="gr-nl">${nl}</div>`:''}`);
+}
+function gramTrack(){trackGram(gramLesson);badge();renderGram();gramLessonSheet();}
+function gramUntrack(){untrackGram(gramLesson);badge();renderGram();gramLessonSheet();}
 
 /* ---- grammar families, in the order the Grammar Index tells the story ---- */
 const GFAM=[
@@ -270,9 +355,9 @@ function renderGramCard(){
       <span>${undoStack.length?`<span class="link" onclick="doUndo()">← back</span> · `:''}${isNew?'<b style="color:var(--acc)">new</b> · ':''}${remaining} left · <span class="link" onclick="gramSuspend()" title="take this pattern out of the queue">skip pattern</span></span></div>
     <div class="stage gstage">${revealed?back:front}</div>
     ${revealed?`<div class="grades">
-      <button onclick="grade(1)"><span class="g1">Again</span><span class="iv">${previewIv(isNew?null:c,cur,1)}</span></button>
-      <button onclick="grade(2)"><span class="g2">Hard</span><span class="iv">${previewIv(isNew?null:c,cur,2)}</span></button>
-      <button onclick="grade(3)"><span class="g3">Good</span><span class="iv">${previewIv(isNew?null:c,cur,3)}</span></button>
+      <button data-sw="l" onclick="grade(1)"><span class="g1">Again</span><span class="iv">${previewIv(isNew?null:c,cur,1)}</span></button>
+      <button data-sw="u" onclick="grade(2)"><span class="g2">Hard</span><span class="iv">${previewIv(isNew?null:c,cur,2)}</span></button>
+      <button data-sw="r" onclick="grade(3)"><span class="g3">Good</span><span class="iv">${previewIv(isNew?null:c,cur,3)}</span></button>
       <button onclick="grade(4)"><span class="g4">Easy</span><span class="iv">${previewIv(isNew?null:c,cur,4)}</span></button></div>
     <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
     :`<div style="margin-top:16px"><button class="btn big" onclick="reveal()">Show answer</button></div><div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
@@ -282,24 +367,33 @@ function renderGramCard(){
 function gramSuspend(){if(!cur||!isGram(cur))return;const c=S.cards[cur];if(c)c.susp=1;save();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(x=>x!==cur);});toast('Pattern parked — un-park it in the Grammar tab');nextCard();}
 /* Settings: grammar cards */
 function gramSetPanel(){const s=S.settings,n=Object.keys(S.cards).filter(isGram).length;
-  return `<div class="card"><div class="lab">Grammar in the queue</div>
-    <div class="set-row"><div><b>Cloze cards</b><div class="d">Every tracked grammar point becomes a fill-the-blank sentence card, scheduled by FSRS like a word. ${n} in the deck now — add lessons from the Grammar tab.</div></div>
-      <button class="tgl ${s.gramCards!==false?'on':''}" onclick="S.settings.gramCards=S.settings.gramCards===false?true:false;save();renderSet();badge()"><i></i></button></div>
-    <div class="set-row"><div><b>New grammar cards per day</b><div class="d">how many fresh patterns may start each day, on top of new words</div></div>
-      <input type="number" min="0" max="30" value="${s.newGramPerDay??4}" onchange="S.settings.newGramPerDay=Math.max(0,parseInt(this.value)||0);save();badge()"></div></div>`;}
+  return `<div class="card" id="gramSetCard"><div class="lab">Grammar in the queue</div>
+    <div class="set-row"><div><b>Cloze cards</b><div class="d">a tracked grammar point is a fill-the-blank card on the older books’ timing · ${n} in the deck</div></div>
+      <button class="tgl ${s.gramCards!==false?'on':''}" aria-label="Cloze cards" aria-pressed="${s.gramCards!==false?'true':'false'}" onclick="S.settings.gramCards=S.settings.gramCards===false?true:false;save();renderSet();badge()"><i></i></button></div></div>`;}
 
-/* ---- 3. Grammar grasp map (Grammar tab) ---- */
-function graspMap(){
+/* ---- 3. Grasp by family (Grammar tab → Families) ---- */
+/* every pattern up to the learner's lesson, family by family: {f, pts:[{p, l, i: its place in its lesson}]} */
+function gramFams(){
   const cl=S.settings.curLesson||22;
-  const rows=GFAM.map(f=>{const pts=[];for(let l=1;l<=cl;l++)(GRAMMAR[l]||[]).forEach(p=>{if(famOf(p)===f.k)pts.push({p,l});});return {f,pts};}).filter(r=>r.pts.length);
-  const cfk=wpReached();
-  return `<div class="card"><div class="row spread" style="margin-bottom:8px"><div><div class="lab" style="margin:0">Grasp · by family</div><div class="small muted">one dot per pattern · explanations live in Notion</div></div><a class="nlink" href="${NOTION.index}" target="_blank" rel="noopener">Grammar Index ↗</a></div>
-  <div class="famlist">${rows.map(r=>{
-    const lv=r.pts.map(x=>gramGrasp(x.p.id)); const solid=lv.filter(v=>v>=3).length, shaky=lv.filter(v=>v===1).length, none=lv.filter(v=>v===0).length;
-    const hasCf=cfk.includes(r.f.k);
-    return `<div class="fam"><div class="fam-h"><b>${esc(r.f.t)}</b><span class="small muted">${solid}/${r.pts.length} solid${shaky?` · <span style="color:var(--red)">${shaky} shaky</span>`:''}${none?` · ${none} untouched`:''}</span></div>
-      <div class="fam-dots">${r.pts.map((x,i)=>`<i class="s${lv[i]}" title="${esc(x.p.t)} · ${esc(lnLabel(x.l))} · ${GRASP_T[lv[i]]}" onclick="gramLesson=${x.l};gramOpen={};renderGram();setTimeout(()=>{const g=document.querySelectorAll('#vGram .gpt')[${(GRAMMAR[x.l]||[]).indexOf(x.p)}];if(g)g.scrollIntoView({behavior:'smooth',block:'center'});},30)"></i>`).join('')}</div>
-      <div class="fam-acts"><button class="btn sm ghost" onclick="startGramQuiz(famPoints('${r.f.k}'))">Drill</button>${hasCf?`<button class="btn sm ghost" onclick="wpFrom('${r.f.k}')">Which one?</button>`:''}<button class="btn sm ghost" onclick="trackGramIds(famPoints('${r.f.k}').map(p=>p.id))" title="add these patterns as cloze cards">+ cards</button></div></div>`;}).join('')}</div></div>`;
+  return GFAM.map(f=>{const pts=[];for(let l=1;l<=cl;l++)(GRAMMAR[l]||[]).forEach((p,i)=>{if(famOf(p)===f.k)pts.push({p,l,i});});return {f,pts};}).filter(r=>r.pts.length);
+}
+/* A row for each family: its name, how many of its patterns are solid, and a square for each pattern. A tap opens
+   it in place: what can be done with the whole family, then its patterns, each a tap away from its own lesson. */
+function gramFamView(el){
+  const rows=gramFams(), cfk=wpReached(), cl=S.settings.curLesson||22;
+  const a=shAbout('gramFam','Grasp by family',
+    `<p>Every pattern up to your lesson, grouped by family, one square for each: pale for not started and shaky, darker as it becomes solid and then mastered.</p>
+     <p>Tap a family for its patterns, and a pattern to open it in its own lesson. A family can be drilled as a whole, its patterns added to the review queue as cloze cards, and, once your lesson has reached the pair that belongs to it, practised in Which pattern?. The explanations live in Notion.</p>`);
+  el.innerHTML=gramViews()+`
+  <div class="gr-famh"><div class="lab gr-lab">Grasp by family · up to ${esc(lnLabel(cl))}${a.q}</div><a class="nlink" href="${NOTION.index}" target="_blank" rel="noopener">Grammar Index ↗</a></div>${a.note}
+  <div class="rwl gr-list" data-peek>${rows.map(r=>{
+    const lv=r.pts.map(x=>gramGrasp(x.p.id)), solid=lv.filter(v=>v>=3).length, shaky=lv.filter(v=>v===1).length, none=lv.filter(v=>v===0).length, open=gramFam===r.f.k;
+    return gramRw({on:`gramFamToggle('${r.f.k}')`,cls:'gr-row gr-fam'+(open?' open':''),t:esc(r.f.t),
+      d:`${solid}/${r.pts.length} solid${shaky?` · <span class="gr-shaky">${shaky} shaky</span>`:''}${none?` · ${none} untouched`:''}<span class="gr-strip">${lv.map(v=>`<i class="s${v}"></i>`).join('')}</span>`},'f'+r.f.k,open)
+      +(open?`<div class="gr-open">
+        <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz(famPoints('${r.f.k}'))">Drill the family</button>${cfk.includes(r.f.k)?`<button class="btn sm ghost" onclick="wpFrom('${r.f.k}')">Which one?</button>`:''}<button class="btn sm ghost" onclick="trackGramIds(famPoints('${r.f.k}').map(p=>p.id))" title="add these patterns as cloze cards">Add cloze cards</button></div>
+        ${r.pts.map(x=>{const t=gramRowText(x.p);return shRow({on:`gramJump(${x.l},${x.i})`,mark:gramDot(x.p.id),t:`<span class="zh" lang="zh-Hant">${esc(t.zh)}</span>`,d:esc(t.en),r:esc(lnLabel(x.l))});}).join('')}
+      </div>`:'');}).join('')}</div>`;
 }
 function famPoints(k){const cl=S.settings.curLesson||22,out=[];for(let l=1;l<=cl;l++)(GRAMMAR[l]||[]).forEach(p=>{if(famOf(p)===k)out.push(p);});return out;}
 function trackGramIds(ids){let n=0;ids.forEach(id=>{const gp=GP[id];if(gp&&gramClozable(gp.p)&&!S.cards[gramCid(id)]){S.cards[gramCid(id)]={};n++;}});save();badge();toast(n?n+' cloze card'+(n>1?'s':'')+' added':'already in the deck');renderGram();}

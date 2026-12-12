@@ -16,11 +16,14 @@ function toggleTheme(){const t=curTheme()==='dark'?'light':'dark';S.settings.the
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
 
 /* ============ VIEWS ============ */
-let view='home', openLessons={}, libFilter='all', libSearch='', libBook=1;
+let view='home', libFilter='all', libSearch='', libBook=1;
 /* Show a view: stop what the view being left was doing (recording, the listening player), mark its tab, paint it. */
 function go(v){
   if(v!=='my'&&typeof MY!=='undefined'){MY.mode='list';}
   const from=view;
+  if(from!==v)shHelpLeave();   /* what the screen being left explained for the first time has now been read */
+  if(from==='set'&&v!=='set'){SET.g=null;SET.q='';}   /* Settings opens at its list the next time */
+  if(from!==v&&!shAsking())shClose();   /* a sheet belongs to the tab it was opened on (a key or a link can change the tab under it); a question stays until answered */
   if(v!=='drill'){tcRelease();recKill();}
   if(v!=='rev')document.body.classList.remove('focus');
   if(view==='drill'&&v!=='drill'&&(drillMode==='listen'||drillMode==='tocfl'))lsStop();
@@ -38,6 +41,14 @@ function go(v){
    const sb=document.getElementById('setBtn'); if(sb)sb.classList.toggle('on',v==='set');
    if(v==='my'){renderMy(); try{if(animOn()){c.classList.remove('view-in');void c.offsetWidth;c.classList.add('view-in');}}catch(e){}}}
   try{tabsSync();if(from!==v)window.scrollTo(0,0);}catch(e){}   /* a new place starts at its top; re-rendering the same one keeps your position */
+}
+/* A tap on a tab: the tab, or, on the tab that is already open, its first view (My words out of a list, Settings
+   out of a group) at its top. */
+function shTab(v){
+  if(view!==v){go(v);return;}
+  if(v==='my'&&MY.mode!=='list'&&MY.mode!=='study')myBack();
+  else if(v==='set'&&SET.g!=null)setGroup(null);
+  else window.scrollTo(0,0);
 }
 /* the counts on the tabs: the Review tab counts what is left of today's set; the older books never add to it, they
    have Catch-up's count (their cards ready today under the cap, and Catch-up's own writes) */
@@ -151,7 +162,7 @@ function showInstallHint(force){
   if(!isIOS()||isStandalone())return;
   if(!force){try{if(store.getItem('zika_a2hs_seen'))return;store.setItem('zika_a2hs_seen','1');}catch(e){}}
   const host=document.getElementById('syncModal'); if(!host)return;
-  host.innerHTML=`<div class="modal-card">
+  host.innerHTML=`<div class="modal-card mid">
     <div class="lab">Put 字卡 on your Home Screen</div>
     <div style="font-size:var(--fs2);line-height:1.55;margin-bottom:12px">
       ① Tap <b>Share</b> (the square with the arrow, top right in Safari)<br>
@@ -169,7 +180,7 @@ function isAndroidUA(){return /Android/.test(navigator.userAgent);}
 const KEYMAP={t:'home',r:'rev',d:'drill',c:'catch',g:'gram',b:'brain',l:'lib',s:'set',m:'my'};
 function toggleKeyHelp(){
   let h=document.getElementById('keyHelp');
-  if(!h){h=document.createElement('div');h.id='keyHelp';h.className='modal';h.onclick=ev=>{if(ev.target===h)h.style.display='none';};document.body.appendChild(h);}
+  if(!h){h=document.createElement('div');h.id='keyHelp';h.className='modal';document.body.appendChild(h);shGuard(h,()=>{h.style.display='none';});}
   if(h.style.display==='flex'){h.style.display='none';return;}
   h.innerHTML=`<div class="modal-card"><div class="lab">Keyboard</div>
     <div class="kgrid">
@@ -284,6 +295,7 @@ function shLook(){
   /* remembered outside the deck so the next start can paint the right look before the deck is parsed */
   try{store.setItem('zika_look',JSON.stringify({t:S.settings.theme||'auto',p:r.dataset.pal||'',a:r.dataset.accent||'',z:r.dataset.zh||''}));}catch(e){}
   if(linksOn())r.dataset.links='1'; else delete r.dataset.links;
+  if(S.settings.anim===false)r.dataset.noanim='1'; else delete r.dataset.noanim;   /* the learner's own switch: no motion at all (css) */
   const tb=document.getElementById('themeBtn'); if(tb)tb.innerHTML=SVG(curTheme()==='dark'?ICON.sun:ICON.moon);
   const mc=document.querySelector('meta[name="theme-color"]'); if(mc)mc.setAttribute('content',cssVar('--bg')||'#f3edde');
 }
@@ -308,7 +320,7 @@ function shSetLesson(v){
 const WELCOME={ln:1,known:false,name:''};
 function shWelcome(){
   const ln=WELCOME.ln, m=shHost();
-  m.innerHTML=`<div class="modal-card" id="shWelcomeCard">
+  m.innerHTML=`<div class="modal-card mid" id="shWelcomeCard">
     <div class="sheet-h"><b>Welcome to 字卡</b></div>
     <div class="small muted" style="margin:-4px 0 12px">Flashcards for <i>A Course in Contemporary Chinese</i>, timed so that each word comes back just before you would forget it. Two things to set; both can be changed later.</div>
     <div class="frow"><label for="shWelName">Your name</label><input id="shWelName" class="myin" value="${esc(WELCOME.name).replace(/"/g,'&quot;')}" placeholder="Shown in the greeting" autocomplete="off" oninput="WELCOME.name=this.value"></div>
@@ -340,7 +352,7 @@ function shWelcomeLink(){shClose();go('home');const i=document.getElementById('h
 function linksOn(){return !S.settings.born||!!S.settings.notion;}
 
 function shHost(){let m=document.getElementById('shSheet');if(!m){m=document.createElement('div');m.id='shSheet';m.className='modal';
-  m.addEventListener('click',e=>{if(e.target===m)shClose();});document.body.appendChild(m);}return m;}
+  document.body.appendChild(m);shGuard(m,shClose);}return m;}
 function shClose(){const m=document.getElementById('shSheet');if(m){m.style.display='none';m.innerHTML='';}}
 function shCourse(){
   const ln=shLesson(), b=bookAt(ln), p=shLessonProgress(ln), m=shHost();
@@ -372,7 +384,8 @@ function shTabIcons(){
 }
 
 /* the Library, opened at one lesson */
-function shOpenLesson(ln){try{libBook=bookOf(ln);openLessons[ln]=true;}catch(e){}go('lib');}
+/* a lesson, from anywhere that names one: the Library at its book, and the lesson's sheet over it (js/library.js) */
+function shOpenLesson(ln){try{libBook=bookOf(ln);}catch(e){}go('lib');libLessonSheet(ln);}
 /* ---------- the keys, shown once (v75) ---------- */
 /* The small key line under a card (.kbh) shows until a key is first used in a sitting, a drill or a sheet quiz on
    this device; then it stays hidden there. Touch screens never show it (css). */
@@ -394,5 +407,158 @@ function shSheetKey(e){
   const opts=[...m.querySelectorAll('.lvq button')]; if(!opts.length&&!m.querySelector('.lvq-score'))return;
   if(/^[1-4]$/.test(e.key)){const b=opts[+e.key-1];if(b&&!b.disabled){e.preventDefault();e.stopImmediatePropagation();b.click();}return;}
   if(e.key==='Enter'||e.key===' '){const b=m.querySelector('.btn.big');if(b){e.preventDefault();e.stopImmediatePropagation();b.click();}}
+}
+/* ============ v77: less on every page, and more of it answers a tap (docs/design.md, "The five rules") ============ */
+
+/* ---------- what this device remembers about the interface ---------- */
+/* Which Brain view was last open, which explanations have been read: small things kept in this browser only, under
+   their own key, never in the deck and never synced. shUi('k') reads, shUi('k',v) writes, shUi('k',null) forgets. */
+const UI={v:null};
+function shUi(k,val){
+  if(!UI.v){try{UI.v=JSON.parse(store.getItem('zika_ui')||'{}')||{};}catch(e){UI.v={};}}
+  if(arguments.length<2)return UI.v[k];
+  if(val===undefined||val===null)delete UI.v[k]; else UI.v[k]=val;
+  try{store.setItem('zika_ui',JSON.stringify(UI.v));}catch(e){}
+  return val;
+}
+
+/* ---------- one sheet ---------- */
+/* Every sheet is a .modal host holding one .modal-card. The stylesheet makes it slide up from the bottom on a phone
+   and an upright tablet, and sit as a panel at the side on a wide screen. shGuard gives a host what they all share:
+   a tap outside closes it, a pull down from its top closes it, the page behind neither scrolls nor jumps while it is
+   up, and it slides in once when it opens (not again each time what is inside it is painted). `close` is the host's
+   own way to close; a host with none (the sync choice) can only be answered. */
+function shSheetLow(){return !(window.matchMedia&&matchMedia('(min-width:1000px)').matches);}
+/* a question is up (the welcome): a sheet marked .mid, closed only by its own buttons, not by a tap outside, a pull, Escape or a tab change */
+function shAsking(){const s=document.getElementById('shSheet');return !!(s&&s.style.display==='flex'&&s.querySelector('.modal-card.mid'));}
+function shGuard(m,close){
+  if(m.dataset.g)return m; m.dataset.g='1';
+  const scroller=el=>{for(let n=el;n&&n!==m&&n.nodeType===1;n=n.parentElement){if(n.scrollHeight>n.clientHeight+1){const oy=getComputedStyle(n).overflowY;if(oy==='auto'||oy==='scroll')return n;}}return null;};
+  const ask=()=>!!m.querySelector('.modal-card.mid');      /* a question that must be answered: only its buttons close it */
+  if(close)m.addEventListener('click',e=>{if(e.target===m&&!ask())close();});
+  /* the wheel and the finger move the sheet's own scroll, never the page under it */
+  m.addEventListener('wheel',e=>{const s=scroller(e.target);if(!s||(e.deltaY<0?s.scrollTop<=0:s.scrollTop+s.clientHeight>=s.scrollHeight-1))e.preventDefault();},{passive:false});
+  let y0=null,x0=0,drag=false,card=null,scr=null;
+  m.addEventListener('touchstart',e=>{y0=null;drag=false;if(e.touches.length!==1)return;card=m.querySelector('.modal-card');y0=e.touches[0].clientY;x0=e.touches[0].clientX;scr=scroller(e.target);},{passive:true});
+  m.addEventListener('touchmove',e=>{
+    if(y0===null||!card)return; const dy=e.touches[0].clientY-y0, dx=e.touches[0].clientX-x0;
+    if(!drag){
+      if(Math.abs(dy)<8&&Math.abs(dx)<8)return;
+      if(Math.abs(dx)>Math.abs(dy)){y0=null;return;}                    /* sideways: a row of chips, a range */
+      const top=!scr||scr.scrollTop<=0, end=!scr||scr.scrollTop+scr.clientHeight>=scr.scrollHeight-1;
+      if(close&&!ask()&&dy>0&&top&&shSheetLow()&&!e.target.closest('input,textarea,select,canvas'))drag=true;
+      else if(dy>0?top:end){e.preventDefault();return;}                 /* nothing of the sheet's left to scroll: the page stays put */
+      else{y0=null;return;}                                             /* the sheet scrolls itself */
+    }
+    e.preventDefault(); card.style.transition='none'; card.style.transform='translateY('+Math.max(0,dy)+'px)';
+  },{passive:false});
+  const end=e=>{if(drag&&card){const dy=(e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:y0)-y0;card.style.transition='';card.style.transform='';if(dy>90&&e.type==='touchend')close();}y0=null;drag=false;};
+  m.addEventListener('touchend',end); m.addEventListener('touchcancel',end);
+  let was=false;
+  try{new MutationObserver(()=>{const on=m.style.display==='flex'; if(on&&!was&&animOn()){m.classList.add('opening');const off=()=>m.classList.remove('opening');m.addEventListener('animationend',off,{once:true});setTimeout(off,400);} was=on;}).observe(m,{attributes:true,attributeFilter:['style']});}catch(e){}
+  return m;
+}
+/* paint the screen that is showing again, where it is: after a sheet changed something the page behind shows */
+/* bring an element to the top of the page, clear of what stays fixed above it (the top bar; on a tablet the tab row) */
+function shScrollTop(el){
+  if(!el)return; let top=0;
+  document.querySelectorAll('.mast,.tabs').forEach(b=>{const r=b.getBoundingClientRect(), cs=getComputedStyle(b);
+    const at=cs.position==='sticky'?parseFloat(cs.top)||0:cs.position==='fixed'?r.top:null;   /* where it stays once the page moves */
+    if(at!==null&&at<120&&at+r.height>top)top=at+r.height;});
+  window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-top-8));
+}
+function shRepaint(){
+  try{const f={home:renderHome,drill:renderDrill,gram:renderGram,brain:renderBrain,lib:renderLib,set:renderSet,catch:renderCatch,my:renderMy}[view]; if(f)f(); badge();}catch(e){}
+}
+
+/* ---------- "?" : a page explains itself in a sheet, not on the page (rule 2) ---------- */
+/* shAbout(key,title,html) gives a block its "?" (.q, for beside the heading) and, the first time this device shows
+   that block, the same words on the page with "Got it" under them (.note, for under the heading; '' ever after).
+   A device that already had a deck when v77 arrived has read them all. */
+const HELP={}, HELP_UP=new Set();
+function shHelpInit(){if(shUi('help')===undefined)shUi('help',localEmpty()?{}:{all:1});}
+function shHelpNew(key){const s=shUi('help')||{};return !s.all&&!s[key];}
+function shHelpSeen(key){const s=shUi('help')||{};if(s.all||s[key])return;s[key]=1;shUi('help',s);}
+function shHelpLeave(){HELP_UP.forEach(shHelpSeen);HELP_UP.clear();}
+function shAbout(key,title,html){
+  HELP[key]={t:title,h:html};
+  const q=`<button class="qm" type="button" onclick="event.stopPropagation();shHelpOpen('${key}')" title="what this is" aria-label="about: ${esc(title)}">?</button>`;
+  let note=''; if(shHelpNew(key)){HELP_UP.add(key);note=`<div class="hnote"><div class="helpb">${html}</div><button class="btn sm ghost" type="button" onclick="shHelpSeen('${key}');HELP_UP.delete('${key}');shRepaint()">Got it</button></div>`;}
+  return {q,note};
+}
+function shHelpOpen(key){
+  const h=HELP[key]; if(!h)return; const m=shHost();
+  m.innerHTML=`<div class="modal-card helpsheet"><div class="sheet-h"><b>${esc(h.t)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div><div class="helpb">${h.h}</div></div>`;
+  m.style.display='flex'; shHelpSeen(key);
+}
+
+/* ---------- a row is a row (rule 3) ---------- */
+/* One row of a list: a mark (a ring, a state), its text, at most one control, and a tap that opens its sheet.
+   o: {on: the js a tap runs, mark, t: its text, d: one line under it, ctl: its one control, r: what stands at the
+   right (a count; '›' when left out), cls}. t, d, mark, ctl and r are html. */
+function shRow(o){
+  return `<div class="rw${o.cls?' '+o.cls:''}"${o.on?` role="button" tabindex="0" onclick="${o.on}"`:''}>${o.mark?`<span class="rw-m">${o.mark}</span>`:''}<span class="rw-b"><b>${o.t}</b>${o.d?`<span class="d">${o.d}</span>`:''}</span>${o.ctl||''}${o.r!==undefined?(o.r?`<span class="rw-r">${o.r}</span>`:''):o.on?'<span class="rw-r">›</span>':''}</div>`;
+}
+/* Enter or space on a row does what a tap does */
+function shRowKey(e){
+  if(e.key!=='Enter'&&e.key!==' ')return; const t=e.target;
+  if(!t||!t.matches||!t.matches('[role=button][tabindex]')||t.hasAttribute('onkeydown')||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  e.preventDefault(); e.stopImmediatePropagation(); t.click();
+}
+/* ---------- settings live in Settings (rule 4) ---------- */
+/* the small gear on a block's heading: it opens Settings at the card that holds that block's settings */
+function shGear(id,what){return `<button class="gearb" type="button" onclick="event.stopPropagation();setOpen('${id}')" title="settings for ${esc(what)}" aria-label="settings for ${esc(what)}">${SVG(ICON.set)}</button>`;}
+/* the chosen filters, each a chip that a tap takes away: list of {t: its text, off: the js that removes it} */
+function shChips(list){return list.length?'<div class="fchips">'+list.map(c=>`<button class="fchip" type="button" onclick="${c.off}" aria-label="remove the filter ${esc(c.t)}">${esc(c.t)}<i>✕</i></button>`).join('')+'</div>':'';}
+
+/* ---------- swipes: right for "wrote it", left for "missed", up for "shaky" ---------- */
+/* A grade button says which swipe presses it: data-sw="r", "l" or "u". While such buttons show, the card (.stage,
+   .qbox, .swcard) follows the finger; let go far enough and the button is pressed, short of that the card goes back.
+   A swipe is only ever a press of a button that is on screen, so it can do nothing the buttons cannot. Up counts
+   only when the page has no further to scroll. A plain tap on a review card still shows its answer. */
+const SP={on:false,card:null,x:0,y:0,t:0,dir:'',tap:false};
+function spBtn(k){return [...document.querySelectorAll('[data-sw="'+k+'"]')].find(b=>!b.disabled&&b.getClientRects().length)||null;}
+function spStart(e){
+  SP.on=false; SP.tap=false; if(e.touches.length!==1)return;
+  const card=e.target.closest('.stage,.qbox,.swcard'); if(!card||e.target.closest('.wqbox,button,a,input,textarea,select,canvas,.modal'))return;
+  SP.tap=view==='rev'&&!!e.target.closest('#vRev .stage')&&!!(cur||(TS.on&&TS.cur));
+  SP.on=true; SP.card=card; SP.x=e.touches[0].clientX; SP.y=e.touches[0].clientY; SP.t=Date.now(); SP.dir='';
+}
+function spMove(e){
+  if(!SP.on)return; const dx=e.touches[0].clientX-SP.x, dy=e.touches[0].clientY-SP.y;
+  if(!SP.dir){
+    if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+    if(!spBtn('r')&&!spBtn('l')&&!spBtn('u')){SP.on=false;return;}          /* no answer showing: nothing to swipe */
+    if(Math.abs(dx)>Math.abs(dy)*1.2)SP.dir='x';
+    else if(dy<0&&spBtn('u')&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)SP.dir='u';
+    else{SP.on=false;return;}                                               /* the page scrolls */
+    SP.card.classList.add('swiping');
+  }
+  if(e.cancelable)e.preventDefault();
+  const c=SP.card;
+  if(SP.dir==='x'){c.style.transform='translateX('+dx+'px) rotate('+(dx/45).toFixed(2)+'deg)';c.dataset.swing=Math.abs(dx)<70?'':dx>0?'r':'l';}
+  else{c.style.transform='translateY('+Math.min(0,dy)+'px)';c.dataset.swing=dy>-70?'':'u';}
+}
+function spEnd(e){
+  if(!SP.on)return; SP.on=false; const t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+  const dx=t.clientX-SP.x, dy=t.clientY-SP.y, dt=Date.now()-SP.t, c=SP.card;
+  if(!SP.dir){   /* a tap on a review card shows its answer */
+    if(SP.tap&&e.type==='touchend'&&Math.abs(dx)<12&&Math.abs(dy)<12&&dt<400){const sit=TS.on&&!!TS.cur;if(!(sit?TS.revealed:revealed)){sit?tmSitReveal():reveal();}}
+    return;
+  }
+  const k=e.type!=='touchend'?'':SP.dir==='x'?(Math.abs(dx)>=70?(dx>0?'r':'l'):''):(dy<=-70?'u':''), b=k&&spBtn(k);
+  c.classList.remove('swiping'); delete c.dataset.swing;
+  if(!b){c.style.transform='';return;}
+  try{store.setItem('zika_swh','1');document.documentElement.dataset.swh='seen';}catch(x){}
+  const press=()=>{c.style.transform='';c.classList.remove('swout');if(b.isConnected)b.click();};
+  if(!animOn()){press();return;}
+  c.classList.add('swout'); c.style.transform=k==='u'?'translateY(-60%)':'translateX('+(k==='r'?'':'-')+'110%) rotate('+(k==='r'?6:-6)+'deg)';
+  setTimeout(press,140);
+}
+function spInit(){
+  try{if(store.getItem('zika_swh'))document.documentElement.dataset.swh='seen';}catch(e){}
+  document.addEventListener('touchstart',spStart,{passive:true});
+  document.addEventListener('touchmove',spMove,{passive:false});
+  document.addEventListener('touchend',spEnd); document.addEventListener('touchcancel',spEnd);
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

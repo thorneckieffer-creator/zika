@@ -140,7 +140,7 @@ function awPaint(){
 }
 function awRow(){
   const n=awList().length;
-  return '<div class="set-row" id="awRow"><div><b>Sounds wrong · '+n+'</b><div class="d">Words you marked “Sounds wrong” on a card’s answer side or in a dictionary entry. Kept on this device only. Copy list gives one line a word: the word, its pinyin, the voice, the date.</div></div>'
+  return '<div class="set-row" id="awRow"><div><b>Sounds wrong · '+n+'</b><div class="d">words you marked on a card or in a dictionary entry; kept on this device only</div></div>'
     +'<div class="row" style="gap:4px"><button class="btn ghost sm" onclick="awCopy()" '+(n?'':'disabled')+'>Copy list</button><button class="btn ghost sm" onclick="awClear()" '+(n?'':'disabled')+'>Clear</button></div></div>';
 }
 function awText(){return awList().map(x=>[x.t,x.p||'',awVoiceName(x.v),dkey(new Date(x.at))].join('\t')).join('\n');}
