@@ -379,7 +379,7 @@ function myFilterHtml(){
   const opt=(on,js,t,title)=>`<button type="button" class="${on?'on':''}" aria-pressed="${!!on}" onclick="${js}"${title?` title="${esc(title)}"`:''}>${t}</button>`;
   const grp=(lab,opts,more)=>opts.length||more?`<div class="fgroup"><div class="lab">${lab}</div>${opts.length?`<div class="fopts">${opts.join('')}</div>`:''}${more||''}</div>`:'';
   const cats=x=>lvCats().filter(c=>(c.x==='pos')===x&&((x?MY.pos:MY.kind)===c.k||U.some(u=>u.w?myOfCat(u.w,c.k):lvCatHolds(c,u.cid,u.f))));
-  const door=k=>{const c=k&&lvCat(k);return c?`<div class="small muted my-line">${esc(c.n)}${c.d?' · '+esc(c.d):''} · <span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">its sheet and drill</span></div>`:'';};
+  const door=k=>{const c=k&&lvCat(k);return c?`<div class="small muted my-line">${esc(lvCatText(c))}${c.d?' · '+esc(c.d):''} · <span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">its sheet and drill</span></div>`:'';};
   let first='';
   if(own){
     const c=myTopicCounts(), used=d.tp.filter(t=>c[t.id]), none=myOwnIds().filter(id=>!myTopicsOf(d.w[id]).length).length;
@@ -391,7 +391,9 @@ function myFilterHtml(){
   return `<div class="sheet-h"><b>Filter</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${first}
     ${grp('Kind of word',cats(false).map(c=>opt(MY.kind===c.k,`mySetKind('${c.k}')`,esc(c.n))),door(MY.kind))}
-    ${grp('Part of speech',cats(true).map(c=>opt(MY.pos===c.k,`mySetPos('${c.k}')`,esc(c.n),c.d)),door(MY.pos))}
+    ${(()=>{const cs=cats(true), n={};cs.forEach(c=>{n[c.n]=U.filter(u=>u.w?myOfCat(u.w,c.k):lvCatHolds(c,u.cid,u.f)).length;});
+      const h=lvPosPick(MY.pos,k=>n[k]||0,k=>`mySetPos('pos-${k}')`,g=>`MY.posG='${g}';mySheetSync()`,MY.posG);
+      return h?`<div class="fgroup"><div class="lab">Part of speech · <button type="button" class="link" onclick="pgOpen()">what these are</button></div>${h}${door(MY.pos)}</div>`:'';})()}
     <div class="sacts"><button class="btn" type="button" onclick="shClose()">Show ${myNum(n)} word${n===1?'':'s'}</button>${myFilterOn()?'<button class="btn ghost" type="button" onclick="myFilterClear()">Clear the filter</button>':''}</div>`;
 }
 /* the chosen filters, on the page: each a chip a tap takes away, and the door to a kind's own sheet (its card, its drill) */
@@ -399,8 +401,8 @@ function myFilterChips(){
   const out=[], own=MY.mode==='own';
   if(own&&MY.tp)out.push({t:myScopeName(MY.tp),off:"mySetTopic('')"});
   if(!own&&MY.st!==null)out.push({t:myStNames()[MY.st],off:'mySetSt(null)'});
-  [MY.kind,MY.pos].forEach((k,i)=>{const c=k&&lvCat(k);if(c)out.push({t:c.n,off:i?"mySetPos('')":"mySetKind('')"});});
-  const door=[MY.kind,MY.pos].map(k=>k&&lvCat(k)).filter(Boolean).map(c=>`<span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">${esc(c.n)}: its sheet and drill</span>`).join(' · ');
+  [MY.kind,MY.pos].forEach((k,i)=>{const c=k&&lvCat(k);if(c)out.push({t:lvCatText(c),h:lvCatHtml(c),off:i?"mySetPos('')":"mySetKind('')"});});
+  const door=[MY.kind,MY.pos].map(k=>k&&lvCat(k)).filter(Boolean).map(c=>`<span class="link" role="button" tabindex="0" onclick="lvCatOpen('${c.k}')">${esc(lvCatText(c))}: its sheet and drill</span>`).join(' · ')+(MY.pos?` · <span class="link" role="button" tabindex="0" onclick="pgOpen('${String(MY.pos).slice(4)}')">in Parts of speech</span>`:'');
   return shChips(out)+(door?`<div class="small muted my-line">${door}</div>`:'');
 }
 /* a stacked bar whose parts answer a tap: each filters the list to the words that stand there (o and segs as lvBar takes them) */

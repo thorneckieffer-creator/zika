@@ -75,16 +75,16 @@ export default { steps: [
       return [h, n, LB.text(document.querySelector('.lib-cnt')), LB.text(document.querySelector('#libRows .rw'))]` },
   { name: 'more-words', js: `document.querySelector('.lib-more').click(); ${wait} const n = document.querySelectorAll('#libRows .rw').length; LB.ok(n === LIB_PAGE + LIB_CHUNK, 'Show more did not add its rows: ' + n); return n` },
   { name: 'filter-sheet', js: `document.querySelector('#libBar .btn').click(); const c = LB.sheet(); LB.ok(c && c.classList.contains('lib-fs'), 'Filter did not open its sheet');
-      const groups = [...c.querySelectorAll('.fgroup .lab')].map(e => e.textContent); LB.ok(groups.join('|') === 'Book|State|Kind of word|Part of speech', 'the filter groups are ' + groups);
-      const pick = t => [...c.ownerDocument.querySelectorAll('#shSheet .fopts button')].find(b => b.textContent === t).click(); pick('Book 1'); pick('In deck'); pick('N');
+      const groups = [...c.querySelectorAll('.fgroup .lab')].map(e => e.textContent.split(' · ')[0]);   /* v78: "Part of speech · what these are" */ LB.ok(groups.join('|') === 'Book|State|Kind of word|Part of speech', 'the filter groups are ' + groups);
+      const pick = t => [...c.ownerDocument.querySelectorAll('#shSheet .fopts button')].find(b => b.textContent === t || b.textContent.replace(/\\d+$/, '') === t).click(); pick('Book 1'); pick('In deck'); pick('Nouns');   /* v78: Nouns, a group of one kind, with its count */
       const want = WORDS.filter(w => !isName(w) && bookOf(w.l) === 1 && wordStatus(w.id) && lvCat('pos-N').w.includes(w.id)).length;
       LB.ok(LB.sheet() === c, 'the sheet slid in again when a filter was chosen'); LB.ok(c.querySelectorAll('.fopts button.on').length === 3 && c.querySelectorAll('.btn:not(.ghost)').length === 1, 'not three choices on and one filled button');
       LB.ok(new RegExp('Show ' + want + ' word').test(c.querySelector('.btn.big').textContent), 'the button does not count the ' + want + ' words'); const b = c.querySelector('.btn.big').getBoundingClientRect(); LB.ok(b.bottom <= innerHeight, 'the button is out of reach');
       __key('Escape'); LB.ok(!LB.sheet(), 'Escape did not close the filter'); ${wait}
-      const chips = [...document.querySelectorAll('#libBar .fchip')].map(e => e.textContent.replace('✕', '')); LB.ok(chips.join('|') === 'Book 1|In deck|N', 'the chips are ' + chips);
+      const chips = [...document.querySelectorAll('#libBar .fchip')].map(e => e.textContent.replace('✕', '')); LB.ok(chips.join('|') === 'Book 1|In deck|Noun · N', 'the chips are ' + chips);
       LB.ok(new RegExp('^' + want + ' word').test(LB.text(document.querySelector('.lib-cnt'))), 'the list does not count the filtered words'); LB.rows('#libRows .rw');
       LB.ok([...document.querySelectorAll('#libResults .rwl .rw')].some(r => /the whole kind/.test(r.textContent)), 'no way to the kind\\'s own card'); return [groups, chips, want, LB.fits('the filtered list')]` },
-  { name: 'chip-off', js: `document.querySelector('#libBar .fchip').click(); ${wait} const one = [...document.querySelectorAll('#libBar .fchip')].map(e => e.textContent.replace('✕', '')); LB.ok(one.join('|') === 'In deck|N' && LIBV.book === 0, 'a tap on a chip did not take its filter away');
+  { name: 'chip-off', js: `document.querySelector('#libBar .fchip').click(); ${wait} const one = [...document.querySelectorAll('#libBar .fchip')].map(e => e.textContent.replace('✕', '')); LB.ok(one.join('|') === 'In deck|Noun · N' && LIBV.book === 0, 'a tap on a chip did not take its filter away');
       const row = [...document.querySelectorAll('#libResults .rwl .rw')].find(r => /the whole kind/.test(r.textContent)); row.click(); const t = LB.text(LB.sheet()); LB.ok(/Drill this kind/.test(t), 'the kind\\'s card did not open'); shClose();
       libFilterClear(); ${wait} LB.ok(!document.querySelector('#libBar .fchip') && libFilter === 'all', 'the filters were not cleared'); return [one, t.slice(0, 60)]` },
   { name: 'word-sheet', js: `const w = WORDS.find(x => tracked(x.id) && !isHard(x.id) && !tmHas(x.id) && !isName(x)), before = LB.deck(); libQueue(w.t); __tick(200); ${wait}

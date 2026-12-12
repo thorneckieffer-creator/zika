@@ -117,6 +117,7 @@ function dcOpen(t){
   if(!dcIsOpen()){DCV.stack=[];DCV.was=document.activeElement;}
   if(dcTop()!==t)DCV.stack.push(t);
   if(DCV.stack.length>40)DCV.stack.shift();
+  const m=dcHost(); if(m.nextElementSibling)document.body.appendChild(m);   /* the sheet opened last is in front (shFront) */
   dcRender();
 }
 function dcOpenWord(wid){const w=byId[wid]; if(w)dcOpen(w.t);}
@@ -175,19 +176,26 @@ function dcStanding(M){
     +(pct!==null||first||cards?`<div class="kv">${pct!==null?`<span>memory right now <b>${pct}%</b></span>`:''}${first&&M.single?`<span>first met in <b>${esc(lnLabel(first))}</b></span>`:''}${cards}</div>`:'')
     +(pct!==null?`<div class="membar"><i style="width:${pct}%"></i></div>`:'');
 }
+/* under the label: the rule that follows from it, in a sentence with the word (js/levels.js, pgRuleLine); the guide and
+   the sentences arrive on demand, and the line is filled in when they do */
+function dcPosLine(M,t){
+  const w=M.cws.length?M.cws[0]:{t,mine:1}, p=lvPosOf(w); if(!p)return '';
+  if(!pgReady()||(!snReady()&&!w.mine))Promise.all([pgLoad(),w.mine?true:snLoad()]).then(()=>{const el=document.getElementById('dcPos');if(el&&dcTop()===t)el.innerHTML=pgRuleLine(w,p);});
+  return pgRuleLine(w,p);
+}
 function dcRender(){
   const t=dcTop(); if(!t)return;
   const m=dcHost(), M=dcModel(t), I=dcIdx(); DCV.links=[]; DCV.sents=[]; DCV.p=M.p;
   const names=w=>S.settings.includeNames||!isName(w);
   const n=[...t].length, size=n<=1?64:n<=2?50:n<=4?38:n<=7?28:22;
   /* meanings: the course's own first, each with its lesson; then My words; the dictionary's are filled in by dcFill */
-  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos&&M.cws.length>1?`<span class="tag">${esc(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span>${bookOf(w.l)===3?' '+notionA(notionSec(w.l,'生詞')):''}</div>`).join('');
+  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos&&M.cws.length>1?`<span class="tag">${lvPosHtml(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span>${bookOf(w.l)===3?' '+notionA(notionSec(w.l,'生詞')):''}</div>`).join('');
   if(!M.cws.length&&M.comp&&M.comp.g)senses+=`<div class="dc-sense">${esc(M.comp.g)}</div>`;
   if(M.my&&!M.cws.length&&M.my.m)senses+=`<div class="dc-sense">${esc(M.my.m)}</div>`;
   if(!M.p&&!M.cws.length){const r=cwReady()&&cwOf(t);if(r&&r.p){M.p=r.p;DCV.p=r.p;}}   /* a class word the dictionary does not have */
   const mine=dcMine(M);
   const head=`<div class="dc-head"><div class="dc-big zh" lang="zh-Hant" style="font-size:${size}px">${M.single?esc(t):dcZh(t)}</div>
-      <div class="dc-id"><div class="row" style="gap:8px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div>${dcStanding(M)}</div></div>
+      <div class="dc-id"><div class="row" style="gap:8px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div><div id="dcPos">${dcPosLine(M,t)}</div>${dcStanding(M)}</div></div>
     <div class="dc-senses">${senses}<div id="dcDefs">${M.bare&&!M.dict&&!DC.map?'<div class="small muted">Looking it up…</div>':''}</div></div>
     ${M.han.length?`<div id="dcMy" class="row dc-my">${mine}</div>`:''}`;
   /* a word: its characters, each one tap from its own entry */

@@ -254,7 +254,7 @@ function renderTriage(){
   <div class="stage" style="min-height:300px">
     <div class="bigzh zh">${dcZh(w.t)}</div>
     <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
-    ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
+    ${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
     <div class="meaning">${esc(w.m)}</div>
     ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}
     ${compLines(w.t)}
@@ -381,7 +381,7 @@ function libChips(){
   const out=[], st=LIB_STATES.find(x=>x[0]===libFilter);
   if(LIBV.book)out.push({t:'Book '+LIBV.book,off:"libFilterSet('book',0)"});
   if(st)out.push({t:st[1],off:"libFilterSet('st','all')"});
-  [['cat',LIBV.cat],['pos',LIBV.pos]].forEach(([k,v])=>{const c=v&&lvCat(v);if(c)out.push({t:c.n,off:`libFilterSet('${k}','')`});});
+  [['cat',LIBV.cat],['pos',LIBV.pos]].forEach(([k,v])=>{const c=v&&lvCat(v);if(c)out.push({t:lvCatText(c),h:lvCatHtml(c),off:`libFilterSet('${k}','')`});});
   return out;
 }
 /* one choice in a group: choosing the one that is on takes it off */
@@ -403,7 +403,8 @@ function libFilterHtml(){
     ${grp('Book',o(!LIBV.book,"libFilterSet('book',0)",'All books')+BOOKS.map(b=>o(LIBV.book===b.n,`libFilterSet('book',${b.n})`,'Book '+b.n)).join(''))}
     ${grp('State',o(libFilter==='all',"libFilterSet('st','all')",'All')+LIB_STATES.map(s=>o(libFilter===s[0],`libFilterSet('st','${s[0]}')`,s[1])).join(''))}
     ${grp('Kind of word',cs.filter(c=>c.x!=='pos').map(c=>o(LIBV.cat===c.k,`libFilterSet('cat','${c.k}')`,c.n,c.d)).join(''))}
-    ${grp('Part of speech',cs.filter(c=>c.x==='pos').map(c=>o(LIBV.pos===c.k,`libFilterSet('pos','${c.k}')`,c.n,c.d)).join(''))}
+    ${(()=>{const h=lvPosPick(LIBV.pos,k=>{const c=lvCat('pos-'+k);return c?(c.w||[]).length:0;},k=>`libFilterSet('pos','pos-${k}')`,g=>`LIBV.posG='${g}';libSheetPaint()`,LIBV.posG);
+      return h?`<div class="fgroup"><div class="lab">Part of speech · <button type="button" class="link" onclick="pgOpen()">what these are</button></div>${h}</div>`:'';})()}
     </div><button class="btn big" onclick="shClose()">Show ${n.toLocaleString('en')} word${n===1?'':'s'}</button>
     ${libFiltered()?`<div class="lib-clr"><span class="link" role="button" tabindex="0" onclick="libFilterClear()">Clear the filters</span></div>`:''}`;
 }
@@ -500,7 +501,7 @@ function libSearchPaint(box,q,tok){
 function libWordsPaint(box,tok){
   const ws=WORDS.filter(libPassesFilter), cap=Math.min(ws.length,LIBV.n||LIB_PAGE), kinds=[LIBV.cat,LIBV.pos].map(k=>k&&lvCat(k)).filter(Boolean);
   box.innerHTML=`<div class="lab lib-cnt">${ws.length.toLocaleString('en')} word${ws.length===1?'':'s'}</div>
-    ${kinds.length?`<div class="rwl">${kinds.map(c=>shRow({on:`lvCatOpen('${c.k}')`,t:esc(c.n)+' · the whole kind',d:'its words outside the course too, its meter, a drill of it'})).join('')}</div>`:''}
+    ${kinds.length?`<div class="rwl">${kinds.map(c=>shRow({on:`lvCatOpen('${c.k}')`,t:esc(lvCatText(c)),d:'the whole kind: its words outside the course too, its meter, a drill'})).join('')}</div>`:''}
     ${ws.length?'<div class="rwl" id="libRows" data-peek></div>':`<div class="card lib-none">No word of the course passes these filters. <span class="link" role="button" tabindex="0" onclick="libFilterClear()">Clear the filters</span></div>`}
     ${ws.length>cap?`<button class="btn ghost lib-more" onclick="libMore()">Show ${Math.min(LIB_CHUNK,ws.length-cap)} more of ${(ws.length-cap).toLocaleString('en')}</button>`:''}`;
   if(ws.length)libRowsPaint(document.getElementById('libRows'),ws,cap,tok,{ln:1});

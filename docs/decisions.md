@@ -2,6 +2,18 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-12 — v78, parts of speech in plain English
+
+Prompt 9, part 1 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)). One new setting, no migration.
+
+- **The English names live in the code; the guide's text in a content file.** The names (`LV_POS_EN`) and groups (`LV_POS_GROUPS`, js/levels.js) are needed on every row and answer side, before any data file could arrive. The guide (frames, cards, quiz items) is long, edited by hand and checked, so it is `tools/content/pos-guide.txt` → `data/posguide.js`, loaded on demand like the sentences.
+- **"Words I have met" means the course's characters and his class words'.** The guide holds its sentences to the sentence lab's rule, widened by his class words, because his examples (蟑螂, 雙) come from class. 狗 is not met, so that quiz item was rewritten.
+- **The book's facts win over the prompt's examples.** In the book 忘 is Vpt (a change verb with an object), so it is an example there and not of Vp (壞 instead). 把 is labelled Ptc, so the 把 frame's slot opens the particle card, which says so. 考上 is Ph, 哭 and 公共 are not course words; other words of the same label stand in. The Prep card uses 跟, 在 and 從.
+- **Every label has a card, the sub-kinds included** (Vs-attr, Vs-pred, Vs-sep, Vp-sep, Vpt). A card's "Try N" takes up to five items from the guide and from the label's own quiz lines, and shows at least two: some small labels have only two or three good wrong-or-right pairs, and an unnatural item would teach the wrong thing.
+- **The display setting is synced** (`S.settings.posShow`, not device-local): it is how he wants to read, on every device. Absent means "both"; no migration.
+- **The filter's grouping is in the sheet, not on the page.** v77 moved the chips into one Filter sheet. The groups and kinds are there; the chosen kind is a chip on the page as before.
+- **Not done:** the particle card does not link to each particle's grammar point. The course's grammar ids for 了, 嗎, 吧 and 的 are not one-to-one with the particles, and a wrong link is worse than none. It stays on the roadmap.
+
 ## 2026-12-12 — v77, less on every page, and more of it answers a tap
 
 Prompt 10 ([prompts/10-less-on-every-page.md](prompts/10-less-on-every-page.md)). No state change: nothing in the deck, no migration, no new setting.

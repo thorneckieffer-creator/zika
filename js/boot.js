@@ -169,6 +169,9 @@ function bootListen(){
      card behind it). This listener is the first on the page, so it is asked before every other; Esc closes the sheet. */
   document.addEventListener('keydown',e=>{
     if(!dcIsOpen())return;
+    /* the one sheet opened from inside the dictionary (the guide, a label's sheet: shFront) lies in front of it: the keys are that sheet's, Esc closes it */
+    const front=document.getElementById('shSheet');
+    if(front&&front.style.display==='flex'&&(document.getElementById('dcSheet').compareDocumentPosition(front)&4))return;
     e.stopImmediatePropagation();
     if(e.key==='Escape'){e.preventDefault();dcClose();return;}
     const sheet=document.getElementById('dcSheet');

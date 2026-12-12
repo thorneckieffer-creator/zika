@@ -530,7 +530,7 @@ function tmHomophone(w){
   /* a long aside in brackets goes ("to wear (items other than …)" → "to wear"), a short one stays ("to make (friends)");
      then the shortest sense, never a scrap such as "i.e." */
   const gl=String(w.m||'').replace(/\s*\([^)]{18,}\)/g,'').split(/[;,，；/]| or /).map(x=>x.trim()).filter(x=>x&&!/^(i\.e\.|e\.g\.|etc\.?)$/i.test(x)).sort((a,b)=>a.length-b.length)[0];
-  return gl||w.pos||'';
+  return gl||lvPosText(w.pos)||'';
 }
 /* the twenty words of the term (and My words on the ladder) that stand weakest: last written wrong first, then the
    lowest rung, the most misses, the longest since a write */

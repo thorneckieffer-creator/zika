@@ -143,6 +143,16 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
     urls.forEach(u => { if (!U.test(u || '')) fail(`data/notionlinks.js: "${u}" is not a Notion link`); });
   } else fail('data/notionlinks.js: NOTIONLINKS is missing');
 }
+/* the parts-of-speech guide (v78): loaded on demand; a card for every label of the row "Part of speech", each with its
+   three sentences, its trap and its rule; every slot of a frame names a label with a card */
+{ const PG = data('POSGUIDE'), CATEGORIES = data('CATEGORIES') || [], labs = CATEGORIES.filter(c => c.x === 'pos').map(c => c.n);
+  if (srcs.includes('data/posguide.js')) fail('index.html: data/posguide.js is loaded on demand (js/levels.js), never at start-up');
+  if (!PG || !PG.c || !PG.f) fail('data/posguide.js: POSGUIDE is missing (python3 tools/check_posguide.py --write)');
+  else {
+    labs.forEach(l => { const c = PG.c[l]; if (!c) fail(`data/posguide.js: no card for ${l}`); else if ((c.s || []).length !== 3 || !(c.x || []).length || !c.r) fail(`data/posguide.js: the card of ${l} lacks its sentences, its trap or its rule`); });
+    PG.f.forEach(f => (f.say || []).forEach(x => x.seg.forEach(s => { if (!PG.c[s[2]]) fail(`data/posguide.js: the frame "${f.t}" names ${s[2]}, which has no card`); })));
+  }
+}
 /* the listening (v73): loaded on demand; every item has lines, questions of four choices with one right, a lesson or a set */
 { const LI = data('LISTENING');
   if (srcs.includes('data/listening.js')) fail('index.html: data/listening.js is loaded on demand (js/listen.js), never at start-up');

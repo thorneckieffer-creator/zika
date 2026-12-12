@@ -353,6 +353,9 @@ function linksOn(){return !S.settings.born||!!S.settings.notion;}
 
 function shHost(){let m=document.getElementById('shSheet');if(!m){m=document.createElement('div');m.id='shSheet';m.className='modal';
   document.body.appendChild(m);shGuard(m,shClose);}return m;}
+/* the one sheet, brought in front of another sheet that is open (the dictionary's own): a sheet opened from inside
+   the dictionary is seen at once, and closing it shows the dictionary again */
+function shFront(){const m=shHost();if(m.nextElementSibling)document.body.appendChild(m);return m;}
 function shClose(){const m=document.getElementById('shSheet');if(m){m.style.display='none';m.innerHTML='';}}
 function shCourse(){
   const ln=shLesson(), b=bookAt(ln), p=shLessonProgress(ln), m=shHost();
@@ -509,7 +512,7 @@ function shRowKey(e){
 /* the small gear on a block's heading: it opens Settings at the card that holds that block's settings */
 function shGear(id,what){return `<button class="gearb" type="button" onclick="event.stopPropagation();setOpen('${id}')" title="settings for ${esc(what)}" aria-label="settings for ${esc(what)}">${SVG(ICON.set)}</button>`;}
 /* the chosen filters, each a chip that a tap takes away: list of {t: its text, off: the js that removes it} */
-function shChips(list){return list.length?'<div class="fchips">'+list.map(c=>`<button class="fchip" type="button" onclick="${c.off}" aria-label="remove the filter ${esc(c.t)}">${esc(c.t)}<i>✕</i></button>`).join('')+'</div>':'';}
+function shChips(list){return list.length?'<div class="fchips">'+list.map(c=>`<button class="fchip" type="button" onclick="${c.off}" aria-label="remove the filter ${esc(c.t)}">${c.h||esc(c.t)}<i>✕</i></button>`).join('')+'</div>':'';}
 
 /* ---------- swipes: right for "wrote it", left for "missed", up for "shaky" ---------- */
 /* A grade button says which swipe presses it: data-sw="r", "l" or "u". While such buttons show, the card (.stage,

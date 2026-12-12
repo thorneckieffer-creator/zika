@@ -59,14 +59,14 @@ function renderRevBase(){
   if(m==='rec'){
     front=`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">meaning · pinyin · tones — say it aloud</div>`;
     back=`<div class="rv-main"><div class="bigzh zh" style="font-size:56px">${dcZh(w.t)}</div>
-      ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
+      ${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
       <div class="meaning">${esc(w.m)}</div>
       <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}
       ${compLines(w.t)}</div>
       ${window.usBlock?usBlock(w):''}`;
   } else {
-    front=`${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
+    front=`${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
       <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
       ${hintShown?`<div class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin hint</span></div>`}
       ${window.usHint?usHint(w):''}
@@ -149,7 +149,7 @@ function renderRevDictation(){
     const w=wordOf(cur), st=document.querySelector('#vRev .stage'); if(!w||!st)return;
     st.innerHTML=`<div class="hint">聽寫 · listen, then write it on paper</div>
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
-      ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
+      ${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
       <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
       ${hintShown?`<div class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</div>`:`<div class="hint"><span class="link" onclick="hintShown=true;renderRev()">show pinyin</span></div>`}
       ${window.usHint?usHint(w):''}

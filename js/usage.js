@@ -88,7 +88,7 @@ function usBrowse(){UQ.src='lesson';UQ.scr='browse';usRender();window.scrollTo(0
 function usWordCard(w){
   const x=usState()[w.id];
   return `<div class="us-wcard"><div class="us-whead"><b class="zh" lang="zh-Hant">${dcZh(w.t)}</b><span class="us-wpy">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${x?`<span class="us-mark ${x[2]?'ok':'no'}" title="${x[2]?'right last time':'missed last time'}">${x[2]?'✓':'·'}</span>`:''}</div>
-    <div class="us-wm">${w.pos?`<span class="us-pos">${esc(w.pos)}</span> `:''}${esc(w.m)}</div>${usOf(w.id).map((p,k)=>usRow(w,k)).join('')}</div>`;
+    <div class="us-wm">${w.pos?`<span class="us-pos">${lvPosHtml(w.pos)}</span> `:''}${esc(w.m)}</div>${usOf(w.id).map((p,k)=>usRow(w,k)).join('')}</div>`;
 }
 function usRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='usage')return;

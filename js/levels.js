@@ -47,10 +47,11 @@ function lvChipOf(lv,b){
   return '<span class="lvc b0" title="class only: in neither official list">class</span>';
 }
 /* a word as the cards hold it: a course word by its id, one of My words by its characters (no chip when the list does not have it) */
-function lvChipW(w){
+function lvChipW(w,noPos){
   if(!w)return '';
-  if(w.mine||!byId[w.id]){const lv=lvOfText(w.t);return (lv?lvChipOf(lv,0):'')+lvPosChip(w);}
-  const c=lvCourse(w.id); return lvChipOf(c.lv,c.b)+lvPosChip(w);
+  const pc=noPos?'':lvPosChip(w);
+  if(w.mine||!byId[w.id]){const lv=lvOfText(w.t);return (lv?lvChipOf(lv,0):'')+pc;}
+  const c=lvCourse(w.id); return lvChipOf(c.lv,c.b)+pc;
 }
 
 /* ---------- where a word stands ---------- */
@@ -212,15 +213,15 @@ const lvCats=()=>(typeof CATEGORIES!=='undefined'&&CATEGORIES)||[];
 const lvCat=k=>lvCats().find(c=>c.k===k)||null;
 /* every word of a category, each once: course words, My words found by their characters, the Core 1000's gap words not yet among them */
 function lvCatWords(c){
-  const out=[], seen=new Set(), mine=lvMine(), rows=lvIdx().rows;
-  (c.w||[]).forEach(id=>{const w=byId[id];if(!w||seen.has(w.t))return;seen.add(w.t);out.push({id,t:w.t,p:w.p,m:w.m,src:'course',st:lvState(id),chip:lvChipW(w)});});
+  const out=[], seen=new Set(), mine=lvMine(), rows=lvIdx().rows, np=c.x==='pos';   /* a label's own sheet does not repeat the label on each row */
+  (c.w||[]).forEach(id=>{const w=byId[id];if(!w||seen.has(w.t))return;seen.add(w.t);out.push({id,t:w.t,p:w.p,m:w.m,src:'course',st:lvState(id),chip:lvChipW(w,np)});});
   const d=myDeck();
-  (c.f||[]).forEach(f=>{const id=mine[f];if(!id||seen.has(f))return;seen.add(f);const w=d.w[id];out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1})});});
+  (c.f||[]).forEach(f=>{const id=mine[f];if(!id||seen.has(f))return;seen.add(f);const w=d.w[id];out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1},np)});});
   /* his class words not yet in My words (once their list is here) */
-  if(cwReady())(c.f||[]).forEach(f=>{const r=cwOf(f);if(!r||r.cid||seen.has(f))return;seen.add(f);out.push({id:'',t:r.t,p:r.p,m:r.m,src:'class',st:0,chip:lvChipW({t:r.t,mine:1})});});
+  if(cwReady())(c.f||[]).forEach(f=>{const r=cwOf(f);if(!r||r.cid||seen.has(f))return;seen.add(f);out.push({id:'',t:r.t,p:r.p,m:r.m,src:'class',st:0,chip:lvChipW({t:r.t,mine:1},np)});});
   /* and My words under a topic of the category's name: how a learner fills a kind of word of his own (Golf) */
   const tp=(d.tp||[]).find(x=>String(x.n||'').trim().toLowerCase()===c.n.toLowerCase());
-  if(tp)for(const id in d.w){const w=d.w[id], t=lvPlain(w.t);if(!(w.g||[]).includes(tp.id)||seen.has(t))continue;seen.add(t);out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1})});}
+  if(tp)for(const id in d.w){const w=d.w[id], t=lvPlain(w.t);if(!(w.g||[]).includes(tp.id)||seen.has(t))continue;seen.add(t);out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1},np)});}
   (c.g||[]).forEach(i=>{const r=rows[i];if(!r||r.f.some(f=>seen.has(f)))return;seen.add(r.f[0]);out.push({id:'',t:r.f[0],p:r.p,m:r.m,src:'gap',st:0,chip:lvChipOf(r.lv,0)});});
   return out;
 }
@@ -236,26 +237,27 @@ const LV_CAT_SEG=[['w','can write'],['r','can read'],['m','met'],['g','not met']
 /* the row of category chips, in My words and the Library */
 function lvCatBar(){
   const cs=lvCats(); if(!cs.length)return '';
-  const row=(cap,list)=>list.length?`<div class="my-chips bar lvcats"><span class="cap">${cap}</span>${list.map(c=>`<button onclick="lvCatOpen('${c.k}')"${c.d?` title="${esc(c.d)}"`:''}>${esc(c.n)}</button>`).join('')}</div>`:'';
+  const row=(cap,list)=>list.length?`<div class="my-chips bar lvcats"><span class="cap">${cap}</span>${list.map(c=>`<button onclick="lvCatOpen('${c.k}')"${c.d?` title="${esc(c.d)}"`:''}>${lvCatHtml(c)}</button>`).join('')}</div>`:'';
   return row('Kinds of word',cs.filter(c=>c.x!=='pos'))+row('Part of speech',cs.filter(c=>c.x==='pos'));
 }
 /* a category's sheet: its meter, every word with its state and level, and one button */
 function lvCatOpen(k){
   const c=lvCat(k); if(!c)return;
-  const ws=lvCatWords(c), o=lvCatMeter(ws), course=ws.filter(x=>x.src==='course').length, m=shHost(), pos=c.x==='pos';
+  const ws=lvCatWords(c), o=lvCatMeter(ws), course=ws.filter(x=>x.src==='course').length, m=shFront(), pos=c.x==='pos';
   m.dataset.cat=k;
   if(!cwReady()&&(c.f||[]).length)cwLoad().then(ok=>{if(ok&&m.style.display==='flex'&&m.dataset.cat===k)lvCatOpen(k);});
   const row=x=>`<div class="lvrow" onclick="dcOpen('${esc(x.t).replace(/'/g,'')}')"><span class="zh">${esc(x.t)}</span><span class="py">${tonePinyin(esc(x.p||''))}</span><span class="mn">${esc(x.m||'')}</span>${x.chip}${lvStTag(x.st)}</div>`;
   m.innerHTML=`<div class="modal-card lvsheet">
-    <div class="sheet-h"><b>${esc(c.n)}${pos?' · '+esc(c.d):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    ${pos?lvPosCard(c):''}
+    <div class="sheet-h"><b>${pos?lvPosHtml(c.n):esc(c.n)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    ${pos?`<div class="small muted lv-posd">${esc(c.d)} · <button type="button" class="link" onclick="pgOpen('${c.n}')">Its page in Parts of speech</button></div>${lvPosCard(c)}`:''}
     ${ws.length?`${lvBar(o,LV_CAT_SEG)}<div class="small muted" style="margin:4px 0 8px">${ws.length} words · ${o.w} can write · ${o.r} can read · ${o.m} met · ${o.g} not met</div>`
       :`<div class="small muted" style="margin:0 0 8px">Empty for now. Words you put in My words under a topic called “${esc(c.n)}” show here.</div>`}
     <div class="lvlist" data-peek>${ws.map(row).join('')}</div>
     ${course?`<button class="btn big" style="margin-top:12px" onclick="lvCatDrill('${c.k}')">${pos?'Drill this kind':'Drill this category'}</button>
       <div class="small muted" style="margin-top:4px;text-align:center">Its ${course} course word${course===1?'':'s'}: recognition first, then a 聽寫 rehearsal.</div>`:''}
-    ${c.q?`<button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvQuiz('${c.k}')">Which is right? · five</button>`:''}</div>`;
+    ${lvQuizItems(c).length?`<button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvQuiz('${c.k}')">Which is right? · ${Math.min(5,lvQuizItems(c).length)}</button>`:''}</div>`;
   m.style.display='flex';
+  if(pos&&!pgReady())pgLoad().then(ok=>{if(ok&&m.style.display==='flex'&&m.dataset.cat===k)lvCatOpen(k);});
 }
 /* ---------- parts of speech (v74) ---------- */
 /* the book's label of a word: a course word's own (or the one tools/content/course-pos.txt gives it, through its
@@ -279,7 +281,127 @@ function lvPosOf(w){
 /* the label, small, beside the level chip: a tap opens its card */
 function lvPosChip(w){
   const p=lvPosOf(w); if(!p||!lvCat('pos-'+p))return '';
-  return `<span class="lvpos" role="button" tabindex="0" title="${esc(p)}: what kind of word · tap for its card" onclick="event.stopPropagation();lvCatOpen('pos-${p}')" onkeydown="if(event.key==='Enter'){event.stopPropagation();lvCatOpen('pos-${p}')}">${esc(p)}</span>`;
+  return `<span class="lvpos" role="button" tabindex="0" title="${esc(lvPosText(p,1))}: what kind of word · tap for its card" onclick="event.stopPropagation();lvCatOpen('pos-${p}')" onkeydown="if(event.key==='Enter'){event.stopPropagation();lvCatOpen('pos-${p}')}">${lvPosHtml(p)}</span>`;
+}
+/* ---------- parts of speech in plain English (v78, prompt 9 part 1) ----------
+   The book's codes stay (his teacher and the book use them); the English name is the front door. How a label reads is
+   S.settings.posShow: 'both' (the default, "Adjective · Vs"), 'en' or 'code' (Settings → Look & feel). */
+const LV_POS_EN={N:'Noun',V:'Action verb',Vi:'Action verb, no object','V-sep':'Splitting verb',Vs:'Adjective','Vs-attr':'Adjective, only before a noun',
+  'Vs-pred':'Adjective, only after the subject',Vst:'Feeling or state verb',Vp:'Change verb',Vpt:'Change verb with an object',Vaux:'Helper verb',
+  Adv:'Adverb',Conj:'Linking word',Prep:'Preposition',M:'Measure word',Det:'Pointing word',Ptc:'Particle',Ph:'Set phrase',
+  'Vp-sep':'Splitting change verb','Vs-sep':'Splitting adjective'};
+const LV_POS_HINT={'V-sep':'a verb and its object in one word',Vst:'takes an object',Vp:'happens in an instant',Det:'this, that, every'};
+/* the way English groups them; a group of one kind is a choice of its own, a group of several opens to its kinds */
+const LV_POS_GROUPS=[['Nouns',['N']],['Verbs',['V','Vi','V-sep','Vst','Vp','Vpt','Vp-sep','Vaux']],['Adjectives',['Vs','Vs-attr','Vs-pred','Vs-sep']],
+  ['Adverbs',['Adv']],['Small words',['Prep','Conj','M','Det','Ptc']],['Set phrases',['Ph']]];
+const lvPosGroup=p=>Math.max(0,LV_POS_GROUPS.findIndex(g=>g[1].includes(p)));
+function lvPosMode(){const m=S.settings.posShow;return m==='en'||m==='code'?m:'both';}
+/* a label as text (both: always the two, for a title) and as the page shows it */
+function lvPosText(p,both){
+  const en=LV_POS_EN[p]; if(!p||!en)return p||'';
+  const m=both?'both':lvPosMode(); return m==='code'?p:m==='en'?en:en+' · '+p;
+}
+function lvPosHtml(p){
+  const en=LV_POS_EN[p]; if(!p||!en)return esc(p||'');
+  const m=lvPosMode(); return m==='code'?esc(p):m==='en'?esc(en):`${esc(en)}<span class="posc"> · ${esc(p)}</span>`;
+}
+/* a category's name as shown: a label of the row "Part of speech" in English (its n is the book's code) */
+const lvCatText=c=>c.x==='pos'?lvPosText(c.n):c.n;
+const lvCatHtml=c=>c.x==='pos'?lvPosHtml(c.n):esc(c.n);
+/* the Part of speech choices of a filter sheet. sel: the chosen key ('pos-Vs'); count(code); pick(code) and
+   group(name): the JS a tap runs; open: the group shown open. Answers the row of groups and, under it, the kinds of
+   the open group, each with its count. */
+function lvPosPick(sel,count,pick,group,open){
+  const on=sel?String(sel).slice(4):'', n={};
+  const gs=LV_POS_GROUPS.map(([g,ks])=>({g,ks:ks.filter(k=>lvCat('pos-'+k)&&((n[k]=count(k))||on===k))})).filter(x=>x.ks.length);
+  const og=gs.find(x=>x.ks.length>1&&(x.g===open||(!open&&x.ks.includes(on))));
+  const b=(sel,js,t,c,ti)=>`<button type="button" class="${sel?'on':''}" aria-pressed="${!!sel}" onclick="${js}"${ti?` title="${esc(ti)}"`:''}>${t}${c!=null?`<span class="n">${c}</span>`:''}</button>`;
+  const top=gs.map(x=>{const one=x.ks.length===1, tot=x.ks.reduce((a,k)=>a+(n[k]||0),0);
+    return b(one?on===x.ks[0]:x.ks.includes(on),one?pick(x.ks[0]):group(og===x?'':x.g),esc(x.g)+(one?'':` ${og===x?'▾':'▸'}`),tot);}).join('');
+  const kinds=og?`<div class="fopts pos-kinds" aria-label="${esc(og.g)}">${og.ks.map(k=>b(on===k,pick(k),lvPosHtml(k),n[k]||0,LV_POS_HINT[k])).join('')}</div>`:'';
+  return top?`<div class="fopts">${top}</div>${kinds}`:'';
+}
+
+/* ---------- the guide: "Parts of speech" (data/posguide.js, on demand) ----------
+   One sheet in two halves: how a Chinese sentence is built (four frames, their slots a tap from their kind's card)
+   and a card for each label, in the groups' order. Opened from the filter of My words, from any label's card and
+   from the top of Grammar. */
+let PG_LOADING=null;
+function pgReady(){return typeof POSGUIDE!=='undefined'&&!!POSGUIDE&&!!POSGUIDE.c;}
+function pgLoad(){
+  if(pgReady())return Promise.resolve(true);
+  if(PG_LOADING)return PG_LOADING;
+  PG_LOADING=new Promise(res=>{
+    const el=document.createElement('script'); el.src='data/posguide.js?v='+APP_VERSION;
+    el.onload=()=>res(pgReady()); el.onerror=()=>{PG_LOADING=null;el.remove();res(false);};
+    document.head.appendChild(el);
+  });
+  return PG_LOADING;
+}
+const pgSay=zh=>`<button class="spk" type="button" title="hear it" aria-label="hear it" onclick="event.stopPropagation();snSpeak(${JSON.stringify(zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button>`;
+/* a sentence with its word marked: the target's characters, in order (a splitting word's halves apart) */
+function pgMark(zh,tg){
+  const cs=[...zh], hit=new Set(); let i=0;
+  const at=zh.indexOf(tg);
+  if(at>=0)return dcZh(zh.slice(0,at))+`<b class="hit dcc" onclick="event.stopPropagation();dcOpen(${JSON.stringify(tg).replace(/"/g,'&quot;')})">${esc(tg)}</b>`+dcZh(zh.slice(at+tg.length));
+  for(const t of tg){while(i<cs.length&&cs[i]!==t)i++;if(i<cs.length)hit.add(i++);}
+  return cs.map((c,k)=>{const h=dcZh(c);return hit.has(k)?`<b class="hit">${h}</b>`:h;}).join('');
+}
+function pgFrame(f){
+  return `<div class="pg-frame"><div class="pg-ft">${esc(f.t)}</div><div class="small muted">${dcZh(f.s)}</div>
+    ${f.say.map(x=>{const zh=x.seg.map(s=>s[0]).join('')+'。';
+      return `<div class="pg-say"><div class="pg-slots">${x.seg.map(([w,slot,lab])=>`<span class="pg-slot g${lvPosGroup(lab)}"><span class="zh">${dcZh(w)}</span>
+        <button type="button" class="pg-sl" onclick="pgGo('${lab}')" title="${esc(lvPosText(lab,1))}: its card">${esc(slot)}</button></span>`).join('')}${pgSay(zh)}</div>
+        <div class="pg-en">${esc(x.en)}</div></div>`;}).join('')}
+    ${f.w?`<div class="pg-x"><span class="bad">✗</span> <span class="zh">${dcZh(f.w)}</span></div>`:''}
+    <div class="pg-note">${dcZh(f.n)}</div></div>`;
+}
+function pgCard(p){
+  const c=POSGUIDE.c[p]; if(!c)return '';
+  const cat=lvCat('pos-'+p), q=(cat&&cat.q||[]).length+(c.q||[]).length;
+  return `<div class="pg-card" id="pg-${p}"><div class="pg-h"><b>${esc(LV_POS_EN[p]||p)}</b><span class="posc"> · ${esc(p)}</span>${LV_POS_HINT[p]?`<div class="small muted">${esc(LV_POS_HINT[p])}</div>`:''}</div>
+    <div class="pg-ss">${c.s.map(([zh,py,en,tg])=>`<div class="pg-s"><div><span class="zh">${pgMark(zh,tg)}</span>${pgSay(zh)}</div><div class="pg-en">${esc(en)}</div></div>`).join('')}</div>
+    <div class="pg-k">${dcZh(c.k)}</div>
+    <div class="pg-p"><span class="lab">Pattern</span> ${dcZh(c.p)}</div>
+    <div class="pg-trap">${c.x.map(([w,r])=>`<div><span class="bad">✗</span> <span class="zh">${dcZh(w)}</span> <span class="muted">→</span> <span class="good">✓</span> <span class="zh">${dcZh(r)}</span></div>`).join('')}
+      <div class="pg-t"><span class="lab">Test</span> ${dcZh(c.t)}</div></div>
+    <div class="pg-lu"><div>${dcZh(c.l)}</div><div>${dcZh(c.u)}</div></div>
+    <div class="pg-acts">${cat?`<button class="btn sm ghost" type="button" onclick="lvCatOpen('pos-${p}')">Show me my words</button>`:''}${q?`<button class="btn sm ghost" type="button" onclick="pgTry('${p}')">Try ${Math.min(5,q)}</button>`:''}</div></div>`;
+}
+/* the guide, at the top or at a label's card */
+function pgOpen(p){
+  const m=shFront();
+  if(!pgReady()){
+    m.innerHTML='<div class="modal-card pg-sheet"><div class="sheet-h"><b>Parts of speech</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div><div class="small muted">Opening…</div></div>';
+    m.style.display='flex';
+    pgLoad().then(ok=>{if(m.style.display==='flex'&&m.querySelector('.pg-sheet')){if(ok)pgOpen(p);else m.querySelector('.small').textContent='The guide could not be loaded. Try again with a connection.';}});
+    return;
+  }
+  const groups=LV_POS_GROUPS.map(([g,ks])=>{const cs=ks.filter(k=>POSGUIDE.c[k]);return cs.length?`<div class="pg-g">${esc(g)}</div>${cs.map(pgCard).join('')}`:'';}).join('');
+  m.innerHTML=`<div class="modal-card pg-sheet"><div class="sheet-h"><b>Parts of speech</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="small muted pg-sub">The book's labels in plain English, and how the pieces make a sentence. Tap a slot for its kind; tap a character for its entry.</div>
+    <div class="dc-lab">How a Chinese sentence is built</div>${POSGUIDE.f.map(pgFrame).join('')}
+    <div class="dc-lab pg-kinds">What each kind is</div>${groups}</div>`;
+  m.style.display='flex';
+  if(p)pgGo(p);
+}
+function pgGo(p){
+  const el=document.getElementById('pg-'+p), sc=el&&el.closest('.modal-card'); if(!el)return;
+  sc.scrollTop=el.offsetTop-8; el.classList.remove('pg-on'); void el.offsetWidth; el.classList.add('pg-on');
+}
+/* Try 5: the label's "which is right?", with the guide's items; its end goes back to the card */
+function pgTry(p){pgLoad().then(()=>lvQuiz('pos-'+p,1));}
+/* the line under a word's label in its dictionary entry: the rule that follows from the label, in a sentence with that
+   very word (one of the sentence lab's, the shortest; or the guide's own) */
+function pgRuleLine(w,p){
+  if(!pgReady()||!p)return '';
+  const c=POSGUIDE.c[p]; if(!c||!c.r)return '';
+  const t=String(w.t||'').split('（')[0];
+  const g=c.s.find(s=>s[3]===t);
+  let zh=g?g[0]:'';
+  const I=!zh&&typeof snIdx==='function'&&snReady()?snIdx():null;
+  if(I&&w.id&&!w.mine){const ss=I.list.filter(s=>s.key===w.id&&!s.src).sort((a,b)=>a.zh.length-b.zh.length);if(ss.length)zh=ss[0].zh;}
+  return `<div class="dc-posline"><button type="button" class="link" onclick="pgOpen('${p}')">${esc(LV_POS_EN[p]||p)}</button>: ${dcZh(c.r)}.${zh?` <span class="zh">${pgMark(zh,t)}</span>`:''}</div>`;
 }
 /* its card: what it is, two words he knows, the rule, and the mistake the rule prevents */
 function lvPosCard(c){
@@ -288,20 +410,22 @@ function lvPosCard(c){
 }
 /* "which is right?": five of the label's items, two sentences each, one of them wrong. Nothing is stored. */
 let LVQ=null;
-function lvQuiz(k){
-  const c=lvCat(k); if(!c||!c.q)return;
-  const a=c.q.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+/* its items: the label's own (categories.txt) and, for a part of speech, the guide's (once it is loaded) */
+function lvQuizItems(c){return (c.q||[]).concat(c.x==='pos'&&pgReady()&&POSGUIDE.c[c.n]?POSGUIDE.c[c.n].q||[]:[]);}
+function lvQuiz(k,fromGuide){
+  const c=lvCat(k); if(!c||!lvQuizItems(c).length)return;
+  const a=lvQuizItems(c).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   const qs=a.slice(0,5).map(([a,b])=>({a,b,sw:Math.random()<.5}));
-  LVQ={k,qs,i:0,pick:-1,ok:0}; lvQuizRender();
+  LVQ={k,qs,i:0,pick:-1,ok:0,g:!!fromGuide}; lvQuizRender();
 }
 function lvQuizRender(){
   const c=lvCat(LVQ.k), m=shHost(); m.dataset.cat='';
-  const head=`<div class="sheet-h"><b>Which is right? · ${esc(c.n)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>`;
+  const head=`<div class="sheet-h"><b>Which is right? · ${lvCatHtml(c)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>`;
   if(LVQ.i>=LVQ.qs.length){
     shCard(m,`${head}<div class="lvq-score">${LVQ.ok} / ${LVQ.qs.length}</div>
       <div class="small muted" style="text-align:center;margin-bottom:12px">${dcZh(c.r||'')}</div>
-      <button class="btn big" onclick="lvQuiz('${c.k}')">Five more</button>
-      <button class="btn ghost" style="margin-top:8px;width:100%" onclick="lvCatOpen('${c.k}')">Back to ${esc(c.n)}</button>`);
+      <button class="btn big" onclick="lvQuiz('${c.k}',${LVQ.g?1:0})">${LVQ.qs.length<5?'Again':'Five more'}</button>
+      <button class="btn ghost" style="margin-top:8px;width:100%" onclick="${LVQ.g?`pgOpen('${c.n}')`:`lvCatOpen('${c.k}')`}">Back to ${LVQ.g?'Parts of speech':lvCatHtml(c)}</button>`);
     m.style.display='flex'; return;
   }
   const q=LVQ.qs[LVQ.i], opts=q.sw?[q.b,q.a]:[q.a,q.b], done=LVQ.pick>=0, right=done&&opts[LVQ.pick]===q.a;
@@ -320,7 +444,7 @@ function lvQuizPick(i){
 /* recognition on the category's class words; its end offers the 聽寫 rehearsal of the same words (js/drills.js) */
 let drillCat='';
 function lvCatDrill(k){shClose();drillCat=k;drillScope='cat';dq=null;go('drill');startDrill('rec');}
-const lvCatName=()=>{const c=lvCat(drillCat);return c?c.n:'a category';};
+const lvCatName=()=>{const c=lvCat(drillCat);return c?lvCatText(c):'a category';};
 
 /* ---------- the TOCFL dates (in the term schedule: tocfl, tocfl2, tocflReg, tocflReg2) ---------- */
 const LV_TOCFL={tocfl:'2027-05-15',tocfl2:'2027-05-16',tocflReg:'2027-04-05',tocflReg2:'2027-04-16'};
@@ -413,7 +537,7 @@ function lvLessonOpen(l,v){
 function lvBrKinds(){
   const m=shHost();
   m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>Kinds of word</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>${lvCats().map(c=>{const ws=lvCatWords(c), o=lvCatMeter(ws);
-    return `<button class="lvcat" onclick="lvCatOpen('${c.k}')"><span class="lvl">${esc(c.n)}</span><span class="lvb">${ws.length?lvBar(o,LV_CAT_SEG):'<span class="small muted">empty</span>'}</span><span class="small muted">${ws.length?o.w+o.r+o.m+' / '+ws.length:''}</span></button>`;}).join('')}</div>`;
+    return `<button class="lvcat" onclick="lvCatOpen('${c.k}')"><span class="lvl">${lvCatHtml(c)}</span><span class="lvb">${ws.length?lvBar(o,LV_CAT_SEG):'<span class="small muted">empty</span>'}</span><span class="small muted">${ws.length?o.w+o.r+o.m+' / '+ws.length:''}</span></button>`;}).join('')}</div>`;
   m.style.display='flex';
 }
 

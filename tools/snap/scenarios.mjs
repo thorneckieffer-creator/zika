@@ -15,6 +15,7 @@ import tapsBrain from './taps/brain.mjs';
 import tapsLibrary from './taps/library.mjs';
 import tapsGrammar from './taps/grammar.mjs';
 import tapsMyWords from './taps/mywords.mjs';
+import tapsPos from './taps/pos.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -604,7 +605,7 @@ export const scenarios = [
     { name: 'category-drill-done', js: `dq.i = dq.qs.length; renderDrill(); const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)); C.ok(b, 'no rehearsal offered'); return b.textContent` },
     { name: 'category-rehearsal', js: `[...document.querySelectorAll('#vDrill .btn')].find(x => /聽寫 rehearsal/.test(x.textContent)).click(); return document.getElementById('vDrill').textContent.slice(0, 160)` },
     { name: 'my-words-chips', js: `drillScope = 'lesson'; go('my'); lvCoreShow(); myFilterSheet(); const groups = [...document.querySelectorAll('#shSheet .fgroup')].map(g => g.querySelector('.lab').textContent + ' ' + g.querySelectorAll('.fopts button').length);
-        C.ok(groups.some(g => /^Kind of word [1-9]/.test(g)) && groups.some(g => /^Part of speech [1-9]/.test(g)), 'no kinds of word or parts of speech in the filter: ' + groups); shClose();
+        C.ok(groups.some(g => /^Kind of word [1-9]/.test(g)) && groups.some(g => /^Part of speech( · what these are)? [1-9]/.test(g))   /* v78: the heading leads to the guide */, 'no kinds of word or parts of speech in the filter: ' + groups); shClose();
         lvCoreOpen('in'); const row = document.querySelector('#lvCoreList .rw.mw'); C.ok(row, 'no Core 1000 word under In My words'); row.click(); C.ok(document.querySelector('#shSheet .lvc'), 'no level chip in the word sheet'); shClose(); return groups` },
     { name: 'library-chips', js: `go('lib'); libSetView('words'); libFilterSheet(); const g = [...document.querySelectorAll('#shSheet .fgroup')].find(x => x.querySelector('.lab').textContent === 'Kind of word'); C.ok(g && g.querySelectorAll('button').length === lvCats().filter(c => c.x !== 'pos').length, 'the Filter sheet does not offer the kinds of word');
         const out = (LESSON_WORDS[31] || []).slice(0, 12).map(w => { libWordSheet(w.id); const c = document.querySelector('#shSheet .lib-ws .lvc'); return c ? c.textContent : ''; }).filter(Boolean); C.ok(out.length, 'no level chip in the sheet of a word'); shClose(); libSetView('lessons'); return out.slice(0, 6)` },
@@ -980,7 +981,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords })
+  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

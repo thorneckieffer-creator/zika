@@ -175,6 +175,7 @@ function polishPanel(){
     ${setRow('Palette','Paper is the warm original; Clean is white and grey',`<div class="seg">${Object.keys(PALETTES).map(k=>`<button class="${pal===k?'on':''}" onclick="shSetLook('palette','${k}')">${PALETTES[k]}</button>`).join('')}</div>`)}
     ${setRow('Accent colour','buttons, links and the active tab; follows you to your other devices',`<div class="swatches">${Object.keys(ACCENTS).map(k=>`<button class="swatch${acc===k?' on':''}" style="background:${ACCENTS[k]}" title="${k}" aria-label="${k}" onclick="shSetLook('accent','${k}')"></button>`).join('')}</div>`)}
     ${setRow('Character style','the face study characters are shown in; 楷體 is closest to handwriting',`<div class="seg">${Object.keys(ZH_FONTS).map(k=>`<button class="${z===k?'on':''}" onclick="shSetLook('zhFont','${k}')">${ZH_FONTS[k]}</button>`).join('')}</div>`)}
+    ${setRow('Parts of speech','how a word’s label reads: “Adjective · Vs”, “Adjective” or “Vs”',`<div class="seg" role="group" aria-label="Parts of speech">${[['both','Both'],['en','English'],['code','The book’s code']].map(([k,t])=>`<button class="${lvPosMode()===k?'on':''}" aria-pressed="${lvPosMode()===k}" onclick="S.settings.posShow='${k}';save();renderSet()">${t}</button>`).join('')}</div>`,'posShowRow')}
   </div>`;
 }
 /* Card strategy: how the ladder works, in three lines, and the numbers that steer it: the day's ceiling, the older

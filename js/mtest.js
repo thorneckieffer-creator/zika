@@ -86,7 +86,7 @@ function mtRenderBase(){
   ${strip}
   <div class="stage ${animOn()?(r?'flip-in':'slide-in'):''}" style="min-height:300px">
     <div class="hint">read it · write the 字 on paper · say the tones · then check</div>
-    ${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}
+    ${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
     <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
     <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}

@@ -1643,4 +1643,47 @@ button.shchip{border:0;font:inherit;color:inherit}
 .my-del{color:var(--red)}
 
 
+/* ---- v78 · parts of speech in plain English, and the guide (js/levels.js) ---- */
+.posc{font-weight:400;color:var(--mut);font-size:var(--fs1);white-space:nowrap}
+.fopts button.on .posc,.fchip .posc{color:inherit;opacity:.75}
+.fopts .n{font-weight:500;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+button.link{font:inherit;font-weight:600;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:var(--rs)}
+.lvrow .lvpos{flex:0 1 auto;min-width:0;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvpos .posc{font-weight:400}
+.pos .posc{font-family:var(--ui)}
+.pos-kinds{margin-top:8px;padding:8px 0 0 12px;border-left:2px solid var(--line)}
+.lv-posd{margin:-4px 0 8px}
+.dc-posline{font-size:var(--fs1);color:var(--mut);margin-top:4px;line-height:1.5}
+.dc-posline .zh{color:var(--ink);font-size:var(--fs2)}
+.pg-door{font-size:var(--fs1);color:var(--mut);margin:-4px 0 12px}
+.pg-sheet .pg-sub{margin:-4px 0 12px}
+.pg-sheet .dc-lab{margin-top:12px}
+.pg-frame{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:8px 0}
+.pg-ft{font-weight:700;font-size:var(--fs2)}
+.pg-say{margin-top:8px}
+.pg-slots{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end}
+.pg-slot{display:inline-flex;flex-direction:column;align-items:center;gap:0;border-radius:var(--rs);background:var(--tint);border-bottom:3px solid var(--mut);padding:4px 8px 0}
+.pg-slot .zh{font-size:var(--fs3)}
+.pg-slot.g0{border-color:var(--blue)}.pg-slot.g1{border-color:var(--red)}.pg-slot.g2{border-color:var(--gold)}
+.pg-slot.g3{border-color:var(--plum)}.pg-slot.g4{border-color:var(--mut)}.pg-slot.g5{border-color:var(--amber)}
+.pg-sl{font:inherit;font-size:var(--fs1);color:var(--mut);background:none;border:0;padding:0 0 4px;cursor:pointer}
+.pg-sl:hover,.pg-sl:focus-visible{color:var(--ink);text-decoration:underline}
+.pg-en{font-size:var(--fs1);color:var(--mut);margin-top:4px}
+.pg-x{margin-top:8px;font-size:var(--fs2)}
+.pg-note{margin-top:8px;font-size:var(--fs2)}
+.pg-g{font-weight:700;font-size:var(--fs3);margin:16px 0 4px}
+.pg-card{border-top:1px solid var(--line);border-left:3px solid transparent;padding:12px 0 12px 8px;margin-left:-11px;display:grid;gap:8px;scroll-margin-top:8px}
+.pg-card.pg-on{border-left-color:var(--brand)}
+.pg-h b{font-size:var(--fs3)}
+.pg-s .zh{font-size:var(--fs3)}
+.pg-s .spk,.pg-say .spk{vertical-align:middle;margin-left:4px}
+.pg-s b.hit,.dc-posline b.hit{color:var(--brand);cursor:pointer;white-space:nowrap}
+.pg-k{font-size:var(--fs2)}
+.pg-p,.pg-t{font-size:var(--fs2)}
+.pg-p .lab,.pg-t .lab{display:inline;font-size:var(--fs1);font-weight:700;color:var(--mut);margin-right:4px}
+.pg-trap{border-left:3px solid var(--red);padding-left:8px;display:grid;gap:4px;font-size:var(--fs2)}
+.pg-trap .bad,.pg-x .bad{color:var(--red);font-weight:700}
+.pg-trap .good{color:var(--acc);font-weight:700}
+.pg-lu{font-size:var(--fs1);color:var(--mut);display:grid;gap:2px}
+.pg-acts{display:flex;gap:8px;flex-wrap:wrap}
 html{--zika-css-whole:1}

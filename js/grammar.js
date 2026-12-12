@@ -166,7 +166,8 @@ function renderGram(){
    Families: every pattern up to the learner's lesson, family by family. Which view shows, which row is open and
    whether a card shows all its sentences is the page's own memory: none of it is in the deck. */
 let gramView='lesson', gramMore=false, gramFam='';
-function gramViews(){return `<div class="seg wide"><button class="${gramView==='lesson'?'on':''}" onclick="gramSetView('lesson')">Lessons</button><button class="${gramView==='fam'?'on':''}" onclick="gramSetView('fam')">Families</button></div>`;}
+function gramViews(){return `<div class="seg wide"><button class="${gramView==='lesson'?'on':''}" onclick="gramSetView('lesson')">Lessons</button><button class="${gramView==='fam'?'on':''}" onclick="gramSetView('fam')">Families</button></div>
+  <div class="pg-door"><button type="button" class="link" onclick="pgOpen()">Parts of speech</button> · what each kind of word does, and how they make a sentence</div>`;}
 function gramSetView(v){gramView=v;renderGram();}
 /* What a row says: the pattern's Chinese, and a few words of English. Both are cut from the point's own title
    ("幸虧… · fortunately, luckily", "會 — learned ability"); a title that is all English ("Measure words 樓 and 棟")
