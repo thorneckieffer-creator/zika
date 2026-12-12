@@ -171,7 +171,13 @@ function bootListen(){
     if(!dcIsOpen())return;
     /* the one sheet opened from inside the dictionary (the guide, a label's sheet: shFront) lies in front of it: the keys are that sheet's, Esc closes it */
     const front=document.getElementById('shSheet');
-    if(front&&front.style.display==='flex'&&(document.getElementById('dcSheet').compareDocumentPosition(front)&4))return;
+    if(front&&front.style.display==='flex'&&(document.getElementById('dcSheet').compareDocumentPosition(front)&4)){
+      e.stopImmediatePropagation();   /* still nothing behind the two sheets hears it: a 3 would grade the card no one can see */
+      if(e.key==='Escape'){e.preventDefault();if(!shAsking()){shClose();if(view==='my')renderMy();}return;}
+      shSheetKey(e);   /* the Try quiz's 1–4 and Enter */
+      if(!e.defaultPrevented&&!front.contains(e.target)&&e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();
+      return;
+    }
     e.stopImmediatePropagation();
     if(e.key==='Escape'){e.preventDefault();dcClose();return;}
     const sheet=document.getElementById('dcSheet');

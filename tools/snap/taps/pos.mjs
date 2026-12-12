@@ -69,6 +69,14 @@ export default { at: Date.parse('2026-12-11T09:30:00+08:00'), steps: [
       document.querySelector('.dc-posline .link').click(); await PT.guide(); __key('Escape'); await PT.wait();
       PT.ok(!PT.sheet() && dcIsOpen() && dcTop() === '羨慕', 'Escape did not close the guide in front of the entry, and only it');
       __key('Escape'); PT.ok(!dcIsOpen(), 'a second Escape did not close the entry'); return 'front first'` },
+  { name: 'keys-stop-at-the-front', noShot: true, js: `shClose(); go('rev'); await PT.wait(); PT.ok(TS.on && TS.cur, 'no sitting to test against');
+      tmSitReveal(); await PT.wait(); const card = TS.cur, done = (tmGet().days[tmToday()] || {}).done || 0;
+      dcOpen('羨慕'); for (let i = 0; i < 40 && !document.querySelector('.dc-posline .link'); i++) await PT.wait(50);
+      document.querySelector('.dc-posline .link').click(); await PT.guide();
+      for (const k of ['3', '1', 'Enter', ' ', 'g', 'l']) { __key(k); await PT.wait(); }
+      PT.ok(view === 'rev' && TS.cur === card && ((tmGet().days[tmToday()] || {}).done || 0) === done, 'a key reached the card behind the guide and the entry');
+      PT.ok(PT.sheet() && dcIsOpen(), 'a key closed a sheet');
+      __key('Escape'); __key('Escape'); await PT.wait(); return 'nothing behind moved'` },
   { name: 'guide-from-a-label', js: `shClose(); lvCatOpen('pos-Vs'); await PT.wait(120);
       PT.ok(/^Adjective · Vs/.test(PT.txt(PT.sheet().querySelector('.sheet-h b'))), 'the label card is not titled in English: ' + PT.txt(PT.sheet().querySelector('.sheet-h b')));
       PT.btn(PT.sheet(), 'Its page in Parts of speech').click(); const s = await PT.guide(); await PT.wait();
