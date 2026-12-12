@@ -16,6 +16,24 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Local and unpushed, waiting for his yes:** v77, one commit on `main` (`v77 — less on every page, and more of it answers a tap`), passed by the checker on its fourth pass. The work commits are kept on the branches `prompt-10-wip` and `v77`.
 
+**Also local, after it, and NOT checked:** v78, from prompt 09 part 1 (`ade2c1a`, "unchecked" in its message). Push v77 alone (`git push origin 5d49153:main`) unless v78 has had its PASS by then.
+
+## Prompt 09 (harden what is live), where it stopped on 12 December
+
+It was time-boxed. Parts 2–4 were built at the same time by three agents, each in its own worktree branched from v77. None of the three is merged.
+
+| Part | Where it is | State |
+|---|---|---|
+| 0 · the notes tell the truth | `main`, `25fde3b` | done |
+| 1 · parts of speech in plain English, and the guide | `main`, `ade2c1a` (v78) | **unchecked.** The checker failed it three times. Every point it raised is fixed and has a harness step; the last one (with the guide in front of a dictionary entry, Escape closed the entry hidden behind it, and keys went to the entry) is fixed in `js/boot.js` and held by `taps-pos` `escape-closes-the-front`, which fails without the fix. Per [releasing.md](releasing.md#the-checker) the checker was not run a fourth time without his word. Next: his word, then one checker pass on `ade2c1a`. What it is: [feature-map.md](feature-map.md) "Parts of speech", [decisions.md](decisions.md) 2026-12-12. |
+| 2 · spread the older books' wall | branch `worktree-agent-a128915bd07d71e21`, `4a7b208` | built and harness-checked by its agent; no checker pass. On a copy of his deck: 255 overdue, 501 cards moved, Book 3 untouched, today's set identical. **Before it ships:** `TM_WALL_FROM` in `js/term.js` is `'2026-12-13'` and must be the first day it is live; then run `node tools/term_sim.mjs spread --deck <copy> --md 1` again and replace its table in [term-system.md](term-system.md). It is still numbered v77, so it needs rebasing onto v78 (or v77) and its own number. |
+| 3 · the devices block and the one-tap report | branch `worktree-agent-aec3d5431795fdcde`, `7baca6a` + `e5fa976` | **unfinished.** Its agent stopped while waiting for its own harness comparison. `e5fa976` is its last three changed lines, saved as found and untested. Read its diff before going on. |
+| 4 · his real pace | branch `worktree-agent-a536c306c19625f91`, `7631299` + `23bc7ee` | **unfinished** the same way: timed sittings, Today's time at his pace, Brain's line, the long-day line. Its harness check did not finish. |
+| 5 · what the checkers left open | — | not reached |
+| 6 · clean-up | — | not reached |
+
+The worktrees are under `.claude/worktrees/`. Leave them there until their branches are merged or dropped.
+
 ## v77 (Prompt 10): less on every page, and more of it answers a tap
 
 The five rules are in [design.md](design.md#the-five-rules-v77-thorne-12-december-2026) and are lines 39–44 of the checklist the checker tests every release against. The parts every page is built from are in [architecture.md](architecture.md#app-shell); what each page now looks like is in the feature map; the reasons are in [decisions.md](decisions.md). **Nothing in the deck changed:** no field, no migration, no new setting. What a page remembers (the last Brain view, which explanations have been read) is in `zika_ui` on the device, outside the deck.
