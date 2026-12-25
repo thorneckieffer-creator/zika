@@ -35,3 +35,34 @@ g34-5 | 上 has many uses and each one goes with its own object: 上課, 上班,
 g34-6 | 非 and 不可 come together: 非去不可; drop 不可 and the sentence turns into its opposite.
 g34-7 | It is 對…來說, with the person in the middle: 對我來說; 對我說 means "said to me".
 g34-8 | 講究 takes its object with 對 before it: 對吃很講究, not 講究吃很.
+g35-1 | The place opens the sentence and the people or things come last: 車上坐滿了人, not ✗ 人坐滿了車上.
+g35-2 | 想出來 is a new idea, out of nothing; 想起來 (Book 2 Lesson 3) is something you knew coming back. With 把, or with the object in front, 來 has to stay: 把名字寫出來, not ✗ 把名字寫出.
+g35-3 | A quality after 不如 must be a good one, because B is the better: ✗ 坐捷運不如坐公車慢. And 不如 can drop its adjective; 沒有…那麼 cannot.
+g35-4 | 再不 is “if you still don’t”, and trouble follows: 再不走就遲到了. It is not 再…也 (Book 3 Lesson 3), where the result stays the same however far you go: 再忙也要去.
+g35-5 | 掉 gets rid of things, it does not get them: 賣掉, 丟掉, but ✗ 買掉. When the person goes off with the thing it is 走: 帶走, 拿走, not ✗ 帶掉.
+g35-6 | 居然 sits after the subject, right before the verb: 他居然忘了. English opens with “Surprisingly, …”; Chinese does not: ✗ 居然，他忘了.
+g35-7 | 既然 does not explain why something happened, that is 因為: ✗ 既然下雨，我沒去. After 既然 comes a decision or advice, and 就 follows the second subject: 既然下雨，我們就別去了.
+g35-8 | Only an action that can go on: 說個不停, 下個不停, but ✗ 高興個不停. And nothing follows 不停: the object goes in front, 電話打個不停, not ✗ 打個不停電話.
+g36-1 | Only for what has already happened; for a plan say 因為…所以: ✗ 因為明天有事，我才不能去.
+g36-2 | Complaints only: ✗ 這裡的菜便宜不說，也很新鮮. Two good things take 不但…還: 不但便宜，還很新鮮.
+g36-3 | 再加上 adds one more cause, so say what came of it; to add one more argument and stop there, use 再說: 太遠了，再說我也沒錢.
+g36-4 | 就是 names the one exception, so its half goes against the first: 什麼都有，就是沒有咖啡, not ✗ 什麼都有，就是有咖啡.
+g36-5 | The price you pay goes after 寧可 and what you want after 也要; do not turn them round: ✗ 我寧可吃到牛肉麵，也要等半個小時.
+g36-6 | 像你這樣的人 is “people like you”, a kind of person; 他像你一樣 is “he is like you”, a comparison. Here 的 and a noun must follow.
+g36-7 | Two reasons or two sides, not two actions at once: 一邊吃飯一邊看電視, not ✗ 一方面吃飯，一方面看電視.
+g36-8 | What follows 隨著 must itself be changing: 隨著天氣越來越冷, not ✗ 隨著天氣很冷. In everyday talk, 越來越 alone is enough.
+g37-1 | 亂 always blames; when you mean “as you like” it is 隨便: say 隨便坐 to a guest, not ✗ 亂坐.
+g37-2 | The subject is two people or more, the verb is the same both times, and nothing follows 的: 我們各付各的, not ✗ 我各付各的.
+g37-3 | 就算 is “even supposing” (for a plain fact, 雖然) and its second half takes 也, never 可是: ✗ 就算下雨，可是我要去. 不管 would need a question form: 不管下不下雨.
+g37-4 | “Because of” is still 因為, now with a noun where Book 1 had a sentence: 因為颱風的關係. Not ✗ 為了颱風: 為了 gives a purpose, not a cause.
+g37-5 | The statement comes first and the reasons after it, and the count goes on: 一來…，二來…, not ✗ 一來…，一來… (that shape is 一方面…，一方面…).
+g37-6 | Action verbs only, and no object after it; the object moves to the front: 這件事我想來想去, not ✗ 我想來想去這件事.
+g37-7 | It keeps its 了: 我不再去了, not ✗ 我不再去. To tell someone else to stop, say 別再…了: 別再問了.
+g38-1 | Both halves stay possible: 不是今天，就是明天 is “today or tomorrow”; 不是今天，而是明天 is “not today but tomorrow”.
+g38-2 | 就算了 closes a sentence (“then never mind”); 就算 opens one (“even if”) and needs 也: 你不去就算了, but 就算你不去，我也要去.
+g38-3 | 這樣一來 gives the result of a fact just mentioned, so it cannot start a conversation; for “if this goes on” say 這樣下去: 你天天熬夜，這樣下去會生病.
+g38-4 | 早就 looks back and keeps its 了: 我早就知道了; without the 了 it sounds unfinished, and for a plain “already” 已經 is enough.
+g38-5 | 起 closes the time phrase and 從 opens it: 從明天起, not ✗ 從起明天 or ✗ 明天從起; when just talking, 從明天開始 is more natural.
+g38-6 | 卻 never goes before the subject: ✗ 卻他沒來 → 他卻沒來; 可是 and 但是 can stand in front of the subject, 卻 cannot.
+g38-7 | 而 takes the place of 所以 and sits right before the second verb, with one subject for both halves: 他因為生病而沒來, ✗ 他因為生病而所以沒來.
+g38-8 | This 經過 takes a process and a result must follow: 經過多年的努力，他成功了; with a place after it, it is only the verb “to pass”: 經過學校.

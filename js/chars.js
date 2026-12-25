@@ -58,7 +58,7 @@ let STROKES=null,STROKESP=null;
 function loadStrokes(){
   if(STROKES)return Promise.resolve(STROKES);
   if(STROKESP)return STROKESP;
-  STROKESP=fetch('assets/strokes.json?v=2')   /* bump ?v= whenever strokes.json changes, here and in sw.js */
+  STROKESP=fetch('assets/strokes.json?v=3')   /* bump ?v= whenever strokes.json changes, here and in sw.js */
     .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{STROKES=d;return d;}).catch(()=>{STROKES={};return STROKES;});
   return STROKESP;
 }

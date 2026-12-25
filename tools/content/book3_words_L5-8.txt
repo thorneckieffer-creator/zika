@@ -1,0 +1,320 @@
+# Book 3 Lessons 5–8: the textbook's word lists, 294 entries (當代中文課程 3-2).
+# Written 25 December 2026 by Thorne's consulting session, read off the photos of his own textbook and checked
+# entry by entry against the printed pages (order, characters, pinyin, part of speech, meaning).
+# Checked again against the photos on 25 December by the developer session, every entry: nine meanings were the
+# book's shortened and now read as printed (L5 迷 撞衫 害 · L6 隨便 · L7 改 追 下決心 · L8 狀元 EMBA), and 隨著's
+# simplified form is 随着. 幸福 keeps "happiness": the book prints "happyiness".
+# Word metadata only. The book's dialogues, essays and example sentences are not here and never go in this repository.
+#
+# == B3 L5 | Chinese title | English title        opens a lesson
+# set.number | word | pinyin | part of speech | meaning | simplified (left out when it is the same)
+#
+#   set       1 = 生詞一 (the dialogue), 2 = 生詞二 (the reading): this is the DLGMAP digit
+#   number    the number printed in the book; the order is the book's order
+#   part of speech   the book's label; Ph for the entries the book lists under Phrases; empty for its Names
+#   meaning   the book's gloss, except the four people (李文彥, 美真, 家華, 吳寶春), worded so that isName() knows them
+#
+# The pinyin is the book's, Taiwan readings included: 主角 zhǔjiǎo, 熟 shóu, 期望 qíwàng, 期中考 qízhōng kǎo,
+# 企業家 qìyèjiā, 跌倒 dié dǎo. Never "correct" one to a mainland reading.
+
+== B3 L5 | 現在流行什麼？ | What Are the Trends Now?
+1.01 | 流行 | liúxíng | Vst | popular |
+1.02 | 唉 | āi | Ptc | Oh no! Oh boy! |
+1.03 | 演唱會 | yǎnchànghuì | N | concert | 演唱会
+1.04 | 塞車 | sāichē | Vs | net congestion, jam | 塞车
+1.05 | 上線 | shàngxiàn | V-sep | to log in, go online | 上线
+1.06 | 成功 | chénggōng | Vp | to succeed |
+1.07 | 倒楣 | dǎoméi | Vs | out of luck, down on one's luck | 倒霉
+1.08 | 樂團 | yuètuán | N | (music) band | 乐团
+1.09 | 唱 | chàng | V | to sing |
+1.10 | 興奮 | xīngfèn | Vs | excited | 兴奋
+1.11 | 迷 | mí | Vst | to be enamored with, be into, be enchanted by, be obsessed with |
+1.12 | 歌詞 | gēcí | N | lyrics | 歌词
+1.13 | 難過 | nánguò | Vs | sad | 难过
+1.14 | 不如 | bùrú | Vst | inferior to |
+1.15 | 現場 | xiànchǎng | N | live; lit. on-site | 现场
+1.16 | 跳 | tiào | Vi | to jump |
+1.17 | 整 | zhěng | Det | entire, whole |
+1.18 | 震動 | zhèndòng | Vi | to vibrate, to shake | 震动
+1.19 | 漫畫 | mànhuà | N | comics | 漫画
+1.20 | 內容 | nèiróng | N | content | 内容
+1.21 | 色情 | sèqíng | Vs | pornographic; obscene |
+1.22 | 放鬆 | fàngsōng | Vst | to relax | 放松
+1.23 | 心情 | xīnqíng | N | mood |
+1.24 | 五月天 | Wǔyuètiān |  | Mayday (name of a Taiwanese rock band) |
+1.25 | 算了 | suàn le | Ph | forget it; let it be! |
+1.26 | 受歡迎 | shòu huānyíng | Ph | well-received; well-liked; popular | 受欢迎
+1.27 | 擠滿 | jǐmǎn | Ph | crowded with, packed with | 挤满
+1.28 | 租書店 | zūshū diàn | Ph | book rental store | 租书店
+1.29 | 平板電腦 | píngbǎn diànnǎo | Ph | tablet computer | 平板电脑
+1.30 | 智慧型手機 | zhìhuìxíng shǒujī | Ph | smartphone | 智慧型手机
+1.31 | 殺時間 | shā shíjiān | Ph | to kill time | 杀时间
+1.32 | 漫畫展 | mànhuà zhǎn | Ph | comic (book) exhibition | 漫画展
+1.33 | 來不及 | lái bù jí | Ph | not be in time for, not make it on time | 来不及
+2.01 | 撞衫 | zhuàngshān | Vs | "wardrobe clash", more than one person unintentionally wearing duplicate garments |
+2.02 | 它 | tā | N | it |
+2.03 | 塞 | sāi | V | to stuff, cram, squeeze (into) |
+2.04 | 當季 | dāngjì | N | in season | 当季
+2.05 | 款式 | kuǎnshì | N | style (of clothes) |
+2.06 | 連續劇 | liánxùjù | N | TV series | 连续剧
+2.07 | 主角 | zhǔjiǎo | N | leading role, leading actor |
+2.08 | 甜美 | tiánměi | Vs | sweet and cute, lovely |
+2.09 | 寄 | jì | V | to mail |
+2.10 | 居然 | jūrán | Adv | unexpectedly, counter to assumption |
+2.11 | 害 | hài | V | adversely impacting somebody so that they… |
+2.12 | 既然 | jìrán | Conj | since, given that… |
+2.13 | 服裝 | fúzhuāng | N | clothing, garments | 服装
+2.14 | 媒體 | méitǐ | N | the media | 媒体
+2.15 | 方式 | fāngshì | N | method, ways |
+2.16 | 吸引 | xīyǐn | Vst | to attract, to draw |
+2.17 | 避免 | bìmiǎn | V | to avoid |
+2.18 | 包包 | bāobāo | N | bag, purse |
+2.19 | 商人 | shāngrén | N | businessperson |
+2.20 | 產品 | chǎnpǐn | N | product | 产品
+2.21 | 電子 | diànzǐ | N | electronics | 电子
+2.22 | 市場 | shìchǎng | N | market | 市场
+2.23 | 新型 | xīnxíng | Vs-attr | new style |
+2.24 | 落伍 | luòwǔ | Vs | behind the times, passé, old-fashioned |
+2.25 | 知音 | zhīyīn | N | bosom buddy, confidant |
+2.26 | 想像 | xiǎngxiàng | V | to imagine |
+2.27 | 喇叭褲 | lǎbākù | N | bell-bottom pants | 喇叭裤
+2.28 | 印象 | yìnxiàng | N | impression |
+2.29 | 遊戲 | yóuxì | N | game | 游戏
+2.30 | 化妝 | huàzhuāng | V-sep | to apply cosmetics, to make up | 化妆
+2.31 | 一模一樣 | yìmó yíyàng | Ph | identical | 一模一样
+2.32 | 淺藍色 | qiǎn lánsè | Ph | light blue | 浅蓝色
+2.33 | 脫掉 | tuōdiào | Ph | to take off (clothing) | 脱掉
+2.34 | 小題大作 | xiǎotí dàzuò | Ph | to make a mountain out of a molehill, to make a big deal of nothing | 小题大作
+2.35 | 推出 | tuīchū | Ph | to introduce, to roll out (products) |
+
+== B3 L6 | 到鄉下住一晚！ | Spending the Night in the Countryside
+1.01 | 李文彥 | Lǐ Wényàn |  | name of a man, an American-born Chinese | 李文彦
+1.02 | 表哥 | biǎogē | N | cousin (older male cousin, from a female lineage) |
+1.03 | 隨便 | suíbiàn | Adv | as one pleases oneself, to act freely | 随便
+1.04 | 種 | zhòng | V | to grow (plants) | 种
+1.05 | 蔬菜 | shūcài | N | vegetable |
+1.06 | 農夫 | nóngfū | N | farmer | 农夫
+1.07 | 減少 | jiǎnshǎo | V | to reduce, to decrease | 减少
+1.08 | 農藥 | nóngyào | N | pesticide | 农药
+1.09 | 天然 | tiānrán | Vs-attr | natural |
+1.10 | 堆肥 | duīféi | N | compost |
+1.11 | 辛苦 | xīnkǔ | Vs | tough, hard, bitter (life, work, etc.) |
+1.12 | 地位 | dìwèi | N | position, status |
+1.13 | 收入 | shōurù | N | income |
+1.14 | 利潤 | lìrùn | N | profit | 利润
+1.15 | 屋子 | wūzi | N | house |
+1.16 | 番茄 | fānqié | N | tomato |
+1.17 | 品種 | pǐnzhǒng | N | variety, species | 品种
+1.18 | 氣候 | qìhòu | N | climate | 气候
+1.19 | 長 | zhǎng | Vi | to grow | 长
+1.20 | 熟 | shóu | Vp | to be ripe, to ripen |
+1.21 | 片 | piàn | M | measure word for a stretch, swath (of land) |
+1.22 | 田 | tián | N | field, plot of land, paddy |
+1.23 | 照顧 | zhàogù | V | to take care of | 照顾
+1.24 | 敢 | gǎn | Vaux | to dare |
+1.25 | 條件 | tiáojiàn | N | terms, conditions, (here) good qualities (in a prospective spouse) | 条件
+1.26 | 黑 | hēi | Vp | dark, black |
+1.27 | 摘下來 | zhāi xiàlái | Ph | to pluck, to pick (e.g., fruit from a tree) | 摘下来
+1.28 | 做不動 | zuò bú dòng | Ph | to be unable to physically function due to old age | 做不动
+1.29 | 基因改造 | jīyīn gǎizào | Ph | genetically modified |
+1.30 | 忙得過來 | máng de guòlái | Ph | to be able to manage everything | 忙得过来
+1.31 | 開玩笑 | kāi wánxiào | Ph | to joke, to kid | 开玩笑
+1.32 | 看天吃飯 | kàntiān chīfàn | Ph | livelihood depends on the whims of nature | 看天吃饭
+2.01 | 小農 | xiǎonóng | N | small farmer | 小农
+2.02 | 市集 | shìjí | N | bazaar, market |
+2.03 | 食材 | shícái | N | food materials, ingredients |
+2.04 | 產地 | chǎndì | N | place of origin | 产地
+2.05 | 盡量 | jìnliàng | Adv | to do one's best to | 尽量
+2.06 | 友善 | yǒushàn | Vs | friendly |
+2.07 | 對待 | duìdài | V | to treat | 对待
+2.08 | 土地 | tǔdì | N | land |
+2.09 | 信任 | xìnrèn | Vst | to trust |
+2.10 | 寧可 | níngkě | Vst | would rather | 宁可
+2.11 | 跑 | pǎo | Vi | to run |
+2.12 | 支持 | zhīchí | V | to support |
+2.13 | 文章 | wénzhāng | N | article |
+2.14 | 推銷 | tuīxiāo | V | to promote, to market | 推销
+2.15 | 其中 | qízhōng | N | of these, of which, amongst which |
+2.16 | 師傅 | shīfù | N | master (of a trade) | 师傅
+2.17 | 農村 | nóngcūn | N | farming village | 农村
+2.18 | 長大 | zhǎngdà | Vi | to grow up | 长大
+2.19 | 幫助 | bāngzhù | V | to help | 帮助
+2.20 | 拜訪 | bàifǎng | V | to pay someone a visit | 拜访
+2.21 | 出產 | chūchǎn | V | to produce | 出产
+2.22 | 由於 | yóuyú | Conj | due to, because of | 由于
+2.23 | 許多 | xǔduō | Det | many | 许多
+2.24 | 接近 | jiējìn | Vst | to come close to, to approach |
+2.25 | 自然 | zìrán | N | nature |
+2.26 | 變成 | biànchéng | Vpt | to become | 变成
+2.27 | 休閒 | xiūxián | Vs | leisure | 休闲
+2.28 | 隨著 | suízhe | Prep | along with, with the happening of | 随着
+2.29 | 觀光 | guānguāng | Vi | to tour, to sightsee | 观光
+2.30 | 消費 | xiāofèi | Vi | to be a consumer, to purchase things | 消费
+2.31 | 安靜 | ānjìng | Vs | quiet | 安静
+2.32 | 消失 | xiāoshī | Vp | to disappear |
+2.33 | 出問題 | chū wèntí | Ph | to go wrong, to have problems | 出问题
+2.34 | 一方面 | yì fāngmiàn | Ph | on the one hand |
+
+== B3 L7 | 我最親的家「人」 | My Closest “Family”
+1.01 | 親 | qīn | Vs | close (as of familial relationship) | 亲
+1.02 | 爺爺 | yéye | N | grandpa (father's side) | 爷爷
+1.03 | 鄰居 | línjū | N | neighbor | 邻居
+1.04 | 狗 | gǒu | N | dog |
+1.05 | 叫 | jiào | Vi | to bark |
+1.06 | 嗯 | en | Ptc | an interjection indicating the speaker's agreement |
+1.07 | 奶奶 | nǎinai | N | grandma (father's side) |
+1.08 | 過世 | guòshì | Vp | to die, pass away (honorific) | 过世
+1.09 | 領養 | lǐngyǎng | V | to adopt | 领养
+1.10 | 隻 | zhī | M | measure word for animals | 只
+1.11 | 可愛 | kě'ài | Vs | cute | 可爱
+1.12 | 孤單 | gūdān | Vs | lonely | 孤单
+1.13 | 牠 | tā | N | it (animals) | 它
+1.14 | 髒 | zāng | Vs | dirty | 脏
+1.15 | 洗澡 | xǐzǎo | V-sep | to take a bath |
+1.16 | 養 | yǎng | V | to raise, to keep | 养
+1.17 | 亂 | luàn | Adv | arbitrarily, without rhyme or reason | 乱
+1.18 | 咬 | yǎo | V | to bite |
+1.19 | 打 | dǎ | V | to hit, beat, smack, slap |
+1.20 | 分手 | fēnshǒu | Vp | to break up (said of romantic relationships) |
+1.21 | 緊張 | jǐnzhāng | Vs | tense | 紧张
+1.22 | 減輕 | jiǎnqīng | V | to reduce | 减轻
+1.23 | 送 | sòng | V | to take to |
+1.24 | 美容院 | měiróngyuàn | N | beauty salon |
+1.25 | 推車 | tuīchē | N | stroller | 推车
+1.26 | 主人 | zhǔrén | N | master, owner |
+1.27 | 相處 | xiāngchǔ | Vi | to get along (with), to spend time together | 相处
+1.28 | 生 | shēng | V | to give birth, to bear |
+1.29 | 寵物 | chǒngwù | N | pet | 宠物
+1.30 | 單身 | dānshēn | Vs | to be single | 单身
+1.31 | 醫院 | yīyuàn | N | hospital | 医院
+1.32 | 意見 | yìjiàn | N | suggestion, opinion | 意见
+1.33 | 建立 | jiànlì | V | to establish |
+1.34 | 散步 | sànbù | V-sep | to take a walk |
+1.35 | 家庭 | jiātíng | N | family |
+1.36 | 真正 | zhēnzhèng | Vs-attr | real, true, genuine |
+1.37 | 幸福 | xìngfú | N | happiness, blessing |
+1.38 | 跌倒 | dié dǎo | Ph | to fall down |
+1.39 | 當成 | dāng chéng | Ph | to consider, view as, regard | 当成
+1.40 | 忍不住 | rěn bú zhù | Ph | to be beyond the limits of endurance |
+2.01 | 多元 | duōyuán | Vs-attr | diverse, diversified |
+2.02 | 阿姨 | āyí | N | aunt (mother's sisters) |
+2.03 | 先生 | xiānshēng | N | husband |
+2.04 | 下班 | xiàbān | V-sep | to get off work |
+2.05 | 改 | gǎi | V | correct, check (homework) |
+2.06 | 公公 | gōnggōng | N | father-in-law (of a female) |
+2.07 | 全 | quán | Adv | completely, entirely |
+2.08 | 靠 | kào | V | to depend on, rely on |
+2.09 | 單親 | dānqīn | Vs-attr | single parent | 单亲
+2.10 | 貴族 | guìzú | N | nobility, aristocrat | 贵族
+2.11 | 時代 | shídài | N | period, time of | 时代
+2.12 | 強 | qiáng | Vs | strong | 强
+2.13 | 追 | zhuī | V | to go after someone trying to establish a relationship of love, to chase |
+2.14 | 自由 | zìyóu | Vs | free |
+2.15 | 獨立 | dúlì | Vs | independent | 独立
+2.16 | 安排 | ānpái | V | to handle, to arrange |
+2.17 | 享受 | xiǎngshòu | Vst | to enjoy |
+2.18 | 身邊 | shēnbiān | N | by one's side | 身边
+2.19 | 伴 | bàn | N | companion |
+2.20 | 同居 | tóngjū | Vi | to live together (as a couple), to cohabit |
+2.21 | 成家 | chéngjiā | Vp | to set up a family, to marry (from the male's perspective) |
+2.22 | 負擔 | fùdān | V | to bear (a burden, responsibility) | 负担
+2.23 | 養家 | yǎngjiā | V-sep | to support one's family | 养家
+2.24 | 責任 | zérèn | N | responsibility | 责任
+2.25 | 亂 | luàn | Vs | to be in turmoil, be in chaos | 乱
+2.26 | 教養 | jiàoyǎng | V | to raise, bring up, train, educate (one's children) | 教养
+2.27 | 接受 | jiēshòu | V | to accept |
+2.28 | 組成 | zǔchéng | V | to form | 组成
+2.29 | 道德 | dàodé | Vs | moral |
+2.30 | 因此 | yīncǐ | Conj | therefore, so |
+2.31 | 完整 | wánzhěng | Vs | complete, integral, whole |
+2.32 | 美真 | Měizhēn |  | name of a woman |
+2.33 | 家華 | Jiāhuá |  | name of a man | 家华
+2.34 | 風雲人物 | fēngyún rénwù | Ph | mover and shaker, popular and influential person | 风云人物
+2.35 | 下決心 | xià juéxīn | Ph | to resolve oneself, make up one's mind (to do something) | 下决心
+
+== B3 L8 | 我想做自己 | I Just Want to Be Myself
+1.01 | 整夜 | zhěngyè | N | all night |
+1.02 | 開 | kāi | V | to turn on, to power on | 开
+1.03 | 燈 | dēng | N | light, lamp | 灯
+1.04 | 電玩 | diànwán | N | video game | 电玩
+1.05 | 球賽 | qiúsài | N | ball game | 球赛
+1.06 | 激動 | jīdòng | Vs | to be excited | 激动
+1.07 | 喊 | hǎn | Vi | to yell, shout |
+1.08 | 公職 | gōngzhí | N | government posts | 公职
+1.09 | 其實 | qíshí | Adv | in fact, actually | 其实
+1.10 | 公務員 | gōngwùyuán | N | civil servant | 公务员
+1.11 | 煩 | fán | Vs | a "drag", a pain in the neck | 烦
+1.12 | 聽話 | tīnghuà | Vs-sep | to listen, to obey | 听话
+1.13 | 失業率 | shīyèlǜ | N | unemployment rate | 失业率
+1.14 | 門 | mén | M | measure word for academic courses | 门
+1.15 | 讀書 | dúshū | V-sep | to study | 读书
+1.16 | 學分 | xuéfēn | N | (academic) credits | 学分
+1.17 | 修 | xiū | V | to take (courses) |
+1.18 | 專心 | zhuānxīn | Vs | to focus on, concentrate | 专心
+1.19 | 修課 | xiūkè | V-sep | to take a class | 修课
+1.20 | 輔系 | fǔxì | N | minor (in college) | 辅系
+1.21 | 瘋 | fēng | Vp | to go crazy, to be insane | 疯
+1.22 | 誇張 | kuāzhāng | Vs | to be exaggerated | 夸张
+1.23 | 舉行 | jǔxíng | V | to hold (a conference, exhibition) | 举行
+1.24 | 遺憾 | yíhàn | Vs | regretful (that something undesirable happened), a pity, a shame | 遗憾
+1.25 | 兒子 | érzi | N | son | 儿子
+1.26 | 期望 | qíwàng | N | expectations |
+1.27 | 狀元 | zhuàngyuán | N | top-ranking in a public exam (originally the person with the highest marks on the imperial test) | 状元
+1.28 | 努力 | nǔlì | Vs | diligent in |
+1.29 | 怎麼回事 | zěnme huíshì | Ph | What's wrong? | 怎么回事
+1.30 | 大喊大叫 | dàhǎn dàjiào | Ph | to yell, yelling, shouting |
+1.31 | 期中考 | qízhōng kǎo | Ph | mid-term exam |
+1.32 | 密集班 | mìjí bān | Ph | intensive course |
+1.33 | 畢業展 | bìyè zhǎn | Ph | graduation exhibition | 毕业展
+1.34 | 服裝設計 | fúzhuāng shèjì | Ph | fashion design | 服装设计
+1.35 | 醫學系 | yīxué xì | Ph | department of medicine | 医学系
+1.36 | 行行出狀元 | hángháng chū zhuàngyuán | Ph | there is a leader in every industry | 行行出状元
+2.01 | 冠軍 | guànjūn | N | champion, championship | 冠军
+2.02 | 大賽 | dàsài | N | a major, usually international, competition | 大赛
+2.03 | 通過 | tōngguò | Vpt | to pass | 通过
+2.04 | 高級 | gāojí | Vs-attr | high level, advanced | 高级
+2.05 | 碩士 | shuòshì | N | master's degree | 硕士
+2.06 | 面試 | miànshì | N | interview | 面试
+2.07 | 卻 | què | Adv | but, yet | 却
+2.08 | 國中 | guózhōng | N | junior middle school | 国中
+2.09 | 學歷 | xuélì | N | educational background | 学历
+2.10 | 拒絕 | jùjué | V | to reject | 拒绝
+2.11 | 引起 | yǐnqǐ | Vpt | to stir up, generate, cause |
+2.12 | 彈性 | tánxìng | N | flexibility | 弹性
+2.13 | 改變 | gǎibiàn | V | to undergo change | 改变
+2.14 | 制度 | zhìdù | N | system |
+2.15 | 基礎 | jīchǔ | N | foundation, fundamentals | 基础
+2.16 | 認真 | rènzhēn | Vs | earnest, serious | 认真
+2.17 | 公平 | gōngpíng | Vs | fair |
+2.18 | 出生 | chūshēng | Vp | to be born |
+2.19 | 窮 | qióng | Vs | poor | 穷
+2.20 | 父親 | fùqīn | N | father | 父亲
+2.21 | 母親 | mǔqīn | N | mother | 母亲
+2.22 | 學徒 | xuétú | N | apprentice | 学徒
+2.23 | 吃苦 | chīkǔ | Vs-sep | experience tough times |
+2.24 | 明白 | míngbái | Vst | to understand |
+2.25 | 當兵 | dāngbīng | V-sep | to be a soldier, to do military service | 当兵
+2.26 | 認字 | rènzì | Vi | to learn characters | 认字
+2.27 | 烘焙 | hōngbèi | V | to bake |
+2.28 | 學習 | xuéxí | V | to study | 学习
+2.29 | 技術 | jìshù | N | skills | 技术
+2.30 | 藝術 | yìshù | N | art | 艺术
+2.31 | 經過 | jīngguò | Prep | after | 经过
+2.32 | 終於 | zhōngyú | Adv | finally | 终于
+2.33 | 億 | yì | N | 100 million | 亿
+2.34 | 夢想 | mèngxiǎng | N | dream, ideals (not during sleep) | 梦想
+2.35 | 成為 | chéngwéi | Vpt | to become | 成为
+2.36 | 企業家 | qìyèjiā | N | entrepreneur | 企业家
+2.37 | 分店 | fēndiàn | N | branch store, branch office |
+2.38 | 原因 | yuányīn | N | reason |
+2.39 | 錄取 | lùqǔ | V | to accept (application), to admit | 录取
+2.40 | 成功 | chénggōng | Vs | successful |
+2.41 | 鼓勵 | gǔlì | V | to encourage | 鼓励
+2.42 | 吳寶春 | Wú Bǎochūn |  | name of a man, a famous baker from Taiwan | 吴宝春
+2.43 | 新加坡 | Xīnjiāpō |  | Singapore |
+2.44 | 日文 | Rìwén |  | Japanese language or writing |
+2.45 | 世界麵包大賽 | shìjiè miànbāo dàsài | Ph | The Bakery World Cup | 世界面包大赛
+2.46 | EMBA（高級管理人員工商管理碩士） | EMBA (gāojí guǎnlǐ rényuán gōngshāng guǎnlǐ shuòshì) | Ph | EMBA (Executive Master of Business Administration) | EMBA（高级管理人员工商管理硕士）
+2.47 | 小時候 | xiǎo shíhòu | Ph | in one's childhood | 小时候
+2.48 | 大開眼界 | dàkāi yǎnjiè | Ph | to have one's eyes opened | 大开眼界
+2.49 | X分之Y | X fēn zhī Y | Ph | pattern for indicating percentages or fractions |

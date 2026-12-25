@@ -131,7 +131,7 @@ details.guide .gd p{margin-bottom:8px}
 .wrow .mn{font-size:var(--fs1);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tag{font-size:var(--fs1);font-weight:700;color:var(--mut);white-space:nowrap}
 .tag.due{color:var(--red)} .tag.ok{color:var(--acc)} .tag.mat{color:var(--gold)} .tag.known{color:var(--blue)}
-.tag.simp{color:var(--plum);text-transform:none;letter-spacing:0;font-size:var(--fs1)}
+.tag.simp{color:var(--plum);text-transform:none;letter-spacing:0;font-size:var(--fs1);white-space:normal;overflow-wrap:anywhere;min-width:0}
 .wbtn{border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:var(--rs);width:30px;height:30px;font-size:var(--fs2);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
 .wbtn:hover{background:var(--tint);color:var(--ink)}
 .wbtn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -1090,7 +1090,7 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .lvlist{max-height:46vh;overflow:auto}
 .lvrow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:var(--fs1)}
 .lvrow .zh{font-size:var(--fs3);min-width:44px;flex:0 1 auto;max-width:8em;overflow-wrap:anywhere;line-height:1.25}
-.lvrow .py{min-width:64px;flex:none;color:var(--mut)}
+.lvrow .py{min-width:64px;flex:none;max-width:13em;overflow-wrap:anywhere;color:var(--mut)}   /* a long reading (EMBA's) folds; the row never pushes its tags out of the sheet */
 .lvrow .lvc,.lvrow .lvst{flex:none}
 .lvrow .mn{flex:1;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .lvcats{margin-top:8px}

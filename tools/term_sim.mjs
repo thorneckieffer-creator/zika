@@ -30,7 +30,8 @@ export function load() {
   for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
   for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
   const isName = w => /^a (woman|man) from/.test(w.m) || /name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);   /* as js/core.js has it */
-  const env = names => ({ words: l => LW[l] || [], dlg: id => DLG[id] || 0, skip: w => !names && isName(w) });
+  const noHan = w => !/[㐀-鿿]/.test(String(w.t).split('（')[0]);                                                                 /* as tmSkips has it (js/term.js) */
+  const env = names => ({ words: l => LW[l] || [], dlg: id => DLG[id] || 0, skip: w => (!names && isName(w)) || noHan(w) });
   const byId = {}; WORDS.forEach(w => byId[w.id] = w);
   return { tm: ctx, WORDS, BOOKS, LW, env, byId, isName };
 }
@@ -51,7 +52,7 @@ function termOf(A, S) { const b3 = A.BOOKS.find(b => b.n === 3); return S.term &
 function forecast() {
   const A = load(), { tm } = A, S = readDeck(), T = JSON.parse(JSON.stringify(termOf(A, S)));
   const assume = +opt('assume', 0), env = A.env(!!(S.settings || {}).includeNames);
-  if (assume) { const words = env.words; env.words = l => (words(l).length || !T.lessons[l]) ? words(l) : Array.from({ length: assume }, (_, i) => ({ id: 'x' + l + '-' + i, l, t: '?', m: '' })); }
+  if (assume) { const words = env.words; env.words = l => (words(l).length || !T.lessons[l]) ? words(l) : Array.from({ length: assume }, (_, i) => ({ id: 'x' + l + '-' + i, l, t: '字', m: '' })); }
   const M = tm.tmModel(T, env), from = opt('from', tm.tmDay(Date.parse(S._savedAt || new Date().toISOString()))), to = opt('to', T.end || tm.tmAdd(from, 80));
   /* the move to the ladder first, as the app does it on its first start */
   const cards = JSON.parse(JSON.stringify(S.cards || {}));

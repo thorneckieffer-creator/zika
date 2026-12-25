@@ -114,8 +114,10 @@ try {
     ok('the earlier release opens the deck', await until(`typeof S !== "undefined" && Object.keys(S.cards).length === ${Object.keys(JSON.parse(fx.shida_b1_fsrs_v2).cards).length} && !!document.querySelector("#vHome .card")`));
     await sleep(1500);   /* let it finish whatever it saves on opening */
     const held = `(() => { const d = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); const flat = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
-      return { cards: flat(d.cards), n: Object.keys(d.cards).length, my: flat(d.my), log: flat(d.log), hist: flat(d.hist), intro: flat(d.intro), flags: Object.keys(d.settings).filter(k => k[0] === '_' && d.settings[k]).sort().join(' '),
+      return { cards: flat(d.cards), n: Object.keys(d.cards).length, my: flat(d.my), log: flat(d.log), hist: flat({ ...d.hist, s: (d.hist.s || []).map(x => x.replace(/0+$/, '')) }), intro: flat(d.intro), flags: Object.keys(d.settings).filter(k => k[0] === '_' && d.settings[k]).sort().join(' '),
         keys: Object.keys(d).sort().join(' '), settings: flat(d.settings), code: localStorage.getItem('zika_sync_code'), device: localStorage.getItem('zika_device_id'), look: localStorage.getItem('zika_look'), stores: Object.keys(localStorage).sort().join(' ') }; })()`;
+    /* the history holds a stage for every word of the course, in order, a day to a string: a release that adds words
+       writes today's string longer, with a 0 for each new word, so the strings are compared without the 0s they end in */
     const before = await js(`return ${held}`);
     /* publish this release over it, as a push to the site does */
     cpSync(root, dir, { recursive: true, force: true, filter: p => !/^\/(\.git|\.claude|\.snap|voice-samples|zika-v17)(\/|$)/.test(p.slice(root.length)) && !skip(p) });

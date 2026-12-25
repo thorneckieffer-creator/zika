@@ -3,7 +3,7 @@
 
    It opens the app in headless Chrome with a fixed clock, a seeded Math.random and no network beyond
    this machine, walks through a script of screens and actions (tools/snap/scenarios.mjs) at phone and
-   tablet size (and, for the term, the tablet held upright), and records for every step: the page's HTML, the saved state, and a screenshot.
+   tablet size (and, where a scenario asks, the tablet held upright, or on its side under Safari's bars), and records for every step: the page's HTML, the saved state, and a screenshot.
    Two recordings of the same scenarios are then compared. A change that is meant to leave the app
    behaving exactly as before (folding layers, moving code between files) must compare as identical.
 
@@ -30,7 +30,8 @@ const argv = process.argv.slice(2), cmd = argv[0];
 const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 ? dflt : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 
 /* phone, the iPad on its side, and (only where a scenario asks for it) the iPad upright */
-const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false }, upright: { width: 820, height: 1180, mobile: true } };
+/* `side` is his iPad 10 on its side with Safari's bars (1180 × 796): only a scenario that names it runs at it */
+const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false }, upright: { width: 820, height: 1180, mobile: true }, side: { width: 1180, height: 796, mobile: false } };
 /* The moment every scenario starts at: a Friday morning in Taipei. */
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 

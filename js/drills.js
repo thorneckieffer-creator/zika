@@ -39,8 +39,10 @@ function drillWords(){
   else if(drillScope==='deck') pool=WORDS.filter(w=>tracked(w.id));
   else if(drillScope==='cat'){const c=lvCat(drillCat),seen=new Set();pool=c?c.w.map(id=>byId[id]).filter(w=>w&&!seen.has(w.t)&&seen.add(w.t)):[];}   /* a category's class words, each once (js/levels.js) */
   else pool=WORDS.filter(w=>w.l===drillLesson);
-  return pool.filter(w=>S.settings.includeNames||!isName(w));
+  return pool.filter(drAsks);
 }
+/* a word the drills ask: not a name while names are off, and not a term word the term never asks (EMBA) */
+function drAsks(w){return tmHas(w.id)?!tmSkips(w):S.settings.includeNames||!isName(w);}
 function drillPoints(){
   if(drillScope==='lesson') return (GRAMMAR[drillLesson]||[]);
   let out=[]; for(let l=1;l<=MAX_LN;l++) out=out.concat(GRAMMAR[l]||[]);

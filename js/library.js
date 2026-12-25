@@ -62,8 +62,10 @@ function libWordHtml(){
   const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), pi=(S.pick||[]).indexOf(id), mast=wordMastAt(id);
   const startable=(!st||st.k==='new')&&!tmHas(id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
   const b=(act,label,title,cls)=>`<button class="btn ghost${cls?' '+cls:''}" title="${title}" onclick="libWordAct('${act}')">${label}</button>`;
+  const out=tmHas(id)&&tmSkips(w);   /* never asked (a name while names are off, EMBA): nothing to line up, mark or add; cards it was given can still go */
   const acts=LIBS.ask?`<div class="lib-ask"><div class="lib-aq">Remove this word’s cards and their progress?</div>
       <div class="sacts">${b('remove','Yes, remove them','its cards are deleted','warn')}${b('keep','No, keep them','nothing changes')}</div></div>`
+    :out?`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>${st?b('ask','Remove from the deck','its cards and their progress are deleted'):''}</div>`
     :`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>
       ${startable?b('pick',pi>-1?`Learn-next line · place ${pi+1} · take it out`:'Learn this next','it jumps the textbook order',pi>-1?'on':''):''}
       ${b('hard',isHard(id)?'On the hard list · take it off':'Put on the hard list','the hard list is what the drills take first',isHard(id)?'on':'')}
@@ -130,9 +132,9 @@ function libLessonGroups(ln,by){
     ws.forEach(w=>{const r=T.res[w.id];put(!inIt(w)?'out':!r?'todo':r==='m'?'m':r==='r'||r==='l'?'w':'x',w);});
     order=[['x','✗ Can’t read it yet','miss'],['w','~ Reads it, can’t write it','mid'],['m','★ Wrote it','far'],['todo','Not sorted','none'],['out','Not in the crash course','none']];
   }else if((tmGet().lessons||{})[ln]){
-    /* as Today's bar counts them (tmBar, js/term.js) */
-    ws.forEach(w=>{const t=tmWordSt(w.id);put(!t?'none':t.g===1?'miss':t.r<=3?'early':'far',w);});
-    order=[['miss','Last write missed','miss'],['early','First three writes','early'],['far','Past the first three','far'],['none','Not started','none']];
+    /* as Today's bar counts them (tmBar, js/term.js); a word with nothing to write (EMBA) is in no set, and says so */
+    ws.forEach(w=>{const t=tmWordSt(w.id);put(tmSkips(w)?'out':!t?'none':t.g===1?'miss':t.r<=3?'early':'far',w);});
+    order=[['miss','Last write missed','miss'],['early','First three writes','early'],['far','Past the first three','far'],['none','Not started','none'],['out','Not asked in writing','none']];
   }else{
     ws.forEach(w=>put('c'+confOf(w.id),w));
     order=[['c1','Hard','miss'],['c2','Learning','mid'],['c3','Know','know'],['c4','Mastered','mast'],['c0','Not in the deck','none']];
@@ -174,7 +176,7 @@ function libLessonActs(ln){
   const a=[], u=notionLesson(ln), notion=u?`<a class="btn ghost nl" href="${esc(u)}" target="_blank" rel="noopener">Notion ↗</a>`:'';
   const pair=(...x)=>{x=x.filter(Boolean);return x.length?`<div class="lib-pair">${x.join('')}</div>`:'';};   /* short ones side by side: more of the words show above them */
   if(all.length&&term){
-    const fresh=all.filter(w=>!tmWordSt(w.id)&&(S.settings.includeNames||!isName(w))).length;
+    const fresh=all.filter(w=>!tmWordSt(w.id)&&!tmSkips(w)).length;
     a.push(b(`shClose();rhLesson(${ln},0)`,'聽寫 rehearsal','hear the lesson’s words one by one, write them all, then mark them'));
     if(fresh)a.push(b(`shClose();libTryFirst(${ln})`,`Try it first · ${fresh} not started`,'write each word not started yet before you see it: written right, it skips its first three writes'));
     a.push(pair(b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known'),notion));
@@ -201,7 +203,7 @@ function libTriage(ln,dlg){shClose();startTriage(ln,dlg);}
 /* "try it first": each word of the lesson not started yet, written before it is shown. Written right it is a cold
    write (three days out); otherwise it is met today and written from memory in today's set (tmWrite). */
 function libTryFirst(ln){
-  const ids=(LESSON_WORDS[ln]||[]).filter(w=>(S.settings.includeNames||!isName(w))&&!tmWordSt(w.id)).map(w=>w.id);
+  const ids=(LESSON_WORDS[ln]||[]).filter(w=>!tmSkips(w)&&!tmWordSt(w.id)).map(w=>w.id);
   drillDictRun(ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln));
 }
 

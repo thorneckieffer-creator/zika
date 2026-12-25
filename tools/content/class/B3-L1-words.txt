@@ -1,12 +1,12 @@
 不理想 | bù lǐxiǎng | not great (polite for 不好) | Grades and school | 12/4 |  |  | ~Ph
-期中考 | qízhōngkǎo | midterm (期 qí) | Grades and school | 12/4 | 🇹🇼 |  | ~N
+期中考 | qízhōngkǎo | midterm (期 qí) | Grades and school | 12/4 | 🇹🇼 | B3 L8 | ~N
 期末考 | qímòkǎo | final exam (期 qí) | Grades and school | 12/4 | 🇹🇼 |  | ~N
 書面報告 | shūmiàn bàogào | written report | Grades and school | 12/4 |  |  | ~N
 打報告 | dǎ bàogào | type up a report | Grades and school | 12/4 |  |  | ~Ph
 當人 | dàng rén | fail students (the teacher's side of 被當) | Grades and school | 12/4 | 🇹🇼 |  | ~V-sep
 營養學分 | yíngyǎng xuéfēn | easy-A course | Grades and school | 12/4 | 🇹🇼 |  | ~N
 很營養 | hěn yíngyǎng | (of a course) easy | Grades and school | 12/4 |  |  | ~Ph
-條件 | tiáojiàn | requirement, condition | Grades and school | 12/4 |  |  | ~N
+條件 | tiáojiàn | requirement, condition | Grades and school | 12/4 |  | B3 L6 | ~N
 適合 | shìhé | suit (conditions first) vs 合 — go together | Grades and school | 12/4 |  | B2 L4 | Vst
 教法 | jiàofǎ | teaching method | Grades and school | 12/4 |  |  | ~N
 部首 | bùshǒu | radical | Grades and school | 12/4 |  |  | ~N
@@ -89,7 +89,7 @@
 居酒屋 | jūjiǔwū | izakaya | 不管 | 12/3 |  |  | ~N
 買不起 | mǎi bù qǐ | can't afford | 不管 | 12/3 |  |  | ~Ph
 買不到 | mǎi bú dào | can't get (it isn't for sale) | 不管 | 12/3 |  |  | ~Ph
-幸福 | xìngfú | happiness | 不管 | 12/3 |  |  | ~N
+幸福 | xìngfú | happiness | 不管 | 12/3 |  | B3 L7 | ~N
 真愛 | zhēn'ài | true love | 不管 | 12/3 |  |  | ~N
 身分證 | shēnfènzhèng | ID card (mainland 身份证) | 不管 | 12/3 | 🇹🇼 |  | ~N
 國籍 | guójí | nationality | 不管 | 12/3 |  |  | ~N
@@ -114,7 +114,7 @@
 市立 | shìlì | municipal | Schools | 12/3 |  |  | ~Vs-attr
 國立 | guólì | national | Schools | 12/3 |  |  | ~Vs-attr
 公立 | gōnglì | public ↔ 私立 | Schools | 12/3 |  |  | ~Vs-attr
-國中 | guózhōng | junior high, ages 13–15 (mainland 初中) | Schools | 12/3 | 🇹🇼 |  | ~N
+國中 | guózhōng | junior high, ages 13–15 (mainland 初中) | Schools | 12/3 | 🇹🇼 | B3 L8 | ~N
 學習情形 | xuéxí qíngxíng | how a student is getting on | Schools | 12/3 |  |  | ~N
 專業 | zhuānyè | professional, specialised | Schools | 12/3 |  | B2 L14 | N
 正常 | zhèngcháng | normal | Schools | 12/3 |  | B2 L13 | Vs
@@ -127,7 +127,7 @@
 好不容易 | hǎobùróngyì | with great difficulty, finally (only for what's done) | 好不容易 and its neighbours | 12/3 |  |  | ~Adv
 不容易 | bù róngyì | not easy | 好不容易 and its neighbours | 12/3 |  |  | ~Ph
 輕鬆 | qīngsōng | easy, relaxed | 好不容易 and its neighbours | 12/3 |  | B2 L2 | Vs
-通過 | tōngguò | pass (a test) | 好不容易 and its neighbours | 12/3 |  |  | ~Vpt
+通過 | tōngguò | pass (a test) | 好不容易 and its neighbours | 12/3 |  | B3 L8 | ~Vpt
 滑 | huá | slippery | 好不容易 and its neighbours | 12/3 |  |  | ~Vs
 路滑 | lù huá | slippery road | 好不容易 and its neighbours | 12/3 |  |  | ~Ph
 滑雪 | huáxuě | ski | 好不容易 and its neighbours | 12/3 |  | B1 L14 | V-sep
@@ -219,15 +219,15 @@
 租房子 | zū fángzi | rent a place | Jobs, money, family | 12/2 |  |  | ~Ph
 獨生子 | dúshēngzǐ | only child (son; 子 full 3rd tone) | Jobs, money, family | 12/2 |  |  | ~N
 管理 | guǎnlǐ | manage, look after | Jobs, money, family | 12/2 |  | B2 L14 | N
-照顧 | zhàogù | take care of | Jobs, money, family | 12/2 |  |  | ~V
-分手 | fēnshǒu | break up | Jobs, money, family | 12/2 |  |  | ~Vp-sep
+照顧 | zhàogù | take care of | Jobs, money, family | 12/2 |  | B3 L6 | ~V
+分手 | fēnshǒu | break up | Jobs, money, family | 12/2 |  | B3 L7 | ~Vp-sep
 交朋友 | jiāo péngyǒu | make friends (✗找朋友) | Jobs, money, family | 12/2 |  |  | ~Ph
 能力 | nénglì | ability | Jobs, money, family | 12/2 |  | B2 L14 | N
 語言能力 | yǔyán nénglì | language ability | Jobs, money, family | 12/2 |  |  | ~N
 習慣 | xíguàn | get used to | Jobs, money, family | 12/2 |  | B3 L4 | N
 飲食 | yǐnshí | diet, food | Food | 12/2 |  |  | ~N
 鹹 | xián | salty | Food | 12/2 |  | B2 L12 | Vs
-蔬菜 | shūcài | vegetables | Food | 12/2 |  |  | ~N
+蔬菜 | shūcài | vegetables | Food | 12/2 |  | B3 L6 | ~N
 豐富 | fēngfù | rich, plentiful | Food | 12/2 |  |  | ~Vs
 排隊 | páiduì | queue | Food | 12/2 |  |  | ~V-sep
 雞排 | jīpái | fried chicken cutlet | Food | 12/2 | 🇹🇼 | B3 L4 | N
@@ -237,12 +237,12 @@
 興趣 | xìngqù | interest | Studying and speaking | 12/2 |  | B2 L8 | N
 興趣不合 | xìngqù bùhé | doesn't match your interests | Studying and speaking | 12/2 |  |  | ~Ph
 痛苦 | tòngkǔ | painful, miserable (Vs; also N) | Studying and speaking | 12/2 |  | B3 L1 | Vs
-辛苦 | xīnkǔ | hard, tiring | Studying and speaking | 12/2 |  |  | ~Vs
+辛苦 | xīnkǔ | hard, tiring | Studying and speaking | 12/2 |  | B3 L6 | ~Vs
 熱門 | rèmén | popular  ↔ 冷門 lěngmén — unpopular, niche | Studying and speaking | 12/2 |  | B3 L1 | Vs
 觀光區 | guānguāngqū | tourist area | Studying and speaking | 12/2 |  |  | ~N
 口才 | kǒucái | gift of the gab, persuasive speaking | Studying and speaking | 12/2 |  | B3 L1 | N
 流利 | liúlì | fluent | Studying and speaking | 12/2 |  | B2 L3 | Vs
-改變 | gǎibiàn | change | Studying and speaking | 12/2 |  |  | ~V
+改變 | gǎibiàn | change | Studying and speaking | 12/2 |  | B3 L8 | ~V
 想法 | xiǎngfǎ | idea, view | Studying and speaking | 12/2 |  | B2 L14 | N
 轉學 | zhuǎnxué | change schools | Studying and speaking | 12/2 |  |  | ~V-sep
 律師 | lǜshī | lawyer | Studying and speaking | 12/2 |  |  | ~N
@@ -253,7 +253,7 @@
 遲到 | chídào | late (✗遲到上課 ✓上課遲到) | On time | 12/2 |  | B3 L1 | Vp
 晚到 | wǎndào | arrive later than usual | On time | 12/2 |  |  | ~Vp
 一下下 | yíxiàxià | a tiny bit (遲到一下下) | On time | 12/2 | 🇹🇼 |  | ~Ph
-出問題 | chū wèntí | go wrong | On time | 12/2 |  |  | ~Ph
+出問題 | chū wèntí | go wrong | On time | 12/2 |  | B3 L6 | ~Ph
 加班 | jiābān | work overtime | On time | 12/2 |  |  | ~V-sep
 橡皮擦 | xiàngpícā | eraser (mainland 橡皮) | On time | 12/2 | 🇹🇼 |  | ~N
 換班 | huàn bān | switch classes | 換班 and the forms | 12/1 |  |  | ~V-sep

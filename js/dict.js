@@ -158,7 +158,8 @@ function dcStanding(M){
   if(M.cws.length){
     const w=M.cws.find(x=>tracked(x.id))||M.cws[0];
     stage=wordStage(w.id); due=wordDueNow(w.id); mem=wordMem(w.id); mast=wordMastAt(w.id); simp=w.s||'';
-    if(tmHas(w.id))cards='<span>Write <b>'+tmWordLine(w.id)+'</b></span>';       /* a term word has one job, and stands on the ladder */
+    if(tmHas(w.id)&&tmSkips(w)){stage=null;cards='<span>Not asked in writing</span>';}   /* a name while names are off, a word with no character (EMBA): no write is waiting */
+    else if(tmHas(w.id))cards='<span>Write <b>'+tmWordLine(w.id)+'</b></span>';       /* a term word has one job, and stands on the ladder */
     else cards=MODES.filter(m=>S.settings.modes[m]).map(m=>{
       const c=S.cards[cardId(w.id,m)], nm=m==='rec'?'Recognize':'Recall';
       if(!c)return '';
@@ -189,7 +190,7 @@ function dcRender(){
   const names=w=>S.settings.includeNames||!isName(w);
   const n=[...t].length, size=n<=1?64:n<=2?50:n<=4?38:n<=7?28:22;
   /* meanings: the course's own first, each with its lesson; then My words; the dictionary's are filled in by dcFill */
-  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos&&M.cws.length>1?`<span class="tag">${lvPosHtml(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span>${bookOf(w.l)===3?' '+notionA(notionSec(w.l,'生詞')):''}</div>`).join('');
+  let senses=M.cws.map(w=>`<div class="dc-sense">${w.pos&&M.cws.length>1?`<span class="tag">${lvPosHtml(w.pos)}</span> `:''}${M.cws.some(x=>x.p!==M.p)?`<span class="dc-rp">${tonePinyin(esc(w.p))}</span> `:''}${w.t!==lvPlain(w.t)?`<span class="zh dc-full" lang="zh-Hant">${dcZh(w.t)}</span> `:''}${esc(w.m)}<span class="lnchip">${esc(lnLabel(w.l))}</span>${bookOf(w.l)===3?' '+notionA(notionSec(w.l,'生詞')):''}</div>`).join('');
   if(!M.cws.length&&M.comp&&M.comp.g)senses+=`<div class="dc-sense">${esc(M.comp.g)}</div>`;
   if(M.my&&!M.cws.length&&M.my.m)senses+=`<div class="dc-sense">${esc(M.my.m)}</div>`;
   if(!M.p&&!M.cws.length){const r=cwReady()&&cwOf(t);if(r&&r.p){M.p=r.p;DCV.p=r.p;}}   /* a class word the dictionary does not have */

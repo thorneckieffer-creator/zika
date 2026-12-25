@@ -53,7 +53,8 @@ Rewritten on 10 December 2026. The class dates are his teacher's 進度表 and l
 | 1 December 2026 | Term starts |
 | 10 December | The change of direction; the term system is built (v69) |
 | 14 December | Lesson 2 test; Lesson 3's 聽寫 are 15 and 16 December |
-| before 26 December | **Book 3 Lessons 5 to 12 must be in the app**: Lesson 5's first set opens on 26 December and the app holds only Lessons 1 to 4. Thorne downloads volumes 009 and 010 in the DangDai app; the importer does the rest ([content.md](content.md)) |
+| before 26 December | **Book 3 Lessons 5 to 8 are in the app** (v79, built 25 December from the printed book's word lists and his photos of it: [prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)). Lesson 5's first set opens on 26 December |
+| before 19 January | **Book 3 Lessons 9 to 12 must be in the app**: Lesson 9's first set opens on 19 January. The same way, from the book, or from volume 010 if he downloads it in the DangDai app ([content.md](content.md)) |
 | 25 December, 1 January, 4 to 10 February | No class (春假 is 4 to 10 February). The ladder runs through them |
 | 9 to 20 February | About 670 old-book cards he parked as mastered in mid-November come due (the audit in [term-system.md](term-system.md)). They are never in the day's set |
 | 26 February 2027 | Term ends. No final exam is on the 進度表; the date stays empty until he has asked his teacher |
@@ -80,7 +81,7 @@ Rewritten on 10 December 2026. Top to bottom; nothing below the line is touched 
 1. **Notes** (one local commit, no release): this change of direction in this file, `docs/roadmap.md`, `docs/decisions.md`, `docs/handoff.md` and `CLAUDE.md`.
 2. **The audit of his real deck**, read-only, written into [term-system.md](term-system.md): Book 3 word by word, his settings, the study log, what comes due each day for a hundred days, the hard list and the crash-course piles.
 3. **v69, the term system**: the term schedule in the deck, the writing ladder in place of FSRS for term words, dates that pull words forward, a daily ceiling, one sitting in a fixed order, and a new Today built directly, with what it replaces deleted (the three lanes, the weekday plan, the Up-next editor, the live window, `capEarly`). His progress is carried across by a migration with a before-and-after table he reads before any push. Done when the list in [term-system.md](term-system.md#done-when) holds and the checker has passed it.
-4. **Book 3 Lessons 5 to 12**, as soon as he has downloaded the two volumes: the importer, the usage phrases, the stroke data. Before 26 December.
+4. **Book 3 Lessons 5 to 12**: the importer, the usage phrases, the stroke data. Lessons 5 to 8 were done on 25 December from the printed book (v79); 9 to 12 before 19 January.
 5. **What he reports from using it.** The term system is new and he is the only judge of it; what he says in the first week comes before anything else.
 6. **A review sweep over the whole term**, in a later release, for the weeks before the last tests.
 
@@ -126,7 +127,7 @@ The roadmap's merge (compare, merge on copies by rule, show the counts, apply on
 
 ## Waiting on Thorne
 
-*Since 10 December 2026, first:* **download Book 3 volumes 009 and 010 in the DangDai app** (Lessons 5 to 12; before 26 December); **the final exam's date**, once his teacher has said; **a yes to push v69** after reading the before-and-after table in [term-system.md](term-system.md). The list below is from 21 November and waits with the parked work.
+*Since 10 December 2026, first:* **the word lists of Book 3 Lessons 9 to 12** (photos of the book, as for 5 to 8, or volume 010 downloaded in the DangDai app; before 19 January); **the final exam's date**, once his teacher has said; **a yes to push v69** after reading the before-and-after table in [term-system.md](term-system.md). The list below is from 21 November and waits with the parked work.
 
 1. **Restore the 7 November `zika-progress.json`** (244,791 bytes) from Drive's trash before about 7 December.
 2. **Say yes to each push** when one is ready.

@@ -1,6 +1,6 @@
 # 字卡 Zìkǎ
 
-A spaced-repetition study app for *A Course in Contemporary Chinese* (當代中文課程), the textbook series used at NTNU's Mandarin Training Center in Taipei. It covers Books 1 and 2 in full and Book 3 through Lesson 4 so far: 1,478 words, 1,005 characters and 199 grammar points across 34 lessons, in Traditional characters with Taiwan readings.
+A spaced-repetition study app for *A Course in Contemporary Chinese* (當代中文課程), the textbook series used at NTNU's Mandarin Training Center in Taipei. It covers Books 1 and 2 in full and Book 3 through Lesson 8 so far: 1,772 words, 1,150 characters and 230 grammar points across 38 lessons, in Traditional characters with Taiwan readings.
 
 **Live app:** https://thorneckieffer-creator.github.io/zika/
 
@@ -137,7 +137,7 @@ A release is a commit on `main`; GitHub Pages deploys it within a couple of minu
 
 ## Roadmap
 
-- **Books 3 and 4.** Book 3 is being added volume by volume from the publisher's 當代中文 app (`tools/import_dangdai.py`, `tools/add_characters.py`); Lessons 5–12 and Book 4 follow. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
+- **Books 3 and 4.** Book 3 is being added a few lessons at a time: its word lists from the publisher's 當代中文 app or from the printed book (`tools/import_dangdai.py`, `tools/add_characters.py`). Lessons 1–8 are in; Lessons 9–12 and Book 4 follow. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
 - **Your own voice.** A voice pack cloned from a short recording of the learner, built with the open-source BreezyVoice model.
 - **Other learners.** A clean first run, accounts, a deck per person, and sync that sends changes rather than the whole deck.
 

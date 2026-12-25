@@ -293,16 +293,20 @@ function myItem(k){
   k=String(k||''); const d=myDeck(), o={k,t:'',p:'',m:'',my:'',cid:'',cw:null,row:null};
   if(k[0]==='#'){
     const r=lvIdx().rows[+k.slice(1)]; if(!r)return null; o.row=r;
+    const mine=lvMine(); o.my=r.f.map(f=>mine[f]).find(Boolean)||'';
     if(r.cid&&byId[r.cid]){o.cid=r.cid;Object.assign(o,{t:r.f[0],p:byId[r.cid].p,m:byId[r.cid].m});}
-    else{const mine=lvMine();o.my=r.f.map(f=>mine[f]).find(Boolean)||'';Object.assign(o,{t:r.f[0],p:r.p,m:r.m});}
+    else Object.assign(o,{t:r.f[0],p:r.p,m:r.m});
   }else{
     const r=cwReady()?cwIdx().byId[k]:null;
-    if(r){o.cw=r;Object.assign(o,{t:r.t,p:r.p,m:r.m}); if(r.cid&&byId[r.cid])o.cid=r.cid; else o.my=cwMine(r);}
-    else if(d.w[k])o.my=k;
+    if(r){o.cw=r;Object.assign(o,{t:r.t,p:r.p,m:r.m}); if(r.cid&&byId[r.cid])o.cid=r.cid; o.my=cwMine(r);}
+    else if(d.w[k]){o.my=k;
+      /* a word learned from class or the Core 1000 that the course now teaches: its sheet shows both records */
+      const w=d.w[k], src=w.cls?(cwReady()?cwOf(w.t):null):w.core!==undefined?lvRow(w.t):null;
+      if(src&&src.cid&&byId[src.cid])o.cid=src.cid;}
     else if(byId[k]){o.cid=k;Object.assign(o,{t:lvPlain(byId[k].t),p:byId[k].p,m:byId[k].m});}
     else return null;
   }
-  const w=o.my?d.w[o.my]:null; if(w)Object.assign(o,{t:w.t,p:w.p,m:w.m});   /* his own copy is the one he edits */
+  const w=o.my?d.w[o.my]:null; if(w)Object.assign(o,{t:w.t,p:w.p,m:w.m||(o.cid?o.m:'')});   /* his own copy is the one he edits; where it has no meaning and the course teaches the word, the course's */
   if(!o.cw&&cwReady())o.cw=cwOf(o.t);
   if(!o.row)o.row=lvRow(o.t);
   return o;
@@ -322,8 +326,9 @@ function myWordHtml(k){
   const core=!!o.row&&o.row.lv>=1&&o.row.lv<=3, b=MY.back;
   /* where it stands */
   let st;
-  if(c)st=`<span class="tag">course · ${esc(lnLabel(c.l))}</span>${lvStTag(lvState(o.cid))}`;
-  else if(w){const s=lvMyState(o.my);st=`<span class="tag">in My words</span>${lad?tmDots(o.my):myState(o.my)}${s>=2?lvStTag(s):''}`;}
+  const mine=()=>{const s=lvMyState(o.my);return `<span class="tag">in My words</span>${lad?tmDots(o.my):myState(o.my)}${s>=2?lvStTag(s):''}`;};
+  if(c)st=`<span class="tag">course · ${esc(lnLabel(c.l))}</span>${lvStTag(lvState(o.cid))}${w?' '+mine():''}`;
+  else if(w)st=mine();
   else if(r)st='<span class="tag">seen in class · not learned yet</span>';
   else st='<span class="tag">waiting · it comes in by the daily number</span>';
   const her=c&&r&&r.m&&String(c.m).trim().toLowerCase()!==String(r.m).trim().toLowerCase()?(o.m===r.m?'in the book: '+esc(c.m):'her meaning: '+esc(r.m)):'';

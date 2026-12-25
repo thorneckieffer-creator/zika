@@ -390,7 +390,12 @@ function tmGet(){
   if(!S.term.since)S.term.since=tmToday();      /* the day the term began on this deck: days before it are not "missed" */
   return S.term;
 }
-function tmEnv(){return {words:l=>LESSON_WORDS[l]||[],dlg:dlgOf,skip:w=>!S.settings.includeNames&&isName(w)};}
+/* A word of the term that is never asked: a person's name (unless Settings includes names), and a word whose headword
+   has no Chinese character to write (EMBA（高級管理人員工商管理碩士）). It is in no set, no rehearsal and no drill; it
+   stays in the Library, the dictionary and Brain. tools/term_sim.mjs has the same rule. */
+function tmNoHan(w){return !/[㐀-鿿]/.test(String(w.t).split('（')[0]);}
+function tmSkips(w){return (!S.settings.includeNames&&isName(w))||tmNoHan(w);}
+function tmEnv(){return {words:l=>LESSON_WORDS[l]||[],dlg:dlgOf,skip:tmSkips};}
 function tmM(){const M=tmModel(tmGet(),tmEnv());M.own=tmOwn();return M;}
 
 /* ---------- words on the ladder that are not the term's ---------- */
@@ -519,17 +524,24 @@ function tmCrashPlan(){
 /* ---------- small things the screens ask ---------- */
 /* Two words with the same pinyin cannot be told apart by the pinyin alone. When a word shares its exact pinyin with
    another word met so far (a course word up to the lesson class is on, or one started), the write card's front adds
-   its shortest English gloss. Tones count; spaces and case do not. */
+   its shortest English gloss. Tones count; spaces and case do not. Since v79 the other word may be written the same
+   too, when it is on the ladder as well: the book lists 成功 in two lessons and 亂 twice in one, each a word of its
+   own with a card of its own, and the front says which of the two this card is. A word written like one of the older
+   books (叫 "to bark" beside 叫 "to be called") has one card on the ladder and needs no telling apart. */
 const TM_PY=(()=>{const m={};WORDS.forEach(w=>{const k=tmPyKey(w.p);(m[k]=m[k]||[]).push(w.id);});return m;})();
 function tmPyKey(p){return String(p||'').toLowerCase().replace(/[\s'’·\-]/g,'');}
 function tmHomophone(w){
   if(!w||!w.p)return '';
   const live=shLesson(), zh=String(w.t).split('（')[0];
-  const twin=(TM_PY[tmPyKey(w.p)]||[]).some(id=>{if(id===w.id)return false;const x=byId[id];if(!x||String(x.t).split('（')[0]===zh)return false;if(!S.settings.includeNames&&isName(x))return false;return x.l<=live||tracked(id);});
+  const twin=(TM_PY[tmPyKey(w.p)]||[]).some(id=>{if(id===w.id)return false;const x=byId[id];if(!x||tmSkips(x))return false;
+    if(String(x.t).split('（')[0]===zh&&!tmOnLadder(id))return false;return x.l<=live||tracked(id);});
   if(!twin)return '';
   /* a long aside in brackets goes ("to wear (items other than …)" → "to wear"), a short one stays ("to make (friends)");
-     then the shortest sense, never a scrap such as "i.e." */
-  const gl=String(w.m||'').replace(/\s*\([^)]{18,}\)/g,'').split(/[;,，；/]| or /).map(x=>x.trim()).filter(x=>x&&!/^(i\.e\.|e\.g\.|etc\.?)$/i.test(x)).sort((a,b)=>a.length-b.length)[0];
+     then the shortest sense, never a scrap such as "i.e.". "or" parts a sense of three words or fewer ("he or she"),
+     never a longer one: "arbitrarily, without rhyme or reason" is not "reason" */
+  const gl=String(w.m||'').replace(/\s*\([^)]{18,}\)/g,'').split(/[;,，；/]/)
+    .flatMap(x=>x.trim().split(/\s+/).length<=3?x.split(/ or /):[x])
+    .map(x=>x.trim()).filter(x=>x&&!/^(i\.e\.|e\.g\.|etc\.?)$/i.test(x)).sort((a,b)=>a.length-b.length)[0];
   return gl||lvPosText(w.pos)||'';
 }
 /* the twenty words of the term (and My words on the ladder) that stand weakest: last written wrong first, then the

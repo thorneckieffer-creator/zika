@@ -1,4 +1,4 @@
-氣候 | qìhòu | climate | Clothes, or the lack of them | 12/11 |  |  | ~N
+氣候 | qìhòu | climate | Clothes, or the lack of them | 12/11 |  | B3 L6 | ~N
 水上活動 | shuǐshàng huódòng | water sports | Clothes, or the lack of them | 12/11 |  | B2 L11 | Ph
 水上摩托車 | shuǐshàng mótuōchē | jet ski | Clothes, or the lack of them | 12/11 |  | B2 L11 | Ph
 光著腳 | guāngzhe jiǎo | barefoot | Clothes, or the lack of them | 12/11 |  |  | ~Ph
@@ -8,7 +8,7 @@
 郊區 | jiāoqū | suburbs | Clothes, or the lack of them | 12/11 |  |  | ~N
 鄉下 | xiāngxià | the countryside | Clothes, or the lack of them | 12/11 |  | B2 L9 | N
 不禮貌 | bù lǐmào | rude | Clothes, or the lack of them | 12/11 |  |  | ~Ph
-誇張 | kuāzhāng | over the top | Clothes, or the lack of them | 12/11 |  |  | ~Vs
+誇張 | kuāzhāng | over the top | Clothes, or the lack of them | 12/11 |  | B3 L8 | ~Vs
 證件 | zhèngjiàn | ID documents | Papers and time off | 12/11 |  |  | ~N
 重辦 | chóngbàn | get (a document) reissued | Papers and time off | 12/11 |  |  | ~V
 健保卡 | jiànbǎokǎ | health-insurance card | Papers and time off | 12/11 | 🇹🇼 |  | ~N
@@ -39,7 +39,7 @@
 打工 | dǎgōng | work part-time (students) | 再說 answers | 12/10 |  | B2 L4 | V-sep
 逛街 | guàngjiē | go shopping | 再說 answers | 12/10 |  |  | ~V-sep
 考慮 | kǎolǜ | think it over | 再說 answers | 12/10 |  | B2 L11 | V
-拒絕 | jùjué | turn down | 再說 answers | 12/10 |  |  | ~V
+拒絕 | jùjué | turn down | 再說 answers | 12/10 |  | B3 L8 | ~V
 回饋 | huíkuì | (card) rewards, cashback | 再說 answers | 12/10 | 🇹🇼 |  | ~N
 作業簿 | zuòyèbù | workbook | The 語法練習 | 12/10 |  |  | ~N
 酸辣 | suānlà | sour and spicy | The 語法練習 | 12/10 |  |  | ~Vs
@@ -62,7 +62,7 @@
 交通 | jiāotōng | transport | The 語法練習 | 12/10 |  | B2 L2 | N
 打掃 | dǎsǎo | clean | The 語法練習 | 12/10 |  | B2 L15 | V
 價錢透明 | jiàqián tòumíng | prices are transparent | Prices | 12/10 |  |  | ~Ph
-公平 | gōngpíng | fair | Prices | 12/10 |  |  | ~Vs
+公平 | gōngpíng | fair | Prices | 12/10 |  | B3 L8 | ~Vs
 標籤 | biāoqiān | price tag | Prices | 12/10 |  |  | ~N
 時價 | shíjià | market price (on seafood) | Prices | 12/10 |  |  | ~N
 海鮮 | hǎixiān | seafood | Prices | 12/10 |  | B3 L3 | N
@@ -85,7 +85,7 @@
 口頭報告 | kǒutóu bàogào | oral presentation | The 口頭報告 and shops | 12/10 |  |  | ~N
 預告 | yùgào | advance notice, trailer | The 口頭報告 and shops | 12/10 |  |  | ~N
 週年慶預告 | zhōunián qìng yùgào | anniversary-sale announcement | The 口頭報告 and shops | 12/10 |  |  | ~N
-安排 | ānpái | arrange | The 口頭報告 and shops | 12/10 |  |  | ~V
+安排 | ānpái | arrange | The 口頭報告 and shops | 12/10 |  | B3 L7 | ~V
 活動 | huódòng | event | The 口頭報告 and shops | 12/10 |  | B2 L6 | N
 抽獎 | chōujiǎng | prize draw | The 口頭報告 and shops | 12/10 |  |  | ~V-sep
 中了 | zhòngle | won (中了一支iPhone) | The 口頭報告 and shops | 12/10 |  |  | ~Ph
@@ -247,7 +247,7 @@
 可怕 | kěpà | scary | 趁 and 嚇 | 12/9 |  | B1 L14 | Vs
 假頭 | jiǎtóu | fake head | 趁 and 嚇 | 12/9 |  |  | ~N
 流汗 | liúhàn | sweat | 趁 and 嚇 | 12/9 |  |  | ~V-sep
-開玩笑 | kāi wánxiào | joke | 趁 and 嚇 | 12/9 |  |  | ~V-sep
+開玩笑 | kāi wánxiào | joke | 趁 and 嚇 | 12/9 |  | B3 L6 | ~V-sep
 招手 | zhāoshǒu | wave down (a bus) | Buses | 12/9 |  |  | ~V-sep
 揮手 | huīshǒu | wave | Buses | 12/9 |  |  | ~V-sep
 丟臉 | diūliǎn | lose face | Buses | 12/9 |  |  | ~Vs-sep

@@ -10,9 +10,10 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 4. `06-listening-tocfl-class-sentences.md`
 5. `08-class-words-parts-of-speech-notion-links.md` (added late on 11 December; if `07` is already under way, run this straight after it)
 6. `07-design-timelapse-brain.md`
-7. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so.
+7. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so. (They were not; Lessons 5–8 came by `11`.)
 8. `10-less-on-every-page.md` (12 December; run as v77 on his word, before `09`).
-9. `09-harden-what-is-live.md` (12 December; run the same day, cut short by its time box: part 0 and part 1 (v78, unchecked) on `main`, parts 2–4 on branches, 5–6 not reached. See [../handoff.md](../handoff.md).)
+9. `09-harden-what-is-live.md` (12 December; run the same day, cut short by its time box: part 0 and part 1 (v78, live) on `main`, parts 2–4 on branches, 5–6 not reached. See [../handoff.md](../handoff.md).)
+10. `11-book3-lessons-5-8.md` (25 December): Book 3 Lessons 5–8 from his photos of the textbook, in five releases. **Release A is built as v79** (words, 聽寫 sets, titles, strokes, grammar cards, Lesson 5's usage phrases) and waits for his yes; B to E and the voice clips follow it, in the file's order. Its item replaces item 3 of `03` for Lessons 5–8; Lessons 9–12 are still to come.
 
 ## Running them one after another, with Thorne away
 
@@ -28,4 +29,5 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 ## Also here
 
 - `tools/content/class/` holds his teacher's sentences, corrections and class words for Book 3 Lessons 1–3 (see its README). Prompts 6 and 8 read them.
+- `tools/content/book3_words_L5-8.txt` is the word list at the end of Prompt 11, cut out of it by script and then corrected against the photos. His photos stay in iCloud Drive; the copies the tools read are in `~/.cache/zika-book3/photos/`, outside the repository.
 - `tools/content/notion-links.txt` holds the links into his Notion notes. Prompt 8 reads it.

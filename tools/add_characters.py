@@ -6,8 +6,10 @@
   • assets/strokes.json  ← Hanzi Writer data (the same source the app falls back to online)
   • COMPONENTS           ← Make Me a Hanzi dictionary (decomposition, etymology, gloss)
 
-Run after tools/import_dangdai.py. With --volume, readings come from the publisher's character
-table (Taiwan readings) instead of the dictionary's. Bump the ?v= on strokes.json in js/chars.js
+Run after tools/import_dangdai.py. A character's reading is, in this order: the publisher's character
+table when a --volume is given (Taiwan readings); the reading it has in the course's own words, in
+the first word that holds it (so a lesson imported from the printed book, with no volume, still gets
+the course's reading: 熟 shóu, 期 qí); the dictionary's. Bump the ?v= on strokes.json in js/chars.js
 and sw.js afterwards so devices fetch the new file.
 """
 import argparse, glob, json, re, sqlite3, sys, urllib.parse, urllib.request
@@ -15,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import applib
+from check_usage import word_groups, head_of
 
 ROOT = Path(__file__).resolve().parent.parent
 HAN = re.compile(r'[㐀-鿿]')
@@ -65,6 +68,11 @@ def main():
             con = sqlite3.connect(f'file:{db[0]}?mode=ro', uri=True)
             for entry, py in con.execute('select entry, pinyin from chinesecharacter'):
                 if entry and py: readings.setdefault(entry.strip(), py.strip())
+    for w in WORDS:                                  # the course's own reading, from the first word that holds the character
+        g = word_groups(w)
+        if g:
+            for c, syl in zip(HAN.findall(head_of(w)), [x for grp in g for x in grp]):
+                readings.setdefault(c, syl.lower())
     dpath = CACHE / 'dictionary.txt'
     if not dpath.exists():
         dpath.write_bytes(get(DICT_URL))
@@ -85,18 +93,23 @@ def main():
         if ety.get('semantic'): e['s'] = ety['semantic']
         if ety.get('phonetic'): e['ph'] = ety['phonetic']
         return e
-    added, nodata = 0, []
+    added, nodata, new = 0, [], []
     for c in chars:
         if c in COMP: continue
         e = entry(c)
         if not e: nodata.append(c); continue
-        COMP[c] = e; added += 1
+        COMP[c] = e; added += 1; new.append(c)
         for part in e.get('d', []):                 # the parts need their own reading and gloss on the card
             if part not in COMP and entry(part):
                 pe = entry(part); pe.pop('d', None); COMP[part] = pe
     if added:
         applib.write_data('COMPONENTS', COMP)
     print(f'components: {added} added, {len(nodata)} without dictionary data' + (': ' + ''.join(nodata) if nodata else ''))
+    plain = [c for c in new if 'd' not in COMP[c]]
+    if new:
+        print('  new: ' + ' '.join(f'{c} {COMP[c]["p"]}' for c in new))
+    if plain:
+        print(f'  {len(plain)} of them with no breakdown into parts: ' + ''.join(plain))
 
 
 if __name__ == '__main__':

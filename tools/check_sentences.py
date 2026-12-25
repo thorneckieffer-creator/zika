@@ -103,6 +103,7 @@ def main():
     GRAMMAR = applib.read_data('GRAMMAR')
     books = {b['n']: b for b in applib.books()}
     gl = lambda b, l: books[b]['first'] + l - 1          # (book, lesson) → the internal lesson index
+    lname = lambda l: next((f'B{n} L{l - b["first"] + 1}' for n, b in books.items() if b['first'] <= l < b['first'] + b['count']), '?')
     byT = defaultdict(list)
     for w in WORDS:
         byT[head_of(w)].append(w)
@@ -119,10 +120,14 @@ def main():
     course_texts = {w['t'] for w in WORDS} | {head_of(w) for w in WORDS}
 
     reader = Reader(WORDS)
-    core_words = {}
+    core_words, taught, left_out = {}, {}, defaultdict(int)     # taught: a Core 1000 word the course teaches → its course word
+    lesson_of = {w['id']: w['l'] for w in WORDS}
     if (ROOT / 'data' / 'levels.js').exists():
         for r in applib.read_data('LEVELS')['L']:
             forms, py, lv, _rk, cid = r.split('|')
+            if int(lv) <= 3 and cid:
+                for f in forms.split('／'):
+                    taught.setdefault(f, cid.split(',')[0])
             if int(lv) <= 3 and not cid:
                 for f in forms.split('／'):
                     core_words.setdefault(f, py)
@@ -169,6 +174,8 @@ def main():
         tw = None
         cands = [] if s['core'] else ([w for w in byT.get(s['tg'], []) if w['l'] <= L] or [w for w in WORDS if w['t'] == s['tg'] and w['l'] <= L])
         if s['core']:
+            if s['tg'] not in core_words and s['tg'] in taught:
+                left_out[s['tg']] += 1; continue           # the course teaches it since this sentence was written
             if s['tg'] not in core_words:
                 bad(s, f'target {s["tg"]} is not a Core 1000 word the course does not teach'); continue
             allowed |= set(HAN.findall(s['tg']))
@@ -434,6 +441,13 @@ def main():
           f'{nw} course words and {len([k for k in per_word if k.startswith("c:")])} Core 1000 words with sentences · '
           f'{len(pages)} word pages · {ncls} class sentences and {len(fixes)} corrections '
           f'({sum(1 for x in fixes if x[3])} on a grammar point) · {len(problems)} problem(s)')
+    if left_out:
+        by = defaultdict(list)
+        for t in left_out:
+            by[lesson_of.get(taught[t], 0)].append(t)
+        print(f'{sum(left_out.values())} Core 1000 sentences left out: the course teaches their {len(left_out)} words now. They wait in their '
+              'core file for the lesson\'s own sentence file (each uses only characters its lesson has met): '
+              + ' · '.join(f'{lname(l)} {" ".join(ts)}' for l, ts in sorted(by.items())))
     if warns:
         print(f'{len(warns)} class warning(s), kept as she said it (--warn lists them)')
     if a.warn:

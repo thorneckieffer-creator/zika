@@ -75,13 +75,16 @@ const LV_ST=['not met','met','can read','can write'];
 function lvStTag(s){return `<span class="lvst s${s}">${LV_ST[s]}</span>`;}
 /* My words by their characters */
 function lvMine(){const d=myDeck(), by={};for(const id in d.w)by[lvPlain(d.w[id].t)]=id;return by;}
-/* a list entry as the learner holds it: {k:'w'|'r'|'m'|'a'|'g', id, mine} — written, read, met, ahead in the course
-   (not met yet), gap (not in the course, and not yet learned through My words) */
+/* a list entry as the learner holds it: {k:'w'|'r'|'m'|'a'|'g', id, mine, my} — written, read, met, ahead in the
+   course (not met yet), gap (not in the course, and not yet learned through My words). `my` is his word in My words
+   with these characters, when he has one. A word he learned there before the course came to teach it (v79: 它 from
+   the Core 1000, 期中考 from class) keeps that record: where he stands is the better of the two, and the entry is
+   his word (`mine`) when that one is ahead. */
 function lvEntry(r,mine){
-  if(r.cid&&byId[r.cid]){const s=lvState(r.cid);return {k:s===3?'w':s===2?'r':s===1?'m':'a',id:r.cid};}
-  const my=r.f.map(f=>mine[f]).find(Boolean);
-  if(my){const s=lvMyState(my);if(s)return {k:s===3?'w':s===2?'r':'m',id:my,mine:1};}
-  return {k:'g',id:my||'',mine:my?1:0};
+  const my=r.f.map(f=>mine[f]).find(Boolean)||'', ms=my?lvMyState(my):0, kOf=s=>s===3?'w':s===2?'r':'m';
+  if(r.cid&&byId[r.cid]){const s=lvState(r.cid);return ms>s?{k:kOf(ms),id:my,mine:1,my}:{k:s?kOf(s):'a',id:r.cid,my};}
+  if(ms)return {k:kOf(ms),id:my,mine:1,my};
+  return {k:'g',id:my,mine:my?1:0,my};
 }
 /* per level: the entries and how they stand */
 function lvLevels(maxLv){
@@ -199,10 +202,11 @@ function lvCoreList(){
   const some=xs=>xs.slice(0,LVC.n).map(row).join('')+(xs.length>LVC.n?shRow({on:'LVC.n+=60;lvCoreListOnly()',cls:'my-more',t:'Show more',d:myNum(xs.length-LVC.n)+' more',r:''}):'');
   if(LVC.q.trim()||myFilterOn())
     return all.length?`<div class="small muted my-line">${myCountLine(all.length,lvCoreAll().length)}</div><div class="rwl" data-peek>${some(all)}</div>`:'<div class="small muted my-none">No match.</div>';
-  const per=S.settings.coreIntake??5, at=x=>(d.w[x.e.id]||{}).at||0;
-  const G=[['in','In My words',all.filter(x=>!lvCoreCourse(x)&&x.e.id).sort((a,b)=>at(b)-at(a)),'read, and heard from the day after; newest first'],
-    ['wait','Waiting',all.filter(x=>!lvCoreCourse(x)&&!x.e.id).sort((a,b)=>a.r.rk-b.r.rk||a.r.i-b.r.i),per?per+' a day once the day’s set is done':'none come in: the daily number is 0'],
-    ['course','Taught in the course',all.filter(x=>lvCoreCourse(x)).sort((a,b)=>lvCoreCourse(a).l-lvCoreCourse(b).l||a.r.i-b.r.i),'by lesson']];
+  /* a word that came into My words from this list stays under "In My words" when the course comes to teach it */
+  const per=S.settings.coreIntake??5, at=x=>(d.w[x.e.my]||{}).at||0, inMy=x=>!!x.e.my&&(!lvCoreCourse(x)||lvCoreIs(d.w[x.e.my]));
+  const G=[['in','In My words',all.filter(inMy).sort((a,b)=>at(b)-at(a)),'read, and heard from the day after; newest first'],
+    ['wait','Waiting',all.filter(x=>!lvCoreCourse(x)&&!x.e.my).sort((a,b)=>a.r.rk-b.r.rk||a.r.i-b.r.i),per?per+' a day once the day’s set is done':'none come in: the daily number is 0'],
+    ['course','Taught in the course',all.filter(x=>lvCoreCourse(x)&&!inMy(x)).sort((a,b)=>lvCoreCourse(a).l-lvCoreCourse(b).l||a.r.i-b.r.i),'by lesson']];
   return G.map(([k,t,xs,line])=>{const open=LVC.open===k;
     return `<div class="rwl"${open?' data-peek':''}>${shRow({cls:'lv-grp',on:`lvCoreOpen('${k}')`,t:t+' · '+myNum(xs.length),d:line,r:`<span class="chev">${open?'▾':'▸'}</span>`})}${open?(xs.length?some(xs):'<div class="small muted my-none">None yet.</div>'):''}</div>`;
   }).join('');
@@ -214,7 +218,8 @@ const lvCat=k=>lvCats().find(c=>c.k===k)||null;
 /* every word of a category, each once: course words, My words found by their characters, the Core 1000's gap words not yet among them */
 function lvCatWords(c){
   const out=[], seen=new Set(), mine=lvMine(), rows=lvIdx().rows, np=c.x==='pos';   /* a label's own sheet does not repeat the label on each row */
-  (c.w||[]).forEach(id=>{const w=byId[id];if(!w||seen.has(w.t))return;seen.add(w.t);out.push({id,t:w.t,p:w.p,m:w.m,src:'course',st:lvState(id),chip:lvChipW(w,np)});});
+  (c.w||[]).forEach(id=>{const w=byId[id];if(!w||seen.has(w.t))return;seen.add(w.t);const my=mine[lvPlain(w.t)];
+    out.push({id,t:w.t,p:w.p,m:w.m,src:'course',st:Math.max(lvState(id),my?lvMyState(my):0),chip:lvChipW(w,np)});});
   const d=myDeck();
   (c.f||[]).forEach(f=>{const id=mine[f];if(!id||seen.has(f))return;seen.add(f);const w=d.w[id];out.push({id,t:w.t,p:w.p,m:w.m,src:'my',st:lvMyState(id),chip:lvChipW({t:w.t,mine:1},np)});});
   /* his class words not yet in My words (once their list is here) */
@@ -243,7 +248,7 @@ function lvCatBar(){
 /* a category's sheet: its meter, every word with its state and level, and one button */
 function lvCatOpen(k){
   const c=lvCat(k); if(!c)return;
-  const ws=lvCatWords(c), o=lvCatMeter(ws), course=ws.filter(x=>x.src==='course').length, m=shFront(), pos=c.x==='pos';
+  const ws=lvCatWords(c), o=lvCatMeter(ws), course=ws.filter(x=>x.src==='course'&&drAsks(byId[x.id])).length, m=shFront(), pos=c.x==='pos';   /* the words its drill takes (drillWords) */
   m.dataset.cat=k;
   if(!cwReady()&&(c.f||[]).length)cwLoad().then(ok=>{if(ok&&m.style.display==='flex'&&m.dataset.cat===k)lvCatOpen(k);});
   const row=x=>`<div class="lvrow" onclick="dcOpen('${esc(x.t).replace(/'/g,'')}')"><span class="zh">${esc(x.t)}</span><span class="py">${tonePinyin(esc(x.p||''))}</span><span class="mn">${esc(x.m||'')}</span>${x.chip}${lvStTag(x.st)}</div>`;

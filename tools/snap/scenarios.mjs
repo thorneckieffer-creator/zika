@@ -447,6 +447,214 @@ export const scenarios = [
     { name: 'open-again', reload: true },
     { name: 'still-the-same-day', js: `go('home'); const p = tmNow(); return [tmToday(), p.total, p.done, p.left, tmStreak(tmGet(), tmToday())]`, noShot: true }] },
 
+  /* v79: Book 3 Lesson 5 on the real 進度表, with its real words, from the day its first set opens to its lesson test
+     (26 December to 4 January). Every day before is done in full; then, with a throw where a rule does not hold: 生詞一
+     opens three days before its 聽寫 and half of it is new; the next day brings the other half and the first half of
+     生詞二; each eve holds its whole set once; the 聽寫 line on Today opens the rehearsal of that set; from three days
+     before the lesson test its line opens the mock test; the eve of the test asks for every word of the lesson not
+     written right in the last two days; and no word of Lesson 6 is asked for before its own set opens on 2 January. */
+  { name: 'term-lesson-5', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-11-29T09:30:00+08:00'), steps: [
+    { name: 'to-christmas', js: `
+        window.L5 = { l: BOOKS.find(b => b.n === 3).first + 4, ok(c, m) { if (!c) throw new Error('lesson 5: ' + m); return c; },
+          day() { const T = tmGet(), M = tmM(), day = tmToday(), now = Date.now(), p = tmPlan(T, M, S.cards, S.hard, day);
+            p.due.forEach(x => tmGrade(T, M, S.cards, x.id, 3, day, now));
+            p.fresh.forEach(x => { tmLearn(S.cards, x.id, day, now); tmGrade(T, M, S.cards, x.id, 3, day, now); });
+            p.pend.forEach(x => tmGrade(T, M, S.cards, x.id, 3, day, now));
+            QV++; tmRecord(); save(); return p; },
+          next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmNow(); },
+          of(p, l, k) { const f = x => x.l === l && (!k || x.k === k); return { fresh: p.fresh.filter(f).length, due: p.due.filter(f).length, eve: p.due.filter(x => f(x) && x.eve).length }; },
+          sets(l) { return tmM().lessons.find(x => x.l === l).sets.map(s => s.ids); },
+          row(re) { return [...document.querySelectorAll('#vHome .ev')].find(e => re.test(e.textContent)); },
+          later() { return Object.keys(S.cards).filter(k => { const w = byId[k.split(':')[0]]; return w && w.l >= L5.l; }).length; } };
+        go('home'); const rows = []; L5.day(); while (tmToday() < '2026-12-25') { const p = L5.next(); L5.ok(p.total <= 100, 'a day over the ceiling: ' + p.day); L5.ok(!p.fresh.concat(p.due).some(x => x.l >= L5.l), 'a word of Lesson 5 is asked for on ' + p.day); L5.day(); rows.push(p.total); }
+        L5.ok(L5.later() === 0, 'a card of Lessons 5 to 8 exists before the first set has opened');
+        const T = tmGet().lessons[L5.l]; L5.ok(T.d1 === '2026-12-29' && T.d2 === '2026-12-30' && T.test === '2027-01-04', 'the 進度表 does not have Lesson 5 where his class has it: ' + JSON.stringify(T));
+        return [tmToday(), rows.join(' '), L5.sets(L5.l).map(s => s.length), [1, 2, 3].map(i => L5.sets(L5.l + i).map(s => s.length))]`, noShot: true },
+    { name: 'saturday-the-set-opens', js: `const p = L5.next(), [s1] = L5.sets(L5.l), a = L5.of(p, L5.l, 1);
+        L5.ok(p.day === '2026-12-26' && a.fresh === Math.ceil(s1.length / 2) && L5.of(p, L5.l, 2).fresh === 0, 'three days before 聽寫 1, half of Lesson 5\\'s 生詞一 is not what is new: ' + JSON.stringify(a));
+        L5.ok(!p.fresh.concat(p.due).some(x => x.l > L5.l), 'a word of Lesson 6 or later is asked for');
+        const row = L5.row(/聽寫 1 · Book 3 Lesson 5/); L5.ok(row && row.textContent.includes(s1.length + ' words'), 'Today does not show Lesson 5\\'s 聽寫 1 with its ' + s1.length + ' words');
+        L5.ok(!/not in the app yet/.test(document.getElementById('vHome').textContent), 'Today still says a lesson is not in the app');
+        return [p.day, p.total, a, row.textContent.replace(/\\s+/g, ' ').trim(), S.settings.curLesson === L5.l ? 'class is on Lesson 5' : 'class is on another lesson']` },
+    { name: 'a-new-word-of-lesson-5', js: `go('rev'); let n = 0; while (TS.on && TS.cur && TS.kind !== 'new' && n < 200) { tmSitReveal(); tmSitKey(3); __tick(8000); n++; }
+        const w = byId[TS.cur]; L5.ok(TS.kind === 'new' && w.l === L5.l, 'the sitting does not come to a new word of Lesson 5');
+        return [n, w.t, w.p, document.querySelector('#vRev .stage').textContent.includes(w.t.split('（')[0]) ? 'shown to be learned' : 'not shown']` },
+    { name: 'its-answer', js: `tmSitReveal(); return [...document.querySelectorAll('#vRev .grades button')].map(b => b.textContent.trim())` },
+    { name: 'saturday-done', js: `tmSitKey(1); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home');
+        const p = tmNow(); L5.ok(p.left === 0 && p.again.length === 0, 'the day is not finished after its sitting'); return [n, p.total, p.done]`, noShot: true },
+    { name: 'sunday-the-other-half', js: `const p = L5.next(), [s1, s2] = L5.sets(L5.l), a = L5.of(p, L5.l, 1), b = L5.of(p, L5.l, 2);
+        L5.ok(a.due === Math.ceil(s1.length / 2) && a.fresh === s1.length - Math.ceil(s1.length / 2) && b.fresh === Math.ceil(s2.length / 2), 'the second day is not yesterday\\'s words, the other half of 生詞一 and the first half of 生詞二: ' + JSON.stringify([a, b]));
+        L5.day(); return [p.day, p.total, a, b]`, noShot: true },
+    { name: 'monday-the-eve-of-the-first', js: `const p = L5.next(), [s1, s2] = L5.sets(L5.l), a = L5.of(p, L5.l, 1), b = L5.of(p, L5.l, 2);
+        L5.ok(p.day === '2026-12-28' && a.eve === s1.length, 'the eve of 聽寫 1 does not hold every word of 生詞一 once: ' + JSON.stringify(a));
+        L5.ok(b.fresh === s2.length - Math.ceil(s2.length / 2), 'the other half of 生詞二 is not new on its second day: ' + JSON.stringify(b));
+        return [p.day, p.total, a, b]` },
+    { name: 'its-rehearsal', js: `L5.row(/聽寫 1 · Book 3 Lesson 5/).click(); const [s1] = L5.sets(L5.l);
+        L5.ok(view === 'drill' && !RH.mock && RH.ids.length === s1.length && RH.ids.every(id => s1.includes(id)), 'the 聽寫 line did not open the rehearsal of 生詞一: ' + RH.ids.length);
+        L5.ok(!document.querySelector('#vDrill .stage, #vDrill').textContent.includes(byId[RH.ids[0]].t.split('（')[0]), 'the rehearsal shows the word before it is written');
+        return [RH.title, RH.ids.length]` },
+    { name: 'rehearsal-marked', js: `for (let i = 0; i < 60 && RH.phase === 'play'; i++) rhStep(1); L5.ok(RH.phase === 'mark', 'the end of the words did not lead to marking'); rhRest(); rhSave(); const said = document.getElementById('vDrill').textContent.replace(/\\s+/g, ' ').trim().slice(0, 120); rhExit(); L5.day(); return said`, noShot: true },
+    { name: 'tuesday-the-eve-of-the-second', js: `const p = L5.next(), [, s2] = L5.sets(L5.l), b = L5.of(p, L5.l, 2);
+        L5.ok(p.day === '2026-12-29' && b.eve === s2.length, 'the eve of 聽寫 2 does not hold every word of 生詞二 once: ' + JSON.stringify(b));
+        L5.day(); return [p.day, p.total, b]`, noShot: true },
+    { name: 'friday-the-mock-test-is-offered', js: `let p; while (tmToday() < '2027-01-01') { p = L5.next(); L5.ok(!p.fresh.concat(p.due).some(x => x.l > L5.l), 'a word of Lesson 6 is asked for on ' + p.day); if (tmToday() < '2027-01-01') L5.day(); }
+        const row = L5.row(/Lesson test · Book 3 Lesson 5/); L5.ok(row && /Mock test/.test(row.textContent), 'three days before Lesson 5\\'s test, Today does not offer the mock test');
+        row.scrollIntoView(); return [p.day, p.total, row.textContent.replace(/\\s+/g, ' ').trim()]` },
+    { name: 'the-mock-test', js: `L5.row(/Lesson test · Book 3 Lesson 5/).click(); L5.ok(view === 'drill' && RH.mock && RH.mock.l === L5.l && RH.ids.length > 0 && RH.ids.length <= 25 && RH.ids.every(id => byId[id].l === L5.l), 'the mock test of Lesson 5 did not start: ' + RH.ids.length);
+        const el = document.getElementById('vDrill'); L5.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
+        return [RH.title, RH.ids.length]` },
+    { name: 'saturday-lesson-6-opens', js: `rhExit(); L5.day(); const p = L5.next(), [t1] = L5.sets(L5.l + 1), a = L5.of(p, L5.l + 1, 1);
+        L5.ok(p.day === '2027-01-02' && a.fresh === Math.ceil(t1.length / 2) && !p.fresh.concat(p.due).some(x => x.l > L5.l + 1), 'Lesson 6\\'s 生詞一 did not open three days before its 聽寫, half of it new: ' + JSON.stringify(a));
+        L5.day(); return [p.day, p.total, a]`, noShot: true },
+    { name: 'sunday-the-eve-of-the-test', js: `const p = L5.next(), all = L5.sets(L5.l).flat(), due = p.due.filter(x => x.l === L5.l).map(x => x.id);
+        const recent = all.filter(id => { const t = tmWordSt(id); return t && t.g === 3 && tmNum(t.l) >= tmNum(p.day) - 2; });
+        L5.ok(p.day === '2027-01-03' && all.every(id => tmWordSt(id)), 'a word of Lesson 5 has not been started by the eve of its test');
+        L5.ok(all.every(id => due.includes(id) || recent.includes(id)) && due.length > 0, 'the eve of the lesson test does not ask for every word of Lesson 5 not written right in the last two days: ' + due.length + ' asked, ' + recent.length + ' written lately, ' + all.length + ' words');
+        return [p.day, p.total, due.length, recent.length, all.length]` },
+    { name: 'monday-the-test', js: `L5.day(); const p = L5.next(); L5.day(); go('home'); return [p.day, p.total, tmReady(S.cards, L5.sets(L5.l).flat()), L5.sets(L5.l).flat().length]`, noShot: true },
+    { name: 'library-lesson-5', js: `shOpenLesson(L5.l); return [...document.querySelectorAll('#shSheet .lib-wsl .rw')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
+    { name: 'library-lesson-8', js: `shClose(); shOpenLesson(L5.l + 3); const rw = [...document.querySelectorAll('#shSheet .lib-wsl .rw')].find(r => r.textContent.includes('EMBA'));
+        const g = rw && rw.previousElementSibling, id = LESSON_WORDS[L5.l + 3].find(w => w.t.startsWith('EMBA')).id;
+        L5.ok(rw && g && /Not asked in writing\\s*1$/.test(g.textContent.trim()) && libWordNext(id) === 'not asked in writing', 'EMBA is not in the Library as the one word that is not asked in writing');
+        L5.ok(document.querySelector('#shSheet .lib-wsl').scrollWidth <= document.querySelector('#shSheet .lib-wsl').clientWidth, 'the list of the lesson scrolls sideways');
+        L5.ok(!tmM().lessons.find(x => x.l === L5.l + 3).sets.flat().some(s => s.ids.some(id => !/[\\u3400-\\u9fff]/.test(byId[id].t))), 'a word with no character to write is in a 聽寫 set');
+        rw.scrollIntoView({ block: 'center' }); return rw.textContent.replace(/\\s+/g, ' ').trim()` },
+    { name: 'grammar-lesson-5', js: `shClose(); go('gram'); const n = GRAMMAR[L5.l].length, m = GRAMMAR[L5.l + 3].length; L5.ok(n > 0 && m > 0, 'no grammar for Lesson 5 or 8'); return [n, m, [1, 2].map(i => GRAMMAR[L5.l + i].length)]` },
+    { name: 'open-again', reload: true },
+    { name: 'still-the-same-day', js: `go('home'); const p = tmNow(); return [tmToday(), p.total, p.done, p.left]`, noShot: true }] },
+
+  /* v79: the answer side of every word of Book 3 Lessons 5 to 8, as a write (three grades) and as a new word (two), on
+     the iPad on its side (1180 × 796) with the backup banner showing: the word on one line, the whole answer and its grades on
+     screen before any scrolling, nothing wider than the window. Then the longest words, and X分之Y, to look at. */
+  /* v79: a word he learned in My words (from class, from the Core 1000) before the course came to teach it. Its word,
+     its id and its cards stay as they are, and the lists still show it where he learned it: not under "My own", in
+     From class and the Core 1000 with the better of his two records, never offered a second time, both records in its sheet. */
+  { name: 'learned-before-the-course', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'as-v78-left-them', js: `
+        window.LB = { ok(c, m) { if (!c) throw new Error('learned before the course: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)) };
+        LB.ok(await cwLoad(), 'the class list did not load');
+        const d = myDeck(), cw = cwOf('期中考'), a = lvRow('它'), b = lvRow('其實');
+        LB.ok(cw && cw.cid && byId[cw.cid] && bookOf(byId[cw.cid].l) === 3, '期中考 is not a class word the course now teaches');
+        LB.ok(a && a.cid && b && b.cid && a.lv <= 3 && b.lv <= 3, '它 and 其實 are not Core 1000 words the course now teaches');
+        LB.before = { own: myOwnIds().length, cls: cwMeter(cwIdx().list), core: lvCoreMeter(), st: [lvState(cw.cid), lvState(a.cid), lvState(b.cid)] };
+        LB.ok(LB.before.st.every(s => s < 2), 'the fixture already reads one of the three words: ' + LB.before.st);
+        /* the three words exactly as v78 took them in: a class word under the id the list gave it then, two Core words under ids of his own */
+        cwTopic(); lvCoreTopic();
+        const x = myAdd(cw.t, cw.p, cw.m, [CW_TOPIC], 'uc31-ik109s'); Object.assign(d.w[x.id], { cls: cw.l, cd: '2026-12-10', cm: cw.m, tap: 1 });
+        LB.ids = [x.id];
+        for (const r of [a, b]) { const m = byId[r.cid].m, y = myAdd(r.f[0], r.p, m, [LV_CORE_TOPIC]); Object.assign(d.w[y.id], { core: r.i, cd: '2026-12-10', cm: m }); LB.ids.push(y.id); }
+        LB.ids.forEach(id => myRate(id + ':rec', 4)); save();
+        LB.ok(LB.ids.every(id => lvMyState(id) === 2), 'the three words are not read in My words');
+        LB.cards = JSON.stringify(d.c); LB.words = JSON.stringify(d.w); LB.rows = { cw, a, b };
+        return LB.ids.join(' ');` },
+    { name: 'the-lists-still-hold-them', js: `
+        const d = myDeck(), { cw, a, b } = LB.rows, B = LB.before;
+        LB.ok(myOwnIds().length === B.own && !LB.ids.some(myOwn), 'a word learned from class or the Core 1000 is listed under My own');
+        const cls = cwMeter(cwIdx().list), core = lvCoreMeter();
+        LB.ok(cls.r === B.cls.r + 1 && cls.n === B.cls.n, 'From class does not count 期中考 as read: ' + B.cls.r + ' → ' + cls.r);
+        LB.ok(core.r === B.core.r + 2 && core.n === B.core.n, 'the Core 1000 does not count 它 and 其實 as read: ' + B.core.r + ' → ' + core.r);
+        LB.ok(!lvCoreWaiting().some(r => r === a || r === b) && !cwWaiting().some(r => r.t === cw.t), 'a word he holds is offered again');
+        go('my'); lvCoreShow(); lvCoreOpen('in'); await LB.wait();
+        let txt = document.getElementById('lvCoreList').innerText;
+        LB.ok(/In My words · 2/.test(txt) && txt.includes('它') && txt.includes('其實'), 'the Core 1000 does not list 它 and 其實 under In My words: ' + txt.slice(0, 120));
+        lvCoreOpen('course'); await LB.wait(); txt = document.getElementById('lvCoreList').innerText;
+        LB.ok(!/\\n它\\n|\\n其實\\n/.test(txt.split('Taught in the course')[1] || ''), '它 or 其實 is listed under Taught in the course as well');
+        /* a row of either list opens a sheet with both records, and so does his word's own key */
+        for (const k of ['#' + a.i, '#' + b.i, cw.id, LB.ids[0], LB.ids[1]]) { const o = myItem(k), h = myWordHtml(k);
+          LB.ok(o && o.my && o.cid && d.w[o.my] && byId[o.cid], 'the sheet of ' + k + ' does not know both records: ' + JSON.stringify(o && [o.my, o.cid]));
+          LB.ok(h.includes('course · ') && h.includes('in My words') && h.includes('can read'), 'the sheet of ' + k + ' does not show both records'); }
+        myWordSheet('#' + a.i); await LB.wait();
+        const card = document.querySelector('#shSheet .modal-card'); LB.ok(card && card.scrollWidth <= card.clientWidth + 1, 'the sheet scrolls sideways');
+        const seen = card.querySelector('.mw-st').innerText.replace(/\\s+/g, ' ').trim(); shClose();
+        cwShow(); await LB.wait();
+        LB.ok(cwState(cw) === 2 && cwMine(cw) === LB.ids[0], 'From class does not find his word for 期中考');
+        go('my'); await LB.wait();
+        LB.ok(JSON.stringify(d.c) === LB.cards && JSON.stringify(d.w) === LB.words, 'looking at the lists changed a word or a card of My words');
+        LB.ok(document.documentElement.scrollWidth <= innerWidth, 'My words is wider than the window');
+        return seen;` },
+    { name: 'still-studied-and-kept-after-a-reload', js: `
+        const q = myQueue(); LB.ok(!LB.ids.some(id => q.fresh.includes(id + ':rec')), 'a word already read is new again');
+        LB.ok(LB.ids.every(id => myDeck().c[id + ':rec'].st === 'rev'), 'a card lost its place');
+        return LB.ids.map(id => myDeck().w[id].t + ' ' + lvMyState(id)).join(' · ');` },
+    { name: 'open-again', reload: true },
+    { name: 'kept-after-a-reload', js: `await cwLoad(); const d = myDeck(), w = d.w['uc31-ik109s'], core = Object.keys(d.w).filter(id => d.w[id].core !== undefined);
+        if (!(w && w.t === '期中考' && w.cls && d.c['uc31-ik109s:rec'].st === 'rev')) throw new Error('learned before the course: the class word did not come back as it was');
+        if (!(core.length === 2 && core.every(id => lvCoreIs(d.w[id]) && !myOwn(id) && d.c[id + ':rec'].st === 'rev'))) throw new Error('learned before the course: the two Core words did not come back as they were');
+        if (myOwn('uc31-ik109s')) throw new Error('learned before the course: after a reload 期中考 is under My own');
+        go('my'); return document.querySelector('.my-srcs').innerText.replace(/\\s+/g, ' ').trim();` }] },
+  { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'every-answer', js: `const first = BOOKS.find(b => b.n === 3).first + 4, ws = [0, 1, 2, 3].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [];
+        window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),
+          at() { const d = document.documentElement, g = document.querySelector('#vRev .grades').getBoundingClientRect(), z = document.querySelector('#vRev .bigzh').getBoundingClientRect();
+            return { down: Math.round(g.bottom + scrollY - innerHeight), wide: d.scrollWidth - innerWidth, lines: Math.round(z.height / 70), n: document.querySelectorAll('#vRev .grades button').length }; } };
+        go('rev'); if (!document.querySelector('.banner, #bkBanner, .bkwarn') && !/No backup/.test(document.body.textContent)) throw new Error('fit: the backup banner is not showing');
+        for (const w of ws) for (const kind of ['due', 'new']) { FIT.show(w.id, kind); await FIT.wait(); const a = FIT.at();
+          if (a.down > 0 || a.wide > 0 || a.lines > 1 || a.n !== (kind === 'new' ? 2 : 3)) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a)); tall.push([a.down, w.t]); }
+        if (bad.length) throw new Error('fit: ' + bad.length + ' answers do not fit at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.slice(0, 12).join(' · '));
+        tall.sort((a, b) => b[0] - a[0]); return [ws.length, innerWidth + ' × ' + innerHeight, 'nearest the bottom edge: ' + tall.slice(0, 4).map(x => x[1] + ' ' + x[0]).join(', ')]`, noShot: true },
+    ...['行行出狀元', '世界麵包大賽', '小題大作', '智慧型手機', 'X分之Y'].map((t, i) => ({ name: 'word-' + (i + 1), js: `const w = WORDS.find(x => x.t === '${t}' && bookOf(x.l) === 3); FIT.show(w.id, 'due'); await FIT.wait(250);
+        return [w.t, w.p, FIT.at(), document.querySelectorAll('#strokeHost > *').length]` })),
+    { name: 'x-fen-zhi-y-front', js: `const w = WORDS.find(x => x.t === 'X分之Y'); TS.force = { id: w.id, kind: 'due' }; tmSitNext(); const st = document.querySelector('#vRev .stage');
+        if (st.textContent.includes('分之')) throw new Error('fit: X分之Y is written out on its question side'); return document.querySelector('#vRev .pyline').textContent` }] },
+
+  /* v79: every place a lesson shows, on Book 3 Lessons 5 and 8, at the three sizes: the Library's sheet, the Brain's
+     characters and TOCFL rows, a dictionary entry, the Grammar cards, the 聽寫 rehearsal and "try it first". With a
+     throw where it is wrong: the four people of these lessons are names and 五月天, 新加坡 and 日文 are words; a word with
+     no character is in no rehearsal and no "try it first"; 種 zhòng and 長 zhǎng are never said by the pack's plain
+     clip, which is the other reading; nothing is wider than its window. */
+  { name: 'lessons-5-8', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'the-words', js: `const first = BOOKS.find(b => b.n === 3).first;
+        window.L58 = { a: first + 4, b: first + 7, ok(c, m) { if (!c) throw new Error('lessons 5-8: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
+          fits(what) { const w = document.documentElement.scrollWidth; L58.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
+            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card, .lib-wsl, .lvlist')) L58.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; } };
+        const ws = [0, 1, 2, 3].flatMap(i => LESSON_WORDS[L58.a + i]), names = ws.filter(isName).map(w => w.t), by = t => ws.find(w => w.t === t);
+        L58.ok(ws.length === 294 && WORDS.length === 1772, 'not 294 words in Lessons 5 to 8 and 1,772 in all: ' + ws.length + ', ' + WORDS.length);
+        L58.ok(names.join(' ') === '李文彥 美真 家華 吳寶春', 'the names of Lessons 5 to 8 are not the four people: ' + names.join(' '));
+        L58.ok(['五月天', '新加坡', '日文'].every(t => by(t) && !tmSkips(by(t))), '五月天, 新加坡 or 日文 is not asked in writing');
+        const sets = [0, 1, 2, 3].map(i => tmM().lessons.find(x => x.l === L58.a + i).sets.map(s => s.ids.length));
+        L58.ok(JSON.stringify(sets) === '[[33,35],[31,34],[40,33],[36,47]]', 'the 聽寫 sets are not the book\\'s lists less the names and EMBA: ' + JSON.stringify(sets));
+        const gr = [0, 1, 2, 3].map(i => GRAMMAR[L58.a + i].length); L58.ok(gr.join(' ') === '8 8 7 8', 'not 31 grammar points: ' + gr.join(' '));
+        L58.ok(ws.every(w => [...w.t.split('（')[0]].every(ch => !/[\\u3400-\\u9fff]/.test(ch) || COMPONENTS[ch])), 'a character of these lessons has no entry');
+        return [ws.length, names, sets, gr]`, noShot: true },
+    /* the one word of the term with no character to write: its sheets say so, fold its long simplified form, offer nothing that would line it up, and no count waits for it */
+    { name: 'the-word-never-written', js: `const w = WORDS.find(x => x.t.startsWith('EMBA')); L58.ok(w && tmHas(w.id) && tmSkips(w) && tmNoHan(w), 'EMBA is not a term word the term skips');
+        go('lib'); libWordSheet(w.id); await L58.wait(); L58.fits('the word sheet of EMBA');
+        const sheet = document.querySelector('#shSheet .lib-ws'), btns = [...sheet.querySelectorAll('.sacts .btn')].map(b => b.textContent.trim());
+        L58.ok(btns.join('|') === 'Dictionary entry', 'the sheet of a word that is never asked offers: ' + btns.join(' | '));
+        L58.ok(/not asked in writing/.test(sheet.innerText), 'its sheet does not say it is not asked in writing');
+        const simp = sheet.querySelector('.tag.simp').getBoundingClientRect(), box = sheet.getBoundingClientRect();
+        L58.ok(simp.right <= box.right + 1 && simp.left >= box.left - 1, 'the simplified form runs out of the sheet');
+        shClose(); dcOpenWord(w.id); await L58.wait(200); L58.fits('the entry of EMBA');
+        const entry = document.getElementById('dcSheet').innerText;
+        L58.ok(/Not asked in writing/.test(entry) && !/Not started|not started/.test(entry), 'the entry of EMBA reads as if a write were waiting: ' + entry.replace(/\\s+/g, ' ').slice(0, 160));
+        L58.ok(entry.includes('高級管理人員工商管理碩士'), 'the entry of EMBA does not give its Chinese name');
+        dcClose(); const all = brBook3(), [lo, hi] = bookRange(3), asked = WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x) && !tmNoHan(x)).length;
+        L58.ok(all.n === asked && asked === WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x)).length - 1, 'Book 3’s bar counts a word that can never be written: ' + all.n + ' of ' + asked);
+        lvCatOpen('pos-Ph'); await L58.wait(); const line = document.getElementById('shSheet').innerText.match(/Its (\\d+) course words/);
+        drillCat = 'pos-Ph'; drillScope = 'cat'; const pool = drillWords().length; drillScope = 'lesson'; shClose();
+        L58.ok(line && +line[1] === pool, 'the Phrase sheet promises ' + (line && line[1]) + ' words and its drill takes ' + pool);
+        return btns.join(' | ') + ' · ' + all.n + ' · ' + pool;` },
+    { name: 'the-two-readings', js: `await loadPack(); const said = []; const real = window.speakText; window.speakText = t => said.push(t); const A = window.Audio; let clips = 0; window.Audio = function (u) { clips++; return { play: () => Promise.resolve(), pause() { } }; };
+        const zhong = WORDS.find(w => w.t === '種' && /zhòng/.test(w.p)), zhang = WORDS.find(w => w.t === '長' && /zhǎng/.test(w.p)), plain = WORDS.find(w => w.t === '種' && /zhǒng/.test(w.p));
+        L58.ok(zhong && zhang && plain, 'the course does not hold 種 zhòng, 長 zhǎng and 種 zhǒng');
+        speakWord(zhong.id); await L58.wait(); speakWord(zhang.id); await L58.wait(); const own = clips, voice = said.slice();
+        speakWord(plain.id); await L58.wait(); window.speakText = real; window.Audio = A;
+        L58.ok(own === 0 && voice.join(' ') === '眾 掌', '種 zhòng or 長 zhǎng is said by the clip of the other reading, or not by the device voice as 眾 and 掌: ' + own + ' clips, said ' + voice.join(' '));
+        L58.ok(clips === 1 || said.length === 3, '種 zhǒng is no longer said at all'); return [voice, clips, said.length]`, noShot: true },
+    ...[['5', 'L58.a', '流行'], ['8', 'L58.b', '行行出狀元']].flatMap(([n, l, word]) => [
+      { name: 'library-' + n, js: `shClose(); shOpenLesson(${l}); await L58.wait(); const rows = document.querySelectorAll('#shSheet .lib-wsl .rw').length; L58.ok(rows >= 60, 'the lesson\\'s sheet lists ' + rows + ' words'); return [L58.fits('the Library sheet'), rows, document.querySelector('#shSheet .lib-sum').textContent]` },
+      { name: 'brain-characters-' + n, js: `shClose(); go('brain'); brCharsOpen(${l}); await L58.wait(); return L58.fits('the characters of the lesson')` },
+      { name: 'brain-tocfl-' + n, js: `shClose(); brainView = 'tocfl'; go('brain'); lvLessonOpen(${l}); await L58.wait(); brainView = 'progress'; return L58.fits('the lesson by level')` },
+      { name: 'dictionary-' + n, js: `shClose(); go('lib'); dcOpen('${word}'); await L58.wait(200); const t = document.getElementById('dcSheet').textContent; L58.ok(t.includes('B3 L${n}'), 'the entry of ${word} does not name Book 3 Lesson ${n}'); return L58.fits('the entry')` },
+      { name: 'grammar-' + n, js: `dcClose(); go('gram'); gramGo(${l}); gramOpen = { 0: true }; renderGram(); await L58.wait(); const cards = document.querySelectorAll('#vGram .gr-row, #vGram .gcard, #vGram .card').length;
+          const txt = document.getElementById('vGram').textContent; L58.ok(txt.includes(GRAMMAR[${l}][0].s[0].zh) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [L58.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
+      { name: 'rehearsal-' + n, js: `go('lib'); rhLesson(${l}, 0); await L58.wait(); const want = tmM().lessons.find(x => x.l === ${l}).sets.flatMap(s => s.ids);
+          L58.ok(view === 'drill' && RH.ids.length === want.length && RH.ids.every(id => want.includes(id) && /[\\u3400-\\u9fff]/.test(byId[id].t.split('（')[0])), 'the rehearsal is not the lesson\\'s written words: ' + RH.ids.length + ' of ' + want.length); return [L58.fits('the rehearsal'), RH.title, RH.ids.length]` },
+      { name: 'try-it-first-' + n, js: `rhExit(); libTryFirst(${l}); await L58.wait(); const want = LESSON_WORDS[${l}].filter(w => !tmSkips(w)).length;
+          L58.ok(view === 'drill' && drillMode === 'dict' && dq.qs.length === want && dq.qs.every(q => !tmSkips(q.w)), '"try it first" is not every written word of the lesson: ' + (dq && dq.qs.length) + ' of ' + want);
+          const st = document.getElementById('vDrill').textContent; L58.ok(!st.includes(dq.qs[0].w.t.split('（')[0]), '"try it first" shows the word before it is written'); return [L58.fits('try it first'), dq.title, dq.qs.length]` }]),
+    { name: 'today', js: `drillMode = null; dq = null; go('home'); return L58.fits('Today')` }] },
+
   /* The move to the ladder. A deck from before v69 with Book 3 words marked ✓ and ★ and one graded by FSRS: each gets its
      rung, the copy of the deck taken first is whole, and not one card of another book, nor any read card, has changed. */
   { name: 'term-migrate', sizes: ['phone'], at: Date.parse('2026-12-10T18:30:00+08:00'),
@@ -816,7 +1024,7 @@ export const scenarios = [
         const has = (p, b3) => p.q.some(q => q.l <= wpRange()[1] && p.pts && p.pts[q.a] && GP[p.pts[q.a]] && (!b3 || GP[p.pts[q.a]].l >= 31)); const pr = PAIRS.find(p => has(p, 1)) || PAIRS.find(p => has(p)); C.ok(pr, 'no pair with a grammar point'); wpBegin([pr.k]);
         const qi = WP.qs.findIndex(it => pr.pts[it.q.a]); C.ok(qi >= 0, 'no question with a grammar point'); const it = WP.qs[qi]; WP.i = qi; WP.state = 'done'; WP.chosen = it.opts.indexOf(it.q.a); wpRender();
         const wh = C.hrefs('#vDrill .wp-test'); C.ok(wh.length === 1 && wh[0] === notionGram(pr.pts[it.q.a], GP[pr.pts[it.q.a]].l), 'Which pattern? does not link to the point: ' + wh); if (GP[pr.pts[it.q.a]].l >= 31) all.push(...wh); wpStop();
-        const bad = all.filter(h => h && !u.has(h)); C.ok(!bad.length, 'a link not from the file: ' + bad.join(' ') + ' · lib ' + lib.join(' ') + ' · gram ' + gh.join(' ') + ' · entry ' + ce.join(' ')); C.ok(notionGram('g34-1', 34) === N.i, 'Lesson 4 does not fall back to the Book 3 index');
+        const bad = all.filter(h => h && !u.has(h)); C.ok(!bad.length, 'a link not from the file: ' + bad.join(' ') + ' · lib ' + lib.join(' ') + ' · gram ' + gh.join(' ') + ' · entry ' + ce.join(' ')); C.ok(N.L[34] && N.L[35] && notionLesson(35) === N.L[35].p, 'Lessons 4 and 5 do not have their pages'); C.ok(notionGram('g36-1', 36) === N.i && notionLesson(36) === N.i, 'Lesson 6, which has no page yet, does not fall back to the Book 3 index');
         return [home[0], lib.length, gp[0], ce]` },
     { name: 'her-sentence-link', js: `await snLoad(); const f = snIdx().fix.find(x => x.g && snOk(x)); C.ok(f, 'no correction with a grammar point'); const h = snGramLine(f); const m = /href="([^"]+)"/.exec(h);
         C.ok(m && C.urls().has(m[1]) && m[1] === notionGram(f.g, GP[f.g].l), 'a correction does not link to its grammar heading'); return [f.wrong, m[1]]`, noShot: true },
@@ -904,7 +1112,7 @@ export const scenarios = [
         const el = document.getElementById('vDrill'); SW.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
         for (const key of ['m', 'p', ' ']) document.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : 'Key' + key.toUpperCase(), bubbles: true, cancelable: true }));
         SW.ok(view === 'drill' && RH.phase === 'play' && RH.i === 0, 'a key took the mock test somewhere else: ' + view);
-        SW.ok(!rhMockOn('2026-12-08', '2026-12-05', 35) && rhMockDue('2026-12-08', '2026-12-05'), 'a lesson with no written words is offered a mock test');
+        SW.ok(!rhMockOn('2026-12-08', '2026-12-05', 39) && rhMockDue('2026-12-08', '2026-12-05'), 'a lesson whose words are not in the app yet is offered a mock test');
         return [RH.ids.length, RH.title]` },
     { name: 'mock-marked', js: `for (let i = 0; i < 40 && RH.phase === 'play'; i++) rhStep(1); SW.ok(RH.phase === 'mark', 'the end of the words did not lead to marking'); rhRest(); window.SW.miss = RH.ids[0]; rhMark(RH.ids[0], 1); rhMark(RH.ids[1], 2);
         const t0 = tmWordSt(SW.miss); rhSave(); const t = tmWordSt(SW.miss); SW.ok(t.r === 1 && t.g === 1, 'a miss in the mock test did not drop the word to the first rung');

@@ -100,6 +100,7 @@ function tmDots(wid){
 /* the day a word is next written, as the Library says it */
 function tmNextLine(wid){
   const t=tmWordSt(wid), today=tmToday();
+  if(byId[wid]&&tmHas(wid)&&tmSkips(byId[wid]))return 'not asked in writing';   /* a name with names off, or a word with no character (EMBA) */
   if(!t)return 'not started';
   if(t.r===0||t.d<=today)return t.l===today?'written today':'to write today';
   return 'next written '+tmWhen(t.d,today);

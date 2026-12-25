@@ -28,8 +28,13 @@ python3 tools/build_dict.py /path/to/cedict.txt     # writes assets/dict.txt; th
    - `*-01-03.sqlite` → table `newwords`: `id` (`b02u11_d2v003` = book 2, lesson 11, dialogue 2, item 3), `entry`, `pinyin`, `zhuyin`, `partofspeech`, `explantion` (sic), `category` (Vocabulary / Phrases / Names), `vocorder`. Table `menu` has lesson titles; `chinesecharacter` has radical and stroke count.
    - Dialogue and essay pages are images (`bNNuNN_tNNpNN.png`); audio is per-syllable MP3.
    - `<ISBN>-01-03.syd` is a text container (UTF-16) holding the lesson texts and the grammar section; the grammar titles are lines like `III. 差一點（就）… almost`. Read it for understanding only.
-   - As of v41, Books 1–2 and Book 3 volume 1 (`MBLCECC008`, Lessons 1–4) are downloaded and imported. `MBLCECC009` (Lessons 5–8) and `010` (Lessons 9–12) still show a cover image only: **Thorne has to download them inside the app**, then run the importer again.
+   - As of v41, Books 1–2 and Book 3 volume 1 (`MBLCECC008`, Lessons 1–4) are downloaded and imported. `MBLCECC009` (Lessons 5–8) and `010` (Lessons 9–12) still show a cover image only. Lessons 5–8 came from the printed book instead (v79, below); Lessons 9–12 come the same way, or from the volume if Thorne downloads it inside the app.
 2. **Zhong Chinese** (app.zhongchinese.com) for cross-checking. The Chrome extension currently blocks that domain for Claude; Thorne has to allow it in the extension's site permissions.
+3. **The printed book, from Thorne's own photos (v79, Book 3 Lessons 5–8).** When a volume is not downloaded in the publisher's app, the words come from a text file typed from the book's word lists and checked against photos of its pages. The file is `tools/content/book3_words_L5-8.txt`:
+   - a lesson starts with `== B3 L5 | 中文 title | English title`, and each word is one line, `set.number | word | pinyin | part of speech | meaning | simplified` (`1.12` is the twelfth word of 生詞一). The importer refuses a file whose numbers do not run from 1 without a gap in each set, whose pinyin does not have one syllable for each character, or whose word has neither a part of speech nor a name's gloss.
+   - The photos stay in his iCloud Drive and are never moved, renamed or put in the repository. The tools read JPEG copies kept outside it, in `~/.cache/zika-book3/photos/` (made with `sips -s format jpeg`; 102 pages for Lessons 5–8).
+   - **The page wins.** Every entry of the four lessons was read against its page on 25 December 2026 (number, word, pinyin, part of speech, meaning); nine glosses and one simplified form were corrected in the file, and its three header lines say so. The simplified column is not printed in the book, so it is checked only for length. The book's one misprint ("happyiness" for 幸福) is not copied.
+   - When the publisher's volume is downloaded later, `python3 tools/import_dangdai.py --book 3 --volume "$V" --words FILE --compare` lists every difference between the two and writes nothing. A lesson is imported from one source only: the importer refuses a lesson that both sources offer.
 
 The app's Books 1–2 word list has been checked against the publisher's table: 1,228 entries on both sides, same order, pinyin identical apart from nine cosmetic differences.
 
@@ -37,7 +42,7 @@ The app's Books 1–2 word list has been checked against the publisher's table: 
 
 Word lists and their metadata (pinyin, part of speech, a short gloss, which dialogue a word belongs to) go into the app. **The textbook's dialogues, essays and example sentences do not** — this repository is public and those texts are the publisher's. Read them to learn how the vocabulary and grammar are used, then write original sentences and short essays that use the same words and patterns. That is also what Thorne asked for: new short essays built from each lesson's vocabulary and grammar.
 
-## Steps (as done for Book 3, Lessons 1–4)
+## Steps (as done for Book 3, Lessons 1–4, from the publisher's app)
 
 ```bash
 V="…/SoyongMebook/MBLCECC009"
@@ -47,6 +52,27 @@ python3 tools/add_characters.py --volume "$V"               # strokes.json + COM
 # 2. bump ?v= on strokes.json (js/chars.js, sw.js), APP_VERSION and VERSION; then node tools/stamp.mjs
 node tools/check.mjs
 ```
+
+From the printed book (as done for Book 3, Lessons 5–8, v79):
+
+```bash
+# 1. write the lessons' entries in tools/content/book3_grammar.py; python3 tools/check_grammar.py checks them
+#    (a draft in text can be checked and turned into P(…) lines: --draft FILE, then --draft FILE --emit)
+python3 tools/import_dangdai.py --book 3 --words tools/content/book3_words_L5-8.txt   # --dry-run first
+python3 tools/add_characters.py                              # strokes and parts for every character new to WORDS
+python3 tools/import_levels.py --write                       # the new words' TBCL levels; the Core 1000's gap shrinks
+python3 tools/check_categories.py --write; python3 tools/check_classwords.py --write; python3 tools/check_notion.py --write
+python3 tools/check_sentences.py --write; python3 tools/check_usage.py --write
+# 2. bump ?v= on strokes.json, APP_VERSION and VERSION; node tools/stamp.mjs; node tools/check.mjs
+```
+
+What each of these had to learn for a second source:
+
+- **The importer** (`--words`, repeatable, with or without `--volume`) appends the words with new ids, in the book's order, and writes the titles, `BOOKS` and `DLGMAP` as it does for a volume. Since v79 it installs the book's grammar from `book<N>_grammar.py` on every run, for every lesson of the book the app holds, and stops if a lesson would lose a point: the file is the only source of a Book 3 grammar card.
+- **`add_characters.py`** takes a character's reading from the volume's table when there is one, then from the first course word that holds the character, then from the dictionary; it prints the characters it added and those it could not break into parts (之, 印 and 於 in Lessons 5–8).
+- **`check_grammar.py`** (new) holds every Book 3 grammar card to the rules the importer never checked: each sentence uses only characters met by that lesson, holds one of the point's target strings, ends in 。？ or ！, has English and one pinyin syllable for each character; and it lists the sentences whose pinyin is not the course's reading, to be looked at.
+- **`check_sentences.py`**: a word that joins the course stops being a Core 1000 gap word, and its sentences in `tools/content/sentences/core-*.txt` no longer have a home. They are left out with one line of report (177 sentences of 59 words at v79) and stay in their files; each lesson's own sentence file takes them over ([roadmap.md](roadmap.md)).
+- **A word with no character to write** (EMBA, Lesson 8) is a course word like any other in the Library and the dictionary, and is in no 聽寫 set, drill of writing or rehearsal (`tmSkips`, [term-system.md](term-system.md)). **X分之Y** is written 分之; its pinyin keeps the two letters.
 
 What the importer does by hand, for reference:
 
@@ -72,7 +98,7 @@ For each word, a few short collocations and then one or two short sentences, so 
 
 - **Source of truth:** the `.txt` files in `tools/content/usage/`, one per run of lessons (`b1-l01-03.txt` …), read in name order. One line per word: `詞: 中文 = English | 中文 = English`; sections are `== 2.6` (book.lesson). `00-format.txt` there describes the format. Written for the app, never copied from the textbook.
 - **The rules,** enforced by `python3 tools/check_usage.py`: a phrase uses only characters met by the end of its word's lesson (numerals allowed); it contains its headword (for a separable verb, the characters in order: 潛過水); every word of a covered lesson has at least two phrases and at least one full sentence (ending 。？！), people's names excepted. `--write` installs them into the `const USAGE = …;` line of `data/usage.js`. `--words 2.6` lists a lesson's words and the characters it may use; `--file PATH` checks one file; `--show 2.6` prints a lesson with its pinyin for proofreading; `--review` lists every place a reading had to be chosen.
-- **Pinyin is generated, not typed.** A phrase is cut into the longest words `WORDS` knows and each keeps the publisher's reading and spacing; a character standing alone takes the reading it has in `WORDS`; standalone 一 and 不 get their tone change; 了 after 不 or 得 is liǎo. Where a character has several readings the default is in `DEFAULT` in the tool, and the phrase can force one in place: `你得(děi)去`, `長(zhǎng)大`, `睡不著(zháo)`, `熱情地(de)`, `陳(Chén)先生`. Everyday words the course never lists (台灣, 電腦, 醫院) are in `EXTRA` so they are written as one word; add to it when `--show` prints a common word as separate syllables. After adding phrases, read the `--review` list.
+- **Pinyin is generated, not typed.** A phrase is cut into the longest words `WORDS` knows and each keeps the publisher's reading and spacing; a character standing alone takes the reading it has in `WORDS`; standalone 一 and 不 get their tone change; 了 after 不 or 得 is liǎo. Where a character has several readings the default is in `DEFAULT` in the tool, and the phrase can force one in place: `你得(děi)去`, `長(zhǎng)大`, `睡不著(zháo)`, `熱情地(de)`, `陳(Chén)先生`. Everyday words the course never lists (台灣, 電腦, 醫院) are in `EXTRA` so they are written as one word; add to it when `--show` prints a common word as separate syllables. After adding phrases, read the `--review` list. A release that adds lessons therefore respaces older lines wherever a new word now covers them (v79: tīng huà became tīnghuà, and xiǎoshíhòu became xiǎo shíhòu, as the book prints 小時候); the characters and the English do not change.
 - **Writing them:** three to five per word (two or three in the first lessons of Book 1, where few characters exist); collocations first, shortest first; sentences last and short. Use the word in the sense the lesson teaches (the gloss in `WORDS`), plus a second very common sense where there is one (酸: 我的腿很酸). The checker's list of unknown characters is the guide to rewording. Several lessons can be written at once, one writer per file, each checking with `--file`.
 - **In the app** (`js/usage.js`, `us*`):
   - `usBlock(w)` puts a sentence and two phrases on the answer side of a review card (sentence first; the rest one tap away), and all of them in the Brain's word detail. A phrase is spoken by the system voice when tapped (the packs hold words, not phrases). `S.settings.usageCards === false` turns the list off.

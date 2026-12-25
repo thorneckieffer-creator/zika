@@ -42,12 +42,14 @@ const cwSent=i=>{const s=cwReady()&&CLASSWORDS.s[i];return s?{zh:s[0],py:s[1],en
 /* the day she said it, the way the app writes a day */
 function cwDay(day){if(!day)return 'no day given';try{return new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}catch(e){return day;}}
 const cwShort=day=>day?(+day.slice(5,7))+'/'+(+day.slice(8)):'';
-/* its id in My words: the class id once learned, or a word of his own with the same characters */
-function cwMine(r,mine){if(r.cid)return '';const d=myDeck();if(d.w[r.id])return r.id;return (mine||lvMine())[lvPlain(r.t)]||'';}
-/* where he stands with it: 0 seen in class · 1 met (taken in, or met in the course) · 2 can read · 3 can write */
+/* its id in My words: the class id once learned, or a word of his with the same characters (his own, or one he
+   learned from this list before the course came to teach it: that word keeps the id it was learned under) */
+function cwMine(r,mine){const d=myDeck();if(!r.cid&&d.w[r.id])return r.id;return (mine||lvMine())[lvPlain(r.t)]||'';}
+/* where he stands with it: 0 seen in class · 1 met (taken in, or met in the course) · 2 can read · 3 can write; for
+   a course word he also holds in My words, the better of the two */
 function cwState(r,mine){
-  if(r.cid)return lvState(r.cid);
-  const id=cwMine(r,mine); return id?Math.max(1,lvMyState(id)):0;
+  const id=cwMine(r,mine), ms=id?Math.max(1,lvMyState(id)):0;
+  return r.cid?Math.max(lvState(r.cid),ms):ms;
 }
 function cwMeter(rows){
   const mine=lvMine(), o={n:rows.length,w:0,r:0,m:0,g:0};
@@ -114,8 +116,9 @@ function cwMark(w){
 }
 
 /* ---------- the list "From class", in My words ---------- */
-/* a word of My words that the class list holds (it shows there, not in "My own"); before the list is here, any word that came from class */
-function cwIs(id,w){return !!w&&!!w.cls&&(!cwReady()||!!cwIdx().byId[id]);}
+/* a word of My words that the class list holds (it shows there, not in "My own"): by its id, or by its characters
+   once the course teaches it and the list's row carries the course's id; before the list is here, any word that came from class */
+function cwIs(id,w){return !!w&&!!w.cls&&(!cwReady()||!!cwIdx().byId[id]||!!cwOf(w.t));}
 /* its row on the first view of My words: the count, where he stands, a thin bar; a tap opens the list */
 function cwHomeRow(){
   if(!cwReady()){

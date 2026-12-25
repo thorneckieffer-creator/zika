@@ -47,12 +47,13 @@ function loadPack(){
     .catch(()=>{if(APACKP===pr)APACKP=null;return false;});               /* a failed load is retried on the next play, not remembered */
   pr.want=want; APACKP=pr; return pr;
 }
-function playBundled(text,onFail,py){
-  const base=audioKey(text);
-  if(!base||AUDIO_MISS[base]){onFail();return;}
+/* `own`: only the clip of this very reading will do (audioSay) */
+function playBundled(text,onFail,py,own){
+  const base=audioKey(text), exact=py?base+'@'+pyKey(py):'';
+  if(!base||AUDIO_MISS[own?exact:base]){onFail();return;}
   loadPack().then(ok=>{
     if(!ok||!AIDX){onFail();return;}
-    const exact=py?base+'@'+pyKey(py):'', k=exact&&AIDX[exact]?exact:base;
+    const k=exact&&AIDX[exact]?exact:own?exact:base;
     if(!AIDX[k]){AUDIO_MISS[k]=1;onFail();return;}
     try{
       if(!AURL[k]){
@@ -69,11 +70,17 @@ function playBundled(text,onFail,py){
     }catch(e){onFail();}
   });
 }
+/* A course word that a voice reads another way when it is given the characters alone: 種 is zhǒng to it and the
+   course also teaches 種 zhòng, 長 is cháng and the course also teaches 長 zhǎng. Such a word is never said by the
+   pack's plain clip of those characters, which is the other reading: only by a clip of its own (字@pinyin), and until
+   a pack holds one, by the device voice, which is given a character it can only read this way. Key: audioKey@pyKey. */
+const AUDIO_SAY={'種@zhòng':'眾','長@zhǎng':'掌'};
+function audioSay(text,py){return py?AUDIO_SAY[audioKey(text)+'@'+pyKey(py)]||'':'';}
 /* 'auto' and 'bundled' both play the bundled Taiwan voice first; 'system' always uses the device's speech voice */
 function playAudio(text,py){
-  const system=()=>{AUDIO_SAID[audioKey(text)]='system';speakText(text);};
+  const say=audioSay(text,py), system=()=>{AUDIO_SAID[audioKey(text)]='system';speakText(say||text);};
   if((S.settings.audioSrc||'auto')==='system'){system();return;}
-  playBundled(text,system,py);
+  playBundled(text,system,py,!!say);
 }
 /* the voice that says `text` here: the one that last did on this page; before anything has played, the one that would */
 function audioVoice(text){

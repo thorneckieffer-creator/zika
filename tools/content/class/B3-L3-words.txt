@@ -10,7 +10,7 @@
 悶 | mēn | muggy | Weather | 12/11 |  | B3 L3 | Vs
 位置 | wèizhì | location | Weather | 12/11 |  |  | ~N
 停班停課 | tíngbān tíngkè | work and school called off | Weather | 12/11 | 🇹🇼 |  | ~Ph
-許多 | xǔduō | many | Weather | 12/11 |  |  | ~Det
+許多 | xǔduō | many | Weather | 12/11 |  | B3 L6 | ~Det
 溫度計 | wēndùjì | thermometer | Weather | 12/11 |  |  | ~N
 氣溫 | qìwēn | air temperature | Weather | 12/11 |  | B3 L3 | N
 體感溫度 | tǐgǎn wēndù | feels-like temperature | Weather | 12/11 |  |  | ~N
@@ -27,7 +27,7 @@
 情緒 | qíngxù | mood, emotions | People and feelings | 12/11 |  |  | ~N
 情緒穩定 | qíngxù wěndìng | even-tempered | People and feelings | 12/11 |  |  | ~Ph
 玻璃心 | bōlíxīn | thin-skinned | People and feelings | 12/11 | 🇹🇼 |  | ~Vs
-緊張 | jǐnzhāng | nervous | People and feelings | 12/11 |  |  | ~Vs
+緊張 | jǐnzhāng | nervous | People and feelings | 12/11 |  | B3 L7 | ~Vs
 地震 | dìzhèn | earthquake | People and feelings | 12/11 |  |  | ~N
 名牌 | míngpái | designer brand | People and feelings | 12/11 |  |  | ~N
 有溫度 | yǒu wēndù | heartfelt, moving | People and feelings | 12/11 |  |  | ~Ph
@@ -53,7 +53,7 @@
 負面 | fùmiàn | negative | 受到…的影響 | 12/11 |  |  | ~Vs-attr
 全球 | quánqiú | global | 受到…的影響 | 12/11 |  |  | ~N
 上漲 | shàngzhǎng | go up | 受到…的影響 | 12/11 |  |  | ~Vp
-減少 | jiǎnshǎo | decrease | 受到…的影響 | 12/11 |  |  | ~Vp
+減少 | jiǎnshǎo | decrease | 受到…的影響 | 12/11 |  | B3 L6 | ~Vp
 關門 | guānmén | close down | 受到…的影響 | 12/11 |  |  | ~Vp-sep
 發薪水 | fā xīnshuǐ | pay wages | 受到…的影響 | 12/11 |  |  | ~Ph
 抗議 | kàngyì | protest | 受到…的影響 | 12/11 |  |  | ~V

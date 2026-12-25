@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
-"""Import lessons from a downloaded volume of the publisher's 當代中文 (DangDai) app into the app's data files (data/).
+"""Import lessons into the app's data files (data/), from either of two sources:
 
     python3 tools/import_dangdai.py --book 3 --volume "<…/SoyongMebook/MBLCECC008>" [--dry-run]
+    python3 tools/import_dangdai.py --book 3 --words tools/content/book3_words_L5-8.txt [--dry-run]
+    python3 tools/import_dangdai.py --book 3 --words FILE --volume FOLDER --compare      lists the differences, writes nothing
 
-Adds, for each lesson in the volume that the app does not have yet:
+--volume reads a downloaded volume of the publisher's 當代中文 (DangDai) app. --words reads a word list typed from the
+printed book (the file's own header describes its lines). Both readers hand the same rows to the same code.
+
+Adds, for each lesson in the source that the app does not have yet:
   • the word list (new ids continuing from the current maximum, in textbook order),
   • the lesson title, and the lesson's entry in BOOKS,
   • the DLGMAP string (1 = first text, 2 = second text: dialogue and essay from Book 3 on),
-  • grammar points from tools/content/book<N>_grammar.py when that file covers the lesson.
+  • grammar points from tools/content/book<N>_grammar.py when that file covers the lesson. The book's grammar is
+    installed from that file on every run, so a point written after its lesson was imported comes in too; a point
+    already in the app keeps its id (the file's order is the ids' order, and points are only ever added at the end).
 
-Only word metadata is taken from the app. Dialogue, essay and example-sentence text is never copied:
+Before anything is written the rows are checked: the numbers of each word set run from 1 without a gap, every word has
+a reading, a part of speech or the gloss of a name, and one syllable for every character.
+
+Only word metadata is taken from the app or the book. Dialogue, essay and example-sentence text is never copied:
 grammar explanations and examples come from tools/content/, which is original writing.
 Find a volume folder with:  mdfind -name ".syd" | grep SoyongMebook
 """
@@ -17,13 +27,33 @@ import argparse, glob, importlib.util, json, re, sqlite3, sys
 from pathlib import Path
 
 import applib
+from check_usage import word_groups
 
 ROOT = Path(__file__).resolve().parent.parent
 ZH = '一二三四五六'
+HAN = re.compile(r'[㐀-鿿]')
 TYPOS = {'discouont': 'discount'}     # slips in the publisher's glosses
 
 
+def row_word(entry, simp, py, pos, gloss, cat):
+    """One row of either source as the app's word: the same tidying whichever reader it came from."""
+    gloss = re.sub(r'\s+', ' ', (gloss or '').strip())
+    if (cat or '').lower().startswith('people') and gloss[:2] == 'A ':
+        gloss = 'a ' + gloss[2:]          # isName() recognises "a woman from …"
+    gloss = re.sub(r'!+$', '', re.sub(r'^To ', 'to ', gloss)).strip()
+    for typo, fix in TYPOS.items():
+        gloss = gloss.replace(typo, fix)
+    pos = re.sub(r'[()（）]', '', (pos or '').strip())
+    if not pos and (cat or '').lower().startswith('phrase'):
+        pos = 'Ph'                         # the app's tag for phrases, as in Books 1–2
+    w = dict(t=entry.strip(), p=re.sub(r'\s+', ' ', (py or '').strip()), pos=pos, m=gloss)
+    if simp and simp.strip() != w['t']:
+        w['s'] = simp.strip()
+    return w
+
+
 def read_volume(folder, book):
+    """A downloaded volume → ({lesson: English title}, {lesson: [(set, order, number, word)]})."""
     db = glob.glob(str(Path(folder) / '*-01-03.sqlite'))
     if not db:
         sys.exit(f'no *-01-03.sqlite in {folder} — is the volume downloaded in the app?')
@@ -39,35 +69,128 @@ def read_volume(folder, book):
         m = re.fullmatch(r'b(\d\d)u(\d\d)_d(\d)v(\d+)', id_)
         if not m or int(m.group(1)) != book:
             continue
-        gloss = re.sub(r'\s+', ' ', (gloss or '').strip())
-        if (cat or '').lower().startswith('people') and gloss[:2] == 'A ':
-            gloss = 'a ' + gloss[2:]          # isName() recognises "a woman from …"
-        gloss = re.sub(r'!+$', '', re.sub(r'^To ', 'to ', gloss)).strip()
-        for typo, fix in TYPOS.items():
-            gloss = gloss.replace(typo, fix)
-        pos = re.sub(r'[()（）]', '', (pos or '').strip())
-        if not pos and (cat or '').lower().startswith('phrase'):
-            pos = 'Ph'                         # the app's tag for phrases, as in Books 1–2
-        w = dict(t=entry.strip(), p=re.sub(r'\s+', ' ', (py or '').strip()), pos=pos, m=gloss)
-        if simp and simp.strip() != w['t']:
-            w['s'] = simp.strip()
-        lessons.setdefault(int(m.group(2)), []).append((int(m.group(3)), order or 0, int(m.group(4)), w))
+        lessons.setdefault(int(m.group(2)), []).append((int(m.group(3)), order or 0, int(m.group(4)), row_word(entry, simp, py, pos, gloss, cat)))
     for u in lessons:
         lessons[u].sort(key=lambda x: x[:3])
     return titles, lessons
 
 
+def read_words(path, book):
+    """A word list typed from the printed book → the same two tables as read_volume. Its lines:
+           == B3 L5 | Chinese title | English title
+           set.number | word | pinyin | part of speech | meaning | simplified (left out when it is the same)"""
+    titles, lessons, u = {}, {}, None
+    for n, line in enumerate(Path(path).read_text(encoding='utf-8').split('\n'), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        where = f'{Path(path).name}:{n}'
+        if line.startswith('=='):
+            f = [x.strip() for x in line[2:].split('|')]
+            m = re.fullmatch(r'B(\d+) L(\d+)', f[0])
+            if not m or len(f) != 3 or not f[2]:
+                sys.exit(f'{where}: wants "== B3 L5 | Chinese title | English title" — {line}')
+            if int(m.group(1)) != book:
+                sys.exit(f'{where}: Book {m.group(1)} in a run for --book {book}')
+            u = int(m.group(2)); titles[u] = f[2]; lessons[u] = []
+            continue
+        f = [x.strip() for x in line.split('|')]
+        m = re.fullmatch(r'([12])\.(\d+)', f[0])
+        if u is None or not m or len(f) != 6:
+            sys.exit(f'{where}: wants "set.number | word | pinyin | part of speech | meaning | simplified" — {line}')
+        k, num = int(m.group(1)), int(m.group(2))
+        cat = 'Phrases' if f[3] == 'Ph' else '' if f[3] else 'Names'
+        lessons[u].append((k, num, num, row_word(f[1], f[5], f[2], '' if f[3] == 'Ph' else f[3], f[4], cat)))
+    for u in lessons:
+        if lessons[u] != sorted(lessons[u], key=lambda x: x[:3]):
+            sys.exit(f'{Path(path).name}: Book {book} Lesson {u} is not in the book\'s order (生詞一 from 1, then 生詞二 from 1)')
+    return titles, lessons
+
+
+def check_rows(book, titles, lessons):
+    """What a machine can check of the rows before any of them is written. Returns the problems, as lines."""
+    bad = []
+    for u in sorted(lessons):
+        if not titles.get(u):
+            bad.append(f'Lesson {u}: no title')
+        for k in (1, 2):
+            nums = [num for kk, _, num, _ in lessons[u] if kk == k]
+            if nums != list(range(1, len(nums) + 1)):
+                bad.append(f'Lesson {u} 生詞{"一二"[k - 1]}: the numbers do not run from 1 without a gap: {nums}')
+        if not all(any(kk == k for kk, *_ in lessons[u]) for k in (1, 2)) and book >= 3:
+            bad.append(f'Lesson {u}: one of its two word sets is empty')
+        for k, _, num, w in lessons[u]:
+            at = f'Lesson {u} {k}.{num:02d} {w["t"]}'
+            if not w['t'] or not w['p'] or not w['m']:
+                bad.append(f'{at}: the word, its pinyin or its meaning is empty')
+            if not w['pos'] and not re.search(r'name of|^[A-Z]', w['m']):
+                bad.append(f'{at}: no part of speech, and its meaning does not read as a name')
+            # one syllable a character: letters and figures that are not Chinese (KTV, X…Y, EMBA) stand for themselves
+            han = ''.join(HAN.findall(w['t']))
+            said = ' '.join(x for x in re.sub(r'[()（）]', ' ', w['p']).split() if not re.fullmatch(r'[A-Z0-9]+', x))
+            if han and not word_groups(dict(t=han, p=said)) and not word_groups(dict(t=''.join(HAN.findall(w['t'].split('（')[0])), p=said)):
+                bad.append(f'{at}: "{w["p"]}" is not one syllable for each of its {len(han)} characters')
+            if w.get('s') and len(w['s']) != len(w['t']):
+                bad.append(f'{at}: the simplified form {w["s"]} is not as long as the word')
+    return bad
+
+
+def compare(a, b, names):
+    """The differences between two sources' rows, lesson by lesson; nothing is written."""
+    (ta, la), (tb, lb) = a, b
+    out = []
+    for u in sorted(set(la) | set(lb)):
+        if u not in la or u not in lb:
+            out.append(f'Lesson {u}: only in {names[u in lb]}'); continue
+        if ta.get(u) != tb.get(u):
+            out.append(f'Lesson {u} title: {ta.get(u)!r} | {tb.get(u)!r}')
+        if len(la[u]) != len(lb[u]):
+            out.append(f'Lesson {u}: {len(la[u])} words | {len(lb[u])} words')
+        ka, kb = ({(k, num): w for k, _, num, w in rows} for rows in (la[u], lb[u]))
+        for key in sorted(set(ka) | set(kb)):
+            x, y = ka.get(key), kb.get(key)
+            at = f'Lesson {u} {key[0]}.{key[1]:02d}'
+            if not x or not y:
+                out.append(f'{at}: {(x or y)["t"]} only in {names[bool(y)]}'); continue
+            for f in ('t', 'p', 'pos', 'm', 's'):
+                if x.get(f, '') != y.get(f, ''):
+                    out.append(f'{at} {x["t"]} · {f}: {x.get(f, "")!r} | {y.get(f, "")!r}')
+        if [w['t'] for *_, w in la[u]] != [w['t'] for *_, w in lb[u]] and set(ka) == set(kb):
+            out.append(f'Lesson {u}: the same numbers in a different order')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--book', type=int, required=True)
-    ap.add_argument('--volume', required=True, action='append', help='volume folder (repeatable)')
+    ap.add_argument('--volume', action='append', default=[], help='volume folder of the DangDai app (repeatable)')
+    ap.add_argument('--words', action='append', default=[], help='word list typed from the printed book (repeatable)')
+    ap.add_argument('--compare', action='store_true', help='with --words and --volume: list where they differ, write nothing')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
+    if not a.volume and not a.words:
+        ap.error('give --volume or --words')
 
-    titles, lessons = {}, {}
-    for v in a.volume:
-        t, l = read_volume(v, a.book)
-        titles.update(t); lessons.update(l)
+    def gather(paths, reader):
+        titles, lessons = {}, {}
+        for p in paths:
+            t, l = reader(p, a.book)
+            titles.update(t); lessons.update(l)
+        return titles, lessons
+    from_words, from_volume = gather(a.words, read_words), gather(a.volume, read_volume)
+    if a.compare:
+        if not a.volume or not a.words:
+            ap.error('--compare wants both --words and --volume')
+        for src in (from_words, from_volume):         # only the lessons both hold are worth a line each
+            for u in [u for u in src[1] if u not in from_words[1] or u not in from_volume[1]]:
+                print(f'  Lesson {u}: in one source only, not compared'); del src[1][u]
+        diff = compare(from_words, from_volume, ('the word list', 'the volume'))
+        print('\n'.join('  ' + d for d in diff) if diff else '  no difference')
+        print(f'{len(diff)} difference(s) in {len(from_words[1])} lesson(s), word list | volume. Nothing written.')
+        return
+    both = set(from_words[1]) & set(from_volume[1])
+    if both:
+        sys.exit(f'Lesson {sorted(both)} is in both --words and --volume: import from one, or use --compare')
+    titles, lessons = {**from_volume[0], **from_words[0]}, {**from_volume[1], **from_words[1]}
 
     WORDS, GRAMMAR, books = applib.read_data('WORDS'), applib.read_data('GRAMMAR'), applib.books()
     titles_line, dlg_line = applib.course_line('const LESSON_TITLES = '), applib.course_line('const DLGMAP=')
@@ -88,11 +211,14 @@ def main():
         spec = importlib.util.spec_from_file_location('g', gram_file); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         gram = mod.G
 
+    new = {u: lessons[u] for u in lessons if u > book['count']}        # the rest is already imported
+    bad = check_rows(a.book, titles, new)
+    if bad:
+        sys.exit('\n'.join(['the rows do not pass; nothing written:'] + ['  ' + b for b in bad]))
+
     next_id = max(int(w['id'][1:]) for w in WORDS) + 1
     added = []
-    for u in sorted(lessons):
-        if u <= book['count']:
-            continue                                   # already imported
+    for u in sorted(new):
         if u != book['count'] + 1:
             sys.exit(f'Book {a.book} has {book["count"]} lessons; lesson {u} would leave a gap')
         ln = book['first'] + u - 1
@@ -101,16 +227,31 @@ def main():
             WORDS.append(dict(id=f'w{next_id}', l=ln, **w)); next_id += 1; marks += str(d)
         titles_line = re.sub(r'\};\s*$', f',{ln}:{json.dumps(titles.get(u, ""), ensure_ascii=False)}' + '};', titles_line)
         dlg_line = re.sub(r'\};\s*$', f",{ln}:'{marks}'" + '};', dlg_line)
-        if u in gram:
-            GRAMMAR[str(ln)] = [dict(id=f'g{ln}-{i + 1}', t=p['t'], e=p['e'], pat=p['pat'], tgt=p['tgt'], alt=p.get('alt', []), s=p['s'],
-                                     cy=f'Write your own sentence using 「{p["tgt"][0]}」.') for i, p in enumerate(gram[u])]
         book['count'] = u
         added.append((u, len(lessons[u]), len(gram.get(u, [])), titles.get(u, '')))
 
-    if not added:
-        print('nothing to import — every lesson in this volume is already in the app'); return
+    # the book's grammar is what its file says, for every lesson the app holds
+    grammar_changed = []
+    for u in sorted(gram):
+        if u > book['count']:
+            continue
+        ln = book['first'] + u - 1
+        pts = [dict(id=f'g{ln}-{i + 1}', t=p['t'], e=p['e'], pat=p['pat'], tgt=p['tgt'], alt=p.get('alt', []), s=p['s'],
+                    cy=f'Write your own sentence using 「{p["tgt"][0]}」.') for i, p in enumerate(gram[u])]
+        had = GRAMMAR.get(str(ln), [])
+        if len(pts) < len(had):
+            sys.exit(f'{gram_file.name}: Lesson {u} has {len(pts)} points, the app {len(had)}: a grammar id would be lost')
+        if pts != had:
+            GRAMMAR[str(ln)] = pts; grammar_changed.append((u, len(had), len(pts)))
+    GRAMMAR = {k: GRAMMAR[k] for k in sorted(GRAMMAR, key=int)}
+
+    if not added and not grammar_changed:
+        print('nothing to import — every lesson in this source is already in the app, and its grammar is as the file has it'); return
     for u, n, g, t in added:
         print(f'  Book {a.book} Lesson {u}: {n} words, {g} grammar points — {t}')
+    for u, had, now in grammar_changed:
+        if u not in [x[0] for x in added]:
+            print(f'  Book {a.book} Lesson {u}: grammar {had} → {now} points (rewritten from {gram_file.name})')
     if a.dry_run:
         print('dry run: nothing written'); return
 
@@ -119,7 +260,7 @@ def main():
     applib.set_course_line('const LESSON_TITLES = ', titles_line)
     applib.set_course_line('const DLGMAP=', dlg_line)
     applib.set_course_line('const BOOKS=', 'const BOOKS=[' + ','.join(f"{{n:{b['n']},zh:'{ZH[b['n'] - 1]}',first:{b['first']},count:{b['count']}}}" for b in books) + '];')
-    print(f'wrote data/ — {len(WORDS)} words, {len(books)} books. Next: stroke data, COMPONENTS, voice clips, then node tools/check.mjs')
+    print(f'wrote data/ — {len(WORDS)} words, {sum(len(v) for v in GRAMMAR.values())} grammar points, {len(books)} books. Next: stroke data, COMPONENTS, voice clips, then node tools/check.mjs')
 
 
 if __name__ == '__main__':

@@ -154,7 +154,8 @@ const BR_SEG=[['w','can write'],['r','can read'],['m','met'],['g','not yet']];
 function brBook3(){
   const b=BOOKS.find(x=>x.n===3); if(!b)return null;
   const [lo,hi]=bookRange(3), o={n:0,w:0,r:0,m:0,a:0,g:0};
-  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w))return;const s=lvState(w.id);o.n++;o[s===3?'w':s===2?'r':s===1?'m':'g']++;});
+  /* names are left out, and a word with no character to write (EMBA): it could never be written, and the bar never full */
+  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w)||tmNoHan(w))return;const s=lvState(w.id);o.n++;o[s===3?'w':s===2?'r':s===1?'m':'g']++;});
   return o;
 }
 /* the lowest TOCFL level not yet four-fifths read, or 5 */
@@ -166,7 +167,7 @@ function brBar(o,segs,on,cls){
 }
 function brBook3Open(k){
   const [lo,hi]=bookRange(3), P={w:[],r:[],m:[],g:[]};
-  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w))return;const s=lvState(w.id);P[s===3?'w':s===2?'r':s===1?'m':'g'].push(brWordRow(w,lnLabel(w.l)));});
+  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w)||tmNoHan(w))return;const s=lvState(w.id);P[s===3?'w':s===2?'r':s===1?'m':'g'].push(brWordRow(w,lnLabel(w.l)));});
   brList({t:'Book 3',on:k,parts:BR_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:P[x]})),
     acts:`<button class="btn ghost" onclick="shClose();shOpenLesson(${lo})">Book 3 in the Library</button>`});
 }

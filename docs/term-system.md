@@ -4,6 +4,8 @@ Built on 10 December 2026 as v69, on Thorne's brief of the same day ([master-pla
 
 Changed on 11 December 2026 as v70 ([prompts/02-everything-counts-and-tabs.md](prompts/02-everything-counts-and-tabs.md)): the write card's front is the pinyin; every graded write anywhere is one record; the 聽寫 rehearsal; the older books under a daily cap; the tabs reshaped around the term.
 
+Changed on 25 December 2026 as v79 ([prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)): Lessons 5 to 8 are in the app with their real words, so their sets open by the 進度表; a word with no character to write is in no set; and the forecast below is run on the real counts.
+
 This note holds the rules the term system runs by, the audit of his deck taken before it was built, the before-and-after table for every Book 3 word, the writes it expects of him day by day until 26 February, and what "done" means for the release. The code is `js/term.js` (the rules, and the same rules applied to the deck) and `js/sitting.js` (the sitting). `tools/term_sim.mjs` runs the app's own rules outside the app.
 
 ## What was wrong
@@ -38,6 +40,8 @@ The term is stored in the deck as `S.term`, so it syncs and is in every backup: 
 | 11 | 15 Feb | 16 Feb | 17 Feb | 18 Feb |
 | 12 | 22 Feb | 23 Feb | 24 Feb | 25 Feb |
 
+**Which words a set holds** (`tmSkips`, v79): every word of the lesson in the book's order, less the names of people while "include names" is off (his setting), and less a word with no Chinese character before its bracket, which cannot be written in a 聽寫: EMBA in Lesson 8 (and KTV in Book 1, for a learner whose term holds Book 1). Such a word stays in the Library, under "Not asked in writing", in the dictionary and in Brain; it is in no set, no rehearsal, no "try it first" and no writing drill. X分之Y is asked for as "X fēn zhī Y" and written 分之. With his settings the sets of Lessons 5 to 8 are 33 + 35, 31 + 34, 40 + 33 and 36 + 47 words (the book lists 68, 66, 75 and 85).
+
 No class on 25 December, 1 January and 4 to 10 February (春假). No final exam is listed; the field is empty. The workbook date is a reminder on Today and nothing else.
 
 The lesson the rest of the app calls "where you are" follows the schedule: it moves when a lesson's first set opens. A lesson picked by hand in "Where you are" holds until the schedule next moves.
@@ -46,7 +50,7 @@ The lesson the rest of the app calls "where you are" follows the schedule: it mo
 
 A term word has one job: **write it from what is heard.** Only its write card (`w123:prod`) is scheduled. Its read card keeps its state and is not served.
 
-- **The front** (since v70) is the voice and the pinyin with its tones, nothing else. The English is one tap away ("meaning", key `m`), and once it has been looked at the best grade that write can get is **~ Shaky**: ✓ is not offered. When another word he has met is said exactly the same way (same syllables, same tones), the front adds the shortest English gloss of the word meant (嚴 yán: "stern", since 鹽 yán is met too), until the meaning is shown; that hint does not cap the grade. My words put on the ladder use the same card.
+- **The front** (since v70) is the voice and the pinyin with its tones, nothing else. The English is one tap away ("meaning", key `m`), and once it has been looked at the best grade that write can get is **~ Shaky**: ✓ is not offered. When another word he has met is said exactly the same way (same syllables, same tones), the front adds the shortest English gloss of the word meant (嚴 yán: "stern", since 鹽 yán is met too; the shortest of its senses, and "or" parts only a sense of three words or fewer, so that "without rhyme or reason" does not become "reason"), until the meaning is shown; that hint does not cap the grade. A word written with the same characters as the one asked (成功 "to succeed" in Lesson 5 and 成功 "successful" in Lesson 8; 亂 twice in Lesson 7, "arbitrarily" and "be in chaos"; 經過, 種, 長 and others against the older books) counts as a twin only when it is on the ladder too: then two write cards really do look alike, and the gloss says which is due. Against an older book's word it does not count, or half the fronts of the term would carry their meaning (v79). My words put on the ladder use the same card.
 
 - **Three grades**, keys 1 to 3, with no intervals shown: **✗ Missed**, **~ Shaky**, **✓ Wrote it**.
 - **The rungs** are waits of 1, 1, 1, 3, 7, 14 and 28 days, then 28 again until the term ends. Calendar days, no fuzz. The day turns at 04:00.
@@ -323,100 +327,96 @@ Not started, before and after (64): 生詞一 愛 人情味 放 天燈 願望 �
 
 ## What to expect each day
 
-The term played forward from 10 December by the app's own rules, for a learner who does every day's whole set and writes every word right (`node tools/term_sim.mjs forecast --deck FILE`). Two runs: with the four lessons the app holds, and with Lessons 5 to 12 given 62 made-up words each (the mean of Lessons 1 to 4), which is the nearer picture of the real term. "Moved on" is what went over the ceiling of 100 and rolled to the next day.
+The term played forward from 25 December by the app's own rules, on a copy of his backup of that day, for a learner who does every day's whole set and writes every word right (`node tools/term_sim.mjs forecast --deck FILE`). Two runs: with the eight lessons the app holds, whose counts are the book's; and with Lessons 9 to 12 given 68 made-up words each (the mean of Lessons 1 to 8), which is the nearer picture of the rest of the term (`--assume 68`). "Moved on" is what went over the ceiling of 100 and rolled to the next day.
 
-| | Lessons 1 to 4 only | With Lessons 5 to 12 at 62 words |
+| | Lessons 1 to 8, real counts | With Lessons 9 to 12 at 68 words |
 |---|---|---|
-| Writes in 79 days | 1915 | 5249 |
-| New words | 232 | 728 |
-| Most in a day | 100 | 100 |
-| Days at 90 or more | 4 | 15 |
-| Days with something moved on | 2 | 11 |
-| A middle day | 13 | 70 |
+| Writes in 64 days | 3480 | 5053 |
+| New words | 377 | 649 |
+| Most in a day | 100 | 145 on 14 February and 109 on the 13th: the last two days of the 春假 sweep, which raises the ceiling for its own words, are the days Lesson 11's sets open |
+| Days at 90 or more | 14 | 26 |
+| Days with something moved on | 10 | 17 |
+| A middle day | 53 | 83 |
 
-The first week is the heaviest of the real numbers, because Lesson 1's forty unstarted words, all of Lesson 2 and Lesson 3's first set arrive together: 29, 38, 74, 100, 100, 93, 82. At fifteen seconds a write and forty a new word that is about 15, 17, 34, 36, 37, 23 and 20 minutes. A real term has misses and skipped days, which add writes; the ceiling holds whatever happens.
+**The days at the ceiling.** He starts behind: on 25 December 57 writes are over the ceiling and on the 26th ten, and by the 27th the backlog is inside it. Then, in January: **9, 10 and 11** (Lesson 7's two sets open on top of Lesson 6's first week), **15, 16, 17, 18 and 19** (Lesson 8 is the longest lesson of the book, 83 words to write, and its sets open the day of Lesson 7's test; up to 64 writes move on a day), and with Lessons 9 and 10 at their likely size also **22 to 25, 28 and 29**, and 13 and 14 February go over a hundred (see the table). That last pair is worth a look when Lesson 11's words are in: the sweep could end two days sooner. On every one of those days the words with a 聽寫 the next morning are in the set first and are never what moves on; what moves is the older lessons' spaced writes, by a day or two. A real term has misses and skipped days, which add writes; the ceiling holds whatever happens.
 
-| Day | Writes | of them new | Moved on | With Lessons 5–12 at 62 words: writes | new | moved on | In class |
+**Lesson 5's first days, on the same copy** (opened in the app itself, the sitting done through its own buttons, each card compared with the backup file before and after):
+
+| Day | The set | Of Lesson 5 |
+|---|---|---|
+| Sat 26 Dec | 100 writes, 74 moved on | 生詞一 opens: 17 of its 33 words are new |
+| Sun 27 Dec | 100, 61 moved on | the other 16 of 生詞一 and 18 of 生詞二 are new; yesterday's 17 are written again |
+| Mon 28 Dec | 100, 58 moved on | the eve of 聽寫 1: all 33 words of 生詞一 once; the other 17 of 生詞二 are new |
+| Tue 29 Dec | | the eve of 聽寫 2: all 35 words of 生詞二 once |
+
+These rows are with nothing written on the 25th after his midday backup, which is why more moves on than in the forecast below, where the 25th's hundred are done. Opened for the first time on the 27th instead, the set holds all 33 words of 生詞一 and 18 of 生詞二 as new, and by the 29th all 68 have been started. Nothing of Lessons 6 to 8 is asked for before 2 January, when Lesson 6's first set opens.
+
+| Day | Writes | of them new | Moved on | With Lessons 9–12 at 68 words: writes | new | moved on | In class |
 |---|---|---|---|---|---|---|---|
-| Thu 12-10 | 29 | 19 |  | 29 | 19 |  | 聽寫 2 L2 |
-| Fri 12-11 | 38 | 19 |  | 38 | 19 |  | workbook L2 |
-| Sat 12-12 | 74 | 36 |  | 74 | 36 |  |  |
-| Sun 12-13 | 100 | 26 | 10 | 100 | 26 | 10 |  |
-| Mon 12-14 | 100 | 28 | 9 | 100 | 28 | 9 | test L2 |
-| Tue 12-15 | 93 |  |  | 93 |  |  | 聽寫 1 L3 |
-| Wed 12-16 | 82 |  |  | 82 |  |  | 聽寫 2 L3 |
-| Thu 12-17 | 58 | 2 |  | 58 | 2 |  | workbook L3 |
-| Fri 12-18 | 49 | 18 |  | 49 | 18 |  | test L3 |
-| Sat 12-19 | 86 | 32 |  | 86 | 32 |  |  |
-| Sun 12-20 | 94 | 14 |  | 94 | 14 |  |  |
-| Mon 12-21 | 64 |  |  | 64 |  |  | 聽寫 1 L4 |
-| Tue 12-22 | 46 |  |  | 46 |  |  | 聽寫 2 L4 |
-| Wed 12-23 | 48 | 13 |  | 47 | 12 |  | workbook L4 |
-| Thu 12-24 | 57 | 8 |  | 56 | 8 |  | test L4 |
-| Fri 12-25 | 88 | 6 |  | 86 | 5 |  |  |
-| Sat 12-26 | 83 | 8 |  | 89 | 16 |  |  |
-| Sun 12-27 | 53 | 3 |  | 88 | 31 |  |  |
-| Mon 12-28 | 17 |  |  | 67 | 15 |  |  |
-| Tue 12-29 | 24 |  |  | 82 | 8 |  | 聽寫 1 L5 |
-| Wed 12-30 | 13 |  |  | 69 | 5 |  | 聽寫 2 L5 |
-| Thu 12-31 | 34 |  |  | 61 |  |  | workbook L5 |
-| Fri 01-01 | 40 |  |  | 61 |  |  |  |
-| Sat 01-02 | 17 |  |  | 66 | 16 |  |  |
-| Sun 01-03 | 0 |  |  | 62 | 31 |  |  |
-| Mon 01-04 | 0 |  |  | 70 | 15 |  | test L5 |
-| Tue 01-05 | 13 |  |  | 79 |  |  | 聽寫 1 L6 |
-| Wed 01-06 | 27 |  |  | 73 |  |  | 聽寫 2 L6 |
-| Thu 01-07 | 24 |  |  | 38 |  |  | workbook L6 |
-| Fri 01-08 | 37 |  |  | 61 |  |  | test L6 |
-| Sat 01-09 | 37 |  |  | 100 | 16 | 12 |  |
-| Sun 01-10 | 28 |  |  | 100 | 31 | 17 |  |
-| Mon 01-11 | 0 |  |  | 87 | 15 |  |  |
-| Tue 01-12 | 2 |  |  | 69 |  |  | 聽寫 1 L7 |
-| Wed 01-13 | 3 |  |  | 49 |  |  | 聽寫 2 L7 |
-| Thu 01-14 | 18 |  |  | 33 |  |  | workbook L7 |
-| Fri 01-15 | 32 |  |  | 80 | 16 |  | test L7 |
-| Sat 01-16 | 14 |  |  | 100 | 31 | 23 |  |
-| Sun 01-17 | 0 |  |  | 100 | 15 | 15 |  |
-| Mon 01-18 | 0 |  |  | 77 |  |  | 聽寫 1 L8 |
-| Tue 01-19 | 13 |  |  | 74 | 16 |  | 聽寫 2 L8 |
-| Wed 01-20 | 8 |  |  | 53 | 15 |  | workbook L8 |
-| Thu 01-21 | 6 |  |  | 52 |  |  | test L8 |
-| Fri 01-22 | 8 |  |  | 100 | 16 | 11 | 聽寫 1 L9 |
-| Sat 01-23 | 3 |  |  | 100 | 15 | 22 |  |
-| Sun 01-24 | 0 |  |  | 80 |  |  |  |
-| Mon 01-25 | 0 |  |  | 90 | 16 |  | 聽寫 2 L9 |
-| Tue 01-26 | 0 |  |  | 77 | 31 |  | workbook L9 |
-| Wed 01-27 | 0 |  |  | 62 | 15 |  | test L9 |
-| Thu 01-28 | 10 |  |  | 100 |  | 5 | 聽寫 1 L10 |
-| Fri 01-29 | 0 |  |  | 100 |  | 13 | 聽寫 2 L10 |
-| Sat 01-30 | 0 |  |  | 51 |  |  |  |
-| Sun 01-31 | 0 |  |  | 39 |  |  |  |
-| Mon 02-01 | 0 |  |  | 62 |  |  | workbook L10 |
-| Tue 02-02 | 0 |  |  | 30 |  |  | test L10 |
-| Wed 02-03 | 19 |  |  | 19 |  |  |  |
-| Thu 02-04 | 18 |  |  | 34 |  |  |  |
-| Fri 02-05 | 29 |  |  | 49 |  |  |  |
-| Sat 02-06 | 34 |  |  | 54 |  |  |  |
-| Sun 02-07 | 28 |  |  | 79 |  |  |  |
-| Mon 02-08 | 0 |  |  | 33 |  |  |  |
-| Tue 02-09 | 2 |  |  | 17 |  |  |  |
-| Wed 02-10 | 3 |  |  | 3 |  |  |  |
-| Thu 02-11 | 18 |  |  | 29 |  |  |  |
-| Fri 02-12 | 32 |  |  | 71 | 16 |  |  |
-| Sat 02-13 | 14 |  |  | 89 | 31 |  |  |
-| Sun 02-14 | 0 |  |  | 62 | 15 |  |  |
-| Mon 02-15 | 0 |  |  | 78 |  |  | 聽寫 1 L11 |
-| Tue 02-16 | 13 |  |  | 73 |  |  | 聽寫 2 L11 |
-| Wed 02-17 | 8 |  |  | 22 |  |  | workbook L11 |
-| Thu 02-18 | 6 |  |  | 37 |  |  | test L11 |
-| Fri 02-19 | 8 |  |  | 79 | 16 |  |  |
-| Sat 02-20 | 3 |  |  | 81 | 31 |  |  |
-| Sun 02-21 | 0 |  |  | 90 | 15 |  |  |
-| Mon 02-22 | 0 |  |  | 100 |  | 20 | 聽寫 1 L12 |
-| Tue 02-23 | 0 |  |  | 81 |  |  | 聽寫 2 L12 |
-| Wed 02-24 | 0 |  |  | 15 |  |  | workbook L12 |
-| Thu 02-25 | 10 |  |  | 43 |  |  | test L12 |
-| Fri 02-26 | 0 |  |  | 78 |  |  |  |
+| Fri 12-25 | 100 |  | 57 | 100 |  | 57 |  |
+| Sat 12-26 | 100 | 17 | 10 | 100 | 17 | 10 |  |
+| Sun 12-27 | 90 | 34 |  | 90 | 34 |  |  |
+| Mon 12-28 | 92 | 17 |  | 92 | 17 |  |  |
+| Tue 12-29 | 82 | 7 |  | 82 | 7 |  | 聽寫 1 L5 |
+| Wed 12-30 | 69 | 5 |  | 69 | 5 |  | 聽寫 2 L5 |
+| Thu 12-31 | 52 |  |  | 52 |  |  | workbook L5 |
+| Fri 01-01 | 89 |  |  | 89 |  |  |  |
+| Sat 01-02 | 60 | 16 |  | 60 | 16 |  |  |
+| Sun 01-03 | 65 | 32 |  | 65 | 32 |  |  |
+| Mon 01-04 | 73 | 17 |  | 73 | 17 |  | test L5 |
+| Tue 01-05 | 77 |  |  | 77 |  |  | 聽寫 1 L6 |
+| Wed 01-06 | 55 |  |  | 55 |  |  | 聽寫 2 L6 |
+| Thu 01-07 | 40 |  |  | 40 |  |  | workbook L6 |
+| Fri 01-08 | 33 |  |  | 33 |  |  | test L6 |
+| Sat 01-09 | 100 | 20 | 32 | 100 | 20 | 32 |  |
+| Sun 01-10 | 100 | 37 | 29 | 100 | 37 | 29 |  |
+| Mon 01-11 | 100 | 16 | 9 | 100 | 16 | 9 |  |
+| Tue 01-12 | 87 |  |  | 87 |  |  | 聽寫 1 L7 |
+| Wed 01-13 | 53 |  |  | 53 |  |  | 聽寫 2 L7 |
+| Thu 01-14 | 16 |  |  | 16 |  |  | workbook L7 |
+| Fri 01-15 | 100 | 18 | 14 | 100 | 18 | 14 | test L7 |
+| Sat 01-16 | 100 | 42 | 48 | 100 | 42 | 48 |  |
+| Sun 01-17 | 100 | 23 | 64 | 100 | 23 | 64 |  |
+| Mon 01-18 | 100 |  | 48 | 100 |  | 48 | 聽寫 1 L8 |
+| Tue 01-19 | 100 |  | 20 | 100 | 17 | 38 | 聽寫 2 L8 |
+| Wed 01-20 | 55 | 6 |  | 95 | 17 |  | workbook L8 |
+| Thu 01-21 | 51 | 4 |  | 75 |  |  | test L8 |
+| Fri 01-22 | 94 | 2 |  | 100 | 17 | 38 | 聽寫 1 L9 |
+| Sat 01-23 | 82 | 8 |  | 100 | 17 | 51 |  |
+| Sun 01-24 | 64 | 18 |  | 100 |  | 17 |  |
+| Mon 01-25 | 66 | 17 |  | 100 | 17 | 11 | 聽寫 2 L9 |
+| Tue 01-26 | 75 | 12 |  | 96 | 34 |  | workbook L9 |
+| Wed 01-27 | 70 | 9 |  | 78 | 17 |  | test L9 |
+| Thu 01-28 | 58 |  |  | 100 |  | 12 | 聽寫 1 L10 |
+| Fri 01-29 | 73 |  |  | 100 |  | 24 | 聽寫 2 L10 |
+| Sat 01-30 | 53 |  |  | 67 |  |  |  |
+| Sun 01-31 | 28 |  |  | 28 |  |  |  |
+| Mon 02-01 | 24 |  |  | 75 | 12 |  | workbook L10 |
+| Tue 02-02 | 50 |  |  | 76 | 12 |  | test L10 |
+| Wed 02-03 | 45 |  |  | 67 | 15 |  |  |
+| Thu 02-04 | 44 |  |  | 85 | 7 |  |  |
+| Fri 02-05 | 45 |  |  | 86 | 5 |  |  |
+| Sat 02-06 | 92 |  |  | 80 | 3 |  |  |
+| Sun 02-07 | 23 |  |  | 95 | 2 |  |  |
+| Mon 02-08 | 18 |  |  | 78 | 10 |  |  |
+| Tue 02-09 | 45 |  |  | 83 | 10 |  |  |
+| Wed 02-10 | 44 |  |  | 81 |  |  |  |
+| Thu 02-11 | 45 |  |  | 81 |  |  |  |
+| Fri 02-12 | 44 |  |  | 86 | 17 |  |  |
+| Sat 02-13 | 45 |  |  | 109 | 34 |  |  |
+| Sun 02-14 | 44 |  |  | 145 | 17 |  |  |
+| Mon 02-15 | 0 |  |  | 90 |  |  | 聽寫 1 L11 |
+| Tue 02-16 | 0 |  |  | 66 |  |  | 聽寫 2 L11 |
+| Wed 02-17 | 4 |  |  | 24 |  |  | workbook L11 |
+| Thu 02-18 | 7 |  |  | 39 |  |  | test L11 |
+| Fri 02-19 | 4 |  |  | 71 | 17 |  |  |
+| Sat 02-20 | 17 |  |  | 70 | 34 |  |  |
+| Sun 02-21 | 17 |  |  | 93 | 17 |  |  |
+| Mon 02-22 | 12 |  |  | 100 |  | 12 | 聽寫 1 L12 |
+| Tue 02-23 | 9 |  |  | 82 |  |  | 聽寫 2 L12 |
+| Wed 02-24 | 0 |  |  | 17 |  |  | workbook L12 |
+| Thu 02-25 | 0 |  |  | 34 |  |  | test L12 |
+| Fri 02-26 | 0 |  |  | 68 |  |  |  |
 
 ## Done when
 
@@ -454,12 +454,14 @@ The brief's list for v69, and where each stands.
 - **A day shown as missed** in the fourteen-day strip is a day after the term began on this deck with nothing written. Days before v69 are shown as nothing, since the term's record starts with it.
 - **The forecast** assumes every word is written right. It shows the shape of the load, not his real count.
 - **The split number** in Settings → Term schedule counts every word of the lesson in the book's order, names of people included, while the set sizes beside it ("32 + 21 words") leave the names out, as his settings do. Lesson 1 reads 35 and 32 for that reason.
-- **The lessons the app does not hold** (5 to 12) have dates and no words. Their rows say "not in the app yet"; the moment they are imported their sets fill, with nothing to change here.
+- **The lessons the app does not hold** (9 to 12 since v79) have dates and no words. Their rows say "not in the app yet"; the moment they are imported their sets fill, with nothing to change here.
 - **A device still on v68** that takes a deck v69 has saved will run FSRS on a Book 3 card and leave the ladder's record on it stale. Every device takes the release the next time it is opened online; open all three once after the push before studying on any of them.
+- **A device still on v78** that takes a deck v79 has saved keeps every card of Lessons 5 to 8 as it is and sends it back unchanged (tested both ways in the harness, on a copy of his backup). It does not know those words, so it does not count them in the day's hundred and offers more of the older lessons' writes that day. It mends itself the next time that device is opened online.
 - **Not tested**: real Safari, an iPhone, an iPad, touch (the swipe in the sitting is wired and was not tried by hand), sound by ear, the room sync between two devices on v69 with a term in the deck.
 
 ## The tools
 
 - `node tools/term_sim.mjs selftest`: the rules on small made-up terms. The release check runs it.
 - `node tools/term_sim.mjs audit | migrate | forecast | oldcap --deck FILE`: the tables in this note, from a backup file. They only read.
+- `node tools/snap.mjs run --only term-lesson-5`: Lesson 5 on the real 進度表 from 26 December to its test on 4 January, with a throw where a rule does not hold; `--only lessons-5-8` opens every place a lesson shows on Lessons 5 and 8, and `lessons-5-8-fit` holds the answer side of each of their words to 1180 × 796 (v79).
 - `node tools/snap.mjs run --only term`: the scenarios above; `--only one-record` the v70 rules (one record, the front, the rehearsal, the tabs, the cap over a simulated March). `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.
