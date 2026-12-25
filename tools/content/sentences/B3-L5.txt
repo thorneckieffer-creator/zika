@@ -1,0 +1,423 @@
+# lesson: B3 L5
+# Book 3 Lesson 5: concert tickets and a jammed site, a band and its fans, what is in style, clothes, comics, games, phones, the media.
+# Original sentences, written for 字卡.
+
+# 流行
+這種外套現在很流行。 | Zhè zhǒng wàitào xiànzài hěn liúxíng. | This kind of jacket is really in right now. | 流行
+今年流行的顏色，我都不太喜歡。 | Jīnnián liúxíng de yánsè, wǒ dōu bútài xǐhuān. | I don't much like any of the colours that are in this year. | 流行 |  | 今年大家都在穿的顏色，我都不愛。
+這首歌是十年前流行的，難怪我爸一聽就跟著唱。 | Zhè shǒu gē shì shí nián qián liúxíng de, nánguài wǒ bà yì tīng jiù gēn zhe chàng. | This song was a hit ten years ago; no wonder my dad sang along the moment he heard it. | 流行 | g33-5
+
+# 唉
+唉，票又賣完了。 | Āi, piào yòu mài wán le. | Oh no, the tickets are sold out again. | 唉
+唉，我的手機又被我弄丟了。 | Āi, wǒ de shǒujī yòu bèi wǒ nòng diū le. | Oh boy, I've gone and lost my phone again. | 唉 | g32-2 | 唉，我的手機又不見了。
+唉，我等了一個晚上，他還是沒回我的訊息。 | Āi, wǒ děng le yí ge wǎnshàng, tā háishì méi huí wǒ de xùn xí. | Oh dear, I waited all evening and he still hasn't answered my message. | 唉
+
+# 演唱會
+演唱會幾點開始？ | Yǎnchànghuì jǐ diǎn kāishǐ? | What time does the concert start? | 演唱會
+我下個月要去台中看演唱會。 | Wǒ xià ge yuè yào qù Táizhōng kàn yǎnchànghuì. | I'm going to Taichung next month for a concert. | 演唱會 |  | 下個月我要到台中去聽演唱會。
+這場演唱會的票太難買了，我好不容易才買到兩張。 | Zhè chǎng yǎnchànghuì de piào tài nán mǎi le, wǒ hǎo bù róngyì cái mǎi dào liǎng zhāng. | Tickets for this concert were so hard to get; I only just managed to buy two. | 演唱會 | g31-5
+
+# 塞車
+網路又塞車了。 | Wǎnglù yòu sāichē le. | The network is jammed again. | 塞車
+下班時間這條路一定塞車。 | Xiàbān shíjiān zhè tiáo lù yídìng sāichē. | This road is always jammed at the end of the workday. | 塞車 |  | 這條路一到下班時間就塞得很嚴重。
+一開始賣票，網站就大塞車，我只好請朋友幫我訂。 | Yì kāishǐ mài piào, wǎngzhàn jiù dà sāichē, wǒ zhǐhǎo qǐng péngyǒu bāng wǒ dìng. | The moment tickets went on sale the site jammed, so I had to ask a friend to book for me. | 塞車 | g32-7
+
+# 上線
+你今天幾點上線？ | Nǐ jīntiān jǐ diǎn shàngxiàn? | What time are you getting online today? | 上線
+我一上線就看到你的訊息。 | Wǒ yí shàngxiàn jiù kàndào nǐ de xùn xí. | I saw your message as soon as I got online. | 上線 |  | 我剛上線，你的訊息就跳出來了。
+我室友十二點準時上線買票，可是不到一分鐘就賣完了。 | Wǒ shìyǒu shí'èr diǎn zhǔn shí shàngxiàn mǎi piào, kěshì bú dào yì fēnzhōng jiù mài wán le. | My roommate logged in at twelve sharp to buy tickets, but they sold out in under a minute. | 上線 | g31-2
+
+# 成功
+我訂票成功了！ | Wǒ dìng piào chénggōng le! | I got the tickets! | 成功 |  | 我訂到票了！
+他試了好幾次，最後才成功。 | Tā shì le hǎo jǐ cì, zuìhòu cái chénggōng. | He tried quite a few times before it finally worked. | 成功
+她想開一家自己的咖啡店，我相信她一定會成功。 | Tā xiǎng kāi yì jiā zìjǐ de kāfēidiàn, wǒ xiāngxìn tā yídìng huì chénggōng. | She wants to open a café of her own, and I'm sure she'll make it. | 成功
+
+# 倒楣
+我今天真倒楣。 | Wǒ jīntiān zhēn dǎoméi. | I'm really out of luck today. | 倒楣
+真倒楣，我跟老闆穿了一樣的外套。 | Zhēn dǎoméi, wǒ gēn lǎobǎn chuān le yíyàng de wàitào. | Just my luck: I'm wearing the same jacket as my boss. | 倒楣 |  | 我今天運氣真差，跟老闆撞衫了。
+我昨天弄丟了錢包，今天手機又壞了，真是倒楣死了。 | Wǒ zuótiān nòng diū le qiánbāo, jīntiān shǒujī yòu huài le, zhēn shì dǎoméi sǐ le. | I lost my wallet yesterday and today my phone broke; my luck couldn't be worse. | 倒楣 | g33-6
+
+# 樂團
+你喜歡哪個樂團？ | Nǐ xǐhuān nǎge yuètuán? | Which band do you like? | 樂團
+這個樂團的歌我每一首都會唱。 | Zhège yuètuán de gē wǒ měi yì shǒu dōu huì chàng. | I can sing every single one of this band's songs. | 樂團 |  | 這個樂團的歌，沒有一首是我不會唱的。
+那個樂團只有四個人，可是現場的聲音大得不得了。 | Nàge yuètuán zhǐyǒu sì ge rén, kěshì xiànchǎng de shēngyīn dà de bùdéliǎo. | That band is only four people, but live they are incredibly loud. | 樂團
+
+# 唱
+這首歌很難唱。 | Zhè shǒu gē hěn nán chàng. | This song is hard to sing. | 唱
+他唱得很好聽，可以當歌手了。 | Tā chàng de hěn hǎotīng, kěyǐ dāng gē shǒu le. | He sings really well; he could be a professional singer. | 唱 |  | 他的歌聲很好，去當歌手都沒問題。
+我妹妹一邊洗碗一邊唱，唱得整棟樓都聽得見。 | Wǒ mèimei yìbiān xǐ wǎn yìbiān chàng, chàng de zhěng dòng lóu dōu tīng de jiàn. | My little sister sings while she does the dishes, loud enough for the whole building to hear. | 唱
+
+# 興奮
+大家都很興奮。 | Dàjiā dōu hěn xīngfèn. | Everyone is really excited. | 興奮
+明天要去看演唱會，我好興奮。 | Míngtiān yào qù kàn yǎnchànghuì, wǒ hǎo xīngfèn. | I'm going to the concert tomorrow and I'm so excited. | 興奮 |  | 明天就要看演唱會了，我高興得不得了。
+買到票以後我興奮得睡不著(zháo)，一直在聽他們的歌。 | Mǎi dào piào yǐhòu wǒ xīngfèn de shuì bù zháo, yìzhí zài tīng tāmen de gē. | After I got the tickets I was too excited to sleep and just kept listening to their songs. | 興奮
+
+# 迷
+我最近很迷這個樂團。 | Wǒ zuìjìn hěn mí zhège yuètuán. | I'm really into this band lately. | 迷 |  | 我最近天天都在聽這個樂團的歌。
+我弟弟從小就很迷日本漫畫。 | Wǒ dìdi cóng xiǎo jiù hěn mí Rìběn mànhuà. | My little brother has been crazy about Japanese comics since he was small. | 迷
+受到哥哥的影響，我妹妹也迷上了那個日本樂團。 | Shòu dào gēge de yǐngxiǎng, wǒ mèimei yě mí shàng le nàge Rìběn yuètuán. | Under our older brother's influence, my little sister has fallen for that Japanese band too. | 迷 | g33-1
+
+# 歌詞
+這首歌的歌詞很美。 | Zhè shǒu gē de gēcí hěn měi. | The lyrics of this song are beautiful. | 歌詞
+我聽了十遍才聽懂這句歌詞。 | Wǒ tīng le shí biàn cái tīng dǒng zhè jù gēcí. | I had to listen ten times before I understood this line of the lyrics. | 歌詞
+雖然我聽不懂日文歌詞，可是這首歌還是讓我很感動。 | Suīrán wǒ tīng bù dǒng Rìwén gēcí, kěshì zhè shǒu gē háishì ràng wǒ hěn gǎndòng. | I can't understand the Japanese lyrics, but the song still really moves me. | 歌詞 |  | 這首日文歌我一句也聽不懂，但是聽了還是很感動。
+
+# 難過
+你不要太難過。 | Nǐ búyào tài nánguò. | Don't be too sad. | 難過
+沒買到票，我妹妹難過了一整天。 | Méi mǎi dào piào, wǒ mèimei nánguò le yì zhěngtiān. | My little sister was sad all day because she didn't get a ticket. | 難過 |  | 我妹妹因為沒買到票，心情差了一整天。
+她聽說最喜歡的歌手不唱了，難過得吃不下飯。 | Tā tīngshuō zuì xǐhuān de gē shǒu bú chàng le, nánguò de chī bú xià fàn. | When she heard her favourite singer was giving up singing, she was too sad to eat. | 難過
+
+# 不如
+我的中文不如他。 | Wǒ de Zhōngwén bùrú tā. | My Chinese isn't as good as his. | 不如 | g35-3 | 我的中文沒有他那麼好。
+這家店的咖啡不如以前好喝。 | Zhè jiā diàn de kāfēi bùrú yǐqián hǎohē. | This shop's coffee isn't as good as it used to be. | 不如 | g35-3
+用手機聽歌不如去現場聽，所以這場演唱會我非去不可。 | Yòng shǒujī tīng gē bùrú qù xiànchǎng tīng, suǒyǐ zhè chǎng yǎnchànghuì wǒ fēiqù bùkě. | Listening on a phone is nothing like hearing it live, so I absolutely have to go to this concert. | 不如 | g35-3
+
+# 現場
+現場的人好多。 | Xiànchǎng de rén hǎo duō. | There are so many people here at the venue. | 現場
+我第一次在現場聽他唱歌。 | Wǒ dìyī cì zài xiànchǎng tīng tā chànggē. | It's my first time hearing him sing live. | 現場
+現場的氣氛非常熱鬧，連我爸媽都站起來跟著唱。 | Xiànchǎng de qìfēn fēicháng rènào, lián wǒ bàmā dōu zhàn qǐlái gēn zhe chàng. | The atmosphere at the show was so lively that even my parents stood up and sang along. | 現場 |  | 現場熱鬧得不得了，我爸媽也站起來一起唱。
+
+# 跳
+貓跳到桌上了。 | Māo tiào dào zhuō shàng le. | The cat has jumped up onto the table. | 跳
+歌迷一邊唱一邊跳，熱鬧極了。 | Gē mí yìbiān chàng yìbiān tiào, rènào jí le. | The fans were singing and jumping; it was wild. | 跳
+樓上的小孩每天晚上跳來跳去，吵得我睡不著(zháo)覺(jiào)。 | Lóushàng de xiǎohái měitiān wǎnshàng tiào lái tiào qù, chǎo de wǒ shuì bù zháo jiào. | The kids upstairs jump around every evening, so noisily that I can't get to sleep. | 跳 |  | 樓上的小朋友天天晚上又跑又跳，吵得我沒辦法睡。
+
+# 整
+我等了一整天。 | Wǒ děng le yì zhěngtiān. | I waited the whole day. | 整 |  | 我從早上等到晚上。
+這一整條街都是賣衣服的店。 | Zhè yì zhěng tiáo jiē dōu shì mài yīfú de diàn. | This whole street is nothing but clothes shops. | 整
+他整個晚上都在打電動，功課一個字也沒寫。 | Tā zhěng ge wǎnshàng dōu zài dǎ diàn dòng, gōngkè yí ge zì yě méi xiě. | He played video games all evening and didn't write a single word of his homework. | 整
+
+# 震動
+我的手機在震動。 | Wǒ de shǒujī zài zhèndòng. | My phone is vibrating. | 震動
+上課的時候請把手機調(tiáo)成震動。 | Shàngkè de shíhòu qǐng bǎ shǒujī tiáo chéng zhèndòng. | Please put your phones on vibrate during class. | 震動 | g32-4
+大家一起跳的時候，我覺得整個地板都在震動。 | Dàjiā yìqǐ tiào de shíhòu, wǒ juéde zhěng ge dì bǎn dōu zài zhèndòng. | When everybody jumped together, I felt the whole floor shaking. | 震動
+
+# 漫畫
+你看過這本漫畫嗎？ | Nǐ kàn guò zhè běn mànhuà ma? | Have you read this comic? | 漫畫
+我弟弟的房間裡到處都是漫畫。 | Wǒ dìdi de fángjiān lǐ dàochù dōu shì mànhuà. | There are comics all over my little brother's room. | 漫畫 |  | 我弟弟房間的床上跟地上都放滿了漫畫。
+我小時候常常躲在房間裡看漫畫，所以功課都寫不完。 | Wǒ xiǎo shíhòu chángcháng duǒ zài fángjiān lǐ kàn mànhuà, suǒyǐ gōngkè dōu xiě bù wán. | As a kid I often hid in my room reading comics, so I never got my homework finished. | 漫畫
+
+# 內容
+這堂課的內容很有趣。 | Zhè táng kè de nèiróng hěn yǒuqù. | The content of this class is really interesting. | 內容
+今天上課的內容，我幾乎都聽不懂。 | Jīntiān shàngkè de nèiróng, wǒ jīhū dōu tīng bù dǒng. | I understood almost nothing of what was covered in class today. | 內容 | g33-7 | 今天老師教的東西，我聽懂的很少。
+這本書的內容並不難，可是生字太多，我看得很慢。 | Zhè běn shū de nèiróng bìng bù nán, kěshì shēng zì tài duō, wǒ kàn de hěn màn. | The content of this book isn't actually hard, but there are so many new words that I read it slowly. | 內容 | g32-5
+
+# 色情
+這部電影有點色情。 | Zhè bù diànyǐng yǒu diǎn sèqíng. | This movie is a bit racy. | 色情
+小孩子不應該看色情漫畫。 | Xiǎohái zi bù yīnggāi kàn sèqíng mànhuà. | Children shouldn't read pornographic comics. | 色情 |  | 色情的漫畫不適合小朋友看。
+有的漫畫內容太色情，所以租書店不租給小學生。 | Yǒude mànhuà nèiróng tài sèqíng, suǒyǐ zūshū diàn bù zū gěi xiǎoxuéshēng. | Some comics are too explicit, so the rental shop won't rent them to primary school kids. | 色情
+
+# 放鬆
+你應該放鬆一下。 | Nǐ yīnggāi fàngsōng yíxià. | You should relax a little. | 放鬆
+泡溫泉可以讓人放鬆心情。 | Pào wēnquán kěyǐ ràng rén fàngsōng xīnqíng. | Soaking in a hot spring helps you unwind. | 放鬆 |  | 一泡溫泉，我的心情就輕鬆多了。
+對我來說，最放鬆的事就是躺在沙發上聽音樂。 | Duì wǒ lái shuō, zuì fàngsōng de shì jiù shì tǎng zài shāfā shàng tīng yīnyuè. | For me, the most relaxing thing is lying on the sofa listening to music. | 放鬆 | g34-7
+
+# 心情
+你今天心情不錯。 | Nǐ jīntiān xīnqíng búcuò. | You're in a good mood today. | 心情 |  | 你今天看起來很開心。
+心情不好的時候，我就去跑步。 | Xīnqíng bù hǎo de shíhòu, wǒ jiù qù pǎobù. | When I'm in a bad mood I go for a run. | 心情
+她今天心情很差，不管我說什麼，她都不想聽。 | Tā jīntiān xīnqíng hěn chā, bùguǎn wǒ shuō shénme, tā dōu bù xiǎng tīng. | She's in a terrible mood today; whatever I say, she doesn't want to hear it. | 心情 | g31-7
+
+# 算了
+算了，我不去了。 | Suàn le, wǒ bú qù le. | Forget it, I'm not going. | 算了
+票這麼貴，算了，我們別買了。 | Piào zhème guì, suàn le, wǒmen bié mǎi le. | The tickets are that expensive? Forget it, let's not buy them. | 算了 |  | 票太貴了，我看我們還是不要買吧。
+我本來想跟他說清楚，可是他根本不聽，算了吧。 | Wǒ běnlái xiǎng gēn tā shuō qīngchǔ, kěshì tā gēn běn bù tīng, suàn le ba. | I meant to explain it all to him, but he simply won't listen, so never mind. | 算了
+
+# 受歡迎
+這首歌很受歡迎。 | Zhè shǒu gē hěn shòu huānyíng. | This song is very popular. | 受歡迎
+這家店的雞排非常受歡迎。 | Zhè jiā diàn de jīpái fēicháng shòu huānyíng. | This shop's fried chicken cutlet is hugely popular. | 受歡迎 |  | 這家店的雞排，很多人都愛吃。
+這個樂團在亞洲很受歡迎，尤其是在日本和韓國。 | Zhège yuètuán zài Yàzhōu hěn shòu huānyíng, yóuqí shì zài Rìběn hàn Hánguó. | This band is very popular in Asia, especially in Japan and Korea. | 受歡迎 | g32-6
+
+# 擠滿
+夜市裡擠滿了人。 | Yèshì lǐ jǐmǎn le rén. | The night market is packed with people. | 擠滿 | g35-1 | 夜市裡到處都是人。
+下班時間，捷運上擠滿了上班族。 | Xiàbān shíjiān, jiéyùn shàng jǐmǎn le shàngbān zú. | After work the MRT is packed with office workers. | 擠滿 | g35-1
+那家店一打折，門口就擠滿了等著買外套的客人。 | Nà jiā diàn yì dǎzhé, ménkǒu jiù jǐmǎn le děng zhe mǎi wàitào de kèrén. | As soon as that shop has a sale, the doorway fills up with customers waiting to buy jackets. | 擠滿 | g35-1
+
+# 租書店
+我家附近有租書店。 | Wǒ jiā fùjìn yǒu zūshū diàn. | There's a book rental shop near my place. | 租書店
+我以前常去租書店租漫畫。 | Wǒ yǐqián cháng qù zūshū diàn zū mànhuà. | I used to go to the rental shop a lot to rent comics. | 租書店
+現在大家都用手機看漫畫，所以租書店越來越少了。 | Xiànzài dàjiā dōu yòng shǒujī kàn mànhuà, suǒyǐ zūshū diàn yuèláiyuè shǎo le. | Everyone reads comics on their phone now, so there are fewer and fewer rental shops. | 租書店 |  | 大家都改用手機看漫畫，難怪租書店一家一家關了。
+
+# 平板電腦
+這台平板電腦很輕。 | Zhè tái píngbǎn diànnǎo hěn qīng. | This tablet is very light. | 平板電腦
+我爸喜歡用平板電腦看報紙。 | Wǒ bà xǐhuān yòng píngbǎn diànnǎo kàn bàozhǐ. | My dad likes to read the paper on his tablet. | 平板電腦
+我想買一台平板電腦上課用，可是我的錢恐怕不夠。 | Wǒ xiǎng mǎi yì tái píngbǎn diànnǎo shàngkè yòng, kěshì wǒ de qián kǒngpà bú gòu. | I'd like to buy a tablet to use in class, but I'm afraid I don't have enough money. | 平板電腦 | g31-4 | 我想買平板電腦來上課，不過我的錢可能不夠。
+
+# 智慧型手機
+他沒有智慧型手機。 | Tā méiyǒu zhìhuìxíng shǒujī. | He doesn't have a smartphone. | 智慧型手機
+現在連小學生都有智慧型手機。 | Xiànzài lián xiǎoxuéshēng dōu yǒu zhìhuìxíng shǒujī. | These days even primary school kids have smartphones. | 智慧型手機 |  | 現在的小學生幾乎每個人都有智慧型手機。
+有了智慧型手機以後，很多人吃飯的時候都不聊天了。 | Yǒu le zhìhuìxíng shǒujī yǐhòu, hěn duō rén chīfàn de shíhòu dōu bù liáotiān le. | Since smartphones came along, lots of people have stopped chatting over meals. | 智慧型手機
+
+# 殺時間
+我看漫畫殺時間。 | Wǒ kàn mànhuà shā shíjiān. | I read comics to kill time. | 殺時間
+等車的時候，我都玩手機殺時間。 | Děng chē de shíhòu, wǒ dōu wán shǒujī shā shíjiān. | While I wait for the bus I always play on my phone to kill time. | 殺時間 |  | 等車很無聊，所以我都玩手機。
+離上課還有一個小時，我們去咖啡店坐一下，殺殺時間吧。 | Lí shàngkè háiyǒu yí ge xiǎoshí, wǒmen qù kāfēidiàn zuò yíxià, shā shā shíjiān ba. | There's still an hour before class; let's sit in a café for a bit and kill some time. | 殺時間
+
+# 漫畫展
+你要去漫畫展嗎？ | Nǐ yào qù mànhuà zhǎn ma? | Are you going to the comics fair? | 漫畫展
+這個週末世貿有一個漫畫展。 | Zhège zhōumò shì mào yǒu yí ge mànhuà zhǎn. | There's a comics fair at the World Trade Center this weekend. | 漫畫展 |  | 這個週末有一個漫畫展，地點在世貿。
+今年的漫畫展不但人很多，還來了好幾位日本漫畫家。 | Jīnnián de mànhuà zhǎn búdàn rén hěn duō, hái lái le hǎo jǐ wèi Rìběn mànhuà jiā. | This year's comics fair was not only crowded; quite a few Japanese comic artists came too. | 漫畫展 | g34-1
+
+# 來不及
+快一點，來不及了！ | Kuài yìdiǎn, lái bù jí le! | Hurry up, we're not going to make it! | 來不及
+我來不及吃早餐就出門了。 | Wǒ lái bù jí chī zǎocān jiù chūmén le. | I left home without having time for breakfast. | 來不及 |  | 我連早餐都沒時間吃就出門了。
+我差一點來不及，幸虧室友騎機車載我去車站。 | Wǒ chà yì diǎn lái bù jí, xìngkuī shìyǒu qí jīchē zài wǒ qù chēzhàn. | I almost didn't make it; luckily my roommate gave me a ride to the station on her scooter. | 來不及 | g33-2
+
+# g35-1 V + 滿
+週末的電影院坐滿了人。 | Zhōumò de diànyǐngyuàn zuò mǎn le rén. | On weekends the cinema is full of people. | …滿了 | g35-1 | 週末的電影院一個空(kòng)位都沒有。
+我室友的椅子上放滿了衣服，根本不能坐。 | Wǒ shìyǒu de yǐzi shàng fàng mǎn le yīfú, gēn běn bù néng zuò. | My roommate's chair is piled with clothes; you can't sit on it at all. | …滿了 | g35-1
+咖啡店的牆上掛滿了客人拍的照片。 | Kāfēidiàn de qiáng shàng guà mǎn le kèrén pāi de zhàopiàn. | The café's walls are covered with photos taken by customers. | …滿了 | g35-1
+她的包包裡裝滿了演唱會要用的東西。 | Tā de bāobāo lǐ zhuāng mǎn le yǎnchànghuì yào yòng de dōngxi. | Her bag is stuffed with things for the concert. | …滿了 | g35-1
+月台上站滿了等車的人，我們坐下一班吧。 | Yuè tái shàng zhàn mǎn le děng chē de rén, wǒmen zuò xià yì bān ba. | The platform is crammed with people waiting; let's take the next train. | …滿了 | g35-1 | 月台上都是等車的人，我們等下一班吧。
+下雨天，捷運站裡擠滿了躲雨的人。 | Xiàyǔ tiān, jiéyùn zhàn lǐ jǐmǎn le duǒ yǔ de rén. | On rainy days the MRT station is packed with people sheltering from the rain. | …滿了 | g35-1
+我同學的課本上寫滿了筆記。 | Wǒ tóngxué de kèběn shàng xiě mǎn le bǐ jì. | My classmate's textbook is covered in notes. | …滿了 | g35-1 | 我同學的課本上到處都是筆記。
+我妹妹房間的牆上貼滿了那個樂團的海報。 | Wǒ mèimei fángjiān de qiáng shàng tiē mǎn le nàge yuètuán de hǎi bào. | The walls of my little sister's room are plastered with that band's posters. | …滿了 | g35-1
+
+# g35-2 V + 出
+我想不出來晚餐要吃什麼。 | Wǒ xiǎng bù chūlái wǎncān yào chī shénme. | I can't think what to have for dinner. | …出來 | g35-2 | 我不知道晚餐該吃什麼。
+他花了一年的時間，才畫出這本漫畫。 | Tā huā le yì nián de shíjiān, cái huà chū zhè běn mànhuà. | It took him a year to draw this comic. | …出 | g35-2
+我太興奮了，一句話都說不出來。 | Wǒ tài xīngfèn le, yí jù huà dōu shuō bù chūlái. | I was so excited I couldn't get a word out. | …出來 | g35-2
+老闆想出了一個好辦法，生意就越來越好了。 | Lǎobǎn xiǎng chū le yí ge hǎo bànfǎ, shēngyì jiù yuèláiyuè hǎo le. | The boss came up with a good idea, and business has been getting better and better. | …出 | g35-2
+我媽用很少的錢就能做出一桌好菜。 | Wǒ mā yòng hěn shǎo de qián jiù néng zuò chū yì zhuō hǎo cài. | My mom can turn out a whole table of good food on very little money. | …出 | g35-2
+這個字我會念，可是寫不出來。 | Zhège zì wǒ huì niàn, kěshì xiě bù chūlái. | I can read this character, but I can't write it. | …出來 | g35-2 | 這個字我看得懂，可是不會寫。
+我記得他的臉，可是叫不出他的名字。 | Wǒ jìde tā de liǎn, kěshì jiào bù chū tā de míngzi. | I remember his face, but I can't come up with his name. | …出 | g35-2 | 我認得他，可是忘了他叫什麼名字。
+請把你的想法寫出來。 | Qǐng bǎ nǐ de xiǎngfǎ xiě chūlái. | Please write your ideas down. | …出來 | g35-2
+
+# g35-3 不如
+坐公車不如坐捷運快。 | Zuò gōngchē bùrú zuò jiéyùn kuài. | Taking the bus isn't as fast as taking the MRT. | …不如… | g35-3 | 坐公車沒有坐捷運那麼快。
+自己煮不如在外面吃方便。 | Zìjǐ zhǔ bùrú zài wàimiàn chī fāngbiàn. | Cooking for yourself isn't as convenient as eating out. | …不如… | g35-3
+這支手機的相(xiàng)機不如舊的那支。 | Zhè zhī shǒujī de xiàng jī bùrú jiù de nà zhī. | The camera on this phone isn't as good as the one on my old phone. | …不如… | g35-3 | 這支手機的相(xiàng)機沒有舊的那支好。
+聽別人說不如自己去看看。 | Tīng biérén shuō bùrú zìjǐ qù kànkan. | Hearing about it from others is no match for going to see for yourself. | …不如… | g35-3
+週末在家睡覺不如去爬山。 | Zhōumò zài jiā shuìjiào bùrú qù páshān. | Sleeping at home all weekend isn't as good as going hiking. | …不如… | g35-3
+我覺得這個樂團的新歌不如以前的好聽。 | Wǒ juéde zhège yuètuán de xīn gē bùrú yǐqián de hǎotīng. | I don't think this band's new songs are as good as their old ones. | …不如… | g35-3 | 我覺得這個樂團以前的歌比新歌好聽。
+住在學校附近不如住在捷運站旁邊方便。 | Zhù zài xuéxiào fùjìn bùrú zhù zài jiéyùn zhàn pángbiān fāngbiàn. | Living near school isn't as convenient as living next to an MRT station. | …不如… | g35-3
+買新的不如把舊的修一修。 | Mǎi xīn de bùrú bǎ jiù de xiū yì xiū. | Rather than buy a new one, better to get the old one fixed. | …不如… | g35-3
+
+# g35-4 再不…，就…了
+你再不起床，就要遲到了。 | Nǐ zài bù qǐchuáng, jiù yào chídào le. | If you don't get up now, you're going to be late. | 再不…就…了 | g35-4 | 快起床，要不然你會遲到。
+再不買票，就買不到了。 | Zài bù mǎi piào, jiù mǎi bú dào le. | If we don't buy tickets soon, there won't be any left. | 再不…就…了 | g35-4 | 現在不買的話，票很快就會賣完。
+我再不洗衣服，明天就沒衣服穿了。 | Wǒ zài bù xǐ yīfú, míngtiān jiù méi yīfú chuān le. | If I don't do my laundry soon, I'll have nothing to wear tomorrow. | 再不…就…了 | g35-4
+那本漫畫你再不還(huán)，租書店老闆就要打電話來了。 | Nà běn mànhuà nǐ zài bù huán, zūshū diàn lǎobǎn jiù yào dǎ diànhuà lái le. | If you don't return that comic soon, the rental shop owner is going to phone. | 再不…就…了 | g35-4
+再不下雨，今年夏天恐怕要沒水用了。 | Zài bú xiàyǔ, jīnnián xiàtiān kǒngpà yào méi shuǐ yòng le. | If it doesn't rain soon, I'm afraid we'll be out of water this summer. | 再不…了 | g35-4
+手機再不充電，就要關機了。 | Shǒujī zài bù chōngdiàn, jiù yào guānjī le. | If the phone doesn't get charged soon, it's going to shut down. | 再不…就…了 | g35-4 | 手機快沒電了，得(děi)趕快充電。
+我們再不出門，就趕不上演唱會了。 | Wǒmen zài bù chūmén, jiù gǎn bú shàng yǎnchànghuì le. | If we don't leave now, we'll miss the concert. | 再不…就…了 | g35-4 | 我們得(děi)馬上出門，要不然會趕不上演唱會。
+你要是再不休息，身體就要受不了了。 | Nǐ yàoshì zài bù xiūxí, shēntǐ jiù yào shòu bù liǎo le. | If you don't rest soon, your body isn't going to take it. | 再不…就…了 | g35-4
+
+# 撞衫
+我今天跟同學撞衫了。 | Wǒ jīntiān gēn tóngxué zhuàngshān le. | I turned up in the same outfit as a classmate today. | 撞衫
+跟老闆撞衫的時候，真的很不好意思。 | Gēn lǎobǎn zhuàngshān de shíhòu, zhēnde hěn bùhǎo yìsi. | It's really embarrassing when you end up dressed the same as your boss. | 撞衫 |  | 發現自己跟老闆穿得一樣，真的很不好意思。
+我最怕在捷運上跟別人撞衫，所以很少買流行的款式。 | Wǒ zuì pà zài jiéyùn shàng gēn biérén zhuàngshān, suǒyǐ hěn shǎo mǎi liúxíng de kuǎnshì. | What I dread most is seeing someone on the MRT in the same thing as me, so I rarely buy the styles that are in. | 撞衫
+
+# 它
+你把它放在桌上吧。 | Nǐ bǎ tā fàng zài zhuō shàng ba. | Just put it on the table. | 它
+這件外套太舊了，把它丟掉吧。 | Zhè jiàn wàitào tài jiù le, bǎ tā diū diào ba. | This jacket is too old; throw it out. | 它 |  | 這件外套舊成這樣，別再穿了。
+我的手機雖然很舊，可是它從來沒壞過，我捨不得換。 | Wǒ de shǒujī suīrán hěn jiù, kěshì tā cónglái méi huài guò, wǒ shěbùde huàn. | My phone is old, but it has never once broken, and I can't bring myself to replace it. | 它 | g34-4
+
+# 塞
+我把衣服塞進包包裡。 | Wǒ bǎ yīfú sāi jìn bāobāo lǐ. | I stuffed the clothes into my bag. | 塞
+我弟弟把漫畫都塞在床底下。 | Wǒ dìdi bǎ mànhuà dōu sāi zài chuáng dǐxia. | My little brother has all his comics crammed under the bed. | 塞 |  | 我弟弟的漫畫全都放在床底下。
+我的包包已經塞滿了東西，你的雨傘恐怕放不進去。 | Wǒ de bāobāo yǐjīng sāi mǎn le dōngxi, nǐ de yǔsǎn kǒngpà fàng bú jìn qù. | My bag is already stuffed full; I'm afraid your umbrella won't fit. | 塞 | g31-4
+
+# 當季
+我喜歡吃當季的水果。 | Wǒ xǐhuān chī dāngjì de shuǐguǒ. | I like to eat fruit that's in season. | 當季
+這家店賣的都是當季的款式。 | Zhè jiā diàn mài de dōu shì dāngjì de kuǎnshì. | Everything this shop sells is this season's styles. | 當季 |  | 這家店只賣這一季最新的款式。
+當季的衣服不打折，所以我常常等換季的時候才買。 | Dāngjì de yīfú bù dǎzhé, suǒyǐ wǒ chángcháng děng huàn jì de shíhòu cái mǎi. | This season's clothes are never discounted, so I usually wait until the season changes to buy. | 當季
+
+# 款式
+這個款式今年很流行。 | Zhège kuǎnshì jīnnián hěn liúxíng. | This style is really in this year. | 款式
+這件外套還有別的款式嗎？ | Zhè jiàn wàitào háiyǒu biéde kuǎnshì ma? | Does this jacket come in any other styles? | 款式 |  | 這種外套有沒有其他的樣式？
+這個款式雖然是去年的，但是穿起來一點也不落伍。 | Zhège kuǎnshì suīrán shì qùnián de, dànshì chuān qǐlái yìdiǎn yě bú luòwǔ. | This style is from last year, but it doesn't look dated at all when you wear it. | 款式
+
+# 連續劇
+我媽每天看連續劇。 | Wǒ mā měitiān kàn liánxùjù. | My mom watches TV dramas every day. | 連續劇
+這部連續劇我已經看了三次了。 | Zhè bù liánxùjù wǒ yǐjīng kàn le sān cì le. | I've already watched this series three times. | 連續劇 |  | 這部連續劇我看過三遍了。
+我室友迷上了一部韓國連續劇，每天晚上都看到半夜。 | Wǒ shìyǒu mí shàng le yí bù Hánguó liánxùjù, měitiān wǎnshàng dōu kàndào bànyè. | My roommate is hooked on a Korean drama and watches it until the middle of the night every evening. | 連續劇
+
+# 主角
+這部電影的主角是誰？ | Zhè bù diànyǐng de zhǔjiǎo shì shéi? | Who's the lead in this movie? | 主角
+這部漫畫的主角是一個高中生。 | Zhè bù mànhuà de zhǔjiǎo shì yí ge gāozhōngshēng. | The main character of this comic is a high school student. | 主角 |  | 這部漫畫說的是一個高中生的故事。
+今天你是主角，所以不管想吃什麼，我們都陪你去。 | Jīntiān nǐ shì zhǔjiǎo, suǒyǐ bùguǎn xiǎng chī shénme, wǒmen dōu péi nǐ qù. | Today is all about you, so whatever you feel like eating, we'll go with you. | 主角 | g31-7
+
+# 甜美
+她的笑容很甜美。 | Tā de xiào róng hěn tiánměi. | She has a sweet smile. | 甜美
+那個歌手的聲音非常甜美。 | Nàge gē shǒu de shēngyīn fēicháng tiánměi. | That singer has a really sweet voice. | 甜美 |  | 那個歌手的聲音甜甜的，非常好聽。
+她長(zhǎng)得很甜美，難怪很多廣告都找她當主角。 | Tā zhǎng de hěn tiánměi, nánguài hěn duō guǎnggào dōu zhǎo tā dāng zhǔjiǎo. | She has such a sweet look; no wonder so many ads want her as their star. | 甜美 | g33-5
+
+# 寄
+我要去郵局寄東西。 | Wǒ yào qù yóujú jì dōngxi. | I'm going to the post office to mail something. | 寄
+我媽從美國寄了一些衣服給我。 | Wǒ mā cóng Měiguó jì le yìxiē yīfú gěi wǒ. | My mom mailed me some clothes from the States. | 寄 |  | 我收到了我媽從美國寄來的衣服。
+我在網路上買的外套，店家說三天以內就會寄到。 | Wǒ zài wǎnglù shàng mǎi de wàitào, diàn jiā shuō sān tiān yǐ nèi jiù huì jì dào. | The jacket I bought online: the shop says it will arrive within three days. | 寄
+
+# 居然
+他居然忘了我的生日。 | Tā jūrán wàngle wǒ de shēngrì. | He actually forgot my birthday. | 居然 | g35-6
+這麼冷的天氣，他居然不穿外套。 | Zhème lěng de tiānqì, tā jūrán bù chuān wàitào. | Weather this cold, and he isn't even wearing a jacket. | 居然 | g35-6 | 天氣這麼冷，沒想到他連外套都不穿。
+我以為這個包包很貴，沒想到居然不到一千塊。 | Wǒ yǐwéi zhège bāobāo hěn guì, méi xiǎngdào jūrán bú dào yìqiān kuài. | I assumed this bag was expensive; to my surprise it was under a thousand. | 居然 | g35-6
+
+# 害
+都是你害我遲到的！ | Dōu shì nǐ hài wǒ chídào de! | It's all your fault I was late! | 害
+捷運上人太多，害我差一點下不了(liǎo)車。 | Jiéyùn shàng rén tài duō, hài wǒ chà yì diǎn xià bù liǎo chē. | The MRT was so packed that I nearly couldn't get off. | 害 | g31-3 | 因為捷運上人太多，我差一點沒辦法下車。
+我室友半夜還在玩遊戲，害我一個晚上都沒睡好。 | Wǒ shìyǒu bànyè hái zài wán yóuxì, hài wǒ yí ge wǎnshàng dōu méi shuì hǎo. | My roommate was still gaming in the middle of the night, so I slept badly all night. | 害
+
+# 既然
+既然來了，就多坐一下吧。 | Jìrán lái le, jiù duō zuò yíxià ba. | Since you're here, stay a little longer. | 既然 | g35-7
+既然你這麼喜歡，就買下來吧。 | Jìrán nǐ zhème xǐhuān, jiù mǎi xiàlái ba. | Since you like it this much, go ahead and buy it. | 既然 | g35-7 | 你這麼喜歡的話，就買吧。
+既然大家都還沒吃飯，我們就一起去夜市吃點東西吧。 | Jìrán dàjiā dōu hái méi chīfàn, wǒmen jiù yìqǐ qù yèshì chī diǎn dōngxi ba. | Since none of us has eaten yet, let's all go get something at the night market. | 既然 | g35-7
+
+# 服裝
+這家服裝店很有名。 | Zhè jiā fúzhuāng diàn hěn yǒumíng. | This clothing shop is well known. | 服裝
+我姐姐在一家服裝公司上班。 | Wǒ jiějie zài yì jiā fúzhuāng gōngsī shàngbān. | My older sister works for a clothing company. | 服裝 |  | 我姐姐在一家做衣服的公司工作。
+面試的時候服裝很重要，所以我特地去買了一套西裝。 | Miànshì de shíhòu fúzhuāng hěn zhòngyào, suǒyǐ wǒ tè dì qù mǎi le yí tào xīzhuāng. | What you wear matters at an interview, so I went and bought a suit specially. | 服裝
+
+# 媒體
+很多媒體都來了。 | Hěn duō méitǐ dōu lái le. | A lot of the media showed up. | 媒體
+這件事媒體已經報了好幾天了。 | Zhè jiàn shì méitǐ yǐjīng bào le hǎo jǐ tiān le. | The media have been covering this for days now. | 媒體 |  | 這件事已經上了好幾天的新聞了。
+現在的年輕人很少看電視，他們比較相信網路媒體。 | Xiànzài de niánqīng rén hěn shǎo kàn diànshì, tāmen bǐjiào xiāngxìn wǎnglù méitǐ. | Young people today hardly watch TV; they put more trust in online media. | 媒體
+
+# 方式
+你想用什麼方式付錢？ | Nǐ xiǎng yòng shénme fāngshì fù qián? | How would you like to pay? | 方式
+我覺得這種學中文的方式很有用。 | Wǒ juéde zhè zhǒng xué Zhōngwén de fāngshì hěn yǒuyòng. | I think this way of learning Chinese really works. | 方式 |  | 我覺得這樣學中文很有用。
+每個人放鬆的方式都不一樣，我喜歡一個人去看電影。 | Měi ge rén fàngsōng de fāngshì dōu bù yíyàng, wǒ xǐhuān yí ge rén qù kàn diànyǐng. | Everyone has a different way to relax; I like going to the movies by myself. | 方式
+
+# 吸引
+這個廣告很吸引人。 | Zhège guǎnggào hěn xīyǐn rén. | This ad really catches your eye. | 吸引
+那家店的招牌吸引了很多客人。 | Nà jiā diàn de zhāopái xīyǐn le hěn duō kèrén. | That shop's sign has drawn in a lot of customers. | 吸引 |  | 很多客人是看到招牌才走進那家店的。
+這家店為了吸引年輕人，推出了很多便宜的新款式。 | Zhè jiā diàn wèile xīyǐn niánqīng rén, tuīchū le hěn duō piányí de xīn kuǎnshì. | To attract young people, this shop has brought out lots of cheap new styles. | 吸引
+
+# 避免
+這種問題很難避免。 | Zhè zhǒng wèntí hěn nán bìmiǎn. | This kind of problem is hard to avoid. | 避免
+為了避免遲到，我今天提早出門。 | Wèile bìmiǎn chídào, wǒ jīntiān tí zǎo chūmén. | To avoid being late, I left home early today. | 避免 |  | 我怕遲到，所以今天早一點出門。
+夏天東西容易壞，所以要避免把吃的放在外面太久。 | Xiàtiān dōngxi róngyì huài, suǒyǐ yào bìmiǎn bǎ chī de fàng zài wàimiàn tài jiǔ. | Things spoil easily in summer, so avoid leaving food out too long. | 避免
+
+# 包包
+妳的包包好漂亮！ | Nǐ de bāobāo hǎo piàoliàng! | Your bag is so pretty! | 包包
+我的包包裡只有手機跟錢包。 | Wǒ de bāobāo lǐ zhǐyǒu shǒujī gēn qiánbāo. | All I have in my bag is my phone and my wallet. | 包包 |  | 我包包裡除了手機跟錢包，什麼都沒有。
+這個包包我已經用了五年，雖然舊了，還是捨不得丟。 | Zhège bāobāo wǒ yǐjīng yòng le wǔ nián, suīrán jiù le, háishì shěbùde diū. | I've used this bag for five years; it's worn, but I still can't bear to throw it out. | 包包
+
+# 商人
+他爸爸是一個商人。 | Tā bàba shì yí ge shāngrén. | His father is a businessman. | 商人
+好的商人都知道客人想要什麼。 | Hǎo de shāngrén dōu zhīdào kèrén xiǎng yào shénme. | A good businessperson knows what customers want. | 商人 |  | 會做生意的人都知道客人想要什麼。
+商人為了賺錢，每一季都告訴我們去年的衣服落伍了。 | Shāngrén wèile zhuàn qián, měi yí jì dōu gàosù wǒmen qùnián de yīfú luòwǔ le. | To make money, the people selling clothes tell us every season that last year's are out of date. | 商人
+
+# 產品
+這是我們的新產品。 | Zhè shì wǒmen de xīn chǎnpǐn. | This is our new product. | 產品
+這家公司的產品在日本賣得很好。 | Zhè jiā gōngsī de chǎnpǐn zài Rìběn mài de hěn hǎo. | This company's products sell very well in Japan. | 產品 |  | 這家公司的東西在日本很受歡迎。
+這個產品才推出一個月，沒想到幾乎每家店都賣完了。 | Zhège chǎnpǐn cái tuīchū yí ge yuè, méi xiǎngdào jīhū měi jiā diàn dōu mài wán le. | This product has only been out a month, and to everyone's surprise almost every shop has sold out. | 產品 | g33-7
+
+# 電子
+我哥在電子公司上班。 | Wǒ gē zài diànzǐ gōngsī shàngbān. | My older brother works at an electronics company. | 電子
+這條街上有很多賣電子產品的店。 | Zhè tiáo jiē shàng yǒu hěn duō mài diànzǐ chǎnpǐn de diàn. | There are lots of shops selling electronics on this street. | 電子 |  | 這條街上到處都是賣手機跟電腦的店。
+現在很多人都看電子書，所以書店的生意越來越差(chà)。 | Xiànzài hěn duō rén dōu kàn diànzǐ shū, suǒyǐ shūdiàn de shēngyì yuèláiyuè chà. | So many people read e-books now that bookshops are doing worse and worse. | 電子
+
+# 市場
+我媽早上去市場買菜。 | Wǒ mā zǎoshàng qù shìchǎng mǎi cài. | My mom goes to the market in the morning to buy groceries. | 市場
+這種手機在台灣的市場很大。 | Zhè zhǒng shǒujī zài Táiwān de shìchǎng hěn dà. | There's a big market for this kind of phone in Taiwan. | 市場 |  | 這種手機在台灣有很多人買。
+這家公司想進日本市場，所以找了日本歌手拍廣告。 | Zhè jiā gōngsī xiǎng jìn Rìběn shìchǎng, suǒyǐ zhǎo le Rìběn gē shǒu pāi guǎnggào. | This company wants to get into the Japanese market, so it hired a Japanese singer for its ads. | 市場
+
+# 新型
+這是今年的新型手機。 | Zhè shì jīnnián de xīnxíng shǒujī. | This is this year's new model of phone. | 新型
+這種新型的平板電腦又輕又好用。 | Zhè zhǒng xīnxíng de píngbǎn diànnǎo yòu qīng yòu hǎoyòng. | This new type of tablet is both light and easy to use. | 新型 |  | 這種最新的平板電腦不但輕，還很好用。
+新型的手機雖然好用，但是對學生來說還是太貴了。 | Xīnxíng de shǒujī suīrán hǎoyòng, dànshì duì xuéshēng lái shuō háishì tài guì le. | The new models of phone are nice to use, but for a student they're still too expensive. | 新型 | g34-7
+
+# 落伍
+你的想法太落伍了。 | Nǐ de xiǎngfǎ tài luòwǔ le. | Your way of thinking is so out of date. | 落伍
+我爸覺得自己不會用手機很落伍。 | Wǒ bà juéde zìjǐ búhuì yòng shǒujī hěn luòwǔ. | My dad feels behind the times because he can't use a smartphone. | 落伍 |  | 我爸不會用手機，覺得自己跟不上時代。
+我的手機用了六年，同學都笑我落伍，可是它還很好用。 | Wǒ de shǒujī yòng le liù nián, tóngxué dōu xiào wǒ luòwǔ, kěshì tā hái hěn hǎoyòng. | I've had my phone six years; my classmates tease me for being behind the times, but it still works fine. | 落伍
+
+# 知音
+他是我在台灣的知音。 | Tā shì wǒ zài Táiwān de zhīyīn. | He's my kindred spirit here in Taiwan. | 知音
+能找到一個知音是很幸福的事。 | Néng zhǎodào yí ge zhīyīn shì hěn xìngfú de shì. | Finding someone who truly gets you is a real blessing. | 知音 |  | 能交到一個真的懂你的朋友很幸福。
+我們都迷同一個樂團，越聊越開心，我覺得找到知音了。 | Wǒmen dōu mí tóng yí ge yuètuán, yuè liáo yuè kāixīn, wǒ juéde zhǎodào zhīyīn le. | We're both crazy about the same band, and the more we talked the happier we got; I feel I've found a kindred spirit. | 知音
+
+# 想像
+我真的沒辦法想像。 | Wǒ zhēnde méi bànfǎ xiǎngxiàng. | I really can't imagine it. | 想像
+你能想像沒有網路的日子嗎？ | Nǐ néng xiǎngxiàng méiyǒu wǎnglù de rìzi ma? | Can you imagine life without the internet? | 想像 |  | 要是沒有網路，你覺得日子要怎麼過？
+台北的房租比我想像的貴多了，我只好找室友一起住。 | Táiběi de fángzū bǐ wǒ xiǎngxiàng de guì duō le, wǒ zhǐhǎo zhǎo shìyǒu yìqǐ zhù. | Rent in Taipei is far higher than I imagined, so I had no choice but to find a roommate. | 想像 | g32-7
+
+# 喇叭褲
+你穿過喇叭褲嗎？ | Nǐ chuān guò lǎbākù ma? | Have you ever worn bell-bottoms? | 喇叭褲
+我媽年輕的時候常穿喇叭褲。 | Wǒ mā niánqīng de shíhòu cháng chuān lǎbākù. | My mom often wore bell-bottoms when she was young. | 喇叭褲 |  | 喇叭褲是我媽年輕時最愛穿的褲子。
+喇叭褲又流行起來了，我媽把她以前的褲子都找了出來。 | Lǎbākù yòu liúxíng qǐlái le, wǒ mā bǎ tā yǐqián de kùzi dōu zhǎo le chūlái. | Bell-bottoms are back in style, so my mom dug out all her old pairs. | 喇叭褲
+
+# 印象
+我對他的印象很好。 | Wǒ duì tā de yìnxiàng hěn hǎo. | I have a very good impression of him. | 印象
+台灣給我的第一印象是人很熱情。 | Táiwān gěi wǒ de dìyī yìnxiàng shì rén hěn rèqíng. | My first impression of Taiwan was that people are very warm. | 印象 |  | 我剛到台灣的時候，就覺得這裡的人很熱情。
+我對那家餐廳的印象不太好，因為上次等了一個小時。 | Wǒ duì nà jiā cāntīng de yìnxiàng bútài hǎo, yīnwèi shàng cì děng le yí ge xiǎoshí. | I don't have a great impression of that restaurant, because last time we waited an hour. | 印象
+
+# 遊戲
+我弟弟很愛玩遊戲。 | Wǒ dìdi hěn ài wán yóuxì. | My little brother loves playing games. | 遊戲
+這個手機遊戲最近非常受歡迎。 | Zhège shǒujī yóuxì zuìjìn fēicháng shòu huānyíng. | This mobile game has been hugely popular lately. | 遊戲 |  | 最近很多人都在玩這個手機遊戲。
+他一玩遊戲就忘了時間，常常玩到天亮才去睡覺。 | Tā yì wán yóuxì jiù wàngle shíjiān, chángcháng wán dào tiān liàng cái qù shuìjiào. | Once he starts gaming he loses track of time; he often plays until dawn before going to bed. | 遊戲
+
+# 化妝
+我姐姐出門一定會化妝。 | Wǒ jiějie chūmén yídìng huì huàzhuāng. | My older sister always puts on makeup before going out. | 化妝
+她化了一個小時的妝才出門。 | Tā huà le yí ge xiǎoshí de zhuāng cái chūmén. | She spent an hour on her makeup before she left. | 化妝 |  | 她花了一個小時化妝才出門。
+我室友不化妝就不出門，所以我們每次出去都會遲到。 | Wǒ shìyǒu bú huàzhuāng jiù bù chūmén, suǒyǐ wǒmen měi cì chūqù dōu huì chídào. | My roommate won't leave the house without makeup, so we're late every time we go out. | 化妝
+
+# 一模一樣
+這兩件一模一樣。 | Zhè liǎng jiàn yìmó yíyàng. | These two are exactly the same. | 一模一樣
+我跟我同學買了一模一樣的包包。 | Wǒ gēn wǒ tóngxué mǎi le yìmó yíyàng de bāobāo. | My classmate and I bought the very same bag. | 一模一樣 |  | 我買的包包跟我同學的完全一樣。
+這兩支手機看起來一模一樣，可是價錢差了五千塊。 | Zhè liǎng zhī shǒujī kàn qǐlái yìmó yíyàng, kěshì jiàqián chā le wǔqiān kuài. | These two phones look identical, but there's a five-thousand-dollar difference in price. | 一模一樣
+
+# 淺藍色
+我想買淺藍色的。 | Wǒ xiǎng mǎi qiǎn lánsè de. | I'd like the light blue one. | 淺藍色
+她今天穿了一件淺藍色的外套。 | Tā jīntiān chuān le yí jiàn qiǎn lánsè de wàitào. | She's wearing a light blue jacket today. | 淺藍色 |  | 她今天穿的外套是淺藍色的。
+我房間的牆是淺藍色的，看起來很舒服，心情也比較好。 | Wǒ fángjiān de qiáng shì qiǎn lánsè de, kàn qǐlái hěn shūfú, xīnqíng yě bǐjiào hǎo. | The walls of my room are light blue; it's easy on the eyes and puts me in a better mood too. | 淺藍色
+
+# 脫掉
+進門請先脫掉鞋子。 | Jìn mén qǐng xiān tuōdiào xiézi. | Please take your shoes off when you come in. | 脫掉 | g35-5
+裡面很熱，你把外套脫掉吧。 | Lǐmiàn hěn rè, nǐ bǎ wàitào tuōdiào ba. | It's hot inside; take your jacket off. | 脫掉 | g35-5 | 裡面很熱，你不用穿外套了。
+他一回到家就把西裝脫掉，換上舒服的衣服看電視。 | Tā yì huí dào jiā jiù bǎ xīzhuāng tuōdiào, huàn shàng shūfú de yīfú kàn diànshì. | The moment he gets home he takes off his suit and changes into something comfortable to watch TV. | 脫掉 | g35-5
+
+# 小題大作
+你不要小題大作。 | Nǐ búyào xiǎotí dàzuò. | Don't make a fuss over nothing. | 小題大作
+只是小感冒，你別小題大作了。 | Zhǐ shì xiǎo gǎnmào, nǐ bié xiǎotí dàzuò le. | It's only a little cold; don't make such a big deal of it. | 小題大作 |  | 小感冒而已，沒什麼大不了的。
+我才晚回家十分鐘，我媽就一直打電話，真是小題大作。 | Wǒ cái wǎn huí jiā shí fēnzhōng, wǒ mā jiù yìzhí dǎ diànhuà, zhēn shì xiǎotí dàzuò. | I was only ten minutes late getting home and my mom kept calling; talk about making a mountain out of a molehill. | 小題大作
+
+# 推出
+那個樂團推出新歌了。 | Nàge yuètuán tuīchū xīn gē le. | That band has put out a new song. | 推出
+這家店每個月都推出新口味。 | Zhè jiā diàn měi ge yuè dōu tuīchū xīn kǒuwèi. | This shop brings out a new flavor every month. | 推出 |  | 這家店每個月都有新的口味可以選。
+這家公司年年推出新手機，可是我覺得每一支都差不多。 | Zhè jiā gōngsī nián nián tuīchū xīn shǒujī, kěshì wǒ juéde měi yì zhī dōu chābùduō. | This company brings out a new phone every year, but to me they all seem about the same. | 推出
+
+# g35-5 V + 掉
+我把不穿的衣服都丟掉了。 | Wǒ bǎ bù chuān de yīfú dōu diū diào le. | I threw out all the clothes I don't wear. | …掉 | g35-5 | 不穿的衣服，我全都拿去丟了。
+他把舊手機賣掉，換了一支新型的。 | Tā bǎ jiù shǒujī mài diào, huàn le yì zhī xīnxíng de. | He sold off his old phone and got a new model. | …掉 | g35-5
+蛋糕被我弟弟一個人吃掉了。 | Dàngāo bèi wǒ dìdi yí ge rén chī diào le. | My little brother ate up the whole cake by himself. | …掉 | g35-5 | 我弟弟一個人把蛋糕吃光了。
+這個月的薪水，我不到兩個禮拜就花掉了一半。 | Zhège yuè de xīnshuǐ, wǒ bú dào liǎng ge lǐbài jiù huā diào le yībàn. | In under two weeks I'd spent half of this month's pay. | …掉 | g35-5
+褲子上的咖啡洗不掉，我只好再買一條。 | Kùzi shàng de kāfēi xǐ bú diào, wǒ zhǐhǎo zài mǎi yì tiáo. | The coffee on my pants won't wash out, so I had to buy another pair. | …掉 | g35-5 | 褲子上的咖啡怎麼洗都洗不乾淨，只好買新的。
+不開心的事，睡一覺(jiào)就忘掉吧。 | Bù kāixīn de shì, shuì yí jiào jiù wàng diào ba. | Whatever's upsetting you, sleep on it and let it go. | …掉 | g35-5
+這杯紅茶放了一天了，別喝了，倒(dào)掉吧。 | Zhè bēi hóngchá fàng le yì tiān le, bié hē le, dào diào ba. | This black tea has been sitting out all day; don't drink it, pour it out. | …掉 | g35-5
+他好不容易才把熬夜的習慣改掉。 | Tā hǎo bù róngyì cái bǎ áoyè de xíguàn gǎi diào. | It took him a lot of effort to finally kick the habit of staying up late. | …掉 | g35-5
+
+# g35-6 居然
+他居然一個人吃了三碗牛肉麵。 | Tā jūrán yí ge rén chī le sān wǎn niúròu miàn. | He actually ate three bowls of beef noodles on his own. | 居然… | g35-6
+今天是星期一，捷運上居然有位子。 | Jīntiān shì xīngqíyī, jiéyùn shàng jūrán yǒu wèizi. | It's Monday, and there are actually seats on the MRT. | 居然… | g35-6 | 今天是星期一，沒想到捷運上還有位子。
+我室友居然不知道五月天是誰。 | Wǒ shìyǒu jūrán bù zhīdào Wǔyuètiān shì shéi. | My roommate, believe it or not, doesn't know who Mayday are. | 居然… | g35-6 | 我室友連五月天是誰都不知道。
+這件外套打了折居然還要八千塊。 | Zhè jiàn wàitào dǎ le zhé jūrán hái yào bāqiān kuài. | Even on sale, this jacket still costs eight thousand. | 居然… | g35-6
+他才學了三個月中文，居然看得懂中文漫畫了。 | Tā cái xué le sān ge yuè Zhōngwén, jūrán kàn de dǒng Zhōngwén mànhuà le. | He's only studied Chinese for three months, and he can already read comics in Chinese. | 居然… | g35-6
+沒想到老闆今天居然跟我撞衫了。 | Méi xiǎngdào lǎobǎn jīntiān jūrán gēn wǒ zhuàngshān le. | I never expected my boss to turn up today dressed the same as me. | 居然… | g35-6
+她化了妝以後，我居然認不出她來。 | Tā huà le zhuāng yǐhòu, wǒ jūrán rèn bù chū tā lái. | Once she had her makeup on, I honestly couldn't recognize her. | 居然… | g35-6
+下這麼大的雨，他居然沒帶傘。 | Xià zhème dà de yǔ, tā jūrán méi dài sǎn. | It's pouring like this, and he didn't even bring an umbrella. | 居然… | g35-6 | 雨下得這麼大，沒想到他沒帶傘。
+
+# g35-7 既然…（就）…
+既然你不舒服，就早點回家休息吧。 | Jìrán nǐ bù shūfú, jiù zǎodiǎn huí jiā xiūxí ba. | Since you're not feeling well, go home early and rest. | 既然…就 | g35-7 | 你不舒服的話，早點回家休息吧。
+既然已經撞衫了，我們就一起拍張照吧。 | Jìrán yǐjīng zhuàngshān le, wǒmen jiù yìqǐ pāi zhāng zhào ba. | Since we've turned up in the same outfit anyway, let's take a photo together. | 既然…就 | g35-7
+你既然不看這些漫畫了，就送給我吧。 | Nǐ jìrán bú kàn zhèxiē mànhuà le, jiù sòng gěi wǒ ba. | Since you don't read these comics anymore, give them to me. | 既然…就 | g35-7
+既然大家都有空，我們今天晚上就去吃火鍋吧。 | Jìrán dàjiā dōu yǒu kòng, wǒmen jīntiān wǎnshàng jiù qù chī huǒguō ba. | Since everyone's free, let's go for hot pot tonight. | 既然…就 | g35-7
+既然這支手機還能用，我就不買新的了。 | Jìrán zhè zhī shǒujī hái néng yòng, wǒ jiù bù mǎi xīn de le. | Since this phone still works, I won't buy a new one. | 既然…就 | g35-7 | 這支手機還能用，所以我不打算買新的。
+既然上網訂不到票，我們就到現場去排排看吧。 | Jìrán shàngwǎng dìng bú dào piào, wǒmen jiù dào xiànchǎng qù pái pái kàn ba. | Since we can't get tickets online, let's try lining up at the venue. | 既然…就 | g35-7
+既然你覺得這裡的房租太貴，為什麼不搬家呢？ | Jìrán nǐ juéde zhèlǐ de fángzū tài guì, wèishénme bù bān jiā ne? | If you think the rent here is too high, why don't you move? | 既然… | g35-7 | 你覺得這裡的房租太貴的話，怎麼不搬家呢？
+既然老師說考試不考這一課，我就不用熬夜準備了。 | Jìrán lǎoshī shuō kǎoshì bù kǎo zhè yí kè, wǒ jiù búyòng áoyè zhǔnbèi le. | Since the teacher says this lesson won't be on the test, I don't need to stay up studying it. | 既然…就 | g35-7
+
+# g35-8 V + 個不停
+雨下個不停，我們只好待在家裡。 | Yǔ xià ge bùtíng, wǒmen zhǐhǎo dài zài jiā lǐ. | The rain just won't let up, so we have no choice but to stay home. | …個不停 | g35-8 | 雨一直下，我們只好待在家裡。
+看那部連續劇的時候，我室友笑個不停。 | Kàn nà bù liánxùjù de shíhòu, wǒ shìyǒu xiào ge bùtíng. | My roommate couldn't stop laughing while watching that series. | …個不停 | g35-8
+我媽一打電話給我，就問個不停。 | Wǒ mā yì dǎ diànhuà gěi wǒ, jiù wèn ge bùtíng. | Whenever my mom calls me, the questions never stop. | …個不停 | g35-8 | 我媽每次打電話來，都一直問東問西。
+我弟弟放學以後玩個不停，功課都沒寫。 | Wǒ dìdi fàng xué yǐhòu wán ge bùtíng, gōngkè dōu méi xiě. | My little brother plays nonstop from the moment school lets out and hasn't done any homework. | …個不停 | g35-8
+樓上的小孩跳個不停，吵得我睡不著(zháo)。 | Lóushàng de xiǎohái tiào ge bùtíng, chǎo de wǒ shuì bù zháo. | The kid upstairs keeps jumping around, and the noise is keeping me awake. | …個不停 | g35-8
+這包餅乾太好吃了，我一打開就吃個不停。 | Zhè bāo bǐnggān tài hǎochī le, wǒ yì dǎkāi jiù chī ge bùtíng. | These cookies are too good; once I open the bag I can't stop eating them. | …個不停 | g35-8 | 這包餅乾太好吃了，我一吃就停不下來。
+我的手機震動個不停，原來是同學在聊演唱會的事。 | Wǒ de shǒujī zhèndòng ge bùtíng, yuánlái shì tóngxué zài liáo yǎnchànghuì de shì. | My phone wouldn't stop buzzing; it turned out my classmates were talking about the concert. | …個不停 | g35-8
+買票那天，我電話打個不停，可是還是沒買到。 | Mǎi piào nà tiān, wǒ diànhuà dǎ ge bùtíng, kěshì háishì méi mǎi dào. | The day tickets went on sale I kept calling and calling, but I still didn't get any. | …個不停 | g35-8
+
+# 五月天 (a band's name: the checker asks nothing for it, but it is a word of the 聽寫, so it has its three)
+我姊姊很迷五月天。 | Wǒ ? ? hěn mí Wǔyuètiān. | My older sister is really into Mayday. | 五月天
+我室友最喜歡的樂團是五月天。 | Wǒ shìyǒu zuì xǐhuān de yuètuán shì Wǔyuètiān. | My roommate's favourite band is Mayday. | 五月天 |  | 五月天是我室友最愛的樂團。
+五月天演唱會的票很難買，我試了三次才成功。 | Wǔyuètiān yǎnchànghuì de piào hěn nán mǎi, wǒ shì le sān cì cái chénggōng. | Tickets for a Mayday concert are hard to get; it took me three tries to succeed. | 五月天

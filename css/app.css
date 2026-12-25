@@ -1024,6 +1024,10 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
   .stage.ts>.rv-main{grid-column:1;grid-row:1;gap:8px}
   .stage.ts>.rv-main>.bigzh{font-size:44px!important;line-height:1.15}
   .stage.ts .stroketools{margin-top:2px}
+  /* four characters or more: smaller boxes, so that four or five stand in one row and six in two, and the answer
+     with its 搭配 line still ends above the grades (v80; before, a four-box word with a word page ran under them) */
+  .stage.ts .strokerow:has(>.strokebox:nth-child(4)) .strokebox{zoom:.82}
+  .stage.ts .strokerow:has(>.strokebox:nth-child(5)) .strokebox{zoom:.7}
   .stage.ts>.ts-side{grid-column:2;grid-row:1/3;width:auto;gap:4px;padding:0 0 0 24px;border-left:1px solid var(--line)}
   .stage.ts .ts-side .us-row{padding-top:4px;padding-bottom:4px}
   .stage.ts .ts-side .us-zh{line-height:1.35}

@@ -13,7 +13,7 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 7. `03-tests-sweep-lessons5-12-sync.md` — its item 3 (Book 3 Lessons 5–12) only once the two DangDai volumes are downloaded; if they are not, do the rest and say so. (They were not; Lessons 5–8 came by `11`.)
 8. `10-less-on-every-page.md` (12 December; run as v77 on his word, before `09`).
 9. `09-harden-what-is-live.md` (12 December; run the same day, cut short by its time box: part 0 and part 1 (v78, live) on `main`, parts 2–4 on branches, 5–6 not reached. See [../handoff.md](../handoff.md).)
-10. `11-book3-lessons-5-8.md` (25 December): Book 3 Lessons 5–8 from his photos of the textbook, in five releases. **Release A is built as v79** (words, 聽寫 sets, titles, strokes, grammar cards, Lesson 5's usage phrases) and waits for his yes; B to E and the voice clips follow it, in the file's order. Its item replaces item 3 of `03` for Lessons 5–8; Lessons 9–12 are still to come.
+10. `11-book3-lessons-5-8.md` (25 December): Book 3 Lessons 5–8 from his photos of the textbook, in five releases. **Release A is live as v79** (words, 聽寫 sets, titles, strokes, grammar cards, Lesson 5's usage phrases; pushed 25 December on his yes). **Release B is built as v80** (everything else for Lesson 5) and waits for his yes; C to E (Lessons 6, 7, 8) and the voice clips follow it, in the file's order. Its item replaces item 3 of `03` for Lessons 5–8; Lessons 9–12 are still to come.
 
 ## Running them one after another, with Thorne away
 

@@ -445,9 +445,12 @@ def main():
         by = defaultdict(list)
         for t in left_out:
             by[lesson_of.get(taught[t], 0)].append(t)
-        print(f'{sum(left_out.values())} Core 1000 sentences left out: the course teaches their {len(left_out)} words now. They wait in their '
-              'core file for the lesson\'s own sentence file (each uses only characters its lesson has met): '
-              + ' · '.join(f'{lname(l)} {" ".join(ts)}' for l, ts in sorted(by.items())))
+        have = {l for l, ts in by.items() if any(taught[t] in per_word for t in ts)}   # lessons whose own sentence file is written
+        wait = {l: ts for l, ts in by.items() if l not in have}
+        print(f'{sum(left_out.values())} Core 1000 sentences left out: the course teaches their {len(left_out)} words now'
+              + (f' ({", ".join(lname(l) for l in sorted(have))}: the lesson has its own sentences)' if have else '') + '.'
+              + (' Still without sentences until their lesson\'s file is written: '
+                 + ' · '.join(f'{lname(l)} {" ".join(ts)}' for l, ts in sorted(wait.items())) if wait else ''))
     if warns:
         print(f'{len(warns)} class warning(s), kept as she said it (--warn lists them)')
     if a.warn:

@@ -4,9 +4,33 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**What is live:** v78 (pushed 12 December).
+**What is live:** v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
-**What is committed and waits for his yes:** v79, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md): Book 3 Lessons 5 to 8 from his photos of the printed book. The checker passed it on its second pass (fingerprint 84a31eb8f013). Nothing is pushed. Lesson 5's first set opens on Saturday 26 December, so this is the one release that should not wait.
+**The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v79's since the push.
+
+**What is committed and waits for his yes:** v80, Release B of prompt 11: everything else for Lesson 5. The checker passed it on its first pass (fingerprint 1c95df7084ce, 25 December); committed locally, not pushed.
+
+## v80 (prompt 11, Release B): the rest of Lesson 5
+
+Content, and one style rule (below). All of it was written for the app from the lesson's vocabulary, by six writers at once, one per file, none of whom opened the photos.
+
+| What | How much | Checked by |
+|---|---|---|
+| Sentences (`sentences/B3-L5.txt`) | 268: three for each of the 68 words (五月天 too), eight or more for each of the 8 grammar points, 92 other ways | `check_sentences.py`: 0 problems |
+| Word pages (`wordpages/B3-L5.txt`) | 67 pages, 390 搭配 chunks, 50 比一比 | the same |
+| Which pattern? (`pairs.txt`) | 5 pairs, 42 sentences, all askable at Lesson 5 | `check_pairs.py`: all checks pass |
+| Stories (`reading_passages.py`) | 網路塞車了 (169 characters), 跟著流行走 (159) | `check_reading.py` |
+| Listening (`listening/B3-L5.txt`) | six dialogues, two passages, 24 questions | `check_listening.py`: 0 problems |
+
+- **Traps** for the eight points were in v79. `check_register.py` flags nothing.
+- **For a native speaker**, new files so that marks on the old lists are kept: `~/Desktop/zika-sentences-to-check-L5.txt` (sentences, word pages, stories, listening, and the writers' own doubts last) and `~/Desktop/zika-pairs-to-check-L5.txt`.
+- **Start-up, measured** (headless Chrome, cache off, no service worker, a fresh deck, the median of 15 loads, both orders): v79 loaded in 40–41 ms, v80 in 38–39 ms; the scripts fetched at start-up went from 2,510,902 to 2,524,708 bytes (the five pairs and the two stories). The sentences (673 KB, was 590) and the listening (239 KB, was 219) are still fetched only when a screen needs them.
+- **Harness:** the new scenario `lesson-5-practice` opens Lesson 5 in each of the sentence drills, a pattern card with Build 5, two word pages, Which pattern?, both stories and Listening, at three sizes. The full run against v79's recording (4,827 steps of 175 runs): nothing threw, the only page errors are the two scenarios that cut a file in half on purpose, the saved state is the same in all 1,850 steps the two recordings share, and 45 pages differ, each for a reason of this release: the three model sentences in a Lesson 5 grammar card, the 搭配 part of a Lesson 5 entry and the 搭配 line on its answer, a Lesson 5 chip in the stories, the count of pairs still to come, the count of sentences. The first full run had one second's difference in a time stamp in `sentences` at tablet size, which a second run of that scenario and the second full run did not repeat: the harness's clock under six jobs at once, not the release. `node tools/swtest.mjs --from` a copy of v79: 22 checks. The two-column answer was also measured in Playwright's WebKit at 1180 × 796: the long words fit and the strokes draw in the smaller boxes.
+- **One fault the new content showed, fixed in the same release** (`css/app.css`, one rule): on the iPad on its side a four-box word with a word page ran 12 to 40 px under the grade buttons, because the 搭配 line made the answer taller: 平板電腦, 智慧型手機, 一模一樣 and 小題大作 in Lesson 5, and six words of Lessons 1 to 4 that had done so since v72 (這樣下去, 一般來說, 客服中心, 出大太陽, 校外教學, 非去不可). A word of four characters or more now has smaller stroke boxes on that layout. `lessons-5-8-fit` now measures the card against the held grades for every word of Book 3 (534 answers × 2) and fails on the style of before.
+- **His deck, on the copy** (`zika-progress.json`, sha256 `ef14c838…`, unchanged afterwards): opened in v80 on 26 December at three sizes, all 2,027 cards and his three My words byte for byte the same; the day's plan is the same as in v79 (17 new of Lesson 5 生詞一); the 26th, 27th and 28th worked to the end with no card outside the day's set changed.
+- **The checker's remarks, none of which failed it:** 智慧型手機 as a new word has no pixel to spare in WebKit at 1180 × 796 with the backup banner showing (the right column bounds it, as in v79; a taller font on the real iPad would put the last pixels of the buttons off screen for that one word): the next release that touches the sitting should win some room there. 18 older grammar points gained Lesson 5 sentences and 14 older listening items were re-cut ([feature-map.md](feature-map.md#lessons-5-to-8-of-book-3)). Today on 26 December says "40 new" on his copy, as in v79: 17 of Lesson 5 and 23 never-written words of Lessons 1 to 4.
+- **Not tested by anyone:** whether a person in Taipei would say each line (the two Desktop lists); the sound of any of it; real Safari, iPhone, iPad.
+- **The weakest things in it, by the writers' own account:** the pair 不如／沒有…那麼 (the card says the two say the same, so the sentences are built so that only one fits); 塞車 said of a website, as the book's gloss has it; 新型 where Taipei says 新款 (款 is not taught yet); the course's readings chā, chābùduō, yībàn and dài where Taiwan speech has chà, chàbùduō, yíbàn and dāi.
 
 ## v79 (prompt 11, Release A): Lessons 5 to 8 of Book 3
 
@@ -62,15 +86,14 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 - The cloze cards of the 31 new grammar points in Review; swipes and press-and-hold on the new lessons; night colours on the new screens at tablet size (the checker's list).
 - Eight new characters have fewer than two parts in their breakdown and show as a single part: 及 既 印 入 黑 由 於 之.
 
-**Left as found:** KTV (Book 1 Lesson 7) is still in the Drill pool of a learner whose term is not Book 1; Grammar stays on the old lesson when the day turns with the app open; a 404 for the optional `audio-me` index at start-up; a Core 1000 sentence counts as "this lesson's" only while the class is on the book's last lesson; 36 older characters show "single part" beside a compound type; `check_usage.py` cannot place a phrase for X分之Y under its head; the harness's golden recording is still v78's (record again once v79 is live: `node tools/snap.mjs record`).
+**Left as found:** KTV (Book 1 Lesson 7) is still in the Drill pool of a learner whose term is not Book 1; Grammar stays on the old lesson when the day turns with the app open; a 404 for the optional `audio-me` index at start-up; a Core 1000 sentence counts as "this lesson's" only while the class is on the book's last lesson; 36 older characters show "single part" beside a compound type; `check_usage.py` cannot place a phrase for X分之Y under its head.
 
 ## Next
 
-1. **His yes for v79**, then push `main`. Then re-record the harness.
-2. **Prompt 11, Releases B to E**, one lesson each (5, 6, 7, 8): the rest of the usage phrases, sentences, traps, word pages, pairs, stories and listening, each written here from the lesson's vocabulary, never from the book; the lists for a native speaker in new files on the Desktop (`~/Desktop/zika-sentences-to-check-L5.txt` and so on). Then the voice clips as a release of their own.
-3. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
-4. **Prompt 09's parts 2 to 4**, still on their branches (below). Part 2's date constant must be reset before it ships.
-5. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
+1. **Prompt 11, Releases C to E**, one lesson each (6 before 2 January, 7 before 9 January, 8 before 15 January): the usage phrases, sentences, word pages, pairs, stories and listening, each written here from the lesson's vocabulary, never from the book; the lists for a native speaker in new files on the Desktop (`-L6`, `-L7`, `-L8`), built as v80's were (the brief each writer got is in this session's transcript; in short: the format file, Lesson 4's file as the model, `check_usage.py --words 3.6` for the words and the characters allowed, the grammar cards and traps, no photos, no `--write`). Then the voice clips as a release of their own.
+2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
+3. **Prompt 09's parts 2 to 4**, still on their branches (below). Part 2's date constant must be reset before it ships.
+4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
 
 ## Prompt 09 (harden what is live), where it stopped on 12 December
 
@@ -116,6 +139,7 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md) under App
 - **Files outside the repository:**
   - `~/Desktop/zika-archive/`
   - `~/Desktop/zika-v77-pictures/`
+  - `~/Desktop/zika-sentences-to-check-L5.txt`, `~/Desktop/zika-pairs-to-check-L5.txt` (for a native speaker; the Lesson 1–4 lists are beside them)
   - `~/.cache/zika-book3/photos/` (JPEG copies of his 102 photos of Lessons 5 to 8)
   - `~/.cache/zika-voice/`
   - `~/.cache/zika-levels/` (the TBCL and 八千詞 downloads)

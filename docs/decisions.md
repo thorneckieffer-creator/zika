@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-25 — v80, the rest of Lesson 5
+
+- **A lesson's material is one release, content first.** Sentences, word pages, pairs, stories and listening for Lesson 5 go out together as v80, so that what can go wrong is the content. Lessons 6, 7 and 8 follow the same way. The app's code changes only where the new content shows a fault, and v80 has one such change, the next line.
+- **Long words get smaller stroke boxes on the iPad on its side.** A word page puts a 搭配 line on the answer; with it, a four-box word (boxes in two rows) ran under the grades at 1180 × 796: four words of Lesson 5, and six of Lessons 1 to 4 since v72, which nobody had measured because the grades are held at the bottom of the screen and the old measure looked only at them. The boxes of a word of four characters or more are now smaller on that layout (one style rule; four or five stand in one row), and the harness measures the card against the grades for every word of Book 3 with the sentences loaded. The rule was chosen over cutting the 搭配 line to one line (not enough room won) and over moving it to the right column (words with a long breakdown would overflow there instead).
+- **Six writers, one file each, and none sees the book.** The sentences were split in two (生詞一 with grammar points 1 to 4, 生詞二 with 5 to 8) and joined; each writer checked its own file and only this session installed (`--write`). No writer was given the photos: the material is written from the word list, the grammar cards written for v79 and the lesson's situations, which is how nothing of the book's gets in.
+- **五月天 has three sentences though the tools call it a name.** The tools exempt a word the book gives no part of speech; the app asks it in the 聽寫. The same will hold for 新加坡 and 日文 in Lesson 8.
+- **One list a lesson for the native speaker**, holding everything written for it and the writers' own doubts, instead of adding to the Lessons 1–4 lists he may have marked.
+- **Start-up is measured, not assumed**: 15 loads of each build with the cache off, in both orders. v80 loads as fast as v79 and fetches 14 KB more at start-up.
+
 ## 2026-12-25 — v79, Book 3 Lessons 5 to 8 from the printed book
 
 Prompt 11, Release A ([prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)). 294 words appended (w1479 to w1772), no card and no id of an earlier word touched, no migration, no new setting.

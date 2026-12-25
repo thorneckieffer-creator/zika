@@ -90,7 +90,7 @@ Short original reading passages per lesson, shown by the `story` drill mode (fun
 - **Source of truth:** `tools/content/reading_passages.py` — `R[(book, lesson)] = [{t, en, zh, tr}]`. Thorne asked for new texts in different settings built from each lesson's vocabulary and grammar; these are written for the app, never copied from the textbook.
 - **The rule:** a passage may use only characters that appear in some word up to its lesson (numerals are allowed). `python3 tools/check_reading.py` lists any character from a later lesson and how many of the lesson's new words the passage uses; `--write` installs the passages into the `const READINGS = …;` line of `index.html`.
 - **In the app:** text is segmented longest-known-word first (`rdSegment`); tapping a word shows its reading and meaning and marks it for review; finishing sends marked words to the hard list and counts the read in `S.read`.
-- **Coverage so far:** Book 3 Lessons 1–4, two passages each.
+- **Coverage so far:** Book 3 Lessons 1–5, two passages each (Lesson 5 in v80).
 
 ## Usage phrases (用法)
 
@@ -120,6 +120,7 @@ Pairs of patterns that both look as if they fit, each with the one-line test tha
 - **Pick-type sentences** (`pick:`) ask for the whole sentence instead of a word, for word order: where 了 goes, and time-when against duration.
 - Wording follows the course: Taiwan usage, plain English, no linguistics terms beyond the course's own (Vs).
 - **Book 3 Lessons 1–4 (v72):** eleven pairs written from those lessons (的時候／的話, 不管／雖然, 差一點／好不容易, V成／V到, 一般／一般來說, 原來／難怪, 幾乎／差一點, 再…也／不管…都, 說／談, 而是／而且, 從來／一直), under a note in the file that they are not yet read by Thorne or his teacher; the list for that reading is `~/Desktop/zika-pairs-to-check.txt`.
+- **Book 3 Lesson 5 (v80):** five more (想出來／想起來, V掉／V走, 不如／沒有…那麼, 既然／因為, 再不／再…也), under their own note; their list is `~/Desktop/zika-pairs-to-check-L5.txt`. 不如／沒有…那麼 is the weakest: the card says the two say the same, so its sentences are built so that only one fits (不如 with nothing after B; 沒有 with 那麼 and a bad quality).
 
 
 ## Word levels and the Core 1000 (v71)
@@ -169,9 +170,10 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 - **`python3 tools/check_sentences.py`** checks everything and reports the counts; `--fill FILE` writes the course's pinyin into empty pinyin columns; `--list` prints every sentence numbered (with its other way) for a native speaker; `--write` installs `data/sentences.js`.
 - **What the tool enforces:** only characters met by the sentence's lesson (numerals exempt; a Core 1000 sentence: the course's characters and its own word's); the target really in it (a separable verb may be split; a grammar sentence's target is its pattern, pieces in order); the pinyin equals the course's reading, and no character without one (force a reading in place: 得(děi)); no wording `check_register.py` flags; no sentence twice; English present; three sentences a word, one short (6–10 characters), one middle (10–16), one long (16–24, two clauses); eight a grammar point; a trap for every grammar point of a covered lesson; 搭配 chunks that hold the word and use taught characters.
 - **What only a reader can check:** that a person in Taipei would say it. `~/Desktop/zika-sentences-to-check.txt` lists all of them; a sentence he marks is removed, not argued with. The writers' own doubts were noted when they were written (already-formal words such as 已, 所, 房屋; 早點 as breakfast; 地鐵 left out because the register check flags it).
-- **What there is (11 December 2026):** 2,395 sentences: Book 3 Lessons 1–4 (934, with 260 for its 31 grammar points and 328 other ways), the Core 1000's 488 gap words (1,461), 236 word pages.
+- **What there is (25 December 2026, v80):** 2,623 sentences: Book 3 Lessons 1–4 (934, with 260 for its 31 grammar points and 328 other ways), Lesson 5 (268: three for each of its 68 words, eight or more for each of its 8 grammar points, 92 other ways), the Core 1000's 429 gap words (1,284; the 177 sentences of the 59 words the course now teaches are left out by the tool, which lists the lessons still without their own), 303 word pages (67 for Lesson 5).
+- **A lesson is written by more than one writer when it is large** (Lesson 5: one for 生詞一 and grammar points 1 to 4, one for 生詞二 and points 5 to 8), each in a file of its own checked with `--file`, then joined into `B3-L<n>.txt`. A word the tool calls a name because the book gives it no part of speech (五月天, 新加坡, 日文) is still a word of the 聽寫: give it its three sentences.
 - **The file is loaded on demand** (`snLoad`, js/sentences.js): 571 KB, 208 KB compressed, parsed in about 5 ms, fetched the first time a screen needs it and kept by the service worker with the release (`tools/stamp.mjs` lists it among the shell files).
-- **Next lessons:** Lesson 5 on, written the same way once its words are imported.
+- **Next lessons:** Lessons 6 to 8, written the same way, each before its first set opens (prompt 11, Releases C to E). The lists for a native speaker are one file a lesson from Lesson 5 on (`~/Desktop/zika-sentences-to-check-L5.txt`: sentences, word pages, stories, listening and the writers' own doubts), so that marks on the older lists are not lost.
 
 ## His class's sentences (v73)
 
@@ -187,7 +189,7 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 - **The sources:** `tools/content/listening/B3-L<n>.txt` (six dialogues and two passages a lesson, two or three questions each) and `tools/content/tocfl/listening.txt`, `reading.txt` (40 items each). The format is in `tools/content/listening/00-format.txt`.
 - **`python3 tools/check_listening.py`** checks them and reports counts per lesson and, for a TOCFL set, its words by TBCL level; `--write` installs `data/listening.js` (214 KB, fetched when Listening or TOCFL practice opens).
 - **What only a reader can check:** that it sounds like Taipei, and that a wrong choice cannot be ruled out by spotting a word. The writers' doubts (words written around characters not met yet, a few inferred answers) are in the v73 handoff.
-- **What there is (11 December 2026):** Book 3 Lessons 1–4 (32 items, 96 questions); TOCFL listening 40 items, 104 questions (TBCL L1 79%, L2 11%, L3 5%, L4+ 5%); TOCFL reading 40 items, 99 questions (L1 72%, L2 13%, L3 8%, L4+ 7%).
+- **What there is (25 December 2026, v80):** Book 3 Lessons 1–5 (40 items, 120 questions; Lesson 5's eight came with v80); TOCFL listening 40 items, 104 questions (TBCL L1 79%, L2 11%, L3 5%, L4+ 5%); TOCFL reading 40 items, 99 questions (L1 72%, L2 13%, L3 8%, L4+ 7%).
 
 ## His class words (v74)
 

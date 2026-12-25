@@ -569,3 +569,82 @@ side: 一直 | 我一直想去平溪。 | I've been wanting to go to Pingxi all 
 我室友___在玩手機，都不跟我說話。 | 一直 | My roommate keeps playing on her phone and won't talk to me. | Non-stop → 一直.
 我___很喜歡台南，所以每年都去。 | 一直 | I've always loved Tainan, so I go every year. | Positive, all along → 一直 (從來 wants a negative).
 我們老師___不遲到，今天怎麼還沒來？ | 從來 | Our teacher is never late, so why isn't she here yet today? | Never, as a rule → 從來不.
+
+# Book 3 Lesson 5 (25 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md).
+== xiangchu | 想出來／想起來 | 2.3 → 3.5
+choices: 出來 / 起來
+test: It was in your head before and you want it back (a name, a place, a face) → 想起來. It did not exist until you thought of it (an idea, a way, a new name) → 想出來.
+points: 出來=g35-2 起來=n18-3
+side: 起來 | 他的名字，我想不起來。 | I can't recall his name: he has one, and I've forgotten it.
+side: 出來 | 小貓的名字，我想不出來。 | I can't think of a name for the kitten: it doesn't have one yet.
+這首歌我以前聽過，可是歌詞我想不___了。 | 起來 | I've heard this song before, but I can't remember the lyrics any more. | I knew them once and they won't come back → 想不起來.
+這麼好的辦法，你是怎麼想___的？ | 出來 | How did you come up with such a good solution? | The solution is new, it wasn't there before → 想出來.
+我想___了！悠遊卡放在外套的口袋裡。 | 起來 | Now I remember! My EasyCard is in my jacket pocket. | Where I put it comes back to me → 想起來.
+報告的題目，我想了三天還是想不___。 | 出來 | I've been thinking for three days and still can't come up with a topic for my report. | There is no topic yet; I have to make one up → 想不出來.
+他的臉我記得，可是在哪裡見過，我想不___。 | 起來 | I know his face, but I can't recall where I've seen him. | It happened, I've forgotten it → 想不起來.
+新遊戲要叫什麼名字，大家想了半天都想不___。 | 出來 | Everyone has thought and thought, and nobody can think up a name for the new game. | A name that doesn't exist yet → 想不出來.
+那家租書店在哪一條巷子裡，你想___了嗎？ | 起來 | Has it come back to you which lane that book rental shop is in? | You knew where it was; this is memory → 想起來.
+省錢的方法，他一下子就想___了。 | 出來 | He came up with a way to save money in no time. | A new idea, made by thinking → 想出來.
+
+== diaozou | V掉／V走 | 2.13 → 3.5
+choices: 掉 / 走
+test: Got rid of, and that is the end of it (thrown out, eaten up, sold, forgotten, switched off) → 掉. It goes off with someone, or leaves by itself, and is now somewhere else → 走.
+points: 掉=g35-5
+side: 掉 | 媽媽把我的舊外套丟掉了。 | Mom threw my old jacket out: it's gone for good.
+side: 走 | 妹妹把我的舊外套拿走了。 | My sister took my old jacket: it's with her now.
+這些舊衣服我不穿了，想把它們丟___。 | 掉 | I don't wear these old clothes any more; I want to throw them out. | Got rid of → 丟掉.
+我的腳踏車被人騎___了。 | 走 | Someone has ridden off on my bike. | It left with whoever took it → 騎走.
+桌上的蛋糕都被弟弟吃___了。 | 掉 | My little brother ate up all the cake on the table. | Eaten, nothing left → 吃掉.
+最後兩張票被前面那個人買___了。 | 走 | The person in front of me bought the last two tickets. | The tickets left with him → 買走.
+他把舊手機賣___，換了一支新的。 | 掉 | He sold off his old phone and got a new one. | Got rid of by selling → 賣掉.
+我的漫畫被同學借___了，下個禮拜才還我。 | 走 | A classmate has borrowed my comics and won't give them back until next week. | They're with the classmate now → 借走.
+出門以前，別忘了把冷氣關___。 | 掉 | Don't forget to turn the AC off before you go out. | Switched off, no longer running → 關掉.
+我室友上個月搬___了，現在我一個人住。 | 走 | My roommate moved out last month, so now I live alone. | She left for somewhere else → 搬走.
+那些讓你難過的事，就忘___吧。 | 掉 | Those things that make you sad: just put them out of your mind. | Out of your head for good → 忘掉.
+吃不完的菜，我們可以帶___嗎？ | 走 | Can we take the food we couldn't finish with us? | It leaves with us → 帶走.
+
+== buru | 不如／沒有…那麼 | 1.14 → 3.5
+choices: 不如 / 沒有
+test: 不如 says B is the better one, and can stop right after B. 沒有…那麼 only says "less", so the quality has to follow, and it can be a bad one (貴, 擠, 難).
+points: 不如=g35-3 沒有=n14-5
+side: 不如 | 坐公車不如坐捷運。 | The bus isn't as good as the MRT: the MRT is the better choice.
+side: 沒有 | 坐公車沒有坐捷運那麼擠。 | The bus isn't as crowded as the MRT: less of something bad, so here the bus wins.
+用手機聽歌___去現場聽。 | 不如 | Listening on your phone isn't as good as hearing it live. | The sentence stops after B: "not as good as" → 不如.
+今天的捷運___昨天那麼擠。 | 沒有 | The MRT isn't as crowded today as it was yesterday. | Less crowded is not worse, and 那麼擠 follows → 沒有.
+這麼熱的天氣，出去逛街___在家看連續劇。 | 不如 | In this heat, going out shopping isn't as good as watching a series at home. | Two actions, the second is better, nothing after it → 不如.
+這間套房的房租___那間那麼貴。 | 沒有 | The rent on this studio isn't as high as on that one. | Less expensive, with 那麼貴 → 沒有.
+我覺得這個樂團的新歌___舊的。 | 不如 | I don't think this band's new songs are as good as the old ones. | The old ones are better, and the sentence ends there → 不如.
+這次的考試___上次那麼難。 | 沒有 | This exam wasn't as hard as the last one. | Less hard, with 那麼難 → 沒有.
+等公車___走路去，才十分鐘。 | 不如 | Walking beats waiting for the bus; it's only ten minutes. | Walking is the better choice, nothing after it → 不如.
+那家店的臭豆腐___你說的那麼臭。 | 沒有 | The stinky tofu at that place isn't as smelly as you said. | Less smelly, with 那麼臭 → 沒有.
+
+== jiran | 既然／因為 | 1.10 → 3.5
+choices: 既然 / 因為
+test: Explaining why something happened or is so (often with 所以, or after 是) → 因為. Taking a fact you both know and saying what to do about it (就…吧, 就別…, 為什麼還…？) → 既然.
+points: 既然=g35-7 因為=n10-5
+side: 既然 | 既然下雨了，我們就坐計程車吧。 | Since it's raining, let's take a taxi: we both see the rain; this is what to do about it.
+side: 因為 | 因為下雨了，所以我們坐了計程車。 | We took a taxi because it was raining: this explains why.
+___網站塞車，所以我沒訂到票。 | 因為 | I didn't get tickets because the site was jammed. | Why it happened, with 所以 → 因為.
+你___不喜歡這個款式，為什麼還要買？ | 既然 | Since you don't like this style, why are you still buying it? | A fact we both know, then a challenge → 既然.
+他昨天沒來上課，是___他感冒了。 | 因為 | He wasn't in class yesterday because he had a cold. | 是因為 gives the reason → 因為.
+___大家都到了，我們就開始吧。 | 既然 | Now that everyone's here, let's begin. | Everyone can see it; what follows is a suggestion → 既然.
+我___太興奮，整個晚上都沒睡好。 | 因為 | I slept badly all night because I was too excited. | Why I slept badly → 因為.
+你___這麼累，就早一點回去休息吧。 | 既然 | Since you're this tired, go home early and rest. | A known fact, then advice with 就…吧 → 既然.
+___下大雨，演唱會晚了半個小時才開始。 | 因為 | Because of the heavy rain, the concert started half an hour late. | Why it happened → 因為.
+___票已經買到了，你就別再上網看了。 | 既然 | Now that you've got the tickets, stop checking the site. | The fact is settled; what follows is advice → 既然.
+
+== zaibu | 再不／再…也 | 3.3 → 3.5
+choices: 再不 / 再
+test: A warning: do it now, or something bad follows (就…了) → 再不 + action. However far it goes, the result stays the same (也) → 再 + adjective.
+points: 再不=g35-4 再=g33-9
+side: 再不 | 你再不買，票就賣完了。 | If you don't buy now, the tickets will be sold out: a warning.
+side: 再 | 票再貴，我也要買。 | However expensive the tickets are, I'm buying: nothing changes the result.
+電影七點開始，我們___出門就來不及了。 | 再不 | The film starts at seven; if we don't leave now, we won't make it. | A warning, then 就…了 → 再不.
+這個樂團的票___難買，我也要試試看。 | 再 | However hard this band's tickets are to get, I'm going to try. | 難買, then 也: the result doesn't change → 再.
+你的手機___充電，就要沒電了。 | 再不 | If you don't charge your phone soon, it's going to die. | A warning, then 就要…了 → 再不.
+房租___便宜，離捷運站那麼遠我也不租。 | 再 | However cheap the rent is, I won't take a place that far from the MRT. | 便宜, then 也不 → 再.
+這些水果___吃就要壞了。 | 再不 | If this fruit isn't eaten soon, it will go bad. | Time is running out, 就要…了 → 再不.
+這個遊戲___好玩，你也不能玩一整天。 | 再 | However much fun this game is, you can't play it all day. | 好玩, then 也 → 再.
+你___上線訂票，好位子就都沒了。 | 再不 | If you don't get online and book soon, the good seats will all be gone. | A warning, then 就…了 → 再不.
+天氣___熱，他也穿著那件外套。 | 再 | However hot it gets, he keeps that jacket on. | 熱, then 也 → 再.

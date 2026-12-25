@@ -1,0 +1,94 @@
+# lesson: B3 L5
+# Book 3 Lesson 5: what is in fashion. Original listening items, written for 字卡.
+
+== d1 | dialogue | The ticket site is jammed
+A: 唉，真倒楣！我十二點就上線了，可是網路塞車，一直連不上。 | Oh, what rotten luck! I was online at twelve sharp, but the site was jammed and I just couldn't get through.
+B: 你在買那個樂團演唱會的票嗎？ | Were you buying tickets for that band's concert?
+A: 對啊。我好不容易連上的時候，票已經賣光了。 | Yes. By the time I finally got through, the tickets had sold out.
+B: 我用手機買，居然一次就成功了，買到兩張。 | I used my phone and, believe it or not, it worked first time. I got two.
+A: 真的嗎？你要跟誰去？ | Really? Who are you going with?
+B: 本來要跟我妹妹去，可是她那天要考試。既然你這麼想去，這張票就賣給你吧。 | I was going with my sister, but she has an exam that day. Since you want to go so much, I'll sell this ticket to you.
+A: 太好了！票錢我明天上課的時候拿給你。 | Brilliant! I'll give you the money for it in class tomorrow.
+q: A為什麼沒買到票？ | Why didn't A get a ticket? | 他十二點以後才上線 | *網路塞車，連上的時候票已經賣光了 | 他用手機買，沒成功 | 他那天要考試
+q: B是怎麼買到票的？ | How did B get tickets? | 請妹妹幫他買的 | 上課的時候跟同學買的 | *用手機上網買的 | 十二點以前就上線了
+q: B為什麼要把一張票賣給A？ | Why is B selling one ticket to A? | *妹妹不能去，A又很想去 | 他自己那天要考試 | 他覺得票錢太貴 | 他不想跟妹妹去
+
+== d2 | dialogue | After the concert
+A: 昨天的演唱會怎麼樣？ | How was the concert yesterday?
+B: 我到現在還很興奮！他們一唱那首最受歡迎的歌，大家都跳了起來，整個現場都在震動。 | I'm still excited now! The moment they sang their most popular song everyone started jumping, and the whole place was shaking.
+A: 你那麼迷他們啊？我覺得在家聽也一樣。 | You're that into them? I think listening at home is just the same.
+B: 不一樣！在家聽不如到現場聽，現場的氣氛是想像不出來的。 | It isn't! Listening at home isn't as good as being there; you can't imagine the atmosphere.
+A: 可是一張票要三千塊，太貴了吧？ | But a ticket is three thousand dollars. Isn't that too much?
+B: 貴是貴，不過他們的歌詞寫出了我的心情，我覺得他們是我的知音。 | It is expensive, but their lyrics put my feelings into words; I feel they really understand me.
+A: 好吧，下次你帶我去聽聽看。 | All right, take me along next time and I'll see what it's like.
+q: B覺得到現場聽演唱會怎麼樣？ | What does B think of hearing a concert live? | 跟在家聽一樣 | 票太貴，不值得 | 整個現場一直震動，不舒服 | *比在家聽好得多
+q: B為什麼這麼迷這個樂團？ | Why is B so into this band? | 他們的票只要三千塊 | *他們的歌讓他覺得有人懂自己 | 他們唱歌的時候跳個不停 | 在家聽他們的歌心情最好
+q: A最後說什麼？ | What does A say in the end? | 他還是覺得在家聽就好 | 他要買一張三千塊的票送B | *下次想跟B一起去聽 | 他想像不出來現場的氣氛，不想去
+
+== d3 | dialogue | The same jacket as the teacher
+A: 你怎麼了？看起來心情不太好。 | What's up? You look a bit down.
+B: 我今天穿新外套去上課，沒想到居然跟老師撞衫了。 | I wore my new jacket to class today, and of all things the teacher was wearing the same one.
+A: 真的假(jiǎ)的？一模一樣嗎？ | No way! Exactly the same?
+B: 對，連顏色都是淺藍色的。同學笑個不停，害我整堂課都很不好意思。 | Yes, even the colour, light blue. My classmates wouldn't stop laughing; I was embarrassed the whole class.
+A: 那你怎麼不把外套脫掉？ | So why didn't you take the jacket off?
+B: 教室的冷氣那麼冷，脫掉會感冒，我只好一直穿著。 | The air conditioning in the classroom is so cold that I'd have caught a cold, so I had to keep it on.
+A: 算了，別小題大作。這是當季最流行的款式，穿的人當然多。 | Forget it, don't make a big thing of it. It's this season's most fashionable style, so of course lots of people wear it.
+q: B今天為什麼心情不好？ | Why is B in a bad mood today? | 同學穿了跟他一樣的外套 | 老師笑他的新外套 | 他上課的時候感冒了 | *他跟老師穿了一樣的外套
+q: B為什麼沒把外套脫掉？ | Why didn't B take the jacket off? | *教室的冷氣太冷 | 老師不讓他脫 | 他已經感冒了 | 他覺得不好意思
+q: A覺得為什麼會撞衫？ | Why does A think the clash happened? | B太小題大作 | *這個款式現在很流行，穿的人多 | 同學都買了這件外套 | 老師看到B穿，才去買的
+
+== d4 | dialogue | The comics fair
+A: 週末要不要跟我去漫畫展？我最迷的那套漫畫要在現場推出新的一本。 | Do you want to come to the comics fair with me this weekend? The series I'm crazy about is bringing out its new volume there.
+B: 漫畫展每年都擠滿了人，我不想去。你在平板電腦上看不就好了？ | The comics fair is packed every year; I don't want to go. Can't you just read it on your tablet?
+A: 在平板電腦上看不如把書拿在手上看有感覺。 | Reading on a tablet doesn't feel as good as holding the book in your hands.
+B: 那去租書店租啊，不必買。 | Then rent it from a book rental shop; you needn't buy it.
+A: 我家附近那家租書店去年關掉了。再說，這本只賣兩天，再不去就來不及了。 | The rental shop near my place closed down last year. Besides, this volume is only on sale for two days; if I don't go now it'll be too late.
+B: 好吧，既然只賣兩天，我就陪你去。不過午餐你要請客。 | All right, since it's only on sale for two days, I'll go with you. But lunch is on you.
+q: B本來為什麼不想去漫畫展？ | Why didn't B want to go to the comics fair at first? | 他從來不看漫畫 | *那裡人太多 | 他要去租書店還書 | 午餐太貴了
+q: A為什麼這個週末非去不可？ | Why does A have to go this weekend? | 租書店這個週末要關了 | 平板電腦上看不到這套漫畫 | *新的一本只在現場賣兩天 | B只有這個週末有空
+q: A家附近的租書店怎麼了？ | What happened to the rental shop near A's home? | 擠滿了人 | 只租不賣 | 搬到漫畫展現場了 | *去年關了
+
+== d5 | dialogue | Two in the morning, still playing
+A: 都兩點了，你還在玩遊戲？你的手機響個不停，吵得我睡不著(zháo)。 | It's two o'clock and you're still playing games? Your phone won't stop going off, and the noise is keeping me awake.
+B: 對不起，我把聲音關掉。這個遊戲才剛推出，全班都在玩。 | Sorry, I'll turn the sound off. This game has only just come out; the whole class is playing it.
+A: 你明天八點有課，再不睡，就起不來了。 | You have class at eight tomorrow. If you don't sleep soon, you won't be able to get up.
+B: 再玩十分鐘就好。對了，我的手機最近常常自己關機。 | Just ten more minutes. By the way, my phone keeps switching itself off lately.
+A: 你這支手機用了多久了？ | How long have you had this phone?
+B: 快五年了，同學都笑我落伍。 | Nearly five years. My classmates all laugh at me for being behind the times.
+A: 能用就好，不必趕流行。不過既然它常常關機，你就趁這個月打折換一支新型的吧。 | As long as it works, there's no need to chase fashion. But since it keeps switching off, get a new model while the sales are on this month.
+q: A為什麼睡不著(zháo)？ | Why can't A sleep? | *B的手機一直響 | 他明天八點有課 | 他也在玩剛推出的遊戲 | 他的手機常常自己關機
+q: B的手機有什麼問題？ | What is wrong with B's phone? | 聲音關不掉 | 不能玩剛推出的遊戲 | *常常自己關機 | 用了不到一年就壞了
+q: A建議B怎麼做？ | What does A suggest B do? | 手機能用就好，不必換 | *趁打折換一支新型的手機 | 跟同學借一支舊手機 | 明天下課以後再玩
+
+== d6 | dialogue | The ad in the MRT station
+A: 你看，捷運站裡到處都貼滿了這個廣告。 | Look, this ad is plastered all over the MRT station.
+B: 這是那部連續劇的女主角。她那麼甜美，難怪受歡迎。 | That's the female lead of that TV series. She's so sweet; no wonder she's popular.
+A: 她拿的那個包包，我室友也買了，花了一個月打工賺的錢。 | The bag she's holding: my roommate bought one too. It cost her a month of what she earns from her part-time job.
+B: 這麼貴？商人真會做生意，找明星拍廣告，東西就賣得出去。 | That expensive? Businesspeople really know what they're doing: get a star to do the ad and the thing sells.
+A: 她說本來不想買，可是每天坐捷運都看到，看久了就覺得非買不可。 | She says she didn't want one at first, but she saw it every day on the MRT, and after a while she felt she had to have it.
+B: 廣告就是這樣吸引人的。對我來說，買那麼貴的包包不如把錢省下來去旅行。 | That's exactly how ads draw people in. For me, rather than buy a bag that expensive, better to save the money and go travelling.
+q: 他們在哪裡？ | Where are they? | 百貨公司 | 賣包包的店 | 室友打工的地方 | *捷運站
+q: A的室友為什麼買了那個包包？ | Why did A's roommate buy that bag? | 她很迷那部連續劇 | 她本來就想買一個 | *每天看到廣告，看久了就想買 | 她打工的地方在賣
+q: B對那個包包有什麼看法？ | What does B think about that bag? | *錢不如省下來去旅行 | 明星拿的包包比較好看 | 看久了，他也想買一個 | 打工一個月就買得起，不算貴
+
+== p1 | passage | Announcement at the electronics fair
+T: 各位朋友，大家好！歡迎來到今年的電子產品展。 | Hello, everyone! Welcome to this year's electronics fair.
+T: 今天現場擠滿了人，請大家把包包拿好，避免弄丟東西。 | The hall is packed today, so please keep hold of your bags so that nothing gets lost.
+T: 三樓有現在市場上最輕的新型平板電腦，價錢也比去年便宜了兩千塊。 | On the third floor are the lightest new tablets on the market, and they are two thousand dollars cheaper than last year.
+T: 這個月剛推出的智慧型手機在二樓，在現場買的話，還送一個手機套。 | The smartphones launched this month are on the second floor; buy one here and you get a phone case free.
+T: 喜歡玩遊戲的朋友請到一樓，下午兩點有比賽，第一名可以把一台平板電腦帶回家。 | Those who like games, please go to the first floor: there's a contest at two this afternoon, and the winner takes home a tablet.
+T: 今天是最後一天，晚上八點結束，再不買，就要等明年了。 | Today is the last day and we close at eight this evening; if you don't buy now, you'll be waiting until next year.
+q: 新型平板電腦在幾樓賣？ | Which floor are the new tablets sold on? | 一樓 | 二樓 | *三樓 | 每一層樓都有
+q: 在現場買手機會送什麼？ | What do you get free if you buy a phone at the fair? | 一個遊戲 | *一個手機套 | 一台平板電腦 | 兩千塊
+q: 為什麼說「再不買，就要等明年了」？ | Why does it say "if you don't buy now, you'll be waiting until next year"? | 東西快賣光了 | 明年才推出新型的 | 八點以後就不便宜了 | *今天是最後一天
+
+== p2 | passage | Dad's bell-bottoms
+T: 上個週末我幫爸爸整理房間，在床底下找到一條喇叭褲。 | Last weekend I helped Dad tidy his room and found a pair of bell-bottoms under the bed.
+T: 我笑著問他：「這麼落伍的褲子，怎麼還不丟掉？」 | Laughing, I asked him, "Trousers this out of date: why haven't you thrown them away?"
+T: 爸爸說，他年輕的時候，喇叭褲是最流行的款式，他就是穿著這條褲子認識媽媽的。 | Dad said that when he was young bell-bottoms were the most fashionable style, and he was wearing this very pair when he met Mom.
+T: 我想像不出來爸爸穿喇叭褲的樣子，在我的印象裡，他對服裝從來不講究。 | I can't picture Dad in bell-bottoms; in my mind he has never cared what he wears.
+T: 沒想到上個禮拜我去逛街，居然看到好幾家店都在賣喇叭褲，店員說這是當季的新款式。 | Then last week I went shopping and, to my surprise, saw several shops selling bell-bottoms; the assistant said they're this season's new style.
+T: 既然流行又回來了，這條褲子就不必丟了，我打算拿去改一改，自己穿。 | Since the fashion has come round again, there's no need to throw this pair out; I plan to have them altered and wear them myself.
+q: 「我」在哪裡找到那條喇叭褲？ | Where did "I" find the bell-bottoms? | *爸爸房間的床底下 | 逛街時去的店 | 媽媽的房間 | 自己的床底下
+q: 爸爸為什麼還留著這條褲子？ | Why has Dad kept these trousers? | 他現在還常常穿 | 店員說今年又流行了 | 是媽媽送他的 | *他是穿著它認識媽媽的
+q: 「我」打算怎麼做？ | What does "I" plan to do? | 把褲子丟掉 | *把褲子改一改，自己穿 | 去店裡買一條新的 | 請爸爸再穿一次
