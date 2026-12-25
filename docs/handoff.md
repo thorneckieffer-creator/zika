@@ -4,15 +4,34 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**What is live:** v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v83, pushed on 26 December: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
-**The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v79's since the push.
+**The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 
 **Pushed together on 26 December 2026, on his word:** v80, Release B of prompt 11: everything else for Lesson 5. The checker passed it on its first pass (fingerprint 1c95df7084ce, 25 December).
 
 **Also in that push:** v81, Release C of prompt 11: Lesson 6. The checker failed its first pass (fingerprint f839fb2cf3cf: the new fitting code cut phrases where that could not help and measured the card in the middle of its flip; 那 showed one reading twice) and passed the second (fingerprint 0453f3eaea87, 25 December).
 
 **And v82, Release D of prompt 11: Lesson 7.** The checker failed its first pass (fingerprint a0bb6485cf0d) and passed the second (b9a7a21421e1, 26 December).
+
+## v83 (prompt 11, Release E): Lesson 8
+
+The checker passed it on its first pass (fingerprint 56679f913d08, 26 December); pushed the same day on his "Push it".
+
+| What | How much |
+|---|---|
+| Usage phrases (`usage/b3-l07-08.txt`, `== 3.8`) | 84 entries, 411 phrases |
+| Sentences (`sentences/B3-L8.txt`) | 316, 120 other ways |
+| Word pages (`wordpages/B3-L8.txt`) | 83 pages, 494 chunks, 82 比一比 |
+| Which pattern? (`pairs.txt`) | `bushijiushi`, `zaojiu`, `que`: 36 sentences |
+| Stories, listening | 2 and 8 (24 questions) |
+
+- **Also in it:** Build 5 fills up with longer sentences (`snChoose`); the frame X分之Y; 58 words joined ([content.md](content.md)).
+- **For a native speaker:** `~/Desktop/zika-sentences-to-check-L8.txt` and `~/Desktop/zika-pairs-to-check-L8.txt`, with the writers' doubts at the end.
+- **Tested:** all content tools; `swtest --from` v82, 22 checks; start-up 38 ms, as v82 (57 KB more script); the copy of his deck: 2,027 cards and three My words unchanged. The full harness against v82 (5,003 steps): the saved state is the same in all 2,016 shared scripted steps, nothing throws (`grammar-8` of `lessons-5-8` expected Lesson 8's sentences before its week; the step was wrong and is corrected). The WebKit sweep at 1180 × 796: 1,068 answers, all fit, five with fewer phrases, the tightest 大開眼界 (2.3 px).
+- **Not tested by anyone:** a Taipei speaker's ear, the sound, real Safari, iPhone, iPad.
+- **Left:** 排一排 accepts one order only, though the subject of a two-clause sentence can often move (上了大學以後，我不再… / 我上了大學以後，不再…); reduplicated verbs keep a full tone unless listed; a ？ inside a phrase counts as an unread character.
+- **Prompt 12 (Kate's voice) is another session's,** in `.claude/worktrees/kate`. It puts prompt 11's own voice clips on hold. Its file was committed with v82 by a `git add -A` here, not by its author: stage files by name while two sessions run.
 
 ## v82 (prompt 11, Release D): Lesson 7
 
@@ -155,7 +174,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 ## Next
 
 0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
-1. **Prompt 11, Releases D and E**, one lesson each (7 before 9 January, 8 before 15 January): the usage phrases, sentences, word pages, pairs (Lesson 7: 亂／隨便 · 就算／雖然 · 就算／不管; Lesson 8: 不是…就是／不是…而是 · 早就／已經 · 卻／但是), stories and listening, each written here from the lesson's vocabulary, never from the book. The briefs the seven writers of Lesson 6 got are in [writers-briefs.md](writers-briefs.md): change the lesson and keep the rules. Then `lessonPractice(7, …)` in `tools/snap/scenarios.mjs`, `python3 tools/native_list.py 7 --version NN --doubts <file>` for the Desktop lists, and the notes. After Lesson 8, the voice clips as a release of their own (in the background, no paid service).
+1. **Prompt 11 is finished with v83**, all but its voice clips, on hold behind prompt 12.
 2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
 3. **Prompt 09's parts 2 to 4**, still on their branches (below). Part 2's date constant must be reset before it ships.
 4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.

@@ -779,3 +779,67 @@ ___去哪裡，阿姨都帶著她的小狗。 | 不管 | Wherever she goes, my a
 ___要等一個小時，我也想嚐嚐那家店的小籠包。 | 就算 | Even if it means waiting an hour, I want to try that shop's soup dumplings. | One plain case, then 也 → 就算.
 ___是先生還是太太賺錢養家，家裡的事都應該兩個人一起做。 | 不管 | Whether it is the husband or the wife who earns the family's living, the housework should be done by both. | A 還是 B, either one, with 都 → 不管.
 這隻狗很怕洗澡，你___拿牠最愛吃的東西給牠，牠也不願意進浴室。 | 就算 | This dog hates baths; even if you hold out its favourite food, it won't go into the bathroom. | One plain case, then 也 → 就算.
+
+# Book 3 Lesson 8 (26 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). In 不是…就是／不是…而是 the Chinese
+# takes both words nearly everywhere and the English decides (either … or against not … but). In 早就／已經 every 已經
+# has something 早就 cannot stand with (剛剛, 今天早上, 才半年, 快…了, a time or a count reached); the 早就 sentences
+# would take 已經 as plain Chinese, and "ages ago", "long since" in the English is what asks for 早就. 卻／但是 is
+# decided by where the blank is: every blank has its subject right before it (卻) or right after it (但是), and no
+# clause is left without a subject, where both would fit.
+== bushijiushi | 不是…就是／不是…而是 | 3.4 → 3.8
+choices: 就是 / 而是
+test: It is one of the two and you can't say which, or it is always one or the other ("either … or") → 就是. The first is thrown out and the second is the fact ("not …, but …") → 而是.
+points: 就是=g38-1 而是=g34-3
+side: 就是 | 他不是在圖書館，就是在宿舍。 | He's either in the library or in the dorm: it could be either one.
+side: 而是 | 他不是在圖書館，而是在宿舍。 | He isn't in the library, he's in the dorm: the library is wrong.
+我弟弟放假的時候不是睡覺，___打電玩，媽媽快被他氣死了。 | 就是 | On his days off my little brother is either asleep or playing video games; he is driving Mum up the wall. | Always one or the other, and a grumble → 就是.
+我想念的不是醫學系，___服裝設計系，可是父母不同意。 | 而是 | What I want to study isn't medicine, it's fashion design, but my parents don't agree. | Medicine is thrown out; fashion design is the fact → 而是.
+這門課期末不是考試，___交報告，老師下個星期才會決定。 | 就是 | At the end of term this course will have either an exam or a paper; the teacher won't decide until next week. | Not decided yet, so both stay possible → 就是.
+他不是不努力，___讀書的方法不對。 | 而是 | It's not that he doesn't work hard; it's that he goes about studying the wrong way. | The first explanation is rejected, the right one put in → 而是.
+我的悠遊卡不是掉在捷運上，___忘在教室裡了，我回去找找看。 | 就是 | I either dropped my EasyCard on the MRT or left it in the classroom; I'll go back and look. | The speaker doesn't know which of the two → 就是.
+室友整夜沒睡，不是在準備期中考，___在打電玩。 | 而是 | My roommate was up all night, not studying for the midterm but playing video games. | Studying is thrown out; gaming is what he did → 而是.
+面試的時間不是星期五上午，___星期五下午，公司還沒通知我。 | 就是 | The interview is either Friday morning or Friday afternoon; the company hasn't let me know yet. | One of the two, not known which → 就是.
+公司拒絕他的原因不是學歷不夠高，___沒有工作經驗。 | 而是 | The reason the company turned him down wasn't that his degree wasn't high enough; it was that he had no work experience. | The wrong reason out, the real one in → 而是.
+房東不是說他太忙，___說下個月再修，冷氣壞了一個月了還沒人來修。 | 就是 | The landlord either says he's too busy or says he'll fix it next month; the air conditioner has been broken for a month and still nobody has come. | He only ever gives these two answers: a grumble → 就是.
+我們要坐的不是藍線，___紅線，你走錯月台了。 | 而是 | The line we want isn't the blue line, it's the red line; you've come to the wrong platform. | The blue line is wrong, the red line is right → 而是.
+他每天中午不是吃便當，___吃牛肉麵，好像都吃不膩。 | 就是 | Every day at noon he eats either a lunchbox or beef noodles, and never seems to get tired of them. | Always one or the other → 就是.
+他能成功，不是因為運氣好，___因為比別人更能吃苦。 | 而是 | He didn't make it because he was lucky; he made it because he could take more hardship than anyone else. | Luck is rejected as the reason; the real reason follows → 而是.
+
+== zaojiu | 早就／已經 | 1.11 → 3.8
+choices: 早就 / 已經
+test: Long before now, and old news to the speaker ("ages ago", "long since"; it keeps its 了) → 早就. A plain "already", or a time that is not long ago (剛剛, 今天早上), or 快…了 → 已經.
+points: 早就=g38-4
+side: 早就 | 這本書我早就看完了。 | I finished this book ages ago: old news, long before you asked.
+side: 已經 | 這本書我已經看完了。 | I've already finished this book: it is done, and that is all it says.
+他們要搬家的事我___知道了，不用你告訴我。 | 早就 | I've known for ages that they're moving; I don't need you to tell me. | Old news to the speaker, who pushes back → 早就…了.
+謝謝，我剛剛___吃過晚飯了，你們去吃吧。 | 已經 | Thanks, but I already had dinner just now; you go ahead. | 剛剛 is a moment ago; 早就 looks far back and cannot stand with it → 已經.
+我___想轉系了，只是一直不敢跟父母說。 | 早就 | I've wanted to switch departments for a long time now; I just haven't dared tell my parents. | 早就想…了: have long wanted to → 早就.
+她才當了半年的學徒，___能自己修機車了。 | 已經 | She has been an apprentice for only half a year, and she can already fix scooters on her own. | Only half a year: sooner than you'd think, not long ago → 已經.
+你現在才去？那家店的麵包___賣完了。 | 早就 | You're only going now? That shop's bread sold out ages ago. | Much earlier than the listener thinks → 早就…了.
+這個學期我___修了十六個學分，不能再多修了。 | 已經 | I'm already taking sixteen credits this term; I can't add any more. | A plain count of where things stand → 已經.
+冷氣壞了，你___應該告訴房東了，為什麼等到現在才說？ | 早就 | The air conditioner's broken? You should have told the landlord long ago; why wait until now to say so? | 早就應該…了: should have, long before now → 早就.
+現在___十二點了，你室友怎麼還在大喊大叫？ | 已經 | It's already midnight; why is your roommate still yelling? | 已經 + the time it has got to; 早就 needs a verb (早就過了十二點) → 已經.
+現在都快一點了，末班捷運___開走了，我們坐計程車吧。 | 早就 | It's nearly one o'clock; the last MRT train left long ago. Let's take a taxi. | It went long before now → 早就…了.
+不用擔心，報告我今天早上___交了。 | 已經 | Don't worry, I already handed the paper in this morning. | This morning is not long ago; it only reports that it is done → 已經.
+我小時候學過日文，可是___忘光了。 | 早就 | I learned Japanese as a child, but I've long since forgotten every bit of it. | Gone long ago → 早就…了.
+我哥哥___快畢業了，還不知道以後要做什麼。 | 已經 | My brother is already about to graduate, and he still doesn't know what he wants to do afterwards. | 已經快…了: already nearly; 早就 cannot go with 快 → 已經.
+
+== que | 卻／但是 | 1.8 → 3.8
+choices: 卻 / 但是
+test: Look at where the blank is. In front of the subject, at the head of the clause → 但是. After the subject, right before the verb → 卻: it is an adverb and never goes before the subject.
+points: 卻=g38-6
+side: 卻 | 大家都到了，他卻還沒來。 | Everyone is here, yet he hasn't come: 卻 stands after 他.
+side: 但是 | 大家都到了，但是他還沒來。 | Everyone is here, but he hasn't come: 但是 stands before 他.
+明天就要期中考了，我室友___還在打電玩。 | 卻 | The midterm is tomorrow, yet my roommate is still playing video games. | After the subject 我室友, before the verb → 卻.
+這門課的功課很多，___我學到了很多東西。 | 但是 | This course has a lot of homework, but I've learned a great deal. | In front of the subject 我 → 但是. ✗ 卻我.
+父母希望她念醫學系，她___選了服裝設計系。 | 卻 | Her parents hoped she would study medicine, yet she chose fashion design. | After the subject 她 → 卻.
+我想多修一門課，___學校規定一個學期最多只能修二十五個學分。 | 但是 | I'd like to take one more course, but the school's rule is twenty-five credits a term at most. | In front of the subject 學校 → 但是.
+表哥國中畢業就去當學徒，他現在的薪水___比我這個碩士還高。 | 卻 | My cousin became an apprentice straight out of junior high, yet he now earns more than I do with my master's degree. | After the subject 他現在的薪水 → 卻.
+父母希望他當公務員，___他卻想開麵包店。 | 但是 | His parents hope he will become a civil servant, but he wants to open a bakery instead. | In front of the subject 他 → 但是; 卻 is already in its own place after 他.
+這間套房離捷運站很遠，房租___比別的地方貴。 | 卻 | This studio is a long way from the MRT, yet the rent is higher than anywhere else. | After the subject 房租 → 卻.
+坐捷運比較快，___公車站就在我家門口。 | 但是 | The MRT is faster, but the bus stop is right outside my door. | In front of the subject 公車站 → 但是.
+大家都說那家牛肉麵很好吃，我___覺得太鹹了。 | 卻 | Everyone says that place's beef noodles are great, yet I find them too salty. | After the subject 我 → 卻. ✗ 我但是.
+他沒有大學學歷，___老闆還是決定錄取他。 | 但是 | He has no university degree, but the boss decided to hire him all the same. | In front of the subject 老闆 → 但是.
+我以為面試一定不會通過，可是公司___錄取了我。 | 卻 | I was sure I wouldn't get through the interview, but the company took me on all the same. | After the subject 公司 → 卻; it can share a sentence with 可是.
+房東答應要修冷氣，___他到現在都還沒來。 | 但是 | The landlord promised to fix the air conditioner, but he still hasn't come. | In front of the subject 他 → 但是.

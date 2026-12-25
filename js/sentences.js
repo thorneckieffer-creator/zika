@@ -72,8 +72,10 @@ function snFits(s,mode){
 function snChoose(mode,scope,n){
   const X=snIdx(); if(!X)return [];
   const live=shLesson(), tiers=[[],[],[],[]];
+  const long=[];   /* a pattern of two clauses (就算…也, 這樣一來) has few sentences of twelve tiles or less: its round is filled with its shortest longer ones */
   for(const s of mode==='fix'?X.fix:X.list){
-    if(!snOk(s)||!snFits(s,mode))continue;
+    if(!snOk(s))continue;
+    if(!snFits(s,mode)){if(mode==='build'&&scope==='g:'+s.g&&snTiles(s).length>12)long.push(s);continue;}
     const core=s.key.startsWith('c:'); let t=-1;
     if(scope==='core'){if(core)t=0;}
     else if(String(scope).startsWith('g:')){if(s.g===scope.slice(2)||s.key===scope)t=0;}
@@ -90,7 +92,8 @@ function snChoose(mode,scope,n){
   const ts=tiers.map(order), out=[], keys=new Set();
   for(const tier of ts)for(const s of tier){if(out.length>=n)break;if(keys.has(s.key))continue;keys.add(s.key);out.push(s);}
   for(const tier of ts)for(const s of tier){if(out.length>=n)break;if(!out.includes(s))out.push(s);}
-  return out;
+  long.sort((a,b)=>snTiles(a).length-snTiles(b).length);
+  return out.concat(long.slice(0,n-out.length));
 }
 /* the lessons with sentences, up to the current one */
 function snLessons(){const X=snIdx();if(!X)return [];const live=shLesson();return [...new Set(X.list.filter(s=>!s.key.startsWith('c:')&&s.L<=live).map(s=>s.L))].sort((a,b)=>a-b);}

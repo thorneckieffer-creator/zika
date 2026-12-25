@@ -84,7 +84,12 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
     { name: 'pattern-cards', js: `go('gram'); gramGo(P5.l); gramOpen = { 0: true, 4: true }; renderGram(); await P5.wait(200);
         const t = document.getElementById('vGram').innerText; P5.ok(/The trap/.test(t) && /Three models/.test(t), 'a pattern card of Lesson ${n} has no trap or no models');
         P5.fits('Grammar on Lesson ${n}'); snGram(GRAMMAR[P5.l][0].id); await P5.wait();
-        P5.ok(SN.R && SN.R.qs.length === 5, 'no round of five from the pattern card'); P5.fits('Build 5 from a pattern card'); snExit(); return t.split('The trap')[1].slice(0, 80);` },
+        P5.ok(SN.R && SN.R.qs.length === 5, 'no round of five from the pattern card'); P5.fits('Build 5 from a pattern card');
+        /* v83: every pattern met so far that has five sentences fills its round, and the longest one's tiles fit the window */
+        for (const gid of Object.keys(SENTENCES.g)) { const own = snIdx().list.filter(s => s.g === gid && snOk(s) && snTiles(s).length >= 3); if (own.length < 5) continue;
+          const qs = snChoose('build', 'g:' + gid, 5); P5.ok(qs.length === 5 && new Set(qs).size === 5 && qs.every(s => s.g === gid), 'Build 5 of ' + gid + ' has ' + qs.length + ' sentences'); }
+        snRun('build', 'g:' + GRAMMAR[P5.l][2].id, 5, 'the third pattern', 'gram'); await P5.wait(); SN.R.k = SN.R.qs.map(q => q.tiles.length).reduce((b, x, i, a) => x > a[b] ? i : b, 0); renderDrill(); await P5.wait(); P5.fits('the longest sentence to build');
+        P5.longest = SN.R.qs[SN.R.k].tiles.length; snExit(); return t.split('The trap')[1].slice(0, 80);` },
     { name: 'word-page', js: `go('lib'); dcOpen('${w1}'); await P5.wait(250); let t = document.getElementById('dcSheet').innerText;
         P5.ok(/搭配/.test(t) && /比一比/.test(t), 'the entry of ${w1} has no word page: ' + t.replace(/\\s+/g, ' ').slice(0, 120));
         P5.fits('the entry of ${w1}'); dcClose(); dcOpen('${w2}'); await P5.wait(250); t = document.getElementById('dcSheet').innerText;
@@ -698,6 +703,7 @@ export const scenarios = [
   lessonPractice(5, '2026-12-26T09:30:00+08:00', 8, 'buru diaozou jiran xiangchu zaibu', '流行', '撞衫'),
   lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
   lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
+  lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi que zaojiu', '學徒', '夢想'),
   { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
     { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], low = innerHeight < 780;
         window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),
@@ -779,7 +785,7 @@ export const scenarios = [
       { name: 'dictionary-' + n, js: `shClose(); go('lib'); dcOpen('${word}'); await L58.wait(200); const t = document.getElementById('dcSheet').textContent; L58.ok(t.includes('B3 L${n}'), 'the entry of ${word} does not name Book 3 Lesson ${n}'); return L58.fits('the entry')` },
       { name: 'grammar-' + n, js: `dcClose(); await snLoad(); go('gram'); gramGo(${l}); gramOpen = { 0: true }; renderGram(); await L58.wait(200); const cards = document.querySelectorAll('#vGram .gr-row, #vGram .gcard, #vGram .card').length;
           const txt = document.getElementById('vGram').textContent; /* a point with sentences of the app's own (Lesson 5 since v80) shows three of them as models and keeps its card's examples behind "N more" */
-          const models = typeof SENTENCES !== 'undefined' && (SENTENCES.g[GRAMMAR[${l}][0].id] || []).length > 0;
+          /* only sentences he has met: Lesson 8's wait for its week */ const models = (SENTENCES.g[GRAMMAR[${l}][0].id] || []).some(i => snOk(snIdx().list[i]));
           L58.ok((models ? txt.includes('Three models') && /[0-9] more/.test(txt) : txt.includes(GRAMMAR[${l}][0].s[0].zh)) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [L58.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
       { name: 'rehearsal-' + n, js: `go('lib'); rhLesson(${l}, 0); await L58.wait(); const want = tmM().lessons.find(x => x.l === ${l}).sets.flatMap(s => s.ids);
           L58.ok(view === 'drill' && RH.ids.length === want.length && RH.ids.every(id => want.includes(id) && /[\\u3400-\\u9fff]/.test(byId[id].t.split('（')[0])), 'the rehearsal is not the lesson\\'s written words: ' + RH.ids.length + ' of ' + want.length); return [L58.fits('the rehearsal'), RH.title, RH.ids.length]` },

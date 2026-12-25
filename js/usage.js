@@ -2,7 +2,8 @@
    drilled lesson by lesson. */
 
 function usOf(wid){return USAGE[wid]||[];}
-function usHeads(w){const m=w.t.match(/（([^）]+)）/);return [w.t.split('（')[0].replace(/\s*\+\s*[a-z]+|[a-z]+\s*\+\s*/g,'').trim()].concat(m?[m[1]]:[]);}
+/* X分之Y: the letters stand for the numbers put in, so its phrases are marked at 分之 */
+function usHeads(w){if(/^[A-Z][㐀-鿿]+[A-Z]$/.test(w.t))return [w.t.slice(1,-1)];const m=w.t.match(/（([^）]+)）/);return [w.t.split('（')[0].replace(/\s*\+\s*[a-z]+|[a-z]+\s*\+\s*/g,'').trim()].concat(m?[m[1]]:[]);}
 /* the phrase with its headword marked, or (cloze) replaced by a blank of the same length; null if the word is split up inside it */
 function usMark(zh,w,cloze){
   const h=usHeads(w).find(x=>zh.includes(x));

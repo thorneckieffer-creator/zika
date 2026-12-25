@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applib  # noqa: E402
-from check_usage import Reader, head_of, word_groups, said_tones, plain, tone, NUM  # noqa: E402
+from check_usage import Reader, head_of, frame_of, word_groups, said_tones, plain, tone, NUM  # noqa: E402
 from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 
 ROOT = applib.ROOT
@@ -202,7 +202,7 @@ def main():
         tgt = s['tg']
         if not key.startswith('g:') and tgt not in zh:
             sep = tw is not None and 'sep' in (tw.get('pos') or '')
-            if not (sep and re.search('.*?'.join(map(re.escape, tgt)), zh)):
+            if not (sep and re.search('.*?'.join(map(re.escape, tgt)), zh)) and (frame_of(tgt) or '\0') not in zh:
                 bad(s, f'its target {tgt} is not in it')
         if s['g']:
             if s['g'] not in gram_l:
@@ -326,7 +326,7 @@ def main():
             if field == '搭配':
                 chunks = [c.strip() for c in re.split(r'[·・]', rest) if c.strip()]
                 for c in chunks:
-                    if not (head[0] in c or re.search('.*?'.join(map(re.escape, head[0])), c)):
+                    if not (head[0] in c or (frame_of(head[0]) or '\0') in c or re.search('.*?'.join(map(re.escape, head[0])), c)):
                         problems.append(f'{at}: 搭配 {c} does not hold {head[0]}')
                     un = sorted({x for x in HAN.findall(c) if x not in allchars})
                     if un:

@@ -68,6 +68,18 @@ EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一�
          '晚餐': 'wǎncān', '節目': 'jiémù', '博物館': 'bówùguǎn', '教育': 'jiàoyù', '各地': 'gèdì', '太陽': 'tàiyáng',
          '心情': 'xīnqíng', '室內': 'shìnèi', '照顧': 'zhàogù', '相信': 'xiāngxìn', '愛情': 'àiqíng', '台語': 'Táiyǔ',
          '雨水': 'yǔshuǐ', '日出': 'rìchū', '祖父': 'zǔfù',
+         # written as separate syllables until v83: found by the writers of Book 3 Lessons 7 and 8
+         '流浪': 'liúlàng', '動物': 'dòngwù', '代替': 'dàitì', '購買': 'gòumǎi', '作文': 'zuòwén', '句子': 'jùzi',
+         '觀念': 'guānniàn', '整理': 'zhěnglǐ', '回答': 'huídá', '減肥': 'jiǎnféi', '跑步': 'pǎobù', '年度': 'niándù',
+         '黑色': 'hēisè', '上學': 'shàngxué', '決心': 'juéxīn', '主意': 'zhǔyì', '主要': 'zhǔyào', '主修': 'zhǔxiū',
+         '會議': 'huìyì', '學位': 'xuéwèi', '作品': 'zuòpǐn', '筆記': 'bǐjì', '到底': 'dàodǐ', '俗話': 'súhuà',
+         '上升': 'shàngshēng', '滿足': 'mǎnzú', '褲子': 'kùzi', '設計': 'shèjì', '設計師': 'shèjìshī', '英國': 'Yīngguó',
+         '實在': 'shízài', '在乎': 'zàihū', '總算': 'zǒngsuàn', '電費': 'diànfèi', '路燈': 'lùdēng', '門鈴': 'ménlíng',
+         '大聲': 'dàshēng', '小聲': 'xiǎoshēng', '轉系': 'zhuǎnxì', '請假': 'qǐngjià', '賺錢': 'zhuànqián',
+         '年輕人': 'niánqīngrén', '牛肉麵': 'niúròumiàn', '牛肉麵店': 'niúròumiàndiàn', '第一名': 'dìyīmíng',
+         '好不容易': 'hǎobùróngyì', '全國': 'quánguó', '全班': 'quánbān', '手藝': 'shǒuyì', '廚師': 'chúshī', '員工': 'yuángōng',
+         '行業': 'hángyè', '藝術家': 'yìshùjiā', '底子': 'dǐzi', '道理': 'dàolǐ', '拿到': 'nádào', '學到': 'xuédào',
+         '停車': 'tíngchē',
          # longer runs that would otherwise be cut in the wrong place (有機 + 會, 請客 + 人, 不好 + 吃)
          '有機會': 'yǒu jīhuì', '不得了': 'bùdéliǎo', '請客人': 'qǐng kèrén', '不好吃': 'bù hǎochī', '自我介紹': 'zìwǒ jièshào'}
 # Readings that replace the word list's own: a greeting it lists with a capital, which is wrong in mid-sentence.
@@ -141,6 +153,12 @@ def split_syllables(run, n):
 def head_of(w):
     """The word itself: no bracketed variant, no “+ noun” pattern text."""
     return re.sub(r'\s*\+\s*[a-z]+|[a-z]+\s*\+\s*', '', w['t'].split('（')[0]).strip()
+
+
+def frame_of(t):
+    """The characters of a frame, whose letters stand for what is put in: X分之Y → 分之. None for any other word."""
+    h = t.split('（')[0]
+    return re.sub(r'[A-Za-z]', '', h) if re.search(r'[A-Z]', h) and HAN.search(h) else None
 
 
 def word_groups(w):
@@ -219,6 +237,9 @@ class Reader:
             if not g and '（' in w['t']:          # 忘（了） wàngle: the reading covers the bracketed part too
                 t = re.sub(r'[（）]', '', w['t'])
                 g = word_groups({'t': t, 'p': w['p']})
+            if not g and frame_of(w['t']):          # X分之Y  X fēn zhī Y: read as 分之 fēn zhī
+                t = frame_of(w['t'])
+                g = word_groups({'t': t, 'p': ' '.join(x for x in w['p'].split() if not re.fullmatch('[A-Z]', x))})
             if not g:
                 self.unsplit.append(w)
                 continue
@@ -311,7 +332,7 @@ class Reader:
             nxt_ch = clean[t[2] + 1] if t[2] + 1 < len(clean) else ''
             nxt = first_syl(k + 1)
             if t[3] == '一':
-                if (prev and (prev in '第初十期' or prev in NUM)) or nxt is None or (nxt_ch in NUM and nxt_ch != '兩') or nxt_ch in '月號樓':
+                if (prev and (prev in '第初十期之' or prev in NUM)) or nxt is None or (nxt_ch in NUM and nxt_ch != '兩') or nxt_ch in '月號樓':
                     t[1] = 'yī'
                 elif tone(nxt) == 4 or nxt_ch == '個':
                     t[1] = 'yí'
@@ -417,7 +438,7 @@ def main():
             continue
         w = cands[k]
         known = {c for x in WORDS if x['l'] <= ln for c in HAN.findall(x['t'])} | set(NUM)
-        hw = [head_of(w)] + [h for h in re.split(r'[（）]', w['t'])[1:] if h]
+        hw = [frame_of(w['t']) or head_of(w)] + [h for h in re.split(r'[（）]', w['t'])[1:] if h]
         rows = []
         for zh, en in items:
             clean, py = reader.read(zh)

@@ -2,6 +2,13 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v83, Lesson 8
+
+- **Build 5 takes a pattern's longer sentences when the short ones run out.** The limit of 12 tiles left two-clause patterns with one sentence or none. Writing short sentences for them would teach a pattern in a shape it rarely has; the shortest longer ones are harder but real. The mixed rounds keep the limit.
+- **X分之Y is a frame to the content tools,** not a word with letters in it, so 三分之一 counts as using it.
+- **The baker of the lesson's reading is kept out.** The tradespeople in the sentences, the story and the listening are a car mechanic, a cook, a noodle-shop owner and a scooter mechanic.
+- **Everyday words the lists lack are joined in one go** (58), instead of one lesson at a time: the spacing changes in lines already live, the readings do not.
+
 ## 2026-12-25 — v82, Lesson 7
 
 - **Written while the checker had v81, in a scratch copy of the tools.** The first three writers (usage, the two halves of the sentences) and the listening writer checked one file outside the repository with `--file`; the other three (word pages, pairs, stories) worked in a copy of `tools/` and `data/` in the scratch folder, where the checkers run as they do here. Nothing the checker was testing moved, and Lesson 7 was whole by the time v81 passed. The files came into the repository after v81's commit; pairs and stories only by lines added.
