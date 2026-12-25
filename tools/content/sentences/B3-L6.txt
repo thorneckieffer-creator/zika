@@ -1,0 +1,409 @@
+# lesson: B3 L6
+# Book 3 Lesson 6: a cousin who farms, vegetables grown without pesticide, weather and harvest, a farmers' market,
+# where food comes from, a farming village that weekend visitors found; with class, rented rooms, food and the MRT mixed in.
+# Original sentences, written for 字卡.
+
+# 表哥
+我表哥住在鄉下。 | Wǒ biǎogē zhù zài xiāngxià. | My cousin lives in the countryside. | 表哥
+我表哥大學一畢業就回鄉下了。 | Wǒ biǎogē dàxué yí bìyè jiù huí xiāngxià le. | My cousin went back to the countryside as soon as he finished university. | 表哥 |  | 我表哥念完大學就搬回鄉下去了。
+我表哥本來在台北上班，後來回鄉下種(zhòng)菜去了。 | Wǒ biǎogē běnlái zài Táiběi shàngbān, hòulái huí xiāngxià zhòng cài qù le. | My cousin used to work in Taipei; later he went back to the countryside to grow vegetables. | 表哥
+
+# 隨便
+你們隨便坐，別客氣。 | Nǐmen suíbiàn zuò, bié kèqì. | Sit wherever you like; make yourselves at home. | 隨便
+田裡的東西不可以隨便摘。 | Tián lǐ de dōngxi bù kěyǐ suíbiàn zhāi. | You can't just pick things in the field as you please. | 隨便 |  | 田裡的東西要先問過才能摘。
+農藥不能隨便用，用多了對身體和土地都不好。 | Nóngyào bù néng suíbiàn yòng, yòng duō le duì shēntǐ hàn tǔdì dōu bù hǎo. | Pesticide can't be used any old way; too much is bad for both your body and the land. | 隨便
+
+# 種
+你自己種(zhòng)過菜嗎？ | Nǐ zìjǐ zhòng guò cài ma? | Have you ever grown vegetables yourself? | 種
+我表哥在鄉下種(zhòng)了很多蔬菜。 | Wǒ biǎogē zài xiāngxià zhòng le hěn duō shūcài. | My cousin grows a lot of vegetables in the countryside. | 種
+自己種(zhòng)的菜雖然不漂亮，可是吃起來特別放心。 | Zìjǐ zhòng de cài suīrán bú piàoliàng, kěshì chī qǐlái tèbié fàngxīn. | Vegetables you grow yourself may not look pretty, but you can eat them without worrying. | 種 |  | 自己種(zhòng)的菜不好看是不好看，但是吃得很放心。
+
+# 蔬菜
+多吃蔬菜對身體好。 | Duō chī shūcài duì shēntǐ hǎo. | Eating more vegetables is good for you. | 蔬菜 |  | 蔬菜吃得多，身體才會健康。
+颱風一來，蔬菜就貴得不得了。 | Táifēng yì lái, shūcài jiù guì de bùdéliǎo. | As soon as a typhoon comes, vegetables get terribly expensive. | 蔬菜 |  | 只要有颱風，菜就貴得嚇人。
+我室友幾乎不吃蔬菜和水果，難怪他常常感冒。 | Wǒ shìyǒu jīhū bù chī shūcài hàn shuǐguǒ, nánguài tā chángcháng gǎnmào. | My roommate eats hardly any vegetables or fruit; no wonder he's always catching colds. | 蔬菜 | g33-5
+
+# 農夫
+我表哥是農夫。 | Wǒ biǎogē shì nóngfū. | My cousin is a farmer. | 農夫
+現在願意當農夫的年輕人不多。 | Xiànzài yuànyì dāng nóngfū de niánqīng rén bù duō. | Not many young people are willing to be farmers these days. | 農夫 |  | 現在的年輕人很少想當農夫。
+當農夫是很辛苦，可是每天都能吃到最新鮮的菜。 | Dāng nóngfū shì hěn xīnkǔ, kěshì měitiān dōu néng chī dào zuì xīnxiān de cài. | Being a farmer is hard work, true, but you get to eat the freshest vegetables every day. | 農夫 | g33-4
+
+# 減少
+今年的客人減少了很多。 | Jīnnián de kèrén jiǎnshǎo le hěn duō. | There are a lot fewer customers this year. | 減少
+為了減少垃圾，我都自己帶杯子。 | Wèile jiǎnshǎo lèsè, wǒ dōu zìjǐ dài bēizi. | To cut down on rubbish, I always bring my own cup. | 減少 |  | 我都自己帶杯子，這樣垃圾會少一點。
+我表哥想減少農藥的用量，只好多花時間照顧田裡的菜。 | Wǒ biǎogē xiǎng jiǎnshǎo nóngyào de yòng liàng, zhǐhǎo duō huā shíjiān zhàogù tián lǐ de cài. | My cousin wants to use less pesticide, so he has no choice but to spend more time tending the vegetables in the field. | 減少 | g32-7
+
+# 農藥
+這些菜沒用農藥。 | Zhèxiē cài méi yòng nóngyào. | No pesticide was used on these vegetables. | 農藥
+我表哥種(zhòng)菜從來不用農藥。 | Wǒ biǎogē zhòng cài cónglái búyòng nóngyào. | My cousin never uses pesticide when he grows vegetables. | 農藥 | g34-4 | 我表哥種(zhòng)的菜一點農藥都沒用。
+不管水果有沒有用農藥，吃以前都要洗乾淨。 | Bùguǎn shuǐguǒ yǒu méiyǒu yòng nóngyào, chī yǐqián dōu yào xǐ gānjìng. | Whether or not the fruit was grown with pesticide, wash it well before you eat it. | 農藥 | g31-7
+
+# 天然
+這個顏色是天然的。 | Zhège yánsè shì tiānrán de. | This colour is natural. | 天然
+我表哥只用天然的肥料種(zhòng)菜。 | Wǒ biǎogē zhǐ yòng tiānrán de féi liào zhòng cài. | My cousin only uses natural fertilizer to grow his vegetables. | 天然
+這家店的麵包都用天然的材料，難怪價錢比較高。 | Zhè jiā diàn de miànbāo dōu yòng tiānrán de cáiliào, nánguài jiàqián bǐjiào gāo. | This shop's bread is all made with natural ingredients; no wonder it costs more. | 天然 | g33-5 | 這家麵包店不加人工的東西，所以賣得比較貴。
+
+# 堆肥
+這些落葉可以做堆肥。 | Zhèxiē luò yè kěyǐ zuò duīféi. | These fallen leaves can be made into compost. | 堆肥
+我表哥把廚餘和落葉做成堆肥。 | Wǒ biǎogē bǎ chú yú hàn luò yè zuò chéng duīféi. | My cousin turns kitchen scraps and fallen leaves into compost. | 堆肥 | g32-4 | 我表哥用廚餘和落葉來做堆肥。
+剛做好的堆肥味道不太好，可是種(zhòng)出來的菜特別甜。 | Gāng zuò hǎo de duīféi wèidào bútài hǎo, kěshì zhòng chūlái de cài tèbié tián. | Fresh compost doesn't smell great, but the vegetables it grows are especially sweet. | 堆肥 | g35-2
+
+# 辛苦
+你今天辛苦了。 | Nǐ jīntiān xīnkǔ le. | You've worked hard today; thank you. | 辛苦
+種(zhòng)田比我想像的辛苦多了。 | Zhòng tián bǐ wǒ xiǎngxiàng de xīnkǔ duō le. | Farming is a lot harder than I imagined. | 辛苦 |  | 我沒想到種(zhòng)田這麼累。
+夏天在大太陽底下工作非常辛苦，所以他們四點就起床。 | Xiàtiān zài dà tàiyáng dǐxia gōngzuò fēicháng xīnkǔ, suǒyǐ tāmen sì diǎn jiù qǐchuáng. | Working under the blazing summer sun is really tough, so they get up at four. | 辛苦
+
+# 地位
+他在公司的地位很高。 | Tā zài gōngsī de dìwèi hěn gāo. | He holds a high position in the company. | 地位
+在我們家，我媽的地位最高。 | Zài wǒmen jiā, wǒ mā de dìwèi zuì gāo. | In our family, my mom ranks highest. | 地位 |  | 我們家的事都是我媽說了算。
+對我表哥來說，農夫的社會地位高不高並不重要。 | Duì wǒ biǎogē lái shuō, nóngfū de shèhuì dìwèi gāo bù gāo bìng bú zhòngyào. | To my cousin, whether farmers rank high or low in society really doesn't matter. | 地位 | g34-7 | 我表哥並不在乎農夫的社會地位高不高。
+
+# 收入
+他的收入不太穩定。 | Tā de shōurù bútài wěndìng. | His income isn't very steady. | 收入 |  | 他每個月賺的錢都不一樣。
+農夫的收入很容易受到天氣的影響。 | Nóngfū de shōurù hěn róngyì shòu dào tiānqì de yǐngxiǎng. | A farmer's income is easily affected by the weather. | 收入 | g33-1
+這份工作的收入是不錯，可是每天都得(děi)加班到十點。 | Zhè fèn gōngzuò de shōurù shì búcuò, kěshì měitiān dōu děi jiābān dào shí diǎn. | This job does pay well, but you have to work overtime until ten every day. | 收入 | g33-4
+
+# 利潤
+賣菜的利潤不高。 | Mài cài de lìrùn bù gāo. | There isn't much profit in selling vegetables. | 利潤 |  | 賣菜賺不了多少錢。
+老闆說賣便當的利潤其實很低。 | Lǎobǎn shuō mài biàndāng de lìrùn qíshí hěn dī. | The boss says the profit on lunch boxes is actually very low. | 利潤
+自己在網路上賣的話，利潤比賣給超市高一點。 | Zìjǐ zài wǎnglù shàng mài de huà, lìrùn bǐ mài gěi chāoshì gāo yìdiǎn. | If you sell online yourself, the profit is a bit higher than selling to a supermarket. | 利潤 | g31-1 | 要是自己上網賣，賺的會比賣給超市多一些。
+
+# 屋子
+屋子裡沒有人。 | Wūzi lǐ méiyǒu rén. | There's nobody in the house. | 屋子
+這間屋子是我外公自己蓋的。 | Zhè jiān wūzi shì wǒ wàigōng zìjǐ gài de. | My grandfather built this house himself. | 屋子
+鄉下的老屋子冬天很冷，我們只好穿著外套睡覺。 | Xiāngxià de lǎo wūzi dōngtiān hěn lěng, wǒmen zhǐhǎo chuān zhe wàitào shuìjiào. | The old house in the countryside is cold in winter, so we had to sleep in our jackets. | 屋子 | g32-7
+
+# 番茄
+這個番茄好甜喔！ | Zhège fānqié hǎo tián ō! | This tomato is so sweet! | 番茄
+你覺得番茄算是蔬菜還是水果？ | Nǐ juéde fānqié suàn shì shūcài háishì shuǐguǒ? | Would you say a tomato counts as a vegetable or a fruit? | 番茄 | g33-3
+我好不容易才種(zhòng)出幾個番茄，沒想到都被蟲吃掉了。 | Wǒ hǎo bù róngyì cái zhòng chū jǐ ge fānqié, méi xiǎngdào dōu bèi chóng chī diào le. | I finally managed to grow a few tomatoes, and then the bugs ate every one of them. | 番茄 | g31-5
+
+# 品種
+這是什麼品種的貓？ | Zhè shì shénme pǐnzhǒng de māo? | What breed of cat is this? | 品種
+這個品種的番茄又小又甜。 | Zhège pǐnzhǒng de fānqié yòu xiǎo yòu tián. | This variety of tomato is small and sweet. | 品種 |  | 這種番茄不大，可是很甜。
+台灣的芒果有很多品種，每一種的味道都不太一樣。 | Táiwān de mángguǒ yǒu hěn duō pǐnzhǒng, měi yì zhǒng de wèidào dōu bútài yíyàng. | Taiwan has many varieties of mango, and each tastes a little different. | 品種
+
+# 氣候
+這裡的氣候很潮濕。 | Zhèlǐ de qìhòu hěn cháoshī. | The climate here is very humid. | 氣候
+台灣南部的氣候很適合種(zhòng)水果。 | Táiwān nánbù de qìhòu hěn shìhé zhòng shuǐguǒ. | The climate in southern Taiwan is well suited to growing fruit. | 氣候
+我還不太習慣台北的氣候，尤其是又濕又冷的冬天。 | Wǒ hái bútài xíguàn Táiběi de qìhòu, yóuqí shì yòu shī yòu lěng de dōngtiān. | I'm still not quite used to Taipei's climate, especially the damp, cold winters. | 氣候 | g32-6 | 台北的冬天又濕又冷，我到現在還不太習慣。
+
+# 長
+這些菜長(zhǎng)得真快。 | Zhèxiē cài zhǎng de zhēn kuài. | These vegetables are growing really fast. | 長
+下過雨以後，菜長(zhǎng)得特別快。 | Xià guò yǔ yǐhòu, cài zhǎng de tèbié kuài. | After it rains, the vegetables grow especially fast. | 長
+今年夏天幾乎沒下雨，田裡的菜都長(zhǎng)不大。 | Jīnnián xiàtiān jīhū méi xiàyǔ, tián lǐ de cài dōu zhǎng bú dà. | It hardly rained at all this summer, so the vegetables in the field won't grow big. | 長 | g33-7 | 今年夏天雨下得太少，所以田裡的菜都很小。
+
+# 熟
+這些番茄還沒熟。 | Zhèxiē fānqié hái méi shóu. | These tomatoes aren't ripe yet. | 熟 |  | 這些番茄還是綠的。
+芒果熟了以後又香又甜。 | Mángguǒ shóu le yǐhòu yòu xiāng yòu tián. | Once mangoes are ripe they are fragrant and sweet. | 熟
+番茄要等熟了再摘，太早摘下來的話味道比較酸。 | Fānqié yào děng shóu le zài zhāi, tài zǎo zhāi xiàlái de huà wèidào bǐjiào suān. | Wait until tomatoes are ripe before picking them; picked too early, they taste rather sour. | 熟 | g31-1
+
+# 片
+這片田是誰的？ | Zhè piàn tián shì shéi de? | Whose field is this? | 片
+我外公留下了一片田給表哥。 | Wǒ wàigōng liúxià le yí piàn tián gěi biǎogē. | My grandfather left my cousin a stretch of farmland. | 片 |  | 這片田是我外公留給表哥的。
+這一片田以前種(zhòng)的是水果，現在都改種(zhòng)蔬菜了。 | Zhè yí piàn tián yǐqián zhòng de shì shuǐguǒ, xiànzài dōu gǎi zhòng shūcài le. | This stretch of land used to be planted with fruit; now it has all been switched to vegetables. | 片
+
+# 田
+表哥一早就下田了。 | Biǎogē yì zǎo jiù xià tián le. | My cousin went out to the field first thing in the morning. | 田
+他們家的田就在那條河的旁邊。 | Tāmen jiā de tián jiù zài nà tiáo hé de pángbiān. | Their family's field is right beside that river. | 田
+我週末到表哥的田裡幫忙，才半天就累得不想動了。 | Wǒ zhōumò dào biǎogē de tián lǐ bāngmáng, cái bàn tiān jiù lèi de bù xiǎng dòng le. | I went to help in my cousin's field at the weekend, and after just half a day I was too tired to move. | 田 |  | 週末我去幫表哥種(zhòng)田，做了半天就累死了。
+
+# 照顧
+謝謝你照顧我的貓。 | Xièxie nǐ zhàogù wǒ de māo. | Thank you for looking after my cat. | 照顧
+我出國的時候，室友幫我照顧植物。 | Wǒ chūguó de shíhòu, shìyǒu bāng wǒ zhàogù zhíwù. | When I go abroad, my roommate looks after my plants for me. | 照顧 |  | 我不在台灣的時候，我的植物都是室友在照顧。
+既然不想用農藥，就得(děi)花更多時間照顧這些番茄。 | Jìrán bù xiǎng yòng nóngyào, jiù děi huā gèng duō shíjiān zhàogù zhèxiē fānqié. | Since he doesn't want to use pesticide, he has to spend more time looking after these tomatoes. | 照顧 | g35-7
+
+# 敢
+你敢一個人去嗎？ | Nǐ gǎn yí ge rén qù ma? | Do you dare go on your own? | 敢 |  | 你一個人去不怕嗎？
+我不敢跟老闆說我想換工作。 | Wǒ bù gǎn gēn lǎobǎn shuō wǒ xiǎng huàn gōngzuò. | I don't dare tell my boss I want to change jobs. | 敢
+我妹妹很怕蟲，從來不敢跟我們一起下田。 | Wǒ mèimei hěn pà chóng, cónglái bù gǎn gēn wǒmen yìqǐ xià tián. | My little sister is scared of bugs and has never dared come out to the field with us. | 敢 | g34-4
+
+# 條件
+他的條件很不錯。 | Tā de tiáojiàn hěn búcuò. | He has a lot going for him. | 條件
+房東開的條件我們不能接受。 | Fángdōng kāi de tiáojiàn wǒmen bù néng jiēshòu. | We can't accept the terms the landlord set. | 條件 |  | 房東的要(yāo)求我們沒辦法答應。
+她男朋友的條件很好，不但個性好，還有一份穩定的工作。 | Tā nánpéngyǒu de tiáojiàn hěn hǎo, búdàn gèxìng hǎo, háiyǒu yí fèn wěndìng de gōngzuò. | Her boyfriend is a good catch: not only is he good-natured, he has a steady job too. | 條件 | g34-1
+
+# 黑
+天快黑了，回家吧。 | Tiān kuài hēi le, huí jiā ba. | It's getting dark; let's go home. | 黑
+我在海邊玩了一天，曬黑了不少。 | Wǒ zài hǎibiān wán le yì tiān, shài hēi le bù shǎo. | I spent a day at the beach and got quite a tan. | 黑 |  | 在海邊玩了一天以後，我的臉黑了很多。
+冬天不到五點半就天黑了，我們得(děi)早一點下山。 | Dōngtiān bú dào wǔ diǎn bàn jiù tiān hēi le, wǒmen děi zǎo yìdiǎn xià shān. | In winter it gets dark before half past five, so we have to head down the mountain a bit early. | 黑 | g31-2
+
+# 摘下來
+請幫我把芒果摘下來。 | Qǐng bāng wǒ bǎ mángguǒ zhāi xiàlái. | Please help me pick the mangoes. | 摘下來
+剛摘下來的番茄吃起來特別甜。 | Gāng zhāi xiàlái de fānqié chī qǐlái tèbié tián. | Tomatoes that have just been picked taste especially sweet. | 摘下來
+這些番茄都熟了，再不摘下來就要壞掉了。 | Zhèxiē fānqié dōu shóu le, zài bù zhāi xiàlái jiù yào huài diào le. | These tomatoes are all ripe; if they aren't picked soon they will go bad. | 摘下來 | g35-4 | 這些番茄都熟了，得(děi)快點摘，要不然會壞。
+
+# 做不動
+我外公說他做不動了。 | Wǒ wàigōng shuō tā zuò bú dòng le. | My grandfather says he can't manage the work any more. | 做不動
+我爸常說，等他做不動了就退休。 | Wǒ bà cháng shuō, děng tā zuò bú dòng le jiù tuì xiū. | My dad often says he'll retire when he can't work any more. | 做不動 |  | 我爸常說，只要身體還可以，他就不退休。
+表哥的爸爸年紀大了做不動，田裡的事都交給表哥了。 | Biǎogē de bàba niánjì dà le zuò bú dòng, tián lǐ de shì dōu jiāo gěi biǎogē le. | My cousin's father is getting old and can't do the work, so everything in the field has been handed over to my cousin. | 做不動
+
+# 基因改造
+這是基因改造的黃豆。 | Zhè shì jīyīn gǎizào de huáng dòu. | These are genetically modified soybeans. | 基因改造
+你敢吃基因改造的食物嗎？ | Nǐ gǎn chī jīyīn gǎizào de shíwù ma? | Do you dare eat genetically modified food? | 基因改造
+包裝上寫著，這種豆腐用的不是基因改造的黃豆。 | Bāo zhuāng shàng xiě zhe, zhè zhǒng dòufǔ yòng de búshì jīyīn gǎizào de huáng dòu. | It says on the package that this tofu isn't made with genetically modified soybeans. | 基因改造
+
+# 忙得過來
+你一個人忙得過來嗎？ | Nǐ yí ge rén máng de guòlái ma? | Can you manage it all on your own? | 忙得過來 |  | 你一個人做得完嗎？
+店裡客人不多，我一個人忙得過來。 | Diàn lǐ kèrén bù duō, wǒ yí ge rén máng de guòlái. | There aren't many customers in the shop; I can manage on my own. | 忙得過來
+這麼大的一片田，只有兩個人怎麼忙得過來呢？ | Zhème dà de yí piàn tián, zhǐyǒu liǎng ge rén zěnme máng de guòlái ne? | Such a big stretch of land: how can just two people possibly keep up with it? | 忙得過來 |  | 田這麼大，才兩個人，一定忙不(bú)過來吧？
+
+# 開玩笑
+我是跟你開玩笑的。 | Wǒ shì gēn nǐ kāi wánxiào de. | I was only joking with you. | 開玩笑 |  | 我只是說著玩的。
+別開玩笑了，我哪有那麼多錢？ | Bié kāi wánxiào le, wǒ nǎ yǒu nàme duō qián? | Stop kidding; where would I get that much money? | 開玩笑
+我以為他在開玩笑，沒想到他居然真的回鄉下種(zhòng)田了。 | Wǒ yǐwéi tā zài kāi wánxiào, méi xiǎngdào tā jūrán zhēnde huí xiāngxià zhòng tián le. | I thought he was joking; I never expected him to really go back to the countryside and farm. | 開玩笑 | g35-6
+
+# 看天吃飯
+農夫都是看天吃飯的。 | Nóngfū dōu shì kàntiān chīfàn de. | Farmers all live at the mercy of the weather. | 看天吃飯
+在海邊賣冰也得(děi)看天吃飯。 | Zài hǎibiān mài bīng yě děi kàntiān chīfàn. | Selling shaved ice at the beach depends on the weather too. | 看天吃飯
+種(zhòng)水果是看天吃飯，颱風一來，一年的辛苦就白費了。 | Zhòng shuǐguǒ shì kàntiān chīfàn, táifēng yì lái, yì nián de xīnkǔ jiù bái fèi le. | Growing fruit depends on the weather: one typhoon and a whole year's hard work is wasted. | 看天吃飯 |  | 種(zhòng)水果得(děi)看天氣，颱風一來，一整年就白忙了。
+
+# 小農
+這些菜是小農種(zhòng)的。 | Zhèxiē cài shì xiǎonóng zhòng de. | These vegetables were grown by small farmers. | 小農
+我喜歡直接跟小農買水果。 | Wǒ xǐhuān zhíjiē gēn xiǎonóng mǎi shuǐguǒ. | I like buying fruit straight from small farmers. | 小農 |  | 我買水果喜歡直接找小農買。
+小農的菜雖然貴一點，可是我知道是誰種(zhòng)的。 | Xiǎonóng de cài suīrán guì yìdiǎn, kěshì wǒ zhīdào shì shéi zhòng de. | Small farmers' vegetables cost a bit more, but I know who grew them. | 小農
+
+# 市集
+這個週末有小農市集。 | Zhège zhōumò yǒu xiǎonóng shìjí. | There's a farmers' market this weekend. | 市集
+公園裡的市集每個星期六都有。 | Gōngyuán lǐ de shìjí měi ge xīngqí liù dōu yǒu. | The market in the park is on every Saturday. | 市集 |  | 每個星期六公園裡都有市集。
+我室友說去就去，剛下課就騎車到市集買菜了。 | Wǒ shìyǒu shuō qù jiù qù, gāng xiàkè jiù qí chē dào shìjí mǎi cài le. | My roommate just up and went: the moment class ended she rode off to the market to buy vegetables. | 市集 | g31-6
+
+# 食材
+這家店的食材很新鮮。 | Zhè jiā diàn de shícái hěn xīnxiān. | This place's ingredients are really fresh. | 食材
+做菜以前，我先把食材洗乾淨。 | Zuòcài yǐqián, wǒ xiān bǎ shícái xǐ gānjìng. | Before I cook, I wash the ingredients clean first. | 食材
+老闆對食材很講究，不新鮮的東西他從來不用。 | Lǎobǎn duì shícái hěn jiǎngjiù, bù xīnxiān de dōngxi tā cónglái búyòng. | The owner is particular about ingredients; he never uses anything that isn't fresh. | 食材 | g34-8 | 老闆用的東西一定要新鮮，他對這個很講究。
+
+# 產地
+這種茶的產地在哪裡？ | Zhè zhǒng chá de chǎndì zài nǎlǐ? | Where does this kind of tea come from? | 產地 |  | 這種茶是哪裡出產的？
+包裝上面寫著產地是台東。 | Bāo zhuāng shàng miàn xiě zhe chǎndì shì tái dōng. | The packaging says it comes from Taitung. | 產地
+我買水果一定先看產地，尤其是比較貴的水果。 | Wǒ mǎi shuǐguǒ yídìng xiān kàn chǎndì, yóuqí shì bǐjiào guì de shuǐguǒ. | When I buy fruit I always check where it's from first, especially the pricier fruit. | 產地 | g32-6
+
+# 盡量
+我會盡量早點到。 | Wǒ huì jìnliàng zǎodiǎn dào. | I'll do my best to get there early. | 盡量 |  | 我會想辦法早一點到。
+買菜的時候，請盡量不要用塑膠袋。 | Mǎi cài de shíhòu, qǐng jìnliàng búyào yòng sùjiāo dài. | When you shop for vegetables, please try not to use plastic bags. | 盡量
+我盡量每天自己做飯，實在太忙的話才買便當。 | Wǒ jìnliàng měitiān zìjǐ zuòfàn, shí zài tài máng de huà cái mǎi biàndāng. | I try to cook for myself every day, and only buy a lunchbox if I'm really too busy. | 盡量 | g31-1
+
+# 友善
+這裡的人很友善。 | Zhèlǐ de rén hěn yǒushàn. | People here are friendly. | 友善
+新來的室友對大家都很友善。 | Xīn lái de shìyǒu duì dàjiā dōu hěn yǒushàn. | The new roommate is friendly to everyone. | 友善 |  | 新來的室友對每個人都很客氣。
+不用農藥對環境比較友善，不過種(zhòng)菜的人比較辛苦。 | Búyòng nóngyào duì huánjìng bǐjiào yǒushàn, búguò zhòng cài de rén bǐjiào xīnkǔ. | Not using pesticides is kinder to the environment, but it's harder on the person growing the vegetables. | 友善
+
+# 對待
+他對待客人很客氣。 | Tā duìdài kèrén hěn kèqì. | He treats customers politely. | 對待
+你怎麼對待別人，別人就怎麼對待你。 | Nǐ zěnme duìdài biérén, biérén jiù zěnme duìdài nǐ. | People treat you the way you treat them. | 對待
+農夫好好對待土地，種(zhòng)出來的菜才會健康好吃。 | Nóngfū hǎohǎo duìdài tǔdì, zhòng chūlái de cài cái huì jiànkāng hǎochī. | Only when a farmer treats the land well do the vegetables come out healthy and tasty. | 對待 | g35-2 | 只要農夫好好照顧土地，菜就會長(zhǎng)得又健康又好吃。
+
+# 土地
+這片土地是我家的。 | Zhè piàn tǔdì shì wǒ jiā de. | This stretch of land belongs to my family. | 土地
+台北市的土地貴得不得了。 | Táiběi shì de tǔdì guì de bùdéliǎo. | Land in Taipei City is incredibly expensive. | 土地 |  | 在台北市買地要花很多很多錢。
+他們用了太多農藥，結果這片土地什麼都種(zhòng)不出來了。 | Tāmen yòng le tài duō nóngyào, jiéguǒ zhè piàn tǔdì shénme dōu zhòng bù chūlái le. | They used too much pesticide, and now nothing will grow on this land. | 土地
+
+# 信任
+我很信任我的室友。 | Wǒ hěn xìnrèn wǒ de shìyǒu. | I trust my roommate a lot. | 信任
+客人信任他，所以生意一直很好。 | Kèrén xìnrèn tā, suǒyǐ shēngyì yìzhí hěn hǎo. | Customers trust him, so business has always been good. | 信任
+我不是不信任你，而是這件事我想自己決定。 | Wǒ búshì bú xìnrèn nǐ, ér shì zhè jiàn shì wǒ xiǎng zìjǐ juédìng. | It's not that I don't trust you; it's that I want to decide this one myself. | 信任 | g34-3 | 我當然相信你，只是這件事我想自己決定。
+
+# 寧可
+我寧可自己走路去。 | Wǒ níngkě zìjǐ zǒulù qù. | I'd rather walk there myself. | 寧可
+我寧可餓肚子，也不吃這家的便當。 | Wǒ níngkě è dùzi, yě bù chī zhè jiā de biàndāng. | I'd rather go hungry than eat this place's lunchboxes. | 寧可 |  | 這家的便當太難吃了，我餓肚子也不吃。
+我同學寧可週末不出去玩，也要把這個月的房租賺回來。 | Wǒ tóngxué níngkě zhōumò bù chūqù wán, yě yào bǎ zhège yuè de fángzū zhuàn huílái. | My classmate would rather not go out at weekends, so long as he earns back this month's rent. | 寧可 | g36-5
+
+# 跑
+我表哥跑得比我快。 | Wǒ biǎogē pǎo de bǐ wǒ kuài. | My cousin runs faster than I do. | 跑
+我每天早上在河邊跑半個小時。 | Wǒ měitiān zǎoshàng zài hé biān pǎo bàn ge xiǎoshí. | I run by the river for half an hour every morning. | 跑
+快遲到了，我只好拿著早餐一路跑到捷運站。 | Kuài chídào le, wǒ zhǐhǎo ná zhe zǎocān yí lù pǎo dào jiéyùn zhàn. | I was about to be late, so I had to run all the way to the MRT station with my breakfast in my hand. | 跑 | g32-7
+
+# 支持
+我支持你的決定。 | Wǒ zhīchí nǐ de juédìng. | I support your decision. | 支持
+我爸媽都很支持我來台灣念書。 | Wǒ bàmā dōu hěn zhīchí wǒ lái Táiwān niànshū. | My parents are both very supportive of my coming to Taiwan to study. | 支持
+我常去市集買菜，一方面比較新鮮，一方面也可以支持小農。 | Wǒ cháng qù shìjí mǎi cài, yì fāngmiàn bǐjiào xīnxiān, yì fāngmiàn yě kěyǐ zhīchí xiǎonóng. | I often buy my vegetables at the market: for one thing they're fresher, and for another it supports small farmers. | 支持 | g36-7
+
+# 文章
+這是誰寫的文章？ | Zhè shì shéi xiě de wénzhāng? | Who wrote this article? | 文章
+這個網站的文章我每天都看。 | Zhège wǎngzhàn de wénzhāng wǒ měitiān dōu kàn. | I read this site's articles every day. | 文章
+他的文章寫得很有意思，連不愛看書的人都喜歡。 | Tā de wénzhāng xiě de hěn yǒu yìsi, lián bú ài kànshū de rén dōu xǐhuān. | His articles are so interesting that even people who don't like reading enjoy them. | 文章 |  | 他寫的東西很有意思，不愛看書的人也喜歡。
+
+# 推銷
+他很會推銷東西。 | Tā hěn huì tuīxiāo dōngxi. | He's really good at selling things. | 推銷
+店員一直跟我推銷新手機。 | Diànyuán yìzhí gēn wǒ tuīxiāo xīn shǒujī. | The shop assistant kept trying to sell me a new phone. | 推銷 |  | 店員一直叫我買新手機。
+那個店員推銷個不停，我只好說我沒帶錢。 | Nàge diànyuán tuīxiāo ge bùtíng, wǒ zhǐhǎo shuō wǒ méi dài qián. | That shop assistant wouldn't stop pitching, so I had to say I hadn't brought any money. | 推銷 | g35-8
+
+# 其中
+其中兩個是我同學。 | Qízhōng liǎng ge shì wǒ tóngxué. | Two of them are my classmates. | 其中
+我買了五本書，其中三本是漫畫。 | Wǒ mǎi le wǔ běn shū, qízhōng sān běn shì mànhuà. | I bought five books, three of which are comics. | 其中
+市集裡有二十多個小農，其中一(yí)半不到三十歲。 | Shìjí lǐ yǒu èrshí duō ge xiǎonóng, qízhōng yí bàn bú dào sānshí suì. | There are twenty-odd small farmers at the market, half of them under thirty. | 其中 | g31-2 | 市集裡有二十多個小農，有一(yí)半還沒三十歲。
+
+# 師傅
+師傅，這個能修嗎？ | Shīfù, zhège néng xiū ma? | Excuse me, can this be fixed? | 師傅
+這位師傅做麵包做了三十年。 | Zhè wèi shīfù zuò miànbāo zuò le sānshí nián. | This master baker has been making bread for thirty years. | 師傅 |  | 這位師傅做了三十年的麵包。
+我的腳踏車壞了，幸虧巷口的師傅馬上就修好了。 | Wǒ de jiǎotàchē huài le, xìngkuī xiàng kǒu de shīfù mǎshàng jiù xiū hǎo le. | My bike broke down; luckily the repairman at the end of the lane fixed it in no time. | 師傅 | g33-2
+
+# 農村
+我表哥住在農村。 | Wǒ biǎogē zhù zài nóngcūn. | My cousin lives in a farming village. | 農村
+這個農村的年輕人越來越少。 | Zhège nóngcūn de niánqīng rén yuèláiyuè shǎo. | There are fewer and fewer young people in this farming village. | 農村 |  | 這個農村裡，年輕人一年比一年少。
+農村的生活是安靜，可是買東西、看醫生都不太方便。 | Nóngcūn de shēnghuó shì ānjìng, kěshì mǎi dōngxi, kàn yīshēng dōu bútài fāngbiàn. | Life in a farming village is quiet, true, but shopping and seeing a doctor aren't very convenient. | 農村 | g33-4
+
+# 長大
+你是在哪裡長大的？ | Nǐ shì zài nǎlǐ zhǎngdà de? | Where did you grow up? | 長大 |  | 你小時候住在哪裡？
+我是在海邊長大的，從小就愛吃魚。 | Wǒ shì zài hǎibiān zhǎngdà de, cóng xiǎo jiù ài chī yú. | I grew up by the sea and have loved fish since I was little. | 長大
+我妹妹說長大以後要當農夫，我爸媽以為她在開玩笑。 | Wǒ mèimei shuō zhǎngdà yǐhòu yào dāng nóngfū, wǒ bàmā yǐwéi tā zài kāi wánxiào. | My little sister says she wants to be a farmer when she grows up; my parents thought she was joking. | 長大
+
+# 幫助
+我們應該幫助別人。 | Wǒmen yīnggāi bāngzhù biérén. | We should help other people. | 幫助
+謝謝你在我最需要的時候幫助我。 | Xièxie nǐ zài wǒ zuì xūyào de shíhòu bāngzhù wǒ. | Thank you for helping me when I needed it most. | 幫助 |  | 謝謝你在我最需要的時候幫我的忙。
+他剛到台灣的時候，房東一家人幫助了他很多。 | Tā gāng dào Táiwān de shíhòu, fángdōng yì jiārén bāngzhù le tā hěn duō. | When he had just arrived in Taiwan, his landlord's family helped him a great deal. | 幫助
+
+# 拜訪
+我明天去拜訪老師。 | Wǒ míngtiān qù bàifǎng lǎoshī. | I'm going to call on my teacher tomorrow. | 拜訪 |  | 我明天要去看老師。
+下個月我要去高雄拜訪朋友的父母。 | Xià ge yuè wǒ yào qù gāo xióng bàifǎng péngyǒu de fùmǔ. | Next month I'm going to Kaohsiung to visit my friend's parents. | 拜訪
+第一次去拜訪別人，最好帶一點水果或是小禮物。 | Dìyī cì qù bàifǎng biérén, zuìhǎo dài yìdiǎn shuǐguǒ huòshì xiǎo lǐwù. | The first time you call on someone, it's best to bring some fruit or a small gift. | 拜訪
+
+# 出產
+這裡出產很多水果。 | Zhèlǐ chūchǎn hěn duō shuǐguǒ. | A lot of fruit is grown here. | 出產
+台灣南部出產的芒果又香又甜。 | Táiwān nánbù chūchǎn de mángguǒ yòu xiāng yòu tián. | The mangoes that southern Taiwan produces are fragrant and sweet. | 出產
+這個小鎮出產的茶很有名，難怪假日到處都是觀光客。 | Zhège xiǎo zhèn chūchǎn de chá hěn yǒumíng, nánguài jiàrì dàochù dōu shì guānguāngkè. | The tea this small town produces is famous; no wonder there are tourists everywhere on holidays. | 出產 | g33-5
+
+# 由於
+由於颱風，明天停課。 | Yóuyú táifēng, míngtiān tíng kè. | Owing to the typhoon, classes are cancelled tomorrow. | 由於 |  | 因為颱風要來，明天不上課。
+由於人太多，我們只好改坐下一班車。 | Yóuyú rén tài duō, wǒmen zhǐhǎo gǎi zuò xià yì bān chē. | Because there were too many people, we had to take the next train instead. | 由於 | g32-7
+由於農村的工作機會很少，許多年輕人都搬到城市去了。 | Yóuyú nóngcūn de gōngzuò jīhuì hěn shǎo, xǔduō niánqīng rén dōu bān dào chéngshì qù le. | Since there are few jobs in farming villages, many young people have moved to the cities. | 由於 |  | 農村沒什麼工作機會，所以很多年輕人都搬到城市去了。
+
+# 許多
+市集裡有許多人。 | Shìjí lǐ yǒu xǔduō rén. | There are a lot of people at the market. | 許多
+許多外國人都喜歡台灣的夜市。 | Xǔduō wàiguó rén dōu xǐhuān Táiwān de yèshì. | Many foreigners like Taiwan's night markets. | 許多 |  | 很多外國人都愛逛台灣的夜市。
+他在台灣住了十年，交了許多朋友，中文也說得很好。 | Tā zài Táiwān zhù le shí nián, jiāo le xǔduō péngyǒu, Zhōngwén yě shuō de hěn hǎo. | He has lived in Taiwan for ten years, made many friends, and speaks Chinese very well too. | 許多
+
+# 接近
+現在已經接近中午了。 | Xiànzài yǐjīng jiējìn zhōngwǔ le. | It's already getting on for noon. | 接近 |  | 現在快要中午了。
+聽說有一個颱風正在接近台灣。 | Tīngshuō yǒu yí ge táifēng zhèngzài jiējìn Táiwān. | I hear there's a typhoon approaching Taiwan. | 接近
+這個月的房租加水電接近兩萬塊，我差一點付不出來。 | Zhège yuè de fángzū jiā shuǐ diàn jiējìn liǎngwàn kuài, wǒ chà yì diǎn fù bù chūlái. | This month's rent plus utilities came close to twenty thousand; I almost couldn't pay it. | 接近 | g31-3
+
+# 自然
+我很喜歡大自然。 | Wǒ hěn xǐhuān dà zìrán. | I really love nature. | 自然
+這裡的自然環境保護得很好。 | Zhèlǐ de zìrán huánjìng bǎohù de hěn hǎo. | The natural environment here is very well protected. | 自然
+我爸媽常帶我們去爬山，他們希望孩子多接近自然。 | Wǒ bàmā cháng dài wǒmen qù páshān, tāmen xīwàng háizi duō jiējìn zìrán. | My parents often took us hiking; they wanted their kids to get closer to nature. | 自然
+
+# 變成
+他們變成了好朋友。 | Tāmen biànchéng le hǎo péngyǒu. | They became good friends. | 變成 |  | 他們後來成了好朋友。
+那家書店去年變成了咖啡店。 | Nà jiā shūdiàn qùnián biànchéng le kāfēidiàn. | That bookshop turned into a café last year. | 變成
+十年前這裡還是一片田，現在變成了一棟一棟的大樓。 | Shí nián qián zhèlǐ háishì yí piàn tián, xiànzài biànchéng le yí dòng yí dòng de dàlóu. | Ten years ago this was still all fields; now it has turned into one tall building after another. | 變成
+
+# 休閒
+他今天穿得很休閒。 | Tā jīntiān chuān de hěn xiūxián. | He's dressed very casually today. | 休閒
+爬山是我最喜歡的休閒活動。 | Páshān shì wǒ zuì xǐhuān de xiūxián huódòng. | Hiking is my favourite leisure activity. | 休閒 |  | 我有空(kòng)的時候最喜歡去爬山。
+那個農村現在有好幾家休閒農場，週末去玩的人很多。 | Nàge nóngcūn xiànzài yǒu hǎo jǐ jiā xiūxián nóng chǎng, zhōumò qù wán de rén hěn duō. | That farming village now has quite a few leisure farms, and lots of people go there at weekends. | 休閒
+
+# 隨著
+菜單會隨著季節改變。 | Càidān huì suízhe jìjié gǎibiàn. | The menu changes with the seasons. | 隨著 |  | 每一季的菜單都不一樣。
+隨著房子越蓋越多，田也越來越少了。 | Suízhe fángzi yuè gài yuè duō, tián yě yuèláiyuè shǎo le. | As more and more houses get built, there are fewer and fewer fields. | 隨著 | g36-8
+隨著手機越來越方便，帶現金出門的人也越來越少了。 | Suízhe shǒujī yuèláiyuè fāngbiàn, dài xiànjīn chūmén de rén yě yuèláiyuè shǎo le. | As phones get more and more convenient, fewer and fewer people carry cash when they go out. | 隨著 | g36-8 | 手機越來越方便，所以帶現金出門的人越來越少了。
+
+# 觀光
+他們是來觀光的。 | Tāmen shì lái guānguāng de. | They're here as tourists. | 觀光 |  | 他們是來玩的。
+每年有很多日本人來台灣觀光。 | Měi nián yǒu hěn duō Rìběn rén lái Táiwān guānguāng. | Lots of Japanese people come to Taiwan as tourists every year. | 觀光
+既然你是第一次來台灣觀光，我就帶你去逛逛夜市吧。 | Jìrán nǐ shì dìyī cì lái Táiwān guānguāng, wǒ jiù dài nǐ qù guàngguang yèshì ba. | Since it's your first time sightseeing in Taiwan, let me take you round a night market. | 觀光 | g35-7
+
+# 消費
+我很少在這裡消費。 | Wǒ hěn shǎo zài zhèlǐ xiāofèi. | I rarely spend money here. | 消費 |  | 我很少在這裡買東西。
+在這家店消費滿一千塊可以打九折。 | Zài zhè jiā diàn xiāofèi mǎn yìqiān kuài kěyǐ dǎ jiǔ zhé. | Spend a thousand or more in this shop and you get ten percent off. | 消費
+這家咖啡店每個人最少要消費兩百塊，不能只坐著上網。 | Zhè jiā kāfēidiàn měi ge rén zuì shǎo yào xiāofèi liǎngbǎi kuài, bù néng zhǐ zuò zhe shàngwǎng. | At this café everyone has to spend at least two hundred; you can't just sit there using the internet. | 消費
+
+# 安靜
+請大家安靜一點。 | Qǐng dàjiā ānjìng yìdiǎn. | Could everyone be a bit quieter, please. | 安靜
+圖書館裡很安靜，適合念書。 | Túshūguǎn lǐ hěn ānjìng, shìhé niànshū. | It's quiet in the library, good for studying. | 安靜 |  | 圖書館裡一點聲音都沒有，很適合念書。
+我想找一個安靜的房間，離捷運站遠一點也沒關係。 | Wǒ xiǎng zhǎo yí ge ānjìng de fángjiān, lí jiéyùn zhàn yuǎn yìdiǎn yě méi guānxi. | I'm looking for a quiet room; it doesn't matter if it's a bit far from the MRT station. | 安靜
+
+# 消失
+巷口那家店消失了。 | Xiàng kǒu nà jiā diàn xiāoshī le. | That shop at the end of the lane has vanished. | 消失 |  | 巷口那家店不見了。
+很多傳統的小店都慢慢消失了。 | Hěn duō chuántǒng de xiǎo diàn dōu mànmàn xiāoshī le. | A lot of traditional little shops have slowly disappeared. | 消失
+再不保護這片土地，這裡的好山好水就要消失了。 | Zài bù bǎohù zhè piàn tǔdì, zhèlǐ de hǎo shān hǎo shuǐ jiù yào xiāoshī le. | If we don't protect this land soon, the beautiful scenery here will be gone. | 消失 | g35-4 | 我們得(děi)快一點保護這片土地，要不然好山好水就沒有了。
+
+# 出問題
+我的電腦又出問題了。 | Wǒ de diànnǎo yòu chū wèntí le. | Something's gone wrong with my computer again. | 出問題 |  | 我的電腦又壞了。
+你再不休息，身體一定會出問題。 | Nǐ zài bù xiūxí, shēntǐ yídìng huì chū wèntí. | If you don't rest soon, your health is bound to suffer. | 出問題
+要是吃的東西出問題，再便宜也沒有人敢買。 | Yàoshì chī de dōngxi chū wèntí, zài piányí yě méiyǒu rén gǎn mǎi. | If something goes wrong with food, nobody dares buy it however cheap it is. | 出問題 | g33-9
+
+# 一方面
+一方面也是為了健康。 | Yì fāngmiàn yě shì wèile jiànkāng. | Partly it's for my health, too. | 一方面
+自己做飯一方面省錢，一方面比較健康。 | Zìjǐ zuòfàn yì fāngmiàn shěng qián, yì fāngmiàn bǐjiào jiànkāng. | Cooking for yourself saves money for one thing, and for another it's healthier. | 一方面 | g36-7
+他搬到鄉下去，一方面是想接近自然，一方面是房租便宜。 | Tā bān dào xiāngxià qù, yì fāngmiàn shì xiǎng jiējìn zìrán, yì fāngmiàn shì fángzū piányí. | He moved to the countryside partly because he wanted to be closer to nature and partly because the rent is cheap. | 一方面 | g36-7 | 他搬到鄉下去，是因為想接近自然，再說房租也便宜。
+
+# g36-1 因為…才…
+因為房東要賣房子，我才搬家的。 | Yīnwèi fángdōng yào mài fángzi, wǒ cái bān jiā de. | I only moved because the landlord was selling the place. | 因為…才… | g36-1 | 房東要賣房子，所以我只好搬家。
+因為朋友介紹，我才知道這家店。 | Yīnwèi péngyǒu jièshào, wǒ cái zhīdào zhè jiā diàn. | I only know about this shop because a friend recommended it. | 因為…才… | g36-1 | 如果不是朋友介紹，我不會知道這家店。
+我是因為想看懂台灣的連續劇，才開始學中文的。 | Wǒ shì yīnwèi xiǎng kàn dǒng Táiwān de liánxùjù, cái kāishǐ xué Zhōngwén de. | I only started learning Chinese because I wanted to understand Taiwanese dramas. | 因為…才… | g36-1
+因為表哥不用農藥，那家餐廳才跟他買菜的。 | Yīnwèi biǎogē búyòng nóngyào, nà jiā cāntīng cái gēn tā mǎi cài de. | That restaurant only buys its vegetables from my cousin because he doesn't use pesticide. | 因為…才… | g36-1
+因為昨天熬夜寫報告，我今天早上才遲到的。 | Yīnwèi zuótiān áoyè xiě bàogào, wǒ jīntiān zǎoshàng cái chídào de. | I was only late this morning because I stayed up writing a report last night. | 因為…才… | g36-1
+我不是不想去，是因為那天有考試才沒去的。 | Wǒ búshì bù xiǎng qù, shì yīnwèi nà tiān yǒu kǎoshì cái méi qù de. | It's not that I didn't want to go; I only missed it because I had an exam that day. | 因為…才… | g36-1
+因為捷運壞了，我們才坐計程車來的。 | Yīnwèi jiéyùn huài le, wǒmen cái zuò jìchéngchē lái de. | We only came by taxi because the MRT broke down. | 因為…才… | g36-1 | 捷運壞了，我們只好坐計程車來。
+他是因為爸爸做不動了，才回鄉下種(zhòng)田的。 | Tā shì yīnwèi bàba zuò bú dòng le, cái huí xiāngxià zhòng tián de. | He only went back to the countryside to farm because his father couldn't do the work any more. | 因為…才… | g36-1
+
+# g36-2 …不說，…也…
+這間房間小不說，窗戶也打不開。 | Zhè jiān fángjiān xiǎo bù shuō, chuānghù yě dǎ bù kāi. | This room is small, and what's worse, the window won't open. | …不說，…也… | g36-2 | 這間房間不但很小，窗戶還打不開。
+這家餐廳貴不說，菜也不新鮮。 | Zhè jiā cāntīng guì bù shuō, cài yě bù xīnxiān. | This restaurant is expensive, and on top of that the food isn't fresh. | …不說，…也… | g36-2
+這支手機慢不說，電池也很不耐用。 | Zhè zhī shǒujī màn bù shuō, diàn chí yě hěn bú nài yòng. | This phone is slow, and what's more the battery doesn't last. | …不說，…也… | g36-2
+那份工作薪水低不說，週末也常常要加班。 | Nà fèn gōngzuò xīnshuǐ dī bù shuō, zhōumò yě chángcháng yào jiābān. | That job pays badly, and on top of that you often have to work weekends. | …不說，…也… | g36-2 | 那份工作不但薪水低，週末還常常要加班。
+住在這裡離捷運站遠不說，附近也沒有便利商店。 | Zhù zài zhèlǐ lí jiéyùn zhàn yuǎn bù shuō, fùjìn yě méiyǒu biànlì shāngdiàn. | Living here is a long way from the MRT, and there's no convenience store nearby either. | …不說，…也… | g36-2
+種(zhòng)田辛苦不說，收入也不穩定。 | Zhòng tián xīnkǔ bù shuō, shōurù yě bù wěndìng. | Farming is hard work, and what's worse, the income isn't steady. | …不說，…也… | g36-2 | 種(zhòng)田很辛苦，而且收入也不穩定。
+他遲到了半個小時不說，連一句對不起也沒說。 | Tā chídào le bàn ge xiǎoshí bù shuō, lián yí jù duìbùqǐ yě méi shuō. | He was half an hour late, and on top of that he didn't even say sorry. | …不說，…也… | g36-2
+今年的芒果貴不說，也沒有去年的甜。 | Jīnnián de mángguǒ guì bù shuō, yě méiyǒu qùnián de tián. | This year's mangoes are expensive, and they aren't as sweet as last year's either. | …不說，…也… | g36-2
+
+# g36-3 再加上
+今年雨下得少，再加上天氣特別熱，所以蔬菜都貴了。 | Jīnnián yǔ xià de shǎo, zài jiāshàng tiānqì tèbié rè, suǒyǐ shūcài dōu guì le. | There has been little rain this year, and on top of that it's been unusually hot, so vegetables have all gone up. | …再加上… | g36-3 | 因為今年雨少，天氣又特別熱，所以蔬菜都貴了。
+他本來就感冒了，再加上天天熬夜，難怪病得這麼嚴重。 | Tā běnlái jiù gǎnmào le, zài jiāshàng tiāntiān áoyè, nánguài bìng de zhème yánzhòng. | He already had a cold, and with staying up late every night on top of that, no wonder he's so ill. | …再加上… | g36-3
+我昨天沒睡好，再加上早上沒吃東西，上課的時候一直想睡覺。 | Wǒ zuótiān méi shuì hǎo, zài jiāshàng zǎoshàng méi chī dōngxi, shàngkè de shíhòu yìzhí xiǎng shuìjiào. | I slept badly last night and had no breakfast on top of that, so I kept nodding off in class. | …再加上… | g36-3
+這家店的東西好吃，再加上價錢便宜，所以門口常常排滿了人。 | Zhè jiā diàn de dōngxi hǎochī, zài jiāshàng jiàqián piányí, suǒyǐ ménkǒu chángcháng pái mǎn le rén. | This place's food is good, and it's cheap as well, so there is often a long line at the door. | …再加上… | g36-3
+房租貴，再加上離學校太遠，所以我決定搬家。 | Fángzū guì, zài jiāshàng lí xuéxiào tài yuǎn, suǒyǐ wǒ juédìng bān jiā. | The rent is high, and it's too far from school as well, so I've decided to move. | …再加上… | g36-3 | 房租貴，而且離學校太遠，所以我決定搬家。
+表哥的番茄不用農藥，再加上特別甜，所以很快就賣完了。 | Biǎogē de fānqié búyòng nóngyào, zài jiāshàng tèbié tián, suǒyǐ hěn kuài jiù mài wán le. | My cousin's tomatoes are grown without pesticide, and they're especially sweet too, so they sold out fast. | …再加上… | g36-3
+這個禮拜有兩個考試，再加上一份報告，我恐怕沒時間出去玩了。 | Zhège lǐbài yǒu liǎng ge kǎoshì, zài jiāshàng yí fèn bàogào, wǒ kǒngpà méi shíjiān chūqù wán le. | I have two exams this week, plus a report, so I'm afraid I won't have time to go out. | …再加上… | g36-3
+捷運站人很多，再加上外面下大雨，我差一點趕不上最後一班車。 | Jiéyùn zhàn rén hěn duō, zài jiāshàng wàimiàn xià dà yǔ, wǒ chà yì diǎn gǎn bú shàng zuìhòu yì bān chē. | The MRT station was packed, and it was pouring outside as well; I nearly missed the last train. | …再加上… | g36-3
+
+# g36-4 什麼都…，就是…
+我什麼都吃，就是不吃香菜。 | Wǒ shénme dōu chī, jiù shì bù chī xiāng cài. | I'll eat anything, just not cilantro. | 什麼都…，就是… | g36-4 | 除了香菜以外，我什麼都吃。
+他什麼都好，就是太愛開玩笑。 | Tā shénme dōu hǎo, jiù shì tài ài kāi wánxiào. | He's great in every way, except that he jokes around too much. | 什麼都…，就是… | g36-4
+這間房子什麼都好，就是離捷運站太遠。 | Zhè jiān fángzi shénme dōu hǎo, jiù shì lí jiéyùn zhàn tài yuǎn. | This place is fine in every way, except that it's too far from the MRT station. | 什麼都…，就是… | g36-4 | 這間房子很好，可惜離捷運站太遠了。
+我表哥什麼菜都種(zhòng)，就是不種(zhòng)高麗菜。 | Wǒ biǎogē shénme cài dōu zhòng, jiù shì bú zhòng gāo lì cài. | My cousin grows every kind of vegetable except cabbage. | 什麼…都…，就是… | g36-4
+我室友什麼都會做，就是不會煮飯。 | Wǒ shìyǒu shénme dōu huì zuò, jiù shì búhuì zhǔ fàn. | My roommate can do anything, except cook. | 什麼都…，就是… | g36-4 | 除了煮飯以外，我室友什麼都會做。
+我家附近的夜市什麼都有，就是沒有停車的地方。 | Wǒ jiā fùjìn de yèshì shénme dōu yǒu, jiù shì méiyǒu tíng chē de dìfāng. | The night market near my place has everything, except somewhere to park. | 什麼都…，就是… | g36-4
+我什麼都不怕，就是怕蟲。 | Wǒ shénme dōu bú pà, jiù shì pà chóng. | I'm not afraid of anything, except bugs. | 什麼都…，就是… | g36-4
+出門以前我什麼都帶了，就是忘了帶錢包。 | Chūmén yǐqián wǒ shénme dōu dài le, jiù shì wàngle dài qiánbāo. | I took everything with me before I left, except that I forgot my wallet. | 什麼都…，就是… | g36-4 | 出門以前我只忘了帶錢包，別的都帶了。
+
+# g36-5 寧可…，也要…
+我寧可多走十分鐘，也要去那家店買麵包。 | Wǒ níngkě duō zǒu shí fēnzhōng, yě yào qù nà jiā diàn mǎi miànbāo. | I'd rather walk ten minutes more, so long as I get my bread from that shop. | 寧可…也要 | g36-5 | 為了買那家店的麵包，多走十分鐘我也願意。
+他寧可少睡一點，也要把功課寫完。 | Tā níngkě shǎo shuì yìdiǎn, yě yào bǎ gōngkè xiě wán. | He would rather sleep a little less, so long as he gets his homework done. | 寧可…也要 | g36-5
+我妹妹寧可一個月不喝飲料，也要買演唱會的票。 | Wǒ mèimei níngkě yí ge yuè bù hē yǐnliào, yě yào mǎi yǎnchànghuì de piào. | My little sister would rather go a month without buying drinks, so long as she gets a concert ticket. | 寧可…也要 | g36-5 | 為了買演唱會的票，我妹妹一個月不喝飲料都可以。
+老闆寧可少賺一點，也要用最好的食材。 | Lǎobǎn níngkě shǎo zhuàn yìdiǎn, yě yào yòng zuìhǎo de shícái. | The owner would rather make a little less, so long as he uses the best ingredients. | 寧可…也要 | g36-5
+那位農夫寧可多花時間，也要自己做堆肥。 | Nà wèi nóngfū níngkě duō huā shíjiān, yě yào zìjǐ zuò duīféi. | That farmer would rather spend more time, so long as he makes his own compost. | 寧可…也要 | g36-5
+我寧可多等一班車，也要有位子坐。 | Wǒ níngkě duō děng yì bān chē, yě yào yǒu wèizi zuò. | I'd rather wait for the next train, so long as I get a seat. | 寧可…也要 | g36-5 | 只要有位子坐，多等一班車也沒關係。
+她寧可租小一點的房間，也要住在捷運站附近。 | Tā níngkě zū xiǎo yìdiǎn de fángjiān, yě yào zhù zài jiéyùn zhàn fùjìn. | She would rather rent a smaller room, so long as she lives near an MRT station. | 寧可…也要 | g36-5 | 她覺得房間小一點沒關係，只要離捷運站近就好。
+我爸寧可自己辛苦一點，也要讓我們念最好的學校。 | Wǒ bà níngkě zìjǐ xīnkǔ yìdiǎn, yě yào ràng wǒmen niàn zuìhǎo de xuéxiào. | My dad would rather have a harder time himself, so long as we go to the best schools. | 寧可…也要 | g36-5
+
+# g36-6 像…的 + N
+像他這樣的房東真的很少。 | Xiàng tā zhèyàng de fángdōng zhēnde hěn shǎo. | Landlords like him really are rare. | 像…的 | g36-6
+像牛肉麵、小籠包這樣的小吃，外國人都很喜歡。 | Xiàng niúròu miàn, xiǎolóngbāo zhèyàng de xiǎochī, wàiguó rén dōu hěn xǐhuān. | Foreigners all love snacks like beef noodles and soup dumplings. | 像…的 | g36-6 | 牛肉麵、小籠包這些小吃，外國人都很喜歡。
+像台北這樣的大城市，房租當然不便宜。 | Xiàng Táiběi zhèyàng de dà chéngshì, fángzū dāngrán bù piányí. | In a big city like Taipei, rent is of course not cheap. | 像…的 | g36-6
+我想找一個像你這樣的室友。 | Wǒ xiǎng zhǎo yí ge xiàng nǐ zhèyàng de shìyǒu. | I'd like to find a roommate like you. | 像…的 | g36-6
+像今天這樣的天氣，最適合去逛市集。 | Xiàng jīntiān zhèyàng de tiānqì, zuì shìhé qù guàng shìjí. | Weather like today's is perfect for wandering round the market. | 像…的 | g36-6 | 今天這種天氣最適合去逛市集了。
+像她那樣認真的學生，老師都很喜歡。 | Xiàng tā nàyàng rènzhēn de xuéshēng, lǎoshī dōu hěn xǐhuān. | Teachers all like hard-working students like her. | 像…的 | g36-6
+像農藥這樣的東西，用得越少越好。 | Xiàng nóngyào zhèyàng de dōngxi, yòng de yuè shǎo yuè hǎo. | With things like pesticides, the less you use the better. | 像…的 | g36-6 | 農藥這一類的東西，最好少用。
+像這樣不用農藥的菜，我願意多花一點錢買。 | Xiàng zhèyàng búyòng nóngyào de cài, wǒ yuànyì duō huā yìdiǎn qián mǎi. | For vegetables like these, grown without pesticides, I'm willing to pay a bit more. | 像…的 | g36-6
+
+# g36-7 一方面…，一方面…
+我想學中文，一方面是因為工作需要，一方面是我自己有興趣。 | Wǒ xiǎng xué Zhōngwén, yì fāngmiàn shì yīnwèi gōngzuò xūyào, yì fāngmiàn shì wǒ zìjǐ yǒu xìngqù. | I want to learn Chinese partly because I need it for work and partly because I'm interested in it myself. | 一方面…一方面 | g36-7
+他決定搬回農村，一方面可以照顧父母，一方面也想自己種(zhòng)菜。 | Tā juédìng bān huí nóngcūn, yì fāngmiàn kěyǐ zhàogù fùmǔ, yì fāngmiàn yě xiǎng zìjǐ zhòng cài. | He decided to move back to the village: for one thing he can look after his parents, and for another he wants to grow his own vegetables. | 一方面…一方面 | g36-7
+我常在夜市吃晚餐，一方面便宜，一方面也不用自己洗碗。 | Wǒ cháng zài yèshì chī wǎncān, yì fāngmiàn piányí, yì fāngmiàn yě búyòng zìjǐ xǐ wǎn. | I often have dinner at the night market: it's cheap, for one thing, and for another I don't have to wash up. | 一方面…一方面 | g36-7 | 我常在夜市吃晚餐，因為便宜，而且不用自己洗碗。
+這家店生意很好，一方面東西新鮮，一方面老闆也很客氣。 | Zhè jiā diàn shēngyì hěn hǎo, yì fāngmiàn dōngxi xīnxiān, yì fāngmiàn lǎobǎn yě hěn kèqì. | This shop does good business: for one thing the food is fresh, and for another the owner is courteous. | 一方面…一方面 | g36-7
+她不想租那個房間，一方面太貴，一方面離學校也太遠。 | Tā bù xiǎng zū nàge fángjiān, yì fāngmiàn tài guì, yì fāngmiàn lí xuéxiào yě tài yuǎn. | She doesn't want to rent that room: for one thing it's too expensive, and for another it's too far from school. | 一方面…一方面 | g36-7 | 那個房間不但太貴，離學校也太遠，所以她不想租。
+我坐捷運上班，一方面不怕塞車，一方面還可以在車上看書。 | Wǒ zuò jiéyùn shàngbān, yì fāngmiàn bú pà sāichē, yì fāngmiàn hái kěyǐ zài chē shàng kànshū. | I take the MRT to work: for one thing there are no traffic jams to worry about, and for another I can read on the train. | 一方面…一方面 | g36-7
+農村變成觀光區以後，一方面農夫的收入多了，一方面安靜的生活也消失了。 | Nóngcūn biànchéng guānguāng qū yǐhòu, yì fāngmiàn nóngfū de shōurù duō le, yì fāngmiàn ānjìng de shēnghuó yě xiāoshī le. | Since the village became a tourist area, the farmers' income has gone up on the one hand, and on the other the quiet life has disappeared. | 一方面…一方面 | g36-7
+爸媽不讓他打工，一方面怕他太累，一方面也怕影響成績。 | Bàmā bú ràng tā dǎgōng, yì fāngmiàn pà tā tài lèi, yì fāngmiàn yě pà yǐngxiǎng chéngjī. | His parents won't let him take a part-time job: partly they fear he'd be worn out, and partly they fear it would affect his grades. | 一方面…一方面 | g36-7 | 爸媽怕他太累，又怕影響成績，所以不讓他打工。
+
+# g36-8 隨著…，…也…
+隨著中文越來越好，他交的台灣朋友也越來越多。 | Suízhe Zhōngwén yuèláiyuè hǎo, tā jiāo de Táiwān péngyǒu yě yuèláiyuè duō. | As his Chinese gets better and better, he is making more and more Taiwanese friends. | 隨著…也 | g36-8 | 他的中文越好，交的台灣朋友就越多。
+隨著年紀越來越大，我爸的身體也不如以前了。 | Suízhe niánjì yuèláiyuè dà, wǒ bà de shēntǐ yě bùrú yǐqián le. | As he gets older, my dad's health isn't what it used to be either. | 隨著…也 | g36-8
+隨著網路越來越方便，去書店買書的人也越來越少。 | Suízhe wǎnglù yuèláiyuè fāngbiàn, qù shūdiàn mǎi shū de rén yě yuèláiyuè shǎo. | As the internet gets more convenient, fewer and fewer people go to bookshops to buy books. | 隨著…也 | g36-8 | 網路越來越方便，所以去書店買書的人越來越少了。
+隨著來觀光的人越來越多，這個小鎮也越來越熱鬧。 | Suízhe lái guānguāng de rén yuèláiyuè duō, zhège xiǎo zhèn yě yuèláiyuè rènào. | As more and more tourists come, this small town is getting livelier and livelier. | 隨著…也 | g36-8 | 來觀光的人越來越多，這個小鎮就越來越熱鬧了。
+隨著考試一天一天接近，圖書館裡的人也多了起來。 | Suízhe kǎoshì yì tiān yì tiān jiējìn, túshūguǎn lǐ de rén yě duō le qǐlái. | As the exam draws nearer day by day, the library is filling up too. | 隨著…也 | g36-8
+隨著收入慢慢提高，大家對食材也越來越講究。 | Suízhe shōurù mànmàn tí gāo, dàjiā duì shícái yě yuèláiyuè jiǎngjiù. | As incomes slowly rise, people are getting more and more particular about ingredients. | 隨著…也 | g36-8
+隨著氣候的改變，這裡能種(zhòng)的水果也跟以前不一樣了。 | Suízhe qìhòu de gǎibiàn, zhèlǐ néng zhòng de shuǐguǒ yě gēn yǐqián bù yíyàng le. | As the climate changes, the fruit that can be grown here is no longer what it used to be. | 隨著…也 | g36-8
+隨著孩子一個一個長大，家裡也越來越安靜了。 | Suízhe háizi yí ge yí ge zhǎngdà, jiā lǐ yě yuèláiyuè ānjìng le. | As the children grow up one by one, the house is getting quieter and quieter. | 隨著…也 | g36-8

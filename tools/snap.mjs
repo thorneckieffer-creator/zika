@@ -31,7 +31,8 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 
 /* phone, the iPad on its side, and (only where a scenario asks for it) the iPad upright */
 /* `side` is his iPad 10 on its side with Safari's bars (1180 × 796): only a scenario that names it runs at it */
-const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false }, upright: { width: 820, height: 1180, mobile: true }, side: { width: 1180, height: 796, mobile: false } };
+/* `short` is the same with 56 px less (larger text, a second bar): where the day's answer has to show fewer usage phrases to fit (tmSitFit, v81) */
+const SIZES = { phone: { width: 390, height: 844, mobile: true }, tablet: { width: 1180, height: 820, mobile: false }, upright: { width: 820, height: 1180, mobile: true }, side: { width: 1180, height: 796, mobile: false }, short: { width: 1180, height: 740, mobile: false } };
 /* The moment every scenario starts at: a Friday morning in Taipei. */
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
 

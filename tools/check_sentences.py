@@ -15,7 +15,8 @@ Rules, enforced here:
   * a sentence of a lesson uses only characters met by the end of that lesson (numerals allowed); a sentence of the
     Core 1000 (a file whose header says "core") uses the course's characters and those of its own target word;
   * its target word is in it (a separable verb's characters in order), and its grammar point, when it names one,
-    is a grammar point of that lesson or an earlier one;
+    is a grammar point of that lesson or an earlier one; a target is the latest word written that way by its lesson,
+    and where one lesson lists a word twice (亂 the adverb, 亂 the state verb) the second is named by its id: 亂 w1677;
   * its pinyin is the course's reading of it (tools/check_usage.py reads it; a reading can be forced in the Chinese,
     你得(děi)去, as in the usage phrases) — --fill writes it;
   * nothing tools/check_register.py looks for (mainland wording, erhua), unless the course itself teaches the word;
@@ -85,8 +86,9 @@ def parse_sentences(files):
             if len(parts) < 4:
                 sys.exit(f'{f.name}:{n}: a sentence needs Chinese | pinyin | English | target [| grammar]: {raw}')
             parts += [''] * (6 - len(parts))
-            out.append(dict(zh=parts[0], py=parts[1], en=parts[2], tg=parts[3], g=parts[4], alt=parts[5], lesson=lesson, core=core,
-                            at=f'{f.name}:{n}', file=f, line=n))
+            m = re.match(r'(.+?)\s+(w\d+)$', parts[3])      # 亂 w1677: the second of two words written alike in one lesson
+            out.append(dict(zh=parts[0], py=parts[1], en=parts[2], tg=m.group(1) if m else parts[3], wid=m.group(2) if m else '', g=parts[4],
+                            alt=parts[5], lesson=lesson, core=core, at=f'{f.name}:{n}', file=f, line=n))
     return out
 
 
@@ -182,6 +184,10 @@ def main():
             key = 'c:' + s['tg']
         elif cands:                                     # a word's sentence (it may show a grammar point too)
             tw = max(cands, key=lambda w: w['l'])
+            if s['wid']:                                # the word is named by its id: the lesson lists it twice
+                tw = next((w for w in cands if w['id'] == s['wid']), None)
+                if not tw:
+                    bad(s, f'target {s["tg"]} {s["wid"]}: no word written {s["tg"]} met by this lesson has that id'); continue
             key = tw['id']
         elif s['g']:                                    # a grammar point's sentence: its target is the pattern, pieces in order (不管…都)
             key = 'g:' + s['g']

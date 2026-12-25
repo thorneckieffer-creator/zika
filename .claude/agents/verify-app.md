@@ -61,7 +61,7 @@ You work alone and nobody is watching: do not ask questions. Decide, and put wha
    ```
 
    Keep this order, because the last release must never open a deck the new version has already saved:
-   - **the last release first**, when the change adds or alters a screen, or touches saved progress, settings or sync. Screenshot the screens the change will alter. Make a deck: Library → open a lesson → **Study lesson**, grade a few cards, change a setting or two;
+   - **the last release first**, when the change adds or alters a screen, or touches saved progress, settings or sync. Screenshot the screens the change will alter. Make a deck: Library → open a lesson → **Try it first** (a lesson of the term; **Study lesson** in the older books), grade a few cards, change a setting or two;
    - **then the change**, at `index.html?t=…`, for everything else.
 
 6. **Test.** In this order:

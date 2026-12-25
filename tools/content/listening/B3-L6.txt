@@ -1,0 +1,96 @@
+# lesson: B3 L6
+# Book 3 Lesson 6: back to the countryside to farm. Original listening items, written for 字卡.
+# 種 "to grow" is forced to zhòng and 長 "to grow" to zhǎng wherever they are verbs; 三種 stays zhǒng, 長大 is the course's word.
+
+== d1 | dialogue | My cousin went back to farm
+A: 你表哥真的回鄉下種(zhòng)菜了？我還以為你在開玩笑。 | Your cousin has really gone back to the countryside to grow vegetables? I thought you were joking.
+B: 是真的。他在電腦公司天天加班，因為身體出了問題，他才決定回去的。 | It's true. He was doing overtime every day at a computer company; it was only because his health went wrong that he decided to go back.
+A: 當農夫不是更辛苦嗎？收入夠不夠啊？ | Isn't being a farmer even harder? Is the income enough?
+B: 收入只有以前的一半。不過他說，他寧可少賺一點，也要過自己想過的生活。 | His income is only half of what it was. But he says he would rather earn a bit less, so as to live the life he wants.
+A: 他爸媽支持他嗎？ | Do his parents support him?
+B: 一開始很反對，後來看他身體越來越健康，就不再說什麼了。 | They were dead against it at first; later they saw him getting healthier and healthier, and they stopped saying anything.
+A: 像他這樣敢放棄高薪的人，真的不多。 | There really aren't many people like him who dare to give up a high salary.
+q: B的表哥為什麼決定回鄉下？ | Why did B's cousin decide to go back to the countryside? | 他覺得當農夫比較不辛苦 | *加班加得身體出了問題 | 爸媽要他回去種(zhòng)田 | 公司給他的薪水太少
+q: 表哥現在的收入怎麼樣？ | What is the cousin's income like now? | 比在公司的時候高 | 跟以前差不多 | *比以前少了一半 | 少得沒辦法生活
+q: 表哥的爸媽後來為什麼不反對了？ | Why did the cousin's parents stop objecting? | *看到他的身體越來越好 | 他賺的錢越來越多 | 他答應以後回公司上班 | 他們自己也想回鄉下種(zhòng)田
+
+== d2 | dialogue | At the small farmers' market
+A: 老闆，你的青菜葉子上怎麼有這麼多洞？ | Excuse me, why are there so many holes in the leaves of your greens?
+B: 那是蟲吃的。我種(zhòng)菜不用農藥，只用天然的堆肥。 | Insects ate them. I grow my vegetables without pesticide, with natural compost only.
+A: 這樣蟲不會把菜都吃光嗎？ | Don't the insects eat the lot, then?
+B: 有時候一片田只能收一半。因為收得少，價錢才比超市貴一點。 | Sometimes I can only harvest half a field. It's only because I harvest so little that my prices are a bit higher than the supermarket's.
+A: 貴是貴，不過吃起來比較放心。今天怎麼沒有番茄？ | They are dearer, but I feel easier eating them. How come there are no tomatoes today?
+B: 番茄還沒熟，要到下個禮拜才能摘下來。 | The tomatoes aren't ripe yet; I can't pick them until next week.
+A: 既然還沒熟，我下禮拜再來。先給我兩把青菜吧。 | Since they aren't ripe, I'll come back next week. Give me two bunches of greens for now.
+q: 青菜的葉子上為什麼有洞？ | Why are there holes in the leaves of the greens? | 農藥用得太多了 | 堆肥不是天然的 | 在超市放了太久 | *沒用農藥，被蟲吃了
+q: 老闆的菜為什麼賣得比超市貴？ | Why are the farmer's vegetables dearer than the supermarket's? | *不用農藥，能收的菜比較少 | 天然的堆肥很貴 | 他的菜比超市的好看 | 番茄還沒熟，能賣的東西少
+q: A今天買了什麼？ | What did A buy today? | 番茄 | 青菜和番茄 | *青菜 | 什麼都沒買
+
+== d3 | dialogue | Not ripe yet
+A: 你家這片田的番茄好多啊！我可以摘幾個帶回台北嗎？ | So many tomatoes in your family's field! Can I pick a few to take back to Taipei?
+B: 隨便摘。等一下，你手上那個還是綠的，還沒熟呢。 | Pick whatever you like. Hang on, the one in your hand is still green; it isn't ripe yet.
+A: 綠的放幾天不就紅了嗎？ | Won't a green one turn red if I leave it a few days?
+B: 會變紅，可是不甜。要在田裡長(zhǎng)到全紅了再摘下來，味道才好。 | It will turn red, but it won't be sweet. It has to grow in the field until it is red all over before you pick it; only then does it taste good.
+A: 難怪超市的番茄什麼都好，就是沒什麼味道。 | No wonder supermarket tomatoes are fine in every way except that they don't taste of much.
+B: 對啊，那些番茄要送到很遠的地方去賣，都是還沒熟就摘的。 | Right: those tomatoes have to be sent a long way to be sold, so they are all picked before they are ripe.
+A: 那我只摘紅的。 | Then I'll only pick red ones.
+q: B為什麼叫A等一下？ | Why does B tell A to hang on? | 那片田不是他家的 | *A摘的番茄還沒熟 | 番茄不能帶回台北 | 他想先嚐嚐味道
+q: 超市的番茄為什麼沒什麼味道？ | Why don't supermarket tomatoes taste of much? | 在田裡長(zhǎng)得太久了 | 送到超市的時候已經太熟了 | 在超市放了太多天 | *還沒熟就摘下來了
+q: 綠的番茄摘下來放幾天會怎麼樣？ | What happens to a green tomato a few days after it is picked? | 還是綠的，不會變紅 | 會變得又紅又甜 | *會變紅，可是不甜 | 會壞掉，不能吃
+
+== d4 | dialogue | The typhoon and the watermelons
+A: 明天颱風要來，學校停課，你怎麼一點也不高興？ | There's a typhoon coming tomorrow and classes are off. Why aren't you the least bit pleased?
+B: 我在擔心家裡種(zhòng)的西瓜，再過兩個禮拜就可以收了。 | I'm worried about the watermelons my family grows; in two more weeks they'd be ready to harvest.
+A: 那趁颱風還沒到，趕快摘下來啊。 | Then pick them quickly, before the typhoon arrives.
+B: 沒熟的西瓜摘了也賣不出去。去年也是這樣，風大不說，雨也下個不停，整片田都泡在水裡。 | Unripe watermelons won't sell even if you pick them. It was the same last year: the wind was bad enough, and then the rain wouldn't stop either; the whole field was under water.
+A: 那不是白忙了半年嗎？農夫真的是看天吃飯。 | So that was half a year's work for nothing? Farmers really do live at the mercy of the weather.
+B: 是啊，去年西瓜都壞了，再加上前年價錢不好，所以我家已經兩年沒賺到錢了。 | Yes. Last year the watermelons were all ruined, and on top of that prices were poor the year before, so my family hasn't made any money for two years.
+q: B為什麼不高興？ | Why isn't B pleased? | *他擔心颱風會把家裡的西瓜弄壞 | 學校明天要停課 | 去年的西瓜還沒賣出去 | 今年西瓜的價錢不好
+q: 為什麼不趁颱風來以前把西瓜摘下來？ | Why not pick the watermelons before the typhoon comes? | 颱風已經到了 | 家裡的人忙不過來 | *西瓜還沒熟，摘了也賣不掉 | 田已經泡在水裡了
+q: B家這兩年為什麼沒賺到錢？ | Why hasn't B's family made any money these two years? | 兩年的西瓜都被颱風弄壞了 | *去年西瓜壞了，前年價錢不好 | 西瓜還沒熟就摘下來賣了 | 這兩年家裡沒種(zhòng)西瓜
+
+== d5 | dialogue | Where the vegetables come from
+A: 捷運站旁邊這家餐廳，菜單怎麼每個禮拜都不一樣？ | This restaurant by the MRT station: how come the menu is different every week?
+B: 因為老闆只用當季的食材。你看，牆上寫著每一樣蔬菜的產地和農夫的名字。 | Because the owner only uses ingredients that are in season. Look, the wall gives the place of origin of every vegetable and the farmer's name.
+A: 真的欸。可是這樣找食材不是很麻煩嗎？ | So it does. But isn't finding ingredients this way a lot of trouble?
+B: 老闆說，他寧可多跑幾個地方，也要親自去看看菜是怎麼種(zhòng)出來的。 | The owner says he would rather make a few more trips, so as to see for himself how the vegetables are grown.
+A: 難怪這裡的菜比別家貴一點。 | No wonder the food here costs a bit more than elsewhere.
+B: 貴一點沒關係。像他這樣講究食材的老闆，我很信任。 | I don't mind paying a bit more. An owner like him, who is so particular about his ingredients, I trust.
+q: 這家餐廳的菜單為什麼常常換？ | Why does this restaurant's menu change so often? | 老闆不信任以前的農夫 | *老闆只用當季的食材 | 客人覺得以前的菜太貴 | 老闆每個禮拜都換一個地方開店
+q: 餐廳的牆上寫著什麼？ | What is written on the restaurant's wall? | 這個禮拜的菜單和價錢 | 老闆去過的地方 | 老闆的名字 | *蔬菜是哪裡出產的、是誰種(zhòng)的
+q: 老闆為什麼要自己跑到產地去？ | Why does the owner go to the places of origin himself? | *他想親自看看菜是怎麼種(zhòng)的 | 產地的食材比較便宜 | 農夫不願意把菜送到餐廳 | 他想找一片田自己種(zhòng)菜
+
+== d6 | dialogue | A house with a plot behind it
+A: 你找到房子了嗎？ | Have you found a place?
+B: 找到了，在捷運最後一站附近，是一間舊屋子，後面還有一小片地。 | I have. It's near the last stop of the MRT line, an old house with a small plot of land behind it.
+A: 那麼遠！你每天上課不是要坐一個小時的捷運嗎？ | That far! Won't you be on the MRT for an hour every day to get to class?
+B: 遠是遠，不過房租只有學校附近的一半，再加上房東讓我用那片地種(zhòng)菜，所以我馬上就決定租了。 | It is far, but the rent is only half of what it is near school, and on top of that the landlord lets me use the plot to grow vegetables, so I decided to take it straight away.
+A: 你會種(zhòng)菜嗎？ | Do you know how to grow vegetables?
+B: 不會，不過房東願意教我。他說他年紀大了，做不動了，有人幫他照顧那片地，他很高興。 | No, but the landlord is willing to teach me. He says he's getting old and can't do the work any more, so he's glad to have someone look after the plot for him.
+q: B租的房子在哪裡？ | Where is the place B has rented? | 學校附近 | *捷運最後一站附近 | 很遠的農村裡 | 房東家的樓上
+q: B為什麼決定租這間房子？ | Why did B decide to rent this house? | 坐捷運上課很快 | 房東會種(zhòng)菜給他吃 | 屋子很新，房間也大 | *房租便宜，還有地方可以種(zhòng)菜
+q: 房東為什麼讓B用那片地？ | Why does the landlord let B use the plot? | *他自己做不動了，希望有人照顧 | 他想多收一點房租 | B很會種(zhòng)菜 | 他想請B教他種(zhòng)菜
+
+== p1 | passage | Announcement at the weekend market
+T: 各位朋友，早安！歡迎來到捷運站前的週末小農市集。 | Good morning, everyone! Welcome to the weekend small farmers' market in front of the MRT station.
+T: 今天有三十多位小農，帶來自己種(zhòng)的蔬菜和水果，都是不用農藥、昨天才摘下來的。 | We have over thirty small farmers today, who have brought vegetables and fruit they grew themselves, all grown without pesticide and picked only yesterday.
+T: 由於上個禮拜颱風的關係，蔬菜減少了許多，價錢比平常貴一點，請大家多多支持。 | Because of last week's typhoon there are far fewer vegetables, and prices are a little higher than usual; we ask for your support.
+T: 每一樣食材都寫著產地，有問題可以直接問種(zhòng)菜的人。 | Every item is labelled with its place of origin; if you have a question, you can ask the grower directly.
+T: 十點有一位餐廳的師傅教大家用番茄做三種簡單的菜，不必報名，歡迎參加。 | At ten a restaurant chef will show everyone three simple dishes made with tomatoes; there is no need to sign up, and all are welcome.
+T: 另外，市集不給塑膠袋，請大家盡量用自己帶來的袋子。 | Also, the market does not give out plastic bags, so please use bags you have brought with you as far as you can.
+T: 市集到下午兩點結束，祝大家買得開心！ | The market closes at two this afternoon. Happy shopping!
+q: 今天的蔬菜為什麼比平常貴？ | Why are the vegetables dearer than usual today? | 都是昨天才摘下來的 | 小農都不用農藥 | *颱風以後蔬菜少了很多 | 市集只到下午兩點
+q: 十點有什麼活動？ | What is happening at ten? | *師傅教大家用番茄做菜 | 小農介紹自己的產地 | 餐廳請大家吃蔬菜和水果 | 大家報名比賽做菜
+q: 市集請大家怎麼做？ | What does the market ask everyone to do? | 十點以前先報名 | 買東西以前先問產地 | 兩點以後再來買 | *自己帶袋子來裝東西
+
+== p2 | passage | A weekend in a farming village
+T: 上個週末，我跟同學到花蓮的一個農村住了兩天。 | Last weekend my classmates and I spent two days in a farming village in Hualien.
+T: 這裡以前很安靜，年輕人都到城市工作去了。 | It used to be very quiet here: the young people had all gone off to work in the cities.
+T: 後來幾個年輕人回來種(zhòng)不用農藥的蔬菜，還把舊屋子變成民宿。 | Then a few young people came back to grow vegetables without pesticide, and turned the old houses into guesthouses.
+T: 隨著來觀光的人越來越多，農夫的收入也越來越高了。 | As more and more people have come to visit, the farmers' incomes have been rising too.
+T: 民宿老闆是在台北長大的。他說，一方面想讓孩子接近自然，一方面也受不了城市的壓力，才搬來的。 | The owner of our guesthouse grew up in Taipei. He says he only moved here because, for one thing, he wanted his children to be close to nature and, for another, he couldn't stand the pressure of the city.
+T: 那兩天我們下田摘番茄，雖然曬得很黑，可是自己摘的番茄特別甜。 | For those two days we went out into the fields to pick tomatoes. We got very tanned, but the tomatoes we had picked ourselves were especially sweet.
+T: 我以前以為蔬菜就是超市裡的東西，現在才知道農夫有多辛苦。 | I used to think vegetables were just something in a supermarket; only now do I know how hard farmers work.
+q: 這個農村以前怎麼樣？ | What was this village like before? | 來觀光的人很多 | 到處都是民宿 | 農夫的收入很高 | *很安靜，年輕人都離開了
+q: 民宿老闆為什麼搬到農村來？ | Why did the guesthouse owner move to the village? | 他是在這個農村長大的 | *想讓孩子接近自然，自己也受不了城市的壓力 | 他在台北找不到工作 | 他想開民宿多賺一點錢
+q: 「我」最後有什麼想法？ | What does "I" think in the end? | 以後想搬到農村住 | 超市的蔬菜比較甜 | *原來農夫這麼辛苦 | 想回來開一家民宿

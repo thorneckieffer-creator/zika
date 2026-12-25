@@ -3,13 +3,26 @@
 const RD={ln:0,i:-1,segs:[],unk:new Set(),sel:-1,en:false};
 function rdLessons(){return Object.keys(READINGS).map(Number).sort((a,b)=>a-b);}
 function rdState(){S.read=S.read||{};return S.read;}
-/* longest known word first; everything else falls through one character at a time */
-function rdSegment(text){
+/* The course's words written t that a story of lesson ln may hold, earliest first. Two words can be written alike and
+   read differently (種 zhǒng a kind, 種 zhòng to grow; 長 cháng, 長 zhǎng; 了 le, liǎo): the story cannot say which it
+   means, so a tap shows one word for each reading. */
+let RD_ALIKE=null;
+function rdWords(t,ln){
+  if(!RD_ALIKE){RD_ALIKE={};WORDS.forEach(w=>{const k=w.t.split('（')[0];(RD_ALIKE[k]=RD_ALIKE[k]||[]).push(w);});}
+  return (RD_ALIKE[t]||[]).filter(w=>w.l<=ln).sort((a,b)=>a.l-b.l);
+}
+/* A passage cut into the longest words met by the story's lesson; a character that is no word by then is a piece of
+   its own with no word ("a character you know from other words"), whatever a later lesson calls it. A piece's word (w)
+   is the one the story's own lesson teaches when there is one, or else the earliest; ws holds w and then every word
+   that brings a reading not shown yet (那 nà / nèi and 那 nà are one), when there is more than one. */
+function rdSegment(text,ln){
   const out=[]; let i=0;
   while(i<text.length){
     let hit=null;
-    for(let L=Math.min(5,text.length-i);L>=1;L--){const s=text.substr(i,L); if(WORD_BY_T[s]){hit=s;break;}}
-    if(hit){out.push({t:hit,w:WORD_BY_T[hit]});i+=hit.length;continue;}
+    for(let L=Math.min(5,text.length-i);L>=1;L--){const s=text.substr(i,L); if(rdWords(s,ln).length){hit=s;break;}}
+    if(hit){const all=rdWords(hit,ln), w=all.find(x=>x.l===ln)||all[0], seen=new Set();
+      const ws=[w,...all].filter(x=>{const ps=x.p.split('/').map(p=>p.trim()), fresh=ps.some(p=>!seen.has(p)); ps.forEach(p=>seen.add(p)); return fresh;});
+      out.push({t:hit,w,ws:ws.length>1?ws:null});i+=hit.length;continue;}
     const ch=text[i]; out.push(/[㐀-鿿]/.test(ch)?{t:ch,w:null}:{t:ch,p:1}); i++;
   }
   return out;
@@ -20,7 +33,7 @@ function rdStart(){
   RD.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]); RD.i=-1;
   drillMode='story'; dq=null; go('drill');
 }
-function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh); RD.unk=new Set(); RD.sel=-1; RD.en=false; rdRender(); window.scrollTo(0,0);}
+function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln); RD.unk=new Set(); RD.sel=-1; RD.en=false; rdRender(); window.scrollTo(0,0);}
 function rdTap(i){const s=RD.segs[i]; if(!s||s.p)return; RD.sel=i; if(s.w){if(RD.unk.has(i))RD.unk.delete(i);else RD.unk.add(i);} rdRender();}
 function rdListen(){const p=READINGS[RD.ln][RD.i]; if(p)speakText(p.zh);}
 function rdQuiet(){try{speechSynthesis.cancel();}catch(e){}}
@@ -44,7 +57,8 @@ function rdRender(){
     return;
   }
   const p=list[RD.i], sel=RD.sel>=0?RD.segs[RD.sel]:null;
-  const gloss=sel?(sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="pyline">${tonePinyin(esc(sel.w.p))}</span> ${spkBtn(sel.w.id)}<div>${esc(sel.w.m)} <span class="small muted">· ${esc(lnLabel(sel.w.l))}</span></div>`
+  const one=w=>`<span class="pyline">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div>${esc(w.m)} <span class="small muted">· ${esc(lnLabel(w.l))}</span></div>`;
+  const gloss=sel?(sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> `+(sel.ws||[sel.w]).map(one).join('')
       :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
     :'<span class="small muted">tap any word for its reading and meaning · tapped words are marked to review</span>';
   el.innerHTML=head+`<div class="stage rd-stage">

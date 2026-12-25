@@ -55,6 +55,82 @@ const areaMonkeys = n => [
 ];
 const drillMonkeys = n => drills.map(m => ({ name: 'drill-' + m, start: `go('drill'); startDrill('${m}')`, scope: '#vDrill' + SHEETS, steps: n }));
 
+/* The practice material of a Book 3 lesson (sentences and word pages, pattern cards, which-pattern pairs, stories,
+   listening) on the day its first set opens: n the lesson, at that morning, points its grammar points, pairs the keys of
+   its pairs in order, w1 a word whose page has 搭配 and 比一比, w2 one with 搭配. */
+const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n + '-practice', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse(at), steps: [
+    { name: 'the-sentences', js: `const first = BOOKS.find(b => b.n === 3).first;
+        window.P5 = { l: first + ${n - 1}, ok(c, m) { if (!c) throw new Error('lesson ${n} practice: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
+          fits(what) { const w = document.documentElement.scrollWidth; P5.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
+            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card')) P5.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; },
+          answer() { const q = snCur(); if (!q) return; if (q.mode === 'build') { q.words.forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck(); }
+            else if (q.mode === 'fill') snPick(q.t); else { if (q.state === 'ask') snShow(); snMark(true); } } };
+        P5.ok(shLesson() === P5.l && lnLabel(P5.l) === 'B3 L${n}', 'the class is not on Book 3 Lesson ${n}: ' + lnLabel(shLesson()));
+        P5.ok(typeof SENTENCES === 'undefined' && typeof LISTENING === 'undefined', 'the sentences or the listening were loaded at start-up');
+        await snLoad(); P5.ok(snReady(), 'the sentences did not load');
+        const X = snIdx(), mine = X.list.filter(x => x.L === P5.l && !x.key.startsWith('c:')), ws = LESSON_WORDS[P5.l].filter(w => !isName(w));
+        const thin = ws.filter(w => (SENTENCES.w[w.id] || []).length < 3).map(w => w.t), gs = GRAMMAR[P5.l].map(p => (SENTENCES.g[p.id] || []).length);
+        P5.ok(!thin.length, 'words of Lesson ${n} with fewer than three sentences: ' + thin.join(' '));
+        P5.ok(gs.length === ${points} && gs.every(n => n >= 8), 'a grammar point of Lesson ${n} has fewer than eight sentences: ' + gs);
+        P5.ok(GRAMMAR[P5.l].every(p => SENTENCES.t[p.id]), 'a grammar point of Lesson ${n} has no trap');
+        P5.ok(snLessons().includes(P5.l), 'Sentences does not offer Lesson ${n}');
+        P5.ok(!X.list.some(x => x.L > P5.l && !x.key.startsWith('c:') && snOk(x)), 'a sentence of a later lesson can be asked');
+        return [mine.length, ws.length, gs.join(' ')];`, noShot: true },
+    ...['build', 'fill', 'hear', 'tran'].map(mode => ({ name: 'a-round-' + mode, js: `go('drill'); SN.mode = '${mode}'; SN.scope = String(P5.l); snStart(); await P5.wait();
+        const R = SN.R; P5.ok(R && R.qs.length === 10, 'no round of ten for ${mode}: ' + (R && R.qs.length));
+        const from = R.qs.map(q => q.s.L); P5.ok(from.every(l => l === P5.l), 'a sentence of another lesson in the round of Lesson ${n}: ' + from);
+        P5.fits('Sentences, ${mode}, the question'); P5.answer(); await P5.wait(); P5.fits('Sentences, ${mode}, the answer');
+        const zh = R.qs[0].s.zh; snExit(); return zh;` })),
+    { name: 'pattern-cards', js: `go('gram'); gramGo(P5.l); gramOpen = { 0: true, 4: true }; renderGram(); await P5.wait(200);
+        const t = document.getElementById('vGram').innerText; P5.ok(/The trap/.test(t) && /Three models/.test(t), 'a pattern card of Lesson ${n} has no trap or no models');
+        P5.fits('Grammar on Lesson ${n}'); snGram(GRAMMAR[P5.l][0].id); await P5.wait();
+        P5.ok(SN.R && SN.R.qs.length === 5, 'no round of five from the pattern card'); P5.fits('Build 5 from a pattern card'); snExit(); return t.split('The trap')[1].slice(0, 80);` },
+    { name: 'word-page', js: `go('lib'); dcOpen('${w1}'); await P5.wait(250); let t = document.getElementById('dcSheet').innerText;
+        P5.ok(/搭配/.test(t) && /比一比/.test(t), 'the entry of ${w1} has no word page: ' + t.replace(/\\s+/g, ' ').slice(0, 120));
+        P5.fits('the entry of ${w1}'); dcClose(); dcOpen('${w2}'); await P5.wait(250); t = document.getElementById('dcSheet').innerText;
+        P5.ok(/搭配/.test(t), 'the entry of ${w2} has no 搭配'); P5.fits('the entry of ${w2}');
+        const pages = LESSON_WORDS[P5.l].filter(w => SENTENCES.p[w.id]).length; dcClose(); return pages;` },
+    { name: 'which-pattern', js: `const pool = wpLessonPool(P5.l), keys = pool.map(x => x.p.k).sort().join(' ');
+        P5.ok(keys === '${pairs}', 'the pairs of Lesson ${n} are not ${pairs}: ' + keys);
+        P5.ok(pool.every(x => x.qs.length >= 4), 'a pair of Lesson ${n} has fewer than four sentences to ask at Lesson ${n}');
+        go('drill'); wpLesson(P5.l); await P5.wait(); P5.ok(drillMode === 'wp', 'Which pattern? did not start on Lesson ${n}'); P5.fits('Which pattern?, the question');
+        wpPick(0); await P5.wait(); P5.fits('Which pattern?, the answer'); const t = document.getElementById('vDrill').innerText.replace(/\\s+/g, ' ').slice(0, 90); wpStop(); return t;` },
+    { name: 'stories', js: `P5.ok(READINGS[P5.l] && READINGS[P5.l].length === 2, 'Lesson ${n} does not have two stories');
+        drillScope = 'lesson'; drillLesson = P5.l; rdStart(); await P5.wait(); P5.ok(RD.ln === P5.l, 'Stories did not open on Lesson ${n}'); P5.fits('Stories, the list');
+        const out = []; for (const i of [0, 1]) { rdOpen(i); await P5.wait(); P5.fits('story ' + (i + 1)); const odd = RD.segs.filter(s => !s.p && !s.w && /[\\u3400-\\u9fff]/.test(s.t || '')).map(s => s.t);
+          out.push(READINGS[P5.l][i].t + ' ' + RD.segs.filter(s => s.w).length + (odd.length ? ' · no word for: ' + odd.join('') : '')); }
+        drillMode = null; go('drill'); return out;` },
+    { name: 'listening', js: `go('drill'); startDrill('listen'); await lsLoad(); await P5.wait(); const its = lsItems().filter(x => x.L === P5.l);
+        P5.ok(its.length === 8 && its.filter(x => x.k === 'd').length === 6, 'Lesson ${n} does not have six dialogues and two passages: ' + its.length);
+        P5.ok(its.every(x => document.querySelector('#vDrill [onclick*="' + x.id + '"]')), 'an item of Lesson ${n} is not on the menu'); P5.fits('Listening, the menu');
+        const it = its[0]; lsStart(it.id); await P5.wait(); P5.fits('a dialogue, text hidden'); it.q.forEach((q, k) => lsAnswer(k, q[3])); await P5.wait(); P5.fits('a dialogue, answered');
+        const d = lsState().done[it.id]; P5.ok(d && d[0] === d[1] && d[1] === it.q.length, 'the answers were not all counted right: ' + JSON.stringify(d));
+        lsExit(); lsStart(its[7].id); await P5.wait(); P5.fits('a passage'); lsExit(); return its.map(x => x.t);` },
+    { name: 'open-again', reload: true },
+    { name: 'kept', js: `const d = (S.ls && S.ls.done) || lsState().done; if (!Object.keys(d).length) throw new Error('lesson ${n} practice: the listening result was not kept'); return Object.keys(d).length;`, noShot: true },
+    /* v81: a word of a story that two course words are written as and read differently (種 zhǒng a kind and 種 zhòng to
+       grow; 了 le and liǎo) shows one word for each reading when tapped, the one its own lesson teaches first. */
+    { name: 'a-word-written-two-ways', js: `const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = () => new Promise(r => __realSetTimeout(r, 80)), out = [];
+        drillScope = 'lesson'; drillLesson = l; rdStart(); await wait();
+        for (const i of [0, 1]) { rdOpen(i); await wait(); const zhong = RD.segs.findIndex(x => x.ws && x.t === '種'), k = zhong >= 0 ? zhong : RD.segs.findIndex(x => x.ws); if (k < 0) continue; const x = RD.segs[k]; rdTap(k); await wait();
+          const g = document.querySelector('#vDrill .rd-gloss').innerText.replace(/\\s+/g, ' ');
+          if (!(x.ws.length > 1 && new Set(x.ws.map(w => w.p)).size === x.ws.length && x.ws[0] === x.w && x.ws.every(w => g.includes(w.m)))) throw new Error('lesson ${n} practice: a word written two ways shows only one of them: ' + x.t + ' · ' + g);
+          if (x.ws.some(w => w.l === l) && x.w.l !== l) throw new Error('lesson ${n} practice: ' + x.t + ' is not taken as the word of its own lesson');
+          if (document.documentElement.scrollWidth > innerWidth) throw new Error('lesson ${n} practice: a story with a word written two ways is wider than the window');
+          out.push(x.t + ' ' + x.ws.map(w => w.p).join(' / ')); }
+        /* every story of the course: no piece is a word of a later lesson than its story (起 of Lesson 2 in a Lesson 1 story is a character, not that word),
+           and a second word is shown only for a reading the first has not (那 nà / nèi and 那 nà are one) */
+        let lone = 0; for (const ln of rdLessons()) for (const p of READINGS[ln]) for (const x of rdSegment(p.zh, ln)) { if (x.p) continue; if (!x.w) { lone++; continue; }
+          if (x.w.l > ln || (x.ws || []).some(w => w.l > ln)) throw new Error('lesson ${n} practice: ' + x.t + ' in a story of ' + lnLabel(ln) + ' is the word of ' + lnLabel(x.w.l));
+          const seen = new Set(); for (const w of x.ws || []) { const ps = w.p.split('/').map(q => q.trim()); if (ps.every(q => seen.has(q))) throw new Error('lesson ${n} practice: ' + x.t + ' shows ' + w.p + ' twice'); ps.forEach(q => seen.add(q)); } }
+        out.push('characters that are no word yet: ' + lone);
+        return out;` },
+    /* v81: the lesson's grammar drill can be left before its last question (there was no way out but another tab) */
+    { name: 'grammar-drill-has-a-way-out', js: `drillMode = null; dq = null; const l = BOOKS.find(b => b.n === 3).first + ${n - 1}; go('gram'); gramGo(l); startGramQuiz(GRAMMAR[l] || []);
+        const x = document.querySelector('#vGram .rev-top .link'); if (!gq || !x || x.textContent !== 'exit') throw new Error('lesson ${n} practice: the grammar drill has no exit');
+        x.click(); if (gq || !document.querySelector('#vGram .btn.big')) throw new Error('lesson ${n} practice: exit did not go back to the patterns of the lesson');
+        return document.querySelector('#vGram .btn.big').textContent` }] });
+
 export const scenarios = [
   /* Builds tools/snap/fixtures/deck.json: a deck with a month of history, made by using the app the way a learner
      does. Run with `node tools/snap.mjs fixture --dir <a known-good copy>`; the other scenarios start from what it
@@ -527,8 +603,8 @@ export const scenarios = [
      the iPad on its side (1180 × 796) with the backup banner showing: the word on one line, the whole answer and its grades on
      screen before any scrolling, nothing wider than the window. Then the longest words, and X分之Y, to look at.
      Since v80 it is every word of Book 3, with the sentences loaded (so the 搭配 line of a word page is on the answer),
-     and it measures how far the card runs under the grades, which are held at the bottom of the screen: before, the
-     held grades made every answer look as if it fitted. */
+     and it measures where the grades would end if they were not held at the bottom of the screen: before, the held
+     grades made every answer look as if it fitted. */
   /* v79: a word he learned in My words (from class, from the Core 1000) before the course came to teach it. Its word,
      its id and its cards stay as they are, and the lists still show it where he learned it: not under "My own", in
      From class and the Core 1000 with the better of his two records, never offered a second time, both records in its sheet. */
@@ -585,69 +661,35 @@ export const scenarios = [
         if (!(core.length === 2 && core.every(id => lvCoreIs(d.w[id]) && !myOwn(id) && d.c[id + ':rec'].st === 'rev'))) throw new Error('learned before the course: the two Core words did not come back as they were');
         if (myOwn('uc31-ik109s')) throw new Error('learned before the course: after a reload 期中考 is under My own');
         go('my'); return document.querySelector('.my-srcs').innerText.replace(/\\s+/g, ' ').trim();` }] },
-  /* v80: the practice material of Book 3 Lesson 5 (sentences and word pages, pattern cards, which-pattern pairs, stories,
-     listening), on the day its first set opens. Each screen is opened on the lesson and worked once; nothing is wider than its window. */
-  { name: 'lesson-5-practice', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
-    { name: 'the-sentences', js: `const first = BOOKS.find(b => b.n === 3).first;
-        window.P5 = { l: first + 4, ok(c, m) { if (!c) throw new Error('lesson 5 practice: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
-          fits(what) { const w = document.documentElement.scrollWidth; P5.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
-            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card')) P5.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; },
-          answer() { const q = snCur(); if (!q) return; if (q.mode === 'build') { q.words.forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck(); }
-            else if (q.mode === 'fill') snPick(q.t); else { if (q.state === 'ask') snShow(); snMark(true); } } };
-        P5.ok(shLesson() === P5.l && lnLabel(P5.l) === 'B3 L5', 'the class is not on Book 3 Lesson 5: ' + lnLabel(shLesson()));
-        P5.ok(typeof SENTENCES === 'undefined' && typeof LISTENING === 'undefined', 'the sentences or the listening were loaded at start-up');
-        await snLoad(); P5.ok(snReady(), 'the sentences did not load');
-        const X = snIdx(), mine = X.list.filter(x => x.L === P5.l && !x.key.startsWith('c:')), ws = LESSON_WORDS[P5.l].filter(w => !isName(w));
-        const thin = ws.filter(w => (SENTENCES.w[w.id] || []).length < 3).map(w => w.t), gs = GRAMMAR[P5.l].map(p => (SENTENCES.g[p.id] || []).length);
-        P5.ok(!thin.length, 'words of Lesson 5 with fewer than three sentences: ' + thin.join(' '));
-        P5.ok(gs.length === 8 && gs.every(n => n >= 8), 'a grammar point of Lesson 5 has fewer than eight sentences: ' + gs);
-        P5.ok(GRAMMAR[P5.l].every(p => SENTENCES.t[p.id]), 'a grammar point of Lesson 5 has no trap');
-        P5.ok(snLessons().includes(P5.l), 'Sentences does not offer Lesson 5');
-        P5.ok(!X.list.some(x => x.L > P5.l && !x.key.startsWith('c:')), 'a sentence of a later lesson is in the bank');
-        return [mine.length, ws.length, gs.join(' ')];`, noShot: true },
-    ...['build', 'fill', 'hear', 'tran'].map(mode => ({ name: 'a-round-' + mode, js: `go('drill'); SN.mode = '${mode}'; SN.scope = String(P5.l); snStart(); await P5.wait();
-        const R = SN.R; P5.ok(R && R.qs.length === 10, 'no round of ten for ${mode}: ' + (R && R.qs.length));
-        const from = R.qs.map(q => q.s.L); P5.ok(from.every(l => l === P5.l), 'a sentence of another lesson in the round of Lesson 5: ' + from);
-        P5.fits('Sentences, ${mode}, the question'); P5.answer(); await P5.wait(); P5.fits('Sentences, ${mode}, the answer');
-        const zh = R.qs[0].s.zh; snExit(); return zh;` })),
-    { name: 'pattern-cards', js: `go('gram'); gramGo(P5.l); gramOpen = { 0: true, 4: true }; renderGram(); await P5.wait(200);
-        const t = document.getElementById('vGram').innerText; P5.ok(/The trap/.test(t) && /Three models/.test(t), 'a pattern card of Lesson 5 has no trap or no models');
-        P5.fits('Grammar on Lesson 5'); snGram(GRAMMAR[P5.l][0].id); await P5.wait();
-        P5.ok(SN.R && SN.R.qs.length === 5, 'no round of five from the pattern card'); P5.fits('Build 5 from a pattern card'); snExit(); return t.split('The trap')[1].slice(0, 80);` },
-    { name: 'word-page', js: `go('lib'); dcOpen('流行'); await P5.wait(250); let t = document.getElementById('dcSheet').innerText;
-        P5.ok(/搭配/.test(t) && /比一比/.test(t), 'the entry of 流行 has no word page: ' + t.replace(/\\s+/g, ' ').slice(0, 120));
-        P5.fits('the entry of 流行'); dcClose(); dcOpen('撞衫'); await P5.wait(250); t = document.getElementById('dcSheet').innerText;
-        P5.ok(/搭配/.test(t), 'the entry of 撞衫 has no 搭配'); P5.fits('the entry of 撞衫');
-        const pages = LESSON_WORDS[P5.l].filter(w => SENTENCES.p[w.id]).length; dcClose(); return pages;` },
-    { name: 'which-pattern', js: `const pool = wpLessonPool(P5.l), keys = pool.map(x => x.p.k).sort().join(' ');
-        P5.ok(keys === 'buru diaozou jiran xiangchu zaibu', 'the pairs of Lesson 5 are not the five: ' + keys);
-        P5.ok(pool.every(x => x.qs.length >= 4), 'a pair of Lesson 5 has fewer than four sentences to ask at Lesson 5');
-        go('drill'); wpLesson(P5.l); await P5.wait(); P5.ok(drillMode === 'wp', 'Which pattern? did not start on Lesson 5'); P5.fits('Which pattern?, the question');
-        wpPick(0); await P5.wait(); P5.fits('Which pattern?, the answer'); const t = document.getElementById('vDrill').innerText.replace(/\\s+/g, ' ').slice(0, 90); wpStop(); return t;` },
-    { name: 'stories', js: `P5.ok(READINGS[P5.l] && READINGS[P5.l].length === 2, 'Lesson 5 does not have two stories');
-        drillScope = 'lesson'; drillLesson = P5.l; rdStart(); await P5.wait(); P5.ok(RD.ln === P5.l, 'Stories did not open on Lesson 5'); P5.fits('Stories, the list');
-        const out = []; for (const i of [0, 1]) { rdOpen(i); await P5.wait(); P5.fits('story ' + (i + 1)); const odd = RD.segs.filter(s => !s.p && !s.w && /[\\u3400-\\u9fff]/.test(s.t || '')).map(s => s.t);
-          out.push(READINGS[P5.l][i].t + ' ' + RD.segs.filter(s => s.w).length + (odd.length ? ' · no word for: ' + odd.join('') : '')); }
-        drillMode = null; go('drill'); return out;` },
-    { name: 'listening', js: `go('drill'); startDrill('listen'); await lsLoad(); await P5.wait(); const its = lsItems().filter(x => x.L === P5.l);
-        P5.ok(its.length === 8 && its.filter(x => x.k === 'd').length === 6, 'Lesson 5 does not have six dialogues and two passages: ' + its.length);
-        P5.ok(its.every(x => document.querySelector('#vDrill [onclick*="' + x.id + '"]')), 'an item of Lesson 5 is not on the menu'); P5.fits('Listening, the menu');
-        const it = its[0]; lsStart(it.id); await P5.wait(); P5.fits('a dialogue, text hidden'); it.q.forEach((q, k) => lsAnswer(k, q[3])); await P5.wait(); P5.fits('a dialogue, answered');
-        const d = lsState().done[it.id]; P5.ok(d && d[0] === d[1] && d[1] === it.q.length, 'the answers were not all counted right: ' + JSON.stringify(d));
-        lsExit(); lsStart(its[7].id); await P5.wait(); P5.fits('a passage'); lsExit(); return its.map(x => x.t);` },
-    { name: 'open-again', reload: true },
-    { name: 'kept', js: `const d = (S.ls && S.ls.done) || lsState().done; if (!Object.keys(d).length) throw new Error('lesson 5 practice: the listening result was not kept'); return Object.keys(d).length;`, noShot: true }] },
-  { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
-    { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [];
+  /* v80, v81: the practice material of Book 3 Lessons 5 and 6, each on the day its first set opens (lessonPractice, above).
+     Each screen is opened on the lesson and worked once; nothing is wider than its window. */
+  lessonPractice(5, '2026-12-26T09:30:00+08:00', 8, 'buru diaozou jiran xiangchu zaibu', '流行', '撞衫'),
+  lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
+  { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], low = innerHeight < 780;
         window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),
-          /* down: how far the card runs under the grades, which are held at the bottom of the screen (0 or less: it ends above them) */
-          at() { scrollTo(0, 0); const d = document.documentElement, g = document.querySelector('#vRev .grades').getBoundingClientRect(), st = document.querySelector('#vRev .stage').getBoundingClientRect(), z = document.querySelector('#vRev .bigzh').getBoundingClientRect();
-            return { down: Math.round(Math.max(st.bottom - g.top, g.bottom - innerHeight)), wide: d.scrollWidth - innerWidth, lines: Math.round(z.height / 70), n: document.querySelectorAll('#vRev .grades button').length }; } };
+          /* down: where the grades would end if they were not held at the bottom of the screen, against that bottom
+             (0 or less: the card and the grades are on screen with that many pixels to spare; more: the card runs under them) */
+          at() { scrollTo(0, 0); const d = document.documentElement, ge = document.querySelector('#vRev .grades'), g = ge.getBoundingClientRect(), st = document.querySelector('#vRev .stage').getBoundingClientRect(), z = document.querySelector('#vRev .bigzh').getBoundingClientRect();
+            return { down: Math.round(st.bottom + parseFloat(getComputedStyle(ge).marginTop) + g.height - innerHeight), wide: d.scrollWidth - innerWidth, lines: Math.round(z.height / 70), n: document.querySelectorAll('#vRev .grades button').length }; } };
         go('rev'); if (!document.querySelector('.banner, #bkBanner, .bkwarn') && !/No backup/.test(document.body.textContent)) throw new Error('fit: the backup banner is not showing');
         for (const w of ws) for (const kind of ['due', 'new']) { FIT.show(w.id, kind); await FIT.wait(); const a = FIT.at();
-          if (a.down > 0 || a.wide > 0 || a.lines > 1 || a.n !== (kind === 'new' ? 2 : 3)) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a)); tall.push([a.down, w.t]); }
+          /* at his iPad's size (796) every answer fits. At the shorter size the promise is tmSitFit's (v81): an answer shows fewer usage
+             phrases where that makes it fit, still one, with how many more there are; one that cannot fit that way is not cut at all */
+          const rows = document.querySelectorAll('#vRev .us-box .us-row').length, all = usOrder(w).length, more = document.querySelector('#vRev .us-more'), cut = all && rows < Math.min(3, all);
+          if (a.wide > 0 || a.lines > 1 || a.n !== (kind === 'new' ? 2 : 3) || (a.down > 0 && (!low || cut))) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a) + (cut ? ' cut to ' + rows : ''));
+          if (a.down > 0) over.push(w.t + ' ' + a.down); tall.push([a.down, w.t]);
+          if (cut) { fewer.push(w.t + ' ' + rows); if (rows < 1 || !more || !more.textContent.includes((all - rows) + ' more')) bad.push(w.t + ' ' + kind + ' shows ' + rows + ' of ' + all + ' phrases and no right "more"'); } }
         if (bad.length) throw new Error('fit: ' + bad.length + ' answers do not fit at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.slice(0, 12).join(' · '));
-        tall.sort((a, b) => b[0] - a[0]); return [ws.length, innerWidth + ' × ' + innerHeight, 'nearest the grades: ' + tall.slice(0, 4).map(x => x[1] + ' ' + x[0]).join(', ')]`, noShot: true },
+        if (low && !fewer.length) throw new Error('fit: at ' + innerHeight + ' px no answer showed fewer phrases, so tmSitFit was not tried');
+        tall.sort((a, b) => b[0] - a[0]); return [ws.length, innerWidth + ' × ' + innerHeight, 'least room to spare: ' + tall.slice(0, 4).map(x => x[1] + ' ' + x[0]).join(', '), 'fewer phrases shown: ' + (fewer.join(', ') || 'none'), 'too tall whatever is cut, so left whole: ' + (over.join(', ') || 'none')]`, noShot: true },
+    /* the card is measured while it turns (the flip is a transform): what tmSitFit decides must not depend on how the card is drawn */
+    { name: 'measured-while-it-turns', noShot: true, js: `const out = [];
+        for (const t of ['基因改造', '智慧型手機', '小題大作', '差一點', '團聚']) { const w = WORDS.find(x => x.t === t && bookOf(x.l) === 3); FIT.show(w.id, 'new'); await FIT.wait();
+          const st = document.querySelector('#vRev .stage.ts'), rows = () => st.querySelectorAll('.us-box .us-row').length, still = rows();
+          st.querySelector('.us-box').outerHTML = usBlock(w); st.style.transform = 'perspective(900px) rotateX(-55deg)'; tmSitFit(); const turning = rows(); st.style.transform = '';
+          if (still !== turning) throw new Error('fit: ' + t + ' shows ' + still + ' phrases measured still and ' + turning + ' measured in the middle of its flip'); out.push(t + ' ' + still); }
+        return out` },
     ...['行行出狀元', '世界麵包大賽', '小題大作', '智慧型手機', 'X分之Y', '一般來說'].map((t, i) => ({ name: 'word-' + (i + 1), js: `const w = WORDS.find(x => x.t === '${t}' && bookOf(x.l) === 3); FIT.show(w.id, 'due'); await FIT.wait(250);
         return [w.t, w.p, FIT.at(), document.querySelectorAll('#strokeHost > *').length]` })),
     { name: 'x-fen-zhi-y-front', js: `const w = WORDS.find(x => x.t === 'X分之Y'); TS.force = { id: w.id, kind: 'due' }; tmSitNext(); const st = document.querySelector('#vRev .stage');

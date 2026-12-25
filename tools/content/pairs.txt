@@ -648,3 +648,74 @@ side: 再 | 票再貴，我也要買。 | However expensive the tickets are, I'm
 這個遊戲___好玩，你也不能玩一整天。 | 再 | However much fun this game is, you can't play it all day. | 好玩, then 也 → 再.
 你___上線訂票，好位子就都沒了。 | 再不 | If you don't get online and book soon, the good seats will all be gone. | A warning, then 就…了 → 再不.
 天氣___熱，他也穿著那件外套。 | 再 | However hot it gets, he keeps that jacket on. | 熱, then 也 → 再.
+
+# Book 3 Lesson 6 (25 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). Two of the four use pick: lines:
+# 一方面 and 一邊 are both said twice, so a blank beside the other half would give the answer away, and 不說 and
+# 不但 stand in different places, so only whole sentences can ask "may 不說 take two good things?".
+== yinweicai | 因為…才／因為…所以 | 1.10 → 3.6
+choices: 才 / 所以
+test: "Only because": the one reason, without which it would not have happened; always something already done, often ending in 的 → 才. A plain cause and its result, or anything still to come (a plan, tomorrow) → 所以.
+points: 才=g36-1 所以=n10-5
+side: 才 | 我因為錯過了公車，才走路回家的。 | I only walked home because I missed the bus: had I caught it, I would have ridden.
+side: 所以 | 我因為錯過了公車，所以走路回家了。 | I missed the bus, so I walked home: a cause, then its result.
+我表哥因為想照顧父母，___搬回農村去的。 | 才 | My cousin only moved back to the village because he wanted to look after his parents. | The one reason, already done, ending in 的 → 才.
+我因為明天有考試，___今天晚上不能跟你們去夜市。 | 所以 | I have a test tomorrow, so I can't go to the night market with you tonight. | Nothing has happened yet; a reason for tonight's plan → 所以, never 才.
+我是因為捷運出問題___遲到的。 | 才 | I was only late because the MRT broke down. | 是因為…才…的: without that I would have been on time → 才.
+因為下個週末有很多人要來觀光，___表哥打算多摘一些番茄。 | 所以 | A lot of visitors are coming next weekend, so my cousin plans to pick more tomatoes. | A plan, not something done; and 所以 stands before the subject → 所以.
+因為房東要賣房子，我___搬家的。 | 才 | I only moved because the landlord was selling the place. | Only for that reason, already done, ending in 的; 才 stands after the subject → 才.
+因為颱風快來了，___明天的市集不辦了。 | 所以 | A typhoon is on its way, so tomorrow's market is off. | About tomorrow → 所以.
+我本來不吃番茄，因為表哥種的特別甜，___開始吃的。 | 才 | I never used to eat tomatoes; I only started because the ones my cousin grows are so sweet. | Without that reason I would not have started → 才…的.
+這個月因為天天下雨，___蔬菜都變貴了。 | 所以 | It has rained every day this month, so vegetables have all gone up in price. | A plain cause and its result, before the subject, with 了 at the end → 所以.
+這個農村因為有了週末市集，___熱鬧起來的。 | 才 | This village only came to life because of the weekend market. | No market, no life: the one reason, ending in 的 → 才.
+因為小農的蔬菜不用農藥，___很多人願意多花一點錢買。 | 所以 | Small farmers grow their vegetables without pesticide, so a lot of people are willing to pay a bit more for them. | A plain cause and what follows from it, before the subject → 所以.
+
+== bushuo | …不說，也／不但…還 | 3.4 → 3.6
+choices: 不說 / 不但
+test: …不說，…也 is only for complaining: the first complaint, 不說, then a second one on top. Two good things take 不但 + A，還 + B. The place differs too: 不說 follows the first complaint, 不但 stands before A.
+points: 不說=g36-2 不但=g34-1
+side: 不說 | 這個市集的蔬菜貴不說，也不新鮮。 | The vegetables at this market are expensive, and what's worse, they aren't fresh: two complaints.
+side: 不但 | 這個市集的蔬菜不但便宜，還很新鮮。 | The vegetables at this market are not only cheap, they're fresh too: two good things.
+那家餐廳的菜貴___，老闆也不太友善。 | 不說 | That restaurant is expensive, and on top of that the owner isn't very friendly. | Two complaints; 不說 follows the first → 不說.
+這種番茄___長得快，還特別甜。 | 不但 | This kind of tomato not only grows fast, it's especially sweet too. | Two good things; 不但 stands before the first → 不但.
+住在鄉下交通不方便___，晚上也沒什麼地方可以去。 | 不說 | Living in the countryside, getting around is a nuisance, and what's more there's nowhere to go at night. | Two complaints, the second on top of the first → 不說.
+我表哥___會種菜，還會自己做堆肥。 | 不但 | My cousin can not only grow vegetables, he makes his own compost as well. | Two things he is good at → 不但…還.
+這個學期功課多___，考試也特別難。 | 不說 | There's a lot of homework this term, and to make it worse the tests are especially hard. | Two complaints → …不說，…也.
+新來的老師___很有耐心，還常常請我們喝飲料。 | 不但 | The new teacher is not only patient, she often treats us to drinks too. | Two good things about her → 不但…還.
+這班捷運擠___，冷氣也壞了。 | 不說 | This MRT train is packed, and to make things worse the air conditioning is broken. | Two complaints; 不說 follows the first → 不說.
+這間套房___離捷運站很近，還比我現在住的便宜。 | 不但 | This studio is not only close to the MRT, it's cheaper than where I live now. | Two good points → 不但…還.
+種菜辛苦___，收入也不穩定。 | 不說 | Growing vegetables is hard work, and on top of that the income isn't steady. | Two complaints → …不說，…也.
+pick: 表哥種的蔬菜不但新鮮，還很便宜。 | 表哥種的蔬菜新鮮不說，也很便宜。 || The vegetables my cousin grows are not only fresh, they're cheap too. || Two good things → 不但…還. …不說 is only for complaining.
+pick: 那個農村不但安靜，還很漂亮。 | 那個農村安靜不說，也很漂亮。 || That village is not only quiet, it's pretty too. || Nothing here is a complaint → 不但…還, not …不說.
+
+== yifangmian | 一方面／一邊 | 2.1 → 3.6
+choices: 一方面 / 一邊
+test: Two actions going on at the same moment → 一邊…一邊. Two reasons for one thing, or two sides of it, with nothing being done at once → 一方面…一方面.
+points: *=g36-7
+side: 一邊 | 我一邊走路，一邊看手機。 | I look at my phone as I walk: two actions at the same moment.
+side: 一方面 | 我走路上學，一方面可以運動，一方面也可以省錢。 | I walk to school: for one thing it's exercise, and for another it saves money: two reasons.
+pick: 表哥一邊摘番茄，一邊跟客人聊天。 | 表哥一方面摘番茄，一方面跟客人聊天。 || My cousin chats with the customers while he picks tomatoes. || Two actions at the same moment → 一邊…一邊.
+pick: 我想搬到鄉下去，一方面空氣好，一方面房租也便宜。 | 我想搬到鄉下去，一邊空氣好，一邊房租也便宜。 || I want to move to the countryside: for one thing the air is good, and for another the rent is low. || Two reasons, and no action at all → 一方面…一方面.
+pick: 我喜歡一邊逛市集，一邊吃東西。 | 我喜歡一方面逛市集，一方面吃東西。 || I like to eat as I wander round the market. || Walking round and eating at once → 一邊…一邊.
+pick: 表哥不用農藥，一方面是為了健康，一方面也是為了保護土地。 | 表哥不用農藥，一邊是為了健康，一邊也是為了保護土地。 || My cousin uses no pesticide: partly for health, and partly to protect the land. || Two reasons for one decision → 一方面…一方面.
+pick: 我室友每天一邊做飯，一邊唱歌。 | 我室友每天一方面做飯，一方面唱歌。 || My roommate sings while she cooks, every day. || Cooking and singing at once → 一邊…一邊.
+pick: 我不想自己開車去，一方面不好停車，一方面油錢也很貴。 | 我不想自己開車去，一邊不好停車，一邊油錢也很貴。 || I don't want to drive there myself: for one thing parking is hard, and for another petrol is expensive. || Two reasons → 一方面…一方面.
+pick: 老師一邊說，一邊把重要的句子寫在黑板上。 | 老師一方面說，一方面把重要的句子寫在黑板上。 || The teacher writes the important sentences on the board as she talks. || Talking and writing at once → 一邊…一邊.
+pick: 我每個週末都去市集買菜，一方面蔬菜比較新鮮，一方面也可以支持小農。 | 我每個週末都去市集買菜，一邊蔬菜比較新鮮，一邊也可以支持小農。 || I buy my vegetables at the market every weekend: for one thing they are fresher, and for another it supports small farmers. || Two reasons for one habit → 一方面…一方面.
+
+== zaijiashang | 再加上／再說 | 3.2 → 3.6
+choices: 再加上 / 再說
+test: One more cause on the pile, and then what came of it (所以…, 難怪…) → 再加上. A decision or a suggestion is already on the table and you add one more argument for it, then stop → 再說.
+points: 再加上=g36-3 再說=g32-3
+side: 再加上 | 那家店很遠，再加上今天下雨，所以我沒去。 | That shop is far, and with today's rain on top of that, I didn't go: one more cause, then what came of it.
+side: 再說 | 我不去那家店了，太遠了，再說，今天還下雨。 | I'm not going to that shop: it's too far, and besides, it's raining today: one more argument, and it stops there.
+今年夏天特別熱，___兩個月沒下雨，田裡的蔬菜都長不好。 | 再加上 | This summer was especially hot, and with two months without rain on top of that, nothing in the fields grew well. | One more cause, then what came of it → 再加上.
+我不想搬到鄉下去。那裡交通不方便，___，我也不會種菜。 | 再說 | I don't want to move to the countryside. Getting around is hard there, and besides, I can't grow vegetables. | The point is made; one more argument for it, then stop → 再說.
+表哥的番茄品種好，___他不用農藥，難怪每次市集都很快就賣完了。 | 再加上 | My cousin's tomatoes are a good variety, and on top of that he uses no pesticide; no wonder they sell out fast at every market. | A second cause, then 難怪 and the result → 再加上.
+今天別去市集了吧，外面在下雨，___，家裡還有很多菜。 | 再說 | Let's not go to the market today: it's raining, and besides, we still have plenty of vegetables at home. | A suggestion, then one more argument for it → 再說.
+這個農村風景漂亮，___空氣很好，所以週末來觀光的人越來越多。 | 再加上 | The village is pretty, and the air is good on top of that, so more and more people come to visit at weekends. | Cause on cause, then 所以 → 再加上.
+這間套房我不租了。房租太貴，___，離捷運站也太遠。 | 再說 | I'm not taking this studio. The rent is too high, and besides, it's too far from the MRT. | The decision is made; one more argument, then stop → 再說.
+我昨天熬夜，___今天早上捷運出問題，所以上課遲到了。 | 再加上 | I stayed up late last night, and then the MRT had trouble this morning on top of that, so I was late for class. | Two causes, then 所以 and the result → 再加上.
+我們坐捷運去吧，開車去不好停車，___，現在路上一定塞車。 | 再說 | Let's take the MRT: parking is hard if we drive, and besides, the roads are sure to be jammed now. | A suggestion, then one more argument for it → 再說.
+這間套房離捷運站很近，___房租不貴，所以很快就租出去了。 | 再加上 | This studio is close to the MRT, and the rent is low on top of that, so it was let in no time. | Cause on cause, then 所以 → 再加上.
+你不用買這麼多番茄，我們兩個人吃不完，___，放久了也不新鮮。 | 再說 | You don't need to buy this many tomatoes: the two of us can't finish them, and besides, they won't stay fresh if they sit around. | Advice, then one more argument for it → 再說.

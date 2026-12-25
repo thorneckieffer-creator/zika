@@ -118,6 +118,25 @@ function tmFront(w,peek,onPeek){
       ${window.usHint?usHint(w):''}`;
 }
 
+
+/* The answer in two columns (an iPad on its side) is on screen whole, with its grades, before any scrolling. Where
+   showing fewer usage phrases makes it so, it shows two, or one, and "N more" opens the rest. Where it does not (the
+   left column is the tall one, or one phrase is still too many) nothing is cut and the card scrolls under the held
+   grades as before. It measures the layout (offsetTop, offsetHeight), not what is drawn: it runs when the stroke boxes
+   arrive, in the middle of the card's flip, and a turning card is drawn shorter than it is. */
+function tmSitFit(){
+  if(view!=='rev'||!matchMedia('(min-width:900px) and (max-height:900px)').matches)return;
+  const st=document.querySelector('#vRev .stage.ts'), g=document.querySelector('#vRev .grades'), box=st&&st.querySelector('.us-box'), w=box&&byId[box.dataset.w];
+  if(!w||!g)return;
+  let top=0; for(let e=st;e;e=e.offsetParent)top+=e.offsetTop;
+  const room=innerHeight-top-parseFloat(getComputedStyle(g).marginTop)-g.offsetHeight-1, all=box.outerHTML;   /* 1: the sizes are whole pixels */
+  if(st.offsetHeight<=room)return;
+  for(let n=box.querySelectorAll('.us-row').length-1;n>=1;n--){
+    st.querySelector('.us-box').outerHTML=usBlock(w,false,n);
+    if(st.offsetHeight<=room)return;
+  }
+  st.querySelector('.us-box').outerHTML=all;
+}
 function tmSitRender(){
   const el=document.getElementById('vRev'); if(!el)return;
   badge();
@@ -161,6 +180,7 @@ function tmSitRender(){
   if(TS.revealed){
     if(S.settings.strokeAnim&&document.getElementById('strokeHost'))renderStrokes('strokeHost',zh,{});
     try{const st=el.querySelector('.stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(w.t));}catch(e){}
+    if(S.settings.strokeAnim)ensureHW().then(tmSitFit); else tmSitFit();   /* once the stroke boxes are in: renderStrokes asked first, so they are */
   }else if(TS.spoke!==w.id+kind){
     TS.spoke=w.id+kind; if(S.settings.autoplayAudio)setTimeout(()=>{if(TS.cur===w.id&&view==='rev')speakWord(w.id);},200);
   }

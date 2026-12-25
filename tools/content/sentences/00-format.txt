@@ -11,6 +11,8 @@
 #   English   plain, natural English for what the sentence means
 #   target    the course word the sentence is for (as WORDS writes it); for a grammar point's own sentence, the pattern
 #             with … between its pieces (不管…都); for a Core 1000 sentence, the Core 1000 word
+#             Where one lesson lists a word twice (Book 3 Lesson 7: 亂 the adverb, 亂 the state verb), a plain target is
+#             the first of the two and the second is named by its id:  亂 w1677
 #   grammar   the grammar point's id (g31-1) when the sentence shows one; empty otherwise
 #
 # Every word of a covered lesson (not a name) has three sentences: short 6–10 characters, middle 10–16, long 16–24 with
