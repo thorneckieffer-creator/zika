@@ -24,18 +24,20 @@ for (const t of takes) {
 }
 writeFileSync(cacheFile, JSON.stringify(cache));
 const sp = statsOf(tracks, [...tracks.keys()]);
+/* a Taiwan reading whose tone differs from the mainland one: unmeasured, it cannot be kept */
+const tonal = it => it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== 5 && it.ml[i] !== it.want[i]);
 function judge(t) {
   const it = items[t.key], n = it.syl.length, tr = tracks.get(t.file);
   if (!n) return { status: 'latin', bad: 0, score: 1, heard: [], tw: false };
-  if (tr.voiced.length < 6) return { status: 'no pitch', bad: n, score: 0, heard: [], tw: it.tw.length > 0 };
+  if (tr.voiced.length < 6) return { status: 'no pitch', bad: n, score: 0, heard: [], tw: tonal(it) };
   const a = app.tcAnalyse(null, 0, n, sp, tr);
-  if (!a || a.syl.length !== n || a.syl.some(s => !s)) return { status: 'not cut', bad: n, score: 0, heard: [], tw: it.tw.length > 0 };
+  if (!a || a.syl.length !== n || a.syl.some(s => !s)) return { status: 'not cut', bad: n, score: 0, heard: [], tw: tonal(it) };
   const heard = a.syl.map(s => s.tone); let bad = 0, score = 0, graded = 0;
   a.syl.forEach((s, i) => { const want = it.want[i]; if (want === 5) return; graded++;
     const low = want === 3 && s.tone === 4 && s.p[3] < 0.85;
     if (app.tcJudge(s, want) !== 'ok' && !low) bad++; score += s.p[want - 1]; });
   /* the mainland way: at a syllable whose tone sets the two readings apart, the mainland tone is what is measured */
-  const tw = it.tw.some(i => it.ml && it.ml[i] !== it.want[i] && it.ml[i] !== 5 && heard[i] === it.ml[i] && app.tcJudge(a.syl[i], it.want[i]) !== 'ok');
+  const tw = it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== it.want[i] && it.ml[i] !== 5 && heard[i] === it.ml[i] && app.tcJudge(a.syl[i], it.want[i]) !== 'ok');
   return { status: 'ok', bad, score: graded ? score / graded : 1, heard, tw };
 }
 const by = {}; for (const t of takes) (by[t.key] = by[t.key] || []).push({ ...t, ...judge(t) });
