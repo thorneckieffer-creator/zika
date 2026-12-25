@@ -145,7 +145,7 @@ By group, syllables agreeing: 曉臻 Taiwan readings 17/30, one reading of sever
 **What the measurement shows so far.**
 
 - **On the Taiwan readings, three voices are measured the same way, and it is not the course's way.** 和 (hàn) is measured second tone in 曉臻, 雲哲 and ElevenLabs; 炸 (zhá) and 喂 (wéi) fourth in all three; 亞洲 (Yà-) third-first or third-second in all three; 下載 (-zài) fourth-third in all three. That is what one would measure if all three say hé, zhà, wèi, Yǎzhōu and xiàzǎi. An ear has to confirm it, but if so no voice says these words the course's way unless it is told to: the reading has to be pinned.
-- **Only two of the four sources can be pinned.** Azure takes the reading of every syllable (`<phoneme alphabet="sapi">`, bopomofo); BreezyVoice takes `字[:ㄓㄚ2]`. ElevenLabs is given the characters and nothing else through this route, and the read-aloud service refuses SSML it would not have produced itself.
+- **Only two of the four sources can be pinned.** Azure takes the reading of every syllable (`<phoneme alphabet="sapi">`, bopomofo); BreezyVoice takes `字[:ㄓㄚ2]`. (Out of date since 26 December 2026: `eleven_v4` takes IPA between slashes, [Kate](#kate-elevenlabs-the-pack).) ElevenLabs is given the characters and nothing else through this route, and the read-aloud service refuses SSML it would not have produced itself.
 - **A third tone at the end of a word is where 曉臻 and the analysis part company.** 你好, 可以, 小姐, 哪裡 and 水果 are all measured second-fourth: the last syllable falls and does not rise. Whether that is a right Taiwanese third tone which the classifier takes for a fourth, or a wrong clip, is one of the things the listening session settles; it is also V0's second largest pair.
 - **The nine and the five clips are too few to rank anything.** ElevenLabs' 7 of 15 against the packs' 6 and 10 on the same words, and BreezyVoice's 4 of 9 against 8 and 6, are counts, not rates.
 
@@ -173,6 +173,40 @@ One card a word, with the reading it should have; under it the sources' clips as
 2. **An Azure key, if (b) is to run**: a Speech resource on the paid tier (the licence clause is for the paid tier; the whole set is under $8) and its key and region in `~/.config/zika/azure.json`. Then `node tools/voice_v1.mjs azure`.
 3. **A yes to the other 53 ElevenLabs words** (106 credits of the 2,525 left on the free plan), and to BreezyVoice when the Mac has memory to spare.
 4. After any of those: `node tools/voice_v1.mjs score`, then `blind`, and the page holds the new clips.
+
+## Kate (ElevenLabs), the pack
+
+Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **The clips are made and packed; the app does not use them yet, and nobody has listened to them.** The app never calls ElevenLabs: the pack is a static file like the others.
+
+**What there is.** `assets/audio-kate.pack` and its index: 2,438 clips under 2,444 keys, 11.1 MB, mono, 24 kHz, trimmed and levelled. Every word and single character of Book 3 Lessons 1–8, Book 2 and Book 1. 種, 長, 得, 了 and 當 have a clip for each reading (`字@pinyin`). Nothing was left out.
+
+**ElevenLabs can be pinned after all.** V1 below says it cannot. With `eleven_v4` the exact sound in IPA between slashes is followed (`/ɕiŋ˥ tɕʰi˧˥/` for 星期). Every Taiwan reading and every word with a character of several readings was sent that way, the rest as characters.
+
+**The answer key is the course's pinyin**, also for the 13 words where `readings.json` disagrees ([above](#v0--what-the-audit-found)): the pinyin is what the card shows.
+
+**What the measurement says** (tones only: it cannot hear a wrong consonant or vowel, so it cannot tell hàn from kàn):
+
+| | |
+|---|---|
+| Good on the first take | 2,049 of 2,438 (84%) |
+| Good after up to three takes | 2,274 (93%) |
+| Still flagged, best take kept | 164 (7%), 13 of them among the 104 Taiwan readings |
+| Taiwan readings measured the mainland way | 0 |
+
+A flag is a suspect, not a verdict: the analysis itself misses 12–15% of a new voice's correct syllables. A third tone that only falls low is counted as right. The 13 Taiwan readings still flagged measure as neither reading, so the rule that leaves a mainland reading out did not apply to them; all 104 are on the listening page. One spelling test was also transcribed: 14 of 15 words came back as the right syllables.
+
+**What it cost**: see [costs.md](costs.md). 171 batches of up to 23 words.
+
+**How it is made** (work files in `~/.cache/zika-voice/kate/`, outside the repository; the connector does the generating, so there is no key):
+
+1. `tools/voice_kate_plan.py` lists the clips, their readings and which go as IPA.
+2. `tools/voice_kate.py next <lessons>` prints the next batches, retakes included. Each starts with a throwaway 你好. Long IPA batches run together, so a batch stops growing at 230 characters; one that does not cut cleanly is asked for again in smaller ones.
+3. `tools/voice_kate.py join <file> <batch>:<credits> …` cuts the audio on its silences, and `tools/voice_kate_judge.mjs` measures every take and keeps the best.
+4. `tools/voice_kate.py pack` writes the pack; `tools/voice_kate_page.py` writes the listening page, `~/Desktop/kate-check/index.html`: the 104 Taiwan readings, the 151 other flagged clips and 30 at random.
+
+Lessons learned: ask for about eight batches at a time (more are queued by the service and hold up the join); never transcribe a joined file (202 credits); never send a batch twice to retry it.
+
+**Still to do**: Thorne's listening check and the remakes from it; the voice in the app (prompt 12, stage 2); then the usage phrases, as a release of their own.
 
 ## Tone coach (聲調教練, beta; analysis rebuilt in v52)
 
