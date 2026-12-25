@@ -69,11 +69,12 @@ def cmd_next(lessons):
     todo = wanted(st, items, chosen, lessons)
     split = set(st.get('split', []))                              # batches that did not cut: their words go in smaller ones
     size = SIZE
+    long = lambda g: sum(len(text_of(i, m)) for i, m, _ in g) > 230          # long IPA texts are the ones that fail to cut
     groups = []
     while todo:
         small = todo[0][0]['key'] in split
         g = [todo.pop(0)]
-        while todo and len(g) < (11 if small else size) and (todo[0][0]['key'] in split) == small and todo[0][2] == g[0][2]:
+        while todo and len(g) < (11 if small else size) and (todo[0][0]['key'] in split) == small and todo[0][2] == g[0][2] and not long(g):
             g.append(todo.pop(0))
         groups.append(g)
     if len(groups) > 1 and len(groups[-1]) < 6 and groups[-1][0][2] == groups[-2][0][2] and len(groups[-1]) + len(groups[-2]) <= size + 6:
