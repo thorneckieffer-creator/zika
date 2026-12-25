@@ -143,9 +143,9 @@
 我前年去過日本。 | Wǒ qiánnián qù guò Rìběn. | I went to Japan the year before last. | 前年 | 
 我們前年一起去花蓮玩過一次。 | Wǒmen qiánnián yìqǐ qù Huālián wán guò yí cì. | We took a trip to Hualien together the year before last. | 前年 | 
 這間房子前年房租是一萬五，今年房東又加了兩千。 | Zhè jiān fángzi qiánnián fángzū shì yíwàn wǔ, jīnnián fángdōng yòu jiā le liǎngqiān. | The rent on this place was fifteen thousand the year before last, and this year the landlord raised it another two thousand. | 前年 | 
-我的手機不見了！ | Wǒ de shǒujī bùjiànle! | My phone is gone! | 不見了 | 
-我放在桌上的錢包不見了。 | Wǒ fàng zài zhuō shàng de qiánbāo bùjiànle. | The wallet I left on the table has disappeared. | 不見了 | 
-我明明把傘放在門口，怎麼出門的時候就不見了？ | Wǒ míng míng bǎ sǎn fàng zài ménkǒu, zěnme chūmén de shíhòu jiù bùjiànle? | I know I left my umbrella by the door, so how was it gone when I went out? | 不見了 | 
+我的手機不見了！ | Wǒ de shǒujī bújiànle! | My phone is gone! | 不見了 | 
+我放在桌上的錢包不見了。 | Wǒ fàng zài zhuō shàng de qiánbāo bújiànle. | The wallet I left on the table has disappeared. | 不見了 | 
+我明明把傘放在門口，怎麼出門的時候就不見了？ | Wǒ míng míng bǎ sǎn fàng zài ménkǒu, zěnme chūmén de shíhòu jiù bújiànle? | I know I left my umbrella by the door, so how was it gone when I went out? | 不見了 | 
 他送我一朵(duǒ)花。 | Tā sòng wǒ yì duǒ huā. | He gave me a flower. | 朵 | 
 我在路上看到一朵(duǒ)很漂亮的花。 | Wǒ zài lùshàng kàndào yì duǒ hěn piàoliàng de huā. | I saw a really pretty flower on the way. | 朵 | 
 情人節的時候，他買了九十九朵(duǒ)紅色的花送給女朋友。 | Qíng rén jié de shíhòu, tā mǎi le jiǔshíjiǔ duǒ hóngsè de huā sòng gěi nǚpéngyǒu. | On Valentine's Day he bought ninety-nine red flowers for his girlfriend. | 朵 | 
@@ -246,7 +246,7 @@
 老師叫我們用中文寫日記。 | Lǎoshī jiào wǒmen yòng Zhōngwén xiě rìjì. | The teacher told us to keep a diary in Chinese. | 日記 | 
 我小時候每天都寫日記，長(zhǎng)大以後就沒時間寫了。 | Wǒ xiǎoshíhòu měitiān dōu xiě rìjì, zhǎng dà yǐhòu jiù méi shíjiān xiě le. | When I was little I wrote in my diary every day, but once I grew up I didn't have time anymore. | 日記 | 
 我忘了帶鑰匙。 | Wǒ wàngle dài yàoshi. | I forgot my keys. | 鑰匙 | 
-我的鑰匙不見了，進不了(liǎo)家門。 | Wǒ de yàoshi bùjiànle, jìn bù liǎo jiā mén. | I lost my keys and can't get into my place. | 鑰匙 | 
+我的鑰匙不見了，進不了(liǎo)家門。 | Wǒ de yàoshi bújiànle, jìn bù liǎo jiā mén. | I lost my keys and can't get into my place. | 鑰匙 | 
 房東給了我兩把鑰匙，一把是大門的，一把是房間的。 | Fángdōng gěi le wǒ liǎng bǎ yàoshi, yì bǎ shì dàmén de, yì bǎ shì fángjiān de. | The landlord gave me two keys: one for the front door and one for my room. | 鑰匙 | 
 這棟大樓的電梯壞了。 | Zhè dòng dàlóu de diàntī huài le. | The elevator in this building is broken. | 電梯 | 
 我們搭電梯上去吧，十二樓太高了。 | Wǒmen dā diàntī shàng qù ba, shí'èr lóu tài gāo le. | Let's take the elevator up; the twelfth floor is too high. | 電梯 | 

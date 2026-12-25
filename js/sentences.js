@@ -308,14 +308,17 @@ function snKey(e){
 /* ---------- the word page, in the dictionary ---------- */
 /* For a course word with a page: 搭配 (the chunks it turns up in), 句子 (its sentences, each with a speaker), 比一比 (its
    nearest confusable and the test that decides). Filled in once the sentences are loaded. */
-function snPageOf(cws){
-  if(!snReady())return null;
-  const live=shLesson(), has=w=>SENTENCES.p[w.id]||SENTENCES.w[w.id];
-  const w=cws.filter(has).sort((a,b)=>(a.l<=live)-(b.l<=live)||a.l-b.l).pop();
-  return w?{w,p:SENTENCES.p[w.id]||{},ss:(SENTENCES.w[w.id]||[]).map(i=>snIdx().list[i]).filter(s=>s.L<=live).sort((a,b)=>!!b.src-!!a.src)}:null;
+/* The pages of an entry: one for each of its course words he has met that has one, in the book's order (亂 the adverb
+   and 亂 the adjective of one lesson; 理想 of two lessons); before he has met any, the last one's. */
+function snPagesOf(cws){
+  if(!snReady())return [];
+  const live=shLesson(), has=cws.filter(w=>SENTENCES.p[w.id]||SENTENCES.w[w.id]), met=has.filter(w=>w.l<=live);
+  return (met.length?met:has.slice(-1)).map(w=>({w,p:SENTENCES.p[w.id]||{},ss:(SENTENCES.w[w.id]||[]).map(i=>snIdx().list[i]).filter(s=>s.L<=live).sort((a,b)=>!!b.src-!!a.src)}));
 }
-function snPageHtml(P){
+/* which is true of more than one page: each says whose it is, by its part of speech and its meaning */
+function snPageHtml(P,which){
   const head=dcHead(P.w.t), out=[];
+  if(which)out.push(`<div class="dc-sec sn-whose">${P.w.pos?`<span class="tag">${lvPosHtml(P.w.pos)}</span> `:''}${esc(P.w.m)}</div>`);
   if(P.p.c&&P.p.c.length)out.push(`<div class="dc-sec"><div class="dc-lab">搭配 · what it goes with</div><div class="sn-col">${P.p.c.map(c=>`<span>${dcZh(c)}</span>`).join('')}</div></div>`);
   if(P.ss.length)out.push(`<div class="dc-sec"><div class="dc-lab">句子 · tap ▶ to hear</div>${P.ss.map(s=>`<div class="sn-row"><button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><div><div class="zh">${snSrc(s)}${dcZh(s.zh)}</div><div class="us-sub">${S.settings.showPy!==false?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div></div>`).join('')}</div>`);
   if(P.p.v)out.push(`<div class="dc-sec"><div class="dc-lab">比一比</div><div class="sn-cmp"><b class="zh">${esc(head)}</b> or <b class="zh">${dcZh(P.p.v[0])}</b>? ${esc(P.p.v[1])}</div></div>`);
@@ -324,7 +327,7 @@ function snPageHtml(P){
 function snPageFill(M){
   const host=document.getElementById('dcPage'); if(!host||!M.cws.length)return;
   if(!snReady()){snLoad().then(ok=>{if(ok&&dcTop()===M.t)snPageFill(M);});return;}
-  const P=snPageOf(M.cws); host.innerHTML=P?snPageHtml(P):'';
+  const Ps=snPagesOf(M.cws); host.innerHTML=Ps.map(P=>snPageHtml(P,Ps.length>1)).join('');
 }
 /* the answer side of a card: the 搭配 line only, the rest one tap away */
 function snCollo(w){

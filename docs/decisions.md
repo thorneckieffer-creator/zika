@@ -2,6 +2,14 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-25 — v82, Lesson 7
+
+- **Written while the checker had v81, in a scratch copy of the tools.** The first three writers (usage, the two halves of the sentences) and the listening writer checked one file outside the repository with `--file`; the other three (word pages, pairs, stories) worked in a copy of `tools/` and `data/` in the scratch folder, where the checkers run as they do here. Nothing the checker was testing moved, and Lesson 7 was whole by the time v81 passed. The files came into the repository after v81's commit; pairs and stories only by lines added.
+- **Lesson 7 lists 亂 twice** (the adverb, the state verb), the first such lesson. The usage file and the word pages already had a way to say which; the sentences did not, and filed all six under the first. A target can now name the second by its id (`亂 w1677`), as a word page's heading does. Ids, not parts of speech, because an id is what the data is keyed by and never changes.
+- **A Core 1000 word's 一 and 不 are written as said.** A writer's sentence came back with 一半 yībàn. The official list writes the dictionary tone inside a word; the course writes the tone that is said, and so does every other syllable of the same sentence. Four words changed (一半, 一塊, 一切, 不見了); 23 sentence entries shown since v72 (19 sentences and four other ways) and ten listening lines are corrected (the checker found the listening still read yībàn: the rule now sits in the reader both tools share). The Core 1000 list itself (Brain → TOCFL) still shows the official spelling: it is their list.
+- **The grammar drill's head is one line.** v81's "exit" made it wrap on the phone (the checker's remark): the pattern's name is what gives way, with an ellipsis; it is a reminder, the other two are needed.
+- **Stories for Lesson 7 keep away from what the word list suggests the book's own texts are about** in plot (a flatmate's cat; a Sunday dinner), though the theme is the lesson's, as its vocabulary makes it.
+
 ## 2026-12-25 — v81, Lesson 6
 
 - **Seven writers, and the first three wrote outside the repository.** The usage phrases and the two halves of the sentences were written in the scratch folder and checked with `--file` while the checker was still on v80, so that nothing it looked at moved; the word pages, pairs, stories and listening were written in place after v80 was committed. A writer's file is installed only by this session.

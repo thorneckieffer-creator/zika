@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applib  # noqa: E402
-from check_usage import Reader, head_of, word_groups, NUM  # noqa: E402
+from check_usage import Reader, head_of, word_groups, said_tones, NUM  # noqa: E402
 from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 
 ROOT = applib.ROOT
@@ -121,7 +121,7 @@ def main():
             if int(lv) <= 3:
                 low.update(HAN.findall(f))
                 if f not in reader.words:
-                    g = word_groups({'t': f, 'p': py})
+                    g = said_tones(f, word_groups({'t': f, 'p': py}))      # 一半 yíbàn, as the sentences read it
                     if g:
                         reader.words[f] = g
     reader.maxlen = max(len(t) for t in reader.words)

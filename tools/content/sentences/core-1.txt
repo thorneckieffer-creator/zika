@@ -57,7 +57,7 @@
 我第一天上班就遲到了，好丟臉。 | Wǒ dìyī tiān shàngbān jiù chídào le, hǎo diū liǎn. | I was late on my very first day at work. So embarrassing. | 第一 | 
 她這次考試考了全班第一名，媽媽高興得請全家吃大餐。 | Tā zhè cì kǎoshì kǎo le quán bān dìyī míng, māma gāoxìng de qǐng quánjiā chī dà cān. | She came first in her class on this test, and her mom was so happy she took the whole family out for a big meal. | 第一 | 
 你講慢一點好嗎？ | Nǐ jiǎng màn yìdiǎn hǎo ma? | Could you speak a bit slower? | 講 | 
-老師講的話我只聽懂一半。 | Lǎoshī jiǎng de huà wǒ zhǐ tīng dǒng yībàn. | I only understood half of what the teacher said. | 講 | 
+老師講的話我只聽懂一半。 | Lǎoshī jiǎng de huà wǒ zhǐ tīng dǒng yíbàn. | I only understood half of what the teacher said. | 講 | 
 我室友講電話的聲音很大，我在房間裡都聽得很清楚。 | Wǒ shìyǒu jiǎng diànhuà de shēngyīn hěn dà, wǒ zài fángjiān lǐ dōu tīng de hěn qīngchǔ. | My roommate talks so loudly on the phone that I can hear every word from my room. | 講 | 
 你報名那個課了嗎？ | Nǐ bào míng nàge kè le ma? | Have you signed up for that class? | 名 | 
 這家餐廳很有名，週末都要等很久。 | Zhè jiā cāntīng hěn yǒumíng, zhōumò dōu yào děng hěn jiǔ. | This restaurant is famous; on weekends you have to wait a long time. | 名 | 
@@ -233,9 +233,9 @@
 我不太會畫畫。 | Wǒ bútài huì huà huà. | I'm not very good at drawing. | 畫 | 
 他畫的貓很可愛，像真的一樣。 | Tā huà de māo hěn kě'ài, xiàng zhēnde yíyàng. | The cat he drew is really cute; it looks real. | 畫 | 
 我妹妹從小就很喜歡畫畫，現在想去法國學畫畫。 | Wǒ mèimei cóng xiǎo jiù hěn xǐhuān huà huà, xiànzài xiǎng qù Fǎguó xué huà huà. | My sister has loved drawing since she was little, and now she wants to study painting in France. | 畫 | 
-一切都很順利。 | Yīqiè dōu hěn shùnlì. | Everything went smoothly. | 一切 | 
-搬到新家以後，一切都還習慣嗎？ | Bān dào xīn jiā yǐhòu, yīqiè dōu hái xíguàn ma? | Are you settling in to everything since you moved? | 一切 | 
-剛來台灣的時候一切都很新鮮，每天都想出去走走。 | Gāng lái Táiwān de shíhòu yīqiè dōu hěn xīnxiān, měitiān dōu xiǎng chūqù zǒuzou. | When I'd just arrived in Taiwan everything felt new, and I wanted to go out and explore every day. | 一切 | 
+一切都很順利。 | Yíqiè dōu hěn shùnlì. | Everything went smoothly. | 一切 | 
+搬到新家以後，一切都還習慣嗎？ | Bān dào xīn jiā yǐhòu, yíqiè dōu hái xíguàn ma? | Are you settling in to everything since you moved? | 一切 | 
+剛來台灣的時候一切都很新鮮，每天都想出去走走。 | Gāng lái Táiwān de shíhòu yíqiè dōu hěn xīnxiān, měitiān dōu xiǎng chūqù zǒuzou. | When I'd just arrived in Taiwan everything felt new, and I wanted to go out and explore every day. | 一切 | 
 我不敢(gǎn)吃臭豆腐。 | Wǒ bù gǎn chī chòu dòufǔ. | I don't dare eat stinky tofu. | 敢 | 
 你敢(gǎn)一個人晚上去爬山嗎？ | Nǐ gǎn yí ge rén wǎnshàng qù páshān ma? | Would you dare go hiking alone at night? | 敢 | 
 我中文說得不好，所以剛開始不太敢(gǎn)跟台灣人說話。 | Wǒ Zhōngwén shuō de bù hǎo, suǒyǐ gāng kāishǐ bútài gǎn gēn Táiwān rén shuōhuà. | My Chinese wasn't good, so at first I didn't really dare talk to Taiwanese people. | 敢 | 

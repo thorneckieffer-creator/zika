@@ -81,7 +81,9 @@ export default {
         const l = lessonsOf(3).find(x => gramPairs(x).length && gramClozableCount(x) && !gramTrackedCount(x)) || lessonsOf(3).find(x => gramClozableCount(x) && !gramTrackedCount(x)); TG.ok(l, 'no Book 3 lesson without grammar cards in the fixture'); TG.l = l; gramGo(l);
         document.querySelector('#vGram .gr-more').click(); TG.ok(TG.title() === 'Book 3 · Lesson ' + lnInBook(l), 'the … did not open the lesson’s sheet: ' + TG.title());
         const c = TG.sheet(), t = c.textContent.replace(/\\s+/g, ' '); TG.ok(/0 of \\d+ patterns? in the review queue/.test(t) && [...c.querySelectorAll('.btn')].some(b => /^Add \\d+ cloze cards?$/.test(b.textContent.trim())), 'no Add N cloze cards in the sheet');
-        TG.ok(c.querySelectorAll('.wp-here .rw').length === gramPairs(l).length, 'not the pairs this lesson touches'); TG.ok(c.querySelector('.nlink'), 'no link to the lesson’s page in Notion');
+        /* v82: the pairs of the lesson that can start at his lesson; the others are counted in the line below them */
+        const canStart = gramPairs(l).filter(p => p.q.some(q => q.l <= S.settings.curLesson)), toCome = gramPairs(l).length - canStart.length;
+        TG.ok(c.querySelectorAll('.wp-here .rw').length === canStart.length, 'not the pairs this lesson touches'); TG.ok(!toCome === !c.querySelector('.gr-later'), 'the pairs to come are not counted'); TG.ok(c.querySelector('.nlink'), 'no link to the lesson’s page in Notion');
         TG.ok(!document.querySelector('#vGram .wp-here') && ![...document.querySelectorAll('#vGram .btn')].some(b => /cloze/.test(b.textContent)), 'the pairs or the cloze button are still on the page');
         return [l, gramPairs(l).length, t.slice(0, 160)]` },
     { name: 'lesson-sheet-add', js: `

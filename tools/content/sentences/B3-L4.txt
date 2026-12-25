@@ -109,7 +109,7 @@
 # 煙火
 跨年的煙火好漂亮。 | Kuànián de yānhuǒ hǎo piàoliàng. | The New Year's Eve fireworks are so pretty. | 煙火
 我們去河邊看煙火，好不好？ | Wǒmen qù hé biān kàn yānhuǒ, hǎo bù hǎo? | Shall we go watch the fireworks by the river? | 煙火 |  | 要不要一起去河邊看煙火？
-我們很早就去等了，可是人太多，最後只看到一半的煙火。 | Wǒmen hěn zǎo jiù qù děng le, kěshì rén tài duō, zuìhòu zhǐ kàndào yībàn de yānhuǒ. | We went to wait really early, but there were so many people that we only saw half the fireworks. | 煙火
+我們很早就去等了，可是人太多，最後只看到一半的煙火。 | Wǒmen hěn zǎo jiù qù děng le, kěshì rén tài duō, zuìhòu zhǐ kàndào yíbàn de yānhuǒ. | We went to wait really early, but there were so many people that we only saw half the fireworks. | 煙火
 
 # 跨年
 你跨年要去哪裡？ | Nǐ kuànián yào qù nǎlǐ? | Where are you going for New Year's Eve? | 跨年
@@ -132,9 +132,9 @@
 這條老街給我一種很特別的感覺，好像回到了一百年前。 | Zhè tiáo lǎo jiē gěi wǒ yì zhǒng hěn tèbié de gǎnjué, hǎoxiàng huí dào le yìbǎi nián qián. | This old street gives me a special feeling, as if I'd gone back a hundred years. | 感覺
 
 # 雞排
-我想買一塊雞排。 | Wǒ xiǎng mǎi yīkuài jīpái. | I want to buy a fried chicken cutlet. | 雞排
+我想買一塊雞排。 | Wǒ xiǎng mǎi yíkuài jīpái. | I want to buy a fried chicken cutlet. | 雞排
 夜市的雞排又大又便宜。 | Yèshì de jīpái yòu dà yòu piányí. | Night market chicken cutlets are big and cheap. | 雞排 |  | 夜市賣的雞排很大，價錢也不貴。
-我本來不想吃，可是雞排實在太香了，最後還是買了一塊。 | Wǒ běnlái bù xiǎng chī, kěshì jīpái shí zài tài xiāng le, zuìhòu háishì mǎi le yīkuài. | I didn't mean to eat, but the chicken cutlet smelled so good that I ended up buying one. | 雞排
+我本來不想吃，可是雞排實在太香了，最後還是買了一塊。 | Wǒ běnlái bù xiǎng chī, kěshì jīpái shí zài tài xiāng le, zuìhòu háishì mǎi le yíkuài. | I didn't mean to eat, but the chicken cutlet smelled so good that I ended up buying one. | 雞排
 
 # 口
 我可以吃一口嗎？ | Wǒ kěyǐ chī yì kǒu ma? | Can I have a bite? | 口

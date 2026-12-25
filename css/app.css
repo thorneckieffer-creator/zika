@@ -179,6 +179,11 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 .gsent .e{font-size:var(--fs1);color:var(--mut)}
 .qbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .qtype{font-size:var(--fs1);font-weight:700;color:var(--plum)}
+/* the grammar drill's head stays on one line (v82): a long pattern name is cut short, the kind of question and "exit" never are */
+.gq-top{gap:12px}
+.gq-top .qtype,.gq-top .gq-x{flex:none;white-space:nowrap}
+.gq-top .qprog{display:flex;min-width:0}
+.gq-top .gq-what{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qzh{font-size:var(--fs4);line-height:1.6}
 .qzh .blank{display:inline-block;min-width:52px;border-bottom:2px solid var(--ink);margin:0 4px;color:var(--acc);font-weight:700}
 .qen{font-size:var(--fs2);color:var(--mut)}
@@ -1135,6 +1140,10 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .sn-g{text-align:center;margin-top:4px}
 .sn-rec{flex-wrap:wrap}
 .sn-col{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs3);padding:2px 8px}
+/* an entry with a page for each of two words: whose page it is, then the page without a second rule */
+.sn-whose{font-weight:600}
+.sn-whose+.dc-sec{border-top:0;margin-top:4px;padding-top:0}
+.gr-later{margin-top:8px}
 .sn-row{display:flex;gap:8px;align-items:flex-start;padding:8px;border-top:1px solid var(--line)}
 .sn-row:first-of-type{border-top:0}
 .sn-row .zh{font-size:var(--fs3);line-height:1.5}

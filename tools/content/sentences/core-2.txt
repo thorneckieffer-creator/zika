@@ -116,9 +116,9 @@
 你剛才說什麼？ | Nǐ gāngcái shuō shénme? | What did you just say? | 剛才 | 
 剛才有一個人打電話來找你。 | Gāngcái yǒu yí ge rén dǎ diànhuà lái zhǎo nǐ. | Someone just called looking for you. | 剛才 | 
 我剛才在捷運上看到我的老師，可是他沒看到我。 | Wǒ gāngcái zài jiéyùn shàng kàndào wǒ de lǎoshī, kěshì tā méi kàndào wǒ. | I just saw my teacher on the MRT, but he didn't see me. | 剛才 | 
-我們一人一半吧。 | Wǒmen yì rén yībàn ba. | Let's go halves. | 一半 | 
-這個便當太大了，我只吃了一半。 | Zhège biàndāng tài dà le, wǒ zhǐ chī le yībàn. | This bento was too big; I only ate half. | 一半 | 
-房租我跟室友一人付一半，電費也是這樣算。 | Fángzū wǒ gēn shìyǒu yì rén fù yībàn, diàn fèi yě shì zhèyàng suàn. | My roommate and I each pay half the rent, and we split the electric bill the same way. | 一半 | 
+我們一人一半吧。 | Wǒmen yì rén yíbàn ba. | Let's go halves. | 一半 | 
+這個便當太大了，我只吃了一半。 | Zhège biàndāng tài dà le, wǒ zhǐ chī le yíbàn. | This bento was too big; I only ate half. | 一半 | 
+房租我跟室友一人付一半，電費也是這樣算。 | Fángzū wǒ gēn shìyǒu yì rén fù yíbàn, diàn fèi yě shì zhèyàng suàn. | My roommate and I each pay half the rent, and we split the electric bill the same way. | 一半 | 
 他病了，今天沒來。 | Tā bìng le, jīntiān méi lái. | He's sick and didn't come today. | 病 | 
 我爸去年生了一場病，現在好多了。 | Wǒ bà qùnián shēng le yì chǎng bìng, xiànzài hǎo duō le. | My dad was ill last year, but he's much better now. | 病 | 
 最近天氣忽冷忽熱，很多人都病了，你要多穿一點。 | Zuìjìn tiānqì hū lěng hū rè, hěn duō rén dōu bìng le, nǐ yào duō chuān yìdiǎn. | The weather keeps swinging between hot and cold and lots of people are sick, so dress warmly. | 病 | 
@@ -291,7 +291,7 @@
 從台北飛到香港要不到兩個小時。 | Cóng Táiběi fēi dào Xiānggǎng yào bú dào liǎng ge xiǎoshí. | Flying from Taipei to Hong Kong takes less than two hours. | 飛 | 
 颱風來的時候飛機常常不能飛，很多人只好改天再走。 | Táifēng lái de shíhòu fēijī chángcháng bù néng fēi, hěn duō rén zhǐhǎo gǎitiān zài zǒu. | When a typhoon comes planes often can't fly, and lots of people have to leave another day. | 飛 | 
 這杯飲料可以減(jiǎn)糖嗎？ | Zhè bēi yǐnliào kěyǐ jiǎn táng ma? | Can I get less sugar in this drink? | 減 | 
-醫生說我要少吃甜的，把糖減(jiǎn)一半。 | Yīshēng shuō wǒ yào shǎo chī tián de, bǎ táng jiǎn yībàn. | The doctor says I should eat fewer sweets and cut my sugar in half. | 減 | 
+醫生說我要少吃甜的，把糖減(jiǎn)一半。 | Yīshēng shuō wǒ yào shǎo chī tián de, bǎ táng jiǎn yíbàn. | The doctor says I should eat fewer sweets and cut my sugar in half. | 減 | 
 最近生意不好，公司把每個人的薪水都減(jiǎn)了一點。 | Zuìjìn shēngyì bù hǎo, gōngsī bǎ měi ge rén de xīnshuǐ dōu jiǎn le yìdiǎn. | Business has been bad lately, so the company cut everyone's pay a little. | 減 | 
 這條公路車很多。 | Zhè tiáo gōnglù chē hěn duō. | There's a lot of traffic on this highway. | 公路 | 
 颱風天的時候，這條公路常常不能走。 | Táifēng tiān de shíhòu, zhè tiáo gōnglù chángcháng bù néng zǒu. | During typhoons this highway is often closed. | 公路 | 
@@ -313,7 +313,7 @@
 我室友不吃豬肉，所以我們一起煮飯的時候都買雞肉。 | Wǒ shìyǒu bù chī zhūròu, suǒyǐ wǒmen yìqǐ zhǔ fàn de shíhòu dōu mǎi jī ròu. | My roommate doesn't eat pork, so when we cook together we buy chicken. | 豬 | 
 你的頭髮好長。 | Nǐ de tóufǎ hǎo cháng. | Your hair is so long. | 頭髮 | 
 天氣太熱了，我想把頭髮弄短一點。 | Tiānqì tài rè le, wǒ xiǎng bǎ tóufǎ nòng duǎn yìdiǎn. | It's so hot that I want to get my hair cut shorter. | 頭髮 | 
-我爸才五十歲，頭髮就已經白了一半，他說是工作太累。 | Wǒ bà cái wǔshí suì, tóufǎ jiù yǐjīng bái le yībàn, tā shuō shì gōngzuò tài lèi. | My dad's only fifty and his hair is already half gray; he says it's from overwork. | 頭髮 | 
+我爸才五十歲，頭髮就已經白了一半，他說是工作太累。 | Wǒ bà cái wǔshí suì, tóufǎ jiù yǐjīng bái le yíbàn, tā shuō shì gōngzuò tài lèi. | My dad's only fifty and his hair is already half gray; he says it's from overwork. | 頭髮 | 
 請問出口在哪裡？ | Qǐngwèn chūkǒu zài nǎlǐ? | Excuse me, where's the exit? | 出口 | 
 我們在捷運站二號出口見。 | Wǒmen zài jiéyùn zhàn èr hào chūkǒu jiàn. | Let's meet at Exit 2 of the MRT station. | 出口 | 
 這個捷運站出口很多，你出來以前先看清楚是幾號。 | Zhège jiéyùn zhàn chūkǒu hěn duō, nǐ chūlái yǐqián xiān kàn qīngchǔ shì jǐ hào. | This MRT station has lots of exits, so check the number before you come out. | 出口 | 

@@ -5,6 +5,9 @@ How Book 3 Lesson 6 was written for v81 (25 December 2026): seven writers at onc
 - The first three wrote in a scratch folder because the checker was at work on the release before; with nothing else going on they can write in place, as the last four did.
 - The two halves of the sentences are joined into `tools/content/sentences/B3-L<n>.txt` (words of both halves, then the grammar points) and checked with `--file`; the usage section is appended to the lesson pair's file in `tools/content/usage/`.
 - Only the main session installs (`--write`), after every checker passes on the whole.
+- Lesson 7 (v82) was written the same way, all seven in a scratch copy of `tools/` and `data/` with the lesson's sections added to it, so that each writer could run the checkers on its own file while the checker had the repository; the main session copied the seven files in afterwards and ran every checker again on the whole.
+- A lesson that lists one written word twice (亂 in Lesson 7: adverb and state verb) gets a line of phrases, three sentences and a word page for each; the sentence and the page name the second one by its id (`亂 w1677`). Tell the writers which is which.
+- Tell the sentence writers to say which of their words the tools print as separate syllables, and which reduplicated verbs they used: the list of both is still open (`docs/handoff.md`).
 - A word the book gives no part of speech (五月天; 新加坡 and 日文 in Lesson 8) is a name to the tools and a word to the 聽寫: tell the sentence writers to give it its three sentences.
 
 ## Usage phrases

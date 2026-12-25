@@ -112,19 +112,51 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
        grow; 了 le and liǎo) shows one word for each reading when tapped, the one its own lesson teaches first. */
     { name: 'a-word-written-two-ways', js: `const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = () => new Promise(r => __realSetTimeout(r, 80)), out = [];
         drillScope = 'lesson'; drillLesson = l; rdStart(); await wait();
-        for (const i of [0, 1]) { rdOpen(i); await wait(); const zhong = RD.segs.findIndex(x => x.ws && x.t === '種'), k = zhong >= 0 ? zhong : RD.segs.findIndex(x => x.ws); if (k < 0) continue; const x = RD.segs[k]; rdTap(k); await wait();
+        for (const i of [0, 1]) { rdOpen(i); await wait(); const two = x => x.ws && new Set(x.ws.map(w => w.p)).size === x.ws.length, zhong = RD.segs.findIndex(x => two(x) && x.t === '種'), k = zhong >= 0 ? zhong : RD.segs.findIndex(two); if (k < 0) continue; const x = RD.segs[k]; rdTap(k); await wait();
           const g = document.querySelector('#vDrill .rd-gloss').innerText.replace(/\\s+/g, ' ');
           if (!(x.ws.length > 1 && new Set(x.ws.map(w => w.p)).size === x.ws.length && x.ws[0] === x.w && x.ws.every(w => g.includes(w.m)))) throw new Error('lesson ${n} practice: a word written two ways shows only one of them: ' + x.t + ' · ' + g);
           if (x.ws.some(w => w.l === l) && x.w.l !== l) throw new Error('lesson ${n} practice: ' + x.t + ' is not taken as the word of its own lesson');
           if (document.documentElement.scrollWidth > innerWidth) throw new Error('lesson ${n} practice: a story with a word written two ways is wider than the window');
           out.push(x.t + ' ' + x.ws.map(w => w.p).join(' / ')); }
         /* every story of the course: no piece is a word of a later lesson than its story (起 of Lesson 2 in a Lesson 1 story is a character, not that word),
-           and a second word is shown only for a reading the first has not (那 nà / nèi and 那 nà are one) */
+           and a second word is shown only for a reading the first has not (那 nà / nèi and 那 nà are one), or when the story's own lesson
+           lists the written form twice (亂 the adverb and 亂 the adjective of Lesson 7, v82) */
         let lone = 0; for (const ln of rdLessons()) for (const p of READINGS[ln]) for (const x of rdSegment(p.zh, ln)) { if (x.p) continue; if (!x.w) { lone++; continue; }
           if (x.w.l > ln || (x.ws || []).some(w => w.l > ln)) throw new Error('lesson ${n} practice: ' + x.t + ' in a story of ' + lnLabel(ln) + ' is the word of ' + lnLabel(x.w.l));
-          const seen = new Set(); for (const w of x.ws || []) { const ps = w.p.split('/').map(q => q.trim()); if (ps.every(q => seen.has(q))) throw new Error('lesson ${n} practice: ' + x.t + ' shows ' + w.p + ' twice'); ps.forEach(q => seen.add(q)); } }
+          const seen = new Set(); for (const w of x.ws || []) { const ps = w.p.split('/').map(q => q.trim()); if (ps.every(q => seen.has(q)) && !(w.l === ln && w !== x.ws[0] && x.ws.filter(y => y === w).length === 1)) throw new Error('lesson ${n} practice: ' + x.t + ' shows ' + w.p + ' twice'); ps.forEach(q => seen.add(q)); } }
         out.push('characters that are no word yet: ' + lone);
         return out;` },
+    /* v82: a written form the lesson lists twice (亂 in Lesson 7) has a page for each word in its entry, each under its own
+       part of speech and meaning, and a story of the lesson glosses both; before, the entry showed the later word's page only */
+    { name: 'a-word-listed-twice', js: `const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = ms => new Promise(r => __realSetTimeout(r, ms || 120)), by = {}, out = [];
+        const bad = m => { throw new Error('lesson ${n} practice: ' + m); };
+        WORDS.filter(w => w.l === l).forEach(w => (by[w.t] = by[w.t] || []).push(w)); await snLoad();
+        for (const [t, ws] of Object.entries(by)) { if (ws.length < 2) continue;
+          go('lib'); dcOpen(t); await wait(250); const host = document.getElementById('dcPage'), heads = [...host.querySelectorAll('.sn-whose')].map(e => e.innerText);
+          const mine = ws.filter(w => SENTENCES.p[w.id]); if (heads.length < mine.length) bad(t + ' is listed ' + ws.length + ' times and its entry has ' + heads.length + ' pages');
+          for (const w of mine) { if (!heads.some(h => h.includes(w.m))) bad('no page of ' + t + ' says “' + w.m + '”'); for (const c of SENTENCES.p[w.id].c) if (!host.innerText.includes(c)) bad('the entry of ' + t + ' lacks ' + c);
+            for (const i of SENTENCES.w[w.id] || []) if (!host.innerText.includes(snIdx().list[i].zh)) bad('the entry of ' + t + ' lacks a sentence of “' + w.m + '”'); }
+          const pos = heads.map(h => host.innerText.indexOf(h)), first = mine.map(w => host.innerText.indexOf(SENTENCES.p[w.id].c[0]));
+          for (let i = 0; i < mine.length; i++) if (!(first[i] > pos[i] && (i + 1 >= mine.length || first[i] < pos[i + 1]))) bad('the pages of ' + t + ' are not each under their own heading');
+          if (document.documentElement.scrollWidth > innerWidth) bad('the entry of ' + t + ' is wider than the window');
+          for (const e of document.querySelectorAll('#dcSheet .modal-card')) if (e.scrollWidth > e.clientWidth + 1) bad('the entry of ' + t + ' scrolls sideways');
+          shClose(); await wait();
+          for (const p of READINGS[l] || []) for (const x of rdSegment(p.zh, l)) if (x.t === t && !(x.ws && ws.every(w => x.ws.includes(w)))) bad(t + ' in the story ' + p.t + ' does not gloss each of its words');
+          out.push(t + ' × ' + heads.length); }
+        return out.length ? out : 'no word is listed twice in this lesson';` },
+    /* v82: a lesson's sheet offers only the pairs that start a round at his lesson; one whose sentences wait for a later lesson
+       is counted in a line below (就算／不管 on the sheet of Book 3 Lesson 1 closed the sheet and said "No pairs in these lessons yet") */
+    { name: 'a-lesson-sheet-offers-what-starts', js: `const bad = m => { throw new Error('lesson ${n} practice: ' + m); }, cl = S.settings.curLesson; let sheets = 0, listed = 0, waiting = 0;
+        go('gram'); for (const ln of Object.keys(GRAMMAR).map(Number)) { const every = gramPairs(ln); if (!every.length) continue; sheets++;
+          gramLesson = ln; gramLessonSheet(); const box = document.getElementById('shSheet'), rows = [...box.querySelectorAll('.wp-here .rw')].map(e => (e.getAttribute('onclick').match(/wpFrom\\('([^']+)'\\)/) || [])[1]);
+          const note = box.querySelector('.gr-later'), later = note ? parseInt(note.textContent, 10) : 0;
+          for (const k of rows) { const p = PAIRS.find(x => x.k === k); if (!p || !p.q.some(q => q.l <= cl)) bad('the sheet of ' + lnLabel(ln) + ' lists ' + k + ', which has no sentence to ask yet'); }
+          if (rows.length + later !== every.length) bad('the sheet of ' + lnLabel(ln) + ' shows ' + rows.length + ' pairs and ' + later + ' to come, of ' + every.length);
+          if (later !== every.filter(p => !p.q.some(q => q.l <= cl)).length) bad('the sheet of ' + lnLabel(ln) + ' counts ' + later + ' to come');
+          listed += rows.length; waiting += later; shClose(); }
+        for (const p of PAIRS.filter(p => p.q.some(q => q.l <= cl)).slice(-3)) { wpFrom(p.k); if (!WP.qs || !WP.qs.length) bad(p.k + ' does not start'); }
+        drillMode = null; dq = null; WP.qs = null; go('gram');
+        return [sheets + ' sheets', listed + ' pairs offered', waiting + ' to come'];` },
     /* v81: the lesson's grammar drill can be left before its last question (there was no way out but another tab) */
     { name: 'grammar-drill-has-a-way-out', js: `drillMode = null; dq = null; const l = BOOKS.find(b => b.n === 3).first + ${n - 1}; go('gram'); gramGo(l); startGramQuiz(GRAMMAR[l] || []);
         const x = document.querySelector('#vGram .rev-top .link'); if (!gq || !x || x.textContent !== 'exit') throw new Error('lesson ${n} practice: the grammar drill has no exit');
@@ -665,6 +697,7 @@ export const scenarios = [
      Each screen is opened on the lesson and worked once; nothing is wider than its window. */
   lessonPractice(5, '2026-12-26T09:30:00+08:00', 8, 'buru diaozou jiran xiangchu zaibu', '流行', '撞衫'),
   lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
+  lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
   { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
     { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], low = innerHeight < 780;
         window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),

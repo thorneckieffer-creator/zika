@@ -719,3 +719,63 @@ side: 再說 | 我不去那家店了，太遠了，再說，今天還下雨。 |
 我們坐捷運去吧，開車去不好停車，___，現在路上一定塞車。 | 再說 | Let's take the MRT: parking is hard if we drive, and besides, the roads are sure to be jammed now. | A suggestion, then one more argument for it → 再說.
 這間套房離捷運站很近，___房租不貴，所以很快就租出去了。 | 再加上 | This studio is close to the MRT, and the rent is low on top of that, so it was let in no time. | Cause on cause, then 所以 → 再加上.
 你不用買這麼多番茄，我們兩個人吃不完，___，放久了也不新鮮。 | 再說 | You don't need to buy this many tomatoes: the two of us can't finish them, and besides, they won't stay fresh if they sit around. | Advice, then one more argument for it → 再說.
+
+# Book 3 Lesson 7 (25 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). 亂／隨便 has no sentence with 不能 or
+# 別 before the blank: there both are said (不能亂停車, 不能隨便停車). In 就算／雖然 every 就算 is a case that is not so, not
+# yet so or not known, though the card lets 就算 grant a fact as well: a granted fact with 也 could take either word.
+== luan | 亂／隨便 | 3.6 → 3.7
+choices: 亂 / 隨便
+test: Blaming: it is done wildly, with no care or sense, and should not be → 亂. Handing over the choice: do it as you like, anything will do (to a guest, or "I don't mind") → 隨便.
+points: 亂=g37-1
+side: 亂 | 室友把鞋子亂放，門口都是他的鞋子。 | My roommate leaves his shoes any old where, and the doorway is full of them: a complaint.
+side: 隨便 | 請進，鞋子隨便放就好。 | Come in, just put your shoes wherever you like: an invitation.
+鄰居的狗一到晚上就___叫，吵得我睡不著。 | 亂 | The neighbour's dog starts barking at nothing as soon as night falls, and the noise keeps me awake. | Barking for no reason, and I mind → 亂叫.
+歡迎歡迎！位子很多，你們___坐。 | 隨便 | Welcome, welcome! There are plenty of seats; sit wherever you like. | An invitation to guests → 隨便坐. 亂坐 would blame them.
+小狗一到公園就___跑，我追都追不上。 | 亂 | The puppy tears off in every direction the moment we reach the park, and I can't catch up with it. | Running wild, with no sense in it → 亂跑.
+不用介紹，我只是___看看。 | 隨便 | No need to show me anything; I'm just having a look around. | Looking as I please, with nothing in mind → 隨便看看.
+他一拿到薪水就___花錢，還不到月底就沒錢付房租了。 | 亂 | He throws his money around the moment he is paid, and has nothing left for the rent before the month is out. | Spending with no thought for what comes of it → 亂花錢.
+桌上的水果你___吃，不用客氣。 | 隨便 | Help yourself to the fruit on the table; no need to be polite. | The choice is handed to the guest → 隨便吃.
+妹妹的孩子在牆上___畫，房東看了很生氣。 | 亂 | My sister's kid scribbled all over the wall, and the landlord was furious when he saw it. | Done where it should not be, and someone minds → 亂畫.
+今天我請客，菜單上的菜你們___點。 | 隨便 | It's my treat today; order whatever you like from the menu. | An invitation: any dish you please → 隨便點.
+他一生氣就___罵人，所以沒有人想跟他住在一起。 | 亂 | When he gets angry he shouts at whoever is nearest, so nobody wants to live with him. | Wild, and no reason behind it → 亂罵人.
+我不太餓，晚飯___吃一點就好。 | 隨便 | I'm not very hungry; a little of anything will do for dinner. | Anything will do, I don't mind → 隨便吃一點.
+那個人開車常常___按喇叭，吵死了。 | 亂 | That man is always honking his horn for nothing when he drives; the noise is unbearable. | No need for it, and the speaker minds → 亂按喇叭.
+這些舊書我不要了，你喜歡的話就___拿。 | 隨便 | I don't want these old books any more; if you like them, take whichever you want. | The choice is yours → 隨便拿.
+
+== jiusuan | 就算／雖然 | 2.3 → 3.7
+choices: 就算 / 雖然
+test: It is so, or it was so, and you grant it; then 可是 or 但是 → 雖然. It is only supposed and may not be so ("even if"); then 也, never 可是 → 就算.
+points: 就算=g37-3
+side: 雖然 | 雖然我很累，可是還是去上課了。 | I was tired, but I went to class all the same: I really was tired.
+side: 就算 | 就算我很累，也會去上課。 | Even if I'm tired, I'll go to class: I may not be tired at all.
+___鄰居的狗每天晚上都叫，可是我已經習慣了。 | 雖然 | The neighbour's dog barks every night, but I've got used to it. | It does bark: a fact, then 可是 → 雖然.
+我沒問過房東。___他願意讓我養寵物，我也沒有時間照顧。 | 就算 | I haven't asked the landlord. Even if he were willing to let me keep a pet, I wouldn't have the time to look after it. | Nobody knows what he would say; this only supposes it, then 也 → 就算.
+這隻狗___已經十歲了，但是每天還是想出去散步。 | 雖然 | This dog is already ten, but it still wants to go out for a walk every day. | Its age is a fact, then 但是 → 雖然.
+你現在___坐計程車去，也趕不上那班高鐵了。 | 就算 | Even if you took a taxi right now, you wouldn't make that high-speed train. | You are not in a taxi: a supposed case, then 也 → 就算.
+阿姨___單身，可是她一點也不覺得孤單。 | 雖然 | My aunt is single, but she doesn't feel lonely in the least. | She is single: a fact, then 可是 → 雖然.
+那間房子又舊又髒，___房東不收房租，我也不想住。 | 就算 | That place is old and filthy; even if the landlord charged no rent, I wouldn't want to live there. | He does charge rent: only supposed, then 也 → 就算.
+___昨天下了一整天的雨，但是我還是帶狗出去散步了。 | 雖然 | It rained all day yesterday, but I took the dog out for a walk all the same. | Yesterday's rain happened, then 但是 → 雖然.
+阿姨說，___以後一直單身，她也不覺得有什麼不好。 | 就算 | My aunt says that even if she stays single from now on, she sees nothing wrong with that. | 以後 is still to come, and it may not turn out so; then 也 → 就算.
+他們兩個___同居三年了，但是還沒打算結婚。 | 雖然 | The two of them have lived together for three years, but they have no plans to marry yet. | Three years together is a fact, then 但是 → 雖然.
+那個包包現在打八折。___打五折，我也買不起。 | 就算 | That bag is twenty per cent off at the moment. Even if it were half price, I couldn't afford it. | It is not half price: only supposed, then 也 → 就算.
+這間套房___離捷運站很近，可是房租太貴，我租不起。 | 雖然 | This studio is close to the MRT, but the rent is too high for me. | Where it stands is a fact, then 可是 → 雖然.
+
+== jiusuanguan | 就算／不管 | 3.1 → 3.7
+choices: 就算 / 不管
+test: One case, supposed, then 也 → 就算. A question form or a choice (誰, 哪裡, 多, V不V, A還是B), whatever the answer to it, then 都 → 不管.
+points: 就算=g37-3 不管=g31-7
+side: 就算 | 就算房東不同意，我也要養狗。 | Even if the landlord says no, I'm getting a dog: one case, supposed.
+side: 不管 | 不管房東同不同意，我都要養狗。 | Whether the landlord agrees or not, I'm getting a dog: either answer to 同不同意.
+___誰從門口走過去，鄰居的狗都會叫。 | 不管 | Whoever walks past the door, the neighbour's dog barks. | 誰 is a question word, with 都 → 不管.
+___明天放假，我也得六點起來帶狗出去散步。 | 就算 | Even if tomorrow is a day off, I still have to get up at six to walk the dog. | One plain case, then 也 → 就算. 不管 would need 放不放假.
+___下班多晚，她回家以後都會先帶狗出去走走。 | 不管 | However late she gets off work, the first thing she does at home is take the dog out. | 多晚 is a question form, with 都 → 不管.
+___爸媽反對，她也要領養那隻小狗。 | 就算 | Even if her parents object, she is going to adopt that puppy. | One plain case, then 也 → 就算. 不管 would need 反對不反對.
+___你想養狗還是養貓，都得先問房東。 | 不管 | Whether you want a dog or a cat, you have to ask the landlord first. | A 還是 B, either one, with 都 → 不管.
+___你每天幫牠洗澡，牠也會把自己弄得很髒。 | 就算 | Even if you give it a bath every day, it will still get itself filthy. | One plain case, then 也 → 就算.
+___室友在不在家，我都會把客廳打掃乾淨。 | 不管 | Whether my roommate is home or not, I get the living room clean. | 在不在 is a question form, with 都 → 不管.
+___房租貴一點，我也要住在捷運站附近。 | 就算 | Even if the rent is a bit higher, I'm going to live near an MRT station. | One plain case, then 也 → 就算.
+___去哪裡，阿姨都帶著她的小狗。 | 不管 | Wherever she goes, my aunt takes her little dog along. | 哪裡 is a question word, with 都 → 不管.
+___要等一個小時，我也想嚐嚐那家店的小籠包。 | 就算 | Even if it means waiting an hour, I want to try that shop's soup dumplings. | One plain case, then 也 → 就算.
+___是先生還是太太賺錢養家，家裡的事都應該兩個人一起做。 | 不管 | Whether it is the husband or the wife who earns the family's living, the housework should be done by both. | A 還是 B, either one, with 都 → 不管.
+這隻狗很怕洗澡，你___拿牠最愛吃的東西給牠，牠也不願意進浴室。 | 就算 | This dog hates baths; even if you hold out its favourite food, it won't go into the bathroom. | One plain case, then 也 → 就算.

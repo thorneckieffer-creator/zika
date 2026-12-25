@@ -182,6 +182,32 @@ def join(syls):
     return out
 
 
+def said_tones(t, groups):
+    """A word of the official list as it is read here, with 一 and 不 in the tone that is said. The official list
+    writes them in their dictionary tone inside a word (一半 yībàn, 不見了 bùjiànle); the course writes what is said
+    (一樣 yíyàng, 不錯 búcuò), and the pinyin of a sentence or of a listening line is the course's. 一 keeps its first
+    tone at the end of a word, after 第 初 十 or a number,
+    and before a number (but 一兩 is yì liǎng), 月, 號, 樓 or 流 (一流, first-rate)."""
+    if not groups or not ('一' in t or '不' in t):
+        return groups
+    chars, flat = HAN.findall(t), [s for g in groups for s in g]
+    if len(chars) != len(flat):
+        return groups
+    for i, c in enumerate(chars[:-1]):
+        nxt, low = flat[i + 1], flat[i].lower()
+        new = None
+        if c == '一' and low == 'yī' and not (i and (chars[i - 1] in '第初十' or chars[i - 1] in NUM)) and (chars[i + 1] not in NUM or chars[i + 1] == '兩') and chars[i + 1] not in '月號樓流':
+            new = 'yí' if tone(nxt) == 4 else 'yì'
+        elif c == '不' and low == 'bù' and tone(nxt) == 4:
+            new = 'bú'
+        if new:
+            flat[i] = new.capitalize() if flat[i][0].isupper() else new
+    out, k = [], 0
+    for g in groups:
+        out.append(flat[k:k + len(g)]); k += len(g)
+    return out
+
+
 class Reader:
     def __init__(self, WORDS):
         self.words, self.chars, self.unsplit, self.alone = {}, defaultdict(Counter), [], {}
@@ -285,7 +311,7 @@ class Reader:
             nxt_ch = clean[t[2] + 1] if t[2] + 1 < len(clean) else ''
             nxt = first_syl(k + 1)
             if t[3] == '一':
-                if (prev and (prev in '第初十期' or prev in NUM)) or nxt is None or (nxt_ch in NUM) or nxt_ch in '月號樓':
+                if (prev and (prev in '第初十期' or prev in NUM)) or nxt is None or (nxt_ch in NUM and nxt_ch != '兩') or nxt_ch in '月號樓':
                     t[1] = 'yī'
                 elif tone(nxt) == 4 or nxt_ch == '個':
                     t[1] = 'yí'

@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applib  # noqa: E402
-from check_usage import Reader, head_of, word_groups, plain, NUM  # noqa: E402
+from check_usage import Reader, head_of, word_groups, said_tones, plain, tone, NUM  # noqa: E402
 from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 
 ROOT = applib.ROOT
@@ -134,7 +134,7 @@ def main():
                 for f in forms.split('／'):
                     core_words.setdefault(f, py)
                     if f not in reader.words:
-                        g = word_groups({'t': f, 'p': py})
+                        g = said_tones(f, word_groups({'t': f, 'p': py}))
                         if g:
                             reader.words[f] = g
         reader.maxlen = max(len(t) for t in reader.words)

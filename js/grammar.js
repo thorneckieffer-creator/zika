@@ -145,7 +145,7 @@ function gramPaint(){
         <div class="qfoot"><button class="btn ghost" onclick="gramAnswer(false)">Needs work</button><button class="btn" onclick="gramAnswer(true)">Mine works ✓</button></div>`:''}`;
     }
     el.innerHTML=`
-    <div class="rev-top"><span class="qtype">${GTYPES.find(t=>t[0]===q.type)[1]}</span><span class="qprog">${gq.i+1} / ${gq.qs.length} · ${esc(p.t)} · <span class="link" onclick="gq=null;renderGram()">exit</span></span></div>
+    <div class="rev-top gq-top"><span class="qtype">${GTYPES.find(t=>t[0]===q.type)[1]}</span><span class="qprog"><span class="gq-what">${gq.i+1} / ${gq.qs.length} · ${esc(p.t)}</span><span class="gq-x">&nbsp;· <span class="link" onclick="gq=null;renderGram()">exit</span></span></span></div>
     <div class="qbox">${body}</div>
     ${done?`${(q.type==='fib'||q.type==='mc')&&q.s.py?`<div class="py2" style="text-align:center;margin-top:8px">${tonePinyin(esc(q.s.py))} ${aud(q.s.zh)}</div>`:''}<div class="qfoot" style="margin-top:12px"><button class="btn" onclick="gramNext()">Next →</button></div>
     <div class="small muted" style="text-align:center;margin-top:8px">${esc(p.e)}</div>`:''}`;
@@ -272,7 +272,10 @@ function gramPickSheet(bk){
 /* the pairs a lesson touches: one whose choice it makes real, or one of whose patterns it teaches */
 function gramPairs(ln){return PAIRS.filter(p=>p.from===ln||p.to===ln||Object.values(p.pts||{}).some(id=>GP[id]&&GP[id].l===ln));}
 function gramLessonSheet(ask){
-  const ln=gramLesson, pts=GRAMMAR[ln]||[], n=gramTrackedCount(ln), tot=gramClozableCount(ln), ps=gramPairs(ln), s=k=>k===1?'':'s';
+  const ln=gramLesson, pts=GRAMMAR[ln]||[], n=gramTrackedCount(ln), tot=gramClozableCount(ln), s=k=>k===1?'':'s';
+  /* a pair is offered once one of its sentences can be asked at his lesson; one that waits for a later lesson is counted, not listed */
+  const cl=S.settings.curLesson||22, every=gramPairs(ln), ps=every.filter(x=>x.q.some(q=>q.l<=cl)), later=every.length-ps.length;
+  const wait=later?`<div class="small muted gr-later">${later} ${ps.length?'more ':''}pair${s(later)} come${later===1?'s':''} with a later lesson.</div>`:'';
   const cards=ask==='rm'&&n
     ?`<div class="gr-ask">Remove this lesson’s ${n} grammar card${s(n)} and ${n===1?'its':'their'} progress?</div>
       <div class="sacts"><button class="btn ghost" onclick="gramUntrack()">Remove ${n===1?'it':'them'}</button><button class="btn ghost" onclick="gramLessonSheet()">Keep ${n===1?'it':'them'}</button></div>`
@@ -280,8 +283,8 @@ function gramLessonSheet(ask){
       ${n<tot||n?`<div class="sacts">${n<tot?`<button class="btn ghost" onclick="gramTrack()">Add ${tot-n} cloze card${s(tot-n)}</button>`:''}${n?`<button class="btn ghost" onclick="gramLessonSheet('rm')">Remove ${n===1?'the cloze card':'the '+n+' cloze cards'}</button>`:''}</div>`:''}`;
   const pairs=ps.length
     ?`<div class="wp-here">${ps.map(p=>shRow({on:`shClose();wpFrom('${p.k}')`,cls:'wrap',t:`<span class="zh" lang="zh-Hant">${esc(p.zh)}</span>`,d:esc(p.test)})).join('')}
-      ${ps.length>1?`<div class="sacts"><button class="btn ghost" onclick="shClose();WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">Practise all ${ps.length}</button></div>`:''}</div>`
-    :`<div class="small muted">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
+      ${ps.length>1?`<div class="sacts"><button class="btn ghost" onclick="shClose();WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">Practise all ${ps.length}</button></div>`:''}${wait}</div>`
+    :wait||`<div class="small muted">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
   const nl=bookOf(ln)===3?notionLink(ln,'Notion ↗ this lesson’s page'):'';
   gramSheet('gr-less',`<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="small muted gr-sub">${esc(LESSON_TITLES[ln]||'')} · ${pts.length} pattern${s(pts.length)}</div>

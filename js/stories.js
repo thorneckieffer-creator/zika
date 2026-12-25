@@ -21,7 +21,8 @@ function rdSegment(text,ln){
     let hit=null;
     for(let L=Math.min(5,text.length-i);L>=1;L--){const s=text.substr(i,L); if(rdWords(s,ln).length){hit=s;break;}}
     if(hit){const all=rdWords(hit,ln), w=all.find(x=>x.l===ln)||all[0], seen=new Set();
-      const ws=[w,...all].filter(x=>{const ps=x.p.split('/').map(p=>p.trim()), fresh=ps.some(p=>!seen.has(p)); ps.forEach(p=>seen.add(p)); return fresh;});
+      /* its glosses: the word itself, a word that brings another reading, and a second word of the story's own lesson (亂) */
+      const ws=[w,...all.filter(x=>x!==w)].filter(x=>{const ps=x.p.split('/').map(p=>p.trim()), fresh=ps.some(p=>!seen.has(p)); ps.forEach(p=>seen.add(p)); return fresh||x.l===ln;});
       out.push({t:hit,w,ws:ws.length>1?ws:null});i+=hit.length;continue;}
     const ch=text[i]; out.push(/[㐀-鿿]/.test(ch)?{t:ch,w:null}:{t:ch,p:1}); i++;
   }

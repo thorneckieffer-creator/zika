@@ -8,9 +8,44 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v79's since the push.
 
-**What is committed and waits for his yes:** v80, Release B of prompt 11: everything else for Lesson 5. The checker passed it on its first pass (fingerprint 1c95df7084ce, 25 December); committed locally, not pushed.
+**Pushed together on 26 December 2026, on his word:** v80, Release B of prompt 11: everything else for Lesson 5. The checker passed it on its first pass (fingerprint 1c95df7084ce, 25 December).
 
-**Also committed and waiting:** v81, Release C of prompt 11: Lesson 6. The checker failed its first pass (fingerprint f839fb2cf3cf: the new fitting code cut phrases where that could not help and measured the card in the middle of its flip; 那 showed one reading twice) and passed the second (fingerprint 0453f3eaea87, 25 December); committed locally, not pushed. It sits on top of v80; pushing `main` sends both.
+**Also in that push:** v81, Release C of prompt 11: Lesson 6. The checker failed its first pass (fingerprint f839fb2cf3cf: the new fitting code cut phrases where that could not help and measured the card in the middle of its flip; 那 showed one reading twice) and passed the second (fingerprint 0453f3eaea87, 25 December).
+
+**And v82, Release D of prompt 11: Lesson 7.** The checker failed its first pass (fingerprint a0bb6485cf0d) and passed the second (b9a7a21421e1, 26 December).
+
+## v82 (prompt 11, Release D): Lesson 7
+
+Written while the checker had v81, by seven writers, one per file, none of whom opened the photos; installed after v81's commit.
+
+| What | How much | Checked by |
+|---|---|---|
+| Usage phrases (`usage/b3-l07-08.txt`, `== 3.7`) | 73 words (all but the names 美真 and 家華; 亂 twice), 362 phrases | `check_usage.py` |
+| Sentences (`sentences/B3-L7.txt`) | 275: three for each of the 73 words, eight or more for each of the 7 grammar points, 95 other ways | `check_sentences.py`: 0 problems |
+| Word pages (`wordpages/B3-L7.txt`) | 73 pages, 438 搭配 chunks, 72 比一比 | the same |
+| Which pattern? (`pairs.txt`) | 3 pairs (`luan`, `jiusuan`, `jiusuanguan`), 35 sentences, all askable at Lesson 7; 48 pairs in all | `check_pairs.py`: all checks pass |
+| Stories (`reading_passages.py`) | 室友帶回來的貓 (175 characters), 星期天的晚飯 (174) | `check_reading.py` |
+| Listening (`listening/B3-L7.txt`) | six dialogues, two passages, 24 questions | `check_listening.py`: 0 problems |
+
+- **Three other changes:**
+  - `tools/check_usage.py` (`said_tones`, used by the sentence and the listening tools): a word of the official list has its 一 and 不 in the tone that is said. 23 sentence entries (19 sentences and four other ways; Book 3 Lessons 2, 4, 5 and 6 and the Core 1000 files) and ten listening lines that were live with 一半 yībàn, 一塊 yīkuài, 一切 yīqiè, 不見了 bùjiànle or 一兩 yīliǎng now read yíbàn, yíkuài, yíqiè, bújiànle, yìliǎng. Tell him: it is a correction to what he has been shown.
+  - `tools/check_sentences.py`, the format file: a sentence names the second of two same-written words of one lesson by id (`亂 w1677`).
+  - `js/grammar.js`, `css/app.css`: the grammar drill's head is one line on the phone; a long pattern name is cut with "…" (the checker's remark on v81).
+- **For a native speaker:** `~/Desktop/zika-sentences-to-check-L7.txt` (940 lines) and `~/Desktop/zika-pairs-to-check-L7.txt` (74), with the writers' doubts at the end of each.
+- **The fit:** with Lesson 7 installed all 1,068 Book 3 answers still fit untrimmed at 1180 × 796, in the harness's Chrome and in WebKit (the checker's sweep script, animations on); the tightest is still 基因改造 as a new word (2.7 px in WebKit). At 1180 × 740 風雲人物 joins the answers that show two phrases.
+- **What the checker's first pass found (FAIL, fingerprint a0bb6485cf0d) and what was done:**
+  - The two 亂 shared one word page, the adjective's, and the adverb's could not be reached: an entry showed one page per written form (the later word's). Now an entry shows a page for each of its course words he has met, each under its part of speech and meaning (`snPagesOf`, `js/sentences.js`); 理想, 感覺 and 頓, of two lessons each, gain their earlier page the same way. A story of the lesson glosses both 亂 (`rdSegment`).
+  - Two Lesson 7 listening lines read yībàn: the said-tone rule was only in the sentence tool. It is in the shared reader now; ten listening lines changed, seven of them in lessons already live or waiting.
+  - 星期天的晚飯 used 小時候, a Lesson 8 word, cut as 小時 + 候: the line is now 我還很小的時候.
+  - Build 5 for 不再…了 marked a sayable order wrong (the subject could stand in either clause): that sentence is now 她已經不再每個週末都回家了。 The same can happen in any two-clause sentence of 排一排 whose subject can move; nothing guards against it.
+  - A lesson's "…" sheet listed a pair whose sentences wait for a later lesson (就算／不管 on Book 3 Lesson 1's), and a tap answered "No pairs in these lessons yet": such a pair is now counted in a line below the list, not listed.
+  - Two harness steps hold the first and the last of these (`a-word-listed-twice`, `a-lesson-sheet-offers-what-starts`), in every `lesson-N-practice`.
+- **Left as the checker found them, older than this release:** 星期 and 女朋友 cut into single characters in stories; listening pinyin lower-case after a full stop inside a line; "Build the sentence" in the grammar drill with tiles such as 事我 and a lone comma; Today's head a day behind the log's key just after midnight; `audio-me-index.json` answering 404.
+- **Start-up, measured** as before: v81 37 ms, v82 36–37 ms to load, 45 scripts both; the scripts read at start-up grow from 2,576,304 to 2,624,920 bytes (Lesson 7's usage phrases, pairs and stories). The sentences and the listening items still load on demand (`lesson-7-practice` fails if either is there at start-up).
+- **Harness:** `lesson-7-practice` on 9 January at three sizes. The full run against v81's (4,934 steps of 182 runs): the saved state is the same in all 1,953 scripted steps the two share, nothing threw, the only page errors are the two deliberate ones. 14 pages differ, each as meant: a B3 L7 chip in Stories, "23 more pairs", the pair 就算／不管 on the sheet of Book 3 Lesson 1 (where 不管 is taught; its sentences are held back until Lesson 7, as for every pair), the index of a dictionary link. The pattern counts of Lessons 5 and 6 rise because 13 of Lesson 7's sentences name their patterns too. Of the 42 random-use runs 28 are identical, 11 tap something else where the content grew, and 3 (`area-my-words`, `area-review`, `area-review-tablet`) start from a saved state that takes one of two values in v81's recording as well: his class words come into My words before or after the clock's first tick, as their data file arrives. `swtest --from` v81: 22 checks. On the copy of his deck: 2,027 cards and his three My words unchanged, 26 to 29 December worked, the copy's sha256 unchanged. The grammar drill's head measured on all 70 questions of six lessons at three sizes: one line (18 px), the exit inside it, 25 names cut on the phone and none wider.
+- **Not tested by anyone:** whether a person in Taipei would say each line; the sound of any of it; real Safari, iPhone, iPad.
+- **The weakest things in it, by the writers' own account:** 亂／隨便 after a prohibition, where both are said (not asked); 就算 granting a fact (not asked); 推車 for a stroller, 美容院 for a groomer's and for 洗頭, 帶狗散步 where Taipei says 遛狗 (遛, 嬰, 獸 are not taught); 道德 only as 不道德; 改作業 said of a parent; 教養 with a personal object; whether 單身貴族 is still said.
+- **Left for Lesson 8's release:** words that print as separate syllables because neither the course nor the tool knows them as words (流浪, 動物, 作文, 句子, 整理, 回答 …: spacing only, the readings are right, 回答 is forced to dá where it is used); reduplicated verbs keep a full tone on the second syllable unless the tool lists them (問問, 聽聽 against 走走, 看看).
 
 ## v81 (prompt 11, Release C): Lesson 6
 
@@ -119,7 +154,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 
 ## Next
 
-0. **His yes for v80 and v81** (two commits, in order), then push `main`, then record the harness again (`node tools/snap.mjs record`): its golden recording is still v79's.
+0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
 1. **Prompt 11, Releases D and E**, one lesson each (7 before 9 January, 8 before 15 January): the usage phrases, sentences, word pages, pairs (Lesson 7: 亂／隨便 · 就算／雖然 · 就算／不管; Lesson 8: 不是…就是／不是…而是 · 早就／已經 · 卻／但是), stories and listening, each written here from the lesson's vocabulary, never from the book. The briefs the seven writers of Lesson 6 got are in [writers-briefs.md](writers-briefs.md): change the lesson and keep the rules. Then `lessonPractice(7, …)` in `tools/snap/scenarios.mjs`, `python3 tools/native_list.py 7 --version NN --doubts <file>` for the Desktop lists, and the notes. After Lesson 8, the voice clips as a release of their own (in the background, no paid service).
 2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
 3. **Prompt 09's parts 2 to 4**, still on their branches (below). Part 2's date constant must be reset before it ships.

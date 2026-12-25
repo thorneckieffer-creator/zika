@@ -4,7 +4,7 @@
 我室友吃完東西從來不洗盤子，每次都放在桌上。 | Wǒ shìyǒu chī wán dōngxi cónglái bù xǐ pánzi, měi cì dōu fàng zài zhuō shàng. | My roommate never washes his plates after he eats; he always just leaves them on the table. | 盤子 | 
 這裡可以用信用卡嗎？ | Zhèlǐ kěyǐ yòng xìnyòngkǎ ma? | Can I pay by credit card here? | 信用卡 | 
 夜市很多小吃店不能刷信用卡。 | Yèshì hěn duō xiǎochī diàn bù néng shuā xìnyòngkǎ. | A lot of the food stalls at the night market don't take credit cards. | 信用卡 | 
-我的信用卡好像不見了，得(děi)馬上打電話給銀行。 | Wǒ de xìnyòngkǎ hǎoxiàng bùjiànle, děi mǎshàng dǎ diànhuà gěi yínháng. | My credit card seems to be missing; I have to call the bank right away. | 信用卡 | 
+我的信用卡好像不見了，得(děi)馬上打電話給銀行。 | Wǒ de xìnyòngkǎ hǎoxiàng bújiànle, děi mǎshàng dǎ diànhuà gěi yínháng. | My credit card seems to be missing; I have to call the bank right away. | 信用卡 | 
 這條毛巾是乾淨的。 | Zhè tiáo máojīn shì gānjìng de. | This towel is clean. | 毛巾 | 
 去游泳的時候別忘了帶毛巾。 | Qù yóuyǒng de shíhòu bié wàngle dài máojīn. | Don't forget to bring a towel when you go swimming. | 毛巾 | 
 浴室裡的毛巾都濕了，你可以幫我拿一條新的嗎？ | Yùshì lǐ de máojīn dōu shī le, nǐ kěyǐ bāng wǒ ná yì tiáo xīn de ma? | All the towels in the bathroom are wet. Could you get me a fresh one? | 毛巾 | 
@@ -353,7 +353,7 @@
 今天又是陰天。 | Jīntiān yòu shì yīntiān. | It's cloudy again today. | 陰天 | 
 陰天的時候，我都不想出門。 | Yīntiān de shíhòu, wǒ dōu bù xiǎng chūmén. | I never feel like going out on cloudy days. | 陰天 | 
 已經連續一個禮拜都是陰天了，衣服怎麼曬都不乾。 | Yǐjīng lián xù yí ge lǐbài dōu shì yīntiān le, yīfú zěnme shài dōu bù gān. | It's been cloudy for a whole week; the laundry won't dry no matter what. | 陰天 | 
-我的學生證不見了。 | Wǒ de xuéshēngzhèng bùjiànle. | I've lost my student ID. | 學生證 | 
+我的學生證不見了。 | Wǒ de xuéshēngzhèng bújiànle. | I've lost my student ID. | 學生證 | 
 有學生證看電影可以打折。 | Yǒu xuéshēngzhèng kàn diànyǐng kěyǐ dǎzhé. | You get a discount at the movies with a student ID. | 學生證 | 
 圖書館一定要用學生證才能進去，你別忘了帶。 | Túshūguǎn yídìng yào yòng xuéshēngzhèng cái néng jìn qù, nǐ bié wàngle dài. | You need your student ID to get into the library, so don't forget it. | 學生證 | 
 這支球拍很輕。 | Zhè zhī qiúpāi hěn qīng. | This racket is really light. | 球拍 | 
