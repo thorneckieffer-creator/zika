@@ -14,9 +14,11 @@
      each word written holds its last write, and the day's counts are the answers given: none lost, none twice;
      nothing else in the deck moved: every other card is as it was in the morning;
      a word written right is not asked again that day, and comes back on a later one; a missed one is back tomorrow;
-     what was owed and not done is owed the next day, and a whole set leaves nothing owed;
+     what was owed and not done is owed the next day (but for a word only the eve pass pulled forward), and a whole set
+     leaves nothing owed;
      the term's line for the day says what the cards say; the page threw nothing.
 
+     TZ=Asia/Taipei node tools/days.mjs     on a machine that is not on Taiwan's time (the same for devices.mjs)
      node tools/days.mjs                    this working copy, the harness's made-up deck
      node tools/days.mjs --deck <backup>    a copy of a real deck (read only; it never leaves this machine)
      node tools/days.mjs --dir <folder>     another copy of the app      --only <way>     --verbose (each day's numbers) */
@@ -115,7 +117,8 @@ async function walk(srv, name) {
       for (const x of Object.values(last)) { const t = (b.cards[x.id + ':prod'] || {}).t; if (!t) continue; const firstG = made.find(y => y.id === x.id && y.kind !== 'new') || x; if (t.r > 0 && !(t.d > day)) say(`${x.id} written today and due ${t.d}`); if (firstG.g === 1 && t.d !== DAYS[DAYS.indexOf(day) + 1] && day !== DAYS[14]) say(`${x.id} missed today and back on ${t.d}`); }
       if (n === Infinity && (b.plan.left || b.plan.again.length)) say(`the set is done and ${b.plan.left + b.plan.again.length} are still owed`);
       if (made.length && (!b.line || b.line.done !== b.plan.done)) say(`the term's line says ${b.line && b.line.done} done, the cards ${b.plan.done}`);
-      owed = [...b.plan.due, ...b.plan.pend]; was = b; rows.push({ day, set: a.plan.total, rolled: a.plan.rolled, words: Object.keys(last).length, answers: made.length, left: b.plan.left, end: b.plan.total });
+      /* what the eve pass alone asked for (a word due on a later day, pulled forward for tomorrow's 聽寫) goes back to its own day when it was not reached */
+      owed = [...b.plan.due.filter(id => ((b.cards[id + ':prod'] || {}).t || {}).d <= day), ...b.plan.pend]; was = b; rows.push({ day, set: a.plan.total, rolled: a.plan.rolled, words: Object.keys(last).length, answers: made.length, left: b.plan.left, end: b.plan.total });
     }
     if (errors.length) bad.push('page errors: ' + [...new Set(errors)].slice(0, 3).join(' / ').slice(0, 400));
   } catch (e) { bad.push('threw: ' + String(e.message).slice(0, 400)); }

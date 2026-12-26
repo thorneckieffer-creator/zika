@@ -132,7 +132,8 @@ function setAboutCard(){
   return `<div class="card" id="aboutCard"><div class="lab">About</div>
     <div class="small aboutb">
       <p>${esc((typeof LEVELS!=='undefined'&&LEVELS.src)||'').replace(/https?:\/\/\S+?(?=,)/,'<a class="link" href="https://coct.naer.edu.tw/page.jsp?ID=41" target="_blank" rel="noopener">coct.naer.edu.tw</a>').replace('CC BY 4.0','<a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>')}</p>
-      <p>Dictionary: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0). Stroke order: <a class="link" href="https://hanziwriter.org/" target="_blank" rel="noopener">Hanzi Writer</a> and Make Me a Hanzi. Scheduling: FSRS-5.</p>
+      <p>Dictionary: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0). Scheduling: FSRS-5.</p>
+      <p>Stroke order: 中華民國教育部 <a class="link" href="https://stroke-order.learningweb.moe.edu.tw/" target="_blank" rel="noopener">《國字標準字體筆順學習網》</a>, Taiwan’s Ministry of Education (<a class="link" href="https://creativecommons.org/licenses/by-nc-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 TW</a>), drawn with <a class="link" href="https://hanziwriter.org/" target="_blank" rel="noopener">Hanzi Writer</a>. The parts of a character: Make Me a Hanzi.</p>
       <p class="muted">Word lists follow <i>A Course in Contemporary Chinese</i> (NTNU MTC). A personal study tool, not affiliated with NTNU, the publisher or the TOCFL.</p>
       <p class="muted">Look-up links on every card’s answer side: 萌典 · MDBG · Pleco · Skritter.</p></div></div>`;
 }

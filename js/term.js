@@ -22,6 +22,7 @@ const TM_LADDER=[1,1,1,3,7,14,28];   /* days to wait after a write, by rung; the
 const TM_TOP=TM_LADDER.length;
 const TM_TURN=4;                     /* the day turns at 04:00 local */
 const TM_LEAD=3, TM_CAP=100;         /* a set opens this many days before its 聽寫; the most writes in a day */
+const TM_BATCH=5;                    /* new words shown before they are asked for from memory */
 
 /* ---------- days ---------- */
 /* A day is 'YYYY-MM-DD': the local date four hours ago, so that an evening that runs past midnight is still that day. */
@@ -153,7 +154,7 @@ function tmGrade(T,M,cards,wid,g,today,now){
   c.st='rev'; c.S=TM_LADDER[t.r-1]; c.due=tmMs(t.d); delete c.known; delete c.mastAt;
   return {first,miss4:g===1&&c.lapses===4};
 }
-/* a new word, looked at and copied out: it waits at rung 0 for its first write from memory, at the end of the sitting */
+/* a new word, looked at and copied out: it waits at rung 0 for its first write from memory, a few cards later (tmNext) */
 function tmLearn(cards,wid,today,now){
   const cid=wid+':prod';
   cards[cid]=Object.assign(cards[cid]||{},{st:'rev',S:1,D:5,due:tmMs(today),last:now,reps:0,lapses:0,days:0,t:{r:0,d:today,l:'',g:0,n:0,f:today}});
@@ -280,14 +281,15 @@ function tmHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(
    if it has to (`sweep.cap`). After the final exam no term word is scheduled. */
 function tmPlan(T,M,cards,hard,today){
   const cap=T.cap||TM_CAP, lead=T.lead||TM_LEAD, P=Math.max(1,lead-1), N=tmNum(today), tomorrow=tmAdd(today,1);
-  const items=[], again=[], backlog=[]; let done=0, newDone=0, missed=0, bStarted=0, bDone=0;
+  const items=[], again=[], backlog=[], met={}; let done=0, newDone=0, missed=0, bStarted=0, bDone=0;
   const isHard=id=>!!(hard&&hard.indexOf(id)>=0);
   const sw=tmSweepOn(T,today), swPool=[], swSecond=[]; let swN=0, swDone=0;
   const ended=tmIsDay(T.final)&&today>T.final;
   /* a word of the learner's own put on the ladder (My words): written on the same rungs, with no set and no date */
   (M.own||[]).forEach((id,i)=>{
     const t=tmOf(cards,id); if(!t)return;
-    const it={id,l:0,k:0,i,r:t.r,f:t.f||'',testIn:1e9};
+    const it={id,l:0,k:0,i,r:t.r,f:t.f||'',testIn:1e9,ev:''};
+    tmMetNote(met,'',t,cards[id+':prod'],today);
     if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
     if(t.r===0){items.push(Object.assign(it,{kind:'pend',tier:2,over:0,slack:0,b:0}));return;}
     if(t.d>today)return;
@@ -300,11 +302,13 @@ function tmPlan(T,M,cards,hard,today){
     Lm.sets.forEach(s=>{
       const dEve=s.D===tomorrow, un=[]; let started=0, startedToday=0;
       const behind=!!s.D&&s.D<=today&&!testEve&&!testAhead;   /* nothing dated is ahead of this set any more */
+      const ev=s.D>today?s.D:testAhead?Lm.test:'';            /* the next date its words are for: its 聽寫, then the lesson test */
       s.ids.forEach((id,i)=>{
         const t=tmOf(cards,id);
         if(!t){un.push(id);return;}
         started++; if(t.f===today){startedToday++;if(behind){bStarted++;if(t.l===today)bDone++;}}
-        const it={id,l:Lm.l,k:s.k,i,r:t.r,f:t.f||'',testIn};
+        const it={id,l:Lm.l,k:s.k,i,r:t.r,f:t.f||'',testIn,ev};
+        tmMetNote(met,ev,t,cards[id+':prod'],today);
         const owes=swOn?tmSwOwes(sw,t,cards[id+':prod'],today):0;
         if(swOn){swN++;if(t.l&&t.l>=sw.from)swDone++;if(owes===1||owes===2)it.sw=owes;}
         if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
@@ -323,9 +327,9 @@ function tmPlan(T,M,cards,hard,today){
       }else if(s.D){                                        /* its 聽寫 has passed: the set is simply open */
         if(testEve){want=un.length;tier=1;}
         else if(testAhead)want=Math.max(0,Math.ceil((un.length+startedToday)/Math.max(1,tmNum(Lm.test)-1-N))-startedToday);
-        else{un.forEach(id=>backlog.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier:4,testIn,over:0,slack:0,r:-1,f:'',hard:isHard(id)?1:0}));return;}
+        else{un.forEach(id=>backlog.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier:4,testIn,ev,over:0,slack:0,r:-1,f:'',hard:isHard(id)?1:0}));return;}
       }else if(s.o)want=paced(s.o);                          /* no date at all: opened by hand, half and half */
-      un.slice(0,want).forEach(id=>items.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier,testIn,over:0,slack:0,r:-1,f:''}));
+      un.slice(0,want).forEach(id=>items.push({id,l:Lm.l,k:s.k,i:s.ids.indexOf(id),kind:'new',tier,testIn,ev,over:0,slack:0,r:-1,f:''}));
     });
   });
   /* The backlog. A word started today is written today and on each of the next three days, so the room for it is the
@@ -337,8 +341,14 @@ function tmPlan(T,M,cards,hard,today){
   for(let j=1;j<=3;j++)spare=Math.min(spare,cap-(load(tmAdd(today,j))-(j===1?bDone:0)+back[j]));
   const quota=Math.max(0,Math.floor(spare/3)-bStarted);
   backlog.sort((a,b)=>b.hard-a.hard||a.l-b.l||a.k-b.k||a.i-b.i);
-  const order=(a,b)=>a.tier-b.tier||a.testIn-b.testIn||a.slack-b.slack||(a.kind==='new')-(b.kind==='new')||b.over-a.over||a.l-b.l||a.k-b.k||a.i-b.i;
-  const all=items.sort(order).concat(backlog.slice(0,quota)), room=Math.max(0,cap-done), served=all.slice(0,room);
+  /* What stays in the day when it is over the ceiling, first to last: a word shown today and not written yet (it is never
+     left like that); one of the nearest date's shown on a day before; a 聽寫 or a test tomorrow, its words never written first; the nearest date's words on the first three
+     rungs and its new ones, then the other dates'; the nearest date's on the longer rungs; and only then the words with
+     no date ahead. So an older word goes to tomorrow before one of the nearest 聽寫 does. */
+  const near=items.reduce((m,x)=>x.ev&&(!m||x.ev<m)?x.ev:m,'');
+  const rank=x=>x.kind==='pend'&&x.f===today?0:x.kind==='pend'&&x.ev&&x.ev===near?.5:x.tier===1||!x.ev?x.tier:x.tier===2?(x.ev===near?1.2:1.4):x.ev===near?1.6:x.tier;
+  const order=(a,b)=>rank(a)-rank(b)||a.testIn-b.testIn||a.slack-b.slack||((a.kind==='new')-(b.kind==='new'))*(a.tier===1?-1:1)||b.over-a.over||a.l-b.l||a.k-b.k||a.i-b.i;
+  const all=items.sort(order).concat(backlog.slice(0,quota)), room=Math.max(items.filter(x=>x.kind==='pend'&&x.f===today).length,cap-done), served=all.slice(0,room);
   /* the sweep's words on top: today's share of the window, less what today's set writes for it anyway */
   let swExtra=[], swInfo=null;
   if(sw){
@@ -352,11 +362,18 @@ function tmPlan(T,M,cards,hard,today){
   served.push(...swExtra);
   const h=x=>tmHash(x.id+today), F=N-3;
   const recent=x=>x.f&&x.f<today&&tmNum(x.f)>=F;
-  const due=served.filter(x=>x.kind==='due');
-  const plan={day:today,cap,
-    due:due.filter(recent).sort((a,b)=>(a.f<b.f?1:a.f>b.f?-1:0)||h(a)-h(b)).concat(due.filter(x=>!recent(x)).sort((a,b)=>a.tier-b.tier||h(a)-h(b))),
-    fresh:served.filter(x=>x.kind==='new').sort((a,b)=>a.tier-b.tier||a.testIn-b.testIn||(b.hard||0)-(a.hard||0)||a.l-b.l||a.k-b.k||a.i-b.i),
-    pend:served.filter(x=>x.kind==='pend').sort((a,b)=>a.l-b.l||a.k-b.k||a.i-b.i),
+  /* The set in the order it is asked in: one group for each date ahead (a 聽寫, a lesson test), the nearest first, and
+     last everything that has no date. tmNext walks the groups; the three lists are the same words end to end. */
+  const groupOf=ev=>{
+    const xs=served.filter(x=>(x.ev||'')===ev), due=xs.filter(x=>x.kind==='due');
+    return {ev,asking:tmAsking(met[ev]),
+      due:due.filter(recent).sort((a,b)=>(a.f<b.f?1:a.f>b.f?-1:0)||h(a)-h(b)).concat(due.filter(x=>!recent(x)).sort((a,b)=>a.tier-b.tier||h(a)-h(b))),
+      fresh:xs.filter(x=>x.kind==='new').sort((a,b)=>a.tier-b.tier||a.testIn-b.testIn||(b.hard||0)-(a.hard||0)||a.l-b.l||a.k-b.k||a.i-b.i),
+      pend:xs.filter(x=>x.kind==='pend').sort((a,b)=>(a.f<b.f?-1:a.f>b.f?1:0)||a.l-b.l||a.k-b.k||a.i-b.i)};
+  };
+  const groups=[...new Set(served.map(x=>x.ev||''))].sort((a,b)=>a&&b?(a<b?-1:1):a?-1:b?1:0).map(groupOf);
+  const plan={day:today,cap,groups,
+    due:groups.flatMap(g=>g.due),fresh:groups.flatMap(g=>g.fresh),pend:groups.flatMap(g=>g.pend),
     again:again.sort((a,b)=>h(a)-h(b)),
     done,newDone,missed,rolled:all.length-(served.length-swExtra.length),sweep:swInfo};
   plan.left=plan.due.length+plan.fresh.length+plan.pend.length;      /* words still to finish today */
@@ -364,14 +381,32 @@ function tmPlan(T,M,cards,hard,today){
   plan.newTotal=newDone+plan.fresh.length+plan.pend.filter(x=>x.f===today).length;
   return plan;
 }
-/* the next card of the sitting, in its fixed order: the words first written in the last three days (yesterday's
-   first), older words due, today's new words, then the first write from memory of each new word, then the misses again */
+/* Showing or asking? Nothing is stored for it: of a group's words met today and not written cold, the last thing done
+   says so. A first write later than the last word shown means that the asking has begun, and it goes on until none waits. */
+function tmMetNote(met,ev,t,c,today){
+  if(t.f!==today||t.r>1)return;
+  const m=met[ev]=met[ev]||{shown:0,asked:0}, k=t.r===0?'shown':'asked'; m[k]=Math.max(m[k],(c&&c.last)||0);
+}
+function tmAsking(m){return !!m&&m.asked>m.shown;}
+/* The next card of the sitting. The plan's groups are walked in order, the nearest 聽寫 or test first, everything with no
+   date last, then the misses again until they are written right. Inside a group: what is due (the words first written
+   in the last three days first, yesterday's at the head), then its new words; on the eve of its date the new words come
+   first, since a word never written is the one that cannot be missed. New words are shown and asked by turns: once
+   TM_BATCH are waiting they are written from memory, all of them, before the next is shown (a last one left over joins
+   them: alone it would be asked the moment after it was shown). A word met on an earlier day and never written comes
+   before either. So a sitting stopped at any point leaves few words shown and not written. */
 function tmNext(plan){
-  if(plan.due.length)return {id:plan.due[0].id,kind:'due',eve:plan.due[0].eve,recent:!!(plan.due[0].f&&tmNum(plan.due[0].f)>=tmNum(plan.day)-3)};
-  if(plan.fresh.length)return {id:plan.fresh[0].id,kind:'new'};
-  if(plan.pend.length)return {id:plan.pend[0].id,kind:'pend'};
-  if(plan.again.length)return {id:plan.again[0].id,kind:'again'};
-  return null;
+  for(const g of plan.groups||[plan]){
+    const n=g.ev&&g.ev===tmAdd(plan.day,1)?tmNextNew(g,plan.day)||tmNextDue(g,plan.day):tmNextDue(g,plan.day)||tmNextNew(g,plan.day);
+    if(n)return n;
+  }
+  return plan.again.length?{id:plan.again[0].id,kind:'again'}:null;
+}
+function tmNextDue(g,day){const x=g.due[0];return x?{id:x.id,kind:'due',eve:x.eve,recent:!!(x.f&&tmNum(x.f)>=tmNum(day)-3)}:null;}
+function tmNextNew(g,day){
+  const p=g.pend[0], x=g.fresh[0];
+  if(p&&(!x||p.f<day||g.asking||g.pend.length>TM_BATCH||(g.pend.length===TM_BATCH&&g.fresh.length>1)))return {id:p.id,kind:'pend'};
+  return x?{id:x.id,kind:'new'}:null;
 }
 
 /* ---------- what is coming ---------- */
@@ -614,7 +649,8 @@ function tmCrashPlan(){
   const room=open?Math.max(0,(S.settings.crashIntake??5)-taken):0;
   const fresh=tmCrashWaiting().slice(0,room).map((id,i)=>({id,l:byId[id].l,k:0,i,kind:'new',tier:2,testIn:1e9,over:0,slack:0,r:-1,f:''}));
   const h=x=>tmHash(x.id+today);
-  const plan={day:today,cap:9999,crash:1,due:due.sort((a,b)=>b.over-a.over||h(a)-h(b)),fresh,pend,again:again.sort((a,b)=>h(a)-h(b)),done,newDone,missed,rolled:0,waiting:tmCrashWaiting().length,open};
+  const met={}; ids.forEach(id=>tmMetNote(met,'',cards[id+':prod'].t,cards[id+':prod'],today));
+  const plan={day:today,cap:9999,crash:1,asking:tmAsking(met['']),due:due.sort((a,b)=>b.over-a.over||h(a)-h(b)),fresh,pend,again:again.sort((a,b)=>h(a)-h(b)),done,newDone,missed,rolled:0,waiting:tmCrashWaiting().length,open};
   plan.left=plan.due.length+plan.fresh.length+plan.pend.length; plan.total=done+plan.left; plan.newTotal=newDone+fresh.length;
   return plan;
 }

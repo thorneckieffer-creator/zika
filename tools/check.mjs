@@ -229,7 +229,13 @@ if (WORDS && BOOKS) {
   /* coverage: strokes, components, voice packs — gaps degrade gracefully, so they are notes, not failures */
   const strokes = existsSync(join(root, 'assets/strokes.json')) ? JSON.parse(read('assets/strokes.json')) : null;
   if (!strokes) fail('assets/strokes.json is missing');
-  else { const miss = [...chars].filter(c => !strokes[c]); if (miss.length) note(`strokes.json: ${miss.length} characters without stroke data: ${miss.slice(0, 20).join('')}`); }
+  else { const miss = [...chars].filter(c => !strokes[c]); if (miss.length) note(`strokes.json: ${miss.length} characters without stroke data: ${miss.slice(0, 20).join('')}`);
+    /* the radical's strokes are our own file, laid over the Ministry's data in memory: every number is a stroke of its character */
+    const rad = existsSync(join(root, 'assets/radicals.json')) ? JSON.parse(read('assets/radicals.json')) : null;
+    if (!rad) fail('assets/radicals.json is missing');
+    const off = Object.keys(rad || {}).filter(c => !strokes[c] || !rad[c].length || rad[c].some(i => !strokes[c].strokes[i]));
+    if (off.length) fail(`radicals.json does not fit strokes.json: ${off.slice(0, 20).join('')} (run python3 tools/add_characters.py)`);
+    if (Object.values(strokes).some(d => d.radStrokes)) fail('strokes.json holds radStrokes: the Ministry of Education\'s data stays as it was published'); }
   if (COMPONENTS) { const miss = [...chars].filter(c => !COMPONENTS[c]); if (miss.length) note(`COMPONENTS: ${miss.length} characters without a breakdown: ${miss.slice(0, 20).join('')}`); }
 
   const wanted = new Set(); for (const w of WORDS) { const k = audioKey(w.t); if (k) wanted.add(k); } for (const c of chars) wanted.add(c);

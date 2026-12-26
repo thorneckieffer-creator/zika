@@ -15,6 +15,7 @@ The app was built for one learner. This is the plan for opening it to others, in
 | First run | The start-up migrations (`_v11` … `_v38`) replay Thorne's own history: a brand-new device lands on Book 2 · Lesson 11 with his exam range. | A new learner needs a clean start, not his. |
 | Personal links | `NOTION` and `NOTION_LESSON` point at Thorne's Notion pages. | They mean nothing to anyone else. |
 | Content | Books 1–3 word lists follow the publisher's textbook. | Fine for one student's study tool; distributing them as a product needs the publisher's permission. |
+| Strokes | Taiwan's stroke order is the Ministry of Education's data under CC BY-NC-ND 3.0 TW (v91). | **Non-commercial only. Before anyone pays for this app, get the Ministry's written permission or replace the data.** |
 | Voices | 曉臻 from Microsoft's read-aloud service; `audio-me` is Thorne's cloned voice. | The read-aloud service is an unofficial route with no licence to redistribute what it produces, and a personal voice must never ship to other people. |
 
 ## The steps

@@ -62,7 +62,7 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - **Usage phrases** (用法) cover every lesson the app holds (v51); new lessons need them when they are imported ([content.md](content.md#usage-phrases-用法)). Still open: a native speaker's read-through; a pack of phrase clips so they play in the 曉臻 voice instead of the system one; phrases as scheduled cards of their own.
 - **The app stands on its own material, not the publisher's text (Thorne, 16 November 2026).** The textbook's dialogues are not needed and are not to be added. Write original dialogues per lesson from that lesson's vocabulary and grammar (the Stories and the essays below are the start of this); grammar explanations stay original, informed by open references, dictionaries and Thorne's own study. To do before other learners are let in: list everything in the app that is the publisher's wording rather than ours or an open source's (the app holds no dialogue text today: `DLGMAP` in `data/course.js` only says which of a lesson's two dialogues a word belongs to. To look at: the lesson titles, the word lists' English glosses and example sentences where they follow the book, the 注音 in `tools/content/readings.json`, anything else that came out of the DangDai app's files) and replace or drop each one.
 - **Short essays per lesson**, original, built from each lesson's vocabulary and grammar. Thorne asked for these and will say which lesson to start with.
-- Three Book 3 characters (嚐, 汙, 崁) have no stroke data or component breakdown in the open sources.
+- Three Book 3 characters (嚐, 汙, 崁) have no component breakdown in the open sources (their strokes came with v91).
 
 ## Voice
 

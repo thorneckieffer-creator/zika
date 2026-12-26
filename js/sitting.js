@@ -3,14 +3,15 @@
    back finds the next word that is still owed. The same sitting runs Catch-up's ladder (the crash course's words,
    tmCrashPlan) when it is started with 'crash'.
 
-   The order is fixed (tmNext): the words first written in the last three days, older words due, today's new words,
-   the first write from memory of each new word, then whatever was missed, until it is written right once.
+   The order is fixed (tmNext): the words of the nearest 聽寫 or test first (due, then new; the new ones first on its
+   eve), then the next date's, then everything with no date, then whatever was missed, until it is written right once.
+   New words are shown five at a time, and those five written from memory before the next is shown.
 
    A card asks with the pinyin and the voice, and nothing else; the English is one tap away ("meaning"), and once it
    has been looked at the best the card can get is ~ Shaky. A word that shares its pinyin with another word met so far
    shows its shortest gloss as well, which caps nothing. The answer is the word with its stroke order and usage.
    Three grades, no intervals: 1 ✗ Missed, 2 ~ Shaky, 3 ✓ Wrote it. A new word is tried first: "Learn it" (1 or 2)
-   keeps it for the end of the sitting, "✓ Wrote it cold" (3) sends it three days out. */
+   asks it from memory once five are learned, "✓ Wrote it cold" (3) sends it three days out. */
 
 const TS={on:false,src:'day',cur:null,kind:'',revealed:false,peek:'',force:null,last:'',undo:[],n:0,right:0,t0:0,grade:0,spoke:'',party:0};
 
@@ -21,11 +22,12 @@ const TS={on:false,src:'day',cur:null,kind:'',revealed:false,peek:'',force:null,
                                       [s, e], the time on the writes and on the new words (ms; tw + tn = e - s - x), the
                                       device it was on (DEVICE.id; with s it is the entry's key, so a merge of two
                                       devices' copies keeps both and never doubles one: js/merge.js)
-   Time away is the page hidden, the Review tab left, or a pause of more than two minutes without a touch or a key
-   (the two minutes count: a word can take that long to write; the rest does not). A pause of thirty minutes or more,
-   or the day turning, ends the sitting; the next answer starts a new one. No timer runs: a pause is measured at the
-   next touch, so nothing is left ticking when no sitting is open. Only the day's set is timed, not Catch-up's ladder. */
-const TP_IDLE=2*60000, TP_GAP=30*60000;
+   Time away is the Review tab left, or the part of a pause without a touch or a key that is past what the card can take
+   on paper: ten minutes on a new word being learned, three on any other. A page that was hidden is judged by the same
+   pause: he writes on paper, and the phone locks itself meanwhile. A pause of thirty minutes or more, or the day
+   turning, ends the sitting; the next answer starts a new one. No timer runs: a pause is measured at the next touch,
+   so nothing is left ticking when no sitting is open. Only the day's set is timed, not Catch-up's ladder. */
+const TP_LEARN=10*60000, TP_WRITE=3*60000, TP_GAP=30*60000;
 const TP={on:false,day:'',s:0,last:0,mark:0,x:0,xs:0,w:0,n:0,tw:0,tn:0,away:0};
 /* the sitting starts (or, after a short break on another tab, carries on) */
 function tpOpen(){
@@ -35,17 +37,17 @@ function tpOpen(){
 }
 function tpFresh(now){Object.assign(TP,{on:true,day:tmToday(),s:now,last:now,mark:now,x:0,xs:0,w:0,n:0,tw:0,tn:0,away:0});}
 function tpAdd(ms){if(ms>0){TP.x+=ms;TP.xs+=ms;}}
-/* a touch or a key while the sitting is open: a pause past two minutes is time away; a long one, or a new day, starts
-   a new sitting */
+/* a touch or a key while the sitting is open: a pause past what the card can take is time away; a long one, or a new
+   day, starts a new sitting */
 function tpTouch(now){
   if(!TP.on||TP.away)return;
   if(!(TS.on&&TS.src==='day')){TP.away=TP.last;return;}   /* Review went on to the older books: away since the last touch */
   now=now||Date.now(); const gap=now-TP.last;
   if(gap>=TP_GAP||tmToday()!==TP.day){tpFresh(now);return;}
-  if(gap>TP_IDLE)tpAdd(gap-TP_IDLE);
+  tpAdd(gap-(TS.kind==='new'?TP_LEARN:TP_WRITE));
   TP.last=now;
 }
-/* the page hidden or the Review tab left: away from here on */
+/* the Review tab left: away from here on */
 function tpLeave(){if(!TP.on||TP.away)return;const now=Date.now();tpTouch(now);if(!TP.away)TP.away=now;}
 function tpBack(now){
   if(!TP.on||!TP.away)return;
@@ -53,7 +55,6 @@ function tpBack(now){
   if(gap>=TP_GAP||tmToday()!==TP.day){tpFresh(now);return;}
   tpAdd(gap); TP.last=now;
 }
-function tpVis(){if(document.visibilityState==='hidden')tpLeave();else if(view==='rev'&&TS.on&&TS.src==='day')tpBack();}
 /* one answer: a write ('w') or a new word met ('n'); the time since the last answer, less the time away, is its */
 function tpStep(k){
   if(!TP.on||TS.src!=='day')return;
@@ -225,9 +226,9 @@ function tmSitRender(){
       <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
   const grades=kind==='new'
-    ?(capped?`<div class="grades g1w"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button></div>
+    ?(capped?`<div class="grades g1w"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · asked again soon</span></button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it</div>`
-      :`<div class="grades g2"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · again at the end</span></button>
+      :`<div class="grades g2"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">copy it out · asked again soon</span></button>
         <button data-sw="r" onclick="tmSitCold()"><span class="g3">✓ Wrote it cold</span><span class="iv">back in 3 days</span></button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it · <kbd>3</kbd> wrote it</div>`)
     :kind==='again'

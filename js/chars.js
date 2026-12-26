@@ -54,19 +54,22 @@ function ensureHW(){
   });
   return HWPromise;
 }
-const STROKES_URL='assets/strokes.json?v=3';   /* bump ?v= whenever strokes.json changes, here and in sw.js */
+/* The strokes are Taiwan's: the Ministry of Education's own data, kept unchanged as its licence asks. Which of them are
+   the radical is a file of our own (tools/radicals.py), put beside them here, in memory only, for the colour. */
+const STROKES_URL='assets/strokes.json?v=4', RADICALS_URL='assets/radicals.json?v=1';   /* bump ?v= whenever a file changes, here and in sw.js */
 let STROKES=null,STROKESP=null;
 function loadStrokes(){
   if(STROKES)return Promise.resolve(STROKES);
   if(STROKESP)return STROKESP;
-  STROKESP=fetch(STROKES_URL)
-    .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{STROKES=d;return d;}).catch(()=>{STROKES={};return STROKES;});
+  const file=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+  STROKESP=Promise.all([file(STROKES_URL),file(RADICALS_URL).catch(()=>({}))])
+    .then(([d,rad])=>{for(const c in rad)if(d[c])d[c]=Object.assign({radStrokes:rad[c]},d[c]);STROKES=d;return d;}).catch(()=>{STROKES={};return STROKES;});
   return STROKESP;
 }
 function strokeDataLoader(char,onComplete,onErr){
   loadStrokes().then(d=>{
     if(d[char]){onComplete(d[char]);return;}
-    fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(char)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(onComplete).catch(()=>onErr&&onErr());
+    fetch('https://cdn.jsdelivr.net/npm/taiwan-strokes@1.0.0/data/'+encodeURIComponent(char)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(onComplete).catch(()=>onErr&&onErr());
   });
 }
 const STROKE_W={};   /* host id → the writers drawn in it, so that one set of boxes (a card) is not replayed by another (the dictionary sheet over it) */

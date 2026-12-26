@@ -267,6 +267,47 @@ function selftest() {
   /* what is coming, and readiness */
   { const X = mk([[4, 4]], [[1, 2, 3, 4]]); const ev = tm.tmEvents(X.T, X.M, D).map(e => e.kind).join(','); ok(ev === 'd1,d2,wb,test', 'the events of a lesson are ' + ev);
     for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"'); }
+  /* the nearest 聽寫 first (v91): 124 overdue words of four earlier lessons and a day that stops after 24 writes. Whoever
+     starts three days before a 聽寫, or only two, has written every word of its set by the end of its eve, whether the
+     day's ceiling is 100 or 40; and a day over the ceiling sends an older word to tomorrow before one of that set. */
+  { const mkBehind = cap => { const X = mk([[31, 30], [31, 30], [31, 30], [31, 31], [33, 35]], [[-23, -22, -19, -18], [-17, -16, -15, -12], [-11, -10, -9, -8], [-5, -4, -3, -2], [3, 4, 5, 9]]); X.T.cap = cap;
+      for (let l = 1; l <= 4; l++) for (let i = 0; i < 31; i++) X.cards[`w${l}_${i}:prod`] = { st: 'rev', S: 1, D: 5, due: 0, last: noon(add(-8)), reps: 2, lapses: 0, days: 2, t: { r: 1 + i % 4, d: add(-7 + i % 4), l: add(-8), g: 3, n: 2, f: add(-10) } };
+      return X; };
+    let clock = 0; const at = day => noon(day) + 1000 * ++clock;
+    const waiting = X => Object.values(X.cards).filter(c => c.t.r === 0).length;
+    const sit = (X, day, writes) => { const seq = []; for (let n = 0; n < writes;) { const x = tm.tmNext(tm.tmPlan(X.T, X.M, X.cards, [], day)); if (!x) break; seq.push(x);
+      if (x.kind === 'new') tm.tmLearn(X.cards, x.id, day, at(day)); else { tm.tmGrade(X.T, X.M, X.cards, x.id, 3, day, at(day)); n++; }
+      if (Object.values(X.cards).filter(c => c.t.r === 0 && c.t.f === day).length > 6) ok(false, `${waiting(X)} words shown and not yet asked on ${day}, ceiling ${X.T.cap}`); } return seq; };
+    for (const cap of [100, 40]) for (const start of [0, 1]) { const X = mkBehind(cap); let first;
+      for (let i = start; i <= 2; i++) { const s = sit(X, add(i), 24); first = first || s; }
+      const ids = X.M.lessons[4].sets[0].ids, n = ids.filter(id => { const c = X.cards[id + ':prod']; return c && c.t.l; }).length;
+      ok(n === 33, `${n} of 33 words written by the eve of their 聽寫, at 24 writes a day from ${3 - start} days before, ceiling ${cap}`);
+      ok(first.slice(0, 12).map(x => x.kind).join(' ') === 'new new new new new pend pend pend pend pend new new', 'new words are not shown and written five by five: ' + first.slice(0, 12).map(x => x.kind).join(' ')); }
+    /* the eve: words never written first; and a word shown yesterday and left is the first of all */
+    { const X = mkBehind(100); sit(X, add(1), 7); const eve = tm.tmPlan(X.T, X.M, X.cards, [], add(2)), s = sit(X, add(2), 60), set = X.M.of;
+      ok(eve.groups[0].ev === add(3) && s[0].kind === 'pend' && X.cards[s[0].id + ':prod'].t.f === add(1), 'a word shown the day before and never written does not come first');
+      const k = s.findIndex(x => x.kind === 'due'); ok(s.slice(0, k).filter(x => x.kind === 'pend').length === 26 && s.slice(0, k).every(x => set[x.id].l === 5 && set[x.id].k === 1) && s.slice(k, k + 7).every(x => x.kind === 'due' && set[x.id].l === 5), 'on the eve the words never written do not come before the rest of the set'); }
+    /* the eve of a test with more owed than the ceiling: still five and five, the words never written first, and none is left shown and not asked; nor is one shown on a day already at the ceiling */
+    { const X = mkBehind(40); for (let i = 0; i < 8; i++) sit(X, add(i), 24); const un = X.M.lessons[4].sets.flatMap(s => s.ids).filter(id => !(X.cards[id + ':prod'] || {}).t?.l).length;
+      const s = sit(X, add(8), 999); ok(un > 5 && s.filter(x => x.kind === 'pend').length === un && s.length > 40 && waiting(X) === 0, `on the eve of a test, ceiling 40: ${un} words never written, ${s.filter(x => x.kind === 'pend').length} asked, ${waiting(X)} left shown and not asked`);
+      const id = X.M.lessons[3].sets[1].ids[30]; tm.tmLearn(X.cards, id, add(8), at(add(8))); ok((tm.tmNext(tm.tmPlan(X.T, X.M, X.cards, [], add(8))) || {}).id === id, 'a word shown on a day at its ceiling is not asked'); }
+    /* his own case: 23 words of the lessons before were shown once and never written, the ceiling is low, and he does the whole day's set on the eve alone. They must not push out the words of tomorrow's 聽寫 */
+    for (const [cap, want] of [[30, 30], [40, 33], [100, 33]]) { const X = mkBehind(cap); for (let i = 0; i < 23; i++) X.cards[`w${1 + i % 4}_${40 + i}:prod`] = { st: 'learn', S: 0, D: 5, due: 0, last: noon(add(-9)), reps: 1, lapses: 0, days: 1, t: { r: 0, d: add(-8), l: '', g: 0, n: 0, f: add(-9) } };
+      sit(X, add(2), 999); const n = X.M.lessons[4].sets[0].ids.filter(id => (X.cards[id + ':prod'] || {}).t?.l).length; ok(n >= want, `with 23 old words shown and never written, ceiling ${cap}, the eve alone wrote ${n} words of tomorrow's 聽寫, not ${want}`); }
+    /* a day's last new word is not shown and asked in one breath */
+    { const X = mkBehind(100), kinds = sit(X, D, 60).map(x => x.kind), last = kinds.lastIndexOf('new'); ok(kinds.filter(k => k === 'new').length % 5 !== 1 || kinds[last - 1] === 'new', 'the last new word was shown alone and asked at once'); }
+    /* two words missed in a rehearsal after four were shown: all six are asked before a seventh is shown */
+    { const X = mkBehind(100), five = X.M.lessons[4].sets[0].ids; for (let i = 0; i < 4; i++) tm.tmLearn(X.cards, five[i], D, at(D)); tm.tmLearn(X.cards, five[9], D, at(D)); tm.tmLearn(X.cards, five[12], D, at(D));
+      const seq = []; for (let i = 0; i < 7; i++) { const x = tm.tmNext(tm.tmPlan(X.T, X.M, X.cards, [], D)); seq.push(x.kind); if (x.kind === 'new') tm.tmLearn(X.cards, x.id, D, at(D)); else tm.tmGrade(X.T, X.M, X.cards, x.id, i === 2 ? 1 : 3, D, at(D)); }
+      ok(seq.join(' ') === 'pend pend pend pend pend pend new', 'after a rehearsal the words waiting are not all asked first: ' + seq.join(' ')); }
+    /* over the ceiling the nearest set keeps its new words before its own on the longer rungs */
+    { const X = mkBehind(15); X.M.lessons[4].sets[0].ids.forEach((id, i) => { if (i < 12) X.cards[id + ':prod'] = { st: 'rev', S: 3, D: 5, due: 0, last: noon(add(-3)), reps: 4, lapses: 0, days: 4, t: { r: 4, d: D, l: add(-3), g: 3, n: 4, f: add(-20) } }; });
+      const g = tm.tmPlan(X.T, X.M, X.cards, [], D).groups; ok(g.length === 1 && g[0].fresh.length === 5 && g[0].due.length === 10, 'over the ceiling the nearest set lost new words to its own on the fourth rung: ' + JSON.stringify(g.map(x => [x.ev, x.due.length, x.fresh.length]))); }
+    /* order only: under the ceiling the day holds the same words; over it, an older word gives way to one of the nearest set on a long rung */
+    { const X = mkBehind(30); X.M.lessons[4].sets[0].ids.forEach((id, i) => { if (i < 12) X.cards[id + ':prod'] = { st: 'rev', S: 7, D: 5, due: 0, last: noon(add(-7)), reps: 5, lapses: 0, days: 5, t: { r: 5, d: D, l: add(-7), g: 3, n: 5, f: add(-20) } }; });
+      const p = tm.tmPlan(X.T, X.M, X.cards, [], D); ok(p.total === 30 && p.rolled > 0 && p.groups[0].due.length === 12, `over the ceiling only ${p.groups[0].due.length} of the nearest set's 12 due words stayed in the day`);
+      ok(JSON.stringify(p.groups.flatMap(g => g.due.concat(g.fresh, g.pend)).map(x => x.id).sort()) === JSON.stringify(p.due.concat(p.fresh, p.pend).map(x => x.id).sort()), 'the groups do not hold the same words as the day'); } }
+
   /* the review sweep (v76): every started word of its lessons written in the window, a hard word twice five days
      apart, spread over the days, the ceiling raised only for it; the final's sweep, and nothing after the final */
   { const X = mk([[10, 10], [10, 10], [10, 10]], [[0, 1, 2, 3], [7, 8, 9, 10], [14, 15, 16, 17]]);

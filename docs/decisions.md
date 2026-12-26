@@ -2,6 +2,19 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v91, the nearest 聽寫 first, Taiwan's stroke order, and a fairer clock (prompt 13, Release 1)
+
+[prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md). Built in the cloud, on the branch `build/v91-daily-loop`, at his word: "Set it up and build it here so that I can have my computer shut and off." No migration: nothing in the deck changes.
+
+- **The order of the sitting is by date, not by kind.** `tmPlan` puts the day's words in groups by the next date they are for, and `tmNext` walks the groups. He never finishes the day's set (9 days of 14 in December, never the whole of it), so what comes last does not get written: the order is what decides whether he is ready on Tuesday. The set itself, its size and its dates are the same.
+- **Shown five, written five** (`TM_BATCH`). It keeps no state: the times on the cards say whether the last thing done was showing a word or asking one, so leaving, an undo, another device and a reload all find the right next card. (Counting the words met today was tried first and lost its place after a miss in the rehearsal.)
+- **At the ceiling, an older word goes to tomorrow before one of the nearest 聽寫.** That was already so but for one case, a word of that set on the fourth rung or above, which now comes after the set's own new and young words and before every word with no date.
+- **A word shown is always asked, also past the ceiling.** With new words first on an eve, a low ceiling could show ten and then have no room to ask them. The ceiling chooses what starts, never what is left half done. That holds for words shown the same day; a word of an older lesson shown last week and never written keeps its old place, or his 23 of them would push tomorrow's 聽寫 out of a day of 40 (the second check found that).
+- **Taiwan's strokes, and the radical keeps its colour.** The prompt said to drop the colour, because the Ministry's data does not mark the radical and may not be changed. He said "I feel like colored radicals are fine", so which strokes are the radical is a file of our own (`assets/radicals.json`, `tools/radicals.py`), put beside the data in memory; the Ministry's file is as published. More characters have their radical coloured than before (1,008, was 750).
+- **Nothing falls back to mainland order.** A character the Ministry's data does not hold shows no strokes; 曬 alone keeps the data it had.
+- **The clock allows ten minutes of silence on a new word and three on any other card**, and a hidden page is judged by the same pause instead of being all "away": he learns on paper, and the phone locks itself meanwhile. What it costs: a few minutes in another app can count as study. Release 2 asks him instead.
+- **The worker drops an old edition of a file under `assets/`** once the new one is stored; before, each change of `strokes.json` left 3 to 5 MB behind on every device for good.
+
 ## 2026-12-26 — v90, his real pace: each sitting is timed and kept in its day's record (prompt 9, part 4)
 
 [prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 4. A new field in the deck, `S.term.days[day].sit`; no migration, because nothing that exists changes: a deck without it has no sittings and keeps the guess.

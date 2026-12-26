@@ -48,8 +48,8 @@ Word lists and their metadata (pinyin, part of speech, a short gloss, which dial
 V="…/SoyongMebook/MBLCECC009"
 # 1. write tools/content/book3_grammar.py entries for the new lessons (original explanations and sentences)
 python3 tools/import_dangdai.py --book 3 --volume "$V"     # words, titles, BOOKS, DLGMAP, grammar
-python3 tools/add_characters.py --volume "$V"               # strokes.json + COMPONENTS
-# 2. bump ?v= on strokes.json (js/chars.js, sw.js), APP_VERSION and VERSION; then node tools/stamp.mjs
+python3 tools/add_characters.py --volume "$V"               # strokes.json, radicals.json + COMPONENTS
+# 2. bump ?v= on strokes.json and radicals.json (js/chars.js, sw.js), APP_VERSION and VERSION; then node tools/stamp.mjs
 node tools/check.mjs
 ```
 
@@ -63,7 +63,7 @@ python3 tools/add_characters.py                              # strokes and parts
 python3 tools/import_levels.py --write                       # the new words' TBCL levels; the Core 1000's gap shrinks
 python3 tools/check_categories.py --write; python3 tools/check_classwords.py --write; python3 tools/check_notion.py --write
 python3 tools/check_sentences.py --write; python3 tools/check_usage.py --write
-# 2. bump ?v= on strokes.json, APP_VERSION and VERSION; node tools/stamp.mjs; node tools/check.mjs
+# 2. bump ?v= on strokes.json and radicals.json (js/chars.js, sw.js), APP_VERSION and VERSION; node tools/stamp.mjs; node tools/check.mjs
 ```
 
 What each of these had to learn for a second source:
@@ -79,9 +79,20 @@ What the importer does by hand, for reference:
 1. Add the book to `BOOKS` (use the real lesson count from the app's `menu` tables).
 2. Append words to `WORDS` with new ids continuing from the current maximum, in `vocorder`. Never interleave: snapshots are positional.
 3. Add `LESSON_TITLES`, the lesson's `DLGMAP` string (from the `_d1` / `_d2` part of each id; later books pair a dialogue with an essay), and `GRAMMAR` entries with original example sentences.
-4. Add any new characters to `assets/strokes.json` (Hanzi Writer data format) and `COMPONENTS`.
+4. Add any new characters to `assets/strokes.json`, `assets/radicals.json` ([the strokes](#the-strokes-v91)) and `COMPONENTS`.
 5. Make the new words' clips and ship the pack under a new file name ([voice.md](voice.md)).
 6. `node tools/check.mjs` reports any lesson without words, character without strokes, or word without a clip.
+
+## The strokes (v91)
+
+He is graded on writing in Taiwan, and until v90 the app showed mainland China's strokes (Make Me a Hanzi, through Hanzi Writer): 112 of the course's characters had another number of strokes, and more had another order (成 馬 必 出 重 情 動 感 花 迎).
+
+- **`assets/strokes.json`** is now the Ministry of Education's own data, 《國字標準字體筆順學習網》 (https://stroke-order.learningweb.moe.edu.tw/), taken from the npm package `taiwan-strokes` 1.0.0, which holds it in Hanzi Writer's format: 1,151 characters, with 嚐, 汙 and 崁, which had no strokes before. **曬 is not in it** and keeps the mainland data it had (its strokes are the same in number).
+- **The licence is CC BY-NC-ND 3.0 TW: credit, no paid use, no changes.** The characters are copied byte for byte in content, and nothing is ever added to them in the file (the release check fails on a `radStrokes` in it). The credit is in Settings → About and the README. What it means for other users is in [multi-user.md](multi-user.md#where-it-stands).
+- **`assets/radicals.json`** is ours: for each character, which of those strokes are its radical, so that the radical keeps its colour (Thorne, 26 December 2026: "I feel like colored radicals are fine"). `tools/radicals.py` works it out by laying each character over the same one in `hanzi-writer-data`, which marks the radical, and pairing the strokes; 1,008 characters have one, against 750 before. A character that is its own radical, or whose radical is not marked there, stays in one colour. `js/chars.js` puts the two together in memory.
+- **A character outside the course** gets its strokes from the same package on jsDelivr, and none when it is not there: mainland order never comes back as a stand-in.
+- **The shapes are the Ministry's 楷書, written with a brush**, and the font on the card is a printed one. Forty common characters laid beside Noto Sans TC (26 December) have the same parts in the same places; what a learner may notice is only the hand: 辶 with its turn (近 這 過), 艹 as four strokes with a gap (花), 說 and 內 with a drawn first stroke, 食 and 飯 with a slanting roof. The font on his own devices, PingFang TC, is not in the cloud and was not compared.
+- **More strokes than before:** 艹 is four (花 7 → 8), 辶 is four (近 7 → 8), 阝 is three on either side (都 院), and 及 建 瓶 殺 畢 have one more each. **Fewer:** 充 棄 流 為 統 育 have one less.
 
 ## Stories (短文, v43)
 

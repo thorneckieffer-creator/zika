@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
-"""Give every character in WORDS its stroke-order data and its component breakdown.
+"""Give every character in WORDS its stroke order, its radical's strokes and its component breakdown.
 
     python3 tools/add_characters.py [--volume "<…/SoyongMebook/MBLCECC008>" …]
 
-  • assets/strokes.json  ← Hanzi Writer data (the same source the app falls back to online)
+  • assets/strokes.json  ← Taiwan's Ministry of Education (npm package taiwan-strokes: 國字標準字體筆順學習網, in Hanzi
+                           Writer's format). Copied unchanged: the licence, CC BY-NC-ND 3.0 TW, allows no edits and no
+                           paid use. The one character it lacks (曬) keeps the mainland data it had.
+  • assets/radicals.json ← which of those strokes are the radical: our own file (tools/radicals.py)
   • COMPONENTS           ← Make Me a Hanzi dictionary (decomposition, etymology, gloss)
 
 Run after tools/import_dangdai.py. A character's reading is, in this order: the publisher's character
 table when a --volume is given (Taiwan readings); the reading it has in the course's own words, in
 the first word that holds it (so a lesson imported from the printed book, with no volume, still gets
-the course's reading: 熟 shóu, 期 qí); the dictionary's. Bump the ?v= on strokes.json in js/chars.js
-and sw.js afterwards so devices fetch the new file.
+the course's reading: 熟 shóu, 期 qí); the dictionary's. Bump the ?v= on strokes.json and radicals.json
+in js/chars.js and sw.js afterwards so devices fetch the new files.
 """
-import argparse, glob, json, re, sqlite3, sys, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import argparse, glob, json, re, sqlite3, tarfile, urllib.request
 from pathlib import Path
 
 import applib
 from check_usage import word_groups, head_of
+from radicals import radical_strokes
 
 ROOT = Path(__file__).resolve().parent.parent
 HAN = re.compile(r'[㐀-鿿]')
-STROKES_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/{}.json'
+NPM = 'https://registry.npmjs.org/{0}/-/{0}-{1}.tgz'
+TAIWAN, MAINLAND = ('taiwan-strokes', '1.0.0'), ('hanzi-writer-data', '2.0.1')     # the second only for its radicals, and for what the first lacks
 DICT_URL = 'https://raw.githubusercontent.com/skishore/makemeahanzi/master/dictionary.txt'
 CACHE = Path.home() / '.cache' / 'zika-chars'
 
@@ -29,6 +33,18 @@ CACHE = Path.home() / '.cache' / 'zika-chars'
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zika-tools'}), timeout=40) as r:
         return r.read()
+
+
+def package(name, version, folder):
+    """{character: its data} out of an npm package that holds one <character>.json each, kept in the cache"""
+    f = CACHE / f'{name}-{version}.tgz'
+    if not f.exists(): f.write_bytes(get(NPM.format(name, version)))
+    out = {}
+    with tarfile.open(f) as tar:
+        for m in tar:
+            at = Path(m.name)
+            if at.parent.name == folder and at.suffix == '.json' and len(at.stem) == 1: out[at.stem] = json.load(tar.extractfile(m))
+    return out
 
 
 def main():
@@ -42,23 +58,23 @@ def main():
 
     # ---- strokes
     spath = ROOT / 'assets' / 'strokes.json'
-    strokes = json.loads(spath.read_text(encoding='utf-8'))
-    need = [c for c in chars if c not in strokes]
-
-    def fetch(c):
-        try:
-            d = json.loads(get(STROKES_URL.format(urllib.parse.quote(c))))
-            return c, {'strokes': d['strokes'], 'medians': d['medians']}
-        except Exception:
-            return c, None
-    missing = []
-    with ThreadPoolExecutor(8) as ex:
-        for c, d in ex.map(fetch, need):
-            if d: strokes[c] = d
-            else: missing.append(c)
-    if need:
-        spath.write_text(json.dumps(strokes, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f'strokes: {len(need) - len(missing)} added, {len(missing)} not available' + (': ' + ''.join(missing) if missing else ''))
+    had = json.loads(spath.read_text(encoding='utf-8'))
+    taiwan, mainland = package(*TAIWAN, 'data'), package(*MAINLAND, 'package')
+    strokes, radicals, kept, missing = {}, {}, [], []
+    for c in sorted({*chars, *had}):                 # and any other it already held
+        d = taiwan.get(c)
+        if not d:
+            d = mainland.get(c) and {k: mainland[c][k] for k in ('strokes', 'medians')}
+            (kept if d else missing).append(c)
+        if not d: continue
+        strokes[c] = d
+        rad = radical_strokes(c, d, mainland.get(c))
+        if rad and len(rad) < len(d['strokes']): radicals[c] = rad
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    spath.write_text(dump(strokes), encoding='utf-8')
+    (ROOT / 'assets' / 'radicals.json').write_text(dump(radicals), encoding='utf-8')
+    print(f'strokes: {len(strokes)} characters, {len(set(strokes) - set(had))} new; not in the Ministry\'s data: {"".join(kept) or "none"}; nowhere: {"".join(missing) or "none"}')
+    print(f'radicals: {len(radicals)} marked')
 
     # ---- components
     readings = {}
@@ -80,6 +96,10 @@ def main():
     for line in dpath.read_text(encoding='utf-8').split('\n'):
         if line.strip():
             d = json.loads(line); DICT[d['character']] = d
+    counts = {}                                      # one radical is nearly always the same number of strokes: name the characters where it is not
+    for c, r in radicals.items(): counts.setdefault(DICT.get(c, {}).get('radical'), {}).setdefault(len(r), []).append(c)
+    odd = [f'{rad} ' + ' '.join(f'{n}: {"".join(cs[:6])}' for n, cs in sorted(m.items())) for rad, m in counts.items() if rad and len(m) > 1]
+    print('  look at these (their radical is not always the same number of strokes; put a wrong one in BY_HAND of tools/radicals.py): ' + (' · '.join(odd) or 'none'))
 
     def entry(c):
         d = DICT.get(c)

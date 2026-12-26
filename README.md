@@ -59,7 +59,8 @@ assets/
   audio-tw.pack       zh-TW neural voice 曉臻 (female), 1,707 clips: words + characters
   audio-tw-index.json clip offsets into the pack
   audio-tw-m.*        zh-TW neural voice 雲哲 (male), same layout, offered in Settings when present
-  strokes.json        stroke-order data for 1,003 characters
+  strokes.json        Taiwan's stroke order for 1,151 characters (Ministry of Education)
+  radicals.json       which of those strokes are the radical
   hanzi-writer.min.js stroke animation engine
   icon-*.png
 tools/
@@ -146,4 +147,4 @@ The full list, including known gaps, is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Credits
 
-Vocabulary lists follow *A Course in Contemporary Chinese* (NTNU Mandarin Training Center; Linking Publishing), compiled with Zhong Chinese. Scheduling is [FSRS-5](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm). Stroke data and animation are from [Hanzi Writer](https://hanziwriter.org/) and Make Me a Hanzi. Dictionary panels use [萌典](https://www.moedict.tw/). QR codes use qrcode-generator (MIT). Word levels and frequencies are from 《TBCL華語文詞表2026修訂版》 and 《通用詞頻表》 by the National Academy for Educational Research (國家教育研究院), [coct.naer.edu.tw](https://coct.naer.edu.tw/page.jsp?ID=41), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`data/levels.js`); band names are from 《華語八千詞表》 (SC-TOP), of which only a band number per course word is kept. The app is a personal study tool and is not affiliated with NTNU or the publisher. The dictionary behind My words (`assets/dict.txt`) is derived from [CC-CEDICT](https://cc-cedict.org/wiki/) and is shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Vocabulary lists follow *A Course in Contemporary Chinese* (NTNU Mandarin Training Center; Linking Publishing), compiled with Zhong Chinese. Scheduling is [FSRS-5](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm). Stroke order: 中華民國教育部《國字標準字體筆順學習網》, <https://stroke-order.learningweb.moe.edu.tw/>, under [CC BY-NC-ND 3.0 TW](https://creativecommons.org/licenses/by-nc-nd/3.0/tw/) (`assets/strokes.json`, unchanged, from the npm package `taiwan-strokes`; non-commercial use only; 曬 alone is from Make Me a Hanzi). It is drawn with [Hanzi Writer](https://hanziwriter.org/). Component breakdowns are from Make Me a Hanzi. Dictionary panels use [萌典](https://www.moedict.tw/). QR codes use qrcode-generator (MIT). Word levels and frequencies are from 《TBCL華語文詞表2026修訂版》 and 《通用詞頻表》 by the National Academy for Educational Research (國家教育研究院), [coct.naer.edu.tw](https://coct.naer.edu.tw/page.jsp?ID=41), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`data/levels.js`); band names are from 《華語八千詞表》 (SC-TOP), of which only a band number per course word is kept. The app is a personal study tool and is not affiliated with NTNU or the publisher. The dictionary behind My words (`assets/dict.txt`) is derived from [CC-CEDICT](https://cc-cedict.org/wiki/) and is shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
