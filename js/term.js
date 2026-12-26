@@ -500,11 +500,39 @@ function tmTomorrow(){return tmPlan(tmGet(),tmM(),tmCards(),S.hard,tmAdd(tmToday
 
 /* the day's line in the term's own record, beside S.log: how much was owed, done, new, missed and rolled */
 function tmRecord(){
-  const T=tmGet(), p=tmNow();
+  const T=tmGet(), p=tmNow(), had=T.days[p.day];
   T.days[p.day]={due:p.total,done:p.done,new:p.newDone,miss:p.missed,rolled:p.rolled,fin:p.left+p.again.length===0?1:0};
+  if(had&&Array.isArray(had.sit))T.days[p.day].sit=had.sit;   /* the day's sittings (js/sitting.js) stay with it */
   const keep=tmAdd(p.day,-200); for(const k in T.days)if(k<keep)delete T.days[k];
   T.nj=tmDigest(T,tmM(),tmCards(),p.day);
 }
+/* ---------- his pace (v90) ----------
+   Every sitting of the day's set is kept in its day's record (`sit`, written by js/sitting.js). Once five exist, the
+   time on Today is his own: the median seconds a write, and the median seconds more a new word takes (meeting it and
+   copying it out; its write from memory is a write), over his last twenty sittings. A sitting of fewer than three
+   answers says too little and is left out. Until then the guess: fifteen seconds a write and twenty-five more a new
+   word (forty in all). */
+const TM_GUESS={w:15,n:25}, TM_PACE_MIN=5, TM_PACE_LAST=20;
+/* the sittings of the days from `from` to `to` (either may be left out), oldest first */
+function tmSits(T,from,to){
+  const out=[];
+  for(const d in (T.days||{})){
+    if((from&&d<from)||(to&&d>to))continue;
+    const l=T.days[d]&&T.days[d].sit; if(Array.isArray(l))l.forEach(x=>{if(x&&(x.w||0)+(x.n||0)>=3)out.push(x);});
+  }
+  return out.sort((a,b)=>a.s-b.s);
+}
+function tmMedian(a){if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+/* seconds a write and more a new word, from a list of sittings; null when there are fewer than five */
+function tmPaceOf(list){
+  if(list.length<TM_PACE_MIN)return null;
+  const L=list.slice(-TM_PACE_LAST), w=L.filter(x=>x.w>0).map(x=>x.tw/x.w/1000), n=L.filter(x=>x.n>0).map(x=>x.tn/x.n/1000);
+  return {sits:list.length,w:w.length?tmMedian(w):TM_GUESS.w,n:n.length?tmMedian(n):TM_GUESS.n};
+}
+function tmPace(){return tmPaceOf(tmSits(tmGet()));}
+/* the rate Today's times are worked out at: his own, or the guess */
+function tmRate(){const p=tmPace();return p?{w:p.w,n:p.n,own:1}:{w:TM_GUESS.w,n:TM_GUESS.n,own:0};}
+
 /* For the nightly Notion job, which reads the backup file: the term's record of the last fourteen days and the next
    three dated things with how many of their words are ready. Written with every day's record (tmRecord); its shape
    is in docs/term-system.md ("For the nightly Notion job"). */

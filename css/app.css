@@ -1716,5 +1716,9 @@ button.link{font:inherit;font-weight:600;background:none;border:0;padding:0;marg
 .yline.dverr>span{flex:1}
 .yline.dverr .xbtn{flex:none;margin:-4px 0}
 .dvrep{max-width:none;width:100%;min-height:240px;margin-top:8px;font-size:var(--fs1);font-family:ui-monospace,Menlo,monospace}
+/* ---- v90 · my real pace ---- */
+.br-day .rw-b>.d{white-space:normal}   /* a full day's line and its sittings are read whole */
+.br-pace .br-pw{display:block;margin-top:2px;font-size:var(--fs1);color:var(--mut)}
+.longline{color:var(--ink)}
 
 html{--zika-css-whole:1}

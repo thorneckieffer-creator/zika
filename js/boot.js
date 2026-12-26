@@ -250,6 +250,9 @@ function bootListen(){
     else if(e.key==='m'&&!TS.revealed){e.preventDefault();tmSitPeek();}
     else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}
   });
+  /* the sitting's clock (js/sitting.js): a touch or a key in the Review tab is study, a hidden page is time away */
+  ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(view==='rev')tpTouch();},{capture:true,passive:true}));
+  document.addEventListener('visibilitychange',tpVis);
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown',e=>{
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;

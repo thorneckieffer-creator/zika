@@ -151,6 +151,11 @@ const DAYS = [
     await D[2].study(3); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-3).map(x => x.id);
     await D[0].net(false); await D[0].pass(600000); await D[0].study(1, { fresh: true }); await sleep(500); await D[0].js('fbRevert(); 1'); await sleep(500); D[0].online = true; await D[0].load(); },
     after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' of the 3 words back' : '').filter(Boolean) },
+  { name: 'the sittings’ times come through an undo of a sync and a deck put back', async run(D) {
+    const end = d => d.js("go('home'); 1"); await D[0].study(3); await end(D[0]); await settle(D); const snap = await D[0].js('JSON.stringify(S)');
+    await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await end(D[1]); await settle(D); D[1].ledger.splice(-3); await D[0].pass(2400000); await D[0].study(3, { fresh: true }); await end(D[0]); await settle(D); await D[0].js('fbRevert(); 1'); await settle(D);
+    await D[1].net(false); await D[1].pass(3000000); await D[1].study(4, { fresh: true, skip: 14 }); await end(D[1]); await D[0].pass(6000000); await D[0].js('fbReplaced(); save(); 1'); await settle([D[0], D[2]]); await D[1].net(true); },
+    after: async D => (await Promise.all(D.map(d => d.js("JSON.stringify(tmGet().days[tmToday()].sit.map(x => x.dv + ' ' + (x.w + x.n)))")))).map((v, i) => v === '["deva 3","deva 3","devb 4"]' ? '' : D[i].name + ' holds these sittings: ' + v).filter(Boolean) },
   /* the iPad's clock is five minutes fast, and the Mac takes its words back within those minutes: on, and off, the net */
   ...[true, false].map(on => ({ name: 'a sync from a fast clock undone at once' + (on ? '' : ', with no connection, and the app opened again'), async run(D) {
     await D[2].study(3); await settle(D); await D[1].pass(300000); await D[1].study(2, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-2).map(x => x.id); await D[0].pass(30000);

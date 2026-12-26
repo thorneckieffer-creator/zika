@@ -14,6 +14,71 @@
 
 const TS={on:false,src:'day',cur:null,kind:'',revealed:false,peek:'',force:null,last:'',undo:[],n:0,right:0,t0:0,grade:0,spoke:'',party:0};
 
+/* ---------- the sitting's clock (his real pace, v90) ----------
+   Each sitting of the day's set is written into the term's record of its day (`S.term.days[day].sit`, a list), so
+   that Today's time can come from his own pace (tmPace, js/term.js) once five sittings exist. One entry:
+     { s, e, w, n, x, tw, tn, dv }   start and last answer (ms), writes answered, new words met, time away (ms) inside
+                                      [s, e], the time on the writes and on the new words (ms; tw + tn = e - s - x), the
+                                      device it was on (DEVICE.id; with s it is the entry's key, so a merge of two
+                                      devices' copies keeps both and never doubles one: js/merge.js)
+   Time away is the page hidden, the Review tab left, or a pause of more than two minutes without a touch or a key
+   (the two minutes count: a word can take that long to write; the rest does not). A pause of thirty minutes or more,
+   or the day turning, ends the sitting; the next answer starts a new one. No timer runs: a pause is measured at the
+   next touch, so nothing is left ticking when no sitting is open. Only the day's set is timed, not Catch-up's ladder. */
+const TP_IDLE=2*60000, TP_GAP=30*60000;
+const TP={on:false,day:'',s:0,last:0,mark:0,x:0,xs:0,w:0,n:0,tw:0,tn:0,away:0};
+/* the sitting starts (or, after a short break on another tab, carries on) */
+function tpOpen(){
+  const now=Date.now();
+  if(TP.on&&TP.day===tmToday()){if(TP.away){tpBack(now);return;}if(now-TP.last<TP_GAP)return;}
+  tpFresh(now);
+}
+function tpFresh(now){Object.assign(TP,{on:true,day:tmToday(),s:now,last:now,mark:now,x:0,xs:0,w:0,n:0,tw:0,tn:0,away:0});}
+function tpAdd(ms){if(ms>0){TP.x+=ms;TP.xs+=ms;}}
+/* a touch or a key while the sitting is open: a pause past two minutes is time away; a long one, or a new day, starts
+   a new sitting */
+function tpTouch(now){
+  if(!TP.on||TP.away)return;
+  if(!(TS.on&&TS.src==='day')){TP.away=TP.last;return;}   /* Review went on to the older books: away since the last touch */
+  now=now||Date.now(); const gap=now-TP.last;
+  if(gap>=TP_GAP||tmToday()!==TP.day){tpFresh(now);return;}
+  if(gap>TP_IDLE)tpAdd(gap-TP_IDLE);
+  TP.last=now;
+}
+/* the page hidden or the Review tab left: away from here on */
+function tpLeave(){if(!TP.on||TP.away)return;const now=Date.now();tpTouch(now);if(!TP.away)TP.away=now;}
+function tpBack(now){
+  if(!TP.on||!TP.away)return;
+  now=now||Date.now(); const gap=now-TP.away; TP.away=0;
+  if(gap>=TP_GAP||tmToday()!==TP.day){tpFresh(now);return;}
+  tpAdd(gap); TP.last=now;
+}
+function tpVis(){if(document.visibilityState==='hidden')tpLeave();else if(view==='rev'&&TS.on&&TS.src==='day')tpBack();}
+/* one answer: a write ('w') or a new word met ('n'); the time since the last answer, less the time away, is its */
+function tpStep(k){
+  if(!TP.on||TS.src!=='day')return;
+  const now=Date.now(); if(TP.away)tpBack(now); tpTouch(now);
+  const dur=Math.max(0,now-TP.mark-TP.xs);
+  if(k==='n'){TP.n++;TP.tn+=dur;}else{TP.w++;TP.tw+=dur;}
+  TP.mark=now; TP.xs=0; tpPut(now);
+}
+/* an answer taken back: it no longer counts, though the time it took stays (the next answer is the same card) */
+function tpUndo(k,key){
+  if(!key)return;                                /* an answer in Catch-up's ladder: never timed, and the record just put back has the sitting as it was */
+  if(!TP.on||key!==tpKey())return tpPut();
+  if(k==='n'){if(TP.n>0)TP.n--;}else if(TP.w>0)TP.w--;
+  tpPut();
+}
+function tpKey(){return DEVICE.id+'@'+TP.s;}
+/* the sitting into its day's record, found by its key (an undo or a merge may have put the list back as it was) */
+function tpPut(e){
+  if(!TP.on||TP.w+TP.n===0)return;
+  const T=tmGet(), rec=T.days[TP.day]=T.days[TP.day]||{}, list=rec.sit=Array.isArray(rec.sit)?rec.sit:[];
+  const i=list.findIndex(x=>x.dv===DEVICE.id&&x.s===TP.s), prev=i>=0?list[i]:null;
+  const ent={s:TP.s,e:e||(prev?prev.e:TP.mark),w:TP.w,n:TP.n,x:TP.x,tw:TP.tw,tn:TP.tn,dv:DEVICE.id};
+  if(i>=0)list[i]=ent; else list.push(ent);
+}
+
 /* the plan the sitting runs: the day's set, or Catch-up's ladder */
 function tmSitPlan(){return TS.src==='crash'?tmCrashPlan():tmNow();}
 /* Is there a term at all? Then the Review tab is the sitting, with the day's set or, when it is done or empty, the
@@ -22,6 +87,7 @@ function tmSitWanted(){try{return tmM().lessons.length>0||tmOwn().length>0;}catc
 function tmSitStart(src){
   TS.on=true; TS.src=src==='crash'?'crash':'day'; cur=null; rq=null; undoStack.length=0;
   TS.undo.length=0; TS.n=0; TS.right=0; TS.t0=Date.now(); TS.force=null; TS.last=''; TS.grade=0; TS.party=0; TS.peek='';
+  if(TS.src==='day')tpOpen(); else tpLeave();
   tmSitNext();
 }
 /* Catch-up's ladder runs in the Review tab, as the day's set does */
@@ -38,15 +104,15 @@ function tmSitNext(){
   if(!(n&&n.shown))TS.peek='';                  /* a new card starts unpeeked; an undone one keeps what it had */
   tmSitRender();
 }
-function tmSitReveal(){if(!TS.cur||TS.revealed)return;TS.revealed=true;tmSitRender();}
+function tmSitReveal(){if(!TS.cur||TS.revealed)return;tpTouch();TS.revealed=true;tmSitRender();}
 /* the English, asked for on the front: the card can then get no better than ~ Shaky */
-function tmSitPeek(){if(!TS.cur||TS.revealed)return;TS.peek=TS.cur;tmSitRender();}
+function tmSitPeek(){if(!TS.cur||TS.revealed)return;tpTouch();TS.peek=TS.cur;tmSitRender();}
 function tmSitCapped(){return !!TS.cur&&TS.peek===TS.cur;}
 
 /* everything one answer can change, so that undo is exact */
 function tmSitSnap(){
   const cid=TS.cur+':prod', deck=tmDeckOf(TS.cur), T=tmGet(), day=tmToday(), copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-  TS.undo.push({id:TS.cur,kind:TS.kind,had:cid in deck,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek});
+  TS.undo.push({id:TS.cur,kind:TS.kind,had:cid in deck,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,tp:TS.src==='day'?tpKey():''});   /* the ladder is not timed: its undo takes nothing off the sitting */
   if(TS.undo.length>25)TS.undo.shift();
 }
 function tmSitUndo(){
@@ -55,6 +121,7 @@ function tmSitUndo(){
   if(u.had)deck[cid]=u.card; else delete deck[cid];
   S.log=u.log; S.hard=u.hard;
   if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
+  tpUndo(u.kind==='new'?'n':'w',u.tp);   /* the sitting's own count, which the record just put back has lost */
   TS.n=u.n; TS.right=u.right; TS.peek=u.peek===u.id?u.id:''; QV++; save();
   TS.force={id:u.id,kind:u.kind,shown:true}; TS.grade=0; tmSitNext();
 }
@@ -72,10 +139,10 @@ function tmSitAway(g){haptic(g===1?'again':'good');if(animOn()){const st=documen
 function tmSitGrade(g){
   if(!TS.cur)return; if(tmSitCapped()&&g===3)g=2; tmSitAway(g); tmSitSnap();
   TS.n++; if(g===3)TS.right++; TS.grade=g; TS.last=TS.cur;
-  tmDoGrade(TS.cur,g); tmSitNext();
+  tpStep('w'); tmDoGrade(TS.cur,g); tmSitNext();
 }
-function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);tmSitNext();}
-function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tmDoCold(TS.cur);tmSitNext();}
+function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();TS.grade=0;TS.last=TS.cur;tpStep('n');tmDoLearn(TS.cur);tmSitNext();}
+function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tpStep('n');tmDoCold(TS.cur);tmSitNext();}
 
 /* a date said the way a person would: today, tomorrow, Wednesday, Mon 4 Jan */
 function tmWhen(day,today){
@@ -105,8 +172,9 @@ function tmNextLine(wid){
   if(t.r===0||t.d<=today)return t.l===today?'written today':'to write today';
   return 'next written '+tmWhen(t.d,today);
 }
-function tmMins(writes,fresh){return Math.max(1,Math.round((writes*15+fresh*25)/60));}
-function tmAbout(writes,fresh){const n=tmMins(writes,fresh);return 'about '+n+' minute'+(n===1?'':'s');}
+/* the time a number of writes and new words takes: at his own pace once five sittings exist (tmRate, js/term.js) */
+function tmMins(writes,fresh,r){r=r||tmRate();return Math.max(1,Math.round((writes*r.w+fresh*r.n)/60));}
+function tmAbout(writes,fresh){const r=tmRate(), n=tmMins(writes,fresh,r);return 'about '+n+' minute'+(n===1?'':'s')+(r.own?' at your pace':' (an estimate)');}
 /* the question side of a write: the voice and the pinyin, the shortest gloss when the pinyin alone is ambiguous, and
    the English one tap away */
 function tmFront(w,peek,onPeek){

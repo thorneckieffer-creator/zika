@@ -105,6 +105,18 @@ function selftest() {
   b.my = b.my || {}; b.my.w = Object.assign({}, b.my.w, { 'uzz-1': { zh: '試', py: 'shì', en: 'try' } });
   const ab = mergeDecks(a, b).deck, ba = mergeDecks(b, a).deck;
   ok('two devices\' unsent days both survive, whichever merges', [ab, ba].every(d => d.cards[x].reps === 50 && d.cards[y].reps === 60 && dayTotal(d.log['2027-01-05']) === 32 && dayTotal(d.log['2027-01-06']) === 21 && d.my.w['uzz-1']));
+  /* v90: the sittings of one term day, one from each device and one both have (sent, then run on here): both
+     devices' survive once each, from either side, and merging again adds nothing */
+  const sit = (dv, s, e, w) => ({ s, e, w, n: 1, x: 0, tw: (e - s) - 1000, tn: 1000, dv }), SD = '2027-01-05';
+  const sa = clone(live), sb = clone(live);
+  for (const d of [sa, sb]) { d.term = d.term || { lessons: {} }; d.term.days = Object.assign({}, d.term.days); }
+  sa.term.days[SD] = { due: 40, done: 12, new: 2, miss: 0, rolled: 0, fin: 0, sit: [sit('mac', 1000, 400000, 12), sit('ipad', 500, 90000, 3)] };
+  sb.term.days[SD] = { due: 40, done: 20, new: 2, miss: 1, rolled: 0, fin: 0, sit: [sit('ipad', 500, 200000, 8), sit('iphone', 600000, 900000, 9)] };
+  const sab = mergeDecks(sa, sb).deck, sba = mergeDecks(sb, sa).deck, keys = d => d.term.days[SD].sit.map(x => x.dv + '@' + x.s + ':' + x.w).join(' ');
+  ok('two devices\' sittings of one day both survive, once each, the one that ran later kept', [sab, sba].every(d => keys(d) === 'ipad@500:8 mac@1000:12 iphone@600000:9' && d.term.days[SD].done === 20));
+  ok('merging the sittings in again changes nothing', JSON.stringify(mergeDecks(sab, sb).deck) === JSON.stringify(sab) && JSON.stringify(mergeDecks(sab, sa).deck) === JSON.stringify(sab));
+  const nosit = clone(sa); delete nosit.term.days[SD].sit; delete nosit.term.days[SD];
+  ok('a deck without sittings takes the other\'s, and gives none of its own', keys(mergeDecks(nosit, sa).deck) === keys(sa) && JSON.stringify(mergeDecks(sa, nosit).deck.term.days[SD]) === JSON.stringify(sa.term.days[SD]));
   ok('a copy that is behind is a roll-back; one that is ahead is not', app.mgRolledBack(a, live) && !app.mgRolledBack(live, a) && app.mgRolledBack(a, b) && app.mgRolledBack(b, a));
   /* one day on two devices apart (v87): the shares are added, what no share explains is kept once */
   const D = '2027-01-07', day = (rev, nw, by) => ({ rev, new: nw, by }), p = clone(live), q = clone(live);

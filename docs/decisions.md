@@ -2,6 +2,17 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v90, his real pace: each sitting is timed and kept in its day's record (prompt 9, part 4)
+
+[prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 4. A new field in the deck, `S.term.days[day].sit`; no migration, because nothing that exists changes: a deck without it has no sittings and keeps the guess.
+
+- **What is timed is the day's set and nothing else.** Catch-up's ladder, the drills and the rehearsal are left out: Today's time is the time of the day's set, and it is measured on the day's set. A write elsewhere still counts as the word's write (one record); it just has no clock.
+- **One entry per sitting, written at each answer**, not at the end: an iPhone that kills the page loses nothing but the pause after the last answer. Its key is the device and the start (`dv`, `s`), so the merge keeps both devices' sittings of one day as a union and never doubles one; the same sitting on both sides keeps the copy whose last answer is later (`mgSits` in `js/merge.js`). Merging a copy in again changes nothing (the merge tool's selftest and the harness check it).
+- **Time away**: the page hidden, the Review tab left, or a pause past two minutes without a touch or a key. The first two minutes of a pause count as study (a hard character can take that long to write on paper); the rest does not. A pause of thirty minutes or more, or the day turning at 04:00, ends the sitting and the next answer starts another.
+- **No timer at all.** A pause is measured at the next touch or key (a listener in `js/boot.js`), so nothing runs while no sitting is open, and nothing ever asks a server.
+- **His pace is two medians over his last twenty sittings**: seconds a write (each sitting's time on its writes over its writes), and seconds more a new word takes (meeting and copying it; its write from memory is a write). The same shape as the guess it replaces (15 s and 25 s more), so the two can be compared. A sitting of fewer than three answers says too little and is not counted, toward the five or the medians. With no new word timed yet, the new-word part stays the guess. All devices' sittings count together: he writes on paper whatever the screen.
+- **A day past an hour only names what could wait.** The term has no way to move one word to tomorrow; the day's ceiling (Card strategy → Most writes in a day) is how a day is made smaller. What is named: writes on the fourth rung or above that no 聽寫, test or sweep is owed (not the eve pass, not a sweep's writes), and new words of sets with no date ahead. Never the first three rungs, a word met today, a miss, or new words of a set whose 聽寫 or test is ahead. Nothing is said while the time is still the guess.
+
 ## 2026-12-26 — v89, prompt 9 part 3, the devices check and the one-tap report
 
 Prompt 9 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)), part 3. `js/devices.js`.
@@ -12,6 +23,7 @@ Prompt 9 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)
 - **Undo only where the app could already undo.** The one sync event that can be taken back is the one `SYNC.revert` was kept for (taking the room's copy, a merge, keeping this device's copy over another's): it carries that event's time (`SYNC.revert.ev`) and the Devices card offers Undo on it alone, calling `fbRevert`. The daily snapshots are a restore, not an undo of an event, and are left where they are (Backup).
 - **An error is caught where the app already caught it.** `dvErr(area, e)` is called from the existing try/catch sites of saving (`deckStore`, `saveNow`, the daily snapshot), syncing (`fbBoot`, the listener, `fbPush`, `fbAdopt`'s unreadable copy, Pull) and migrating (the steps of `bootMigrate`). No global handler: nothing the app does changes. Not being connected is not an error (a syncing error whose message says network or offline, or while the browser is offline, is not kept). A storage write that fails is kept once, when it starts failing (`DECK_UNSTORED`), not on every save after.
 - **The report never names the room.** `dvScrub` takes the sync code, any `rooms/<code>` path, a `sync=` link and anything shaped like a generated code out of every event, every error and the whole report; the report says "linked (code not shown)". It holds no word of a card: counts only. Harness scenario `taps-devices` checks the text for the code and for the deck's words.
+
 ## 2026-12-26 — v88, the older books' wall, spread
 
 [prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 2; built on 12 December, brought onto v87 with one change. The rules and the table are in [term-system.md](term-system.md#the-older-books-wall-spread-v88).

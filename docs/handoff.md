@@ -37,11 +37,20 @@ Every item the checkers had left open was tried again on v84; what still happene
 - **Tests kept:** `tools/snap/taps/knownbugs.mjs` (15, all fail on v84); the release check refuses a name defined twice in one file.
 - **Not tested by anyone:** real iPhone, iPad and Safari.
 
+## v90 (prompt 09, part 4): his real pace
+
+- **What it is:** each sitting of the day's set is timed. Today's minutes say "(an estimate)" until there are five sittings, then "at your pace" (the medians of his last twenty). A day past an hour names what could wait until tomorrow. Brain's pace line has the seconds a write, this week and last.
+- **What is not timed:** Catch-up's ladder, the drills, the older books; a hidden page, another tab, and a pause past two minutes.
+- **The day's set does not change by it,** nor any card.
+- **Tests:** `taps-pace` (three sizes), the merge self-test (two devices' sittings of one day), `tools/devices.mjs`, `tools/days.mjs`.
+- **The checker failed its first pass** (fingerprint abb4829ee566): an undo in Catch-up's ladder took answers off the day's sitting; the sittings in Brain's Pace sheet were cut off; the pace line could say "no sitting" in a week that had one. Repaired, each with a step in `taps-pace`. It failed the second (a1ab777acc39): the times of a finished sitting were lost to an undo of a sync and to a deck put back; they travel now, with a day in `tools/devices.mjs`. It passed the third (fabe28c57052) and the last (7ebcba4bbe8b), with his deck copy taken from v84 to v90 in eight orders of three devices: no word, card or earlier day lost.
+- **Look at after his first week:** whether "at your pace" matches the clock.
+
 ## v89 (prompt 09, part 3): your devices, and a report
 
 - **What it is:** Settings → Backup and sync opens with **Devices**: a row for each device (its release, when it saved and synced, today's done and left), a tag on one that is on an older release, the last five things sync did, in words, with Undo on the one that can be undone, and **Copy a report** (plain text; no card, no sync code). An error caught while saving, syncing or migrating puts one quiet line on Today until it is dismissed.
 - **Brought onto v88's merge:** each device's row is written by that device only; the later one wins, on every path that takes, merges or replaces a deck.
-- **Tests:** `taps-devices` (three sizes), `tools/devices.mjs` (35 days) with the rows in the deck.
+- **Tests:** `taps-devices` (three sizes), `tools/devices.mjs` (36 days) with the rows in the deck.
 - **The checker failed its first pass** (fingerprint b4b2c462ccba): a device with no connection said it had synced; one that had just updated still said "older version" of itself; undoing "Kept this Mac's copy" named the wrong copy; an error caught while the storage was full was gone after a reload; one bad row hid the card. All repaired, each with a step in `taps-devices`. It passed the second (10534d847566), failed the next two on v87's sync rules (710fddc1ff6d, f5a58eed3b45: the second is "Keep" under a fast clock) and passed the last (34dd873bb785).
 - **Left:** another device's "older version" goes with the next thing saved there, not with its opening: opening alone sends nothing.
 - **Not tested by anyone:** copying the report on a real iPhone.
@@ -59,11 +68,11 @@ Every item the checkers had left open was tried again on v84; what still happene
 
 - **Repaired:** work done apart on two devices is counted once each, not the larger only; a device that missed another's work can no longer overwrite it; undo after a merge no longer takes the other device's work away; an answer whose save was refused is stored on the way out. [architecture.md](architecture.md#sync) has how, [decisions.md](decisions.md) why.
 - **Tests kept, and their results:**
-  - `node tools/devices.mjs`: 35 days of three devices, on the made-up deck, on a copy of his deck, and with the iPhone still on v84: all pass. 12 of the first 13 fail on v84.
+  - `node tools/devices.mjs`: 36 days of three devices, on the made-up deck, on a copy of his deck, and with the iPhone still on v84: all pass. 12 of the first 13 fail on v84.
   - `node tools/days.mjs`: 26 December to 9 January, all of it, ten a day, three days skipped, and a mix, closed up to 153 times and refused storage up to 43 times: 3,527 answers on the made-up deck, none lost or doubled. Also on a copy of his deck.
   - `node tools/webkit.mjs`: 28 checks in Safari's engine, with every tab, 14 drills and a sitting closed eight times, at iPhone and iPad size.
   - `node tools/swtest.mjs`: 23 checks, with the app closed while a release downloads and the connection lost.
-- **The checker failed its first pass** (fingerprint ff0c79d9218b): the iPad could drop the Mac's new words for a copy of the phone's and then vouch for them. Repaired, with two older losses beside it: a deck put back on one device wiped what another had not sent; Undo of a sync took the work done since with it. Eight of the 35 days are these. It failed the second (fingerprint f3c9bde99f26): devices coming back at once kept answering each other; a slow clock, or a word answered only in Listening, still lost work to a deck put back. Repaired, with an Undo made offline that came undone at the next opening; six more days. It failed the third (db98801db78e): a word written just before the app was closed was lost when another device's clock ran ahead, and "Keep this device's version" merged the two decks. Repaired, with an Undo that another device's fast clock reversed and one that took back only half a merge; every one is a day in the test. Told of the three, Thorne said "go, run the final checks and push it all" (26 December). The fourth pass (73ccefe45513) and v89's third failed on one thing: "Keep" under another device's fast clock. Repaired in all four. The fifth pass was a PASS (9a1648fc2a82).
+- **The checker failed its first pass** (fingerprint ff0c79d9218b): the iPad could drop the Mac's new words for a copy of the phone's and then vouch for them. Repaired, with two older losses beside it: a deck put back on one device wiped what another had not sent; Undo of a sync took the work done since with it. Eight of the 36 days are these. It failed the second (fingerprint f3c9bde99f26): devices coming back at once kept answering each other; a slow clock, or a word answered only in Listening, still lost work to a deck put back. Repaired, with an Undo made offline that came undone at the next opening; six more days. It failed the third (db98801db78e): a word written just before the app was closed was lost when another device's clock ran ahead, and "Keep this device's version" merged the two decks. Repaired, with an Undo that another device's fast clock reversed and one that took back only half a merge; every one is a day in the test. Told of the three, Thorne said "go, run the final checks and push it all" (26 December). The fourth pass (73ccefe45513) and v89's third failed on one thing: "Keep" under another device's fast clock. Repaired in all four. The fifth pass was a PASS (9a1648fc2a82).
 - **Left:** a card undone on one device can come back with its undone grade from another that had already received it; a word deleted from My words comes back from a copy that still has it.
 - **Every device should be on v87 before he studies on two at once:** a device on an older release counts its work without a share.
 
@@ -239,7 +248,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
 1. **Prompt 11 is finished with v83**, all but its voice clips, on hold behind prompt 12.
 2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
-3. **Prompt 09's part 4**, still on its branch (below).
+3. **Prompt 09** is finished but for its clean-up (part 6): the three agents' worktrees and branches can go when he says so.
 4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
 
 ## Prompt 09 (harden what is live), where it stopped on 12 December
@@ -252,7 +261,7 @@ It was time-boxed. Parts 2–4 were built at the same time by three agents, each
 | 1 · parts of speech in plain English, and the guide | `main`, `ade2c1a` + `3547b77` (v78) | **live.** Passed on the checker's fifth pass, after his word. What it is: [feature-map.md](feature-map.md) "Parts of speech", [decisions.md](decisions.md) 2026-12-12. |
 | 2 · spread the older books' wall | v88 | live since 26 December |
 | 3 · the devices block and the one-tap report | v89 | live since 26 December |
-| 4 · his real pace | branch `worktree-agent-a536c306c19625f91`, `7631299` + `23bc7ee` | built and harness-checked by its agent; no checker pass. Each sitting of the day's set is timed into `S.term.days[day].sit` (no timer: a pause is measured at the next touch); Today's time reads "(an estimate)" until five sittings, then "at your pace" (medians of his last 20); a line past 60 minutes names what could wait; Brain's pace line; sync merge keeps both devices' sittings. On a copy of his deck today's set is unchanged. **At the merge:** replace "v7x" in five places (`js/sitting.js`, `js/term.js`, `js/merge.js`, `tools/merge_deck.mjs`, the CSS anchor) with its version, re-stamp, re-record the golden (every Today screen gains "(an estimate)"). It touches `go()` and the merge's term-days loop, as part 3 may. |
+| 4 · his real pace | v90 | live since 26 December |
 | 5 · what the checkers left open | v86 | done |
 | 6 · clean-up | — | not reached |
 

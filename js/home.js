@@ -108,11 +108,25 @@ function homeSet(T,M,today,p){
     <div class="hero-body">
       <div class="lab" style="margin-bottom:4px">Today’s set</div>
       <div class="hero-line">${line}</div>
-      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}${swLine}
+      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}${fin?'':homeLong(p)}${swLine}
       ${left?`<div style="margin-top:12px"><button class="btn big" onclick="go('rev')">${done?'Keep going':'Start'}</button></div>`:''}
       <div style="margin-top:${left?10:12}px">${open}</div>
       ${fin&&snTodayIds().length?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
     </div></div>`;
+}
+/* A day that will run past an hour at his own pace says so, and names what could wait for tomorrow without touching
+   a 聽寫 or a test: writes on the longer rungs (three days or more) that no 聽寫, test or sweep is owed, and new words
+   of sets with no date ahead (the backlog). It only names them: the day’s ceiling (Settings → Card strategy, "Most writes in a day") is what
+   moves words to tomorrow. Nothing is said while the time is still a guess (fewer than five sittings). */
+function homeLong(p){
+  const r=tmRate(); if(!r.own)return '';
+  const left=p.left+p.again.length, mins=tmMins(left,p.fresh.length,r); if(mins<=60)return '';
+  const later=p.due.filter(x=>!x.eve&&!x.sw&&x.r>=4), back=p.fresh.filter(x=>x.tier===4);
+  const where=xs=>[...new Set(xs.map(x=>x.l))].sort((a,b)=>a-b).map(l=>l?lnLabel(l):'My words').join(', ');
+  if(!later.length&&!back.length)return `<div class="small muted longline" style="margin-top:4px">Over an hour, and all of it is owed today: to a 聽寫 or a test, or on the first three rungs.</div>`;
+  const parts=[later.length?`${later.length} write${later.length===1?'':'s'} on the longer rungs (${where(later)})`:'',back.length?`${back.length} new word${back.length===1?'':'s'} with no date ahead (${where(back)})`:''].filter(Boolean).join(' · ');
+  const moved=later.length+back.length, rest=tmMins(Math.max(0,left-moved),Math.max(0,p.fresh.length-back.length),r);
+  return `<div class="small muted longline" style="margin-top:4px">Over an hour. Can wait until tomorrow without touching a 聽寫 or a test: ${parts}. Without them, about ${rest} minutes.</div>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */
 function homeSwName(sw){

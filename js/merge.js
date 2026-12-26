@@ -9,6 +9,8 @@
                     lacks is added; a day both have keeps the larger count
      marks          writing-test marks: one this side lacks is added; its own are kept
      tallies        drills, grammar, phrases, stories, sentences, listening, the tone coach: the copy with more of it, key by key
+     sittings       (v90) the sittings kept in a term day's record (`sit`): the union of both sides', one per device and
+                    start; one both have keeps the copy that ran later
      hard list      the union, this side's order first
      the time-lapse days this side lacks are put in, in date order; the daily counts the same, by date
      what was seen  for each device, the latest of its copies either side holds (`seen`, js/sync.js)
@@ -72,8 +74,9 @@ function mgDecks(liveIn,other,dev){
   }
   if(old.term&&old.term.days&&live.term){
     live.term.days=live.term.days||{};
-    for(const day in old.term.days){const e=old.term.days[day], had=live.term.days[day];
-      if(had===undefined||(e.done||0)>(had.done||0)){live.term.days[day]=mgClone(e);R.termDays.push(day);}}
+    for(const day in old.term.days){const e=old.term.days[day], had=live.term.days[day], sit=mgSits(had&&had.sit,e&&e.sit);
+      if(had===undefined||(e.done||0)>(had.done||0)){const rec=mgClone(e);if(sit&&sit.length)rec.sit=mgClone(sit);live.term.days[day]=rec;R.termDays.push(day);}
+      else if(sit!==had.sit){had.sit=mgClone(sit);R.termDays.push(day);}}
   }
   if(old.mtest&&old.mtest.res){
     live.mtest=live.mtest||{}; live.mtest.res=live.mtest.res||{};
@@ -135,6 +138,23 @@ function mgDevs(a,b){
     for(const id in src){const r=src[id]; if(!r||typeof r!=='object')continue; if(!out[id]||(r.at||0)>(out[id].at||0))out[id]=mgClone(r);}}
   return out;
 }
+/* The sittings of one day from both sides: `a` itself when `b` brings nothing it lacks, so that merging a copy in again
+   changes nothing; otherwise the union, in the order they began. A sitting is one device's (dv) from one start (s);
+   the same one on both sides keeps the copy with the later last answer (it ran on after the other copy was sent). */
+function mgSitKey(x){return (x&&x.dv||'')+'@'+(x&&x.s||0);}
+function mgSits(a,b){
+  if(!Array.isArray(b)||!b.length)return a;
+  if(!Array.isArray(a)||!a.length)return mgClone(b);
+  const at={}; a.forEach((x,i)=>{at[mgSitKey(x)]=i;});
+  let out=null;
+  b.forEach(y=>{
+    const k=mgSitKey(y), i=at[k];
+    if(i===undefined){out=out||a.slice();out.push(mgClone(y));at[k]=out.length-1;return;}
+    const x=(out||a)[i], later=(y.e||0)>(x.e||0)||((y.e||0)===(x.e||0)&&(y.w||0)+(y.n||0)>(x.w||0)+(x.n||0));
+    if(later){out=out||a.slice();out[i]=mgClone(y);}
+  });
+  return out?out.sort((p,q)=>(p.s||0)-(q.s||0)||(mgSitKey(p)<mgSitKey(q)?-1:1)):a;
+}
 /* what the other copy brought, in a few words, or '' when it brought nothing this side lacked */
 function mgSays(R){
   const n=R.cardsAdded.length+R.cardsNewer.length, d=Object.keys(R.days).length+R.termDays.length;
@@ -149,7 +169,8 @@ function mgSays(R){
 function mgLacks(mine,other){const a=mine.seen||{}, b=other.seen||{};return Object.keys(a).some(d=>(a[d]||0)>(b[d]||0));}
 /* the part of `mine` that `late(time, name)` says was done here since some moment, as a copy to merge into a deck put back
    on purpose (Import, a snapshot, Erase, Undo of a sync): the cards reviewed since, the words of My words added since or
-   with such a card, and this device's own share of the days' counts from `day` on. The rest is the replacer's to say. */
+   with such a card, this device's own share of the days' counts from `day` on, and its
+   own sittings that ran past that moment. The rest is the replacer's to say. */
 function mgSince(mine,late,day,dev){
   const cards=c=>{const o={};for(const id in (c||{}))if(mgStudied(c[id])&&late(c[id].last||0,id))o[id]=c[id];return o;}, my=mine.my||{};
   const out={seen:mine.seen||{},cards:cards(mine.cards),log:{},my:{w:{},c:cards(my.c),log:{},by:{},n:my.n,tn:my.tn}};
@@ -157,6 +178,8 @@ function mgSince(mine,late,day,dev){
   for(const d in (mine.log||{})){const s=(mine.log[d].by||{})[dev];if(d>=day&&s)out.log[d]={rev:s[0]||0,new:s[1]||0,by:{[dev]:s}};}
   for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
   for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
+  out.term={days:{}};
+  for(const d in ((mine.term||{}).days||{})){const l=(mine.term.days[d]||{}).sit, own=Array.isArray(l)?l.filter(x=>x.dv===dev&&late(x.e||0,'')):[];if(own.length)out.term.days[d]={due:0,done:0,new:0,miss:0,rolled:0,fin:0,sit:own};}
   return out;
 }
 /* the same work in both: every card, word and day count (settings are not work) */

@@ -182,8 +182,17 @@ function brCoreOpen(k){
 }
 /* the pace line: cards graded this week against last (weekCards, js/home.js; a week starts on Monday) */
 function brPace(){
-  const a=weekCards(0), b=weekCards(1);
-  return `<button type="button" class="br-pace" onclick="brPaceSheet()"><span>Pace</span><span><b>${a}</b> card${a===1?'':'s'} this week · ${b} last week</span><span class="rw-r">›</span></button>`;
+  const a=weekCards(0), b=weekCards(1), p=brWeekPace(0), q=brWeekPace(1);
+  /* his own pace in the day's set, this week against last, from the timed sittings (js/sitting.js) */
+  const pw=p.w||q.w?`<span class="br-pw">${p.w?p.w+' s a write this week':'no pace yet this week'} · ${q.w?q.w+' s last week':'none last week'}</span>`:'';
+  return `<button type="button" class="br-pace" onclick="brPaceSheet()"><span>Pace</span><span><b>${a}</b> card${a===1?'':'s'} this week · ${b} last week${pw}</span><span class="rw-r">›</span></button>`;
+}
+/* a week's sittings of the day's set (0 this week, 1 last), Monday to Sunday: how many, the median seconds a write,
+   the minutes of study in them */
+function brWeekPace(off){
+  const d=new Date(); d.setHours(0,0,0,0); const st=new Date(d); st.setDate(d.getDate()-(d.getDay()+6)%7-7*off); const en=new Date(st); en.setDate(st.getDate()+6);
+  const L=tmSits(tmGet(),dkey(st),dkey(en)), w=L.filter(x=>x.w>0).map(x=>x.tw/x.w/1000);
+  return {n:L.length,w:w.length?Math.round(tmMedian(w)):0,min:Math.round(L.reduce((a,x)=>a+(x.tw||0)+(x.tn||0),0)/60000)};
 }
 /* the days behind it: each day of the two weeks, what was graded and, where the term kept one, the day's set */
 function brPaceSheet(){
@@ -195,7 +204,9 @@ function brPaceSheet(){
       const d=new Date(start.getTime()+i*DAY), k=dkey(d); if(k>today)break;
       const l=S.log[k]||{}, c=(l.rev||0)+(l.new||0), r=(T.days||{})[k]; n+=c;
       const set=r?`the day’s set ${r.done} of ${r.due}${r.fin?', finished':''}${r.new?' · '+r.new+' new':''}${r.miss?' · '+r.miss+' missed':''}`:'';
-      rows+=shRow({t:wd[d.getDay()]+' '+tlShort(k),d:[c?(l.new?l.new+' new · ':'')+(l.rev||0)+' reviewed':'nothing graded',set].filter(Boolean).join(' · '),r:String(c)});
+      const sits=r&&Array.isArray(r.sit)?r.sit.filter(x=>(x.w||0)+(x.n||0)>0):[], mins=Math.round(sits.reduce((a,x)=>a+(x.tw||0)+(x.tn||0),0)/60000);
+      const sat=sits.length?`${sits.length} sitting${sits.length===1?'':'s'}, ${mins} min of study`:'';
+      rows+=shRow({cls:'br-day',t:wd[d.getDay()]+' '+tlShort(k),d:[c?(l.new?l.new+' new · ':'')+(l.rev||0)+' reviewed':'nothing graded',set,sat].filter(Boolean).join(' · '),r:String(c)});
     }
     return `<div class="dc-lab">${off?'Last week':'This week'} · ${n} card${n===1?'':'s'}</div><div class="br-days">${rows}</div>`;
   };

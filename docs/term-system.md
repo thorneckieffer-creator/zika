@@ -307,6 +307,8 @@ Days with nothing in any column are left out.
 
 - `S.log` keeps counting every graded card by calendar day, as the heatmap and his nightly Notion job read it. A word counts as new on the day it is learned and first written from memory (or written cold); a word he had marked ✓ or ★ by hand counts as a review when it is first written.
 - `S.term.days` holds one line per term day: due, done, new, missed, rolled, finished.
+- **The day's sittings** (prompt 9, part 4): `S.term.days[day].sit`, one entry per sitting of the day's set, written at each answer by `js/sitting.js` (`tp*`): `{s, e, w, n, x, tw, tn, dv}`, its start and last answer (ms), the writes and the new words met, the time away inside it, the time on the writes and on the new words (ms, `tw + tn = e − s − x`), and the device (`DEVICE.id`). Time away is the page hidden, the Review tab left, or a pause past two minutes without a touch or a key (the first two minutes count); a pause of thirty minutes or more, or the day turning, starts a new sitting. No timer runs: a pause is measured at the next touch. `tmRecord` keeps the list when it rewrites the day's line; the merge takes the union keyed by device and start ([architecture.md](architecture.md#sync)); an undo in the sitting takes the answer out of its count and keeps its time.
+- **His pace** (`tmPace`, `tmRate` in `js/term.js`): once five sittings of three answers or more exist, Today's time is his median seconds a write and median seconds more a new word over his last twenty sittings, and reads "about 34 minutes at your pace"; until then the guess (15 s a write, 25 s more a new word) and "about 20 minutes (an estimate)". When the day left runs past 60 minutes at his pace, Today says so under the count and names what could wait for tomorrow without touching a 聽寫 or a test (`homeLong` in `js/home.js`: writes on the fourth rung or above that are not the eve pass or a sweep's, and new words of sets with no date ahead); it moves nothing. Brain's pace line adds his seconds a write this week and last.
 - The confidence snapshot (`S.conf`) keeps its 1 to 4 scale and its keys. For a term word: hard list → 1; rungs 1 to 3 → 2; rungs 4 and 5 → 3; rung 6 and up → 4.
 - The backup file keeps its name.
 - **For the nightly Notion job** (v76): `S.term.nj`, written with every day's record (`tmRecord` → `tmDigest`), so the backup file always carries it:
@@ -554,7 +556,7 @@ The brief's list for v69, and where each stands.
 
 ## What is approximate, and what nobody has tested
 
-- **The time on Today** ("about 20 minutes") is fifteen seconds a write and forty a new word, a guess. Measure it from his sittings.
+- **The time on Today** is fifteen seconds a write and forty a new word, a guess, until five sittings are timed; then it is his own median (above, "The records"). It measures the time on the screen, not the time with the pen after the last answer of a sitting, and a sitting ended by a long pause loses the writing time of the card it ended on.
 - **"Ready" for a test** means the last write was right and the word has been written on two different days. It is a count, not a prediction of his mark.
 - **A day shown as missed** in the fourteen-day strip is a day after the term began on this deck with nothing written. Days before v69 are shown as nothing, since the term's record starts with it.
 - **The forecast** assumes every word is written right. It shows the shape of the load, not his real count.

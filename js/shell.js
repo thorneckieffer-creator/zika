@@ -26,6 +26,7 @@ function go(v){
   if(from!==v&&!shAsking())shClose();   /* a sheet belongs to the tab it was opened on (a key or a link can change the tab under it); a question stays until answered */
   if(v!=='drill'){tcRelease();recKill();}
   if(v!=='rev')document.body.classList.remove('focus');
+  if(from==='rev'&&v!=='rev')tpLeave();   /* the sitting's clock stops while another tab is open (js/sitting.js) */
   if(view==='drill'&&v!=='drill'&&(drillMode==='listen'||drillMode==='tocfl'))lsStop();
   view=v;
   ['Home','Rev','Drill','Gram','Brain','Lib','Set'].forEach(x=>{document.getElementById('tab'+x).classList.toggle('on',v===x.toLowerCase());document.getElementById('v'+x).style.display=v===x.toLowerCase()?'':'none';});
