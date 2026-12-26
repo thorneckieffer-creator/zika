@@ -2,6 +2,18 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v88, the older books' wall, spread
+
+[prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 2; built on 12 December, brought onto v87 with one change. The rules and the table are in [term-system.md](term-system.md#the-older-books-wall-spread-v88).
+
+- **The first day is the day it runs, kept in the deck as the mark** (`S.settings._oldSpread`). It was a fixed date, 13 December; each day the release waited to be pushed would have put fifteen cards in the past. Two devices that spread the deck apart, on different days, agree when they meet: the earlier spread's days stand.
+- **Only what the older books' number serves is moved:** their read cards and the grammar cards of lessons before the term. Their write cards are served by nothing since v70.
+- **As late as possible, never later than its own day when there is room,** so a card is reviewed as near FSRS's day as the number allows. The overdue go first, most forgotten first.
+- **Every older-book card gets the start of its day (04:00),** so that Review's count does not grow through the day.
+- **At start-up it is stored on the device and not sent.** Sent like a change, it made a device that was behind merge with its older settings and term dates on top; the checker saw the iPad's exam date and number go back. It goes with the device's next change, and a copy that arrives without it gets it.
+- **A number of 0 does not use it up,** and the cards already graded that day count in its first day.
+- **The mark belongs to the cards,** not to the device.
+
 ## 2026-12-26 — v87, three devices, two weeks, and closing at the wrong moment
 
 Round 3 of his request of 26 December: try to break it, on copies only. What broke, and what was decided:

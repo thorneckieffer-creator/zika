@@ -24,7 +24,6 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - **The term's time estimate** ("about 20 minutes") is fifteen seconds a write and forty a new word, by guess. Measure it from his own sittings once there are some.
 - **The no-class days** are shown under the schedule and cannot be edited there yet; nothing depends on them, since the ladder runs through holidays.
 - **A learner who is not Thorne** gets a term for their own book with no dates, and opens each set by hand. That is all the thought other learners have had in this release ([decisions.md](decisions.md)).
-- **The old-book wall.** About 670 cards from Books 1 and 2 that he parked as mastered on 15 and 18 November come due between 9 and 20 February, and about 150 more between 1 and 9 March. They are outside the day's set and wait in Review ("older books") and Catch-up. What to do with them is his call; a sweep that samples them is one answer.
 
 **Known and left** (v86, 26 December 2026: every item the checkers had left open was tried again; the fixed ones are gone from this file, [decisions.md](decisions.md) says what was done). None of these stops a button or a drill:
 

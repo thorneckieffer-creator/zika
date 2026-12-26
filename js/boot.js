@@ -24,7 +24,7 @@ function bootLoad(){
    history: Book 2 Lesson 11, his exam, his name. Now it starts clean at Book 1 Lesson 1 with every migration marked
    as done, and bootStart opens the welcome sheet. `born` marks a deck made this way; it travels with the deck, so
    what is personal to the first learner (his name as the default, the links to his notes) is tied to decks without it. */
-const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69','_v70','_v71'];
+const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_v30','_v31','_v38','_v69','_v70','_v71','_oldSpread'];
 function bootFresh(){
   const s=S.settings;
   BOOT_FLAGS.forEach(f=>{s[f]=1;});
@@ -111,6 +111,13 @@ function bootMigrate(){
      an older release gets it too: a term with `sweeps` (an emptied list included) or that is not his teacher's is
      left alone. No card is touched. */
   try{if(tmSeedSweeps())saveLocal();}catch(e){}
+  /* v88: the older books' wall, spread once per deck, from the day this first runs (tmWallDue, js/term.js):
+     overdue cards and the February and March heaps get due days with no day over the older books' number, none in a
+     review sweep or the fortnight before a final. Only `due` changes, and only on the older books' read and grammar
+     cards. The deck as it was is kept first under `zika_pre_spread`. Stored here only: a save would mark this device as
+     holding unsent work before it has heard the room, and a device that was behind would put its older settings and
+     term dates over the others'. It goes with this device's next change; any other device spreads its own. */
+  try{if(tmWallDue())saveLocal();}catch(e){console.error(e);}
   try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
   try{if(lvCoreFresh())saveLocal();}catch(e){}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
   /* ---------- who and where: name, book and lesson ---------- */
@@ -213,14 +220,16 @@ function bootListen(){
     if(front&&front.style.display==='flex'&&(document.getElementById('dcSheet').compareDocumentPosition(front)&4)){
       e.stopImmediatePropagation();   /* still nothing behind the two sheets hears it: a 3 would grade the card no one can see */
       if(e.key==='Escape'){e.preventDefault();if(!shAsking()){shClose();if(view==='my')renderMy();}return;}
-      shSheetKey(e);   /* the Try quiz's 1–4 and Enter */
+      if(front.contains(e.target))shRowKey(e);
+      if(!e.defaultPrevented)shSheetKey(e);   /* the Try quiz's 1–4 and Enter */
       if(!e.defaultPrevented&&!front.contains(e.target)&&e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();
       return;
     }
     e.stopImmediatePropagation();
     if(e.key==='Escape'){e.preventDefault();dcClose();return;}
     const sheet=document.getElementById('dcSheet');
-    if(!sheet.contains(e.target)&&e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();   /* nor does Enter press a button left focused behind the sheet */
+    if(sheet.contains(e.target))shRowKey(e);   /* Enter or space on a label or a row of the entry is a tap on it */
+    else if(e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();   /* nor does Enter press a button left focused behind the sheet */
   },true);
   document.addEventListener('keydown',shRowKey,true);   /* Enter or space on a row is a tap on it (js/shell.js) */
   document.addEventListener('keydown',e=>{

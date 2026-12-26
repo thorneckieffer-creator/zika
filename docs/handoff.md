@@ -37,6 +37,15 @@ Every item the checkers had left open was tried again on v84; what still happene
 - **Tests kept:** `tools/snap/taps/knownbugs.mjs` (15, all fail on v84); the release check refuses a name defined twice in one file.
 - **Not tested by anyone:** real iPhone, iPad and Safari.
 
+## v88 (prompt 09, part 2): the older books' wall, spread
+
+- **What it does:** once per deck, on the day the release first runs, the due days of the older books' cards are laid out so that no day has more than their number (15), none falls in a review sweep or the fortnight before a final. On the copy of his deck of 25 December: 526 of 769 cards moved, 9–20 February from 334 due to 89, no day over 15. The table is in [term-system.md](term-system.md#the-older-books-wall-spread-v88).
+- **What it does not touch:** a word of Book 3, any stability, difficulty or count, the day's set. The deck as it was is kept on the device first (`zika_pre_spread`).
+- **The checker failed its first pass** (fingerprint f5cb60f480fb): a device that was behind put its older settings and term dates over the others' the first time it opened this release; a restored snapshot was not spread; a number of 0 used the spread up; cards graded that day were not counted. All repaired, each with a test (one of them a day in `tools/devices.mjs`). It failed the second on one thing (fingerprint 5f633ed5869d): from 0, the arrows of the number's box spread the deck at one a day; it now waits until the box is left. It passed the third (a84b8544ffd1) and every later one, after v87's repairs came in; the last is 687af262280b.
+- **Left:** with the number at 0, the deck not yet spread and two devices open, a pause of a second on 3 while going up spreads at 3 a day on the other device. His deck has 15 and spreads on the first opening.
+- **Also repaired** (seen by v86's checker, older than it): the tone coach closed while the microphone was still being asked for left it on; Enter on a part-of-speech label in the dictionary did nothing.
+- **The table is worked out for 26 December.** Another first day moves it by days; `node tools/term_sim.mjs spread --deck FILE --from DAY` prints it for any day.
+
 ## v87 (Round 3): what broke when it was tried
 
 - **Repaired:** work done apart on two devices is counted once each, not the larger only; a device that missed another's work can no longer overwrite it; undo after a merge no longer takes the other device's work away; an answer whose save was refused is stored on the way out. [architecture.md](architecture.md#sync) has how, [decisions.md](decisions.md) why.
@@ -221,7 +230,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
 1. **Prompt 11 is finished with v83**, all but its voice clips, on hold behind prompt 12.
 2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
-3. **Prompt 09's parts 2 to 4**, still on their branches (below). Part 2's date constant must be reset before it ships.
+3. **Prompt 09's parts 3 and 4**, still on their branches (below).
 4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
 
 ## Prompt 09 (harden what is live), where it stopped on 12 December
@@ -232,7 +241,7 @@ It was time-boxed. Parts 2–4 were built at the same time by three agents, each
 |---|---|---|
 | 0 · the notes tell the truth | `main`, `25fde3b` | done |
 | 1 · parts of speech in plain English, and the guide | `main`, `ade2c1a` + `3547b77` (v78) | **live.** Passed on the checker's fifth pass, after his word. What it is: [feature-map.md](feature-map.md) "Parts of speech", [decisions.md](decisions.md) 2026-12-12. |
-| 2 · spread the older books' wall | branch `worktree-agent-a128915bd07d71e21`, `4a7b208` | built and harness-checked by its agent; no checker pass. On a copy of his deck: 255 overdue, 501 cards moved, Book 3 untouched, today's set identical. **Before it ships:** `TM_WALL_FROM` in `js/term.js` is `'2026-12-13'` and must be the first day it is live; then run `node tools/term_sim.mjs spread --deck <copy> --md 1` again and replace its table in [term-system.md](term-system.md). It is still numbered v77, so it needs rebasing onto v78 and its own number. |
+| 2 · spread the older books' wall | v88 | live since 26 December |
 | 3 · the devices block and the one-tap report | branch `worktree-agent-aec3d5431795fdcde`, head `1de7590` | built and harness-checked by its agent; no checker pass. Settings → Backup and sync opens with a Devices card (a row per device from `S.devs`, each device writing only its own; merged as a union, later row wins; carried by adopt, merge, revert, Import, restore, Erase; no flag needed, the field is additive), the last five sync events in words (Undo only where `fbRevert` already could), "Copy a report" (plain text, never the room code or a card's word), and a Today line after a caught save, sync or migration error. Events and errors are device-local in localStorage (`zika_sync_events`, `zika_errors`). **At the merge:** its notes say "v78" where its real number goes; `CLAUDE.md` conflicts with part 1's (keep both); re-stamp and re-record the golden (`S.devs` changes every saved state). The clipboard fallback sheet was not exercised. |
 | 4 · his real pace | branch `worktree-agent-a536c306c19625f91`, `7631299` + `23bc7ee` | built and harness-checked by its agent; no checker pass. Each sitting of the day's set is timed into `S.term.days[day].sit` (no timer: a pause is measured at the next touch); Today's time reads "(an estimate)" until five sittings, then "at your pace" (medians of his last 20); a line past 60 minutes names what could wait; Brain's pace line; sync merge keeps both devices' sittings. On a copy of his deck today's set is unchanged. **At the merge:** replace "v7x" in five places (`js/sitting.js`, `js/term.js`, `js/merge.js`, `tools/merge_deck.mjs`, the CSS anchor) with its version, re-stamp, re-record the golden (every Today screen gains "(an estimate)"). It touches `go()` and the merge's term-days loop, as part 3 may. |
 | 5 · what the checkers left open | v86 | done |

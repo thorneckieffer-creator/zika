@@ -14,6 +14,8 @@
      what was seen  for each device, the latest of its copies either side holds (`seen`, js/sync.js)
      My words       a word or topic this side lacks is added (ids name the device since v67, so two devices' new words
                     never collide); a word both have keeps this side's
+     the older books' spread  its due days belong together: where both copies have had it, the one that began earlier gives
+                    them, where one has, that one, for every card whose last review is the same on both sides (v88)
      everything else (settings, the term schedule, the exam, the up-next list) stays this side's.
    What it cannot know: a thing deleted on the other side (a word taken out of My words, a lesson's grammar cards
    removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
@@ -49,7 +51,7 @@ function mgShares(a,ab,b,bb,dev,aseen,bseen){
 /* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
    the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
 function mgDecks(liveIn,other,dev){
-  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[]};
+  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],spread:0};
   delete live._app; delete live._savedAt;
   live.cards=live.cards||{}; mgCards(live.cards,old.cards,R,'');
   if(old.log){
@@ -92,6 +94,16 @@ function mgDecks(liveIn,other,dev){
     rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
     live.hist.d=rows.map(r=>r[0]); live.hist.s=rows.map(r=>r[1]);
     if(old.hist.c){live.hist.c=live.hist.c||{};for(const d in old.hist.c)if(!live.hist.c[d])live.hist.c[d]=mgClone(old.hist.c[d]);}
+  }
+  /* the older books' spread (js/term.js): its mark is the day it began. Two devices that spread the same deck on different
+     days, apart, gave some cards different days; the earlier spread's stand, on both, so that they agree again. The days of
+     the other copy are taken for every read or grammar card whose last review is the same on both sides, and the mark. */
+  const sp=(old.settings||{})._oldSpread;
+  const mine=(live.settings||{})._oldSpread;
+  if(sp&&(!mine||String(sp)<String(mine))){
+    for(const id in live.cards){const a=live.cards[id], b=(old.cards||{})[id];
+      if(/:rec$|^g:/.test(id)&&mgStudied(a)&&mgStudied(b)&&(a.last||0)===(b.last||0)&&a.due!==b.due){a.due=b.due;R.spread++;}}
+    live.settings=live.settings||{}; live.settings._oldSpread=sp;
   }
   if(old.my){
     live.my=live.my||{};

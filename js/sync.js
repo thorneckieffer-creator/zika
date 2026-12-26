@@ -165,6 +165,7 @@ function fbAdopt(r,how){
     if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length){p=m.deck;kept=true;}
   }
   const before=JSON.stringify(S), keep=voiceKeep(p), prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
+  delete prevFlags._oldSpread;   /* the older books' spread is a fact about the cards that came, not about this device: a copy that has not had it gets it below */
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   const own=strictLocalGet();
   const undo0=SYNC.revert; if(!(even&&undo0))SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a copy with the same work leaves the Undo of the sync before it */
@@ -178,6 +179,7 @@ function fbAdopt(r,how){
     SYNC.at=r.synced_at; SYNC.remoteAt=r.synced_at; SYNC.remoteDev=r.device; SYNC.dirty=false; SYNC.clash=null; SYNC.seen=Object.assign({},S.seen); SYNC.mine=false; syncStep(kept); syncSaw(); syncMetaSave();
   }finally{SYNC.applying=false;}
   if(kept){QV++;try{tmDayRefresh();}catch(e){}save();}   /* the room gets the replaced deck with this device's work in it */
+  try{if(tmWallDue())save();}catch(e){}   /* the same days any device gives these cards (js/term.js), sent back to the room */
   fbLogLocal('pull',r.device+' @ '+fmtT(r.synced_at));
   syncUI('ok');
   rerenderAfterSync();
@@ -192,6 +194,7 @@ function fbMerge(r,p,why){
   const before=JSON.stringify(S), m=mgDecks(S,p,DEVICE.id), says=mgSays(m.report);
   if(says||!SYNC.revert)SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a merge that brought nothing leaves the Undo of the one before it */
   S=m.deck; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]};
+  try{tmWallDue();}catch(e){}   /* neither copy had the older books' spread: the merged deck gets it before it is sent */
   SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0); SYNC.remoteDev=r.device; SYNC.clash=null;
   fbLogLocal('merge',r.device+' @ '+fmtT(r.synced_at)+(says?' · '+says:'')+(why==='behind'?' · theirs was behind':''));
   QV++; try{tmDayRefresh();}catch(e){}   /* the term's line for today counts both devices' words */
@@ -209,6 +212,7 @@ function fbRevert(){
   try{p=mgDecks(JSON.parse(rv.json),mgSince(S,(t,id)=>t>rv.when&&ahead[id]!==t,dkey(new Date(rv.when)),DEVICE.id),'').deck;}catch(e){return;}   /* the sync is undone, not the work done here since */
   const keep=voiceKeep(p), own=strictLocalGet(); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); SYNC.revert=null; fbReplaced();
+  try{tmWallDue();}catch(e){}   /* the deck that came back may be one from before the older books' spread */
   QV++; try{tmDayRefresh();}catch(e){}
   save(); rerenderAfterSync(); toast('Reverted — this device\'s version is now the cloud version');
 }

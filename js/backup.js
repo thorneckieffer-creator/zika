@@ -34,7 +34,7 @@ function snapRestore(k){
     if(!s[k])return;
     if(!confirm('Restore your progress as it was on '+k+'? This replaces what is in this browser now.'))return;
     const p=JSON.parse(s[k]); p.settings=Object.assign({},p.settings||{},voiceKeep(p));
-    S=p;DECK_EMPTY_OK=true;normalizeState(); fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
+    S=p;DECK_EMPTY_OK=true;normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
   }catch(e){alert('Could not restore that snapshot.');}
 }
 

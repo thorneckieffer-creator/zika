@@ -204,7 +204,7 @@ function tmSitDone(el,p){
       ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}, then the lesson’s patterns`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`,true)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`,true)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`,!ev):'',
-    old?offer('Older books',`${old} ready · at most ${S.settings.oldCap??15} a day, most-forgotten first`,'revOld()',!ev&&!weak.length):''].join('');
+    old?offer('Older books',tmWallLine(),'revOld()',!ev&&!weak.length):''].join('');
   el.innerHTML=`<div class="card done">
     <div class="zhd zh">${!fin?'今天':p.missed?'做得好':'太棒了'}</div>
     <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${fin?'Done for today':'Nothing to write today'}</div>
@@ -219,6 +219,13 @@ function tmSitDone(el,p){
     ${offers?`<div class="card offers"><div class="lab">Next, if you have time</div>${offers}</div>`:''}`;
   countUp(el);
   if(TS.n>0&&!TS.party){TS.party=1;if(animOn())confetti();haptic('done');}
+}
+/* Review's line for the older books: how many today's number still serves, any held back by it, and, once the wall
+   is spread (tmWallDue, js/term.js), that the rest wait on later days, never more than the number a day */
+function tmWallLine(){
+  const o=tmWallToday(), more=Math.max(0,o.waiting-o.today);
+  if(!o.spread)return `${o.today} ready · at most ${o.cap} a day, most-forgotten first`;
+  return `${o.today} waiting today`+(more?` · ${more} more held over to the next days`:'')+` · the rest are spread over the days ahead, at most ${o.cap} a day`;
 }
 /* the end of Catch-up's ladder for today */
 function tmCrashDone(el,p){

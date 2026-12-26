@@ -198,6 +198,111 @@ How it works in `tmPlan`: on a sweep day each started word of its lessons owes i
 
 What the run of the real term gives (harness scenario `term-sweep`, the harness's deck, every day's set done): 245 started words of Lessons 1–4 (the only Book 3 lessons in the app), all written in the window, three hard words each written on the 3rd and the 8th; the normal set alone covers the even share there, about 20 writes a day, so the sweep adds nothing on most days. With the ceiling set to 5 on a sweep day it rises to 21 for it.
 
+### The older books' wall, spread (v88)
+
+The daily number (v70) stopped the older books from arriving all at once, but their due days still sat in heaps: 280 cards overdue on 26 December, then almost nothing until 334 fell due between 9 and 20 February, half of it inside the review sweep. So the due days themselves are moved, once per deck (`tmWallDue` in `js/term.js`, from `js/boot.js`):
+
+- **Which cards.** The cards the older books' number serves (`tmWallKinds`): the read cards of words outside the term (names only when names are studied) and the grammar cards of lessons before the term. Never a card of a term lesson, never a card of My words (those live in `S.my.c`, which the spread does not read), never an older book's write card (nothing serves those since v70), never a parked card. A grammar card of the term's lessons is not moved but takes its place in the day's number.
+- **From the first day, the day it first runs, no day holds more than the daily number** (Settings → Card strategy → Older books a day, 15). A day keeps as many of its own cards as fit, the best remembered; the overdue go first, the most forgotten first (lowest retrievability on the first day), into the first days with room; then each day that holds too many, and each card due inside a review sweep or in the fourteen days before a final exam (the exam's day too), goes to the latest day before its own with room, and only when there is none to the first day after it with room. Nothing lands in a sweep or before a final.
+- **Only `due` changes.** Every older-book card's `due` becomes the start of its day (04:00), the new day for a card that moves and its own for one that stays, so that a day's cards are all there in the morning and Review's count does not grow through the day; stability, difficulty, history, `last` and every other field stay. The next review grades it as FSRS would on the day it is really seen.
+- **The same days on every device.** The mark, `S.settings._oldSpread`, is the first day, and for a given first day the rest is worked out from the cards and the deck's settings alone. Two devices that spread the same deck apart, on different days, agree again when they meet: the earlier spread's days stand (`mgDecks`). A new deck is born with the mark.
+- **Again changes nothing.** A deck already spread has no day over the number, nothing in a sweep, nothing before the first day and every card at the start of its day, and a day in order keeps its cards: a second run changes no card.
+- **Kept before it runs.** The deck as it was goes to the browser's storage as `zika_pre_spread` (the first copy is kept, never overwritten), beside `zika_pre_v69`.
+- **Sync.** The spread is saved and sent like a change made on the device, so the room holds the spread deck. A copy taken whole that has not had the spread (from a device on an older release, or an imported file) gets it on arrival, from that day, and is sent back; `fbAdopt` never carries this mark over from the device, because it belongs to the cards that came. In a merge, the days of the spread that began earlier are taken for every read and grammar card whose last review is the same on both sides.
+- **Review's line** for the older books, once the set is done: "13 waiting today · the rest are spread over the days ahead, at most 15 a day" (and "· N more held over to the next days" if more are due than today's number serves). Before the spread it reads as in v70.
+
+What it does to his deck (the copy of the backup of 25 December, first run on the 26th, `node tools/term_sim.mjs spread --deck FILE --md 1`; from another day the table only shifts). "Before" is the deck as it is and what the daily number of 15 would serve from it (a served card taken as answered); "After" is what falls due each day once it is spread. A card overdue on 26 December is counted on that day. "(sweep)" marks the review sweep's days.
+
+| Day | Before: falls due | Before: the number serves | Before: still waiting | After: falls due |
+|---|---|---|---|---|
+| Sat 12-26 | 280 | 15 | 265 | 15 |
+| Sun 12-27 | 1 | 15 | 251 | 15 |
+| Mon 12-28 | 1 | 15 | 237 | 15 |
+| Tue 12-29 | 1 | 15 | 223 | 15 |
+| Wed 12-30 | 2 | 15 | 210 | 15 |
+| Thu 12-31 | 2 | 15 | 197 | 15 |
+| Fri 01-01 | 0 | 15 | 182 | 15 |
+| Sat 01-02 | 1 | 15 | 168 | 15 |
+| Sun 01-03 | 0 | 15 | 153 | 15 |
+| Mon 01-04 | 2 | 15 | 140 | 15 |
+| Tue 01-05 | 0 | 15 | 125 | 15 |
+| Wed 01-06 | 0 | 15 | 110 | 15 |
+| Thu 01-07 | 0 | 15 | 95 | 15 |
+| Fri 01-08 | 0 | 15 | 80 | 15 |
+| Sat 01-09 | 0 | 15 | 65 | 15 |
+| Sun 01-10 | 0 | 15 | 50 | 15 |
+| Mon 01-11 | 0 | 15 | 35 | 15 |
+| Tue 01-12 | 0 | 15 | 20 | 15 |
+| Wed 01-13 | 0 | 15 | 5 | 15 |
+| Thu 01-14 | 0 | 5 | 0 | 5 |
+| Sun 01-17 | 0 | 0 | 0 | 8 |
+| Mon 01-18 | 0 | 0 | 0 | 15 |
+| Tue 01-19 | 1 | 1 | 0 | 15 |
+| Wed 01-20 | 0 | 0 | 0 | 15 |
+| Thu 01-21 | 0 | 0 | 0 | 15 |
+| Fri 01-22 | 0 | 0 | 0 | 15 |
+| Sat 01-23 | 1 | 1 | 0 | 15 |
+| Sun 01-24 | 1 | 1 | 0 | 15 |
+| Mon 01-25 | 0 | 0 | 0 | 15 |
+| Tue 01-26 | 0 | 0 | 0 | 15 |
+| Wed 01-27 | 0 | 0 | 0 | 15 |
+| Thu 01-28 | 0 | 0 | 0 | 15 |
+| Fri 01-29 | 0 | 0 | 0 | 15 |
+| Sat 01-30 | 0 | 0 | 0 | 15 |
+| Sun 01-31 | 0 | 0 | 0 | 15 |
+| Mon 02-01 | 0 | 0 | 0 | 15 |
+| Tue 02-02 | 0 | 0 | 0 | 15 |
+| Wed 02-03 | 0 | 0 | 0 | 0 (sweep) |
+| Thu 02-04 | 0 | 0 | 0 | 0 (sweep) |
+| Fri 02-05 | 0 | 0 | 0 | 0 (sweep) |
+| Sat 02-06 | 0 | 0 | 0 | 0 (sweep) |
+| Sun 02-07 | 0 | 0 | 0 | 0 (sweep) |
+| Mon 02-08 | 0 | 0 | 0 | 0 (sweep) |
+| Tue 02-09 | 18 | 15 | 3 | 0 (sweep) |
+| Wed 02-10 | 16 | 15 | 4 | 0 (sweep) |
+| Thu 02-11 | 28 | 15 | 17 | 0 (sweep) |
+| Fri 02-12 | 35 | 15 | 37 | 0 (sweep) |
+| Sat 02-13 | 38 | 15 | 60 | 0 (sweep) |
+| Sun 02-14 | 37 | 15 | 82 | 0 (sweep) |
+| Mon 02-15 | 32 | 15 | 99 | 15 |
+| Tue 02-16 | 39 | 15 | 123 | 15 |
+| Wed 02-17 | 35 | 15 | 143 | 15 |
+| Thu 02-18 | 18 | 15 | 146 | 15 |
+| Fri 02-19 | 24 | 15 | 155 | 15 |
+| Sat 02-20 | 14 | 15 | 154 | 14 |
+| Sun 02-21 | 4 | 15 | 143 | 4 |
+| Mon 02-22 | 2 | 15 | 130 | 2 |
+| Tue 02-23 | 7 | 15 | 122 | 7 |
+| Wed 02-24 | 3 | 15 | 110 | 3 |
+| Thu 02-25 | 6 | 15 | 101 | 6 |
+| Fri 02-26 | 3 | 15 | 89 | 3 |
+| Sat 02-27 | 6 | 15 | 80 | 6 |
+| Sun 02-28 | 2 | 15 | 67 | 2 |
+| Mon 03-01 | 6 | 15 | 58 | 6 |
+| Tue 03-02 | 5 | 15 | 48 | 5 |
+| Wed 03-03 | 7 | 15 | 40 | 8 |
+| Thu 03-04 | 16 | 15 | 41 | 15 |
+| Fri 03-05 | 7 | 15 | 33 | 7 |
+| Sat 03-06 | 7 | 15 | 25 | 7 |
+| Sun 03-07 | 9 | 15 | 19 | 9 |
+| Mon 03-08 | 11 | 15 | 15 | 11 |
+| Tue 03-09 | 8 | 15 | 8 | 8 |
+| Wed 03-10 | 1 | 9 | 0 | 1 |
+| Mon 03-15 | 3 | 3 | 0 | 3 |
+| Tue 03-16 | 2 | 2 | 0 | 2 |
+| Thu 03-18 | 1 | 1 | 0 | 1 |
+| Sat 03-20 | 2 | 2 | 0 | 2 |
+| Sun 03-21 | 5 | 5 | 0 | 5 |
+| Mon 03-22 | 1 | 1 | 0 | 1 |
+| Tue 03-23 | 3 | 3 | 0 | 3 |
+| Thu 03-25 | 3 | 3 | 0 | 3 |
+| Fri 03-26 | 2 | 2 | 0 | 2 |
+| Sat 03-27 | 1 | 1 | 0 | 1 |
+
+Days with nothing in any column are left out.
+
+100 days from Saturday 26 December 2026. 769 older-book cards; 526 moved to another day, the other 243 given the start of their own; nothing but `due` changed. **What happens:** the 280 overdue go first, fifteen a day, until 14 January. Of the February wall (334 cards due 9 to 20 February) what falls in the sweep and what is over fifteen on 15 to 19 February is pulled forward to 17 January to 2 February, fifteen a day; 89 stay where they were. Nothing lands in the sweep and no day holds more than fifteen. Without the spread the number already served fifteen a day, but the wall waited: 155 cards were still waiting on 19 February. Checked by the same command, from 26 and 28 December and 4 January: no Book 3 card (217) changed, a second run moves nothing, and the day's set is the same before and after.
+
 ### The records
 
 - `S.log` keeps counting every graded card by calendar day, as the heatmap and his nightly Notion job read it. A word counts as new on the day it is learned and first written from memory (or written cold); a word he had marked ✓ or ★ by hand counts as a review when it is first written.
@@ -281,7 +386,7 @@ All 13 started words were marked by hand on 1 to 3 December (10 ✓ Know, 3 ★ 
 | 21 to 28 February | 2 | 2 to 13 a day |
 | 1 to 9 March | 4 | 15, 16, 18, 21, 17, 18, 14, 20, 13 (152) |
 
-The wall of old-book cards he parked as mastered in mid-November falls on **9 to 20 February**, not around 5 March as the brief expected. It is outside the day's set; it waits in Review and Catch-up ([roadmap.md](roadmap.md)).
+The wall of old-book cards he parked as mastered in mid-November falls on **9 to 20 February**, not around 5 March as the brief expected. It is outside the day's set; it waits in Review and Catch-up ([roadmap.md](roadmap.md)). Since prompt 09 it is spread ("The older books' wall, spread", above).
 
 **The hard list**: 62 words (Book 1: 38, Book 2: 18, Book 3: 6). The six Book 3 words are in Lesson 1 and not started; they come first out of the backlog.
 
@@ -462,6 +567,6 @@ The brief's list for v69, and where each stands.
 ## The tools
 
 - `node tools/term_sim.mjs selftest`: the rules on small made-up terms. The release check runs it.
-- `node tools/term_sim.mjs audit | migrate | forecast | oldcap --deck FILE`: the tables in this note, from a backup file. They only read.
+- `node tools/term_sim.mjs audit | migrate | forecast | oldcap | spread --deck FILE`: the tables in this note, from a backup file. They only read. `spread --day YYYY-MM-DD` fails if anything but an older-book card's due day would change, a day is over the number, a card lands in a sweep, a second run would move a card, or the day's set would differ.
 - `node tools/snap.mjs run --only term-lesson-5`: Lesson 5 on the real 進度表 from 26 December to its test on 4 January, with a throw where a rule does not hold; `--only lessons-5-8` opens every place a lesson shows on Lessons 5 and 8, and `lessons-5-8-fit` holds the answer side of each of their words to 1180 × 796 (v79).
 - `node tools/snap.mjs run --only term`: the scenarios above; `--only one-record` the v70 rules (one record, the front, the rehearsal, the tabs, the cap over a simulated March). `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.

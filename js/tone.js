@@ -140,6 +140,7 @@ function tcStart(pair){
   drillMode='tcoach'; dq=null; go('drill');
 }
 function tcRelease(){
+  TC.gen=(TC.gen||0)+1;   /* a microphone still being asked for is let go of when it comes (tcRecord) */
   clearTimeout(TC.timer);
   try{if(TC.rec&&TC.rec.state!=='inactive')TC.rec.stop();}catch(e){}
   try{if(TC.stream)TC.stream.getTracks().forEach(t=>t.stop());}catch(e){}
@@ -159,9 +160,16 @@ async function tcCalDone(blob){
 }
 async function tcRecord(){
   if(TC.state==='rec'){tcStopRec();return;}
-  const cal=TC.state==='cal', w=tcItem(TC.list[TC.i]); if(!w||TC.busy)return;
-  try{ if(!TC.stream)TC.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
-  catch(e){ TC.err='The microphone is blocked. Allow it for this site, then try again.'; tcRender(); return; }
+  const cal=TC.state==='cal', w=tcItem(TC.list[TC.i]), gen=TC.gen; if(!w||TC.busy||TC.asking)return;
+  if(!TC.stream){
+    TC.asking=true;
+    try{
+      const got=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      if(TC.gen!==gen){got.getTracks().forEach(t=>t.stop());return;}   /* the coach was closed while the phone was asking */
+      TC.stream=got;
+    }catch(e){ if(TC.gen!==gen)return; TC.err='The microphone is blocked. Allow it for this site, then try again.'; tcRender(); return; }
+    finally{TC.asking=false;}
+  }
   const chunks=[], rec=new MediaRecorder(TC.stream); TC.rec=rec; TC.err='';
   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
   rec.onstop=()=>{ if(TC.rec!==rec)return; const b=new Blob(chunks,{type:rec.mimeType||'audio/webm'}); if(cal)tcCalDone(b); else tcGrade(b); };

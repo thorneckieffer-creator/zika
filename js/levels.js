@@ -286,7 +286,7 @@ function lvPosOf(w){
 /* the label, small, beside the level chip: a tap opens its card */
 function lvPosChip(w){
   const p=lvPosOf(w); if(!p||!lvCat('pos-'+p))return '';
-  return `<span class="lvpos" role="button" tabindex="0" title="${esc(lvPosText(p,1))}: what kind of word · tap for its card" onclick="event.stopPropagation();lvCatOpen('pos-${p}')" onkeydown="if(event.key==='Enter'){event.stopPropagation();lvCatOpen('pos-${p}')}">${lvPosHtml(p)}</span>`;
+  return `<span class="lvpos" role="button" tabindex="0" title="${esc(lvPosText(p,1))}: what kind of word · tap for its card" onclick="event.stopPropagation();lvCatOpen('pos-${p}')">${lvPosHtml(p)}</span>`;
 }
 /* ---------- parts of speech in plain English (v78, prompt 9 part 1) ----------
    The book's codes stay (his teacher and the book use them); the English name is the front door. How a label reads is

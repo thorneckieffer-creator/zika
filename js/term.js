@@ -190,6 +190,76 @@ function tmSwOwes(sw,t,c,today){
   return tmNum(today)-tmNum(s)>=TM_SW_GAP?2:3;
 }
 
+/* ---------- the older books' wall, spread (v88) ---------- */
+/* The older books' cards (FSRS, at most `oldCap` a day, js/core.js) are given new due days once, so that from the
+   first day of the spread no day holds more than the daily number: the overdue first, most forgotten first, from that
+   day on; then every day that holds too many sends the rest back to the latest day before it with room, and only if
+   there is none, on to the first day after it with room. No card lands inside a review sweep or in the fourteen days
+   before a final exam (the exam's day too). Only the due moves (to the start of its day, 04:00): stability,
+   difficulty and history stay as they are, so the next review grades the card as FSRS would on the day it is seen.
+   The first day is the day it runs, and the deck keeps it as the mark: a release that waits a week before it is live
+   leaves no pile behind. For a given first day the answer depends on the cards and the deck alone; two devices that
+   spread the same deck on different days before they meet keep the earlier one's days (mgDecks, js/merge.js). A day
+   already in order is never touched, so running it again changes nothing. docs/term-system.md has the table. */
+const TM_WALL_OPEN='2026-12-26';   /* not on a clock from before this was written */
+/* the days no older-book card may land on */
+function tmWallShut(T){
+  const out=tmSweeps(T).map(s=>[s.from,s.to]);
+  if(tmIsDay(T.final))out.push([tmAdd(T.final,-14),T.final]);
+  return day=>out.some(([a,b])=>a<=day&&day<=b);
+}
+/* items: [{id, day (when it falls due), r (how likely it is still remembered on the first day: 0 for a card in its
+   learning steps)}]; o: {from, cap, shut(day), load(day): cards that are not moved but use the day's number}.
+   Answers {id: day} for the cards that move. */
+function tmWall(items,o){
+  if(!(o.cap>0))return {};   /* a number of 0 serves nothing: there is no day to spread them to */
+  const used={}, room=d=>!o.shut(d)&&(used[d]||0)<Math.max(0,o.cap-(o.load?o.load(d):0));
+  const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0, over=[], ahead=[], on={};
+  items.forEach(x=>{if(x.day<o.from)over.push(x);else if(o.shut(x.day))ahead.push(x);else(on[x.day]=on[x.day]||[]).push(x);});
+  /* a day keeps as many of its own as it has room for, the best remembered; the rest are pulled forward */
+  Object.keys(on).sort().forEach(d=>{on[d].sort((a,b)=>b.r-a.r||byId(a,b)).forEach(x=>{if(room(d))used[d]=(used[d]||0)+1;else ahead.push(x);});});
+  over.sort((a,b)=>a.r-b.r||(a.day<b.day?-1:a.day>b.day?1:0)||byId(a,b));
+  ahead.sort((a,b)=>(a.day<b.day?-1:a.day>b.day?1:0)||a.r-b.r||byId(a,b));
+  const out={}, put=(x,d)=>{used[d]=(used[d]||0)+1;out[x.id]=d;};
+  over.concat(ahead).forEach(x=>{
+    const t=x.day<o.from?o.from:x.day;
+    for(let d=t;d>=o.from;d=tmAdd(d,-1))if(room(d))return put(x,d);
+    for(let d=tmAdd(t,1),i=0;i<4000;d=tmAdd(d,1),i++)if(room(d))return put(x,d);
+  });
+  return out;
+}
+/* Which cards the older books' number serves (queueWords and queueGrammar, js/core.js): the read cards of words
+   outside the term, names only when they are studied, and the grammar cards of lessons before the term (`old`). The
+   older books' write cards are served by nothing since v70 and are left alone; so is every card of the term's lessons,
+   and every card of My words (they live in S.my.c, never in the cards given here). A grammar card of the term's
+   lessons is not moved but uses the number (`fixed`). o = {word(id), gramLesson(id), isName(w), names, gram}. */
+function tmWallKinds(T,o){
+  const gl=cid=>o.gramLesson(cid.slice(2))||0, gram=cid=>cid.slice(0,2)==='g:';
+  return {
+    old:(cid,c)=>{
+      if(c.t)return false;
+      if(gram(cid))return !!o.gram&&!!gl(cid)&&!T.lessons[gl(cid)];
+      if(cid.slice(-4)!==':rec')return false;
+      const w=o.word(cid.split(':')[0]); return !!w&&!!w.l&&!T.lessons[w.l]&&(!!o.names||!o.isName(w));
+    },
+    fixed:cid=>gram(cid)&&!!o.gram&&!!gl(cid)&&!!T.lessons[gl(cid)]};
+}
+/* The spread worked out on a deck. env = tmWallKinds(…) and {recall(card, ms) → how likely it is remembered at that
+   moment (FSRS), cap, from, done}, `from` the first day, `done` the older-book cards already graded on it. Answers {cid: day} for every older-book card whose due must change: the ones that move to
+   another day, and the ones that stay on their day but fall due later in it, which are given its start (04:00), so
+   that a day's cards are all there in the morning and Review's count does not grow through the day. */
+function tmWallPlan(T,cards,env){
+  const from=env.from, at=tmMs(from), items=[], load={[from]:env.done||0};   /* what is already done that day used the number */
+  for(const cid in cards){
+    const c=cards[cid]; if(!c||c.st===undefined||c.susp)continue;
+    if(env.old(cid,c))items.push({id:cid,day:tmDay(c.due||0),r:c.st==='rev'?env.recall(c,at):0});
+    else if(env.fixed&&env.fixed(cid,c)){const d=tmDay(c.due||0);if(d>=from)load[d]=(load[d]||0)+1;}
+  }
+  const out=tmWall(items,{from,cap:env.cap,shut:tmWallShut(T),load:d=>load[d]||0});
+  if(env.cap>0)items.forEach(x=>{if(!out[x.id]&&cards[x.id].due!==tmMs(x.day))out[x.id]=x.day;});
+  return out;
+}
+
 /* ---------- the day's set ---------- */
 /* a stable shuffle: the same order all day, a different one tomorrow */
 function tmHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -600,5 +670,35 @@ function tmMigrate(){
   })));
   tmFollow();
   return moved;
+}
+
+/* ---------- the older books' wall, spread (v88) ---------- */
+/* the rules of the first half, given this deck: its words, its grammar, its settings, FSRS */
+function tmWallEnv(from){
+  const T=tmGet();
+  return Object.assign(tmWallKinds(T,{word:id=>byId[id],gramLesson:id=>(GP[id]||{}).l,isName,names:!!S.settings.includeNames,gram:S.settings.gramCards!==false}),
+    {from:from||tmToday(),cap:oldCap(),done:!from||from===tmToday()?oldDoneToday():0,recall:(c,ms)=>retrievability(Math.max(0.01,(ms-(c.last||0))/DAY),c.S||0.01)});
+}
+/* the spread applied to this deck: each card in the plan gets the first moment of its day, and nothing else changes */
+function tmWallRun(from){
+  const env=tmWallEnv(from), plan=tmWallPlan(tmGet(),S.cards,env);
+  for(const cid in plan)S.cards[cid].due=tmMs(plan[cid]);
+  S.settings._oldSpread=env.from; QV++;
+  return Object.keys(plan).length;
+}
+/* Once per deck (js/boot.js, and when a deck that has not had it arrives by sync or by
+   Import): the deck as it was is kept on this device under its own key first (the first copy is the one kept).
+   Answers whether it ran; the caller saves. */
+function tmWallDue(){
+  if(S.settings._oldSpread||tmToday()<TM_WALL_OPEN||!(oldCap()>0))return false;   /* a number of 0 leaves it for the day there is one */
+  try{if(store.getItem('zika_pre_spread')===null)store.setItem('zika_pre_spread',JSON.stringify(S));}catch(e){}
+  tmWallRun();
+  return true;
+}
+/* the older books today, for Review's line (tmWallLine, js/sitting.js): how many are due (served or not), how many
+   today's number still serves, and whether the rest are spread */
+function tmWallToday(){
+  const q=queueWords(), g=queueGrammar({learn:[],rev:[],fresh:[]}), waiting=q.learn.length+q.rev.length+g.learn.length+g.rev.length;
+  return {waiting,today:dueCount(),cap:oldCap(),spread:!!S.settings._oldSpread};
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

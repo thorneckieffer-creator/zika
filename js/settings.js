@@ -157,10 +157,12 @@ function importData(inp){
     const linked=typeof SYNC!=='undefined'&&SYNC.code;
     if(!confirm('Replace the progress on this device with this file?'+(linked?' Cloud sync is on, so every linked device will receive it too.':'')))return;
     const own=strictLocalGet(), keep=voiceKeep(p); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
+    const spread=!!(p.settings||{})._oldSpread;
     p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
+    if(!spread)delete p.settings._oldSpread;                         /* but not the older books' spread: it belongs to the cards, and a file without it gets it here */
     delete p._app; delete p._savedAt;
     S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
-    DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null; fbReplaced();
+    DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced();
     save(); alert('Imported ✓'); renderSet(); badge();
   };
   r.readAsText(f);
@@ -184,7 +186,7 @@ function polishPanel(){
    retention, which only the older books and the grammar cards use. */
 function cardStratPanel(){
   const s=S.settings, T=tmGet(), L=leechList();
-  const num=(k,min,max,def,label)=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();badge()">`;
+  const num=(k,min,max,def,label,blur='')=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();badge()"${blur?` onblur="${blur}"`:''}>`;
   const a=shAbout('setStrat','Card strategy',`<p><b>The ladder.</b> Every word of the term is written from its pinyin: ✓ moves it up a rung (1, 1, 1, 3, 7, 14, 28 days), ~ brings it back tomorrow, ✗ starts it again. A write anywhere in the app counts, once a day.</p>
       <p><b>The ceiling.</b> A day holds at most ${T.cap||TM_CAP} writes; the rest moves to tomorrow, a 聽寫 or a test next always first.</p>
       <p><b>The older books.</b> ${esc(tmOlderName())} stay on FSRS, ${oldCap()} a day in Catch-up, the most-forgotten first; the crash-course words you could not write join the ladder there, ${s.crashIntake??5} a day.</p>
@@ -193,7 +195,7 @@ function cardStratPanel(){
       <p><b>Leeches.</b> A word missed 4 times goes to the hard list and tonight’s paper; missed 7 times it is parked until you un-park it.</p>`);
   return `<div class="card" id="stratCard"><div class="lab">Card strategy${a.q}</div>${a.note}
     ${setRow('Most writes in a day','the ceiling of the day’s set',`<input type="number" aria-label="Daily ceiling" min="20" max="400" value="${T.cap||TM_CAP}" onchange="tmSetNum('cap',this.value,20,400,${TM_CAP});renderSet()">`)}
-    ${setRow('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first',num('oldCap',0,200,15,'Older books a day'))}
+    ${setRow('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first',num('oldCap',0,200,15,'Older books a day','if(tmWallDue())save()')   /* on leaving the box: its arrows pass through 1, 2, 3 on the way to the number he means */)}
     ${setRow('Crash-course words onto the ladder','a day, in Catch-up, once today’s set is done; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
     ${setRow('Class words a day','into My words once today’s set is done, newest class first; 0 stops them',num('classIntake',0,50,5,'Class words a day'))}
     ${setRow('Core 1000 words a day','TOCFL levels 1–3 the course does not teach, most frequent first; 0 stops them',num('coreIntake',0,50,5,'Core 1000 words a day'))}

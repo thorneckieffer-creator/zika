@@ -10,6 +10,9 @@
                                                          --assume N gives each lesson the app does not hold yet N made-up words
      node tools/term_sim.mjs oldcap  --deck FILE [--cap N] [--to DAY] [--md 1]
                                                          the older books per day: what fell due before v70, and what the daily cap serves
+     node tools/term_sim.mjs spread  --deck FILE [--from DAY] [--days N] [--md 1]
+                                                         the older books' wall spread (prompt 09): old-book cards due per day for
+                                                         N days (100) before and after, and the checks that nothing else moved
 
    A deck is a backup file (zika-progress.json) or an export. Nothing here writes to a deck, a device or the room. */
 import { readFileSync } from 'node:fs';
@@ -44,7 +47,8 @@ else if (cmd === 'forecast') forecast();
 else if (cmd === 'migrate') migrate();
 else if (cmd === 'audit') audit();
 else if (cmd === 'oldcap') oldcap();
-else if (import.meta.url === 'file://' + process.argv[1]) { console.error('usage: node tools/term_sim.mjs selftest | audit | migrate | forecast | oldcap  (see the top of the file)'); process.exit(2); }
+else if (cmd === 'spread') spread();
+else if (import.meta.url === 'file://' + process.argv[1]) { console.error('usage: node tools/term_sim.mjs selftest | audit | migrate | forecast | oldcap | spread  (see the top of the file)'); process.exit(2); }
 
 /* the term a deck has, or the one the app would seed it with */
 function termOf(A, S) { const b3 = A.BOOKS.find(b => b.n === 3); return S.term && S.term.lessons ? S.term : A.tm.tmWinter(b3.first); }
@@ -100,6 +104,47 @@ function oldcap() {
   else for (const r of rows) console.log(`${wd(r.day)} ${r.day}  before ${String(r.before).padStart(4)}  serves ${String(r.served).padStart(3)}  waiting ${r.wait}`);
   const b = rows.map(r => r.before);
   console.log(`\n${rows.length} days · before: ${b.reduce((x, y) => x + y, 0)} cards, most in a day ${Math.max(...b)} · v70: ${rows.reduce((x, r) => x + r.served, 0)} served, never more than ${cap} a day, ${rows[rows.length - 1].wait} still waiting on ${to}`);
+}
+
+/* The older books' wall spread, on a copy of a deck in memory, by the app's own rules (tmWallKinds and tmWallPlan in
+   js/term.js): old-book cards due per day before and after, what the daily number would serve before (the rest wait),
+   and the checks the prompt asks for. A card overdue on the first day shown is counted on that day. */
+function spread() {
+  const A = load(), { tm } = A, S = readDeck(), T = termOf(A, S), st = S.settings || {}, cap = st.oldCap ?? 15;
+  const g = vm.createContext({}); vm.runInContext(readFileSync(join(root, 'data', 'grammar.js'), 'utf8').replace(/^const /gm, 'var '), g);
+  const GL = {}; for (const l in g.GRAMMAR) g.GRAMMAR[l].forEach(p => { GL[p.id] = +l; });
+  const first = opt('from', tm.tmDay(Date.parse(S._savedAt || new Date().toISOString())));   /* the day the spread runs */
+  const recall = (c, ms) => Math.pow(1 + 19 / 81 * Math.max(0.01, (ms - (c.last || 0)) / 864e5) / (c.S || 0.01), -0.5);   /* FSRS-5's retrievability, as js/core.js has it */
+  const env = Object.assign(tm.tmWallKinds(T, { word: id => A.byId[id], gramLesson: id => GL[id], isName: A.isName, names: !!st.includeNames, gram: st.gramCards !== false }), { cap, recall, from: first });
+  const before = S.cards, after = JSON.parse(JSON.stringify(before)), plan = tm.tmWallPlan(T, before, env);
+  for (const cid in plan) after[cid].due = tm.tmMs(plan[cid]);
+  const again = tm.tmWallPlan(T, after, env);
+  const n = +opt('days', 100), shut = tm.tmWallShut(T);
+  const per = cards => { const o = {}; for (const cid in cards) { const c = cards[cid]; if (!c || c.st === undefined || c.susp || !env.old(cid, c)) continue; const d = tm.tmDay(c.due || 0), k = d < first ? first : d; o[k] = (o[k] || 0) + 1; } return o; };
+  const b = per(before), a = per(after), rows = []; let wait = 0;
+  for (let i = 0; i < n; i++) { const day = tm.tmAdd(first, i); wait += b[day] || 0; const served = Math.min(cap, wait); wait -= served; rows.push({ day, b: b[day] || 0, served, wait, a: a[day] || 0, shut: shut(day) }); }
+  /* the checks: only old-book cards moved, and only their due; no Book 3 card, no My words card; today's set the same */
+  const bad = [], term = id => { const w = A.byId[id.split(':')[0]]; return !!w && !!T.lessons[w.l]; };
+  for (const cid in before) { const x = before[cid], y = after[cid];
+    if (JSON.stringify({ ...x, due: 0 }) !== JSON.stringify({ ...y, due: 0 })) bad.push(cid + ': more than its due day changed');
+    if (x.due !== y.due && (!env.old(cid, x) || term(cid))) bad.push(cid + ': moved, and it is not an older book\'s card'); }
+  const book3 = Object.keys(before).filter(term), moved = Object.keys(plan).filter(cid => plan[cid] !== tm.tmDay(before[cid].due || 0)), timed = Object.keys(plan).length - moved.length;
+  if (Object.keys(again).length) bad.push('a second run moved ' + Object.keys(again).length + ' cards');
+  const M = tm.tmModel(T, A.env(!!st.includeNames)), set = cards => JSON.stringify([first, tm.tmAdd(first, 1)].map(d => tm.tmPlan(T, M, cards, S.hard || [], d)));
+  if (set(before) !== set(after)) bad.push('the day\'s set is not the same before and after');
+  const myCards = Object.keys((S.my && S.my.c) || {}).length;
+  const overCap = rows.filter(r => r.day > first && r.a > cap).map(r => r.day), inShut = rows.filter(r => r.shut && r.a).map(r => r.day);
+  if (overCap.length) bad.push('days over the number after the spread: ' + overCap.join(' '));
+  if (inShut.length) bad.push('old-book cards inside a sweep or before the final: ' + inShut.join(' '));
+  const fmt = r => opt('md') ? `| ${wd(r.day)} ${r.day.slice(5)} | ${r.b} | ${r.served} | ${r.wait} | ${r.a}${r.shut ? ' (sweep)' : ''} |` : `${wd(r.day)} ${r.day}  before ${String(r.b).padStart(4)}  served ${String(r.served).padStart(3)}  waiting ${String(r.wait).padStart(4)}  after ${String(r.a).padStart(3)}${r.shut ? '  sweep' : ''}`;
+  if (opt('md')) console.log('| Day | Before: falls due | Before: the number serves | Before: still waiting | After: falls due |\n|---|---|---|---|---|');
+  for (const r of rows) console.log(fmt(r));
+  const sum = (o, f) => Object.entries(o).filter(([d]) => f(d)).reduce((x, [, v]) => x + v, 0), last = tm.tmAdd(first, n - 1);
+  const later = d => d > last;
+  console.log(`\n${n} days from ${first} · old-book cards (read and grammar) ${Object.keys(before).filter(c => before[c].st !== undefined && !before[c].susp && env.old(c, before[c])).length} · moved to another day ${moved.length}, given the start of their own day ${timed} (only their due changes) · overdue on ${first}: ${b[first] || 0}`);
+  console.log(`before: most in a day ${Math.max(...rows.map(r => r.b))}, still waiting at the end ${rows[rows.length - 1].wait} · after: most in a day ${Math.max(...rows.map(r => r.a))}, after ${last}: ${sum(a, later)} (before: ${sum(b, later)})`);
+  console.log(`untouched: ${book3.length} Book 3 cards, ${myCards} My words cards (S.my.c is not read) · a second run moves ${Object.keys(again).length} · today's set the same: ${set(before) === set(after) ? 'yes' : 'no'}`);
+  if (bad.length) { console.error('spread FAILED\n  ' + bad.slice(0, 20).join('\n  ')); process.exit(1); }
 }
 
 function audit() {
@@ -246,5 +291,19 @@ function selftest() {
     ok(X.M.lessons.flatMap(L => L.sets.flatMap(s => s.ids)).every(id => X.cards[id + ':prod'].t.l >= add(45)), 'a word was not written in the final\'s sweep');
     ok(tm.tmPlan(X.T, X.M, X.cards, [], add(61)).total === 0 && tm.tmPlan(X.T, X.M, X.cards, [], add(70)).total === 0, 'a term word is scheduled after the final');
     X.T.final = ''; ok(tm.tmSweeps(X.T).length === 1, 'with no final there is a second sweep'); }
+  /* the older books' wall (prompt 09): the overdue first and most forgotten first from the first day; a full day keeps
+     its best remembered and sends the rest to the latest day before it with room; nothing in a shut window; a second
+     run moves nothing */
+  { const from = D, shut = d => d >= add(10) && d <= add(12), items = [];
+    for (let i = 0; i < 5; i++) items.push({ id: 'o' + i, day: add(-3 - i), r: 0.5 + i / 10 });
+    for (let i = 0; i < 6; i++) items.push({ id: 'h' + i, day: add(11), r: 0.9 });
+    for (let i = 0; i < 4; i++) items.push({ id: 'k' + i, day: add(14), r: 0.8 + i / 100 });
+    const o = { from, cap: 3, shut, load: d => d === add(1) ? 1 : 0 }, out = tm.tmWall(items, o);
+    ok(out.o0 === from && out.o1 === from && out.o2 === from && out.o3 === add(1) && out.o4 === add(1), 'the overdue are not placed most forgotten first from the first day: ' + JSON.stringify(out));
+    ok(['h0', 'h1', 'h2', 'h3', 'h4', 'h5'].every(id => out[id] && out[id] < add(10)) && ['h0', 'h1', 'h2'].map(id => out[id]).every(d => d === add(9)), 'a card in a shut window is not pulled to the latest day before it with room');
+    ok(!out.k3 && !out.k2 && !out.k1 && out.k0 === add(13), 'a full day does not keep its best remembered and send the rest to the day before');
+    const per = {}; items.forEach(x => { const d = out[x.id] || x.day; per[d] = (per[d] || 0) + 1; });
+    ok(Object.keys(per).every(d => per[d] <= 3 - o.load(d) && !shut(d) && d >= from), 'after the spread a day is over the number, shut, or before the first day: ' + JSON.stringify(per));
+    const again = tm.tmWall(items.map(x => ({ ...x, day: out[x.id] || x.day })), o); ok(!Object.keys(again).length, 'a second run moved ' + Object.keys(again).join(' ')); }
   return bad;
 }

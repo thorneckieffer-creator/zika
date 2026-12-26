@@ -143,7 +143,14 @@ try {
     ok('nothing of the old release is left: one shell cache and the assets', gone, left);
     ok('the stored audio is carried over', await js(`const r = await (await caches.open('zika-assets-v1')).match('assets/swtest-marker'); return !!r && (await r.text()) === 'kept'`));
     const after = await js(`return ${held}`);
-    ok('every card is as it was', after.cards === before.cards && after.n === before.n, `${after.n} cards`);
+    /* coming from before v88 the older books' cards are spread once: their due days move, and nothing else (js/term.js, tmWallDue) */
+    const c0 = JSON.parse(before.cards), c1 = JSON.parse(after.cards), moved = Object.keys(c1).filter(id => JSON.stringify(c1[id]) !== JSON.stringify(c0[id]));
+    if (!moved.length) ok('every card is as it was', after.n === before.n, `${after.n} cards`);
+    else {
+      const noDue = c => JSON.stringify({ ...c, due: 0 }), spread = !JSON.parse(before.settings)._oldSpread && JSON.parse(after.settings)._oldSpread;
+      ok('every card is as it was, but for the due days of the older books, spread once', spread && after.n === before.n && moved.every(id => c0[id] && noDue(c0[id]) === noDue(c1[id])), `${after.n} cards, ${moved.length} moved`);
+      ok('no word of the term is moved, and the deck from before is kept', await js(`const a = JSON.parse(localStorage.getItem('zika_pre_spread')).cards, b = ${JSON.stringify(c0)}, ids = ${JSON.stringify(moved)}; return !ids.some(id => tmHas(id.split(':')[0])) && ids.every(id => a[id].due === b[id].due)`));
+    }
     ok('My words, the log, the history and the day counts are as they were', ['my', 'log', 'hist', 'intro'].every(k => after[k] === before[k]), ['my', 'log', 'hist', 'intro'].filter(k => after[k] !== before[k]).join(' '));
     ok('no part of the deck is missing and no migration runs again', before.keys.split(' ').every(k => after.keys.split(' ').includes(k)) && before.flags.split(' ').every(f => after.flags.split(' ').includes(f)), `flags: ${after.flags}`);
     ok('the sync code, the device id and the look are kept', after.code === CODE && after.device === before.device && after.look === before.look);

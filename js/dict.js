@@ -364,7 +364,7 @@ function pkShow(word,x,y){
     h.innerHTML=`<div class="pk-t"><b class="zh" lang="zh-Hant">${esc(word)}</b><span class="pk-p">${p?tonePinyin(esc(p)):''}</span></div>
       <div class="pk-m">${m?esc(m):'<span class="muted">'+(DC.map||DC.failed?'not in the dictionary':'looking it up…')+'</span>'}</div>
       <div class="pk-f"><span class="pk-c">${lvChipW(W)}</span><button class="spk" type="button" data-pk="say" title="pronounce" aria-label="pronounce">${SPK_SVG}</button><button class="btn sm ghost" type="button" data-pk="open">Open ›</button></div>`;
-    h.querySelectorAll('.lvpos').forEach(e=>{e.removeAttribute('onclick');e.removeAttribute('onkeydown');e.removeAttribute('role');e.removeAttribute('tabindex');});
+    h.querySelectorAll('.lvpos').forEach(e=>{e.removeAttribute('onclick');e.removeAttribute('role');e.removeAttribute('tabindex');});
     h.style.display='block';
     const r=h.getBoundingClientRect(), W2=window.innerWidth, left=Math.max(8,Math.min(W2-r.width-8,x-r.width/2)), top=y-r.height-22;
     h.style.left=left+'px'; h.style.top=(top<8?Math.min(window.innerHeight-r.height-8,y+28):top)+'px';
