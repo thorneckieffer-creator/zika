@@ -37,6 +37,15 @@ Every item the checkers had left open was tried again on v84; what still happene
 - **Tests kept:** `tools/snap/taps/knownbugs.mjs` (15, all fail on v84); the release check refuses a name defined twice in one file.
 - **Not tested by anyone:** real iPhone, iPad and Safari.
 
+## v89 (prompt 09, part 3): your devices, and a report
+
+- **What it is:** Settings → Backup and sync opens with **Devices**: a row for each device (its release, when it saved and synced, today's done and left), a tag on one that is on an older release, the last five things sync did, in words, with Undo on the one that can be undone, and **Copy a report** (plain text; no card, no sync code). An error caught while saving, syncing or migrating puts one quiet line on Today until it is dismissed.
+- **Brought onto v88's merge:** each device's row is written by that device only; the later one wins, on every path that takes, merges or replaces a deck.
+- **Tests:** `taps-devices` (three sizes), `tools/devices.mjs` (35 days) with the rows in the deck.
+- **The checker failed its first pass** (fingerprint b4b2c462ccba): a device with no connection said it had synced; one that had just updated still said "older version" of itself; undoing "Kept this Mac's copy" named the wrong copy; an error caught while the storage was full was gone after a reload; one bad row hid the card. All repaired, each with a step in `taps-devices`. It passed the second (10534d847566), failed the next two on v87's sync rules (710fddc1ff6d, f5a58eed3b45: the second is "Keep" under a fast clock) and passed the last (34dd873bb785).
+- **Left:** another device's "older version" goes with the next thing saved there, not with its opening: opening alone sends nothing.
+- **Not tested by anyone:** copying the report on a real iPhone.
+
 ## v88 (prompt 09, part 2): the older books' wall, spread
 
 - **What it does:** once per deck, on the day the release first runs, the due days of the older books' cards are laid out so that no day has more than their number (15), none falls in a review sweep or the fortnight before a final. On the copy of his deck of 25 December: 526 of 769 cards moved, 9–20 February from 334 due to 89, no day over 15. The table is in [term-system.md](term-system.md#the-older-books-wall-spread-v88).
@@ -230,7 +239,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
 1. **Prompt 11 is finished with v83**, all but its voice clips, on hold behind prompt 12.
 2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
-3. **Prompt 09's parts 3 and 4**, still on their branches (below).
+3. **Prompt 09's part 4**, still on its branch (below).
 4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
 
 ## Prompt 09 (harden what is live), where it stopped on 12 December
@@ -242,7 +251,7 @@ It was time-boxed. Parts 2–4 were built at the same time by three agents, each
 | 0 · the notes tell the truth | `main`, `25fde3b` | done |
 | 1 · parts of speech in plain English, and the guide | `main`, `ade2c1a` + `3547b77` (v78) | **live.** Passed on the checker's fifth pass, after his word. What it is: [feature-map.md](feature-map.md) "Parts of speech", [decisions.md](decisions.md) 2026-12-12. |
 | 2 · spread the older books' wall | v88 | live since 26 December |
-| 3 · the devices block and the one-tap report | branch `worktree-agent-aec3d5431795fdcde`, head `1de7590` | built and harness-checked by its agent; no checker pass. Settings → Backup and sync opens with a Devices card (a row per device from `S.devs`, each device writing only its own; merged as a union, later row wins; carried by adopt, merge, revert, Import, restore, Erase; no flag needed, the field is additive), the last five sync events in words (Undo only where `fbRevert` already could), "Copy a report" (plain text, never the room code or a card's word), and a Today line after a caught save, sync or migration error. Events and errors are device-local in localStorage (`zika_sync_events`, `zika_errors`). **At the merge:** its notes say "v78" where its real number goes; `CLAUDE.md` conflicts with part 1's (keep both); re-stamp and re-record the golden (`S.devs` changes every saved state). The clipboard fallback sheet was not exercised. |
+| 3 · the devices block and the one-tap report | v89 | live since 26 December |
 | 4 · his real pace | branch `worktree-agent-a536c306c19625f91`, `7631299` + `23bc7ee` | built and harness-checked by its agent; no checker pass. Each sitting of the day's set is timed into `S.term.days[day].sit` (no timer: a pause is measured at the next touch); Today's time reads "(an estimate)" until five sittings, then "at your pace" (medians of his last 20); a line past 60 minutes names what could wait; Brain's pace line; sync merge keeps both devices' sittings. On a copy of his deck today's set is unchanged. **At the merge:** replace "v7x" in five places (`js/sitting.js`, `js/term.js`, `js/merge.js`, `tools/merge_deck.mjs`, the CSS anchor) with its version, re-stamp, re-record the golden (every Today screen gains "(an estimate)"). It touches `go()` and the merge's term-days loop, as part 3 may. |
 | 5 · what the checkers left open | v86 | done |
 | 6 · clean-up | — | not reached |

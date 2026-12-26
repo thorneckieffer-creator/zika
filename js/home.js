@@ -57,7 +57,7 @@ function printPaperSheet(){
 function renderHome(){
   const host=document.getElementById('vHome'); if(!host)return;
   const T=tmGet(), M=tmM(), today=tmToday(), p=tmNow();
-  host.innerHTML=homeHello()+homeLinkTop()+'<div class="home-top">'+homeComing(T,M,today)+homeSet(T,M,today,p)+'</div>'+homeYesterday(T,today,p)+homeStrip(T,today)+homeTerm(T,M,today)+homeFold();
+  host.innerHTML=homeHello()+dvErrLine()+homeLinkTop()+'<div class="home-top">'+homeComing(T,M,today)+homeSet(T,M,today,p)+'</div>'+homeYesterday(T,today,p)+homeStrip(T,today)+homeTerm(T,M,today)+homeFold();
   const f=host.querySelector('details.fold');
   if(f)f.addEventListener('toggle',()=>{try{store.setItem('zika_home_more',f.open?'1':'0');}catch(e){}});
   badge(); countUp(host); ringArm(host);

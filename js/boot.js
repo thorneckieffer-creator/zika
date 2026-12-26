@@ -42,7 +42,7 @@ function bootMigrate(){
     try{for(const k in S.cards){const c=S.cards[k];
       if(c&&c.known){c.days=99;
         if(c.mastAt&&c.st==='rev'&&c.S<90){c.S=90;c.due=Math.max(c.due||0,(c.last||Date.now())+90*86400000);}
-      }}}catch(e){}
+      }}}catch(e){dvErr('migrating',e);}
   }
   // backfill mastery timestamps for cards from before this feature
   try{for(const k in S.cards){const c=S.cards[k];if(c&&c.st==='rev'&&c.S>=MASTER_S&&!c.mastAt)c.mastAt=c.last||Date.now();}}catch(e){}
@@ -50,15 +50,15 @@ function bootMigrate(){
   if(!S.settings.curLesson) S.settings.curLesson = 22; /* B2 L7 */
   if(!S.settings._v11){ S.settings._v11=1; saveLocal(); }
   S.pick = S.pick || [];
-  if(!S.conf){ try{ S.conf=confSnapshot(); saveLocal(); }catch(e){} }   /* a deck from before confidence levels: stored here, not pushed */
+  if(!S.conf){ try{ S.conf=confSnapshot(); saveLocal(); }catch(e){dvErr('migrating',e);} }   /* a deck from before confidence levels: stored here, not pushed */
   if(!S.settings._v18){S.settings._v18=1; if(S.settings.haptics===undefined)S.settings.haptics=true; if(!S.settings.theme)S.settings.theme='auto'; try{save();}catch(e){}}
   /* v25: class frontier moved to B2 L8 on 9/21; L8 grammar now the eight textbook points */
-  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;try{trackGram(23);}catch(e){}try{save();}catch(e){}}
+  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;try{trackGram(23);}catch(e){dvErr('migrating',e);}try{save();}catch(e){}}
   /* migration: the current lesson and the one before it get cloze cards on first run */
   if(!S.settings._v22){S.settings._v22=1;if(S.settings.gramCards===undefined)S.settings.gramCards=true;if(!S.settings.newGramPerDay)S.settings.newGramPerDay=4;
-    try{const cl=S.settings.curLesson||22;trackGram(cl);if(cl>1)trackGram(cl-1);}catch(e){} try{save();}catch(e){}};
+    try{const cl=S.settings.curLesson||22;trackGram(cl);if(cl>1)trackGram(cl-1);}catch(e){dvErr('migrating',e);} try{save();}catch(e){}};
   if(!S.settings._v26){S.settings._v26=1;}   /* it set the write-card scope, which v70 removed */
-  if(!S.settings._v28){S.settings._v28=1;if((S.settings.curLesson||0)<26)S.settings.curLesson=26;try{trackGram(26);}catch(e){}try{save();}catch(e){}}
+  if(!S.settings._v28){S.settings._v28=1;if((S.settings.curLesson||0)<26)S.settings.curLesson=26;try{trackGram(26);}catch(e){dvErr('migrating',e);}try{save();}catch(e){}}
   if(!S.settings._v30){S.settings._v30=1;}   /* _v30 and _v31 set the old queue's limits, which v70 removed */
   if(!S.settings._v31){S.settings._v31=1;}
   normalizeState();
@@ -68,10 +68,10 @@ function bootMigrate(){
      here and not pushed: this is not work the learner did (a deck taken from an older device is read the same way
      without the flag, by tmDerive). */
   if(!S.settings._v69){
-    try{if(store.getItem('zika_pre_v69')===null)store.setItem('zika_pre_v69',JSON.stringify(S));}catch(e){}   /* the first copy is the one that is kept */
-    try{takeSnapshot(true);}catch(e){}
+    try{if(store.getItem('zika_pre_v69')===null)store.setItem('zika_pre_v69',JSON.stringify(S));}catch(e){dvErr('migrating',e);}   /* the first copy is the one that is kept */
+    try{takeSnapshot(true);}catch(e){dvErr('migrating',e);}
     S.settings._v69=1;
-    try{tmMigrate();}catch(e){console.error(e);}
+    try{tmMigrate();}catch(e){console.error(e);dvErr('migrating',e);}
     saveLocal();
   }
   /* v70, everything counts once: the settings that no longer do anything are taken out of the deck (the old queue's
@@ -110,16 +110,16 @@ function bootMigrate(){
      winter term already has. Not behind a flag but on what the deck holds, so that a deck taken from a device still on
      an older release gets it too: a term with `sweeps` (an emptied list included) or that is not his teacher's is
      left alone. No card is touched. */
-  try{if(tmSeedSweeps())saveLocal();}catch(e){}
+  try{if(tmSeedSweeps())saveLocal();}catch(e){dvErr('migrating',e);}
   /* v88: the older books' wall, spread once per deck, from the day this first runs (tmWallDue, js/term.js):
      overdue cards and the February and March heaps get due days with no day over the older books' number, none in a
      review sweep or the fortnight before a final. Only `due` changes, and only on the older books' read and grammar
      cards. The deck as it was is kept first under `zika_pre_spread`. Stored here only: a save would mark this device as
      holding unsent work before it has heard the room, and a device that was behind would put its older settings and
      term dates over the others'. It goes with this device's next change; any other device spreads its own. */
-  try{if(tmWallDue())saveLocal();}catch(e){console.error(e);}
-  try{if(tmFollow())saveLocal();}catch(e){}   /* the live lesson follows the schedule */
-  try{if(lvCoreFresh())saveLocal();}catch(e){}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
+  try{if(tmWallDue())saveLocal();}catch(e){console.error(e);dvErr('migrating',e);}
+  try{if(tmFollow())saveLocal();}catch(e){dvErr('migrating',e);}   /* the live lesson follows the schedule */
+  try{if(lvCoreFresh())saveLocal();}catch(e){dvErr('migrating',e);}   /* an unedited Core 1000 word takes a corrected meaning (js/levels.js) */
   /* ---------- who and where: name, book and lesson ---------- */
   /* Decks that existed before names were a setting belong to Thorne. Runs on every start (not behind a flag),
      so a deck adopted from a device that has not updated yet is named too. */

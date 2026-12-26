@@ -1705,4 +1705,16 @@ button.link{font:inherit;font-weight:600;background:none;border:0;padding:0;marg
 .pg-trap .good{color:var(--acc);font-weight:700}
 .pg-lu{font-size:var(--fs1);color:var(--mut);display:grid;gap:2px}
 .pg-acts{display:flex;gap:8px;flex-wrap:wrap}
+/* ---- v89 · devices and the report (js/devices.js) ---- */
+.dvcard .rw-b>.d{white-space:normal}
+.dvcard .rw-b>b{white-space:normal}
+.dvme,.dvtag{display:inline-block;margin-left:4px;padding:0 8px;border-radius:99px;font-size:var(--fs1);font-weight:600;vertical-align:1px}
+.dvme{background:var(--tint);color:var(--mut)}
+.dvtag{border:1px solid var(--amber);color:var(--amber)}
+.dvlab{margin-top:4px}
+.yline.dverr{display:flex;align-items:flex-start;gap:8px}
+.yline.dverr>span{flex:1}
+.yline.dverr .xbtn{flex:none;margin:-4px 0}
+.dvrep{max-width:none;width:100%;min-height:240px;margin-top:8px;font-size:var(--fs1);font-family:ui-monospace,Menlo,monospace}
+
 html{--zika-css-whole:1}

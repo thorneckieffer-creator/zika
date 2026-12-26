@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=88;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=89;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -91,10 +91,10 @@ function deckStore(){
     if(!DECK_EMPTY_OK&&!Object.keys(S.cards||{}).length){const old=store.getItem(KEY);if(old&&/"cards":\{"/.test(old)){DECK_HELD=true;return false;}}
     store.setItem(KEY,JSON.stringify(S)); DECK_HELD=false;
   }catch(e){
-    if(!DECK_UNSTORED){DECK_UNSTORED=Date.now();try{shSaveWarn();}catch(e2){}}
+    if(!DECK_UNSTORED){DECK_UNSTORED=Date.now();try{shSaveWarn();}catch(e2){}dvErr('saving',e);}   /* kept for the report once, not on every write that fails after it */
     return false;
   }
-  if(DECK_UNSTORED){DECK_UNSTORED=0;try{shSaveWarn();}catch(e){}}
+  if(DECK_UNSTORED){DECK_UNSTORED=0;try{shSaveWarn();dvErrStore();}catch(e){}}
   return true;
 }
 const MASTER_S=45; // days of stability = "mastered"
@@ -107,13 +107,14 @@ function save(){
   SYNC.mine=true;                             /* work of this device's own: its next copy takes a new name (S.seen, js/sync.js) */
   SYNC.gen=(SYNC.gen||0)+1;                  /* a push that began before this change must not clear the dirty mark */
   if(savePending)return; savePending=true;
-  queueMicrotask(()=>{savePending=false;try{saveNow();}catch(e){}});
+  queueMicrotask(()=>{savePending=false;try{saveNow();}catch(e){dvErr('saving',e);}});
 }
 /* store the deck on this device and queue the backup file; nothing else */
 function saveLocal(){if(deckStore())bkQueue();}
 function saveNow(){
+  if(DECK_READY)try{dvStamp();}catch(e){dvErr('saving',e);}   /* this device's row in the deck (js/devices.js), with today's set before the queue below is dropped */
   QV++;                                       /* the cached queue is out of date */
-  try{S.conf=confSnapshot();}catch(e){}       /* the confidence snapshot travels with every copy of the deck */
+  try{S.conf=confSnapshot();}catch(e){dvErr('saving',e);}       /* the confidence snapshot travels with every copy of the deck */
   if(!DECK_READY)return;
   deckStore();
   if(DECK_HELD)return;                        /* an empty deck was refused: it does not go to the backup or the cloud either */

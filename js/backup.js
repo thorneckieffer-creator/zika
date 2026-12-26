@@ -25,7 +25,7 @@ function snapshot(){
     const keys=Object.keys(snaps).sort();
     while(keys.length>3){delete snaps[keys.shift()];}
     store.setItem(SNAPKEY,JSON.stringify(snaps));
-  }catch(e){}
+  }catch(e){dvErr('saving',e);}
 }
 function snapList(){try{const s=JSON.parse(store.getItem(SNAPKEY)||'{}');return Object.keys(s).sort().reverse();}catch(e){return[];}}
 function snapRestore(k){
@@ -34,7 +34,7 @@ function snapRestore(k){
     if(!s[k])return;
     if(!confirm('Restore your progress as it was on '+k+'? This replaces what is in this browser now.'))return;
     const p=JSON.parse(s[k]); p.settings=Object.assign({},p.settings||{},voiceKeep(p));
-    S=p;DECK_EMPTY_OK=true;normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
+    const devs0=S.devs; S=p;DECK_EMPTY_OK=true;normalizeState(); dvCarry(devs0); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
   }catch(e){alert('Could not restore that snapshot.');}
 }
 
@@ -113,7 +113,7 @@ function bkPanel(){
         <button class="btn ghost sm" onclick="exportData()">Export</button>
         <button class="btn ghost sm" onclick="document.getElementById('impFile').click()">Import</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importData(this)">
-        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[]};save();renderSet();badge();}">Reset</button>
+        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();badge();}">Reset</button>
       </div></div>
   </div>`;
 }

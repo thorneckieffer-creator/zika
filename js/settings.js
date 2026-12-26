@@ -8,7 +8,7 @@ const SET_GROUPS=[
   {t:'You and the term',d:'Your name and lesson · the term schedule · look and feel',cards:['setYouCard','termPanel','polishPanel']},
   {t:'Study',d:'The ladder and its numbers · card types · My words · grammar · paper',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','confPanel']},
   {t:'Sound',d:'Voice, speed and strokes · the offline pack',cards:['setAudioCard','offlinePanel']},
-  {t:'Backup and sync',d:'Your other devices · cloud sync · the backup file',cards:['ipadPanel','syncPanel','bkPanel']},
+  {t:'Backup and sync',d:'Your devices and a report · cloud sync · the backup file',cards:['dvPanel','ipadPanel','syncPanel','bkPanel']},
   {t:'About',d:'Sources and licences',cards:['setAboutCard']}];
 function setCards(g){return SET_GROUPS[g].cards.map(f=>{try{return typeof window[f]==='function'?window[f]():'';}catch(e){console.error(e);return '';}}).join('');}
 /* the same cards built only to be read (the search, the gear): an explanation they would show for the first time has
@@ -160,7 +160,7 @@ function importData(inp){
     const spread=!!(p.settings||{})._oldSpread;
     p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
     if(!spread)delete p.settings._oldSpread;                         /* but not the older books' spread: it belongs to the cards, and a file without it gets it here */
-    delete p._app; delete p._savedAt;
+    delete p._app; delete p._savedAt; p.devs=mgDevs(p.devs,S.devs);   /* the devices either copy knows (js/devices.js) */
     S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
     DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced();
     save(); alert('Imported ✓'); renderSet(); badge();

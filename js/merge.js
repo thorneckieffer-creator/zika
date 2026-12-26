@@ -16,6 +16,7 @@
                     never collide); a word both have keeps this side's
      the older books' spread  its due days belong together: where both copies have had it, the one that began earlier gives
                     them, where one has, that one, for every card whose last review is the same on both sides (v88)
+     devices        the union of both copies' rows (js/devices.js), keyed by device id: the row written later wins
      everything else (settings, the term schedule, the exam, the up-next list) stays this side's.
    What it cannot know: a thing deleted on the other side (a word taken out of My words, a lesson's grammar cards
    removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
@@ -51,8 +52,9 @@ function mgShares(a,ab,b,bb,dev,aseen,bseen){
 /* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
    the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
 function mgDecks(liveIn,other,dev){
-  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],spread:0};
+  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],spread:0};
   delete live._app; delete live._savedAt;
+  R.cardsKept=mgKept(live.cards,old.cards)+mgKept(live.my&&live.my.c,old.my&&old.my.c);
   live.cards=live.cards||{}; mgCards(live.cards,old.cards,R,'');
   if(old.log){
     live.log=live.log||{};
@@ -116,7 +118,22 @@ function mgDecks(liveIn,other,dev){
       live.my.log[d]=n[0]; if(Object.keys(by).length){live.my.by=live.my.by||{};live.my.by[d]=by;}}}
     if(old.my.c){live.my.c=live.my.c||{};mgCards(live.my.c,old.my.c,R,'my:');}
   }
+  if(live.devs||old.devs)live.devs=mgDevs(live.devs,old.devs);
   return {deck:live,report:R};
+}
+/* how many studied cards this side holds that the other lacks, or has studied later: what this side brings */
+function mgKept(mine,other){
+  let n=0; mine=mine||{}; other=other||{};
+  for(const id in mine){const x=mine[id], y=other[id]; if(mgStudied(x)&&(!mgStudied(y)||(x.last||0)>(y.last||0)))n++;}
+  return n;
+}
+/* two copies' device rows made one (js/devices.js): every device either holds, the row written later winning; a tie
+   keeps the first's */
+function mgDevs(a,b){
+  const out={};
+  for(const src of [a,b]){if(!src||typeof src!=='object')continue;
+    for(const id in src){const r=src[id]; if(!r||typeof r!=='object')continue; if(!out[id]||(r.at||0)>(out[id].at||0))out[id]=mgClone(r);}}
+  return out;
 }
 /* what the other copy brought, in a few words, or '' when it brought nothing this side lacked */
 function mgSays(R){
