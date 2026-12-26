@@ -60,7 +60,9 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 
 ## Voice
 
-*Parked on 10 December 2026: V2 to V4 wait. What is written here is where they stand.*
+*Parked on 10 December 2026: V2 to V4 wait, except Kate's part of V2 (prompt 12), which is built as v84. What is written here is where they stand.*
+
+- **Kate** ([voice.md](voice.md#kate-elevenlabs-the-pack)): every word and character is in the app as v84. **Open:** a Taiwanese ear on `~/Desktop/kate-check/index.html`, then the wrong ones made again (under a new file name); then the usage phrases as a second release, with the credits that are left, Book 3 Lesson 1 first. Small, from the checker: a voice whose index could not be fetched at the start has no button in Settings until the next start; a device that holds only 雲哲's pack and starts offline before Kate has ever loaded uses the device voice.
 
 - **Thorne's own voice** (`me`, `audio-me`). The recorder page, the BreezyVoice builder and the app slot shipped in v42; the pack itself is not built. It ships only after Thorne approves the sound by ear ([voice.md](voice.md)).
 - **One answer key for the clips and the tone coach** (Thorne, 21 November 2026; the steps V0 to V4 are in [voice.md](voice.md#the-plan-one-answer-key-for-the-clips-and-the-tone-coach)). He hears the wrong tone about a third of the time, and it is not yet known whether the clip plays it wrong, the tone coach grades him wrong, or both, so the two are fixed together.

@@ -2,7 +2,7 @@
 
 The voice area: `assets/audio-*`, `voice.html`, `tools/build_voice_pack.py`, `tools/build_voice_pack_breezy.py`, `tools/build_voice_staged.sh`, `tools/build_readings.py`, `tools/content/readings.json`, `tools/voice_audit.mjs` and `tools/voice_listen.html` (the packs measured against the answer key, and the page a native listener marks them on), `tools/voice_v1.mjs` and `tools/content/voice_v1_words.txt` (the side-by-side test of sources), and the audio functions in `js/audio.js` (`VOICE_PACKS`, `loadPack`, `playBundled`, `playAudio`, `pyKey`, `setVoice`). How playback falls through from pack to system voice is in [architecture.md](architecture.md#audio-playback).
 
-Three slots in `VOICE_PACKS`: `f` (`audio-tw`, 曉臻, the default), `m` (`audio-tw-m`, 雲哲) and `me` (`audio-me`, Thorne's own cloned voice). Settings offers only the packs whose index file exists. A clip key is the word's Han characters; words that share characters but not sound also have `字@pinyin` keys (`pyKey()` in the app, `py_id()` in the builder), and `speakWord` passes the word's pinyin so the right one plays.
+Four slots in `VOICE_PACKS`: `k` (`audio-kate`, Kate, his voice since v84), `f` (`audio-tw`, 曉臻, what a device plays when it does not know a voice or cannot load it), `m` (`audio-tw-m`, 雲哲) and `me` (`audio-me`, Thorne's own cloned voice). Settings offers only the packs whose index file exists. A clip key is the word's Han characters; words that share characters but not sound also have `字@pinyin` keys (`pyKey()` in the app, `py_id()` in the builder), and `speakWord` passes the word's pinyin so the right one plays.
 
 Two builders:
 
@@ -19,7 +19,7 @@ BreezyVoice setup on this Mac lives in `~/.cache/zika-voice/bv/` (Miniforge, a P
 - The clone copies the reference's speaking pace as well as its sound.
 - Claude cannot hear audio. Whisper listen-back catches gross failures on words of two or more syllables but is unreliable on single syllables; Thorne has to approve the sound by ear before a pack ships.
 
-After changing a pack that devices may already hold, bump `ASSETS` in `sw.js` (assets are cache-first, so an unchanged name keeps serving the old file). A brand-new pack needs no bump. Either way run `node tools/check.mjs`, which reports every word without a clip.
+**A pack that devices may already hold is changed under a new file name** (`audio-kate2`, in `VOICE_PACKS` and the builder). Assets are cache-first, so an unchanged name keeps serving the old file, and bumping `ASSETS` in `sw.js` does not help: the worker carries every stored asset forward. The index is stored at the first start and the pack a moment later, so a changed pair under one name could also be mixed. A brand-new pack needs no bump. Either way run `node tools/check.mjs`, which reports every word without a clip.
 
 The 雲哲 pack (`audio-tw-m`, 2,044 clips, every word and character through Book 3 Lesson 4) was built in November 2026 with `tools/build_voice_pack.py --voice zh-TW-YunJheNeural --out audio-tw-m --pause 2.0`. The read-aloud service lets a few dozen requests through and then refuses for a minute or two, so expect about 190 clips an hour; the builder backs off and resumes by itself, and a second run fills any clips that failed.
 
@@ -176,9 +176,11 @@ One card a word, with the reading it should have; under it the sources' clips as
 
 ## Kate (ElevenLabs), the pack
 
-Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **The clips are made and packed; the app does not use them yet, and nobody has listened to them.** The app never calls ElevenLabs: the pack is a static file like the others.
+Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **In the app since v84, as his voice. Nobody has listened to the clips yet:** the listening page waits for a native ear. The app never calls ElevenLabs: the pack is a static file like the others.
 
 **What there is.** `assets/audio-kate.pack` and its index: 2,438 clips under 2,444 keys, 11.1 MB, mono, 24 kHz, trimmed and levelled. Every word and single character of Book 3 Lessons 1–8, Book 2 and Book 1. 種, 長, 得, 了 and 當 have a clip for each reading (`字@pinyin`). Nothing was left out.
+
+**In the app (v84).** The migration `_v84` (`js/boot.js`) sets `S.settings.voicePack` to `k` once per deck and changes nothing else. A deck from an older release (sync and its undo, an imported file, an in-browser snapshot) does not take her away (`voiceKeep`). A device on an older release does not know `k` and plays 曉臻. When her pack cannot be loaded 曉臻 plays, and Kate is asked for again when the connection returns or he presses her button (`voiceRetry`). `audioClip(text, pinyin)` names the clip for a reading, for the speaker and the tone coach alike, so 種 zhòng is drawn from its own clip; before, the coach drew zhǒng. Her pitch, as the coach measures it: middle 14.9 semitones, spread 3.9. Her clips are trimmed, about 0.8 s for a two-character word where the others hold 1.9 s with their silence; Settings → Audio speed slows all of them.
 
 **ElevenLabs can be pinned after all.** V1 below says it cannot. With `eleven_v4` the exact sound in IPA between slashes is followed (`/ɕiŋ˥ tɕʰi˧˥/` for 星期). Every Taiwan reading and every word with a character of several readings was sent that way, the rest as characters.
 
@@ -206,7 +208,7 @@ A flag is a suspect, not a verdict: the analysis itself misses 12–15% of a new
 
 Lessons learned: ask for about eight batches at a time (more are queued by the service and hold up the join); never transcribe a joined file (202 credits); never send a batch twice to retry it.
 
-**Still to do**: Thorne's listening check and the remakes from it; the voice in the app (prompt 12, stage 2); then the usage phrases, as a release of their own.
+**Still to do**: Thorne's listening check and the remakes from it; then the usage phrases, as a release of their own.
 
 ## Tone coach (聲調教練, beta; analysis rebuilt in v52)
 

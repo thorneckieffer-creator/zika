@@ -101,6 +101,11 @@ function bootMigrate(){
     if(S.settings.classIntake==null)S.settings.classIntake=5;
     saveLocal();
   }
+  /* v84, once per deck: Kate is the voice (js/audio.js). It is the only thing changed; the other voices stay in Settings. */
+  if(!S.settings._v84){
+    S.settings._v84=1; S.settings.voicePack='k';
+    saveLocal();
+  }
   /* v76: Thorne's winter term gets its review sweep over 春假 (3 to 14 February, Lessons 1–10), as a new deck's
      winter term already has. Not behind a flag but on what the deck holds, so that a deck taken from a device still on
      an older release gets it too: a term with `sweeps` (an emptied list included) or that is not his teacher's is
@@ -325,6 +330,7 @@ function bootStart(){
     fetch('assets/'+VOICE_PACKS[v].file+'-index.json').then(r=>{VOICE_OK[v]=r.ok;}).catch(()=>{VOICE_OK[v]=false;})
       .then(()=>{try{if(VOICE_OK[v]&&view==='set')renderSet();}catch(e){}});
   });
+  window.addEventListener('online',voiceRetry);   /* js/audio.js */
   /* restore the handle on load */
   (async()=>{
     const h=await bkGet();

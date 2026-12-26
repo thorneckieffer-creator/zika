@@ -102,7 +102,7 @@ function setPaperCard(){
 }
 function setAudioCard(){
   const s=S.settings, voices=Object.keys(VOICE_PACKS).filter(v=>VOICE_OK[v]), sp=Math.round((s.audioSpeed||0.9)*100);
-  const a=shAbout('setAudio','Audio and strokes',`<p><b>The bundled voices</b> are Microsoft’s zh-TW neural voices, recorded ahead for every word and every character at a slightly slow pace, with full tones and Taiwan readings (垃圾 lèsè). They work offline once stored on the device (Offline and audio, below).</p>
+  const a=shAbout('setAudio','Audio and strokes',`<p><b>The bundled voices</b> were recorded ahead, word by word and character by character, with full tones and Taiwan readings (垃圾 lèsè). Kate is a Taiwanese voice from ElevenLabs and has every word; 曉臻 and 雲哲 are Microsoft’s, a little slower, and lack many of Book 3’s words. They work offline once stored on the device (Offline and audio, below).</p>
     <p><b>The system voice</b> is your device’s own zh-TW voice: Google 國語（臺灣）in Chrome, 美佳 Mei-Jia on Apple devices. It reads the sentences and anything the bundled voice has no clip for.</p>
     <p><b>Sounds wrong</b> lists the words you marked on a card’s answer side or in a dictionary entry. It is kept on this device only. “Copy list” gives one line a word: the word, its pinyin, the voice, the date.</p>
     <p><a class="link" href="voice.html">Record your own voice ↗</a></p>`);
@@ -156,7 +156,7 @@ function importData(inp){
     if(!p||!p.cards||typeof p.cards!=='object'){alert('That file does not look like a progress export.');return;}
     const linked=typeof SYNC!=='undefined'&&SYNC.code;
     if(!confirm('Replace the progress on this device with this file?'+(linked?' Cloud sync is on, so every linked device will receive it too.':'')))return;
-    const keep={}; LOCAL_SETTINGS.concat(STRICT_LOCAL).forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
+    const keep=voiceKeep(p); LOCAL_SETTINGS.concat(STRICT_LOCAL).forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
     p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
     delete p._app; delete p._savedAt;
     S=p; DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null; fbReplaced();
@@ -206,16 +206,16 @@ function cardStratPanel(){
 async function preloadOffline(btn){
   const say=t=>{if(btn)btn.textContent=t;const s=document.getElementById('preStat');if(s)s.textContent=t;};
   try{
-    say('Loading voice pack…'); const ok=await loadPack(); if(!ok)throw new Error('voice pack');
+    say('Loading voice pack…'); voiceRetry(); const ok=await loadPack(); if(!ok||APACKP.fell)throw new Error('voice pack');
     say('Loading stroke data…'); await loadStrokes(); await ensureHW();
-    if('caches' in window){try{const c=await caches.open('zika-assets-v1'),f='assets/'+VOICE_PACKS[APACK_ID||'f'].file;await c.addAll([f+'.pack',f+'-index.json','assets/strokes.json?v=2','assets/hanzi-writer.min.js']);if(!(await c.match(DC.url)))await c.add(DC.url);}catch(e){}}
+    if('caches' in window){const c=await caches.open('zika-assets-v1'),f='assets/'+VOICE_PACKS[APACK_ID||'f'].file;await c.addAll([f+'.pack',f+'-index.json',STROKES_URL,'assets/hanzi-writer.min.js']);if(!(await c.match(DC.url)))await c.add(DC.url);}
     S.settings.preloadedAt=Date.now(); save(); say('Ready offline ✓'); toast('Voice pack, strokes and dictionary are stored on this device');
   }catch(e){say('Could not preload — try on wifi');}
 }
 function offlinePanel(){
   const at=S.settings.preloadedAt;
   return `<div class="card" id="offlineCard"><div class="lab">Offline & audio</div>
-    <div class="set-row"><div><b>Store the voice pack, strokes and dictionary on this device</b><div class="d">about 25 MB once, on Wi-Fi; then everything speaks and opens with no connection · <span id="preStat">${at?'Ready offline ✓ · '+ago(at):'Not stored yet'}</span></div></div>
+    <div class="set-row"><div><b>Store the voice pack, strokes and dictionary on this device</b><div class="d">about ${VOICE_PACKS[voiceId()].mb+11} MB once, on Wi-Fi; then everything speaks and opens with no connection · <span id="preStat">${at?'Ready offline ✓ · '+ago(at):'Not stored yet'}</span></div></div>
       <button class="btn sm ${at?'ghost':''}" onclick="preloadOffline(this)">${at?'Refresh':'Download now'}</button></div></div>`;
 }
 /* ---- 1. iPad card ---- */

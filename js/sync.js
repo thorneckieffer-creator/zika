@@ -136,7 +136,7 @@ function fbAdopt(r,how){
   /* merged instead of taken: a clash with unsent work here, or a copy behind this one (a later review here of a card
      both hold). Taking the cloud's copy by hand (Settings, the first-sync question) always takes it whole. */
   if(how!=='manual'&&!r.replace&&!localEmpty()&&(how==='merge'||mgRolledBack(S,p))){fbMerge(r,p,how==='merge'?'clash':'behind');return;}
-  const before=JSON.stringify(S), keep={}, prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
+  const before=JSON.stringify(S), keep=voiceKeep(p), prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   const own=strictLocalGet();
   SYNC.revert={json:before,dev:r.device,at:r.synced_at};
@@ -175,7 +175,7 @@ function fbMerge(r,p,why){
 function fbRevert(){
   const rv=SYNC.revert; if(!rv)return;
   let p=null; try{p=JSON.parse(rv.json);}catch(e){return;}
-  const keep={}, own=strictLocalGet(); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
+  const keep=voiceKeep(p), own=strictLocalGet(); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); SYNC.revert=null; fbReplaced();
   save(); rerenderAfterSync(); toast('Reverted — this device\'s version is now the cloud version');
 }

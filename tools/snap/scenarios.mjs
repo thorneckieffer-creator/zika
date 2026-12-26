@@ -734,6 +734,44 @@ export const scenarios = [
     { name: 'x-fen-zhi-y-front', js: `const w = WORDS.find(x => x.t === 'X分之Y'); TS.force = { id: w.id, kind: 'due' }; tmSitNext(); const st = document.querySelector('#vRev .stage');
         if (st.textContent.includes('分之')) throw new Error('fit: X分之Y is written out on its question side'); return document.querySelector('#vRev .pyline').textContent` }] },
 
+  /* v84: Kate is the voice, once per deck, and nothing else in the deck moves; a deck from an older release does not take
+     her away, one from this release brings its own voice; a pack that does not load falls back to 曉臻 and is asked for
+     again; one load of the pack, not one a word; the tone coach draws the clip of the reading it grades. */
+  { name: 'kate', fixture: 'deck', local: unlinked, at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'the-migration', js: `window.K = { ok(c, m) { if (!c) throw new Error('kate: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)) };
+        K.ok(voiceId() === 'k' && S.settings._v84 === 1, 'Kate is not the voice after the release: ' + voiceId());
+        const bare = () => { const c = JSON.parse(JSON.stringify(S)); delete c.settings.voicePack; delete c.settings._v84; return JSON.stringify(c); }, before = bare();
+        S.settings.voicePack = 'm'; bootMigrate(); K.ok(voiceId() === 'm', 'the migration ran a second time over his own choice');
+        delete S.settings._v84; bootMigrate(); bootMigrate(); K.ok(voiceId() === 'k', 'the migration did not run'); K.ok(bare() === before, 'the migration changed more than the voice'); return voiceId()`, noShot: true },
+    { name: 'a-deck-from-another-device', js: `const old = JSON.parse(JSON.stringify(S)); delete old.settings._v84; old.settings.voicePack = 'f'; const mine = JSON.parse(JSON.stringify(S)); mine.settings.voicePack = 'm'; const out = [];
+        fbAdopt({ json: JSON.stringify(old), device: 'old iPad', synced_at: Date.now() }, 'manual'); out.push(voiceId()); K.ok(voiceId() === 'k' && S.settings._v84 === 1, 'a deck from an older release took Kate away: ' + voiceId());
+        delete old.settings.voicePack; fbAdopt({ json: JSON.stringify(old), device: 'old iPad', synced_at: Date.now() }, 'manual'); out.push(voiceId()); K.ok(voiceId() === 'k', 'a deck with no voice took Kate away');
+        fbAdopt({ json: JSON.stringify(mine), device: 'Mac', synced_at: Date.now() }, 'manual'); out.push(voiceId()); K.ok(voiceId() === 'm', 'a voice chosen on another device did not come across');
+        S.settings.voicePack = 'k'; save(); return out`, noShot: true },
+    { name: 'an-old-snapshot-and-undo', js: `const old = JSON.parse(JSON.stringify(S)); delete old.settings._v84; delete old.settings.voicePack; const ask = window.confirm, tell = window.alert, had = store.getItem(SNAPKEY); window.confirm = () => true; window.alert = () => { };
+        try { for (const how of ['snapshot', 'undo']) { S.settings.voicePack = 'k'; S.settings._v84 = 1;
+            if (how === 'snapshot') { store.setItem(SNAPKEY, JSON.stringify({ '2026-12-24': JSON.stringify(old) })); snapRestore('2026-12-24'); } else { SYNC.revert = { json: JSON.stringify(old), dev: 'old iPad', at: Date.now() }; fbRevert(); }
+            K.ok(voiceId() === 'k', how + ': an older deck took Kate away'); S.settings.voicePack = 'm'; bootMigrate(); K.ok(voiceId() === 'm', how + ': the next start chose Kate over his own choice'); }
+        } finally { window.confirm = ask; window.alert = tell; had === null ? store.removeItem(SNAPKEY) : store.setItem(SNAPKEY, had); S.settings.voicePack = 'k'; save(); } return voiceId()`, noShot: true },
+    { name: 'one-load-and-the-way-back', js: `const F = window.fetch, A = window.Audio, T = window.speakText, asked = [], said = []; let down = true, clips = 0;
+        window.fetch = (u, ...r) => { if (/audio-/.test(u)) { asked.push(String(u)); if (down && /kate/.test(u)) return Promise.reject(new Error('no network')); } return F(u, ...r); };
+        window.Audio = function () { clips++; return { play: () => Promise.resolve(), pause() { } }; }; window.speakText = t => said.push(t); APACKP = null; APACK = null; AIDX = null; APACK_ID = null;
+        try { playAudio('謝謝'); await K.wait(400); K.ok(APACK_ID === 'f' && clips === 1, 'no 曉臻 when Kate cannot be loaded: ' + APACK_ID + ', ' + clips); K.ok(awVoiceName(audioVoice('謝謝')).startsWith('曉臻'), 'a mark would name the wrong voice');
+          const b = document.createElement('button'), at = S.settings.preloadedAt; await preloadOffline(b); K.ok(/Could not/.test(b.textContent) && S.settings.preloadedAt === at, 'Download now claims a voice it could not store: ' + b.textContent);
+          down = false; window.dispatchEvent(new Event('online')); asked.length = 0; const l5 = LESSON_WORDS[BOOKS.find(b => b.n === 3).first + 4]; clips = 0;
+          for (const w of l5) { speakWord(w.id); await K.wait(12); } await K.wait(300);
+          K.ok(APACK_ID === 'k', 'Kate was not asked for again when the connection came back'); K.ok(asked.length === 2, 'the pack was asked for ' + asked.length + ' times, not once with its index: ' + asked.join(' '));
+          K.ok(clips === l5.length && !said.length, 'Lesson 5: ' + clips + ' of ' + l5.length + ' words from the pack, the device said ' + said.join(' ')); K.ok(awVoiceName(audioVoice(l5[0].t)) === 'Kate (audio-kate)', 'a mark does not name Kate');
+          return [l5.length, clips, asked] } finally { window.fetch = F; window.Audio = A; window.speakText = T; }`, noShot: true },
+    { name: 'her-pitch-and-the-reading', js: `const ns = await tcNativeStats(); K.ok(TC_NATIVE.k && ns.sd > 1 && ns.sd < 7 && ns.base > 5 && ns.base < 25, 'no pitch range of her own: ' + JSON.stringify(ns));
+        const one = await tcClip({ t: '種', p: 'zhòng' }), other = await tcClip({ t: '種', p: 'zhǒng' }); K.ok(one && other && one.x.length !== other.x.length, 'both readings of 種 are drawn from one clip');
+        const fem = rankVoice({ name: 'Mei-Jia', lang: 'zh-TW' }); K.ok(fem > rankVoice({ name: 'YunJhe', lang: 'zh-TW' }), 'a man’s device voice stands in for Kate');
+        return [Math.round(ns.base), Math.round(ns.sd)]`, noShot: true },
+    { name: 'settings', js: `await K.wait(200); go('set'); setOpen('audioCard'); await K.wait(); const b = [...document.querySelectorAll('#audioCard .setbtns .btn')].filter(x => /female|male/.test(x.textContent));
+        K.ok(b[0].textContent.startsWith('Kate') && !b[0].classList.contains('ghost') && b.length === 3, 'Settings does not show Kate first and chosen, with the two others: ' + b.map(x => x.textContent).join(', '));
+        K.ok(document.documentElement.scrollWidth <= innerWidth, 'Settings is wider than the window'); return b.map(x => x.textContent)` },
+  ] },
+
   /* v79: every place a lesson shows, on Book 3 Lessons 5 and 8, at the three sizes: the Library's sheet, the Brain's
      characters and TOCFL rows, a dictionary entry, the Grammar cards, the 聽寫 rehearsal and "try it first". With a
      throw where it is wrong: the four people of these lessons are names and 五月天, 新加坡 and 日文 are words; a word with
@@ -771,13 +809,15 @@ export const scenarios = [
         drillCat = 'pos-Ph'; drillScope = 'cat'; const pool = drillWords().length; drillScope = 'lesson'; shClose();
         L58.ok(line && +line[1] === pool, 'the Phrase sheet promises ' + (line && line[1]) + ' words and its drill takes ' + pool);
         return btns.join(' | ') + ' · ' + all.n + ' · ' + pool;` },
-    { name: 'the-two-readings', js: `await loadPack(); const said = []; const real = window.speakText; window.speakText = t => said.push(t); const A = window.Audio; let clips = 0; window.Audio = function (u) { clips++; return { play: () => Promise.resolve(), pause() { } }; };
-        const zhong = WORDS.find(w => w.t === '種' && /zhòng/.test(w.p)), zhang = WORDS.find(w => w.t === '長' && /zhǎng/.test(w.p)), plain = WORDS.find(w => w.t === '種' && /zhǒng/.test(w.p));
+    { name: 'the-two-readings', js: `const said = []; const real = window.speakText; window.speakText = t => said.push(t); const A = window.Audio; let clips = 0; window.Audio = function (u) { clips++; return { play: () => Promise.resolve(), pause() { } }; };
+        const zhong = WORDS.find(w => w.t === '種' && /zhòng/.test(w.p)), zhang = WORDS.find(w => w.t === '長' && /zhǎng/.test(w.p)), plain = WORDS.find(w => w.t === '種' && /zhǒng/.test(w.p)), out = [];
         L58.ok(zhong && zhang && plain, 'the course does not hold 種 zhòng, 長 zhǎng and 種 zhǒng');
-        speakWord(zhong.id); await L58.wait(); speakWord(zhang.id); await L58.wait(); const own = clips, voice = said.slice();
-        speakWord(plain.id); await L58.wait(); window.speakText = real; window.Audio = A;
-        L58.ok(own === 0 && voice.join(' ') === '眾 掌', '種 zhòng or 長 zhǎng is said by the clip of the other reading, or not by the device voice as 眾 and 掌: ' + own + ' clips, said ' + voice.join(' '));
-        L58.ok(clips === 1 || said.length === 3, '種 zhǒng is no longer said at all'); return [voice, clips, said.length]`, noShot: true },
+        for (const v of ['f', 'k']) { S.settings.voicePack = v; await loadPack(); L58.ok(APACK_ID === v, 'the pack of ' + v + ' did not load'); clips = 0; said.length = 0;
+          speakWord(zhong.id); await L58.wait(); speakWord(zhang.id); await L58.wait(); const own = clips, voice = said.join(' ');
+          if (v === 'f') L58.ok(own === 0 && voice === '眾 掌', '種 zhòng or 長 zhǎng is said by the clip of the other reading, or not by the device voice as 眾 and 掌: ' + own + ' clips, said ' + voice);
+          else L58.ok(own === 2 && !voice && audioClip(zhong.t, zhong.p) === '種@zhòng' && audioClip(zhang.t, zhang.p) === '長@zhǎng', 'Kate does not say 種 zhòng and 長 zhǎng with clips of their own: ' + own + ' clips, said ' + voice);
+          speakWord(plain.id); await L58.wait(); L58.ok(clips === own + 1 || said.length === (v === 'f' ? 3 : 1), '種 zhǒng is no longer said at all'); out.push([v, own, voice, clips]); }
+        window.speakText = real; window.Audio = A; return out`, noShot: true },
     ...[['5', 'L58.a', '流行'], ['8', 'L58.b', '行行出狀元']].flatMap(([n, l, word]) => [
       { name: 'library-' + n, js: `shClose(); shOpenLesson(${l}); await L58.wait(); const rows = document.querySelectorAll('#shSheet .lib-wsl .rw').length; L58.ok(rows >= 60, 'the lesson\\'s sheet lists ' + rows + ' words'); return [L58.fits('the Library sheet'), rows, document.querySelector('#shSheet .lib-sum').textContent]` },
       { name: 'brain-characters-' + n, js: `shClose(); go('brain'); brCharsOpen(${l}); await L58.wait(); return L58.fits('the characters of the lesson')` },

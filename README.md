@@ -21,7 +21,7 @@ It is a single-page progressive web app with no build step and no server of its 
 | **Usage phrases (用法)** | Every word comes with a sentence and short phrases that use it (搬東西, 搬到台北, 我下個月要搬到學校附近。), written only with characters already learned: about 6,800 across every lesson. They show on the answer side of a card; a drill lets you pick a lesson, browse its phrases, or be given the English and asked for the phrase. |
 | **Dictionary** | Tap any character or word, on a card, in the Library or in the Brain, for its entry: reading, meanings, stroke order, how the character is built, example sentences from the course's own phrases, and the words that use it. The Library's search also looks through a bundled dictionary of 122,000 words (CC-CEDICT), and a word found there goes into My words with one tap. |
 | **Characters** | Stroke-order animation, component breakdown (meaning part and sound part), phonetic series. |
-| **Audio** | Bundled Taiwan neural voices for every word and every character (曉臻, female; 雲哲, male, when its pack is installed), with the system voice as fallback. |
+| **Audio** | Bundled Taiwan voices: Kate (ElevenLabs) for every word and every character, and 曉臻 (female) and 雲哲 (male) for most of them, with the system voice as fallback. |
 | **Brain** | A map of every character you know, by lesson and by word type, with a time-lapse; and the TOCFL map: where your words fall in Taiwan's official levels, the Core 1000 meter, each Book 3 lesson by level, and kinds of word. |
 | **Yours** | Set your name, book and lesson in one place; day, night or automatic; the warm Paper palette or a neutral Clean one; six accent colours; study characters in sans, 明體 or 楷體. |
 | **Notion** | Deep links to the lesson pages, and a confidence export (Hard / Learning / Know / Mastered) for the Characters table. |
@@ -55,6 +55,7 @@ sw.js                 service worker: holds each release whole and serves it off
 manifest.webmanifest  install metadata
 voice.html            records a reference sentence for a cloned voice pack
 assets/
+  audio-kate.*        Taiwan voice Kate (ElevenLabs), every word + character
   audio-tw.pack       zh-TW neural voice 曉臻 (female), 1,707 clips: words + characters
   audio-tw-index.json clip offsets into the pack
   audio-tw-m.*        zh-TW neural voice 雲哲 (male), same layout, offered in Settings when present

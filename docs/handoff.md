@@ -4,6 +4,8 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
+**Ready to push, waiting for his yes:** v84, Kate's voice (below), on the branch `kate`.
+
 **What is live:** v83, pushed on 26 December: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
@@ -13,6 +15,17 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 **Also in that push:** v81, Release C of prompt 11: Lesson 6. The checker failed its first pass (fingerprint f839fb2cf3cf: the new fitting code cut phrases where that could not help and measured the card in the middle of its flip; 那 showed one reading twice) and passed the second (fingerprint 0453f3eaea87, 25 December).
 
 **And v82, Release D of prompt 11: Lesson 7.** The checker failed its first pass (fingerprint a0bb6485cf0d) and passed the second (b9a7a21421e1, 26 December).
+
+## v84 (prompt 12): Kate's voice
+
+Built on the branch `kate` (`.claude/worktrees/kate`), on top of v83. Not pushed. The checker failed its first pass (fingerprint 30eeab096940: an older in-browser snapshot, or "Undo pull", took Kate away and then a later choice with her; "Download now" claimed a voice it had not stored). It passed the second (fingerprint 4925473d2f3e, 26 December).
+
+- **What it is:** `audio-kate` (2,438 clips, 11.1 MB) and the wiring; [voice.md](voice.md#kate-elevenlabs-the-pack) has all of it, [decisions.md](decisions.md) the reasons.
+- **Also repaired:** the tone coach drew 種 zhòng and 長 zhǎng from the clip of the other reading; a voice that had fallen back to 曉臻 could not be asked for again without a reload; "Download now" stored an old address of the stroke data.
+- **Tested:** the full harness against v83: scripted steps differ only in the voice, its flag, the Settings buttons and the voice a mark names. `swtest --from` v83, 22 checks. A device on v83 taken to v84 with sound, at 1180 × 820 and 390 × 844: Lesson 5's 68 words play from her pack online and with the server stopped, one load of the pack.
+- **Not tested by anyone:** how any clip sounds; real Safari, iPhone, iPad.
+- **The harness's recording of v84** is in `~/.cache/zika-snap/kate/golden`; `zika/golden` is still v83's.
+- **Next:** his list from `~/Desktop/kate-check/index.html`: make those again and ship the pack **under a new file name**. Then the usage phrases (10,312 credits left on 26 December, stop at 3,000).
 
 ## v83 (prompt 11, Release E): Lesson 8
 

@@ -15,6 +15,8 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 9. `09-harden-what-is-live.md` (12 December; run the same day, cut short by its time box: part 0 and part 1 (v78, live) on `main`, parts 2–4 on branches, 5–6 not reached. See [../handoff.md](../handoff.md).)
 10. `11-book3-lessons-5-8.md` (25 December): Book 3 Lessons 5–8 from his photos of the textbook, in five releases. **Release A is live as v79** (words, 聽寫 sets, titles, strokes, grammar cards, Lesson 5's usage phrases; pushed 25 December on his yes). **Release B is built as v80** (everything else for Lesson 5) **Release C as v81** (Lesson 6: usage phrases and everything else) and **Release D as v82** (the same for Lesson 7), all three live since 26 December on his yes; **Release E as v83** (Lesson 8). Its voice clips are on hold behind prompt 12. Its item replaces item 3 of `03` for Lessons 5–8; Lessons 9–12 are still to come.
 
+11. `12-kate-voice.md` (26 December): Kate's voice. **The words and characters are built as v84**, waiting for his yes; the usage phrases are a second release. It replaces an earlier Prompt 12, withdrawn.
+
 ## Running them one after another, with Thorne away
 
 - **One release per file**, each with the next free version number: build it, release check, harness, the checker's PASS, a local commit, the handoff replaced. Then start the next file without waiting.

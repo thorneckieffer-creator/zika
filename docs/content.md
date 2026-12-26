@@ -80,7 +80,7 @@ What the importer does by hand, for reference:
 2. Append words to `WORDS` with new ids continuing from the current maximum, in `vocorder`. Never interleave: snapshots are positional.
 3. Add `LESSON_TITLES`, the lesson's `DLGMAP` string (from the `_d1` / `_d2` part of each id; later books pair a dialogue with an essay), and `GRAMMAR` entries with original example sentences.
 4. Add any new characters to `assets/strokes.json` (Hanzi Writer data format) and `COMPONENTS`.
-5. Rebuild the voice packs with `tools/build_voice_pack.py` and bump `ASSETS` in `sw.js`.
+5. Make the new words' clips and ship the pack under a new file name ([voice.md](voice.md)).
 6. `node tools/check.mjs` reports any lesson without words, character without strokes, or word without a clip.
 
 ## Stories (短文, v43)

@@ -2,6 +2,13 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v84, Kate is the voice
+
+- **Every device moves to Kate once, whatever voice it had,** because Thorne asked for her as his voice. 曉臻 and 雲哲 stay in Settings, and a choice made after the release is kept.
+- **A deck from an older release keeps this device's voice.** The flag travels in the deck, so a copy without it was never opened by v84 and cannot have meant to choose.
+- **曉臻 stays the fall-back** (`f`): older releases already fall back to her for a voice they do not know. A device that is offline before her pack has arrived still speaks.
+- **The usage phrases wait for a release of their own.** They need about 24,000 credits and 7,300 can be spent before 18 January; Book 3 comes first.
+
 ## 2026-12-26 — v83, Lesson 8
 
 - **Build 5 takes a pattern's longer sentences when the short ones run out.** The limit of 12 tiles left two-clause patterns with one sentence or none. Writing short sentences for them would teach a pattern in a shape it rarely has; the shortest longer ones are harder but real. The mixed rounds keep the limit.

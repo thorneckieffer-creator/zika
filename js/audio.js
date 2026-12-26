@@ -9,7 +9,7 @@ function rankVoice(v){
   if(/國語|臺灣|Taiwan/i.test(nm))s+=50;
   if(/zh[-_]TW/i.test(v.lang))s+=25;
   if(/Google/i.test(v.name))s+=30;
-  const male=voiceId()!=='f';
+  const male=VOICE_PACKS[voiceId()].who!=='female';
   if(/Mei-?Jia|美佳|Yating|雅婷|Hsiao|曉|Ting-?Ting|婷|Xiaoxiao|Female|女/i.test(nm))s+=male?-30:40;
   if(/Liang|Aaron|YunJhe|雲哲|Kangkang|\bMale|男/i.test(nm))s+=male?40:-30;
   if(/zh[-_]CN|cmn/i.test(v.lang))s+=8;
@@ -19,12 +19,18 @@ function rankVoice(v){
 }
 /* Bundled neural audio: one pack per voice (a single file of MP3 clips plus an index of offsets),
    with the system speech voice as the fallback for anything the pack does not hold. */
-const VOICE_PACKS={f:{file:'audio-tw',name:'曉臻',who:'female'},m:{file:'audio-tw-m',name:'雲哲',who:'male'},me:{file:'audio-me',name:'我的聲音',who:'your own voice'}};
+/* `mb`: the size of the pack, for Settings → Offline & audio. `f` is what a device plays when it does not know a voice or cannot
+   load it, so its key never changes. A pack that is changed needs a new file name: a device keeps the copy it stored. */
+const VOICE_PACKS={k:{file:'audio-kate',name:'Kate',who:'female',mb:11},f:{file:'audio-tw',name:'曉臻',who:'female',mb:19},m:{file:'audio-tw-m',name:'雲哲',who:'male',mb:24},me:{file:'audio-me',name:'我的聲音',who:'your own voice',mb:20}};
 function voiceId(){return VOICE_PACKS[S.settings.voicePack]?S.settings.voicePack:'f';}
+/* v84 made Kate the voice, once per deck (_v84, js/boot.js). A deck written by a release before that says nothing about
+   her, so wherever one takes the place of this one (sync and its undo, an imported file, a snapshot) this device's voice
+   stays, and the flag with it, or the next start would choose for him again: the settings to keep, for `p`. */
+function voiceKeep(p){return p&&p.settings&&p.settings._v84?{}:{voicePack:S.settings.voicePack,_v84:1};}
 /* which packs this deployment actually carries — Settings only offers voices that exist */
 const VOICE_OK={f:true};
 const AUDIO_MISS={};
-const AUDIO_SAID={};   /* audioKey → the voice that last said it on this page: a pack's key (f, m, me) or 'system' */
+const AUDIO_SAID={};   /* audioKey → the voice that last said it on this page: a pack's key (k, f, m, me) or 'system' */
 let curAudio=null;
 function audioKey(t){t=String(t).split('（')[0];const h=t.replace(/[^㐀-鿿]/g,'');return h||t.replace(/[^A-Za-z0-9]/g,'');}
 /* Words that share characters but not sound (了 le / liǎo, 得 de / děi) have one clip per reading, keyed 字@pinyin.
@@ -38,7 +44,7 @@ function loadPack(){
     fetch('assets/'+VOICE_PACKS[v].file+'-index.json').then(r=>{if(!r.ok)throw 0;return r.json()}),
     fetch('assets/'+VOICE_PACKS[v].file+'.pack').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
   ]).then(([idx,buf])=>({v,idx,buf}));
-  const pr=get(want).catch(e=>{if(want==='f')throw e;return get('f');})   /* a voice that is not on the server falls back to the default one */
+  const pr=get(want).catch(e=>{if(want==='f')throw e;return get('f').then(got=>{pr.fell=true;return got;});})   /* a voice that cannot be loaded falls back to 曉臻, until voiceRetry */
     .then(got=>{
       if(APACKP!==pr)return APACKP||false;                                /* the voice changed while this one was loading */
       for(const k in AURL)URL.revokeObjectURL(AURL[k]); AURL={}; for(const k in AUDIO_MISS)delete AUDIO_MISS[k];
@@ -47,14 +53,22 @@ function loadPack(){
     .catch(()=>{if(APACKP===pr)APACKP=null;return false;});               /* a failed load is retried on the next play, not remembered */
   pr.want=want; APACKP=pr; return pr;
 }
+/* the chosen voice is asked for again after a fall-back: when the connection returns, and when he asks for it in Settings */
+function voiceRetry(){if(APACKP&&APACKP.fell)APACKP=null;}
+/* the pack's key for a word: the clip of this very reading where there is one, else the plain clip of its characters,
+   unless that is the other reading (audioSay). '' when the pack has neither. Only once a pack is loaded. */
+function audioClip(text,py){
+  const base=audioKey(text), exact=py?base+'@'+pyKey(py):'';
+  return exact&&AIDX[exact]?exact:!audioSay(text,py)&&AIDX[base]?base:'';
+}
 /* `own`: only the clip of this very reading will do (audioSay) */
 function playBundled(text,onFail,py,own){
   const base=audioKey(text), exact=py?base+'@'+pyKey(py):'';
   if(!base||AUDIO_MISS[own?exact:base]){onFail();return;}
   loadPack().then(ok=>{
     if(!ok||!AIDX){onFail();return;}
-    const k=exact&&AIDX[exact]?exact:own?exact:base;
-    if(!AIDX[k]){AUDIO_MISS[k]=1;onFail();return;}
+    const k=audioClip(text,py);
+    if(!k){AUDIO_MISS[own?exact:base]=1;onFail();return;}
     try{
       if(!AURL[k]){
         const[o,l]=AIDX[k];
@@ -66,7 +80,7 @@ function playBundled(text,onFail,py,own){
       curAudio=a;
       a.onerror=()=>{AUDIO_MISS[k]=1;onFail();};
       AUDIO_SAID[base]=APACK_ID;
-      a.play().catch(()=>{onFail();});
+      a.play().catch(()=>{if(curAudio===a)onFail();});   /* a clip cut short by the next tap has not failed */
     }catch(e){onFail();}
   });
 }
@@ -90,7 +104,7 @@ function audioVoice(text){
 }
 function setVoice(v){
   if(!VOICE_PACKS[v])return;
-  S.settings.voicePack=v; save(); if(view==='set')renderSet();
+  S.settings.voicePack=v; voiceRetry(); save(); if(view==='set')renderSet();
   loadPack().then(ok=>{ if(ok&&APACK_ID===v)playAudio('謝謝'); else toast(VOICE_PACKS[v].name+' could not be loaded — check the connection and try again'); });
 }
 function pickVoice(){

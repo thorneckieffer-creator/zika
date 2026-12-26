@@ -10,12 +10,15 @@ async function tcDecode(buf){
   const audio=await new Promise((res,rej)=>{const pr=ctx.decodeAudioData(buf,res,rej); if(pr&&pr.then)pr.then(res,rej);});
   return {x:audio.getChannelData(0),sr:audio.sampleRate};
 }
-async function tcClip(key){ if(!(await loadPack())||!AIDX[key])return null; const [o,l]=AIDX[key]; return tcDecode(APACK.slice(o,o+l)); }
+async function tcClip(w){   /* w: {t, p}, a word and the reading it is graded on */
+  const key=(await loadPack())?audioClip(w.t,w.p):''; if(!key)return null;
+  const [o,l]=AIDX[key]; return tcDecode(APACK.slice(o,o+l));
+}
 async function tcNativeStats(){
   const id=APACK_ID||'f'; if(TC_NATIVE[id])return TC_NATIVE[id];
   try{const c=JSON.parse(store.getItem('zika_tc_native'+TC_V+'_'+id)||'null'); if(c&&c.sd){TC_NATIVE[id]=c;return c;}}catch(e){}
   const all=[], keys=WORDS.filter(w=>{const n=[...audioKey(w.t)].length;return n>=1&&n<=3;}).map(w=>audioKey(w.t)).filter((k,i,a)=>AIDX[k]&&a.indexOf(k)===i);
-  for(let i=0;i<keys.length&&i<100;i++){const c=await tcClip(keys[Math.floor(i*keys.length/100)]); if(!c)continue; for(const v of tcTrack(c.x,c.sr).voiced)all.push(v);}
+  for(let i=0;i<keys.length&&i<100;i++){const c=await tcClip({t:keys[Math.floor(i*keys.length/100)]}); if(!c)continue; for(const v of tcTrack(c.x,c.sr).voiced)all.push(v);}
   if(all.length<200)return {base:14.5,sd:3.4};
   const mean=all.reduce((a,b)=>a+b,0)/all.length;
   const s={base:mean,sd:Math.sqrt(all.reduce((a,b)=>a+(b-mean)*(b-mean),0)/all.length)};
@@ -165,7 +168,7 @@ async function tcGrade(input){
     const rough=tcAnalyse(null,0,n,null,tr);
     if(!rough||rough.syl.length!==n||rough.syl.some(s=>!s)){ TC.err=rough?'I could not find '+n+' clear syllable'+(n>1?'s':'')+' in that take — say it a little slower and closer to the microphone.':'I could not hear a voice in that take. Check the microphone and try again.'; TC.state='ask'; TC.busy=false; tcRender(); return; }
     const me=tcUserStats(rough.med), got=tcAnalyse(null,0,n,me,rough.tr);
-    let ref=null; const clip=await tcClip(audioKey(w.t)); if(clip){const ns=await tcNativeStats(); ref=tcAnalyse(clip.x,clip.sr,n,ns);}
+    let ref=null; const clip=await tcClip(w); if(clip){const ns=await tcNativeStats(); ref=tcAnalyse(clip.x,clip.sr,n,ns);}
     const T=tcState(); let right=0, graded=0;
     const syl=got.syl.map((s,i)=>{const e=want[i]; if(!e)return {e:0,ok:null,s};
       const v=tcJudge(s,e), ok=v==='ok', close=v==='close'; graded++; if(ok)right++;
