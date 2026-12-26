@@ -4,9 +4,9 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**Ready to push, waiting for his yes:** v85 and v86 (below), in that order.
+**Pushed together on 26 December 2026, on his word** ("go, run the final checks and push it all"): v85, v86, v87, v88, v89 and v90 (below), one commit each, every one with the checker's PASS on its exact files. Nothing waits to be pushed.
 
-**What is live:** v84, Kate's voice, pushed on 26 December on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v90. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 
@@ -32,11 +32,22 @@ Every item the checkers had left open was tried again on v84; what still happene
 - **Drills:** Reading sprint and the tone coach have "exit"; a letter key no longer leaves a round, a story, a rehearsal or a grammar drill; no key reaches a card behind an open sheet; Recognition marks all three kinds of question; the confetti falls once; KTV is not asked.
 - **Night:** the two greys, the tags, the reading sprint's words, the browser's own parts.
 - **The checker failed its first pass** (fingerprint 964c9e2ce54a): the tone coach let keys through to the card behind it and lost its round to a letter; "met / can read / can write" could not be read at night; Escape ended a round under the open More row. All repaired, with the sheet that kept the microphone when it was pulled down. It passed the second (fingerprint f6b080de8653, 26 December).
-- **The full harness against v85** (5,043 steps): 1,963 of the scripted steps are identical, nothing threw, and each step that differs is one of the repairs below.
 - **Counts:** "N left" comes back with an undo; a My word's id is never given twice; Grammar follows the day.
 - **Words kept whole** in stories and in Build the sentence (星期, 女朋友); no lone comma.
 - **Tests kept:** `tools/snap/taps/knownbugs.mjs` (15, all fail on v84); the release check refuses a name defined twice in one file.
 - **Not tested by anyone:** real iPhone, iPad and Safari.
+
+## v87 (Round 3): what broke when it was tried
+
+- **Repaired:** work done apart on two devices is counted once each, not the larger only; a device that missed another's work can no longer overwrite it; undo after a merge no longer takes the other device's work away; an answer whose save was refused is stored on the way out. [architecture.md](architecture.md#sync) has how, [decisions.md](decisions.md) why.
+- **Tests kept, and their results:**
+  - `node tools/devices.mjs`: 35 days of three devices, on the made-up deck, on a copy of his deck, and with the iPhone still on v84: all pass. 12 of the first 13 fail on v84.
+  - `node tools/days.mjs`: 26 December to 9 January, all of it, ten a day, three days skipped, and a mix, closed up to 153 times and refused storage up to 43 times: 3,527 answers on the made-up deck, none lost or doubled. Also on a copy of his deck.
+  - `node tools/webkit.mjs`: 28 checks in Safari's engine, with every tab, 14 drills and a sitting closed eight times, at iPhone and iPad size.
+  - `node tools/swtest.mjs`: 23 checks, with the app closed while a release downloads and the connection lost.
+- **The checker failed its first pass** (fingerprint ff0c79d9218b): the iPad could drop the Mac's new words for a copy of the phone's and then vouch for them. Repaired, with two older losses beside it: a deck put back on one device wiped what another had not sent; Undo of a sync took the work done since with it. Eight of the 35 days are these. It failed the second (fingerprint f3c9bde99f26): devices coming back at once kept answering each other; a slow clock, or a word answered only in Listening, still lost work to a deck put back. Repaired, with an Undo made offline that came undone at the next opening; six more days. It failed the third (db98801db78e): a word written just before the app was closed was lost when another device's clock ran ahead, and "Keep this device's version" merged the two decks. Repaired, with an Undo that another device's fast clock reversed and one that took back only half a merge; every one is a day in the test. Told of the three, Thorne said "go, run the final checks and push it all" (26 December). The fourth pass (73ccefe45513) and v89's third failed on one thing: "Keep" under another device's fast clock. Repaired in all four. The fifth pass was a PASS (9a1648fc2a82).
+- **Left:** a card undone on one device can come back with its undone grade from another that had already received it; a word deleted from My words comes back from a copy that still has it.
+- **Every device should be on v87 before he studies on two at once:** a device on an older release counts its work without a share.
 
 ## v84 (prompt 12): Kate's voice
 

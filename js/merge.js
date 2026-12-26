@@ -3,17 +3,21 @@
    files. The rules, one per kind of thing, are the ones the merge tool has used since November:
      cards          the later review wins, card by card (`last`); a card one side lacks is added; a card that is only
                     queued never replaces one that has been studied. The same for the cards of My words.
-     days           reviews, new words, the intake counters (not cintro, gone since v70), the term's day records: a day one side lacks is added; a
-                    day both have keeps the larger count
-     marks, tallies writing-test marks, drill tallies: one this side lacks is added; its own are kept
+     the day's log  each device's own share of a day (`by`, js/core.js) is taken from the copy that heard from it last,
+                    this device's from this copy, and the shares are added up: work done apart is counted once each (v87)
+     other days     new words, the intake counters (not cintro, gone since v70), the term's day records: a day one side
+                    lacks is added; a day both have keeps the larger count
+     marks          writing-test marks: one this side lacks is added; its own are kept
+     tallies        drills, grammar, phrases, stories, sentences, listening, the tone coach: the copy with more of it, key by key
      hard list      the union, this side's order first
      the time-lapse days this side lacks are put in, in date order; the daily counts the same, by date
+     what was seen  for each device, the latest of its copies either side holds (`seen`, js/sync.js)
      My words       a word or topic this side lacks is added (ids name the device since v67, so two devices' new words
                     never collide); a word both have keeps this side's
-     everything else (settings, the term schedule, the exam, the tone coach, the up-next list) stays this side's.
+     everything else (settings, the term schedule, the exam, the up-next list) stays this side's.
    What it cannot know: a thing deleted on the other side (a word taken out of My words, a lesson's grammar cards
    removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
-const MG_DAYS=['log','intro','gintro'];   /* (cintro was removed from the deck in v70: never brought back) */
+const MG_DAYS=['intro','gintro'];   /* (cintro was removed from the deck in v70: never brought back) */
 const MG_TALLIES=['cf','gram','listen','us','read'];
 function mgClone(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));}
 function mgStudied(c){return !!c&&c.st!==undefined;}
@@ -26,11 +30,37 @@ function mgCards(into,from,R,tag){
     else if(mgStudied(oc)&&(!mgStudied(lc)||(oc.last||0)>(lc.last||0))){into[id]=mgClone(oc);R.cardsNewer.push(tag+id);}
   }
 }
-/* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed */
-function mgDecks(liveIn,other){
+/* how much a tally holds: a count, {n, ok}, or [right, missed, …] */
+function mgSize(x){return !x?0:typeof x==='number'?x:Array.isArray(x)?(+x[0]||0)+(+x[1]||0):+x.n||0;}
+/* one day counted on two copies: `a` and `b` are the totals (arrays of the same length), `ab` and `bb` the shares by device.
+   A device's share is taken from the copy that heard from it last (`seen`), and the device doing the merge from its own:
+   an undo stays undone. What no share explains was counted before v87, or by a device still on it: the larger of the two,
+   whole. Answers [totals, shares]. */
+function mgShares(a,ab,b,bb,dev,aseen,bseen){
+  ab=ab||{}; bb=bb||{}; aseen=aseen||{}; bseen=bseen||{};
+  const by={}, sum=l=>l.reduce((t,x)=>t+(+x||0),0), rest=(l,m)=>l.map((n,i)=>Math.max(0,(+n||0)-sum(Object.values(m).map(x=>x[i]))));
+  for(const d of new Set([...Object.keys(ab),...Object.keys(bb)])){
+    const x=ab[d], y=bb[d], later=(aseen[d]||0)-(bseen[d]||0);
+    by[d]=mgClone(!y?x:!x?y:d===dev||later>0||(!later&&sum(x)>=sum(y))?x:y);
+  }
+  const ra=rest(a,ab), rb=rest(b,bb), base=sum(rb)>sum(ra)?rb:ra;
+  return [base.map((n,i)=>n+sum(Object.values(by).map(x=>x[i]))),by];
+}
+/* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
+   the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
+function mgDecks(liveIn,other,dev){
   const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[]};
   delete live._app; delete live._savedAt;
   live.cards=live.cards||{}; mgCards(live.cards,old.cards,R,'');
+  if(old.log){
+    live.log=live.log||{};
+    for(const day in old.log){const e=old.log[day]||{}, had=live.log[day];
+      if(had===undefined){live.log[day]=mgClone(e);(R.days[day]=R.days[day]||[]).push('log added');continue;}
+      const [n,by]=mgShares([had.rev,had.new],had.by,[e.rev,e.new],e.by,dev,liveIn.seen,old.seen), was=mgDayTotal(had);
+      had.rev=n[0]; had.new=n[1]; if(Object.keys(by).length)had.by=by;
+      if(mgDayTotal(had)!==was)(R.days[day]=R.days[day]||[]).push('log '+was+' → '+mgDayTotal(had));}
+  }
+  if(old.seen){live.seen=live.seen||{};for(const d in old.seen)live.seen[d]=Math.max(live.seen[d]||0,old.seen[d]||0);}
   for(const f of MG_DAYS){
     const o=old[f]; if(!o)continue; live[f]=live[f]||{};
     for(const day in o){const e=o[day], had=live[f][day];
@@ -47,8 +77,13 @@ function mgDecks(liveIn,other){
   }
   for(const f of MG_TALLIES){
     if(!old[f])continue; live[f]=live[f]||{};
-    for(const k in old[f])if(live[f][k]===undefined){live[f][k]=mgClone(old[f][k]);R.tallies[f]=(R.tallies[f]||0)+1;}
+    for(const k in old[f])if(live[f][k]===undefined||mgSize(old[f][k])>mgSize(live[f][k])){live[f][k]=mgClone(old[f][k]);R.tallies[f]=(R.tallies[f]||0)+1;}
   }
+  if(old.sn&&old.sn.log){live.sn=live.sn||{};live.sn.log=live.sn.log||{};for(const d in old.sn.log)if(mgSize(old.sn.log[d])>mgSize(live.sn.log[d]))live.sn.log[d]=mgClone(old.sn.log[d]);}
+  if(old.ls){live.ls=live.ls||{};const L=live.ls;L.done=L.done||{};for(const id in (old.ls.done||{}))if(L.done[id]===undefined)L.done[id]=mgClone(old.ls.done[id]);
+    const runs=(L.toc||[]).slice(), key=x=>JSON.stringify(x), have=new Set(runs.map(key));for(const x of (old.ls.toc||[]))if(!have.has(key(x)))runs.push(mgClone(x));
+    L.toc=runs.sort((a,b)=>String(a.d)<String(b.d)?-1:String(a.d)>String(b.d)?1:0).slice(-30);}
+  for(const f of ['tone','vp'])if(old[f]&&(!live[f]||((old[f].v||0)===(live[f].v||0)&&mgSize(old[f])>mgSize(live[f]))||(old[f].v||0)>(live[f].v||0)))live[f]=mgClone(old[f]);
   if(Array.isArray(old.hard)){live.hard=live.hard||[];for(const id of old.hard)if(!live.hard.includes(id)){live.hard.push(id);R.hard.push(id);}}
   if(old.hist&&Array.isArray(old.hist.d)&&Array.isArray(old.hist.s)){
     live.hist=live.hist&&Array.isArray(live.hist.d)?live.hist:{d:[],s:[]};
@@ -60,8 +95,13 @@ function mgDecks(liveIn,other){
   }
   if(old.my){
     live.my=live.my||{};
-    for(const part of ['w','t']){const o=old.my[part]; if(!o)continue; live.my[part]=live.my[part]||{};
-      for(const id in o)if(live.my[part][id]===undefined){live.my[part][id]=mgClone(o[id]);if(part==='w')R.myWords.push(id);}}
+    if(old.my.w){live.my.w=live.my.w||{};for(const id in old.my.w)if(live.my.w[id]===undefined){live.my.w[id]=mgClone(old.my.w[id]);R.myWords.push(id);}}
+    if(Array.isArray(old.my.tp)){if(!Array.isArray(live.my.tp))live.my.tp=[];for(const t of old.my.tp)if(!live.my.tp.some(x=>x.id===t.id))live.my.tp.push(mgClone(t));}
+    for(const f of ['n','tn'])if((old.my[f]||0)>(live.my[f]||0))live.my[f]=old.my[f];
+    if(old.my.intro){live.my.intro=live.my.intro||{};for(const d in old.my.intro)if((old.my.intro[d]||0)>(live.my.intro[d]||0))live.my.intro[d]=old.my.intro[d];}
+    if(old.my.log){live.my.log=live.my.log||{};for(const d in old.my.log){
+      const [n,by]=mgShares([live.my.log[d]],(live.my.by||{})[d],[old.my.log[d]],(old.my.by||{})[d],dev,liveIn.seen,old.seen);
+      live.my.log[d]=n[0]; if(Object.keys(by).length){live.my.by=live.my.by||{};live.my.by[d]=by;}}}
     if(old.my.c){live.my.c=live.my.c||{};mgCards(live.my.c,old.my.c,R,'my:');}
   }
   return {deck:live,report:R};
@@ -71,6 +111,38 @@ function mgSays(R){
   const n=R.cardsAdded.length+R.cardsNewer.length, d=Object.keys(R.days).length+R.termDays.length;
   const bits=[]; if(n)bits.push(n+' card'+(n===1?'':'s')); if(R.myWords.length)bits.push(R.myWords.length+' of My words'); if(d&&!n)bits.push('its day records');
   return bits.join(' · ');
+}
+/* was `other` made without work that is in `mine`? Each copy names, for every device, the latest of its copies that went
+   into it (`seen`). One that names an older copy of any device than this one holds, or none, was made without that work,
+   however late it was saved: a phone that was out of reach. It must be so for every device, not this one alone: the work
+   of a third device would be dropped here and then vouched for. A deck from before v87 names nothing: a copy without
+   `seen` was never near one that has it. */
+function mgLacks(mine,other){const a=mine.seen||{}, b=other.seen||{};return Object.keys(a).some(d=>(a[d]||0)>(b[d]||0));}
+/* the part of `mine` that `late(time, name)` says was done here since some moment, as a copy to merge into a deck put back
+   on purpose (Import, a snapshot, Erase, Undo of a sync): the cards reviewed since, the words of My words added since or
+   with such a card, and this device's own share of the days' counts from `day` on. The rest is the replacer's to say. */
+function mgSince(mine,late,day,dev){
+  const cards=c=>{const o={};for(const id in (c||{}))if(mgStudied(c[id])&&late(c[id].last||0,id))o[id]=c[id];return o;}, my=mine.my||{};
+  const out={seen:mine.seen||{},cards:cards(mine.cards),log:{},my:{w:{},c:cards(my.c),log:{},by:{},n:my.n,tn:my.tn}};
+  const held=new Set(Object.keys(out.my.c).map(id=>id.slice(0,id.lastIndexOf(':'))));
+  for(const d in (mine.log||{})){const s=(mine.log[d].by||{})[dev];if(d>=day&&s)out.log[d]={rev:s[0]||0,new:s[1]||0,by:{[dev]:s}};}
+  for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
+  for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
+  return out;
+}
+/* the same work in both: every card, word and day count (settings are not work) */
+function mgSame(a,b){
+  const same=(x,y,f)=>{x=x||{};y=y||{};const k=Object.keys(x);return k.length===Object.keys(y).length&&k.every(i=>i in y&&f(x[i],y[i]));};
+  const card=(x,y)=>x.last===y.last&&x.st===y.st&&x.reps===y.reps&&x.due===y.due, m=a.my||{}, n=b.my||{};
+  return same(a.cards,b.cards,card)&&same(m.c,n.c,card)&&same(m.w,n.w,()=>true)&&same(m.log,n.log,(x,y)=>x===y)&&same(a.log,b.log,(x,y)=>mgDayTotal(x)===mgDayTotal(y));
+}
+/* what in a deck is dated later than `now`, this device's clock: {name: time}. Another device's clock may run ahead of
+   this one, and its work must not be taken for work done here afterwards. */
+function mgAhead(deck,now){
+  const o={}, my=deck.my||{};
+  for(const c of [deck.cards,my.c])for(const id in (c||{}))if((c[id].last||0)>now)o[id]=c[id].last;
+  for(const id in (my.w||{}))if((my.w[id].at||0)>now)o['w:'+id]=my.w[id].at;
+  return o;
 }
 /* is `other` older than `mine`: does `mine` hold a later review of a card both have? (A card only `mine` has proves
    nothing: the other side may have taken it out on purpose.) That is a roll-back: a device pushed an old copy. */

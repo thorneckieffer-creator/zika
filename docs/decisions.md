@@ -2,6 +2,21 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v87, three devices, two weeks, and closing at the wrong moment
+
+Round 3 of his request of 26 December: try to break it, on copies only. What broke, and what was decided:
+
+- **A day's count is kept by device and added up.** Two devices that studied apart kept the larger count, so the other's work was not counted: 12 of the first 13 days `tools/devices.mjs` plays failed on v84. A sum without shares would count the same work twice each time two copies met.
+- **A copy says whose work is in it** (`S.seen`). Without that, a phone that had missed the iPad's evening could send last and be taken whole: five newly started words were gone for good. "Does it hold a later review of a card we share" cannot see a card the other side never had. The question is asked for every device, not for the one asking: the checker found a day on which the iPad dropped the Mac's new words for the phone's copy and then told the Mac it had them.
+- **Only work done on a device gives its copy a new name.** Every merge used to be a new copy, so devices that came back together answered each other until the timing happened to stop it (32 copies in 29 seconds in one trial). Now they fall silent by rule.
+- **Two devices' clocks are not compared where it can be helped.** The one place left: a deck put back without some copy another device holds, where work dated after it is kept. A device's next copy is always dated after its last and after the room's; whether work came after a deck was put back is asked of what the other device had seen, then of the device's own clock. Each time one clock was held against another, the checker found a word lost or an Undo reversed.
+- **A deck put back on purpose does not cost another device the work it has not sent.** Import, a snapshot, Erase and Undo were taken whole everywhere, so words another device had not sent yet, or wrote while the first was offline, were gone. The mark now carries the time; later work is put in. After an Erase that can bring a few cards back; losing work is the worse mistake. The limits are in the roadmap's "Known and left".
+- **What cannot be told apart is not guessed.** Counts from before v87, or from a device still on an older release, carry no share; of those the larger pair is kept, whole. Mixing the two sides' numbers made a day nobody had.
+- **An answer is stored again on the way out** when the last save was refused. The storage can be full for a moment and free again when the app is closed; there was no second try.
+- **A merge empties the undo list.** Undo put back a whole count from before the other device's work came in, and took that work with it.
+- **An undone card can still come back** when its first grade had already reached another device. The deck keeps no record of an undo; one would be a new kind of data for a case that costs one early review.
+- **The tests stay** (`tools/devices.mjs`, `tools/days.mjs`, the new steps of `swtest`, `webkit` and the merge self-test). They run on made-up decks, or on a copy given by `--deck`; the room is a stand-in in memory.
+
 ## 2026-12-26 — v86, the known bugs
 
 - **A button whose work nothing uses is removed, not repaired.** "Learn this next" filled a list that has fed nothing since the maintenance allowance went to 0; making it work would have put older words into his term.

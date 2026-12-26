@@ -62,10 +62,16 @@ function rerenderAfterSync(){
   QV++;   /* the deck was replaced: the kept queue is out of date */
   try{if(!S.settings.welcome&&document.getElementById('shWelcomeCard'))shClose();}catch(e){}   /* a deck has arrived: this is no longer a first run */
   try{
-    undoStack.length=0;
+    /* an answer given before the other copy came in can no longer be taken back: undo puts the whole day's tally back as it
+       was, and with it would go what the other device did */
+    undoStack.length=0; TS.undo.length=0; TS.force=null; MT.stack=[];
     badge();
     try{tmFollow();}catch(e){}
-    if(view==='rev'&&TS.on){TS.undo.length=0;TS.force=null;tmSitNext();}
+    if(view==='rev'&&TS.on){
+      const n=TS.cur&&TS.revealed&&tmNext(tmSitPlan());      /* the card he has turned over stays as it is when it is still the next one */
+      if(n&&n.id===TS.cur&&n.kind===TS.kind)TS.force={id:n.id,kind:n.kind,shown:true};
+      tmSitNext();
+    }
     else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
     else if(view==='set')renderSet(); else go(view);
   }catch(e){}

@@ -10,7 +10,9 @@
    - a card is graded and stored;
    - each way a file can fail to arrive whole: the message, the app not started, nothing stored, nothing reachable;
    - a script that is not the app's failing early: the app starts;
-   - the service worker installs and serves the next open.
+   - the service worker installs and serves the next open;
+   - every tab and every drill opens at both sizes with no error and nothing wider than the screen (v87);
+   - a sitting closed without warning again and again, right after an answer: every answer is there (v87).
    Written for v64 (16 November 2026); the release number is read from js/core.js. */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -66,7 +68,7 @@ for (const size of Object.keys(SIZES)) {
   }
   /* a card, by the real screen */
   await page.goto(`${origin}/index.html?t=g`, { waitUntil: 'load' });
-  const graded = await page.evaluate(async () => { go('rev'); if (!cur) return 'no card due'; const id = cur.id || JSON.stringify(cur).slice(0, 40); const before = localStorage.getItem('shida_b1_fsrs_v2'); reveal(); grade(3); await new Promise(r => setTimeout(r, 1500)); return localStorage.getItem('shida_b1_fsrs_v2') !== before ? 'stored' : 'NOT stored'; });
+  const graded = await page.evaluate(async () => { go('rev'); if (!TS.on) tmSitStart(); if (!TS.cur) return 'no card due'; const id = TS.cur, n = tmNow().done; tmSitReveal(); tmSitKey(3); await new Promise(r => setTimeout(r, 50)); const c = (JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')).cards || {})[id + ':prod']; return c && c.t && tmNow().done === n + 1 ? 'stored' : 'NOT stored'; });
   ok(`${size}: a card is revealed, graded and stored`, graded === 'stored', graded);
   await ctx.close();
 }
@@ -117,6 +119,26 @@ try {
   }
   await ctx.close();
 } catch (e) { console.log('  · could not run: ' + String(e.message).split('\n')[0]); }
+
+console.log('5. every screen, and a sitting closed without warning');
+await Promise.all(Object.keys(SIZES).map(async size => {
+  const { ctx, page, errors } = await fresh(size), wide = [];
+  await page.goto(`${origin}/index.html?t=s`, { waitUntil: 'load' });
+  const names = await page.evaluate(() => ({ tabs: ['home', 'rev', 'lib', 'gram', 'brain', 'catch', 'my', 'set'].filter(v => document.getElementById('v' + v[0].toUpperCase() + v.slice(1))), drills: DMODES.map(d => d[0]) }));
+  const see = async name => { await page.waitForTimeout(60); const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 1) wide.push(name + ' by ' + over); };
+  for (const v of names.tabs) { await page.evaluate(v => go(v), v); await see(v); }
+  for (const d of names.drills) { await page.evaluate(d => { drillMode = d; dq = null; go('drill'); }, d); await see('drill ' + d); }
+  ok(`${size}: ${names.tabs.length} tabs and ${names.drills.length} drills open`, names.tabs.length > 5 && names.drills.length > 8 && !errors.length && !wide.length, [...new Set(errors), ...wide].slice(0, 4).join(' / '));
+  let p = page, given = 0, lost = 0; const had = await p.evaluate(() => { const l = S.log[dkey(new Date())] || {}; return (l.rev || 0) + (l.new || 0); }); let counted = 0;
+  for (let k = 0; k < 8; k++) {
+    const r = await p.evaluate(async () => { go('rev'); if (!TS.on) tmSitStart(); let last = null, n = 0; for (let i = 0; i < 3 && TS.cur; i++) { const id = TS.cur, kind = TS.kind; tmSitReveal(); await new Promise(r => setTimeout(r, 0)); tmSitKey(3); n++; last = [id, JSON.stringify(tmWordSt(id))]; await new Promise(r => setTimeout(r, 0)); } return { last, n }; });
+    if (!r.last) break; given += r.n; counted += r.n; await p.close(); p = await ctx.newPage(); await p.goto(`${origin}/index.html?t=c${k}`, { waitUntil: 'load' });
+    if (await p.evaluate(id => JSON.stringify(tmWordSt(id)), r.last[0]) !== r.last[1]) lost++;
+  }
+  const now = await p.evaluate(() => { const l = S.log[dkey(new Date())] || {}; return (l.rev || 0) + (l.new || 0); });
+  ok(`${size}: ${given} answers, closed eight times right after one: all there, counted once`, given >= 9 && !lost && now - had === counted, `${lost} lost, ${now - had} counted`);
+  await ctx.close();
+}));
 
 await browser.close(); await srv.close();
 const failed = results.filter(r => !r).length;

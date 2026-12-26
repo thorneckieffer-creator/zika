@@ -449,7 +449,7 @@ function tmDigest(T,M,cards,today){
    one, is brought up to date, so that a day shown as finished is not left finished with words newly owed. */
 function tmDayRefresh(){const T=tmGet();if(T.days&&T.days[tmToday()])tmRecord();}
 /* every graded card still counts in S.log, which the heatmap and the nightly Notion job read */
-function tmCount(isNew){const k=dkey(new Date());S.log[k]=S.log[k]||{rev:0,new:0};S.log[k][isNew?'new':'rev']++;}
+function tmCount(isNew){logCount(isNew);}   /* js/core.js */
 
 /* the three things a sitting does to a word; each ends in one save */
 function tmDoGrade(wid,g){

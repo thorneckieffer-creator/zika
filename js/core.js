@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=86;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=87;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -104,6 +104,7 @@ let savePending=false;
 function save(){
   QV++;                                       /* whatever was worked out from the deck (the queue, the day's set) is out of date now, not a tick later */
   if(!DECK_READY)return;                      /* start-up has not loaded the deck yet: nothing to save, nothing to send */
+  SYNC.mine=true;                             /* work of this device's own: its next copy takes a new name (S.seen, js/sync.js) */
   SYNC.gen=(SYNC.gen||0)+1;                  /* a push that began before this change must not clear the dirty mark */
   if(savePending)return; savePending=true;
   queueMicrotask(()=>{savePending=false;try{saveNow();}catch(e){}});
@@ -160,28 +161,33 @@ function wordStartedBefore(wid){return MODES.some(m=>{const c=S.cards[cardId(wid
 /* One answer on one card: `g` is 1 Again, 2 Hard, 3 Good, 4 Easy. Updates the card (FSRS-5), the day's counts,
    and which daily allowance a newly started word was taken from. The term's words are not graded here: their write
    card is on the ladder (tmGrade, js/term.js). */
+/* One answer on the day's tally. `by` keeps each device's own share, [reviews, new], so that two devices that studied the
+   same day apart can be added up when they meet (js/merge.js): the larger of two totals would drop the other's work. */
+function logCount(isNew){
+  const k=dkey(new Date()), e=S.log[k]=S.log[k]||{rev:0,new:0}; e.by=e.by||{};
+  const own=e.by[DEVICE.id]=e.by[DEVICE.id]||[0,0]; e[isNew?'new':'rev']=(e[isNew?'new':'rev']||0)+1; own[isNew?1:0]++;
+}
 function rate(cid,g){
   const now=Date.now(), today=dkey(new Date()), gram=isGram(cid);
   const fresh=!S.cards[cid]||S.cards[cid].st===undefined, introBefore=S.intro[today]||0;
 
   let c=S.cards[cid];
-  S.log[today]=S.log[today]||{rev:0,new:0};
   const schedule=(days)=>{c.due=now+fuzz(days)*DAY;c.days=(c.days||0)+1;};
   if(fresh){
     const wid=cid.split(':')[0];
     if(!wordStartedBefore(wid)){S.intro[today]=(S.intro[today]||0)+1;if(S.pick)S.pick=S.pick.filter(x=>x!==wid);}
     c={st:'learn',S:initS(g),D:initD(g),due:0,last:now,reps:1,lapses:0,days:0};
     S.cards[cid]=c;
-    S.log[today].new++;
+    logCount(true);
     if(g===1)c.due=now+1*MIN; else if(g===2)c.due=now+5*MIN; else if(g===3)c.due=now+10*MIN;
     else {c.st='rev'; schedule(nextIntervalDays(c.S));}
   } else if(c.st==='learn'||c.st==='relearn'){
-    S.log[today].rev++;
+    logCount(false);
     c.reps++;c.last=now;c.S=stabShort(c.S,g);c.D=updD(c.D,g);
     if(g===1)c.due=now+1*MIN; else if(g===2)c.due=now+5*MIN;
     else {c.st='rev'; schedule(Math.max(1,nextIntervalDays(c.S)));}
   } else {
-    S.log[today].rev++;
+    logCount(false);
     const t=Math.max(0.01,(now-c.last)/DAY), r=retrievability(t,c.S);
     const d0=c.D;            /* FSRS-5: the new stability uses the difficulty the card had going in */
     c.D=updD(d0,g); c.reps++; c.last=now;

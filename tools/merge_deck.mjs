@@ -22,8 +22,8 @@ vm.runInContext(readFileSync(join(root, 'js', 'merge.js'), 'utf8').replace(/^(co
 const clone = x => JSON.parse(JSON.stringify(x));
 const studied = c => app.mgStudied(c);
 const dayTotal = e => app.mgDayTotal(e);
-const DAY_FIELDS = app.MG_DAYS;
-export const mergeDecks = (live, old) => clone(app.mgDecks(live, old));
+const DAY_FIELDS = ['log', ...app.MG_DAYS];
+export const mergeDecks = (live, old, dev) => clone(app.mgDecks(live, old, dev));
 
 const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 /* the streak as js/home.js counts it, as of the deck's own last day of study */
@@ -51,7 +51,7 @@ export function lost(live, old, merged) {
     for (const id of Object.keys((src.mtest && src.mtest.res) || {})) if (!merged.mtest || merged.mtest.res[id] === undefined) out.push(`${name}: writing-test mark ${id} is gone`);
     for (const id of src.hard || []) if (!(merged.hard || []).includes(id)) out.push(`${name}: hard-list entry ${id} is gone`);
   }
-  for (const k of ['settings', 'exam', 'tone', 'vp', 'pick', 'sib', 'conf']) if (JSON.stringify(merged[k]) !== JSON.stringify(live[k])) out.push(`${k} is not the live deck's`);
+  for (const k of ['settings', 'exam', 'pick', 'sib', 'conf']) if (JSON.stringify(merged[k]) !== JSON.stringify(live[k])) out.push(`${k} is not the live deck's`);
   for (const part of ['w', 't']) for (const [id, x] of Object.entries((live.my && live.my[part]) || {})) if (JSON.stringify(((merged.my || {})[part] || {})[id]) !== JSON.stringify(x)) out.push(`My words: ${id} is not the live deck's`);
   return out;
 }
@@ -70,7 +70,7 @@ function show(live, old, merged, R) {
   list('Later review in the old file', R.cardsNewer); list('Cards added', R.cardsAdded); list('Marks added', R.marks); list('Hard list added', R.hard);
   if (R.myWords.length) console.log(`  My words added (the live deck lacked them): ${R.myWords.slice(0, 40).join(' ')}${R.myWords.length > 40 ? ' …' : ''}. A word deleted on purpose comes back this way; take it out again in My words.`);
   const bad = lost(live, old, merged);
-  console.log(bad.length ? `\n  ✗ ${bad.length} thing(s) went backwards:\n    ` + bad.slice(0, 30).join('\n    ') : '\n  ✓ Nothing in either file is behind where it was; settings, the exam, the tone coach and the live deck\'s own My words are as they were.');
+  console.log(bad.length ? `\n  ✗ ${bad.length} thing(s) went backwards:\n    ` + bad.slice(0, 30).join('\n    ') : '\n  ✓ Nothing in either file is behind where it was; settings, the exam and the live deck\'s own My words are as they were.');
   return bad.length;
 }
 
@@ -106,6 +106,21 @@ function selftest() {
   const ab = mergeDecks(a, b).deck, ba = mergeDecks(b, a).deck;
   ok('two devices\' unsent days both survive, whichever merges', [ab, ba].every(d => d.cards[x].reps === 50 && d.cards[y].reps === 60 && dayTotal(d.log['2027-01-05']) === 32 && dayTotal(d.log['2027-01-06']) === 21 && d.my.w['uzz-1']));
   ok('a copy that is behind is a roll-back; one that is ahead is not', app.mgRolledBack(a, live) && !app.mgRolledBack(live, a) && app.mgRolledBack(a, b) && app.mgRolledBack(b, a));
+  /* one day on two devices apart (v87): the shares are added, what no share explains is kept once */
+  const D = '2027-01-07', day = (rev, nw, by) => ({ rev, new: nw, by }), p = clone(live), q = clone(live);
+  p.log[D] = day(12, 1, { A: [2, 1] }); q.log[D] = day(15, 0, { B: [5, 0] }); p.seen = { A: 10, B: 5 }; q.seen = { A: 5, B: 10 };
+  const pq = mergeDecks(p, q, 'A').deck, qp = mergeDecks(q, p, 'B').deck, L = d => [d.log[D].rev, d.log[D].new].join();
+  ok('one day on two devices is added up, the shared part once', L(pq) === '17,1' && L(qp) === '17,1');
+  ok('merged again, from either side, it is counted no more', L(mergeDecks(pq, q, 'A').deck) === '17,1' && L(mergeDecks(qp, pq, 'B').deck) === '17,1' && L(mergeDecks(pq, qp, 'A').deck) === '17,1');
+  const u = clone(pq); u.log[D] = day(16, 1, { A: [1, 1], B: [5, 0] }); u.seen = { A: 20, B: 10 };
+  ok('an answer taken back is not counted again by the other device', L(mergeDecks(qp, u, 'B').deck) === '16,1' && L(mergeDecks(u, qp, 'A').deck) === '16,1');
+  const lacks = (a, b) => app.mgLacks({ seen: a }, b);
+  ok('a copy made without this device\'s last one is known by it', lacks({ A: 9 }, { seen: { A: 5, B: 99 } }) && lacks({ A: 9 }, {}) && !lacks({ A: 9 }, { seen: { A: 9 } }) && !app.mgLacks({}, { seen: { B: 1 } }));
+  ok('and one made without another device\'s, which this one holds', lacks({ A: 9, B: 7 }, { seen: { A: 9, B: 6 } }) && lacks({ A: 9, B: 7 }, { seen: { A: 9 } }));
+  const T = 1000000000000, sn = app.mgSince({ cards: { a: { st: 2, reps: 1, last: T - 5 }, b: { st: 2, reps: 1, last: T + 5 } }, log: {}, my: {} }, t => t > T, '2001-09-09', 'A');
+  ok('of a device\'s own work, what came after a deck was put back is told from what came before', !sn.cards.a && !!sn.cards.b);
+  p.my = Object.assign({}, p.my, { log: { [D]: 4 }, by: { [D]: { A: [4] } } }); q.my = Object.assign({}, q.my, { log: { [D]: 3 }, by: { [D]: { B: [3] } } });
+  ok('the day of My words is added up the same way', mergeDecks(p, q, 'A').deck.my.log[D] === 7);
   ok('nothing in either file went backwards', lost(live, old, m).length === 0);
   ok('merging the old file in again changes nothing', JSON.stringify(mergeDecks(m, old).deck) === JSON.stringify(m));
   ok('merging a deck with itself changes nothing', JSON.stringify(mergeDecks(live, live).deck) === JSON.stringify(live));

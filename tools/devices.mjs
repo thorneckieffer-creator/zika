@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+/* Three devices, one room, one day (v87): is a write ever lost, or counted twice?
+
+   Opens the app three times in headless Chrome, each with a storage of its own, on one made-up room that keeps the one
+   rule the real database has (a copy must carry a later synced_at) and queues what an offline device sends, as Firebase
+   does. The three study the same day, go offline and come back in every order, and at the end:
+     every word written anywhere holds its latest write on all three devices and in the room,
+     the day's count is the number of writes made, no more and no less.
+
+     node tools/devices.mjs                      this working copy, the harness's made-up deck
+     node tools/devices.mjs --deck <backup>      a copy of a real deck (read only; it never leaves this machine)
+     node tools/devices.mjs --old <folder>       the iPhone still runs the earlier release in <folder> (only the words are judged:
+                                                 an earlier release adds up no shares, and may drop its own count)
+     node tools/devices.mjs --dir <folder>       another copy of the app      --only <text>   --verbose
+
+   Nothing here touches a real room: the SDK is a stand-in, and Chrome has no network beyond this machine. */
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { serve, chrome } from './lib/browser.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..'), argv = process.argv.slice(2);
+const opt = (n, d) => { const i = argv.indexOf('--' + n); return i < 0 ? d : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
+const dir = resolve(opt('dir', root)), only = opt('only', ''), verbose = !!opt('verbose', false);
+const old = opt('old', '') && resolve(opt('old', ''));
+const T0 = Date.parse('2026-12-28T10:00:00+08:00'), CODE = 'three-devices';
+const deck = (() => { const f = opt('deck', ''); if (f) { const d = JSON.parse(readFileSync(resolve(f), 'utf8')); delete d._app; delete d._savedAt; return JSON.stringify(d); }
+  return JSON.parse(readFileSync(join(root, 'tools/snap/fixtures/deck.json'), 'utf8')).shida_b1_fsrs_v2; })();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- the room ---------- */
+class Room {
+  constructor() { this.v = null; this.devs = []; this.log = []; }
+  write(d, v) { if (this.v && !(v.synced_at > this.v.synced_at)) return false; this.v = JSON.parse(JSON.stringify(v)); this.log.push(d.name + '@' + new Date(v.synced_at).toISOString().slice(11, 19)); for (const o of this.devs) if (o.online && o !== d) o.tell(); return true; }
+}
+
+/* ---------- what the page gets instead of Firebase, and a clock that can be set ---------- */
+const prelude = (id, name) => `(() => {
+  const R = Date; window.__skew = ${T0} - R.now();
+  window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + window.__skew); } static now() { return R.now() + window.__skew; } };
+  const st = window.setTimeout.bind(window); window.setTimeout = (f, ms, ...a) => st(f, (ms || 0) / 8, ...a);
+  if (!localStorage.getItem('zika_device_id')) { localStorage.setItem('zika_device_id', '${id}'); localStorage.setItem('zika_device', '${name}'); localStorage.setItem('zika_sync_code', '${CODE}');
+    localStorage.setItem('zika_sync_meta', JSON.stringify({ at: 1, dirty: false, remoteDev: '', had: true })); localStorage.setItem('shida_b1_fsrs_v2', ${JSON.stringify(deck)}); }
+  const N = window.__net = { on: true, room: null, waiting: {}, n: 0, cb: null, info: null, first: null };
+  const later = f => st(f, 2);
+  window.__fbSDK = { initializeApp: c => c, getDatabase: a => a, getAuth: a => a, ref: (d, p) => ({ p }), serverTimestamp: () => Date.now(),
+    onAuthStateChanged: (a, f) => { N.auth = f; }, signInAnonymously: async () => { later(() => N.auth({ uid: 'u-${id}' })); return {}; },
+    onValue: (r, f) => { if (r.p === '.info/connected') { N.info = f; later(() => f({ val: () => N.on })); } else if (/study_state$/.test(r.p)) { N.cb = f; __send(JSON.stringify({ k: 'listen' })); } return () => { N.cb = null; }; },
+    get: r => new Promise(ok => { const n = ++N.n; N.waiting[n] = v => ok({ val: () => v }); __send(JSON.stringify({ k: 'get', n })); }),
+    set: (r, v) => new Promise((ok, no) => { if (!/study_state$/.test(r.p)) return ok(); const n = ++N.n; N.waiting[n] = good => good ? ok() : no(new Error('PERMISSION_DENIED: Permission denied')); __send(JSON.stringify({ k: 'set', n, v })); }),
+    push: async () => ({}) };
+  window.__wrote = [];
+  window.addEventListener('DOMContentLoaded', () => { const c0 = tmCount; tmCount = function (isNew) { __wrote.push({ id: window.__now, at: Date.now() }); return c0(isNew); }; const r0 = rate; rate = function (cid, g) { __wrote.push({ id: cid, at: Date.now() }); return r0(cid, g); }; });
+})();`;
+
+class Device {
+  constructor(B, room, i) { this.B = B; this.room = room; this.name = ['Mac', 'iPad', 'iPhone'][i]; this.id = 'dev' + 'abc'[i]; this.online = true; this.queue = []; this.ledger = []; this.errors = []; }
+  async open(url) {
+    const { browserContextId } = await this.B.send('Target.createBrowserContext'); this.ctx = browserContextId; this.url = url;
+    const { targetId } = await this.B.send('Target.createTarget', { url: 'about:blank', browserContextId }); this.target = targetId;
+    const { sessionId } = await this.B.send('Target.attachToTarget', { targetId, flatten: true }); this.s = sessionId;
+    this.off = this.B.on(m => { if (m.sessionId !== this.s) return; if (m.method === 'Runtime.bindingCalled') this.heard(JSON.parse(m.params.payload)); if (m.method === 'Runtime.exceptionThrown') this.errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); if (m.method === 'Page.javascriptDialogOpening') this.cmd('Page.handleJavaScriptDialog', { accept: true }); });
+    await this.cmd('Page.enable'); await this.cmd('Runtime.enable'); await this.cmd('Runtime.addBinding', { name: '__send' });
+    await this.cmd('Page.addScriptToEvaluateOnNewDocument', { source: prelude(this.id, this.name) });
+    this.room.devs.push(this); await this.load();
+  }
+  cmd(m, p) { return this.B.send(m, p, this.s); }
+  async load() { this.listening = false; this.queue = []; if (this.skew !== undefined) await this.cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__skew=' + this.skew }); await this.cmd('Page.navigate', { url: this.url }); for (let i = 0; i < 400; i++) { await sleep(15); if (await this.js('document.readyState==="complete"&&typeof DECK_READY!=="undefined"&&DECK_READY&&typeof tmSitStart==="function"').catch(() => 0)) break; } if (this.skew !== undefined) await this.js(`window.__skew=${this.skew}`); await this.js(`__net.on=${this.online}`); }
+  async js(e) { const r = await this.cmd('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(this.name + ': ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; }
+  heard(m) {
+    if (m.k === 'listen') { this.listening = true; if (this.online) this.tell(); return; }
+    if (!this.online) { this.queue.push(m); return; }
+    this.serve(m);
+  }
+  /* `late` (ms) is how long a message takes each way; as with Firebase, a device whose own send is on its way hears of no other copy until it is answered */
+  serve(m) { if (!this.late) return this.answer(m); if (m.k === 'set') this.sent = (this.sent || 0) + 1; setTimeout(() => this.answer(m), this.late); }
+  answer(m) { if (this.late && m.k === 'set') { const ok = this.room.write(this, m.v); setTimeout(() => { this.sent--; this.js(`__net.waiting[${m.n}](${ok})`).catch(() => {}); if (!ok && !this.sent) this.hear(this.room.v); }, this.late); return; }
+    if (m.k === 'get') this.js(`__net.waiting[${m.n}](${JSON.stringify(this.room.v)})`).catch(() => {}); if (m.k === 'set') { const ok = this.room.write(this, m.v); this.js(`__net.waiting[${m.n}](${ok})`).catch(() => {}); } }
+  tell() { const v = this.room.v; if (!this.late) this.hear(v); else setTimeout(() => { if (this.online && !this.sent) this.hear(v); }, this.late); }
+  hear(v) { if (this.listening) this.js(`__net.cb&&__net.cb({val:()=>(${JSON.stringify(v)})})`).catch(() => {}); }
+  /* a moment first: what was just written is sent (or queued, offline) before the network changes under it */
+  async net(on) { await sleep(250); this.online = on; await this.js(`__net.on=${on};__net.info&&__net.info({val:()=>${on}})`); if (on) { const q = this.queue; this.queue = []; q.forEach(m => this.serve(m)); this.tell(); } }
+  /* n answers in the day's sitting, the way a finger gives them; `from` turns past words so that two devices meet different ones */
+  async study(n, { skip = 0, g = 3, fresh = false } = {}) {
+    const w = await this.js(`(() => { __wrote.length = 0; go('home'); go('rev'); tmSitStart(); const seen = [];
+      const P = tmSitPlan(), un = [], day = tmToday(); tmM().lessons.forEach(L => L.sets.forEach(s => s.ids.forEach(id => { if (!tmOf(S.cards, id)) un.push(id); })));
+      const due = [...P.due.map(x => [x.id, 'due']), ...P.pend.map(x => [x.id, 'pend'])], list = [...(${fresh} ? [] : due), ...un.map(id => [id, 'new'])].slice(${skip}, ${skip + n});
+      for (const [id, kind] of list) { TS.force = { id, kind }; tmSitNext(); if (TS.cur !== id) throw new Error('the sitting did not take ' + id); window.__now = id + ':prod'; seen.push(id + '/' + kind); tmSitReveal(); tmSitKey(${g}); __skew += 20000; }
+      return [seen, __wrote.slice(), __skew]; })()`);
+    this.skew = w[2]; this.ledger.push(...w[1].map(x => ({ ...x, dev: this.name }))); if (verbose) console.log('   ', this.name, 'wrote', w[1].length, w[0].join(' ')); return w[0];
+  }
+  async old(n, skip = 0) { const w = await this.js(`(() => { __wrote.length = 0; const q = buildQueue().rev.slice(${skip}, ${skip + n}); for (const c of q) { rate(c, 3); __skew += 15000; } return [__wrote.slice(), __skew]; })()`); this.skew = w[1]; this.ledger.push(...w[0].map(x => ({ ...x, dev: this.name }))); }
+  async pass(ms) { this.skew = await this.js(`__skew += ${ms}`); }
+  state() { return this.js('JSON.stringify({cards:S.cards,log:S.log,done:tmNow().done,line:((tmGet().days||{})[tmToday()]||{}).done,my:S.my&&S.my.w,dirty:SYNC.dirty})').then(JSON.parse); }
+}
+
+/* ---------- the days ---------- */
+const settle = async D => { for (let k = 0, same = 0, was = ''; k < 120 && same < 6; k++) { await sleep(60); const now = (await Promise.all(D.map(d => d.js('SYNC.dirty+"|"+SYNC.pushing+"|"+SYNC.at').catch(() => '?')))).join() + D[0].room.log.length; same = now === was && !/true/.test(now) ? same + 1 : 0; was = now; } };
+const together = async (D, ms) => { for (const d of D) await d.pass(ms); };
+const putBack = (d, snap) => d.js(`S = JSON.parse(${JSON.stringify(snap)}); DECK_EMPTY_OK = true; normalizeState(); fbReplaced(); save(); 1`);   /* what Import and a snapshot do */
+const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+const DAYS = [
+  ...orders.map(o => ({ name: 'offline and back, ' + o.map(i => ['Mac', 'iPad', 'iPhone'][i]).join(' then '), async run(D) {
+    await D[0].study(3); await settle(D); for (const d of D) await d.net(false);
+    for (let i = 0; i < 3; i++) { await D[i].pass(60000 * (i + 1)); await D[i].study(4, { skip: i * 4 }); await D[i].old(2, i * 2); }
+    for (const i of o) { await D[i].net(true); await settle(D.filter(d => d.online)); }
+    for (const d of D) await d.net(true); } })),
+  /* the iPad starts new words and is put away; the phone, out of reach since before that, writes later and is the last to send */
+  { name: 'a phone that never saw the iPad’s new words sends last', async run(D) {
+    await D[0].net(false); await D[2].net(false); await D[1].study(5, { fresh: true }); await settle([D[1]]); await D[1].net(false);
+    await D[2].pass(3600000); await D[2].study(2, { fresh: true, skip: 10 }); await D[2].net(true); await settle([D[2]]); await D[1].net(true); await settle([D[1], D[2]]); await D[0].net(true); } },
+  { name: 'the same, and the iPad is closed and opened again', async run(D) {
+    await D[0].net(false); await D[2].net(false); await D[1].study(5, { fresh: true }); await settle([D[1]]); await D[1].net(false);
+    await D[2].pass(3600000); await D[2].study(2, { fresh: true, skip: 10 }); await D[2].net(true); await settle([D[2]]); D[1].online = true; await D[1].load(); await settle([D[1], D[2]]); await D[0].net(true); } },
+  /* the phone missed the Mac's new words and sends last; the iPad has them and must not let them go, nor vouch for them after it did */
+  ...[['the Mac comes back', async D => { await D[0].net(true); }, false], ['the Mac is opened again', async D => { D[0].online = true; await D[0].load(); }, false], ['the iPad had sent something', async D => { await D[0].net(true); }, true]].map(([how, back, first]) => (
+    { name: 'the Mac’s words by way of the iPad: ' + how, async run(D) {
+      if (first) { await D[1].study(1, { fresh: true, skip: 30 }); await settle(D); } await D[2].net(false); await D[0].pass(60000); await D[0].study(4, { fresh: true }); await settle(D.slice(0, 2)); await D[0].net(false);
+      await D[2].pass(3600000); await D[2].study(2, { fresh: true, skip: 12 }); await D[2].net(true); await settle(D.slice(1)); await D[1].pass(7200000); await D[1].study(1, { fresh: true, skip: 20 }); await settle(D.slice(1)); await back(D); } })),
+  /* a deck put back on purpose on one device, while another holds work it has not sent, or sends work of its own meanwhile */
+  { name: 'the Mac’s deck is put back while the iPad has work not sent', async run(D) {
+    await D[0].study(2); await settle(D); await D[1].net(false); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 6 }); await D[0].pass(600000); await D[0].js('fbReplaced(); save(); 1'); await settle([D[0], D[2]]); await D[1].net(true); } },
+  { name: 'the Mac’s deck is put back offline, and the iPad writes meanwhile', async run(D) {
+    await D[0].study(2); await settle(D); await D[0].net(false); await D[0].pass(60000); await D[0].js('fbReplaced(); save(); 1'); await D[1].pass(600000); await D[1].study(3, { fresh: true, skip: 6 }); await settle(D.slice(1)); await D[0].pass(1200000); await D[0].js('save(); 1'); await D[0].net(true); } },
+  { name: 'a deck put back is taken, and the iPad writes and is opened again', async run(D) {
+    await D[0].study(2); await settle(D); await D[0].js('fbReplaced(); save(); 1'); await settle(D); await D[1].net(false); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 6 }); D[1].online = true; await D[1].load(); } },
+  { name: 'all three back in the same moment', async run(D) {
+    for (const d of D) await d.net(false); for (let i = 0; i < 3; i++) await D[i].study(4, { skip: i * 4 }); await Promise.all(D.map(d => d.net(true))); } },
+  { name: 'the same words on two devices', async run(D) {
+    for (const d of D) await d.net(false); await D[0].study(4); await D[1].pass(600000); await D[1].study(4); await D[1].net(true); await settle([D[1]]); await D[0].net(true); await settle(D.slice(0, 2)); await D[2].net(true); } },
+  { name: 'closed offline, opened again online', async run(D) {
+    await D[1].net(false); await D[1].study(5, { skip: 3 }); await D[0].study(3); await settle([D[0], D[2]]); await D[2].net(false); await D[2].study(3, { skip: 9 }); D[1].online = true; await D[1].load(); await settle(D.slice(0, 2)); D[2].online = true; await D[2].load(); } },
+  { name: 'both studying online, a write every moment', async run(D) {
+    for (let k = 0; k < 4; k++) await Promise.all(D.map((d, i) => d.study(1, { skip: i * 4 }))); } },
+  { name: 'an undo after another device’s work came in', async run(D) {
+    await D[0].study(2); await D[1].net(false); await D[1].study(3, { skip: 5 }); await D[1].net(true); await settle(D); const back = await D[0].js(`(() => { const n = TS.undo.length; if (n) tmSitUndo(); return n; })()`); if (back) D[0].ledger.pop(); } },
+  { name: 'a sync undone after more words: the words stay', async run(D) {
+    await D[0].study(2); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D[1].ledger.splice(-3);
+    await D[0].pass(600000); await D[0].study(2, { fresh: true }); await D[0].js('fbRevert(); 1'); } },
+  { name: 'the same with no connection, and closed before it is back', async run(D) {
+    await D[0].study(2); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D[1].ledger.splice(-3);
+    await D[0].net(false); await D[0].pass(600000); await D[0].study(2, { fresh: true }); await D[0].js('fbRevert(); 1'); D[0].online = true; await D[0].load(); } },
+  { name: 'the iPad’s clock is three minutes slow, and a deck is put back on the Mac', async run(D) {
+    const snap = await D[0].js('JSON.stringify(S)'); await D[0].pass(180000); await D[0].study(1, { fresh: true }); await settle(D); D[0].ledger.pop(); await D[1].net(false); await D[1].study(3, { fresh: true, skip: 10 });
+    await D[0].pass(600000); await putBack(D[0], snap); await settle([D[0], D[2]]); await D[1].net(true); } },
+  { name: 'a word of My words answered in Listening, and a deck put back without it', async run(D) {
+    const snap = await D[0].js('JSON.stringify(S)'); D.id = await D[1].js("(() => { const r = myAdd('測試聽', 'cè shì tīng', 'a test'); myDeck().w[r.id].core = 1; save(); return r.id; })()"); await settle(D);
+    await D[1].net(false); await D[1].pass(300000); await D[1].js(`myRate('${D.id}:lis', 3); 1`); await D[1].study(3, { fresh: true }); await D[0].pass(600000); await putBack(D[0], snap); await settle([D[0], D[2]]); await D[1].net(true); },
+    after: async D => (await Promise.all(D.map(d => d.js(`!!myDeck().w['${D.id}'] && !!myDeck().c['${D.id}:lis']`)))).map((v, i) => v ? '' : D[i].name + ' has lost the word or its card').filter(Boolean) },
+  { name: 'a sync undone with no connection stays undone when the app is opened again', async run(D) {
+    await D[2].study(3); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-3).map(x => x.id);
+    await D[0].net(false); await D[0].pass(600000); await D[0].study(1, { fresh: true }); await sleep(500); await D[0].js('fbRevert(); 1'); await sleep(500); D[0].online = true; await D[0].load(); },
+    after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' of the 3 words back' : '').filter(Boolean) },
+  /* the iPad's clock is five minutes fast, and the Mac takes its words back within those minutes: on, and off, the net */
+  ...[true, false].map(on => ({ name: 'a sync from a fast clock undone at once' + (on ? '' : ', with no connection, and the app opened again'), async run(D) {
+    await D[2].study(3); await settle(D); await D[1].pass(300000); await D[1].study(2, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-2).map(x => x.id); await D[0].pass(30000);
+    if (!on) { await D[0].net(false); await D[0].study(1, { fresh: true }); await sleep(500); } await D[0].js('fbRevert(); 1'); if (!on) { await sleep(500); D[0].online = true; await D[0].load(); } },
+    after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' of the 2 words back' : '').filter(Boolean) })),
+  { name: 'Undo after a send that was refused takes the whole merge back', async run(D) {
+    await D[0].net(false); await D[0].study(3, { fresh: true }); await D[1].pass(600000); await D[1].study(2, { fresh: true, skip: 9 }); await settle(D.slice(1)); D.gone = D[1].ledger.splice(-2).map(x => x.id); await D[0].net(true); await settle(D); await D[0].js('fbRevert(); 1'); },
+    after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' of the 2 words back' : '').filter(Boolean) },
+  /* the iPad's clock is ahead; the Mac writes, is closed before that word is sent, and is opened at once */
+  ...[8000, 180000].map(ms => ({ name: 'closed before a word is sent, with another clock ' + ms / 1000 + ' s ahead', async run(D) {
+    await D[1].pass(ms); await D[1].study(1, { fresh: true }); await settle(D); await D[0].study(1, { fresh: true, skip: 4 }); await settle(D);
+    await D[0].js('fbPush = async () => {}; 1'); await D[0].study(1, { fresh: true, skip: 8 }); await D[0].load(); await settle(D); await D[1].study(1, { fresh: true, skip: 12 }); } })),
+  ...[0, 300000].map(fast => ({ name: 'a device with a deck of its own joins and keeps it' + (fast ? ', the others’ clock five minutes fast' : ''), async run(D) { if (fast) await D[0].pass(fast);
+    await D[1].js("localStorage.setItem('zika_sync_meta', '{}'); DECK_READY = false; 1"); await D[1].net(false); await D[0].study(3, { fresh: true }); await settle([D[0], D[2]]); D.gone = D[0].ledger.splice(0).map(x => x.id);
+    await D[1].js("const q = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); delete q.seen; localStorage.setItem('shida_b1_fsrs_v2', JSON.stringify(q)); localStorage.setItem('zika_device_id', 'devnew'); 1"); D[1].online = true; await D[1].pass(fast ? 30000 : 600000); await D[1].load(); await sleep(400);
+    if (!await D[1].js("document.getElementById('syncModal').style.display === 'flex' && !!document.getElementById('cfKeep')")) throw new Error('the iPad was not asked'); await D[1].js("document.getElementById('cfKeep').click(); 1"); await settle(D); await D[1].study(3, { fresh: true, skip: 12 }); },
+    after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' words of the deck that was not chosen' : '').filter(Boolean) })),
+  /* slow connections, all three back at once: copies cross, and no device may answer a copy that brings it nothing */
+  /* (not with --old: v84 itself loses words that way, 8 of 9 such days with v84 on all three) */
+  ...(old ? [] : [40, 80, 120]).map(late => ({ name: 'all three back at once on slow connections, ' + late * 8 + ' ms each way', async run(D) {
+    for (const d of D) { d.late = late; await d.net(false); } for (let i = 0; i < 3; i++) await D[i].study(2, { fresh: true, skip: i * 4 }); D.n0 = D[0].room.log.length; await Promise.all(D.map(d => d.net(true))); await sleep(1500); },
+    after: async D => { const n = D[0].room.log.length - D.n0; return n > 9 && !old ? [n + ' copies were sent to settle six words'] : []; } })),
+  /* the iPad's settings and term dates changed while the phone was away; the phone then opens with the older books still to be spread (v88),
+     or anything else start-up does for it, and nothing of its own to send: it must take the iPad's copy, not put its old settings over it */
+  { name: 'a phone that was away opens, and the iPad’s settings stand', async run(D) {
+    await D[0].study(3); await settle(D); await D[2].js('delete S.settings._oldSpread; deckStore(); SYNC.dirty'); D[2].online = false; await sleep(100);
+    await D[1].pass(7200000); await D[1].js("delete S.settings._oldSpread; S.settings.oldCap = 10; tmGet().final = '2027-03-05'; save(); 1"); await settle(D.slice(0, 2)); D[2].skew = D[1].skew; D[2].online = true; await D[2].load(); },
+    after: async D => (await Promise.all(D.map(d => d.js('S.settings.oldCap+" "+tmGet().final')))).map((v, i) => v === '10 2027-03-05' ? '' : D[i].name + ' went back to the older settings: ' + v).filter(Boolean) },
+];
+
+async function day(srv, { name, run, after }) {
+  const B = await chrome(), room = new Room(), D = [0, 1, 2].map(i => new Device(B, room, i)), bad = [];
+  try {
+    for (const d of D) await d.open(`http://127.0.0.1:${(oldSrv && d.name === 'iPhone' ? oldSrv : srv).port}/index.html`);
+    await settle(D); const start = JSON.parse(deck).log || {}; const k0 = await D[0].js('dkey(new Date())'), had = start[k0] ? start[k0].rev + start[k0].new : 0;
+    await run(D); await settle(D);
+    const all = D.flatMap(d => d.ledger), S = await Promise.all(D.map(d => d.state())), rm = JSON.parse(room.v.json), last = {};
+    for (const w of all) last[w.id] = Math.max(last[w.id] || 0, w.at);
+    for (const [who, s] of [...D.map((d, i) => [d.name, S[i]]), ['the room', rm]]) {
+      const lost = Object.keys(last).filter(id => !s.cards[id] || Math.abs((s.cards[id].last || 0) - last[id]) > 2000); if (lost.length) bad.push(`${who} lost ${lost.length} of ${Object.keys(last).length} words written (${lost.slice(0, 4).join(', ')})`);
+      const l = s.log[k0] || { rev: 0, new: 0 }, n = l.rev + l.new - had; if (!old && n !== all.length) bad.push(`${who} counts ${n} writes, ${all.length} were made`);
+      if (!old && s.line !== undefined && s.line !== s.done) bad.push(`${who}: the day's line says ${s.line} words done, the cards ${s.done}`);
+    }
+    if (after) bad.push(...await after(D));
+    if (D.some(d => d.errors.length)) bad.push('page errors: ' + D.flatMap(d => d.errors).slice(0, 2).join(' / ').slice(0, 300));
+    if (all.length < 3) bad.push('nothing was studied');
+    return { name, bad, n: all.length, pushes: room.log.length };
+  } catch (e) { return { name, bad: ['threw: ' + e.message.slice(0, 300)], n: 0, pushes: 0 }; }
+  finally { await B.close(); }
+}
+
+const srv = await serve(dir), oldSrv = old ? await serve(old) : null, list = DAYS.filter(d => !only || d.name.includes(only)), out = []; let i = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { while (i < list.length) { const d = list[i++], r = await day(srv, d); out.push(r); console.log((r.bad.length ? '✗ ' : '✓ ') + r.name + ` · ${r.n} writes, ${r.pushes} pushes` + r.bad.map(b => '\n    ' + b).join('')); } }));
+await srv.close(); if (oldSrv) await oldSrv.close();
+console.log(out.some(r => r.bad.length) ? `\n${out.filter(r => r.bad.length).length} of ${out.length} days lost or double-counted something` : `\nOK — ${out.length} days, no write lost, none counted twice`);
+process.exit(out.some(r => r.bad.length) ? 1 : 0);

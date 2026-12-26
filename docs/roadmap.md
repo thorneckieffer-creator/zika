@@ -41,6 +41,12 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - Review's own header starts again at "0 done" after a reload, while Today's ring keeps the count.
 - Today on a deck in progress and My words each show two filled buttons.
 - A new learner, parked: the old crash-course range, "already owned", "No backup in over a week" on a new deck, "Confidence · shared with Notion".
+- A card undone on one device can come back with its undone grade from another device that had already received it; a word deleted from My words comes back from a copy that still has it.
+- A deck put back (Import, a snapshot, Erase) on a device that was offline does not know what another device had already sent meanwhile: that work goes. And a device that missed the putting back, and comes after another device's ordinary copy, can bring the old deck's cards back. Put a deck back with every device online.
+- A device on an older release than v87 follows none of the new sync rules, and v84 itself can lose words when devices come back together on a slow connection: open the app on every device once, online, after the push. Until then do not press "Keep … version" on a joining device: v84 takes the kept deck whole and drops what it has not sent.
+- When two copies merge, the settings of the device that merges stand: a setting changed on the other at the same time is lost.
+- "Keep" while another device is offline with work it has not sent: that work comes in afterwards, as it should, but the day's count can then differ from the words done (5 counted, 2 done). If that device's clock is also minutes fast, the reviews of the deck not chosen come back with it. And a room copy that arrives while the question is still open is taken before the answer. No write is lost in any of them.
+- "Keep" closed before it is sent, then "Use": the next copy still goes out marked as put back. And a deck put back overnight can show yesterday as "0 of 0 written" though its cards and counts are there.
 - Not tested by anyone: the native date picker, real Safari, iPhone and iPad, touch, and what needs days to pass on a real device.
 
 ## The crash course (v68) and what was left open on it

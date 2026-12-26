@@ -125,8 +125,9 @@ function myRate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else{c.S=stabRecall(c.S,d0,r,g);sched(nextIntervalDays(c.S));}
   }
-  d.log[today]=(d.log[today]||0)+1;
-  for(const k of ['intro','log']){const ks=Object.keys(d[k]).sort(); while(ks.length>120)delete d[k][ks.shift()];}
+  d.log[today]=(d.log[today]||0)+1; d.by=d.by||{};
+  const own=d.by[today]=d.by[today]||{}; own[DEVICE.id]=[((own[DEVICE.id]||[0])[0]||0)+1];   /* this device's share of the day, as in logCount (js/core.js) */
+  for(const k of ['intro','log','by']){const ks=Object.keys(d[k]).sort(); while(ks.length>120)delete d[k][ks.shift()];}
   save();
 }
 function myBadge(){const q=myQueue(), n=q.learn.length+q.rev.length+q.fresh.length, b=document.getElementById('bMy');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}

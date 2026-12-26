@@ -10,7 +10,8 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 
 /* ---------- a static server for one folder ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.pack': 'application/octet-stream', '.svg': 'image/svg+xml' };
-export function serve(dir, { port = 0, log = null } = {}) {
+/* `hold` ({ path, ms }, changed by the test as it goes) hands one file out late: a download that is still running when the app is closed */
+export function serve(dir, { port = 0, log = null, hold = null } = {}) {
   dir = resolve(dir);
   return new Promise(done => {
     const srv = createServer(async (req, res) => {
@@ -30,12 +31,13 @@ export function serve(dir, { port = 0, log = null } = {}) {
       if (cut && p.endsWith(decodeURIComponent(cut[1]))) { const whole = readFileSync(f);
         const part = cut[2] === 'none' ? Buffer.alloc(0) : cut[2] === 'half' ? whole.subarray(0, whole.length >> 1) : Buffer.from(whole.toString('utf8').replace(/\n$/, '').split('\n').slice(0, -(+cut[2] || 1)).join('\n') + '\n');
         res.writeHead(200, { 'Content-Type': MIME[extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(part); return; }
+      if (hold && hold.path && p.endsWith(hold.path)) await new Promise(r => setTimeout(r, hold.ms));
       const body = readFileSync(f), range = /bytes=(\d+)-(\d*)/.exec(req.headers.range || '');
       const head = { 'Content-Type': MIME[extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
       if (range) { const a = +range[1], z = range[2] ? +range[2] : body.length - 1; res.writeHead(206, { ...head, 'Content-Range': `bytes ${a}-${z}/${body.length}` }); res.end(body.subarray(a, z + 1)); }
       else { res.writeHead(200, head); res.end(body); }
     });
-    srv.listen(port, '127.0.0.1', () => done({ port: srv.address().port, close: () => new Promise(ok => { srv.closeAllConnections && srv.closeAllConnections(); srv.close(ok); }) }));
+    srv.listen(port, '127.0.0.1', () => done({ port: srv.address().port, close: () => new Promise(ok => { srv.close(ok); srv.closeAllConnections && srv.closeAllConnections();   /* in this order: a client that tries again must find nobody listening */ }) }));
   });
 }
 

@@ -36,7 +36,7 @@ const stamp = () => execFileSync(process.execPath, [join(dir, 'tools/stamp.mjs')
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const results = []; const ok = (name, pass, detail = '') => { results.push(pass); console.log(`  ${pass ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`); };
 
-const log = [];
+const log = [], hold = { path: '', ms: 0 };
 let srv = await serve(dir, { log });
 const port = srv.port, url = `http://127.0.0.1:${port}/index.html?sw`;
 const br = await chrome();
@@ -71,15 +71,23 @@ try {
   ok('every script and style came from the store', errs.length === 0, errs.join(' '));
 
   console.log('3. a release');
-  srv = await serve(dir, { port, log });
+  srv = await serve(dir, { port, log, hold });
   setVersion(V + 1); stamp();
+  /* closed in the middle of it: the download is running, a word is answered, and the app and the connection are gone at once */
+  { await open(); hold.path = '/js/core.js'; hold.ms = 60000;
+    const at = await js(`const reg = await navigator.serviceWorker.getRegistration(); reg.update().catch(() => {}); for (let i = 0; i < 100 && !reg.installing; i++) await new Promise(r => setTimeout(r, 50));
+      const wid = WORDS[0].id; rate(wid + ':rec', 3); await new Promise(r => setTimeout(r, 0)); return { installing: !!reg.installing, last: S.cards[wid + ':rec'].last, id: wid + ':rec', n: Object.keys(S.log).length }`);
+    await s('Page.navigate', { url: 'about:blank' }); await sleep(300); await srv.close();          /* the app is closed, and the connection drops */
+    await open(); const now = await state(), kept = await js(`return (S.cards[${JSON.stringify(at.id)}] || {}).last`);
+    ok('closed while a release is downloading, and the connection lost: it opens whole, and the last answer is there', at.installing && now.painted && now.controlled && now.version === V && kept === at.last, `v${now.version}, ${kept === at.last ? 'answer kept' : 'ANSWER LOST'}`);
+    hold.path = ''; srv = await serve(dir, { port, log, hold }); await open(); }
   log.length = 0;
   await js(`appRefresh(); return 1`, 3000).catch(() => { });
   ok('the page reloads into the new version', await until(`typeof APP_VERSION !== "undefined" && APP_VERSION === ${V + 1} && !!document.querySelector("#vHome .card")`, 30000));
   st = await state();
   ok('one shell cache, of the new release', st.shells.length === 1 && st.shells[0].includes(`v${V + 1}-`) && st.held === shellCount, st.shells.join(', '));
   const fetched = [...new Set(log.map(u => u.split('?')[0]))].filter(u => /\/(js|css|data)\//.test(u));
-  ok('only the changed file was downloaded', fetched.length === 1 && fetched[0] === '/js/core.js', fetched.join(' ') || 'nothing');
+  ok('nothing but the changed file was downloaded', fetched.every(f => f === '/js/core.js'), fetched.join(' ') || 'nothing');
 
   console.log('4. a half-published release');
   setVersion(V + 2); stamp();

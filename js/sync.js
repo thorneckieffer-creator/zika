@@ -41,14 +41,22 @@ function fbSaveConfig(txt){
 /* ---- 3. sync state ---- */
 const SYNC={status:'off',code:'',at:0,remoteAt:0,remoteDev:'',dirty:false,timer:null,fb:null,unsub:null,uid:null,
   online:navigator.onLine,lastErr:'',pushing:false,again:false,revert:null,applying:false,first:true,retry:0,log:[],okTimer:null,quietTimer:null};
-function syncMetaSave(){try{store.setItem(FB_META_KEY,JSON.stringify({at:SYNC.at,dirty:SYNC.dirty,remoteDev:SYNC.remoteDev,had:SYNC.had,rep:SYNC.rep?1:0}));}catch(e){}}
+function syncMetaSave(){try{store.setItem(FB_META_KEY,JSON.stringify({at:SYNC.at,dirty:SYNC.dirty,remoteDev:SYNC.remoteDev,had:SYNC.had,rep:SYNC.rep||0,seen:SYNC.seen,mine:SYNC.mine?1:0,clk:SYNC.clk||0,ahead:SYNC.ahead||{}}));}catch(e){}}
 /* The learner replaced this device's deck on purpose (Import, a snapshot restored, Erase all progress, Undo of a sync):
    the next push says so, and a device that receives it takes it whole, even when it is behind that device's own copy.
    Without the mark another device would read a deliberate step back as a roll-back and merge its later work back in. */
-function fbReplaced(){SYNC.rep=true;syncMetaSave();}
+function fbReplaced(){SYNC.rep=Date.now();syncMetaSave();}
 /* SYNC.had remembers whether the deck this device last sent or took had cards in it: true, false (a new learner who has
    none yet, or a deck erased on purpose), or undefined on a device linked before this was kept, which counts as true. */
 function syncSaw(){if(Object.keys(S.cards||{}).length)SYNC.had=true;else if(DECK_EMPTY_OK||SYNC.had===undefined)SYNC.had=false;}
+/* the copies that went into this deck, and all this device has ever taken in: the later of the two for each device */
+function syncSeen(){
+  S.seen=S.seen||{}; SYNC.seen=SYNC.seen||{};
+  for(const d of new Set([...Object.keys(S.seen),...Object.keys(SYNC.seen)]))S.seen[d]=SYNC.seen[d]=Math.max(S.seen[d]||0,SYNC.seen[d]||0);
+}
+/* the moment, by this device's own clock, after which work found here was done here and has not been sent (SYNC.clk), and
+   what the other devices' clocks date later than that (SYNC.ahead). Work kept through a replaced deck is still to be sent. */
+function syncStep(kept){const now=Date.now();SYNC.ahead=mgAhead(S,now);if(!kept)SYNC.clk=now;if(SYNC.revert&&!SYNC.revert.ahead){SYNC.revert.when=now;SYNC.revert.ahead=SYNC.ahead;}}
 function normCode(c){return String(c||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);}
 function fbPath(){return 'rooms/'+SYNC.code+'/study_state';}
 function fbLogLocal(kind,extra){SYNC.log.unshift({at:Date.now(),kind,extra:extra||''});if(SYNC.log.length>40)SYNC.log.pop();}
@@ -59,7 +67,7 @@ function fbPayload(at){
   const json=JSON.stringify(S);
   const conf={}; try{const w=(S.conf&&S.conf.words)||{};for(const k in w)conf[k.replace(/[.#$\[\]\/]/g,'_')]=w[k];}catch(e){}
   let due=0,started=0; try{const q=buildQueue();due=q.learn.length+q.rev.length+q.fresh.length;started=Object.values(S.cards).filter(c=>c.st!==undefined).length;}catch(e){}
-  return {v:18,json,device:DEVICE.name,device_id:DEVICE.id,synced_at:at,bytes:json.length,replace:SYNC.rep?1:0,
+  return {v:18,json,device:DEVICE.name,device_id:DEVICE.id,synced_at:at,bytes:json.length,replace:SYNC.rep||0,
     conf,hard_list:(S.hard||[]).slice(),summary:{cards:Object.keys(S.cards).length,started,due,streak:streakCount()}};
 }
 
@@ -118,7 +126,10 @@ function fbInitial(r){
   fbLogLocal('connect',r?(r.device+' @ '+fmtT(r.synced_at)):'empty');
   if(!r||!r.json){ if(!localEmpty())fbPush(); else {syncUI('ok');} return; }
   const ours=r.device_id===DEVICE.id;
-  if(ours){ if(SYNC.dirty)fbPush(); else {SYNC.remoteAt=r.synced_at;SYNC.remoteDev=r.device;syncUI('ok');} return; }
+  if(ours){ if(SYNC.dirty){SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0);fbPush();}   /* dated after the room's copy, which another device's faster clock may have dated */
+     else {SYNC.remoteAt=r.synced_at;SYNC.remoteDev=r.device;syncUI('ok');} return; }
+  /* a deck put back here on purpose and not sent yet, and the room holds only what this device had before that: it goes */
+  if(SYNC.rep&&SYNC.dirty&&SYNC.at&&(r.synced_at||0)<=SYNC.at){ SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0); fbPush(); return; }
   /* another device wrote since we last synced */
   if(localEmpty()||(!SYNC.dirty&&SYNC.at>0)){ fbAdopt(r,'quiet'); return; }
   /* both sides hold something: this device has unsynced work (the two are merged), or it has never synced (asked) */
@@ -135,11 +146,28 @@ function fbAdopt(r,how){
   if(!p||!p.cards){SYNC.lastErr='Cloud state unreadable';syncUI('error');try{shLook();}catch(e){}return;}
   /* merged instead of taken: a clash with unsent work here, or a copy behind this one (a later review here of a card
      both hold). Taking the cloud's copy by hand (Settings, the first-sync question) always takes it whole. */
-  if(how!=='manual'&&!r.replace&&!localEmpty()&&(how==='merge'||mgRolledBack(S,p))){fbMerge(r,p,how==='merge'?'clash':'behind');return;}
+  const replaced=r.replace&&(r.synced_at||0)>(SYNC.at||0); let kept=false;   /* one already taken is a copy like any other */
+  /* the same work on both sides, and nothing done here since: nothing is
+     merged and nothing is sent, or devices that meet would answer each other for ever. Of two such copies the later one
+     stands in the room, so it stands here. */
+  const even=!replaced&&!mgLacks(p,S)&&!mgLacks(S,p)&&mgSame(S,p);
+  if(how==='merge'&&!SYNC.mine&&!replaced&&(even||(!SYNC.sending&&!mgLacks(S,p)&&!mgRolledBack(S,p)))){
+    if(SYNC.sending&&(r.synced_at||0)<SYNC.sending)return;
+    clearTimeout(SYNC.timer); SYNC.again=false; how='quiet';
+  }
+  if(how!=='manual'&&!replaced&&!localEmpty()&&(how==='merge'||mgRolledBack(S,p)||mgLacks(S,p))){fbMerge(r,p,how==='merge'?'clash':'behind');return;}
+  /* a deck replaced on purpose is taken, and what this device did after that moment, or has not sent yet, is put into it */
+  if(how!=='manual'&&replaced&&!localEmpty()){
+    /* its own clock says when; a time of this device's is held against it only when the deck was put back without some copy
+       this one has: work the other device knew, and took out, stays out however fast a clock runs */
+    const rep=r.replace>1&&mgLacks(S,p)?r.replace:Infinity, clk=SYNC.clk||0, ahead=SYNC.ahead||{};
+    const m=mgDecks(p,mgSince(S,(t,id)=>t>rep||(t>clk&&ahead[id]!==t),dkey(new Date(Math.min(rep,clk))),DEVICE.id),''), R=m.report;
+    if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length){p=m.deck;kept=true;}
+  }
   const before=JSON.stringify(S), keep=voiceKeep(p), prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   const own=strictLocalGet();
-  SYNC.revert={json:before,dev:r.device,at:r.synced_at};
+  const undo0=SYNC.revert; if(!(even&&undo0))SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a copy with the same work leaves the Undo of the sync before it */
   SYNC.applying=true;
   try{
     S=p; S.settings=Object.assign({},S.settings||{},keep,prevFlags); strictLocalPut(own); S.settings.modes=Object.assign({rec:true,prod:true},S.settings.modes||{});
@@ -147,8 +175,9 @@ function fbAdopt(r,how){
     DECK_EMPTY_OK=true;   /* the cloud's copy was chosen, by this device being empty or by the learner: it is stored whatever it holds */
     deckStore();
     try{bkQueue();}catch(e){}
-    SYNC.at=r.synced_at; SYNC.remoteAt=r.synced_at; SYNC.remoteDev=r.device; SYNC.dirty=false; SYNC.clash=null; syncSaw(); syncMetaSave();
+    SYNC.at=r.synced_at; SYNC.remoteAt=r.synced_at; SYNC.remoteDev=r.device; SYNC.dirty=false; SYNC.clash=null; SYNC.seen=Object.assign({},S.seen); SYNC.mine=false; syncStep(kept); syncSaw(); syncMetaSave();
   }finally{SYNC.applying=false;}
+  if(kept){QV++;try{tmDayRefresh();}catch(e){}save();}   /* the room gets the replaced deck with this device's work in it */
   fbLogLocal('pull',r.device+' @ '+fmtT(r.synced_at));
   syncUI('ok');
   rerenderAfterSync();
@@ -160,23 +189,27 @@ function fbAdopt(r,how){
    copy's later reviews, days, marks and words come in. The result is stored and sent like any change, and the deck as
    it was just before is kept for one Undo. */
 function fbMerge(r,p,why){
-  const before=JSON.stringify(S), m=mgDecks(S,p), says=mgSays(m.report);
-  SYNC.revert={json:before,dev:r.device,at:r.synced_at};
+  const before=JSON.stringify(S), m=mgDecks(S,p,DEVICE.id), says=mgSays(m.report);
+  if(says||!SYNC.revert)SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a merge that brought nothing leaves the Undo of the one before it */
   S=m.deck; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]};
   SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0); SYNC.remoteDev=r.device; SYNC.clash=null;
   fbLogLocal('merge',r.device+' @ '+fmtT(r.synced_at)+(says?' · '+says:'')+(why==='behind'?' · theirs was behind':''));
-  save();            /* stored, marked unsent and pushed: the room gets the merged deck */
+  QV++; try{tmDayRefresh();}catch(e){}   /* the term's line for today counts both devices' words */
+  syncStep(true);
+  const mine=SYNC.mine; save(); SYNC.mine=mine;   /* stored, marked unsent and pushed: the room gets the merged deck, under the names it has: a merge is not new work */
   rerenderAfterSync();
   const msg=why==='behind'
     ?`${esc(r.device)} sent an older copy · this ${esc(DEVICE.name)}’s later work is kept${says?' · '+says+' came in':''}`
     :`Merged with ${esc(r.device)}’s changes${says?' · '+says+' came in':''}`;
-  toast(msg,{action:'Undo',onAction:fbRevert,ms:7000});
+  toast(msg,says?{action:'Undo',onAction:fbRevert,ms:7000}:{ms:4000});
 }
 function fbRevert(){
   const rv=SYNC.revert; if(!rv)return;
-  let p=null; try{p=JSON.parse(rv.json);}catch(e){return;}
+  let p=null; const ahead=rv.ahead||{};
+  try{p=mgDecks(JSON.parse(rv.json),mgSince(S,(t,id)=>t>rv.when&&ahead[id]!==t,dkey(new Date(rv.when)),DEVICE.id),'').deck;}catch(e){return;}   /* the sync is undone, not the work done here since */
   const keep=voiceKeep(p), own=strictLocalGet(); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
   S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); SYNC.revert=null; fbReplaced();
+  QV++; try{tmDayRefresh();}catch(e){}
   save(); rerenderAfterSync(); toast('Reverted — this device\'s version is now the cloud version');
 }
 /* a device joining a room for the first time with a deck of its own: which of the two decks both use is the learner's
@@ -197,7 +230,11 @@ function fbConflict(r){
   </div>`;
   host.style.display='flex';
   document.getElementById('cfUse').onclick=()=>{SYNC.blocked=false;host.style.display='none';fbAdopt(r,'manual');};
-  document.getElementById('cfKeep').onclick=()=>{SYNC.blocked=false;host.style.display='none';SYNC.revert={json:r.json,dev:r.device,at:r.synced_at};SYNC.remoteAt=r.synced_at;fbPush();};
+  document.getElementById('cfKeep').onclick=()=>{SYNC.blocked=false;host.style.display='none';SYNC.revert={json:r.json,dev:r.device,at:r.synced_at,when:Date.now(),ahead:{}};SYNC.remoteAt=r.synced_at;
+    /* chosen over the room's copy: the others take it, they do not merge theirs into it. It names the copies it was chosen
+       over, so that nobody reads it as made without them */
+    try{const over=JSON.parse(r.json).seen||{};SYNC.seen=SYNC.seen||{};for(const d in over)SYNC.seen[d]=Math.max(SYNC.seen[d]||0,over[d]||0);}catch(e){}
+    fbReplaced();fbPush();};
 }
 
 /* ---- 6. push ---- */
@@ -216,11 +253,15 @@ async function fbPush(){
   if(!SYNC.fb||!SYNC.code||!SYNC.uid)return;
   if(SYNC.pushing){SYNC.again=true;return;}
   SYNC.pushing=true; syncUI('syncing');
-  const at=Math.max(Date.now(),(SYNC.remoteAt||0)+1);
+  const at=Math.max(Date.now(),(SYNC.remoteAt||0)+1,((SYNC.seen||{})[DEVICE.id]||0)+1);   /* later than the room's copy and than this device's own last one, whatever its clock says */
+  /* a copy that holds work done here since the last one names itself among those that went into it (S.seen), and is stored so before it is sent: closed in between,
+     this device must still know that it sent it (js/merge.js, mgLacks). What this device has seen is also kept beside the
+     deck (SYNC.seen): a backup put in its place knows less, and the others would read it as a copy that missed their work */
+  syncSeen(); if(SYNC.mine||!S.seen[DEVICE.id])S.seen[DEVICE.id]=SYNC.seen[DEVICE.id]=at; SYNC.mine=false; SYNC.sending=at; const clk=Date.now(); deckStore(); syncMetaSave();
   const f=SYNC.fb, p=fbPayload(at), gen0=SYNC.gen||0;
   try{
     await f.set(f.ref(f.db,fbPath()),p);
-    SYNC.at=at; SYNC.remoteAt=at; SYNC.remoteDev=DEVICE.name; SYNC.dirty=(SYNC.gen||0)!==gen0; SYNC.retry=0; if(p.replace)SYNC.rep=false; syncSaw(); syncMetaSave(); if(SYNC.dirty)SYNC.again=true;
+    SYNC.at=at; SYNC.remoteAt=at; SYNC.remoteDev=DEVICE.name; SYNC.dirty=(SYNC.gen||0)!==gen0; SYNC.retry=0; if(p.replace&&p.replace===SYNC.rep)SYNC.rep=0; SYNC.clk=clk; for(const k in (SYNC.ahead||{}))if(SYNC.ahead[k]<=clk)delete SYNC.ahead[k]; syncSaw(); syncMetaSave(); if(SYNC.dirty)SYNC.again=true;
     fbLogLocal('push',Math.round(p.bytes/1024)+' KB');
     try{f.push(f.ref(f.db,'rooms/'+SYNC.code+'/sync_log'),{device:DEVICE.name,device_id:DEVICE.id,at,bytes:p.bytes,due:p.summary.due});}catch(e){}
     fbPruneLog();
@@ -236,7 +277,7 @@ async function fbPush(){
       setTimeout(()=>{if(SYNC.dirty)fbSchedulePush();},SYNC.retry);
     }
   }finally{
-    SYNC.pushing=false;
+    SYNC.pushing=false; SYNC.sending=0;
     if(SYNC.again){SYNC.again=false;fbSchedulePush();}
   }
 }

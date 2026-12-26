@@ -15,7 +15,7 @@ function bootLoad(){
   try{if(store.getItem(KEY)===null&&store.getItem('shida_b1_fsrs_v1')===null)bootFresh();}catch(e){}
   /* where sync stood when the app was last open */
   (function(){
-    try{const m=JSON.parse(store.getItem(FB_META_KEY)||'{}');SYNC.at=m.at||0;SYNC.dirty=!!m.dirty;SYNC.remoteDev=m.remoteDev||'';SYNC.had=m.had;SYNC.rep=!!m.rep;}catch(e){}
+    try{const m=JSON.parse(store.getItem(FB_META_KEY)||'{}');SYNC.at=m.at||0;SYNC.dirty=!!m.dirty;SYNC.remoteDev=m.remoteDev||'';SYNC.had=m.had;SYNC.rep=m.rep||0;SYNC.seen=m.seen||{};SYNC.mine=m.mine===undefined?!!m.dirty:!!m.mine;SYNC.clk=m.clk||m.at||0;SYNC.ahead=m.ahead||{};}catch(e){}
     SYNC.code=(store.getItem(FB_ROOM_KEY)||'').trim();
   })();
 }
@@ -258,8 +258,9 @@ function bootListen(){
     }
   });
   /* flush on the way out */
-  ['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,()=>{clearTimeout(bkTimer);bkWrite();}));
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(bkTimer);bkWrite();}});
+  /* an answer the browser would not store (DECK_UNSTORED) is tried once more on the way out: there may be room by now */
+  ['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,()=>{if(DECK_UNSTORED)deckStore();clearTimeout(bkTimer);bkWrite();}));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(DECK_UNSTORED)deckStore();clearTimeout(bkTimer);bkWrite();}});
   /* first real click of the session re-arms the file permission if Chrome dropped it */
   document.addEventListener('click',function armOnce(){
     if(bkHandle&&bkNeedPerm&&S.settings.autoBackup)bkGrant();
