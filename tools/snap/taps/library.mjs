@@ -59,7 +59,7 @@ export default { steps: [
   { name: 'older-lesson-sheet', js: `document.querySelector('#libBar .seg button[data-bk="1"]').click(); const row = document.querySelectorAll('#libLessons .rw')[9]; row.click(); const c = LB.sheet(), a = LB.text(c.querySelector('.sacts'));
       LB.ok(/^Book 1 · Lesson 10/.test(LB.text(c)) && !c.querySelector('.lib-dates'), 'not the older lesson\\'s sheet');
       for (const t of ['聽寫', 'Triage', 'Triage 聽寫一', 'Triage 聽寫二', 'Notion']) LB.ok([...c.querySelectorAll('.sacts .btn')].some(b => b.textContent.trim().startsWith(t)), 'the sheet lacks ' + t);
-      LB.ok(/Study lesson|Remove/.test(a), 'neither Study lesson nor Remove'); return [[...c.querySelectorAll('.lib-g')].map(g => LB.text(g)), a]` },
+      LB.ok(/Add to the deck|Remove/.test(a), 'neither Add to the deck nor Remove'); return [[...c.querySelectorAll('.lib-g')].map(g => LB.text(g)), a]` },
   { name: 'triage-from-the-sheet', js: `[...LB.sheet().querySelectorAll('.sacts .btn')].find(b => b.textContent.trim() === 'Triage 聽寫一').click();
       LB.ok(!LB.sheet() && tri && tri.ln === 10 && tri.dlg === 1 && document.querySelector('#vLib .tri-acts'), 'Triage 聽寫一 did not start'); const n = tri.list.length; LB.ok(n === dlgWords(10, 1).length, 'not the 聽寫一 words');
       endTriage(); LB.ok(document.getElementById('libLessons'), 'the Library did not come back after triage'); return n` },
@@ -67,8 +67,8 @@ export default { steps: [
       LB.ok(ws.every(w => tracked(w.id)), 'the fixture changed: not every word of Book 1 Lesson 15 is in the deck'); at().click(); const c = LB.sheet(), btn = t => [...c.querySelectorAll('.btn')].find(b => b.textContent.trim() === t);
       btn('Remove').click(); const q = LB.text(c.querySelector('.lib-aq')); LB.ok(/^Remove all Book 1 Lesson 15 cards/.test(q), 'Remove did not ask first: ' + q); btn('Yes, remove them').click();
       const gone = line(); LB.ok(!ws.some(w => tracked(w.id)) && LB.sheet() === c && gone.startsWith('0 of ' + n + ' in deck'), 'Remove did not take the lesson out, or the row behind the sheet did not change: ' + gone);
-      LB.ok(btn('Study lesson') && btn('Know it all') && !btn('Remove'), 'the sheet did not turn to Study lesson');
-      btn('Study lesson').click(); const back = line(); LB.ok(ws.every(w => tracked(w.id)) && back.startsWith(n + ' of ' + n + ' in deck') && btn('Remove'), 'Study lesson did not put the lesson back: ' + back); shClose(); return [q, gone, back]` },
+      LB.ok(btn('Add to the deck') && btn('Know it all') && !btn('Remove'), 'the sheet did not turn to Add to the deck');
+      btn('Add to the deck').click(); const back = line(); LB.ok(ws.every(w => tracked(w.id)) && back.startsWith(n + ' of ' + n + ' in deck') && btn('Remove'), 'Add to the deck did not put the lesson back: ' + back); shClose(); return [q, gone, back]` },
   { name: 'words', js: `[...document.querySelectorAll('#libViews button')].find(b => b.textContent === 'Words').click(); ${wait} const h = LB.fits('the Words view'), n = LB.rows('#libRows .rw');
       LB.ok(n === LIB_PAGE && document.querySelector('#libBar .btn') && document.querySelector('#libBar .btn').textContent === 'Filter' && document.querySelectorAll('#libBar .btn').length === 1, 'not the first page of words under one Filter button');
       LB.ok(document.querySelector('#libRows').hasAttribute('data-peek') && document.querySelector('#libRows .rw .spk'), 'the list is not marked for the quick entry, or a row has no speaker');

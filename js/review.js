@@ -170,7 +170,7 @@ function grade(g){
   if(animOn()){const st=document.querySelector('#vRev .stage');if(st){st.classList.add(g===1?'swipe-left':'swipe-right');}}
   if(!cur)return;
   const snap=o=>JSON.parse(JSON.stringify(o||{}));
-  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES)});
+  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES),rq:snap(rq)});
   if(undoStack.length>25)undoStack.shift();
   const was=S.cards[cur]; if(!was||was.st===undefined)SES.newN++;
   SES.n++; SES.g[g]=(SES.g[g]||0)+1;
@@ -189,6 +189,7 @@ function doUndo(){ // step back through as many cards as the stack holds
   S.log=u.log;S.intro=u.intro;
   if(u.hard){S.gintro=u.gintro;S.hard=u.hard;S.pick=u.pick;}
   if(u.ses)Object.assign(SES,u.ses);
+  rq=u.rq;   /* and the session's queue, so that "N left" counts the card again */
   save();
   cur=u.cid;revealed=true;sessionN=Math.max(0,sessionN-1);renderRev();
 }

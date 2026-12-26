@@ -21,7 +21,6 @@ function renderLib(){
   if(tri)return renderTriage();
   libEnsureChrome(); libSyncChrome(); renderLibResults();
 }
-function togglePick(wid){S.pick=S.pick||[];const i=S.pick.indexOf(wid);if(i>-1)S.pick.splice(i,1);else S.pick.push(wid);save();}
 
 /* ---------- a word's row, and its sheet ---------- */
 /* what stands beside a word: its rung as seven dots when it is on the ladder, otherwise its level (Hard, Learning,
@@ -49,7 +48,7 @@ function libWordNext(id){
   if(!cs.length&&!tmHas(id))return 'not in the deck';
   if(tmOnLadder(id))return tmNextLine(id);
   const started=cs.filter(c=>c.st!==undefined);
-  if(!started.length)return 'queued · not started';
+  if(!started.length)return tmHas(id)?'comes with its set':'in the deck · not started';
   const due=Math.min(...started.map(c=>c.due));
   return due<=Date.now()?'due now':'back '+fmtDay(due);
 }
@@ -59,19 +58,17 @@ function libWordSheet(wid){
   const m=shHost(); m.innerHTML=`<div class="modal-card lib-ws" data-peek>${libWordHtml()}</div>`; m.style.display='flex';
 }
 function libWordHtml(){
-  const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), pi=(S.pick||[]).indexOf(id), mast=wordMastAt(id);
-  const startable=(!st||st.k==='new')&&!tmHas(id);   /* "learn this next" orders the older books' new words; a term word comes when its set opens */
+  const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), mast=wordMastAt(id);
   const b=(act,label,title,cls)=>`<button class="btn ghost${cls?' '+cls:''}" title="${title}" onclick="libWordAct('${act}')">${label}</button>`;
   const out=tmHas(id)&&tmSkips(w);   /* never asked (a name while names are off, EMBA): nothing to line up, mark or add; cards it was given can still go */
   const acts=LIBS.ask?`<div class="lib-ask"><div class="lib-aq">Remove this word’s cards and their progress?</div>
       <div class="sacts">${b('remove','Yes, remove them','its cards are deleted','warn')}${b('keep','No, keep them','nothing changes')}</div></div>`
     :out?`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>${st?b('ask','Remove from the deck','its cards and their progress are deleted'):''}</div>`
     :`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>
-      ${startable?b('pick',pi>-1?`Learn-next line · place ${pi+1} · take it out`:'Learn this next','it jumps the textbook order',pi>-1?'on':''):''}
       ${b('hard',isHard(id)?'On the hard list · take it off':'Put on the hard list','the hard list is what the drills take first',isHard(id)?'on':'')}
       ${b('mast',mast?'Mastered ★ · marked '+esc(fmtAgo(mast)):'Mastered ★','straight onto the shelf: it resurfaces in about three months, with no paper reps',mast?'on':'')}
       ${b('know','I know this ✓','skip learning it: it is checked in about three weeks',isKnown(id)?'on':'')}
-      ${st?b('ask','Remove from the deck','its cards and their progress are deleted'):b('add','Add to the deck','make its cards')}</div>`;
+      ${st?b('ask','Remove from the deck','its cards and their progress are deleted'):tmHas(id)?'':b('add','Add to the deck','make its cards')}</div>`;
   return `<div class="sheet-h"><b>Book ${bookOf(w.l)} · Lesson ${lnInBook(w.l)}${dlgTag(id)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="lib-wh"><div class="lib-wz zh" lang="zh-Hant">${dcZh(w.t)}</div>
       <div class="lib-wi"><div class="row"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(id)}</div>
@@ -83,7 +80,6 @@ function libWordHtml(){
 function libWordAct(act){
   const id=LIBS&&LIBS.k==='word'&&LIBS.wid; if(!id)return;
   if(act==='ask'||act==='keep'){LIBS.ask=act==='ask'?'remove':'';libSheetPaint();return;}
-  if(act==='pick'){togglePick(id);if(!tracked(id))trackWord(id);}
   else if(act==='hard')toggleHard(id);
   else if(act==='mast')markMastered(id);
   else if(act==='know')markKnown(id);
@@ -185,7 +181,7 @@ function libLessonActs(ln){
     a.push(b(`shClose();drillScope='lesson';drillLesson=${ln};go('drill');startDrill('dict')`,'聽寫','a 聽寫 round of the lesson’s words'));
     if(todo)a.push(b(`shClose();mtResume();mtJump(${ln})`,`Crash-course test · ${todo} not sorted`,'sort the lesson’s words in the writing test'));
     a.push(pair(b(`libTriage(${ln},0)`,'Triage','step through this lesson word by word and sort it'),hasDlg(ln)&&b(`libTriage(${ln},1)`,'Triage 聽寫一','only the Dialogue I words: the 聽寫一 set'),hasDlg(ln)&&b(`libTriage(${ln},2)`,'Triage 聽寫二','only the Dialogue II words: the 聽寫二 set')));
-    if(nT<all.length)a.push(pair(b("libLessonDo('study')",'Study lesson','put every word of the lesson in the deck'),b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known')));
+    if(nT<all.length)a.push(pair(b("libLessonDo('study')",'Add to the deck','make the cards of every word of the lesson'),b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known')));
     a.push(pair(nT&&b("libLessonAsk('remove')",'Remove','remove the lesson’s cards and their progress'),notion));
   }else a.push(notion);
   const h=a.filter(Boolean).join('');

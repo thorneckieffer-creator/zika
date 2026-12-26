@@ -79,11 +79,25 @@ function tcQuick(wid){
   tcRelease(); TC.list=[wid]; TC.items={}; TC.kind=null; TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0; TC.focus=null; TC.cal=false;
   tcState(); TC.state=S.vp.n<300?'cal':'ask';
   const m=shHost();
-  if(!m._tc){m._tc=1;m.addEventListener('click',e=>{if(e.target===m&&TC.host)tcQuickClose();});}      /* a tap outside the sheet lets go of the microphone too */
-  m.innerHTML='<div class="modal-card tc-sheet"><div class="sheet-h"><b>Check my tones</b><button class="xbtn" onclick="tcQuickClose()" aria-label="close">✕</button></div><div id="tcQuick"></div></div>';
+  m.innerHTML='<div class="modal-card tc-sheet"><div class="sheet-h"><b>Check my tones</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div><div id="tcQuick"></div></div>';
   m.style.display='flex'; TC.host='tcQuick'; tcRender();
 }
-function tcQuickClose(){ tcRelease(); TC.host=null; TC.list=[]; TC.res=null; shClose(); }
+function tcLeave(){tcRelease();TC.host=null;TC.list=[];TC.res=null;}
+/* keyboard, for the Mac: Space records (and stops), Enter moves on, A tries again, L listens, Esc closes the sheet */
+function tcKey(e){
+  const on=TC.host||(view==='drill'&&drillMode==='tcoach'&&!dq&&tcRound());
+  if(!on||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||''))return;
+  const st=TC.state;
+  if(e.code==='Space'&&(st==='ask'||st==='rec'||st==='cal')){e.preventDefault();tcRecord();}
+  else if(e.key==='Enter'&&st==='done'){e.preventDefault();tcNext();}
+  else if((e.key==='a'||e.key==='A')&&st==='done'){tcAgain();}
+  else if((e.key==='l'||e.key==='L')&&(st==='ask'||st==='done')){tcSay();}
+  else if(e.key==='Escape'&&TC.host){shClose();}
+  else return;
+  e.stopImmediatePropagation();
+}
+/* a round in the Drill tab with a word still to say */
+function tcRound(){return !TC.host&&TC.list.length>0&&TC.i<TC.list.length;}
 /* a round of ten words. With a tone pair ("24") the round is ten two-syllable words of that pair, taken from the
    chosen scope or, when it holds too few, from every lesson up to the learner's own. */
 /* what is on the card: a course word, or a short phrase made for this round (TC.items, ids "p:w12:0") */
@@ -199,10 +213,12 @@ function tcChart(res,chars){
   }
   return `<svg class="tc-chart" viewBox="0 0 ${n*W} ${H}" style="max-width:${n*132}px" role="img" aria-label="pitch curves, yours against the native speaker">${g}</svg>`;
 }
+/* out of a round before its last word: the microphone is let go and the round forgotten; the recordings made so far count */
+function tcExit(){tcRelease();TC.list=[];drillMode=null;renderDrill();}
 function tcRender(){
   const el=document.getElementById(TC.host||'vDrill'); if(!el||(!TC.host&&drillMode!=='tcoach'))return;
   if(TC.i>=TC.list.length){
-    if(TC.host){tcQuickClose();return;}
+    if(TC.host){shClose();return;}
     tcRelease();
     el.innerHTML=`<div class="card done"><div class="zhd zh">練完了</div><div style="font-weight:600;font-size:var(--fs3)">${TC.total?Math.round(TC.right/TC.total*100):0}% of tones on target · ${TC.list.length} ${TC.kind==='phr'?'phrases':'words'}</div>
       <div class="small muted" style="margin-top:8px">${tcSummary()}</div>
@@ -210,7 +226,7 @@ function tcRender(){
     return;
   }
   const w=tcItem(TC.list[TC.i]), chars=[...audioKey(w.t)], want=tcExpected(w.p), res=TC.res, st=TC.state;
-  const head=TC.host?'':`<div class="rev-top"><span class="qtype">聲調教練 · Tone coach${TC.kind==='phr'?' · phrases':''} <span class="tc-beta">beta</span></span><span class="qprog">${TC.i+1} / ${TC.list.length}</span></div>`;
+  const head=TC.host?'':`<div class="rev-top"><span class="qtype">聲調教練 · Tone coach${TC.kind==='phr'?' · phrases':''} <span class="tc-beta">beta</span></span><span class="qprog">${TC.i+1} / ${TC.list.length} · <span class="link" onclick="tcExit()">exit</span></span></div>`;
   if(st==='cal'||(TC.cal&&(st==='rec'||st==='think'))){
     el.innerHTML=head+`<div class="stage" style="min-height:300px"><div class="hint">first, let the coach hear your voice</div>
       <div class="zh" style="font-size:var(--fs4);line-height:1.7;margin:8px 0 4px">${esc(TC_CAL)}</div>

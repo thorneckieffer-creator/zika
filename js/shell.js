@@ -356,7 +356,8 @@ function shHost(){let m=document.getElementById('shSheet');if(!m){m=document.cre
 /* the one sheet, brought in front of another sheet that is open (the dictionary's own): a sheet opened from inside
    the dictionary is seen at once, and closing it shows the dictionary again */
 function shFront(){const m=shHost();if(m.nextElementSibling)document.body.appendChild(m);return m;}
-function shClose(){const m=document.getElementById('shSheet');if(m){m.style.display='none';m.innerHTML='';}}
+/* however the sheet goes (✕, Esc, a tap outside, a pull down), the tone coach in it lets go of the microphone and of the keys (js/tone.js) */
+function shClose(){if(TC.host)tcLeave();const m=document.getElementById('shSheet');if(m){m.style.display='none';m.innerHTML='';}}
 function shCourse(){
   const ln=shLesson(), b=bookAt(ln), p=shLessonProgress(ln), m=shHost();
   const pct=p.total?Math.round(100*p.started/p.total):0;

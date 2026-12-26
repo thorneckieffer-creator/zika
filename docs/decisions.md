@@ -2,6 +2,16 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v86, the known bugs
+
+- **A button whose work nothing uses is removed, not repaired.** "Learn this next" filled a list that has fed nothing since the maintenance allowance went to 0; making it work would have put older words into his term.
+- **A key belongs to what is on top.** While a sheet or the key list is open no key reaches the card behind it; while a round is open no letter leaves it. Escape, "exit" and the tabs do.
+- **Closing the sheet closes the tone coach in it** (`shClose`), however it goes. A pull down left the microphone open and the grade keys dead.
+- **The night greys were lifted, the light ones not.** He asked for the night, and for no change of looks.
+- **A term word's entry shows no FSRS memory.** It stands on the ladder; the other number was about a schedule nothing follows.
+- **This browser remembers the highest My-words id it gave out** (`shUi`, outside the deck), because the counter in the deck goes back with an old backup, and two words would share one id.
+- **Everyday words the course uses without listing are one list** (`EVERYDAY`, js/text.js), used by the stories and by Build the sentence.
+
 ## 2026-12-26 — v85, the Chinese of Lessons 5 to 8 read again
 
 - **Two reviewers who had written none of it read all of it, apart,** and a fix was made where the line is plainly wrong. A doubt about taste is not fixed; it is asked (`~/Desktop/zika-ask-teacher.txt`, 40 lines, worst first).

@@ -156,10 +156,11 @@ function importData(inp){
     if(!p||!p.cards||typeof p.cards!=='object'){alert('That file does not look like a progress export.');return;}
     const linked=typeof SYNC!=='undefined'&&SYNC.code;
     if(!confirm('Replace the progress on this device with this file?'+(linked?' Cloud sync is on, so every linked device will receive it too.':'')))return;
-    const keep=voiceKeep(p); LOCAL_SETTINGS.concat(STRICT_LOCAL).forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
+    const own=strictLocalGet(), keep=voiceKeep(p); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
     p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
     delete p._app; delete p._savedAt;
-    S=p; DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null; fbReplaced();
+    S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
+    DECK_EMPTY_OK=true; normalizeState(); undoStack.length=0; rq=null; cur=null; fbReplaced();
     save(); alert('Imported ✓'); renderSet(); badge();
   };
   r.readAsText(f);

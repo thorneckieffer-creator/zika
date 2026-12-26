@@ -29,6 +29,21 @@ function segZh(zh){
   }
   return merged;
 }
+/* The tiles of "Build the sentence": whole words, never two words run together. A comma stays on the word before it, and so
+   does a particle; a number and its measure word are one tile. */
+function gramTiles(zh){
+  const out=[]; let i=0; const t=zh.replace(/[。？！]$/,'');
+  while(i<t.length){
+    let hit=t[i]; for(let L=Math.min(5,t.length-i);L>=2;L--)if(DICT.has(t.substr(i,L))||EVERYDAY.includes(t.substr(i,L))){hit=t.substr(i,L);break;}
+    if(/[A-Za-z0-9]/.test(hit))hit=t.slice(i).match(/^[A-Za-z0-9]+/)[0];
+    i+=hit.length; const last=out[out.length-1]||'';
+    if(out.length&&(/^[，、：；。？！」』”]$/.test(hit)||(/^[的了著過得地嗎呢吧們]$/.test(hit)&&!/[，、：；。？！]$/.test(last))
+      ||(/^[個張塊杯支種輛件位本次天年號點分碗家句條隻]$/.test(hit)&&/[一二兩三四五六七八九十百千幾半這那每哪]$/.test(last))
+      ||/[「『“]$/.test(last)))out[out.length-1]+=hit;
+    else out.push(hit);
+  }
+  return out;
+}
 function gStat(id){return S.gram&&S.gram[id]?S.gram[id]:{n:0,ok:0};}
 function gMark(id,ok){S.gram=S.gram||{};const g=S.gram[id]=S.gram[id]||{n:0,ok:0};g.n++;if(ok)g.ok++;save();}
 function gDots(id){const g=gStat(id);const d=g.n===0?0:(g.ok/g.n>=0.8&&g.n>=6)?3:(g.ok/g.n>=0.6&&g.n>=3)?2:1;return '<span class="gdots">'+[1,2,3].map(i=>'<span class="gdot'+(i<=d?' on':'')+'"></span>').join('')+'</span>';}
@@ -38,7 +53,7 @@ function buildQuestion(p,type){
   const hasT=p.tgt&&p.tgt.length&&p.s.some(x=>tgtIn(p,x.zh));
   if(!hasT&&(type==='fib'||type==='mc'))type=(p.s.length>1?'build':'create');
   const sents=p.s.filter(s=>tgtIn(p,s.zh));
-  const s=(type==='fib'||type==='mc')&&sents.length?sents[Math.floor(Math.random()*sents.length)]:p.s[Math.floor(Math.random()*p.s.length)];
+  let s=(type==='fib'||type==='mc')&&sents.length?sents[Math.floor(Math.random()*sents.length)]:p.s[Math.floor(Math.random()*p.s.length)];
   if(type==='fib'){
     const t=tgtIn(p,s.zh)||p.tgt[0];
     const opts=shuf([t,...sample(p.alt.concat(GPOOL),3,[t,...p.tgt])]);
@@ -56,7 +71,10 @@ function buildQuestion(p,type){
     return {type,p,s,opts,correct:s.zh};
   }
   if(type==='build'){
-    let chunks=segZh(s.zh);
+    const plain=p.s.filter(x=>!/[→✗（）()／　]/.test(x.zh));   /* a card's "A → B" or "A／B" is two forms side by side, not a sentence to put in order */
+    if(!plain.length)return {type:'create',p,s};
+    if(!plain.includes(s))s=plain[Math.floor(Math.random()*plain.length)];
+    let chunks=gramTiles(s.zh);
     let sh=shuf(chunks);
     let guard=0; while(sh.join('')===chunks.join('')&&guard++<5)sh=shuf(chunks);
     return {type,p,s,chunks,shuffled:sh,picked:[]};
@@ -315,6 +333,10 @@ const GFAM=[
   {k:'de',  t:'的 · 得 · 地 · clause + 的 + N', zh:'的／得／地', m:p=>p.tgt.some(t=>/^(的|得|地)$/.test(t))||/的|得/.test(p.t)&&!/覺得/.test(p.t)},
   {k:'m',   t:'Measure words & numbers', zh:'量詞', m:p=>/measure|量|個|張|塊|杯|支|種|輛|件|位/i.test(p.t)}
 ];
+/* the Which pattern? pair that belongs to a family: the one with its name, but for two names that mean something else in
+   each list (the pair `time` is 又…又／一邊…一邊, the pair `q` is 還是／或是) */
+const FAM_PAIR={time:'when',q:''};
+function famPair(k){return k in FAM_PAIR?FAM_PAIR[k]:k;}
 function famOf(p){for(const f of GFAM){try{if(f.m(p))return f.k;}catch(e){}}return 'other';}
 
 const GP={}; for(const l in GRAMMAR){GRAMMAR[l].forEach(p=>{GP[p.id]={p,l:+l};});}
@@ -332,7 +354,7 @@ function gramGrasp(id){
   const st=gramStage(id), q=gStat(id);
   let lv=st;
   if(q.n>=3){const r=q.ok/q.n; if(r>=0.8&&q.n>=6)lv=Math.max(lv,3); else if(r>=0.6)lv=Math.max(lv,2); else if(r<0.5)lv=Math.min(lv||1,1); else lv=Math.max(lv,1);}
-  const p=GP[id]&&GP[id].p; if(p){const f=famOf(p), cf=(S.cf||{})[f]; if(cf&&cf.n>=4&&cf.ok/cf.n<0.6)lv=Math.min(lv,1);}
+  const p=GP[id]&&GP[id].p; if(p){const f=famOf(p), cf=(S.cf||{})[famPair(f)]; if(cf&&cf.n>=4&&cf.ok/cf.n<0.6)lv=Math.min(lv,1);}
   return lv;
 }
 
@@ -395,7 +417,7 @@ function gramFamView(el){
     return gramRw({on:`gramFamToggle('${r.f.k}')`,cls:'gr-row gr-fam'+(open?' open':''),t:esc(r.f.t),
       d:`${solid}/${r.pts.length} solid${shaky?` · <span class="gr-shaky">${shaky} shaky</span>`:''}${none?` · ${none} untouched`:''}<span class="gr-strip">${lv.map(v=>`<i class="s${v}"></i>`).join('')}</span>`},'f'+r.f.k,open)
       +(open?`<div class="gr-open">
-        <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz(famPoints('${r.f.k}'))">Drill the family</button>${cfk.includes(r.f.k)?`<button class="btn sm ghost" onclick="wpFrom('${r.f.k}')">Which one?</button>`:''}<button class="btn sm ghost" onclick="trackGramIds(famPoints('${r.f.k}').map(p=>p.id))" title="add these patterns as cloze cards">Add cloze cards</button></div>
+        <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz(famPoints('${r.f.k}'))">Drill the family</button>${cfk.includes(famPair(r.f.k))?`<button class="btn sm ghost" onclick="wpFrom('${famPair(r.f.k)}')">Which one?</button>`:''}<button class="btn sm ghost" onclick="trackGramIds(famPoints('${r.f.k}').map(p=>p.id))" title="add these patterns as cloze cards">Add cloze cards</button></div>
         ${r.pts.map(x=>{const t=gramRowText(x.p);return shRow({on:`gramJump(${x.l},${x.i})`,mark:gramDot(x.p.id),t:`<span class="zh" lang="zh-Hant">${esc(t.zh)}</span>`,d:esc(t.en),r:esc(lnLabel(x.l))});}).join('')}
       </div>`:'');}).join('')}</div>`;
 }

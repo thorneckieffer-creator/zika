@@ -21,6 +21,14 @@ const MY_TOPICS=['Food & drink','Getting around','Shopping & money','Home & dail
    stored value might hold is left out, so that an id is always safe inside an id and inside an onclick */
 function myDev(){return String(DEVICE.id||'').replace(/[^0-9A-Za-z]/g,'')||'0';}
 const myNewId=(kind,n)=>kind+myDev()+'-'+n;
+/* The next id. The counter is in the deck, so an older backup imported here brings a lower one back; this browser keeps
+   its own high-water mark beside it (shUi), and no id it ever gave out is given to a second word. */
+function myFreshId(kind){
+  const d=myDeck(), f=kind==='u'?'n':'tn', n=Math.max(d[f],+shUi('my_'+f)||0);
+  d[f]=n+1; shUi('my_'+f,n+1); return myNewId(kind,n);
+}
+/* start-up: what this deck has counted so far, before anything can replace it */
+function myMark(){if(!S.my)return;const d=myDeck();for(const f of ['n','tn'])if(d[f]>(+shUi('my_'+f)||0)&&d[f]>1)shUi('my_'+f,d[f]);}
 const myIdN=id=>{const m=/(\d+)$/.exec(String(id));return m?+m[1]:0;};
 function myDeck(){
   if(!S.my||typeof S.my!=='object')S.my={n:1,w:{},c:{},intro:{},log:{}};
@@ -41,7 +49,7 @@ function myAdd(t,p,m,g,fixed){
   t=String(t||'').trim(); if(!t)return null;
   const d=myDeck(); for(const id in d.w)if(d.w[id].t===t)return {id,dup:true};
   if(fixed&&d.w[fixed])return {id:fixed,dup:true};
-  const id=fixed||myNewId('u',d.n++); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
+  const id=fixed||myFreshId('u'); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
   return {id};
 }
 /* ---- topics ---- */
@@ -53,7 +61,7 @@ const myScopeName=f=>f==='-'?'No topic':f?(myTopic(f)||{}).n||'':'';
 function myTopicAdd(name){
   name=String(name||'').replace(/\s+/g,' ').trim().slice(0,30); if(!name)return null;
   const d=myDeck(), had=d.tp.find(t=>t.n.toLowerCase()===name.toLowerCase()); if(had)return had.id;
-  const id=myNewId('t',d.tn++); d.tp.push({id,n:name}); return id;
+  const id=myFreshId('t'); d.tp.push({id,n:name}); return id;
 }
 function myTopicCounts(){
   const d=myDeck(), c={'-':0};

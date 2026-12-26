@@ -34,7 +34,7 @@ function mtRestart(){const T=mtGet();T.was={lo:T.lo,hi:T.hi,res:Object.assign({}
 function mtWords(){const T=mtGet();return WORDS.filter(w=>w.l>=T.lo&&w.l<=T.hi&&!isName(w)&&!/[+＋]|number|noun/i.test(w.t)).map(w=>w.id);}
 function mtStart(lo,hi){const T=mtGet();if(lo)T.lo=lo;if(hi)T.hi=hi;T.order=mtWords();T.i=T.order.findIndex(id=>!T.res[id]);if(T.i<0)T.i=0;T.started=T.started||Date.now();save();drillMode='mtest';dq=null;MT.revealed=false;go('drill');}
 function mtResume(){const T=mtGet();if(!T.order.length)return mtStart();T.i=T.order.findIndex(id=>!T.res[id]);if(T.i<0)T.i=T.order.length;drillMode='mtest';dq=null;MT.revealed=false;go('drill');}
-function mtJump(ln){const T=mtGet();const i=T.order.findIndex(id=>byId[id].l===ln&&!T.res[id]);if(i>=0){T.i=i;MT.revealed=false;mtRender();}}
+function mtJump(ln){const T=mtGet();const i=T.order.findIndex(id=>byId[id].l===ln&&!T.res[id]);if(i>=0){T.i=i;MT.revealed=false;mtRender();}else toast(esc(lnLabel(ln))+': every word is sorted');}
 const MT={revealed:false,stack:[]};
 /* what a pile does to the deck: "wrote it" parks the word; "read it" keeps the reading card and starts the writing
    card over; the rest start both over, the three that cannot be read go on the hard list, and the last on the paper */
@@ -92,8 +92,8 @@ function mtRenderBase(){
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
   </div>
   ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button${g.r==='h'?' data-sw="l"':g.r==='m'?' data-sw="r"':g.r==='r'?' data-sw="u"':''} onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
-    <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
-  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${T.i>0?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
+    <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${MT.stack.length?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
+  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${MT.stack.length?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
   if(!r&&S.settings.autoplayAudio&&MT.lastSpoken!==wid){MT.lastSpoken=wid;setTimeout(()=>speakWord(wid),200);}
 }

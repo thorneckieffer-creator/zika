@@ -41,8 +41,8 @@ function drillWords(){
   else pool=WORDS.filter(w=>w.l===drillLesson);
   return pool.filter(drAsks);
 }
-/* a word the drills ask: not a name while names are off, and not a term word the term never asks (EMBA) */
-function drAsks(w){return tmHas(w.id)?!tmSkips(w):S.settings.includeNames||!isName(w);}
+/* a word the drills ask: not a name while names are off, and not a word with no character to write (EMBA, KTV) */
+function drAsks(w){return tmHas(w.id)?!tmSkips(w):!tmNoHan(w)&&(S.settings.includeNames||!isName(w));}
 function drillPoints(){
   if(drillScope==='lesson') return (GRAMMAR[drillLesson]||[]);
   let out=[]; for(let l=1;l<=MAX_LN;l++) out=out.concat(GRAMMAR[l]||[]);
@@ -212,7 +212,7 @@ function drillRenderCard(){
   const el=document.getElementById('vDrill');
   if(dq&&dq.i<dq.qs.length){const q=dq.qs[dq.i];if(q.mode==='read'){renderRead(el);return;}}
   drillRenderBase();
-  partyIfDone('#vDrill');
+  if(dq&&!dq.party&&dq.i>=dq.qs.length){dq.party=1;partyIfDone('#vDrill');}   /* once a round: not again each time the tab is opened on its score */
 }
 /* the menu, the score card, or one question of a rec / tone / dict / sent / speak drill */
 function drillRenderBase(){
@@ -253,17 +253,17 @@ function drillRenderBase(){
   const q=dq.qs[dq.i], done=dq.state==='done';
   let body='';
   if(q.mode==='rec'){
-    const w=q.w;
+    const w=q.w, mark=(o,i)=>!done?'':o.id===w.id?' right':dq.chosen===i?' wrong':'';   /* after the answer: the right choice, and the one taken if it was wrong */
     if(q.kind==='c2m'){
       body=`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">what does it mean?</div>
-      <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="${done?(o.id===w.id?'right':(dq.chosen===i?'wrong':'')):''}" onclick="drillPick(${i})">${esc(o.m)}</button>`).join('')}</div>`;
+      <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="${mark(o,i)}" onclick="drillPick(${i})">${esc(o.m)}</button>`).join('')}</div>`;
     } else if(q.kind==='m2c'){
       body=`<div class="meaning" style="font-size:var(--fs3)">${esc(w.m)}</div><div class="hint">which character?</div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
+      <div class="opts">${q.opts.map((o,i)=>`<button class="zh${mark(o,i)}" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
     } else {
       body=`<div class="hint">listen — which word is it?</div>
       <div style="text-align:center"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
+      <div class="opts">${q.opts.map((o,i)=>`<button class="zh${mark(o,i)}" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
     }
     if(done)body+=`<div class="revealbox"><span class="zh" style="font-size:28px">${dcZh(w.t)}</span> <span class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div class="small muted">${esc(w.m)}</div>${compLines(w.t)}</div>`;
   } else if(q.mode==='tone'){
@@ -348,7 +348,7 @@ function readReveal(){dq.state='reveal';renderDrill();}
 function readMark(ok){const q=dq.qs[dq.i];if(ok)dq.ok++;q.unk.forEach(i=>{const w=WORD_BY_T[q.segs[i]];if(w){addHard(w.id);}});if(q.unk.size)toast(q.unk.size+' word'+(q.unk.size>1?'s':'')+' → hard list');dq.state='done';haptic(ok?'good':'again');drillNext();}
 function renderRead(el){
   const q=dq.qs[dq.i], ask=dq.state==='ask';
-  el.innerHTML=`<div class="rev-top"><span class="qtype">Reading sprint · ${esc(lnLabel(q.l))}</span><span class="qprog">${dq.i+1} / ${dq.qs.length}</span></div>
+  el.innerHTML=`<div class="rev-top"><span class="qtype">Reading sprint · ${esc(lnLabel(q.l))}</span><span class="qprog">${dq.i+1} / ${dq.qs.length} · <span class="link" onclick="dq=null;drillMode=null;renderDrill()">exit</span></span></div>
   <div class="qbox">
     <div class="readline">${q.segs.map((c,i)=>c==='，'?'<span class="pun">，</span>':`<button class="seg zh ${q.unk.has(i)?'unk':''} ${WORD_BY_T[c]?'':'nw'}" onclick="readTap(${i})">${esc(c)}</button>`).join('')}</div>
     <div class="qen">${ask?'read it aloud · tap any word you don’t know · then reveal':''}</div>

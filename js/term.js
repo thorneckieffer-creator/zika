@@ -570,7 +570,9 @@ function tmOpenNext(){
    by hand in "Where you are" holds until the schedule next moves. Stored quietly: it is not work the learner did. */
 function tmFollow(){
   const T=tmGet(), live=tmLive(T,tmToday()); if(!live||T.live===live)return false;
+  const was=S.settings.curLesson;
   T.live=live; S.settings.curLesson=Math.min(MAX_LN,live); try{drillLesson=S.settings.curLesson;}catch(e){}
+  try{if(gramLesson===was)gramLesson=S.settings.curLesson;}catch(e){}   /* Grammar goes along, unless he had turned to another lesson */
   return true;
 }
 
@@ -580,7 +582,7 @@ let TM_SEEN='';
 function tmDayTurn(){
   const day=tmToday(); if(TM_SEEN===day)return; const first=!TM_SEEN; TM_SEEN=day; if(first)return;
   try{if(tmFollow())saveLocal();}catch(e){}
-  badge(); if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitNext();
+  badge(); if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitNext(); else if(view==='gram'&&!gq)renderGram();
 }
 
 /* a term word marked ✓ or ★ by hand (the Library, triage): its write card is given the rung the mark amounts to at once */

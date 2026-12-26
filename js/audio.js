@@ -21,7 +21,7 @@ function rankVoice(v){
    with the system speech voice as the fallback for anything the pack does not hold. */
 /* `mb`: the size of the pack, for Settings → Offline & audio. `f` is what a device plays when it does not know a voice or cannot
    load it, so its key never changes. A pack that is changed needs a new file name: a device keeps the copy it stored. */
-const VOICE_PACKS={k:{file:'audio-kate',name:'Kate',who:'female',mb:11},f:{file:'audio-tw',name:'曉臻',who:'female',mb:19},m:{file:'audio-tw-m',name:'雲哲',who:'male',mb:24},me:{file:'audio-me',name:'我的聲音',who:'your own voice',mb:20}};
+const VOICE_PACKS={k:{file:'audio-kate',name:'Kate',who:'female',mb:11},f:{file:'audio-tw',name:'曉臻',who:'female',mb:19},m:{file:'audio-tw-m',name:'雲哲',who:'male',mb:24},me:{file:'audio-me',name:'我的聲音',who:'your own voice',mb:20,unbuilt:1}};
 function voiceId(){return VOICE_PACKS[S.settings.voicePack]?S.settings.voicePack:'f';}
 /* v84 made Kate the voice, once per deck (_v84, js/boot.js). A deck written by a release before that says nothing about
    her, so wherever one takes the place of this one (sync and its undo, an imported file, a snapshot) this device's voice
@@ -139,7 +139,7 @@ function spkBtnText(t){window.AUDS=window.AUDS||[];const i=AUDS.push(t)-1;return
    the same word and voice takes the mark off. Settings → Audio counts the marks, copies them and clears them. */
 const AW_KEY='zika_sounds_wrong_v1';
 function awList(){try{const a=JSON.parse(store.getItem(AW_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
-function awPut(a){try{if(a.length)store.setItem(AW_KEY,JSON.stringify(a));else store.removeItem(AW_KEY);}catch(e){}}
+function awPut(a){try{if(a.length)store.setItem(AW_KEY,JSON.stringify(a));else store.removeItem(AW_KEY);}catch(e){toast('Not kept: this browser’s storage is full');}}
 const awWord=t=>String(t||'').split('（')[0].trim();          /* 故宮博物院（故宮）is said, and marked, as 故宮博物院 */
 const awAttr=s=>esc(s||'').replace(/"/g,'&quot;');
 function awHas(t,v){const w=awWord(t);v=v||audioVoice(w);return awList().some(x=>x.t===w&&x.v===v);}

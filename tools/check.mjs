@@ -48,7 +48,7 @@ for (const f of [...new Set([...srcs, 'sw.js', 'assets/hanzi-writer.min.js'])].f
 /* the same name defined twice at the top of two files would stop the second file from loading */
 const tops = new Map();
 for (const f of code) for (const m of read(f).matchAll(/^(?:async )?(?:function\s+|const\s+|let\s+|var\s+|class\s+)([A-Za-z_$][\w$]*)/gm)) {
-  if (tops.has(m[1]) && tops.get(m[1]) !== f) fail(`${m[1]} is defined at the top of both ${tops.get(m[1])} and ${f}`);
+  if (tops.has(m[1])) fail(tops.get(m[1]) === f ? `${m[1]} is defined twice at the top of ${f}: the second silently replaces the first` : `${m[1]} is defined at the top of both ${tops.get(m[1])} and ${f}`);
   tops.set(m[1], f);
 }
 

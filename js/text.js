@@ -81,4 +81,7 @@ function toneSeq(p){
 function firstTone(p){for(const ch of String(p)){const t=toneMarks[ch.toLowerCase()];if(t)return t;}return 0;}
 const TONEMARK=['·','ˉ','ˊ','ˇ','ˋ'];
 function toneLabel(seq){return seq.map(t=>TONEMARK[t]).join(' ')+'   ('+seq.join('-')+')';}
+/* Everyday words the course uses without listing them. A story and the tiles of "Build the sentence" keep each whole,
+   where the word list alone would cut it into single characters (星 期, 博 物 館). */
+const EVERYDAY=['台灣','臺灣','台北','臺北','台中','臺中','台南','臺南','台東','臺東','高雄','花蓮','星期','女朋友','男朋友','年輕人','博物館','安同','月美','不用','不是','不會','不要'];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

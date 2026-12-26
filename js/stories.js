@@ -20,10 +20,12 @@ function rdSegment(text,ln){
   while(i<text.length){
     let hit=null;
     for(let L=Math.min(5,text.length-i);L>=1;L--){const s=text.substr(i,L); if(rdWords(s,ln).length){hit=s;break;}}
+    const every=EVERYDAY.find(x=>x.length>(hit||'').length&&x[0]!=='不'&&text.startsWith(x,i)); if(every)hit=null;   /* 女朋友, not 女 and 朋友 */
     if(hit){const all=rdWords(hit,ln), w=all.find(x=>x.l===ln)||all[0], seen=new Set();
       /* its glosses: the word itself, a word that brings another reading, and a second word of the story's own lesson (亂) */
       const ws=[w,...all.filter(x=>x!==w)].filter(x=>{const ps=x.p.split('/').map(p=>p.trim()), fresh=ps.some(p=>!seen.has(p)); ps.forEach(p=>seen.add(p)); return fresh||x.l===ln;});
       out.push({t:hit,w,ws:ws.length>1?ws:null});i+=hit.length;continue;}
+    const all=EVERYDAY.find(x=>text.startsWith(x,i)); if(all){out.push({t:all,w:null});i+=all.length;continue;}
     const ch=text[i]; out.push(/[㐀-鿿]/.test(ch)?{t:ch,w:null}:{t:ch,p:1}); i++;
   }
   return out;
@@ -60,7 +62,7 @@ function rdRender(){
   const p=list[RD.i], sel=RD.sel>=0?RD.segs[RD.sel]:null;
   const one=w=>`<span class="pyline">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div>${esc(w.m)} <span class="small muted">· ${esc(lnLabel(w.l))}</span></div>`;
   const gloss=sel?(sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> `+(sel.ws||[sel.w]).map(one).join('')
-      :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
+      :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">${sel.t.length>1?'an everyday word the course does not list · tap it for its entry':'a character you know from other words'}</span>`)
     :'<span class="small muted">tap any word for its reading and meaning · tapped words are marked to review</span>';
   el.innerHTML=head+`<div class="stage rd-stage">
       <div class="rd-title zh">${esc(p.t)}</div><div class="small muted" style="margin-bottom:12px">${esc(p.en)}</div>

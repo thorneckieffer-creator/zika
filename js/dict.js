@@ -157,7 +157,8 @@ function dcStanding(M){
   let stage=null, due=false, mem=null, first=null, mast=null, simp='', cards='';
   if(M.cws.length){
     const w=M.cws.find(x=>tracked(x.id))||M.cws[0];
-    stage=wordStage(w.id); due=wordDueNow(w.id); mem=wordMem(w.id); mast=wordMastAt(w.id); simp=w.s||'';
+    stage=wordStage(w.id); due=wordDueNow(w.id); mem=tmHas(w.id)?null:wordMem(w.id);   /* a term word stands on the ladder, not on FSRS's memory */
+     mast=wordMastAt(w.id); simp=w.s||'';
     if(tmHas(w.id)&&tmSkips(w)){stage=null;cards='<span>Not asked in writing</span>';}   /* a name while names are off, a word with no character (EMBA): no write is waiting */
     else if(tmHas(w.id))cards='<span>Write <b>'+tmWordLine(w.id)+'</b></span>';       /* a term word has one job, and stands on the ladder */
     else cards=MODES.filter(m=>S.settings.modes[m]).map(m=>{
@@ -262,7 +263,7 @@ function dcFill(){
 /* The order the dictionary's own words are listed in, lower first. CC-CEDICT has no word frequencies, so this goes by what a learner
    can use: words written only with characters the course teaches, everyday senses before variants, surnames and labelled
    usages, short before long. */
-const DC_RARE=/^\(|variant of|surname |abbr\. for|\bsee |used in |\((?:old|archaic|literary|dialect)\)/;
+const DC_RARE=/^\(|variant of|surname |abbr\. for|\bsee |used in |\((?:old|archaic|literary|dialect|vulgar)\)/;
 function dcRank(t,known){
   const v=DC.map.get(t)||'';
   return (dcHan(t).every(c=>known.has(c))?0:100)+(DC_RARE.test(v.slice(v.indexOf('\t')+1))?40:0)+[...t].length;

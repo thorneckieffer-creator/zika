@@ -4,7 +4,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**Ready to push, waiting for his yes:** v85 (below).
+**Ready to push, waiting for his yes:** v85 and v86 (below), in that order.
 
 **What is live:** v84, Kate's voice, pushed on 26 December on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
@@ -23,6 +23,20 @@ His request of 26 December: four rounds, in order: check the Chinese; fix the kn
 - **What it is:** content only; [content.md](content.md) and [decisions.md](decisions.md) say what changed and why.
 - **For him:** `~/Desktop/zika-ask-teacher.txt`, 40 lines, worst first. The long lists are kept as they were.
 - **Not tested by anyone:** a native speaker has read none of it.
+
+## v86 (Round 2): the known bugs
+
+Every item the checkers had left open was tried again on v84; what still happened and he could meet is fixed. The rest is one list, **Known and left**, in [roadmap.md](roadmap.md).
+
+- **Buttons:** "Learn this next" is gone (nothing read its list), "Study lesson" says what it does (Add to the deck), neither is offered on a term word; "← undo last" shows only when there is something to undo; a jump to a sorted lesson says so.
+- **Drills:** Reading sprint and the tone coach have "exit"; a letter key no longer leaves a round, a story, a rehearsal or a grammar drill; no key reaches a card behind an open sheet; Recognition marks all three kinds of question; the confetti falls once; KTV is not asked.
+- **Night:** the two greys, the tags, the reading sprint's words, the browser's own parts.
+- **The checker failed its first pass** (fingerprint 964c9e2ce54a): the tone coach let keys through to the card behind it and lost its round to a letter; "met / can read / can write" could not be read at night; Escape ended a round under the open More row. All repaired, with the sheet that kept the microphone when it was pulled down. It passed the second (fingerprint f6b080de8653, 26 December).
+- **The full harness against v85** (5,043 steps): 1,963 of the scripted steps are identical, nothing threw, and each step that differs is one of the repairs below.
+- **Counts:** "N left" comes back with an undo; a My word's id is never given twice; Grammar follows the day.
+- **Words kept whole** in stories and in Build the sentence (星期, 女朋友); no lone comma.
+- **Tests kept:** `tools/snap/taps/knownbugs.mjs` (15, all fail on v84); the release check refuses a name defined twice in one file.
+- **Not tested by anyone:** real iPhone, iPad and Safari.
 
 ## v84 (prompt 12): Kate's voice
 
@@ -80,7 +94,6 @@ Written while the checker had v81, by seven writers, one per file, none of whom 
   - Build 5 for 不再…了 marked a sayable order wrong (the subject could stand in either clause): that sentence is now 她已經不再每個週末都回家了。 The same can happen in any two-clause sentence of 排一排 whose subject can move; nothing guards against it.
   - A lesson's "…" sheet listed a pair whose sentences wait for a later lesson (就算／不管 on Book 3 Lesson 1's), and a tap answered "No pairs in these lessons yet": such a pair is now counted in a line below the list, not listed.
   - Two harness steps hold the first and the last of these (`a-word-listed-twice`, `a-lesson-sheet-offers-what-starts`), in every `lesson-N-practice`.
-- **Left as the checker found them, older than this release:** 星期 and 女朋友 cut into single characters in stories; "Build the sentence" in the grammar drill with tiles such as 事我 and a lone comma; Today's head a day behind the log's key just after midnight; `audio-me-index.json` answering 404.
 - **Start-up, measured** as before: v81 37 ms, v82 36–37 ms to load, 45 scripts both; the scripts read at start-up grow from 2,576,304 to 2,624,920 bytes (Lesson 7's usage phrases, pairs and stories). The sentences and the listening items still load on demand (`lesson-7-practice` fails if either is there at start-up).
 - **Harness:** `lesson-7-practice` on 9 January at three sizes. The full run against v81's (4,934 steps of 182 runs): the saved state is the same in all 1,953 scripted steps the two share, nothing threw, the only page errors are the two deliberate ones. 14 pages differ, each as meant: a B3 L7 chip in Stories, "23 more pairs", the pair 就算／不管 on the sheet of Book 3 Lesson 1 (where 不管 is taught; its sentences are held back until Lesson 7, as for every pair), the index of a dictionary link. The pattern counts of Lessons 5 and 6 rise because 13 of Lesson 7's sentences name their patterns too. Of the 42 random-use runs 28 are identical, 11 tap something else where the content grew, and 3 (`area-my-words`, `area-review`, `area-review-tablet`) start from a saved state that takes one of two values in v81's recording as well: his class words come into My words before or after the clock's first tick, as their data file arrives. `swtest --from` v81: 22 checks. On the copy of his deck: 2,027 cards and his three My words unchanged, 26 to 29 December worked, the copy's sha256 unchanged. The grammar drill's head measured on all 70 questions of six lessons at three sizes: one line (18 px), the exit inside it, 25 names cut on the phone and none wider.
 - **Not tested by anyone:** whether a person in Taipei would say each line; the sound of any of it; real Safari, iPhone, iPad.
@@ -190,7 +203,7 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 - The cloze cards of the 31 new grammar points in Review; swipes and press-and-hold on the new lessons; night colours on the new screens at tablet size (the checker's list).
 - Eight new characters have fewer than two parts in their breakdown and show as a single part: 及 既 印 入 黑 由 於 之.
 
-**Left as found:** KTV (Book 1 Lesson 7) is still in the Drill pool of a learner whose term is not Book 1; Grammar stays on the old lesson when the day turns with the app open; a 404 for the optional `audio-me` index at start-up; a Core 1000 sentence counts as "this lesson's" only while the class is on the book's last lesson; 36 older characters show "single part" beside a compound type; `check_usage.py` cannot place a phrase for X分之Y under its head.
+**Left as found:** a Core 1000 sentence counts as "this lesson's" only while the class is on the book's last lesson; 36 older characters show "single part" beside a compound type; `check_usage.py` cannot place a phrase for X分之Y under its head.
 
 ## Next
 
@@ -211,14 +224,14 @@ It was time-boxed. Parts 2–4 were built at the same time by three agents, each
 | 2 · spread the older books' wall | branch `worktree-agent-a128915bd07d71e21`, `4a7b208` | built and harness-checked by its agent; no checker pass. On a copy of his deck: 255 overdue, 501 cards moved, Book 3 untouched, today's set identical. **Before it ships:** `TM_WALL_FROM` in `js/term.js` is `'2026-12-13'` and must be the first day it is live; then run `node tools/term_sim.mjs spread --deck <copy> --md 1` again and replace its table in [term-system.md](term-system.md). It is still numbered v77, so it needs rebasing onto v78 and its own number. |
 | 3 · the devices block and the one-tap report | branch `worktree-agent-aec3d5431795fdcde`, head `1de7590` | built and harness-checked by its agent; no checker pass. Settings → Backup and sync opens with a Devices card (a row per device from `S.devs`, each device writing only its own; merged as a union, later row wins; carried by adopt, merge, revert, Import, restore, Erase; no flag needed, the field is additive), the last five sync events in words (Undo only where `fbRevert` already could), "Copy a report" (plain text, never the room code or a card's word), and a Today line after a caught save, sync or migration error. Events and errors are device-local in localStorage (`zika_sync_events`, `zika_errors`). **At the merge:** its notes say "v78" where its real number goes; `CLAUDE.md` conflicts with part 1's (keep both); re-stamp and re-record the golden (`S.devs` changes every saved state). The clipboard fallback sheet was not exercised. |
 | 4 · his real pace | branch `worktree-agent-a536c306c19625f91`, `7631299` + `23bc7ee` | built and harness-checked by its agent; no checker pass. Each sitting of the day's set is timed into `S.term.days[day].sit` (no timer: a pause is measured at the next touch); Today's time reads "(an estimate)" until five sittings, then "at your pace" (medians of his last 20); a line past 60 minutes names what could wait; Brain's pace line; sync merge keeps both devices' sittings. On a copy of his deck today's set is unchanged. **At the merge:** replace "v7x" in five places (`js/sitting.js`, `js/term.js`, `js/merge.js`, `tools/merge_deck.mjs`, the CSS anchor) with its version, re-stamp, re-record the golden (every Today screen gains "(an estimate)"). It touches `go()` and the merge's term-days loop, as part 3 may. |
-| 5 · what the checkers left open | — | not reached |
+| 5 · what the checkers left open | v86 | done |
 | 6 · clean-up | — | not reached |
 
 The worktrees are under `.claude/worktrees/`. Leave them there until their branches are merged or dropped.
 
 ## v78 and before
 
-v77 (less on every page) and v78 (parts of speech and the guide) are live; what each page looks like is in the feature map, the rules in [design.md](design.md), the reasons in [decisions.md](decisions.md). The hand-over written for them, with the table of every control that moved, is `git show e91010d:docs/handoff.md`. Left open from v78's checker: a lone sheet over the older books' review lets 3 grade the card behind it.
+v77 (less on every page) and v78 (parts of speech and the guide) are live; what each page looks like is in the feature map, the rules in [design.md](design.md), the reasons in [decisions.md](decisions.md). The hand-over written for them, with the table of every control that moved, is `git show e91010d:docs/handoff.md`. 
 
 ## Where the parked work stands
 

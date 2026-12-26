@@ -169,11 +169,45 @@ function bootMount(){
   (function(){const mo=new MutationObserver(()=>{document.querySelectorAll('button[title]:not([aria-label]),a[title]:not([aria-label])').forEach(b=>{if(!b.textContent.trim()||/^[☾☀▶↻‹›←→✓✗★!＋−]+$/.test(b.textContent.trim()))b.setAttribute('aria-label',b.title);});document.querySelectorAll('.zh:not([lang])').forEach(el=>el.setAttribute('lang','zh-Hant'));});mo.observe(document.body,{childList:true,subtree:true});})();
 }
 
+/* a round, a story or a rehearsal is on screen: a letter key does not leave it for another tab */
+function bootBusy(){
+  if(view==='gram')return !!(gq&&gq.i<gq.qs.length);
+  if(view==='lib')return !!tri;
+  if(view==='my')return MY.mode==='study';
+  if(view!=='drill')return false;
+  if(dq)return true;
+  switch(drillMode){
+    case 'mtest':return true;
+    case 'wp':return !!(WP.qs&&WP.i<WP.qs.length);
+    case 'sn':return !!(SN.R&&SN.R.k<SN.R.qs.length);
+    case 'listen':return LS.mode==='item';
+    case 'tocfl':return !!(T.run&&!T.run.end);
+    case 'usage':return UQ.scr==='quiz'&&!!UQ.q&&UQ.i<UQ.q.length;
+    case 'story':return RD.i>=0;
+    case 'reh':return RH.phase==='play';
+    case 'tcoach':return tcRound();
+  }
+  return false;
+}
+
 function bootListen(){
   /* The dictionary sheet lies over whatever was open, so while it is up no key reaches the screen under it (a 3 would grade the
      card behind it). This listener is the first on the page, so it is asked before every other; Esc closes the sheet. */
   document.addEventListener('keydown',e=>{
-    if(!dcIsOpen())return;
+    /* Esc closes the phone's More row first, whatever round is under it */
+    const more=e.key==='Escape'&&document.querySelector('.tabs.more'); if(more){e.stopImmediatePropagation();e.preventDefault();more.classList.remove('more');return;}
+    if(!dcIsOpen()){
+      /* a sheet or the key list over a card: the same rule. What is typed into a field of the sheet, or pressed on a part of it that has
+         keys of its own, is let through; the tone coach in its sheet is asked for its own keys */
+      const up=['keyHelp','shSheet'].map(id=>document.getElementById(id)).find(m=>m&&m.style.display==='flex'); if(!up)return;
+      if(up.contains(e.target)&&e.target.closest('input,textarea,select,[onkeydown],[contenteditable]'))return;
+      e.stopImmediatePropagation(); const help=up.id==='keyHelp';
+      if(e.key==='Escape'||(help&&e.key==='?')){e.preventDefault();if(help)up.style.display='none';else if(!shAsking()){shClose();if(view==='my')renderMy();}return;}
+      if(TC.host&&!help)tcKey(e);
+      if(!e.defaultPrevented)shRowKey(e); if(!e.defaultPrevented&&!help)shSheetKey(e);
+      if(!e.defaultPrevented&&!up.contains(e.target)&&e.key!=='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)e.preventDefault();
+      return;
+    }
     /* the one sheet opened from inside the dictionary (the guide, a label's sheet: shFront) lies in front of it: the keys are that sheet's, Esc closes it */
     const front=document.getElementById('shSheet');
     if(front&&front.style.display==='flex'&&(document.getElementById('dcSheet').compareDocumentPosition(front)&4)){
@@ -191,6 +225,8 @@ function bootListen(){
   document.addEventListener('keydown',shRowKey,true);   /* Enter or space on a row is a tap on it (js/shell.js) */
   document.addEventListener('keydown',e=>{
     if(view!=='rev'||!cur||TC.host)return; if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+    const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+    const sheet=document.getElementById('shSheet');if(sheet&&sheet.style.display==='flex')return;
     if(e.code==='Space'&&!revealed){e.preventDefault();reveal();}
     else if(revealed&&['1','2','3','4'].includes(e.key)){grade(parseInt(e.key));}
   });
@@ -219,7 +255,6 @@ function bootListen(){
       if(dq.state==='ask'&&q.opts&&['1','2','3','4'].includes(e.key)){e.preventDefault();drillPick(+e.key-1);}
       else if(dq.state==='ask'&&q.mode==='dict'&&e.code==='Space'){e.preventDefault();dq.state='reveal';renderDrill();}
       else if(dq.state==='done'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();drillNext();}
-      else if(e.key==='r'&&q.w){e.preventDefault();speakWord(q.w.id);}
     }
   });
   /* flush on the way out */
@@ -255,7 +290,7 @@ function bootListen(){
   document.addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey)return; const tg=e.target; if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
     if(e.key==='?'){e.preventDefault();toggleKeyHelp();return;}
-    if(e.key==='Escape'){const h=document.getElementById('keyHelp');if(h&&h.style.display!=='none'){h.style.display='none';return;}if(document.body.classList.contains('focus')){document.body.classList.remove('focus');return;}}
+    if(e.key==='Escape'){if(document.body.classList.contains('focus')){document.body.classList.remove('focus');return;}}
     if(e.key==='f'&&view==='rev'){e.preventDefault();document.body.classList.toggle('focus');return;}
     if(e.defaultPrevented)return;                  /* a screen took the key for itself (m, the meaning, in the sitting) */
     const v=KEYMAP[e.key]; if(v&&!e.shiftKey){e.preventDefault();go(v);}
@@ -271,8 +306,9 @@ function bootListen(){
     else if((e.key==='Enter'||e.code==='Space')&&WP.state==='done'){e.preventDefault();e.stopImmediatePropagation();wpNext();}
     else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();wpHome();}
   },true);
+  document.addEventListener('keydown',tcKey,true);   /* the tone coach (js/tone.js); before the map below, which keeps the letters it uses */
   /* keyboard map: never while a drill is running, never a no-op restart of the same view */
-  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if(shAsking()||(view==='drill'&&dq)||(KEYMAP[e.key]===view)||(view==='drill'&&drillMode==='mtest')||(view==='drill'&&drillMode==='wp'&&WP.qs&&WP.i<WP.qs.length)||(view==='drill'&&drillMode==='sn'&&SN.R&&SN.R.k<SN.R.qs.length)||(view==='drill'&&drillMode==='listen'&&LS.mode==='item')||(view==='drill'&&drillMode==='tocfl'&&T.run&&!T.run.end))e.stopImmediatePropagation();} },true);
+  document.addEventListener('keydown',e=>{ if(e.defaultPrevented)return; if(KEYMAP[e.key]&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return; if(KEYMAP[e.key]===view||bootBusy())e.stopImmediatePropagation();} },true);
   spInit();   /* swipes on a card whose grade buttons show, and the tap that turns a review card (js/shell.js) */
   pkInit();   /* press and hold a Chinese word for its quick entry (js/dict.js) */
   document.addEventListener('keydown',e=>{if(view!=='rev'||!cur||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='u'){e.preventDefault();doUndo();}});
@@ -288,19 +324,6 @@ function bootListen(){
       tip.textContent=pull>110?'↻ release to refresh':'↓ pull to refresh';tip.style.opacity=Math.min(1,pull/110);tip.style.transform='translate(-50%,'+Math.min(56,pull/2.2)+'px)';},{passive:true});
     document.addEventListener('touchend',()=>{if(y0!==null&&pull>110&&window.scrollY<=0){tip.textContent='Refreshing…';appRefresh();}else rest();y0=null;},{passive:true});
   })();
-  /* keyboard, for the Mac: Space records (and stops), Enter moves on, A tries again, L listens, Esc closes the sheet */
-  document.addEventListener('keydown',e=>{
-    const on=TC.host||(view==='drill'&&drillMode==='tcoach'&&!dq&&TC.list.length&&TC.i<TC.list.length);
-    if(!on||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||''))return;
-    const st=TC.state;
-    if(e.code==='Space'&&(st==='ask'||st==='rec'||st==='cal')){e.preventDefault();tcRecord();}
-    else if(e.key==='Enter'&&st==='done'){e.preventDefault();tcNext();}
-    else if((e.key==='a'||e.key==='A')&&st==='done'){tcAgain();}
-    else if((e.key==='l'||e.key==='L')&&(st==='ask'||st==='done')){tcSay();}
-    else if(e.key==='Escape'&&TC.host){tcQuickClose();}
-    else return;
-    e.stopImmediatePropagation();
-  },true);
   document.addEventListener('keydown',e=>{
     if(view!=='my'||MY.mode!=='study'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
     const tg=e.target; if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
@@ -325,8 +348,9 @@ function bootListen(){
 }
 
 function bootStart(){
+  try{myMark();}catch(e){}   /* js/my-words.js: the ids this browser has given out */
   if(window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
-  Object.keys(VOICE_PACKS).filter(v=>v!=='f').forEach(v=>{
+  Object.keys(VOICE_PACKS).filter(v=>v!=='f'&&!VOICE_PACKS[v].unbuilt).forEach(v=>{
     fetch('assets/'+VOICE_PACKS[v].file+'-index.json').then(r=>{VOICE_OK[v]=r.ok;}).catch(()=>{VOICE_OK[v]=false;})
       .then(()=>{try{if(VOICE_OK[v]&&view==='set')renderSet();}catch(e){}});
   });
