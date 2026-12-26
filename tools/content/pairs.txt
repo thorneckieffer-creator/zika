@@ -650,9 +650,9 @@ side: 再 | 票再貴，我也要買。 | However expensive the tickets are, I'm
 天氣___熱，他也穿著那件外套。 | 再 | However hot it gets, he keeps that jacket on. | 熱, then 也 → 再.
 
 # Book 3 Lesson 6 (25 December 2026). Written from the vocabulary and grammar of that lesson, checked by
-# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). Two of the four use pick: lines:
-# 一方面 and 一邊 are both said twice, so a blank beside the other half would give the answer away, and 不說 and
-# 不但 stand in different places, so only whole sentences can ask "may 不說 take two good things?".
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). One of the four uses pick: lines:
+# 一方面 and 一邊 are both said twice, so a blank beside the other half would give the answer away. 不說 and 不但 are
+# asked by their place alone: two reviewers said on 26 December that 不說 is said of good things too (docs/content.md).
 == yinweicai | 因為…才／因為…所以 | 1.10 → 3.6
 choices: 才 / 所以
 test: "Only because": the one reason, without which it would not have happened; always something already done, often ending in 的 → 才. A plain cause and its result, or anything still to come (a plan, tomorrow) → 所以.
@@ -672,10 +672,10 @@ side: 所以 | 我因為錯過了公車，所以走路回家了。 | I missed th
 
 == bushuo | …不說，也／不但…還 | 3.4 → 3.6
 choices: 不說 / 不但
-test: …不說，…也 is only for complaining: the first complaint, 不說, then a second one on top. Two good things take 不但 + A，還 + B. The place differs too: 不說 follows the first complaint, 不但 stands before A.
+test: Look at the place. 不說 comes after the first point, right before the comma, and 也 follows: 貴不說，也…. 不但 stands before the first point, and 還 follows: 不但貴，還…. In meaning they are close; …不說 is mostly for piling up complaints, 不但…還 is for good and bad alike.
 points: 不說=g36-2 不但=g34-1
-side: 不說 | 這個市集的蔬菜貴不說，也不新鮮。 | The vegetables at this market are expensive, and what's worse, they aren't fresh: two complaints.
-side: 不但 | 這個市集的蔬菜不但便宜，還很新鮮。 | The vegetables at this market are not only cheap, they're fresh too: two good things.
+side: 不說 | 這個市集的蔬菜貴不說，也不新鮮。 | The vegetables at this market are expensive, and what's worse, they aren't fresh: 不說 after the first complaint.
+side: 不但 | 這個市集的蔬菜不但便宜，還很新鮮。 | The vegetables at this market are not only cheap, they're fresh too: 不但 before the first point.
 那家餐廳的菜貴___，老闆也不太友善。 | 不說 | That restaurant is expensive, and on top of that the owner isn't very friendly. | Two complaints; 不說 follows the first → 不說.
 這種番茄___長得快，還特別甜。 | 不但 | This kind of tomato not only grows fast, it's especially sweet too. | Two good things; 不但 stands before the first → 不但.
 住在鄉下交通不方便___，晚上也沒什麼地方可以去。 | 不說 | Living in the countryside, getting around is a nuisance, and what's more there's nowhere to go at night. | Two complaints, the second on top of the first → 不說.
@@ -685,8 +685,8 @@ side: 不但 | 這個市集的蔬菜不但便宜，還很新鮮。 | The vegetab
 這班捷運擠___，冷氣也壞了。 | 不說 | This MRT train is packed, and to make things worse the air conditioning is broken. | Two complaints; 不說 follows the first → 不說.
 這間套房___離捷運站很近，還比我現在住的便宜。 | 不但 | This studio is not only close to the MRT, it's cheaper than where I live now. | Two good points → 不但…還.
 種菜辛苦___，收入也不穩定。 | 不說 | Growing vegetables is hard work, and on top of that the income isn't steady. | Two complaints → …不說，…也.
-pick: 表哥種的蔬菜不但新鮮，還很便宜。 | 表哥種的蔬菜新鮮不說，也很便宜。 || The vegetables my cousin grows are not only fresh, they're cheap too. || Two good things → 不但…還. …不說 is only for complaining.
-pick: 那個農村不但安靜，還很漂亮。 | 那個農村安靜不說，也很漂亮。 || That village is not only quiet, it's pretty too. || Nothing here is a complaint → 不但…還, not …不說.
+表哥種的蔬菜___新鮮，還很便宜。 | 不但 | The vegetables my cousin grows are not only fresh, they're cheap too. | It stands before the first point, 新鮮, and 還 follows → 不但.
+那個農村___安靜，還很漂亮。 | 不但 | That village is not only quiet, it's pretty too. | It stands before the first point, 安靜, and 還 follows → 不但.
 
 == yifangmian | 一方面／一邊 | 2.1 → 3.6
 choices: 一方面 / 一邊
@@ -726,7 +726,7 @@ side: 再說 | 我不去那家店了，太遠了，再說，今天還下雨。 |
 # yet so or not known, though the card lets 就算 grant a fact as well: a granted fact with 也 could take either word.
 == luan | 亂／隨便 | 3.6 → 3.7
 choices: 亂 / 隨便
-test: Blaming: it is done wildly, with no care or sense, and should not be → 亂. Handing over the choice: do it as you like, anything will do (to a guest, or "I don't mind") → 隨便.
+test: Wild or messy, with no order or sense in it → 亂. An invitation, or "anything will do, I don't mind" → 隨便. When someone is blamed for doing a thing without thinking, both are said (亂停車, 隨便停車), so that is not asked here.
 points: 亂=g37-1
 side: 亂 | 室友把鞋子亂放，門口都是他的鞋子。 | My roommate leaves his shoes any old where, and the doorway is full of them: a complaint.
 side: 隨便 | 請進，鞋子隨便放就好。 | Come in, just put your shoes wherever you like: an invitation.
@@ -734,13 +734,13 @@ side: 隨便 | 請進，鞋子隨便放就好。 | Come in, just put your shoes 
 歡迎歡迎！位子很多，你們___坐。 | 隨便 | Welcome, welcome! There are plenty of seats; sit wherever you like. | An invitation to guests → 隨便坐. 亂坐 would blame them.
 小狗一到公園就___跑，我追都追不上。 | 亂 | The puppy tears off in every direction the moment we reach the park, and I can't catch up with it. | Running wild, with no sense in it → 亂跑.
 不用介紹，我只是___看看。 | 隨便 | No need to show me anything; I'm just having a look around. | Looking as I please, with nothing in mind → 隨便看看.
-他一拿到薪水就___花錢，還不到月底就沒錢付房租了。 | 亂 | He throws his money around the moment he is paid, and has nothing left for the rent before the month is out. | Spending with no thought for what comes of it → 亂花錢.
+弟弟的房間很___，地上都是髒衣服。 | 亂 | My little brother's room is a mess; there are dirty clothes all over the floor. | A messy room, after 很 → 亂.
 桌上的水果你___吃，不用客氣。 | 隨便 | Help yourself to the fruit on the table; no need to be polite. | The choice is handed to the guest → 隨便吃.
-妹妹的孩子在牆上___畫，房東看了很生氣。 | 亂 | My sister's kid scribbled all over the wall, and the landlord was furious when he saw it. | Done where it should not be, and someone minds → 亂畫.
+小孩子玩了一個下午，客廳全___了。 | 亂 | The kids played all afternoon, and the living room is a complete mess. | It has got messy, with 了 → 亂了.
 今天我請客，菜單上的菜你們___點。 | 隨便 | It's my treat today; order whatever you like from the menu. | An invitation: any dish you please → 隨便點.
-他一生氣就___罵人，所以沒有人想跟他住在一起。 | 亂 | When he gets angry he shouts at whoever is nearest, so nobody wants to live with him. | Wild, and no reason behind it → 亂罵人.
+狗一看到球就在客廳裡___跑，把東西都弄壞了。 | 亂 | The moment the dog sees a ball it tears around the living room, and it has broken everything. | Running wild, with no sense in it → 亂跑.
 我不太餓，晚飯___吃一點就好。 | 隨便 | I'm not very hungry; a little of anything will do for dinner. | Anything will do, I don't mind → 隨便吃一點.
-那個人開車常常___按喇叭，吵死了。 | 亂 | That man is always honking his horn for nothing when he drives; the noise is unbearable. | No need for it, and the speaker minds → 亂按喇叭.
+颱風走了以後，路上很___，到處都是垃圾。 | 亂 | After the typhoon the streets were a mess, with rubbish everywhere. | Messy, after 很 → 亂.
 這些舊書我不要了，你喜歡的話就___拿。 | 隨便 | I don't want these old books any more; if you like them, take whichever you want. | The choice is yours → 隨便拿.
 
 == jiusuan | 就算／雖然 | 2.3 → 3.7
@@ -769,7 +769,7 @@ side: 就算 | 就算房東不同意，我也要養狗。 | Even if the landlord
 side: 不管 | 不管房東同不同意，我都要養狗。 | Whether the landlord agrees or not, I'm getting a dog: either answer to 同不同意.
 ___誰從門口走過去，鄰居的狗都會叫。 | 不管 | Whoever walks past the door, the neighbour's dog barks. | 誰 is a question word, with 都 → 不管.
 ___明天放假，我也得六點起來帶狗出去散步。 | 就算 | Even if tomorrow is a day off, I still have to get up at six to walk the dog. | One plain case, then 也 → 就算. 不管 would need 放不放假.
-___下班多晚，她回家以後都會先帶狗出去走走。 | 不管 | However late she gets off work, the first thing she does at home is take the dog out. | 多晚 is a question form, with 都 → 不管.
+___多晚下班，她回家以後都會先帶狗出去走走。 | 不管 | However late she gets off work, the first thing she does at home is take the dog out. | 多晚 is a question form, with 都 → 不管.
 ___爸媽反對，她也要領養那隻小狗。 | 就算 | Even if her parents object, she is going to adopt that puppy. | One plain case, then 也 → 就算. 不管 would need 反對不反對.
 ___你想養狗還是養貓，都得先問房東。 | 不管 | Whether you want a dog or a cat, you have to ask the landlord first. | A 還是 B, either one, with 都 → 不管.
 ___你每天幫牠洗澡，牠也會把自己弄得很髒。 | 就算 | Even if you give it a bath every day, it will still get itself filthy. | One plain case, then 也 → 就算.
@@ -808,7 +808,7 @@ side: 而是 | 他不是在圖書館，而是在宿舍。 | He isn't in the libr
 
 == zaojiu | 早就／已經 | 1.11 → 3.8
 choices: 早就 / 已經
-test: Long before now, and old news to the speaker ("ages ago", "long since"; it keeps its 了) → 早就. A plain "already", or a time that is not long ago (剛剛, 今天早上), or 快…了 → 已經.
+test: Long before now, and old news to the speaker ("ages ago", "long since"; usually with 了 at the end) → 早就. A plain "already", or a time that is not long ago (剛剛, 今天早上), or 快…了 → 已經.
 points: 早就=g38-4
 side: 早就 | 這本書我早就看完了。 | I finished this book ages ago: old news, long before you asked.
 side: 已經 | 這本書我已經看完了。 | I've already finished this book: it is done, and that is all it says.
@@ -837,7 +837,7 @@ side: 但是 | 大家都到了，但是他還沒來。 | Everyone is here, but h
 我想多修一門課，___學校規定一個學期最多只能修二十五個學分。 | 但是 | I'd like to take one more course, but the school's rule is twenty-five credits a term at most. | In front of the subject 學校 → 但是.
 表哥國中畢業就去當學徒，他現在的薪水___比我這個碩士還高。 | 卻 | My cousin became an apprentice straight out of junior high, yet he now earns more than I do with my master's degree. | After the subject 他現在的薪水 → 卻.
 父母希望他當公務員，___他卻想開麵包店。 | 但是 | His parents hope he will become a civil servant, but he wants to open a bakery instead. | In front of the subject 他 → 但是; 卻 is already in its own place after 他.
-這間套房離捷運站很遠，房租___比別的地方貴。 | 卻 | This studio is a long way from the MRT, yet the rent is higher than anywhere else. | After the subject 房租 → 卻.
+這間套房離捷運站很遠，房租___比別的地方貴。 | 卻 | This studio is a long way from the MRT, yet the rent is higher than in other places. | After the subject 房租 → 卻.
 坐捷運比較快，___公車站就在我家門口。 | 但是 | The MRT is faster, but the bus stop is right outside my door. | In front of the subject 公車站 → 但是.
 大家都說那家牛肉麵很好吃，我___覺得太鹹了。 | 卻 | Everyone says that place's beef noodles are great, yet I find them too salty. | After the subject 我 → 卻. ✗ 我但是.
 他沒有大學學歷，___老闆還是決定錄取他。 | 但是 | He has no university degree, but the boss decided to hire him all the same. | In front of the subject 老闆 → 但是.

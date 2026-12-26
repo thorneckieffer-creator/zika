@@ -102,7 +102,7 @@
 # 分手
 他們上個月分手了。 | Tāmen shàng ge yuè fēnshǒu le. | They broke up last month. | 分手 |  | 他們上個月就不在一起了。
 我跟男朋友分手已經半年了。 | Wǒ gēn nánpéngyǒu fēnshǒu yǐjīng bàn nián le. | It's already been half a year since my boyfriend and I broke up. | 分手
-跟女朋友分手以後，他心情很差(chà)，連飯都吃不下。 | Gēn nǚpéngyǒu fēnshǒu yǐhòu, tā xīnqíng hěn chà, lián fàn dōu chī bú xià. | Since breaking up with his girlfriend he's been really down; he can't even eat. | 分手
+跟女朋友分手以後，他心情很差，連飯都吃不下。 | Gēn nǚpéngyǒu fēnshǒu yǐhòu, tā xīnqíng hěn chā, lián fàn dōu chī bú xià. | Since breaking up with his girlfriend he's been really down; he can't even eat. | 分手
 
 # 緊張
 別緊張，慢慢說。 | Bié jǐnzhāng, mànmàn shuō. | Don't be nervous; take your time. | 緊張
@@ -270,9 +270,9 @@
 聽說他在追我室友，我室友居然一點都不知道。 | Tīngshuō tā zài zhuī wǒ shìyǒu, wǒ shìyǒu jūrán yìdiǎn dōu bù zhīdào. | I hear he is after my roommate, and my roommate, of all things, has no idea. | 追 | g35-6
 
 # 自由
-一個人住很自由。 | Yí ge rén zhù hěn zìyóu. | Living alone is very free. | 自由
+一個人住很自由。 | Yí ge rén zhù hěn zìyóu. | Living alone gives you a lot of freedom. | 自由
 對我阿姨來說，自由比什麼都重要。 | Duì wǒ āyí lái shuō, zìyóu bǐ shénme dōu zhòngyào. | For my aunt, freedom matters more than anything. | 自由 | g34-7 | 我阿姨覺得自由最重要。
-一個人住是很自由，可是生病的時候沒有人照顧。 | Yí ge rén zhù shì hěn zìyóu, kěshì shēngbìng de shíhòu méiyǒu rén zhàogù. | Living alone is free, true, but there is nobody to look after you when you are ill. | 自由 | g33-4
+一個人住是很自由，可是生病的時候沒有人照顧。 | Yí ge rén zhù shì hěn zìyóu, kěshì shēngbìng de shíhòu méiyǒu rén zhàogù. | Living alone does give you freedom, but there is nobody to look after you when you are ill. | 自由 | g33-4
 
 # 獨立
 她從小就很獨立。 | Tā cóng xiǎo jiù hěn dúlì. | She has been independent since she was little. | 獨立 |  | 她從小什麼事都自己來。
@@ -377,7 +377,7 @@
 收到奇怪的訊息不要亂點，很容易被騙。 | Shōudào qíguài de xùn xí búyào luàn diǎn, hěn róngyì bèi piàn. | When you get a strange message, don't just tap on it; it's very easy to get scammed. | 亂… | g37-1
 這個問題我不太懂，不敢亂回答。 | Zhège wèntí wǒ bútài dǒng, bù gǎn luàn huídá. | I don't really understand this question, so I don't dare give just any answer. | 亂… | g37-1 | 這個問題我不太懂，所以不敢隨便回答。
 你不知道就不要亂說，他們並沒有分手。 | Nǐ bù zhīdào jiù búyào luàn shuō, tāmen bìng méiyǒu fēnshǒu. | If you don't know, don't go making things up; they haven't broken up at all. | 亂… | g37-1 | 你不清楚就別隨便說話，他們其實還在一起。
-公園裡車子不多，可是你還是別讓狗亂跑。 | Gōngyuán lǐ chēzi bù duō, kěshì nǐ háishì bié ràng gǒu luàn pǎo. | There aren't many cars in the park, but you still shouldn't let the dog run wild. | 亂… | g37-1
+這條巷子車子不多，可是你還是別讓狗亂跑。 | Zhè tiáo xiàngzi chēzi bù duō, kěshì nǐ háishì bié ràng gǒu luàn pǎo. | There aren't many cars in this lane, but you still shouldn't let the dog run loose. | 亂… | g37-1
 
 # g37-2 各 V 各的
 這頓飯我們各付各的吧。 | Zhè dùn fàn wǒmen gè fù gè de ba. | Let's each pay for our own on this meal. | 各…各的 | g37-2 | 這頓飯我們分開付吧。
@@ -393,7 +393,7 @@
 就算你不說，我也知道。 | Jiù suàn nǐ bù shuō, wǒ yě zhīdào. | Even if you don't say it, I know. | 就算…也 | g37-3 | 不用你說，我早就知道了。
 就算再忙，你也應該打個電話給爺爺奶奶。 | Jiù suàn zài máng, nǐ yě yīnggāi dǎ ge diànhuà gěi yéye nǎinai. | However busy you are, you should still give your grandparents a call. | 就算…也 | g37-3
 就算薪水再高，我也不想做每天都要加班的工作。 | Jiù suàn xīnshuǐ zài gāo, wǒ yě bù xiǎng zuò měitiān dōu yào jiābān de gōngzuò. | Even if the pay were higher still, I wouldn't want a job with overtime every day. | 就算…也 | g37-3
-這隻狗很聽話，就算沒人看著，牠也不會亂咬東西。 | Zhè zhī gǒu hěn tīnghuà, jiù suàn méi rén kàn zhe, tā yě búhuì luàn yǎo dōngxi. | This dog is very well behaved; even with no one watching, it won't chew on things. | 就算…也 | g37-3
+這隻狗很聽話，就算沒人看(kān)著，牠也不會亂咬東西。 | Zhè zhī gǒu hěn tīnghuà, jiù suàn méi rén kān zhe, tā yě búhuì luàn yǎo dōngxi. | This dog is very well behaved; even with no one watching, it won't chew on things. | 就算…也 | g37-3
 就算明天考試，我今天晚上也要去看那場演唱會。 | Jiù suàn míngtiān kǎoshì, wǒ jīntiān wǎnshàng yě yào qù kàn nà chǎng yǎnchànghuì. | Even if there's a test tomorrow, I'm going to that concert tonight. | 就算…也 | g37-3 | 不管明天考不考試，我今天晚上都要去看那場演唱會。
 現在路上大塞車，我就算走路去，也比坐公車快。 | Xiànzài lùshàng dà sāichē, wǒ jiù suàn zǒulù qù, yě bǐ zuò gōngchē kuài. | The roads are jammed right now; even if I walked, I'd get there faster than by bus. | 就算…也 | g37-3
 就算全家人都反對，她也要領養那隻老狗。 | Jiù suàn quánjiā rén dōu fǎnduì, tā yě yào lǐngyǎng nà zhī lǎo gǒu. | Even if the whole family is against it, she is going to adopt that old dog. | 就算…也 | g37-3 | 不管家人怎麼反對，她都要領養那隻老狗。

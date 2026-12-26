@@ -1,6 +1,6 @@
 # lesson: B3 L7
 # Book 3 Lesson 7: pets as family, and families of every kind. Original listening items, written for 字卡.
-# 得 "must" is forced to děi, 著 to zháo in 睡不著, 睡著 and 著急, and 教 "to teach" to jiāo wherever it stands alone; 教養 (jiào) is the course's word.
+# 得 "must" is forced to děi, 著 to zháo in 睡不著, 睡著, and 教 "to teach" to jiāo wherever it stands alone; 教養 (jiào) is the course's word.
 
 == d1 | dialogue | The dog upstairs
 A: 你昨天晚上睡得好嗎？樓上鄰居的狗又叫了一整夜。 | Did you sleep well last night? The upstairs neighbour's dog barked all night again.
@@ -41,16 +41,16 @@ q: 帶寵物坐捷運有什麼規定？ | What is the rule for taking a pet on t
 
 == d4 | dialogue | My aunt, happily single
 A: 照片上這位是你阿姨嗎？這麼漂亮，工作能力又強，怎麼還單身？ | Is this your aunt in the photo? So pretty, and so capable at work too: how come she's still single?
-B: 她念大學的時候是學校的風雲人物，追她的人可多了，不過她一個也沒答應。 | When she was at university she was the star of the campus, and no end of men were after her, but she never said yes to a single one.
+B: 她念大學的時候是學校的風雲人物，追她的人非常多，不過她一個也沒答應。 | When she was at university she was the star of the campus, and no end of men were after her, but she never said yes to a single one.
 A: 為什麼？ | Why not?
 B: 她說她不想結婚，一來她自己賺的錢夠用，生活很獨立，二來一個人比較自由，時間都可以自己安排。 | She says she doesn't want to marry: for one thing she earns enough herself and lives very independently, and for another you are freer on your own, with all your time yours to arrange.
-A: 家裡的人不著(zháo)急嗎？ | Isn't the family anxious about it?
+A: 家裡的人不著急嗎？ | Isn't the family anxious about it?
 B: 我媽比誰都急，常常說她老了以後身邊沒有伴，會很孤單。 | My mum is more anxious than anyone; she keeps saying that when my aunt is old she'll have no companion at her side and will be very lonely.
 A: 那你阿姨怎麼說？ | And what does your aunt say?
 B: 她說她的好朋友很多，再說結了婚也不一定幸福。她每年出國玩一個月，很享受這種單身貴族的生活。 | She says she has plenty of good friends and, besides, getting married doesn't guarantee happiness. She goes abroad for a month every year and thoroughly enjoys this footloose single life.
 q: 阿姨為什麼不想結婚？ | Why doesn't the aunt want to marry? | *她生活獨立，又喜歡一個人的自由 | 追她的人太少了 | 她工作太忙，沒時間交男朋友 | 她怕結婚以後不能出國玩
 q: B的媽媽擔心什麼？ | What is B's mother worried about? | 阿姨賺的錢不夠用 | 阿姨每年出國花太多錢 | 阿姨的朋友太少 | *阿姨老了以後身邊沒有人陪
-q: 阿姨覺得自己現在的生活怎麼樣？ | What does the aunt think of her life now? | 很孤單，想趕快找個伴 | *很自由，她很享受 | 工作太忙，沒時間安排旅行 | 家人太著(zháo)急，讓她壓力很大
+q: 阿姨覺得自己現在的生活怎麼樣？ | What does the aunt think of her life now? | 很孤單，想趕快找個伴 | *很自由，她很享受 | 工作太忙，沒時間安排旅行 | 家人太著急，讓她壓力很大
 
 == d5 | dialogue | Living together first
 A: 聽說你跟男朋友同居了？住在一起的感覺怎麼樣？ | I hear you've moved in with your boyfriend? What's it like living together?
@@ -72,7 +72,7 @@ A: 那養家的責任不就全靠你一個人了？ | So doesn't supporting the 
 B: 是啊。我的薪水本來就比他高得多，所以我們說好，我負擔家裡的生活費，他負責教養孩子。 | It does. My salary was always a good deal higher than his, so we agreed that I would bear the household's living costs and he would be in charge of bringing up the children.
 A: 你公公沒有意見嗎？ | Doesn't your father-in-law have something to say about that?
 B: 一開始很有意見，他覺得男人應該出去賺錢。後來他看到兩個孩子又健康又懂事，就接受了，現在還常常跟鄰居說，他兒子比誰都會帶孩子。 | He had plenty to say at first; he felt a man ought to go out and earn. Later he saw how healthy and sensible the two children are, and he accepted it; now he's always telling the neighbours that his son is better with children than anyone.
-A: 這樣也很好。誰養家、誰帶孩子，兩個人說好了就行。 | That's a good arrangement too. Who supports the family and who minds the children: as long as the two of you have agreed, that's all that matters.
+A: 這樣也很好。誰養家、誰帶孩子，兩個人說好了就好。 | That's a good arrangement too. Who supports the family and who minds the children: as long as the two of you have agreed, that's all that matters.
 q: B家的孩子平常是誰照顧的？ | Who usually looks after the children in B's family? | B的公公 | *B的先生 | B自己 | 鄰居
 q: 他們為什麼這樣安排？ | Why did they arrange things this way? | *B賺的錢比先生多 | B的先生找不到工作 | 公公覺得男人應該帶孩子 | B不會煮飯，也不會改作業
 q: 公公後來為什麼接受了？ | Why did the father-in-law come to accept it? | 鄰居都說他兒子很會帶孩子 | B答應以後不再加班 | *他看到孩子被教(jiāo)得很好 | 他兒子又出去賺錢了
@@ -86,7 +86,7 @@ T: 你爺爺不擔心自己，只擔心狗沒有人照顧。 | Your grandfather 
 T: 我跟他說了，狗現在在我家，我會給牠東西吃，晚上也會帶牠出去走走，請他放心。 | I have told him the dog is at my place now, that I'll feed it and take it out for a walk in the evening too, and that he needn't worry.
 T: 自從你奶奶過世以後，他就把這隻狗當成家人。有了這個伴，他才不再那麼孤單了。 | Ever since your grandmother passed away he has treated this dog as one of the family. It's only with this companion that he stopped being so lonely.
 T: 你下班以後有空的話，請到醫院來看看他。他住在三樓。 | If you are free after work, please come to the hospital to see him. He is on the third floor.
-q: 爺爺今天早上怎麼了？ | What happened to the grandfather this morning? | 在公園被狗咬了 | *帶狗散步的時候跌倒了 | 在醫院的三樓跌倒了 | 找不到他的狗，很著(zháo)急
+q: 爺爺今天早上怎麼了？ | What happened to the grandfather this morning? | 在公園被狗咬了 | *帶狗散步的時候跌倒了 | 在醫院的三樓跌倒了 | 找不到他的狗，很著急
 q: 鄰居是怎麼知道爺爺出事的？ | How did the neighbour know something had happened to the grandfather? | 爺爺打電話請他幫忙 | 醫院的醫生告訴他的 | *他聽到狗一直叫 | 他也在公園裡散步
 q: 狗今天晚上在哪裡？ | Where is the dog tonight? | 在醫院陪爺爺 | *在鄰居家 | 在爺爺家，沒有人照顧 | 在公園裡
 

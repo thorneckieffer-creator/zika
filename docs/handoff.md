@@ -1,12 +1,12 @@
-# Handoff — 25 December 2026
+# Handoff — 26 December 2026
 
 Read [master-plan.md](master-plan.md) first, above all its "Change of direction"; this file says where the work stands. Replace it at the end of each session.
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**Ready to push, waiting for his yes:** v84, Kate's voice (below), on the branch `kate`.
+**Ready to push, waiting for his yes:** v85 (below).
 
-**What is live:** v83, pushed on 26 December: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v84, Kate's voice, pushed on 26 December on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 
@@ -16,9 +16,17 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **And v82, Release D of prompt 11: Lesson 7.** The checker failed its first pass (fingerprint a0bb6485cf0d) and passed the second (b9a7a21421e1, 26 December).
 
+## v85 (four rounds, Round 1): the Chinese of Lessons 5 to 8
+
+His request of 26 December: four rounds, in order: check the Chinese; fix the known bugs; try to break it; finish prompt 09, parts 2 to 4. No new features, no change of looks, nothing pushed.
+
+- **What it is:** content only; [content.md](content.md) and [decisions.md](decisions.md) say what changed and why.
+- **For him:** `~/Desktop/zika-ask-teacher.txt`, 40 lines, worst first. The long lists are kept as they were.
+- **Not tested by anyone:** a native speaker has read none of it.
+
 ## v84 (prompt 12): Kate's voice
 
-Built on the branch `kate` (`.claude/worktrees/kate`), on top of v83. Not pushed. The checker failed its first pass (fingerprint 30eeab096940: an older in-browser snapshot, or "Undo pull", took Kate away and then a later choice with her; "Download now" claimed a voice it had not stored). It passed the second (fingerprint 4925473d2f3e, 26 December).
+Built on the branch `kate` (`.claude/worktrees/kate`), on top of v83. Live since 26 December. The checker failed its first pass (fingerprint 30eeab096940: an older in-browser snapshot, or "Undo pull", took Kate away and then a later choice with her; "Download now" claimed a voice it had not stored). It passed the second (fingerprint 4925473d2f3e, 26 December).
 
 - **What it is:** `audio-kate` (2,438 clips, 11.1 MB) and the wiring; [voice.md](voice.md#kate-elevenlabs-the-pack) has all of it, [decisions.md](decisions.md) the reasons.
 - **Also repaired:** the tone coach drew 種 zhòng and 長 zhǎng from the clip of the other reading; a voice that had fallen back to 曉臻 could not be asked for again without a reload; "Download now" stored an old address of the stroke data.
@@ -72,7 +80,7 @@ Written while the checker had v81, by seven writers, one per file, none of whom 
   - Build 5 for 不再…了 marked a sayable order wrong (the subject could stand in either clause): that sentence is now 她已經不再每個週末都回家了。 The same can happen in any two-clause sentence of 排一排 whose subject can move; nothing guards against it.
   - A lesson's "…" sheet listed a pair whose sentences wait for a later lesson (就算／不管 on Book 3 Lesson 1's), and a tap answered "No pairs in these lessons yet": such a pair is now counted in a line below the list, not listed.
   - Two harness steps hold the first and the last of these (`a-word-listed-twice`, `a-lesson-sheet-offers-what-starts`), in every `lesson-N-practice`.
-- **Left as the checker found them, older than this release:** 星期 and 女朋友 cut into single characters in stories; listening pinyin lower-case after a full stop inside a line; "Build the sentence" in the grammar drill with tiles such as 事我 and a lone comma; Today's head a day behind the log's key just after midnight; `audio-me-index.json` answering 404.
+- **Left as the checker found them, older than this release:** 星期 and 女朋友 cut into single characters in stories; "Build the sentence" in the grammar drill with tiles such as 事我 and a lone comma; Today's head a day behind the log's key just after midnight; `audio-me-index.json` answering 404.
 - **Start-up, measured** as before: v81 37 ms, v82 36–37 ms to load, 45 scripts both; the scripts read at start-up grow from 2,576,304 to 2,624,920 bytes (Lesson 7's usage phrases, pairs and stories). The sentences and the listening items still load on demand (`lesson-7-practice` fails if either is there at start-up).
 - **Harness:** `lesson-7-practice` on 9 January at three sizes. The full run against v81's (4,934 steps of 182 runs): the saved state is the same in all 1,953 scripted steps the two share, nothing threw, the only page errors are the two deliberate ones. 14 pages differ, each as meant: a B3 L7 chip in Stories, "23 more pairs", the pair 就算／不管 on the sheet of Book 3 Lesson 1 (where 不管 is taught; its sentences are held back until Lesson 7, as for every pair), the index of a dictionary link. The pattern counts of Lessons 5 and 6 rise because 13 of Lesson 7's sentences name their patterns too. Of the 42 random-use runs 28 are identical, 11 tap something else where the content grew, and 3 (`area-my-words`, `area-review`, `area-review-tablet`) start from a saved state that takes one of two values in v81's recording as well: his class words come into My words before or after the clock's first tick, as their data file arrives. `swtest --from` v81: 22 checks. On the copy of his deck: 2,027 cards and his three My words unchanged, 26 to 29 December worked, the copy's sha256 unchanged. The grammar drill's head measured on all 70 questions of six lessons at three sizes: one line (18 px), the exit inside it, 25 names cut on the phone and none wider.
 - **Not tested by anyone:** whether a person in Taipei would say each line; the sound of any of it; real Safari, iPhone, iPad.

@@ -8,7 +8,7 @@
 叫: 狗叫 = a dog barks | 一直叫 = to keep barking | 叫個不停 = to bark without stopping | 樓上的狗叫了一個晚上。 = The dog upstairs barked all night. | 那隻狗看到不認識的人就叫。 = That dog barks whenever it sees someone it doesn't know.
 嗯: 嗯，好。 = Mm, OK. | 嗯，我知道了。 = Mm, got it. | 嗯，你說得對。 = Mm, you're right. | 嗯，我也這麼想。 = Mm-hm, I think so too.
 奶奶: 我奶奶 = my grandma | 爺爺奶奶 = Grandpa and Grandma | 奶奶做的菜 = Grandma's cooking | 我最愛吃奶奶做的菜。 = I love Grandma's cooking best of all. | 奶奶過世以後，爺爺一個人住。 = Since Grandma passed away, Grandpa has lived on his own.
-過世: 過世了 = has passed away | 過世以後 = after (someone) passed away | 已經過世了 = has already passed away | 我奶奶三年前過世了。 = My grandma passed away three years ago. | 他父親很早就過世了。 = His father passed away very early.
+過世: 過世了 = has passed away | 過世以後 = after (someone) passed away | 已經過世了 = has already passed away | 我奶奶三年前過世了。 = My grandma passed away three years ago. | 他父親很早就過世了。 = His father died many years ago.
 領養: 領養小孩 = to adopt a child | 領養流浪狗 = to adopt a stray dog | 以領養代替購買 = adopt, don't shop | 這隻狗是我們去年領養的。 = We adopted this dog last year. | 他們結婚十年了，打算領養一個孩子。 = They've been married ten years and plan to adopt a child.
 隻: 一隻狗 = a dog | 兩隻貓 = two cats | 這隻小狗 = this puppy | 那隻狗是誰的？ = Whose dog is that? | 我阿姨養了三隻貓。 = My aunt has three cats.
 可愛: 很可愛 = very cute | 真可愛 = so cute | 可愛的小狗 = a cute puppy | 這隻小貓好可愛！ = This kitten is so cute! | 她笑起來很可愛。 = She looks really sweet when she smiles.
@@ -91,7 +91,7 @@
 失業率: 失業率很高 = the unemployment rate is high | 失業率上升 = the unemployment rate goes up | 年輕人的失業率 = the unemployment rate among young people | 這幾年失業率越來越高。 = The unemployment rate has been climbing these past few years. | 失業率這麼高，找工作很不容易。 = With unemployment this high, finding a job is far from easy.
 門: 一門課 = a course | 這門課 = this course | 修五門課 = to take five courses | 這門課有三個學分。 = This course is worth three credits. | 你這學期修了幾門課？ = How many courses are you taking this term?
 讀書: 喜歡讀書 = to like studying | 專心讀書 = to concentrate on one's studies | 讀了四年書 = studied for four years | 她在圖書館讀書，別去吵她。 = She's studying in the library; don't go and disturb her. | 他在美國讀了四年書，去年才回來。 = He studied in the States for four years and only came back last year.
-學分: 三個學分 = three credits | 修學分 = to earn credits | 學分費 = fees charged per credit | 這門課有幾個學分？ = How many credits is this course worth? | 我還差(chà)六個學分才能畢業。 = I'm still six credits short of graduating.
+學分: 三個學分 = three credits | 修學分 = to earn credits | 學分費 = fees charged per credit | 這門課有幾個學分？ = How many credits is this course worth? | 我還差六個學分才能畢業。 = I'm still six credits short of graduating.
 修: 修課 = to take a course | 修輔系 = to do a minor | 修了五門課 = took five courses | 你下學期想修哪些課？ = Which courses do you want to take next term? | 我這學期修了二十個學分，快累死了。 = I'm taking twenty credits this term and I'm worn out.
 專心: 很專心 = very focused | 不專心 = not concentrating | 專心上課 = to pay attention in class | 外面太吵，我沒辦法專心。 = It's too noisy outside; I can't concentrate. | 上課的時候要專心，別看手機。 = Pay attention in class and don't look at your phone.
 修課: 修一門課 = to take one course | 去別的系修課 = to take a course in another department | 修課的學生 = the students taking the course | 他去日文系修了兩門課。 = He took two courses in the Japanese department. | 這門課很有名，修課的學生特別多。 = This course is well known, and a great many students take it.

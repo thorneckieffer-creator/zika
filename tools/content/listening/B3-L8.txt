@@ -30,19 +30,19 @@ q: 媽媽最後怎麼說？ | What does the mother say in the end? | *B喜歡這
 == d3 | dialogue | A minor, or time to work?
 A: 下個學期的課你選好了沒有？我想來想去，還是決定不了要不要修輔系。 | Have you chosen your courses for next term? I've gone back and forth and still can't decide whether to take a minor.
 B: 你想修哪一個系？ | Which department do you want to do it in?
-A: 設計系。可是修了輔系，每個學期得(děi)多修三門課，一共要多拿二十個學分。這樣一來，我晚上就沒時間打工了。 | Design. But with a minor I'd have to take three more courses every term and earn twenty more credits in all. That way I'd have no time left in the evenings for my part-time job.
+A: 設計系。可是修了輔系，每個學期得(děi)多修三門課，一共要多拿二十個學分。這樣一來，我晚上就沒時間打工了。 | Design. But with a minor I'd have to take three more courses every term and earn twenty more credits in all. That would leave me no time in the evenings for my part-time job.
 B: 一個學期多修三門課？你瘋了嗎？再說，不打工，你的房租怎麼辦？ | Three more courses a term? Are you mad? Besides, if you don't work, what about your rent?
 A: 我爸說學生應該專心讀書，房租他可以幫我付。可是我已經二十歲了，不想什麼都靠家裡。 | My dad says a student should concentrate on studying, and that he can pay my rent for me. But I'm twenty already, and I don't want to depend on my family for everything.
-B: 那你不如下個學期先修一門基礎課，看看自己是不是真的念得來。這樣打工的時間也不必減少。 | Then you'd do better to take just one foundation course next term first and see whether you can really manage it. That way you needn't cut your working hours either.
-A: 好主意！要是念得來，我明年再申請；念不來就算了，那三個學分也不算白修。 | Good idea! If I can manage it, I'll apply next year; if I can't, never mind, and those three credits won't have been wasted either.
+B: 那你不如下個學期先修一門基礎課，看看自己是不是真的跟得上。這樣打工的時間也不必減少。 | Then you'd do better to take just one foundation course next term first and see whether you can really manage it. That way you needn't cut your working hours either.
+A: 好主意！要是跟得上，我明年再申請；跟不上就算了，那三個學分也不算白修。 | Good idea! If I can manage it, I'll apply next year; if I can't, never mind, and those three credits won't have been wasted either.
 B: 對啊，慢慢來。又不是一定要修輔系才能畢業。 | Exactly, take it slowly. It's not as if you had to do a minor to graduate.
 q: A為什麼決定不了要不要修輔系？ | Why can't A decide whether to take a minor? | 爸爸要他專心讀書，不讓他修 | 他不知道該修哪一個系 | 他的學分已經夠畢業了 | *修了輔系，晚上就沒時間打工了
 q: 爸爸願意幫忙付房租，A為什麼還要打工？ | His father is willing to help with the rent, so why does A still want to work? | 爸爸給的錢不夠付房租 | *他不想什麼都靠家裡 | 他想存錢付輔系的學費 | 他覺得打工比修課有意思
-q: B建議A怎麼做？ | What does B suggest A do? | *先修一門基礎課，看看念不念得來 | 馬上申請輔系，念不來再說 | 別打工了，讓爸爸付房租 | 明年再決定要不要修課
+q: B建議A怎麼做？ | What does B suggest A do? | *先修一門基礎課，看看跟不跟得上 | 馬上申請輔系，跟不上再說 | 別打工了，讓爸爸付房租 | 明年再決定要不要修課
 
 == d4 | dialogue | Mid-terms and the intensive class
 A: 你怎麼連吃飯的時候都在看日文？下星期不是期中考嗎？ | How come you're reading Japanese even over lunch? Aren't the mid-terms next week?
-B: 就是因為要期中考了，我才著(zháo)急。我報名了日文密集班，每天晚上六點到九點都有課。回到家，不是累得只想睡覺，就是還有密集班的作業要寫，根本沒時間準備考試。 | It's exactly because the mid-terms are coming that I'm worried. I signed up for an intensive Japanese class, with lessons from six to nine every evening. When I get home, either I'm so tired I only want to sleep or there's still homework for the intensive class to do; I have no time at all to prepare for the exams.
+B: 就是因為要期中考了，我才著急。我報名了日文密集班，每天晚上六點到九點都有課。回到家，不是累得只想睡覺，就是還有密集班的作業要寫，根本沒時間準備考試。 | It's exactly because the mid-terms are coming that I'm worried. I signed up for an intensive Japanese class, with lessons from six to nine every evening. When I get home, either I'm so tired I only want to sleep or there's still homework for the intensive class to do; I have no time at all to prepare for the exams.
 A: 那你這個星期先跟密集班請假吧。 | Then take this week off from the intensive class.
 B: 不行。密集班的規定一點彈性也沒有，請假三次就不能參加最後的考試，我已經請過兩次了。 | I can't. The intensive class's rules have no flexibility at all: three absences and you can't sit the final test, and I have already had two.
 A: 你為什麼一定要現在上密集班？等放假再上不行嗎？ | Why do you have to take the intensive class now? Couldn't you wait for the holidays?
@@ -102,4 +102,4 @@ T: 我念高中的時候成績不好，很擔心考不上大學。 | When I was 
 T: 父親卻鼓勵我說：「行行出狀元。只要認真學好一門技術，就不怕沒飯吃。」 | But my father encouraged me: "Every trade has its master. As long as you learn one skill properly, you need never fear going hungry."
 q: 父親為什麼國中畢業以後就沒再念書？ | Why did the father not go on studying after junior high? | 他成績不好，考不上高中 | *家裡很窮，沒辦法讓他念高中 | 他從小就想學修車 | 他得(děi)先去當兵
 q: 師傅不教(jiāo)他技術，父親是怎麼學會修車的？ | The master didn't teach him any skills, so how did the father learn to repair scooters? | *看師傅怎麼修，晚上再自己練習 | 到學校去上修車的課 | 換到一家願意教(jiāo)他的機車行(háng) | 請別的學徒教(jiāo)他
-q: 父親對「我」說的話是什麼意思？ | What did the father mean by what he said to "me"? | 成績不好的人應該早一點去當學徒 | 念大學對找工作沒有幫助 | *只要認真學好一門技術，做什麼工作都能成功 | 他希望「我」以後也開機車行(háng)
+q: 父親對「我」說的話是什麼意思？ | What did the father mean by what he said to "me"? | 成績不好的人應該早一點去當學徒 | 念大學對找工作沒有幫助 | *只要認真學好一門技術，做哪一行(háng)都有機會成功 | 他希望「我」以後也開機車行(háng)

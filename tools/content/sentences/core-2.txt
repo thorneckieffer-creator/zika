@@ -139,7 +139,7 @@
 台灣夏天的太陽很大，很多人出門都會帶傘。 | Táiwān xiàtiān de tàiyáng hěn dà, hěn duō rén chūmén dōu huì dài sǎn. | The summer sun in Taiwan is strong, so lots of people take an umbrella when they go out. | 太陽 | 
 我要去南部玩。 | Wǒ yào qù nánbù wán. | I'm going on a trip down south. | 南 | 
 南部的天氣比北部熱多了。 | Nánbù de tiānqì bǐ běibù rè duō le. | The weather in the south is much hotter than in the north. | 南 | 
-我們打算坐高鐵去南部，一路從台中玩到高雄。 | Wǒmen dǎsuàn zuò gāotiě qù nánbù, yí lù cóng Táizhōng wán dào gāo xióng. | We're planning to take the high-speed rail south and travel all the way from Taichung to Kaohsiung. | 南 | 
+我們打算坐高鐵去南部，一路從台中玩到高雄。 | Wǒmen dǎsuàn zuò gāotiě qù nánbù, yí lù cóng Táizhōng wán dào Gāoxióng. | We're planning to take the high-speed rail south and travel all the way from Taichung to Kaohsiung. | 南 | 
 你喜歡唱什麼歌？ | Nǐ xǐhuān chàng shénme gē? | What kind of songs do you like to sing? | 唱 | 
 我室友在浴室裡唱歌唱得很大聲。 | Wǒ shìyǒu zài yùshì lǐ chànggē chàng de hěn dà shēng. | My roommate sings really loudly in the bathroom. | 唱 | 
 我不太會唱歌，可是朋友一直叫我唱，我只好唱了一首。 | Wǒ bútài huì chànggē, kěshì péngyǒu yìzhí jiào wǒ chàng, wǒ zhǐhǎo chàng le yì shǒu. | I'm not much of a singer, but my friends kept telling me to sing, so I had to do one song. | 唱 | 
@@ -232,7 +232,7 @@
 我今天一上班就收到十幾封(fēng)信，看完頭都痛了。 | Wǒ jīntiān yí shàngbān jiù shōudào shí jǐ fēng xìn, kàn wán tóu dōu tòng le. | I got a dozen-plus emails the moment I got to work today; reading them gave me a headache. | 封 | 
 今天的天空好藍。 | Jīntiān de tiānkōng hǎo lán. | The sky is so blue today. | 藍 | 
 我想把房間的牆塗成藍色。 | Wǒ xiǎng bǎ fángjiān de qiáng tú chéng lánsè. | I want to paint my bedroom walls blue. | 藍 | 
-花蓮的海好藍，我們在那裡待了一整個下午。 | Huālián de hǎi hǎo lán, wǒmen zài nàlǐ dài le yì zhěng ge xiàwǔ. | The sea in Hualien is so blue; we spent the whole afternoon there. | 藍 | 
+花蓮的海好藍，我們在那裡待了一整個下午。 | Huālián de hǎi hǎo lán, wǒmen zài nàlǐ dāi le yì zhěng ge xiàwǔ. | The sea in Hualien is so blue; we spent the whole afternoon there. | 藍 | 
 請把嘴巴張開。 | Qǐng bǎ zuǐbā zhāng kāi. | Open your mouth, please. | 嘴巴 | 
 他嘴巴很甜，大家都很喜歡他。 | Tā zuǐbā hěn tián, dàjiā dōu hěn xǐhuān tā. | He's a sweet talker, so everyone likes him. | 嘴巴 | 
 昨天晚上吃了太多辣的，我的嘴巴到現在還在痛。 | Zuótiān wǎnshàng chī le tài duō là de, wǒ de zuǐbā dào xiànzài hái zài tòng. | I ate too much spicy food last night, and my mouth still hurts. | 嘴巴 | 
@@ -296,9 +296,9 @@
 這條公路車很多。 | Zhè tiáo gōnglù chē hěn duō. | There's a lot of traffic on this highway. | 公路 | 
 颱風天的時候，這條公路常常不能走。 | Táifēng tiān de shíhòu, zhè tiáo gōnglù chángcháng bù néng zǒu. | During typhoons this highway is often closed. | 公路 | 
 從台北到花蓮可以開車走公路，可是要開很久。 | Cóng Táiběi dào Huālián kěyǐ kāichē zǒu gōnglù, kěshì yào kāi hěn jiǔ. | You can drive from Taipei to Hualien on the highway, but it takes a long time. | 公路 | 
-你的手機在桌子底下。 | Nǐ de shǒujī zài zhuōzi dǐxia. | Your phone is under the table. | 底下 | 
-搬家以後，我把行李都放在床底下。 | Bān jiā yǐhòu, wǒ bǎ xínglǐ dōu fàng zài chuáng dǐxia. | After moving, I put all my luggage under the bed. | 底下 | 
-下雨了，我們先到那棟樓底下等一下，雨小了再走。 | Xiàyǔ le, wǒmen xiān dào nà dòng lóu dǐxia děng yíxià, yǔ xiǎo le zài zǒu. | It's raining; let's wait under that building for a bit and go when it lets up. | 底下 | 
+你的手機在桌子底下。 | Nǐ de shǒujī zài zhuōzi dǐxià. | Your phone is under the table. | 底下 | 
+搬家以後，我把行李都放在床底下。 | Bān jiā yǐhòu, wǒ bǎ xínglǐ dōu fàng zài chuáng dǐxià. | After moving, I put all my luggage under the bed. | 底下 | 
+下雨了，我們先到那棟樓底下等一下，雨小了再走。 | Xiàyǔ le, wǒmen xiān dào nà dòng lóu dǐxià děng yíxià, yǔ xiǎo le zài zǒu. | It's raining; let's wait under that building for a bit and go when it lets up. | 底下 | 
 我忘記帶傘了。 | Wǒ wàngjì dài sǎn le. | I forgot to bring an umbrella. | 忘記 | 
 不好意思，我忘記你的名字了。 | Bùhǎo yìsi, wǒ wàngjì nǐ de míngzi le. | Sorry, I've forgotten your name. | 忘記 | 
 我出門的時候忘記關冷氣，回到家才發現開了一整天。 | Wǒ chūmén de shíhòu wàngjì guān lěngqì, huí dào jiā cái fāxiàn kāi le yì zhěngtiān. | I forgot to turn off the AC when I went out and only found out when I got home that it had been on all day. | 忘記 | 

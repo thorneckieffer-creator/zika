@@ -147,7 +147,7 @@
 我不喜歡別人用我的東西。 | Wǒ bù xǐhuān biérén yòng wǒ de dōngxi. | I don't like other people using my things. | 別人 | 
 在捷運上講電話要小聲一點，不然會吵到別人。 | Zài jiéyùn shàng jiǎng diànhuà yào xiǎo shēng yìdiǎn, bù rán huì chǎo dào biérén. | Keep your voice down when you're on the phone on the MRT, or you'll bother other people. | 別人 | 
 這條路晚上車很多。 | Zhè tiáo lù wǎnshàng chē hěn duō. | There's a lot of traffic on this road at night. | 路 | 
-你知道怎麼走嗎？我有點迷路了。 | Nǐ zhīdào zěnme zǒu ma? wǒ yǒu diǎn mílù le. | Do you know the way? I'm a bit lost. | 路 | 
+你知道怎麼走嗎？我有點迷路了。 | Nǐ zhīdào zěnme zǒu ma? Wǒ yǒu diǎn mílù le. | Do you know the way? I'm a bit lost. | 路 | 
 下班時間路上車很多，坐捷運會比較快一點。 | Xiàbān shíjiān lùshàng chē hěn duō, zuò jiéyùn huì bǐjiào kuài yìdiǎn. | The roads are busy at rush hour, so the MRT is a bit faster. | 路 | 
 我家有兩隻(zhī)貓。 | Wǒ jiā yǒu liǎng zhī māo. | We have two cats at home. | 隻 | 
 公園裡有一隻(zhī)小貓一直跟著我。 | Gōngyuán lǐ yǒu yì zhī xiǎo māo yìzhí gēn zhe wǒ. | A little cat in the park kept following me. | 隻 | 
@@ -227,7 +227,7 @@
 十八歲以上才能喝酒。 | Shíbā suì yǐshàng cái néng hē jiǔ. | You have to be eighteen or older to drink. | 以上 | 
 這家店買五百元以上可以打九折。 | Zhè jiā diàn mǎi wǔbǎi yuán yǐshàng kěyǐ dǎ jiǔ zhé. | At this shop you get ten percent off if you spend five hundred dollars or more. | 以上 | 
 我每天要坐一個小時以上的捷運，所以常常在車上看書。 | Wǒ měitiān yào zuò yí ge xiǎoshí yǐshàng de jiéyùn, suǒyǐ chángcháng zài chē shàng kànshū. | I spend over an hour on the MRT every day, so I often read on the train. | 以上 | 
-我的錢包在桌子底下。 | Wǒ de qiánbāo zài zhuōzi dǐxia. | My wallet is under the table. | 底 | 
+我的錢包在桌子底下。 | Wǒ de qiánbāo zài zhuōzi dǐxià. | My wallet is under the table. | 底 | 
 我月底就沒錢了，只能吃泡麵。 | Wǒ yuèdǐ jiù méi qián le, zhǐ néng chī pàomiàn. | By the end of the month I'm broke and can only eat instant noodles. | 底 | 
 我們打算年底去日本玩，現在已經開始找便宜的機票了。 | Wǒmen dǎsuàn nián dǐ qù Rìběn wán, xiànzài yǐjīng kāishǐ zhǎo piányí de jī piào le. | We're planning a trip to Japan at the end of the year and have already started looking for cheap flights. | 底 | 
 我不太會畫畫。 | Wǒ bútài huì huà huà. | I'm not very good at drawing. | 畫 | 

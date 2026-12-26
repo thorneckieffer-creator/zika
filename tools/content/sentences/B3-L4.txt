@@ -98,7 +98,7 @@
 
 # 無聊
 這部電影好無聊。 | Zhè bù diànyǐng hǎo wúliáo. | This movie is so boring. | 無聊
-下雨天待在家裡，真的很無聊。 | Xiàyǔ tiān dài zài jiā lǐ, zhēnde hěn wúliáo. | Staying home on a rainy day is really boring. | 無聊 |  | 下雨不能出門，在家好無聊喔。
+下雨天待在家裡，真的很無聊。 | Xiàyǔ tiān dāi zài jiā lǐ, zhēnde hěn wúliáo. | Staying home on a rainy day is really boring. | 無聊 |  | 下雨不能出門，在家好無聊喔。
 我以為校外教學會很無聊，沒想到大家都玩得很開心。 | Wǒ yǐwéi xiàowài jiāoxué huì hěn wúliáo, méi xiǎngdào dàjiā dōu wán de hěn kāixīn. | I thought the field trip would be boring, but everyone ended up having a great time. | 無聊
 
 # 東區
@@ -194,7 +194,7 @@
 # 夜景
 這裡的夜景好美。 | Zhèlǐ de yèjǐng hǎo měi. | The night view here is beautiful. | 夜景
 從陽明山上看台北的夜景很漂亮。 | Cóng Yángmíng Shān shàng kàn Táiběi de yèjǐng hěn piàoliàng. | The view of Taipei at night from Yangmingshan is lovely. | 夜景 |  | 晚上從陽明山看下去，台北好漂亮。
-我們吃完晚飯就上山看夜景，一直待到十一點才回家。 | Wǒmen chī wán wǎnfàn jiù shàng shān kàn yèjǐng, yìzhí dài dào shíyī diǎn cái huí jiā. | After dinner we went up the mountain to see the night view and stayed till eleven before heading home. | 夜景
+我們吃完晚飯就上山看夜景，一直待到十一點才回家。 | Wǒmen chī wán wǎnfàn jiù shàng shān kàn yèjǐng, yìzhí dāi dào shíyī diǎn cái huí jiā. | After dinner we went up the mountain to see the night view and stayed till eleven before heading home. | 夜景
 
 # 古老
 這是一座古老的廟。 | Zhè shì yí zuò gǔlǎo de miào. | This is an ancient temple. | 古老
@@ -267,9 +267,9 @@
 我家旁邊在蓋房子，所以每天早上都吵得我睡不著(zháo)。 | Wǒ jiā pángbiān zài gài fángzi, suǒyǐ měitiān zǎoshàng dōu chǎo de wǒ shuì bù zháo. | They're building next to my place, so every morning the noise keeps me from sleeping. | 蓋
 
 # 待
-我週末都待在家裡。 | Wǒ zhōumò dōu dài zài jiā lǐ. | I stay home every weekend. | 待
-你這次要在台南待幾天？ | Nǐ zhè cì yào zài Táinán dài jǐ tiān? | How many days are you staying in Tainan this time? | 待 |  | 這次你在台南要住多久？
-外面又冷又下雨，所以我們只好待在宿舍看電影。 | Wàimiàn yòu lěng yòu xiàyǔ, suǒyǐ wǒmen zhǐhǎo dài zài sùshè kàn diànyǐng. | It was cold and raining outside, so we had no choice but to stay in the dorm and watch a movie. | 待
+我週末都待在家裡。 | Wǒ zhōumò dōu dāi zài jiā lǐ. | I stay home every weekend. | 待
+你這次要在台南待幾天？ | Nǐ zhè cì yào zài Táinán dāi jǐ tiān? | How many days are you staying in Tainan this time? | 待 |  | 這次你在台南要住多久？
+外面又冷又下雨，所以我們只好待在宿舍看電影。 | Wàimiàn yòu lěng yòu xiàyǔ, suǒyǐ wǒmen zhǐhǎo dāi zài sùshè kàn diànyǐng. | It was cold and raining outside, so we had no choice but to stay in the dorm and watch a movie. | 待
 
 # 欣賞
 我很欣賞他的想法。 | Wǒ hěn xīnshǎng tā de xiǎngfǎ. | I really like the way he thinks. | 欣賞

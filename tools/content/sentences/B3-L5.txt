@@ -154,7 +154,7 @@
 
 # 漫畫展
 你要去漫畫展嗎？ | Nǐ yào qù mànhuà zhǎn ma? | Are you going to the comics fair? | 漫畫展
-這個週末世貿有一個漫畫展。 | Zhège zhōumò shì mào yǒu yí ge mànhuà zhǎn. | There's a comics fair at the World Trade Center this weekend. | 漫畫展 |  | 這個週末有一個漫畫展，地點在世貿。
+這個週末世貿有一個漫畫展。 | Zhège zhōumò Shìmào yǒu yí ge mànhuà zhǎn. | There's a comics fair at the World Trade Center this weekend. | 漫畫展 |  | 這個週末有一個漫畫展，地點在世貿。
 今年的漫畫展不但人很多，還來了好幾位日本漫畫家。 | Jīnnián de mànhuà zhǎn búdàn rén hěn duō, hái lái le hǎo jǐ wèi Rìběn mànhuà jiā. | This year's comics fair was not only crowded; quite a few Japanese comic artists came too. | 漫畫展 | g34-1
 
 # 來不及
@@ -214,7 +214,7 @@
 
 # 塞
 我把衣服塞進包包裡。 | Wǒ bǎ yīfú sāi jìn bāobāo lǐ. | I stuffed the clothes into my bag. | 塞
-我弟弟把漫畫都塞在床底下。 | Wǒ dìdi bǎ mànhuà dōu sāi zài chuáng dǐxia. | My little brother has all his comics crammed under the bed. | 塞 |  | 我弟弟的漫畫全都放在床底下。
+我弟弟把漫畫都塞在床底下。 | Wǒ dìdi bǎ mànhuà dōu sāi zài chuáng dǐxià. | My little brother has all his comics crammed under the bed. | 塞 |  | 我弟弟的漫畫全都放在床底下。
 我的包包已經塞滿了東西，你的雨傘恐怕放不進去。 | Wǒ de bāobāo yǐjīng sāi mǎn le dōngxi, nǐ de yǔsǎn kǒngpà fàng bú jìn qù. | My bag is already stuffed full; I'm afraid your umbrella won't fit. | 塞 | g31-4
 
 # 當季
@@ -305,7 +305,7 @@
 # 電子
 我哥在電子公司上班。 | Wǒ gē zài diànzǐ gōngsī shàngbān. | My older brother works at an electronics company. | 電子
 這條街上有很多賣電子產品的店。 | Zhè tiáo jiē shàng yǒu hěn duō mài diànzǐ chǎnpǐn de diàn. | There are lots of shops selling electronics on this street. | 電子 |  | 這條街上到處都是賣手機跟電腦的店。
-現在很多人都看電子書，所以書店的生意越來越差(chà)。 | Xiànzài hěn duō rén dōu kàn diànzǐ shū, suǒyǐ shūdiàn de shēngyì yuèláiyuè chà. | So many people read e-books now that bookshops are doing worse and worse. | 電子
+現在很多人都看電子書，所以書店的生意越來越差。 | Xiànzài hěn duō rén dōu kàn diànzǐ shū, suǒyǐ shūdiàn de shēngyì yuèláiyuè chā. | So many people read e-books now that bookshops are doing worse and worse. | 電子
 
 # 市場
 我媽早上去市場買菜。 | Wǒ mā zǎoshàng qù shìchǎng mǎi cài. | My mom goes to the market in the morning to buy groceries. | 市場
@@ -408,7 +408,7 @@
 既然老師說考試不考這一課，我就不用熬夜準備了。 | Jìrán lǎoshī shuō kǎoshì bù kǎo zhè yí kè, wǒ jiù búyòng áoyè zhǔnbèi le. | Since the teacher says this lesson won't be on the test, I don't need to stay up studying it. | 既然…就 | g35-7
 
 # g35-8 V + 個不停
-雨下個不停，我們只好待在家裡。 | Yǔ xià ge bùtíng, wǒmen zhǐhǎo dài zài jiā lǐ. | The rain just won't let up, so we have no choice but to stay home. | …個不停 | g35-8 | 雨一直下，我們只好待在家裡。
+雨下個不停，我們只好待在家裡。 | Yǔ xià ge bùtíng, wǒmen zhǐhǎo dāi zài jiā lǐ. | The rain just won't let up, so we have no choice but to stay home. | …個不停 | g35-8 | 雨一直下，我們只好待在家裡。
 看那部連續劇的時候，我室友笑個不停。 | Kàn nà bù liánxùjù de shíhòu, wǒ shìyǒu xiào ge bùtíng. | My roommate couldn't stop laughing while watching that series. | …個不停 | g35-8
 我媽一打電話給我，就問個不停。 | Wǒ mā yì dǎ diànhuà gěi wǒ, jiù wèn ge bùtíng. | Whenever my mom calls me, the questions never stop. | …個不停 | g35-8 | 我媽每次打電話來，都一直問東問西。
 我弟弟放學以後玩個不停，功課都沒寫。 | Wǒ dìdi fàng xué yǐhòu wán ge bùtíng, gōngkè dōu méi xiě. | My little brother plays nonstop from the moment school lets out and hasn't done any homework. | …個不停 | g35-8

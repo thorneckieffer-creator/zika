@@ -51,7 +51,7 @@
 # 辛苦
 你今天辛苦了。 | Nǐ jīntiān xīnkǔ le. | You've worked hard today; thank you. | 辛苦
 種(zhòng)田比我想像的辛苦多了。 | Zhòng tián bǐ wǒ xiǎngxiàng de xīnkǔ duō le. | Farming is a lot harder than I imagined. | 辛苦 |  | 我沒想到種(zhòng)田這麼累。
-夏天在大太陽底下工作非常辛苦，所以他們四點就起床。 | Xiàtiān zài dà tàiyáng dǐxia gōngzuò fēicháng xīnkǔ, suǒyǐ tāmen sì diǎn jiù qǐchuáng. | Working under the blazing summer sun is really tough, so they get up at four. | 辛苦
+夏天在大太陽底下工作非常辛苦，所以他們四點就起床。 | Xiàtiān zài dà tàiyáng dǐxià gōngzuò fēicháng xīnkǔ, suǒyǐ tāmen sì diǎn jiù qǐchuáng. | Working under the blazing summer sun is really tough, so they get up at four. | 辛苦
 
 # 地位
 他在公司的地位很高。 | Tā zài gōngsī de dìwèi hěn gāo. | He holds a high position in the company. | 地位
@@ -175,7 +175,7 @@
 
 # 產地
 這種茶的產地在哪裡？ | Zhè zhǒng chá de chǎndì zài nǎlǐ? | Where does this kind of tea come from? | 產地 |  | 這種茶是哪裡出產的？
-包裝上面寫著產地是台東。 | Bāo zhuāng shàng miàn xiě zhe chǎndì shì tái dōng. | The packaging says it comes from Taitung. | 產地
+包裝上面寫著產地是台東。 | Bāo zhuāng shàng miàn xiě zhe chǎndì shì Táidōng. | The packaging says it comes from Taitung. | 產地
 我買水果一定先看產地，尤其是比較貴的水果。 | Wǒ mǎi shuǐguǒ yídìng xiān kàn chǎndì, yóuqí shì bǐjiào guì de shuǐguǒ. | When I buy fruit I always check where it's from first, especially the pricier fruit. | 產地 | g32-6
 
 # 盡量
@@ -206,7 +206,7 @@
 # 寧可
 我寧可自己走路去。 | Wǒ níngkě zìjǐ zǒulù qù. | I'd rather walk there myself. | 寧可
 我寧可餓肚子，也不吃這家的便當。 | Wǒ níngkě è dùzi, yě bù chī zhè jiā de biàndāng. | I'd rather go hungry than eat this place's lunchboxes. | 寧可 |  | 這家的便當太難吃了，我餓肚子也不吃。
-我同學寧可週末不出去玩，也要把這個月的房租賺回來。 | Wǒ tóngxué níngkě zhōumò bù chūqù wán, yě yào bǎ zhège yuè de fángzū zhuàn huílái. | My classmate would rather not go out at weekends, so long as he earns back this month's rent. | 寧可 | g36-5
+我同學寧可週末不出去玩，也要打工把這個月的房租賺到。 | Wǒ tóngxué níngkě zhōumò bù chūqù wán, yě yào dǎgōng bǎ zhège yuè de fángzū zhuàn dào. | My classmate would rather give up going out at weekends and work, to earn this month's rent. | 寧可 | g36-5
 
 # 跑
 我表哥跑得比我快。 | Wǒ biǎogē pǎo de bǐ wǒ kuài. | My cousin runs faster than I do. | 跑
@@ -255,7 +255,7 @@
 
 # 拜訪
 我明天去拜訪老師。 | Wǒ míngtiān qù bàifǎng lǎoshī. | I'm going to call on my teacher tomorrow. | 拜訪 |  | 我明天要去看老師。
-下個月我要去高雄拜訪朋友的父母。 | Xià ge yuè wǒ yào qù gāo xióng bàifǎng péngyǒu de fùmǔ. | Next month I'm going to Kaohsiung to visit my friend's parents. | 拜訪
+下個月我要去高雄拜訪朋友的父母。 | Xià ge yuè wǒ yào qù Gāoxióng bàifǎng péngyǒu de fùmǔ. | Next month I'm going to Kaohsiung to visit my friend's parents. | 拜訪
 第一次去拜訪別人，最好帶一點水果或是小禮物。 | Dìyī cì qù bàifǎng biérén, zuìhǎo dài yìdiǎn shuǐguǒ huòshì xiǎo lǐwù. | The first time you call on someone, it's best to bring some fruit or a small gift. | 拜訪
 
 # 出產
@@ -351,7 +351,7 @@
 # g36-3 再加上
 今年雨下得少，再加上天氣特別熱，所以蔬菜都貴了。 | Jīnnián yǔ xià de shǎo, zài jiāshàng tiānqì tèbié rè, suǒyǐ shūcài dōu guì le. | There has been little rain this year, and on top of that it's been unusually hot, so vegetables have all gone up. | …再加上… | g36-3 | 因為今年雨少，天氣又特別熱，所以蔬菜都貴了。
 他本來就感冒了，再加上天天熬夜，難怪病得這麼嚴重。 | Tā běnlái jiù gǎnmào le, zài jiāshàng tiāntiān áoyè, nánguài bìng de zhème yánzhòng. | He already had a cold, and with staying up late every night on top of that, no wonder he's so ill. | …再加上… | g36-3
-我昨天沒睡好，再加上早上沒吃東西，上課的時候一直想睡覺。 | Wǒ zuótiān méi shuì hǎo, zài jiāshàng zǎoshàng méi chī dōngxi, shàngkè de shíhòu yìzhí xiǎng shuìjiào. | I slept badly last night and had no breakfast on top of that, so I kept nodding off in class. | …再加上… | g36-3
+我昨天沒睡好，再加上早上沒吃東西，上課的時候一直想睡覺。 | Wǒ zuótiān méi shuì hǎo, zài jiāshàng zǎoshàng méi chī dōngxi, shàngkè de shíhòu yìzhí xiǎng shuìjiào. | I slept badly last night and had no breakfast on top of that, so I felt sleepy all through class. | …再加上… | g36-3
 這家店的東西好吃，再加上價錢便宜，所以門口常常排滿了人。 | Zhè jiā diàn de dōngxi hǎochī, zài jiāshàng jiàqián piányí, suǒyǐ ménkǒu chángcháng pái mǎn le rén. | This place's food is good, and it's cheap as well, so there is often a long line at the door. | …再加上… | g36-3
 房租貴，再加上離學校太遠，所以我決定搬家。 | Fángzū guì, zài jiāshàng lí xuéxiào tài yuǎn, suǒyǐ wǒ juédìng bān jiā. | The rent is high, and it's too far from school as well, so I've decided to move. | …再加上… | g36-3 | 房租貴，而且離學校太遠，所以我決定搬家。
 表哥的番茄不用農藥，再加上特別甜，所以很快就賣完了。 | Biǎogē de fānqié búyòng nóngyào, zài jiāshàng tèbié tián, suǒyǐ hěn kuài jiù mài wán le. | My cousin's tomatoes are grown without pesticide, and they're especially sweet too, so they sold out fast. | …再加上… | g36-3
@@ -369,14 +369,14 @@
 出門以前我什麼都帶了，就是忘了帶錢包。 | Chūmén yǐqián wǒ shénme dōu dài le, jiù shì wàngle dài qiánbāo. | I took everything with me before I left, except that I forgot my wallet. | 什麼都…，就是… | g36-4 | 出門以前我只忘了帶錢包，別的都帶了。
 
 # g36-5 寧可…，也要…
-我寧可多走十分鐘，也要去那家店買麵包。 | Wǒ níngkě duō zǒu shí fēnzhōng, yě yào qù nà jiā diàn mǎi miànbāo. | I'd rather walk ten minutes more, so long as I get my bread from that shop. | 寧可…也要 | g36-5 | 為了買那家店的麵包，多走十分鐘我也願意。
-他寧可少睡一點，也要把功課寫完。 | Tā níngkě shǎo shuì yìdiǎn, yě yào bǎ gōngkè xiě wán. | He would rather sleep a little less, so long as he gets his homework done. | 寧可…也要 | g36-5
-我妹妹寧可一個月不喝飲料，也要買演唱會的票。 | Wǒ mèimei níngkě yí ge yuè bù hē yǐnliào, yě yào mǎi yǎnchànghuì de piào. | My little sister would rather go a month without buying drinks, so long as she gets a concert ticket. | 寧可…也要 | g36-5 | 為了買演唱會的票，我妹妹一個月不喝飲料都可以。
-老闆寧可少賺一點，也要用最好的食材。 | Lǎobǎn níngkě shǎo zhuàn yìdiǎn, yě yào yòng zuìhǎo de shícái. | The owner would rather make a little less, so long as he uses the best ingredients. | 寧可…也要 | g36-5
-那位農夫寧可多花時間，也要自己做堆肥。 | Nà wèi nóngfū níngkě duō huā shíjiān, yě yào zìjǐ zuò duīféi. | That farmer would rather spend more time, so long as he makes his own compost. | 寧可…也要 | g36-5
-我寧可多等一班車，也要有位子坐。 | Wǒ níngkě duō děng yì bān chē, yě yào yǒu wèizi zuò. | I'd rather wait for the next train, so long as I get a seat. | 寧可…也要 | g36-5 | 只要有位子坐，多等一班車也沒關係。
-她寧可租小一點的房間，也要住在捷運站附近。 | Tā níngkě zū xiǎo yìdiǎn de fángjiān, yě yào zhù zài jiéyùn zhàn fùjìn. | She would rather rent a smaller room, so long as she lives near an MRT station. | 寧可…也要 | g36-5 | 她覺得房間小一點沒關係，只要離捷運站近就好。
-我爸寧可自己辛苦一點，也要讓我們念最好的學校。 | Wǒ bà níngkě zìjǐ xīnkǔ yìdiǎn, yě yào ràng wǒmen niàn zuìhǎo de xuéxiào. | My dad would rather have a harder time himself, so long as we go to the best schools. | 寧可…也要 | g36-5
+我寧可多走十分鐘，也要去那家店買麵包。 | Wǒ níngkě duō zǒu shí fēnzhōng, yě yào qù nà jiā diàn mǎi miànbāo. | I'd rather walk an extra ten minutes and get my bread from that shop. | 寧可…也要 | g36-5 | 為了買那家店的麵包，多走十分鐘我也願意。
+他寧可少睡一點，也要把功課寫完。 | Tā níngkě shǎo shuì yìdiǎn, yě yào bǎ gōngkè xiě wán. | He would rather sleep a little less than leave his homework unfinished. | 寧可…也要 | g36-5
+我妹妹寧可一個月不喝飲料，也要買演唱會的票。 | Wǒ mèimei níngkě yí ge yuè bù hē yǐnliào, yě yào mǎi yǎnchànghuì de piào. | My little sister would rather go a month without buying drinks than miss out on a concert ticket. | 寧可…也要 | g36-5 | 為了買演唱會的票，我妹妹一個月不喝飲料都可以。
+老闆寧可少賺一點，也要用最好的食材。 | Lǎobǎn níngkě shǎo zhuàn yìdiǎn, yě yào yòng zuìhǎo de shícái. | The owner would rather make a little less and use the best ingredients. | 寧可…也要 | g36-5
+那位農夫寧可多花時間，也要自己做堆肥。 | Nà wèi nóngfū níngkě duō huā shíjiān, yě yào zìjǐ zuò duīféi. | That farmer would rather spend the extra time and make his own compost. | 寧可…也要 | g36-5
+我寧可多等一班車，也要有位子坐。 | Wǒ níngkě duō děng yì bān chē, yě yào yǒu wèizi zuò. | I'd rather wait for the next train and get a seat. | 寧可…也要 | g36-5 | 只要有位子坐，多等一班車也沒關係。
+她寧可租小一點的房間，也要住在捷運站附近。 | Tā níngkě zū xiǎo yìdiǎn de fángjiān, yě yào zhù zài jiéyùn zhàn fùjìn. | She would rather rent a smaller room and live near an MRT station. | 寧可…也要 | g36-5 | 她覺得房間小一點沒關係，只要離捷運站近就好。
+我爸寧可自己辛苦一點，也要讓我們念最好的學校。 | Wǒ bà níngkě zìjǐ xīnkǔ yìdiǎn, yě yào ràng wǒmen niàn zuìhǎo de xuéxiào. | My dad would rather have a harder time himself and send us to the best schools. | 寧可…也要 | g36-5
 
 # g36-6 像…的 + N
 像他這樣的房東真的很少。 | Xiàng tā zhèyàng de fángdōng zhēnde hěn shǎo. | Landlords like him really are rare. | 像…的 | g36-6
@@ -400,7 +400,7 @@
 
 # g36-8 隨著…，…也…
 隨著中文越來越好，他交的台灣朋友也越來越多。 | Suízhe Zhōngwén yuèláiyuè hǎo, tā jiāo de Táiwān péngyǒu yě yuèláiyuè duō. | As his Chinese gets better and better, he is making more and more Taiwanese friends. | 隨著…也 | g36-8 | 他的中文越好，交的台灣朋友就越多。
-隨著年紀越來越大，我爸的身體也不如以前了。 | Suízhe niánjì yuèláiyuè dà, wǒ bà de shēntǐ yě bùrú yǐqián le. | As he gets older, my dad's health isn't what it used to be either. | 隨著…也 | g36-8
+隨著年紀越來越大，我爸的身體也不如以前了。 | Suízhe niánjì yuèláiyuè dà, wǒ bà de shēntǐ yě bùrú yǐqián le. | As he gets older, my dad's health isn't what it used to be. | 隨著…也 | g36-8
 隨著網路越來越方便，去書店買書的人也越來越少。 | Suízhe wǎnglù yuèláiyuè fāngbiàn, qù shūdiàn mǎi shū de rén yě yuèláiyuè shǎo. | As the internet gets more convenient, fewer and fewer people go to bookshops to buy books. | 隨著…也 | g36-8 | 網路越來越方便，所以去書店買書的人越來越少了。
 隨著來觀光的人越來越多，這個小鎮也越來越熱鬧。 | Suízhe lái guānguāng de rén yuèláiyuè duō, zhège xiǎo zhèn yě yuèláiyuè rènào. | As more and more tourists come, this small town is getting livelier and livelier. | 隨著…也 | g36-8 | 來觀光的人越來越多，這個小鎮就越來越熱鬧了。
 隨著考試一天一天接近，圖書館裡的人也多了起來。 | Suízhe kǎoshì yì tiān yì tiān jiējìn, túshūguǎn lǐ de rén yě duō le qǐlái. | As the exam draws nearer day by day, the library is filling up too. | 隨著…也 | g36-8

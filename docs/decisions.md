@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-26 — v85, the Chinese of Lessons 5 to 8 read again
+
+- **Two reviewers who had written none of it read all of it, apart,** and a fix was made where the line is plainly wrong. A doubt about taste is not fixed; it is asked (`~/Desktop/zika-ask-teacher.txt`, 40 lines, worst first).
+- **待 "to stay" is dāi everywhere,** as the course's own flashcard (w1471) has it. The word page and the phrases said dāi, the sentences and the listening dài.
+- **差 is chā everywhere but in 差一點 and 差點 (chà),** as the course's cards have it (w533, w1361). People mostly say chà; that is the second question for the teacher. One app, one reading, until they answer.
+- **…不說，也 is no longer "only for complaining".** Both reviewers, apart, called the claim false. The card, its trap and the pair now go by the place: 不說 after the first point, 不但 before it. The two questions that called a good sentence wrong are gone.
+- **亂／隨便 no longer asks about blame,** where both words are said. It asks for 亂 only where 隨便 cannot stand: noise and running about, or a mess (很亂, 全亂了).
+- **A line that ends in a quotation or a name is a sentence too.** The reader gave a capital only to a line ending in a full stop, so letters and quoted speech began in lower case.
+
 ## 2026-12-26 — v84, Kate is the voice
 
 - **Every device moves to Kate once, whatever voice it had,** because Thorne asked for her as his voice. 曉臻 and 雲哲 stay in Settings, and a choice made after the release is kept.

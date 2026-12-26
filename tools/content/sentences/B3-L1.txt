@@ -1,6 +1,6 @@
 # lesson: B3 L1
 下星期一就開學了。 | Xià xīngqíyī jiù kāixué le. | School starts next Monday. | 開學 | 
-開學第一天，我差一點走錯教室。 | Kāixué dìyī tiān, wǒ chà yì diǎn zǒu cuò jiàoshì. | On the first day of school I nearly walked into the wrong classroom. | 開學 | g31-3 | 第一天開學，我就差(chà)點走進別的教室。
+開學第一天，我差一點走錯教室。 | Kāixué dìyī tiān, wǒ chà yì diǎn zǒu cuò jiàoshì. | On the first day of school I nearly walked into the wrong classroom. | 開學 | g31-3 | 第一天開學，我就差點走進別的教室。
 雖然開學才一個星期，但是我已經覺得功課越來越多了。 | Suīrán kāixué cái yí ge xīngqí, dànshì wǒ yǐjīng juéde gōngkè yuèláiyuè duō le. | School only started a week ago, but I already feel like the homework keeps piling up. | 開學 | 
 我們班有十二個人。 | Wǒmen bān yǒu shí'èr ge rén. | There are twelve people in our class. | 班 | 
 我們班的同學是從很多國家來的。 | Wǒmen bān de tóngxué shì cóng hěn duō guójiā lái de. | The students in our class come from lots of different countries. | 班 | | 我們班同學來自不同的國家。
@@ -33,7 +33,7 @@
 這個說明寫得太複雜了，我看不懂。 | Zhège shuōmíng xiě de tài fùzá le, wǒ kàn bù dǒng. | These instructions are written in such a complicated way that I can't follow them. | 說明 | | 這個說明我看不懂，寫得太複雜了。
 老師的說明很清楚，所以我一聽就知道要怎麼做了。 | Lǎoshī de shuōmíng hěn qīngchǔ, suǒyǐ wǒ yì tīng jiù zhīdào yào zěnme zuò le. | The teacher's explanation was so clear that I knew what to do as soon as I heard it. | 說明 | 
 後面的人聽不清楚。 | Hòumiàn de rén tīng bù qīngchǔ. | The people at the back can't hear clearly. | 清楚 | 
-你可以再說一次嗎？我沒聽清楚。 | Nǐ kěyǐ zài shuō yí cì ma? wǒ méi tīng qīngchǔ. | Could you say that again? I didn't quite catch it. | 清楚 | | 麻煩你再說一次，我剛剛沒聽清楚。
+你可以再說一次嗎？我沒聽清楚。 | Nǐ kěyǐ zài shuō yí cì ma? Wǒ méi tīng qīngchǔ. | Could you say that again? I didn't quite catch it. | 清楚 | | 麻煩你再說一次，我剛剛沒聽清楚。
 租房子以前要先問清楚，要不然住進去以後會很麻煩。 | Zū fángzi yǐqián yào xiān wèn qīngchǔ, yàobùrán zhù jìn qù yǐhòu huì hěn máfán. | Before you rent a place, ask about everything first, or it'll be a hassle once you've moved in. | 清楚 | 
 這個位子有人嗎？ | Zhège wèizi yǒu rén ma? | Is anyone sitting here? | 位子 | 
 捷運上人太多了，找不到位子坐。 | Jiéyùn shàng rén tài duō le, zhǎo bú dào wèizi zuò. | The MRT was packed and I couldn't find a seat. | 位子 | | 捷運上好擠，一個空位都沒有。
@@ -42,7 +42,7 @@
 這門課我沒選，只是來旁聽的。 | Zhè mén kè wǒ méi xuǎn, zhǐ shì lái pángtīng de. | I'm not registered for this course; I'm just sitting in. | 旁聽 | | 我不是這門課的學生，只是來旁聽而已。
 我去旁聽經濟系的課，雖然沒有學分，但是學到很多。 | Wǒ qù pángtīng jīngjì xì de kè, suīrán méiyǒu xué fēn, dànshì xué dào hěn duō. | I sat in on an economics course; I didn't get credit, but I learned a lot. | 旁聽 | 
 我這次考了八十分。 | Wǒ zhè cì kǎo le bāshí fēn. | I got eighty on this test. | 分 | 
-口試我只差(chà)兩分就一百分了。 | Kǒushì wǒ zhǐ chà liǎng fēn jiù yìbǎi fēn le. | On the oral test I was only two points short of a hundred. | 分 | | 口試我考了九十八分，再兩分就一百分了。
+口試我只差兩分就一百分了。 | Kǒushì wǒ zhǐ chā liǎng fēn jiù yìbǎi fēn le. | On the oral test I was only two points short of a hundred. | 分 | | 口試我考了九十八分，再兩分就一百分了。
 這次考試六十分才算過，所以我得(děi)好好準備。 | Zhè cì kǎoshì liùshí fēn cái suàn guò, suǒyǐ wǒ děi hǎohǎo zhǔnbèi. | You need sixty points to pass this exam, so I have to prepare properly. | 分 | 
 我好羨慕你喔！ | Wǒ hǎo xiànmù nǐ ō! | I'm so jealous of you! | 羨慕 | 
 大家都羨慕他中文說得那麼好。 | Dàjiā dōu xiànmù tā Zhōngwén shuō de nàme hǎo. | Everyone envies how well he speaks Chinese. | 羨慕 | | 他的中文說得那麼好，大家都很羨慕。
@@ -87,7 +87,7 @@
 他每天都熬夜，所以早上常常遲到。 | Tā měitiān dōu áoyè, suǒyǐ zǎoshàng chángcháng chídào. | He stays up late every night, so he's often late in the morning. | 遲到 | | 因為天天熬夜，他早上老是遲到。
 因為捷運出了問題，所以今天全班有一(yí)半的人都遲到了。 | Yīnwèi jiéyùn chū le wèntí, suǒyǐ jīntiān quán bān yǒu yí bàn de rén dōu chídào le. | The MRT had a problem, so half the class was late today. | 遲到 | 
 我差一點忘了。 | Wǒ chà yì diǎn wàngle. | I almost forgot. | 差一點 | g31-3
-今天早上我差一點就坐錯車了。 | Jīntiān zǎoshàng wǒ chà yì diǎn jiù zuò cuò chē le. | This morning I almost got on the wrong train. | 差一點 | g31-3 | 我今天早上差(chà)點搭錯車。
+今天早上我差一點就坐錯車了。 | Jīntiān zǎoshàng wǒ chà yì diǎn jiù zuò cuò chē le. | This morning I almost got on the wrong train. | 差一點 | g31-3 | 我今天早上差點搭錯車。
 因為鬧鐘沒響，所以我今天早上差一點就趕不上口試。 | Yīnwèi nàozhōng méi xiǎng, suǒyǐ wǒ jīntiān zǎoshàng chà yì diǎn jiù gǎn bú shàng kǒushì. | My alarm didn't go off, so this morning I nearly missed my oral test. | 差一點 | g31-3
 這樣下去不行。 | Zhèyàng xiàqù bù xíng. | This can't go on. | 這樣下去 | 
 天天熬夜，這樣下去身體會出問題。 | Tiāntiān áoyè, zhèyàng xiàqù shēntǐ huì chū wèntí. | Staying up late every night, if it goes on like this your health will suffer. | 這樣下去 | | 你要是每天都熬夜，身體早晚會出問題。
@@ -175,10 +175,10 @@
 開學還不到一個月，我已經交了三份報告。 | Kāixué hái bú dào yí ge yuè, wǒ yǐjīng jiāo le sān fèn bàogào. | School hasn't even been going a month and I've already handed in three papers. | 不到 | g31-2
 從台北坐高鐵到台中不到一個小時。 | Cóng Táiběi zuò gāotiě dào Táizhōng bú dào yí ge xiǎoshí. | The high-speed rail from Taipei to Taichung takes less than an hour. | 不到 | g31-2 | 從台北搭高鐵去台中，一個小時都不用。
 # grammar: 差一點（就）
-我差一點把錢包忘在計程車上。 | Wǒ chà yì diǎn bǎ qiánbāo wàng zài jìchéngchē shàng. | I almost left my wallet in the taxi. | 差一點 | g31-3 | 我的錢包差(chà)點就留在計程車上了。
+我差一點把錢包忘在計程車上。 | Wǒ chà yì diǎn bǎ qiánbāo wàng zài jìchéngchē shàng. | I almost left my wallet in the taxi. | 差一點 | g31-3 | 我的錢包差點就留在計程車上了。
 這次考試他差一點就過了，真可惜。 | Zhè cì kǎoshì tā chà yì diǎn jiù guò le, zhēn kěxí. | He very nearly passed this exam; what a shame. | 差一點…就 | g31-3
-昨天太累了，我差一點在公車上睡著。 | Zuótiān tài lèi le, wǒ chà yì diǎn zài gōngchē shàng shuìzháo. | I was so tired yesterday I almost fell asleep on the bus. | 差一點 | g31-3 | 我昨天累到差(chà)點在公車上睡著。
-我差一點就忘了今天是我媽的生日。 | Wǒ chà yì diǎn jiù wàngle jīntiān shì wǒ mā de shēngrì. | I almost forgot that today is my mom's birthday. | 差一點…就 | g31-3 | 今天是我媽生日，我差(chà)點忘記了。
+昨天太累了，我差一點在公車上睡著。 | Zuótiān tài lèi le, wǒ chà yì diǎn zài gōngchē shàng shuìzháo. | I was so tired yesterday I almost fell asleep on the bus. | 差一點 | g31-3 | 我昨天累到差點在公車上睡著。
+我差一點就忘了今天是我媽的生日。 | Wǒ chà yì diǎn jiù wàngle jīntiān shì wǒ mā de shēngrì. | I almost forgot that today is my mom's birthday. | 差一點…就 | g31-3 | 今天是我媽生日，我差點忘記了。
 # grammar: 恐怕
 這件事恐怕沒那麼簡單。 | Zhè jiàn shì kǒngpà méi nàme jiǎndān. | I'm afraid this isn't going to be that simple. | 恐怕… | g31-4 | 我看這件事沒有那麼簡單。
 你現在才開始準備報告，恐怕寫不完了。 | Nǐ xiànzài cái kāishǐ zhǔnbèi bàogào, kǒngpà xiě bù wán le. | You're only starting on the paper now; I'm afraid you won't finish it. | 恐怕… | g31-4 | 報告現在才開始寫，我怕你寫不完了。

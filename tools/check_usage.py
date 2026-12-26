@@ -40,7 +40,7 @@ SUFFIX = '們'          # written onto the word before it: péngyǒumen
 # (A character with one full-tone reading and a neutral one — 姐 jiě / jie — takes the full tone unless listed here.)
 DEFAULT = {'了': 'le', '得': 'de', '著': 'zhe', '地': 'dì', '的': 'de', '個': 'ge', '子': 'zi', '和': 'hàn', '會': 'huì',
            '好': 'hǎo', '長': 'cháng', '當': 'dāng', '便': 'biàn', '覺': 'jué', '樂': 'lè', '為': 'wèi', '行': 'xíng',
-           '空': 'kōng', '差': 'chā', '分': 'fēn', '教': 'jiāo', '相': 'xiāng', '應': 'yīng', '調': 'diào', '待': 'dài',
+           '空': 'kōng', '差': 'chā', '分': 'fēn', '教': 'jiāo', '相': 'xiāng', '應': 'yīng', '調': 'diào', '待': 'dāi',
            '擔': 'dān', '幾': 'jǐ', '一': 'yī', '不': 'bù'}
 # Everyday words the course uses without listing them (or lists only as a pattern), so they are written as one word.
 EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一下': 'yíxià', '一樣': 'yíyàng', '一些': 'yìxiē',
@@ -80,6 +80,10 @@ EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一�
          '好不容易': 'hǎobùróngyì', '全國': 'quánguó', '全班': 'quánbān', '手藝': 'shǒuyì', '廚師': 'chúshī', '員工': 'yuángōng',
          '行業': 'hángyè', '藝術家': 'yìshùjiā', '底子': 'dǐzi', '道理': 'dàolǐ', '拿到': 'nádào', '學到': 'xuédào',
          '停車': 'tíngchē',
+         # the Taiwan readings of three words whose neutral tone or 著 the parts alone get wrong
+         '底下': 'dǐxià', '做生意': 'zuò shēngyì', '著急': 'zhāojí', '差點': 'chàdiǎn', '期待': 'qídài', '等待': 'děngdài', '接待': 'jiēdài',
+         '臺北': 'Táiběi', '臺中': 'Táizhōng', '臺南': 'Táinán', '臺東': 'Táidōng', '台東': 'Táidōng', '高雄': 'Gāoxióng',
+         '世貿': 'Shìmào', '新北': 'Xīnběi',
          # longer runs that would otherwise be cut in the wrong place (有機 + 會, 請客 + 人, 不好 + 吃)
          '有機會': 'yǒu jīhuì', '不得了': 'bùdéliǎo', '請客人': 'qǐng kèrén', '不好吃': 'bù hǎochī', '自我介紹': 'zìwǒ jièshào'}
 # Readings that replace the word list's own: a greeting it lists with a capital, which is wrong in mid-sentence.
@@ -363,8 +367,9 @@ class Reader:
                     continue
             out.extend(parts)
         py = ' '.join(out).replace('\x00 ', '')
-        if clean and clean[-1] in ENDS and py:
-            py = py[0].upper() + py[1:]
+        if py and any(c in ENDS for c in clean):      # a sentence, also one that ends in a quotation or is signed
+            py = re.sub(r'^(“?)(\w)', lambda m: m.group(1) + m.group(2).upper(), py)
+            py = re.sub(r'([.?!]”? “?)(\w)', lambda m: m.group(1) + m.group(2).upper(), py)      # a second sentence in the line
         return clean, py
 
 

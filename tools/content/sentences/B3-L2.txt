@@ -30,7 +30,7 @@
 有名的牌子不一定比較好，有時候只是比較貴。 | Yǒumíng de páizi bù yídìng bǐjiào hǎo, yǒu shíhòu zhǐ shì bǐjiào guì. | A famous brand isn't necessarily better; sometimes it's just more expensive. | 牌子 | 
 
 這個牌子品質很好。 | Zhège páizi pǐnzhí hěn hǎo. | This brand is good quality. | 品質 | 
-這個牌子的外套品質越來越差(chà)了。 | Zhège páizi de wàitào pǐnzhí yuèláiyuè chà le. | The quality of this brand's coats keeps getting worse. | 品質 | | 這個牌子的外套做得越來越不好了。
+這個牌子的外套品質越來越差了。 | Zhège páizi de wàitào pǐnzhí yuèláiyuè chā le. | The quality of this brand's coats keeps getting worse. | 品質 | | 這個牌子的外套做得越來越不好了。
 雖然這台冷氣比較貴，但是品質好，用十年都不會壞。 | Suīrán zhè tái lěngqì bǐjiào guì, dànshì pǐnzhí hǎo, yòng shí nián dōu búhuì huài. | This air conditioner costs more, but it's well made: it won't break down for ten years. | 品質 | 
 
 這裡的選擇不多。 | Zhèlǐ de xuǎnzé bù duō. | There isn't much choice here. | 選擇 | 
@@ -184,7 +184,7 @@
 我每天都很忙，星期一尤其忙，連吃飯的時間都沒有。 | Wǒ měitiān dōu hěn máng, xīngqíyī yóuqí máng, lián chīfàn de shíjiān dōu méiyǒu. | I'm busy every day, and Mondays especially; I don't even have time to eat. | 尤其 | 
 
 你不要騙我啦。 | Nǐ búyào piàn wǒ la. | Don't lie to me. | 騙 | 
-我差一點被網路上的廣告騙了。 | Wǒ chà yì diǎn bèi wǎnglù shàng de guǎnggào piàn le. | I nearly got taken in by an online ad. | 騙 | | 網路上的廣告差(chà)點就把我騙了。
+我差一點被網路上的廣告騙了。 | Wǒ chà yì diǎn bèi wǎnglù shàng de guǎnggào piàn le. | I nearly got taken in by an online ad. | 騙 | | 網路上的廣告差點就把我騙了。
 他說這是真的羊毛，結果我回家一看，才發現被騙了。 | Tā shuō zhè shì zhēnde yángmáo, jiéguǒ wǒ huí jiā yí kàn, cái fāxiàn bèi piàn le. | He said it was real wool, but when I took a look at home I realised I'd been cheated. | 騙 | 
 
 我被我媽罵了一頓。 | Wǒ bèi wǒ mā mà le yí dùn. | I got a telling-off from my mum. | 頓 | 

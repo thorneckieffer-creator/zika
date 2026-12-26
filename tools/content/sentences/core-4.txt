@@ -103,7 +103,7 @@
 她的母語是日文，可是她的中文說得比我還(hái)好。 | Tā de mǔyǔ shì Rìwén, kěshì tā de Zhōngwén shuō de bǐ wǒ hái hǎo. | Her native language is Japanese, but she speaks Chinese even better than I do. | 母語 | 
 春季常常下雨。 | Chūnjì chángcháng xiàyǔ. | It often rains in spring. | 春季 | 
 學校的春季班三月開始上課。 | Xuéxiào de chūnjì bān sān yuè kāishǐ shàngkè. | The school's spring term starts in March. | 春季 | 
-臺北的春季天氣變化很大，出門最好帶一件外套。 | Tái běi de chūnjì tiānqì biànhuà hěn dà, chūmén zuìhǎo dài yí jiàn wàitào. | The weather in Taipei changes a lot in spring; you'd better take a jacket when you go out. | 春季 | 
+臺北的春季天氣變化很大，出門最好帶一件外套。 | Táiběi de chūnjì tiānqì biànhuà hěn dà, chūmén zuìhǎo dài yí jiàn wàitào. | The weather in Taipei changes a lot in spring; you'd better take a jacket when you go out. | 春季 | 
 我室友是臺灣人。 | Wǒ shìyǒu shì táiwānrén. | My roommate is Taiwanese. | 臺灣人 | 
 很多臺灣人早餐都在外面吃。 | Hěn duō táiwānrén zǎocān dōu zài wàimiàn chī. | A lot of Taiwanese people eat breakfast out. | 臺灣人 | 
 我本來以為他是日本人，後來才知道他是臺灣人。 | Wǒ běnlái yǐwéi tā shì Rìběn rén, hòulái cái zhīdào tā shì táiwānrén. | I thought he was Japanese at first; only later did I find out he's Taiwanese. | 臺灣人 | 
@@ -111,7 +111,7 @@
 我睡覺的時候喜歡抱著枕頭。 | Wǒ shuìjiào de shíhòu xǐhuān bào zhe zhěntou. | I like to hug a pillow when I sleep. | 枕頭 | 
 換了新枕頭以後，我每天晚上都睡得很好。 | Huàn le xīn zhěntou yǐhòu, wǒ měitiān wǎnshàng dōu shuì de hěn hǎo. | Since I got a new pillow, I've been sleeping well every night. | 枕頭 | 
 今天熱得一直流汗。 | Jīntiān rè de yìzhí liúhàn. | It's so hot today I can't stop sweating. | 流汗 | 
-夏天在臺北，走幾分鐘就會流汗。 | Xiàtiān zài tái běi, zǒu jǐ fēnzhōng jiù huì liúhàn. | In Taipei in summer, you start sweating after walking a few minutes. | 流汗 | 
+夏天在臺北，走幾分鐘就會流汗。 | Xiàtiān zài Táiběi, zǒu jǐ fēnzhōng jiù huì liúhàn. | In Taipei in summer, you start sweating after walking a few minutes. | 流汗 | 
 我運動的時候很容易流汗，所以都會多帶一件衣服。 | Wǒ yùndòng de shíhòu hěn róngyì liúhàn, suǒyǐ dōu huì duō dài yí jiàn yīfú. | I sweat a lot when I exercise, so I always bring an extra shirt. | 流汗 | 
 我外公今年八十歲。 | Wǒ wàigōng jīnnián bāshí suì. | My grandpa is eighty this year. | 外公 | 
 我外公以前是學校的老師。 | Wǒ wàigōng yǐqián shì xuéxiào de lǎoshī. | My grandpa used to be a schoolteacher. | 外公 | 
@@ -143,11 +143,11 @@
 我的臥室很小。 | Wǒ de wòshì hěn xiǎo. | My bedroom is small. | 臥室 | 
 這間房子有兩間臥室和一個客廳。 | Zhè jiān fángzi yǒu liǎng jiān wòshì hàn yí ge kètīng. | This apartment has two bedrooms and a living room. | 臥室 | 
 我的臥室窗戶對著大馬路，所以晚上常常很吵。 | Wǒ de wòshì chuānghù duì zhe dà mǎlù, suǒyǐ wǎnshàng chángcháng hěn chǎo. | My bedroom window faces a big road, so it's often noisy at night. | 臥室 | 
-我在臺北學華語。 | Wǒ zài tái běi xué huáyǔ. | I'm studying Chinese in Taipei. | 華語 | 
+我在臺北學華語。 | Wǒ zài Táiběi xué huáyǔ. | I'm studying Chinese in Taipei. | 華語 | 
 我每天上午都去大學上華語課。 | Wǒ měitiān shàngwǔ dōu qù dàxué shàng huáyǔ kè. | I go to Chinese class at the university every morning. | 華語 | 
 我來臺灣以前學過一點華語，可是說得不太好。 | Wǒ lái Táiwān yǐqián xué guò yìdiǎn huáyǔ, kěshì shuō de bútài hǎo. | I studied a little Chinese before I came to Taiwan, but I didn't speak it very well. | 華語 | 
 這件大衣很暖。 | Zhè jiàn dàyī hěn nuǎn. | This coat is really warm. | 大衣 | 
-臺北的冬天不需要穿大衣。 | Tái běi de dōngtiān bù xūyào chuān dàyī. | You don't need a heavy coat for winter in Taipei. | 大衣 | 
+臺北的冬天不需要穿大衣。 | Táiběi de dōngtiān bù xūyào chuān dàyī. | You don't need a heavy coat for winter in Taipei. | 大衣 | 
 我下個月要去日本看雪，得(děi)先去買一件大衣。 | Wǒ xià ge yuè yào qù Rìběn kàn xuě, děi xiān qù mǎi yí jiàn dàyī. | I'm going to Japan to see the snow next month, so I need to buy a winter coat first. | 大衣 | 
 我們去逛街吧。 | Wǒmen qù guàngjiē ba. | Let's go shopping. | 逛街 | 
 我週末常常和朋友去信義區逛街。 | Wǒ zhōumò chángcháng hàn péngyǒu qù xìn yì qū guàngjiē. | At the weekend I often go shopping in Xinyi with friends. | 逛街 | 
@@ -172,7 +172,7 @@
 婚宴在二樓的宴會廳，你上樓以後往左走就到了。 | Hūn yàn zài èr lóu de yàn huì tīng, nǐ shàng lóu yǐhòu wǎng zuǒ zǒu jiù dào le. | The wedding banquet is in the banquet hall on the second floor; go upstairs and turn left. | 廳 | 
 別忘了帶雨傘。 | Bié wàngle dài yǔsǎn. | Don't forget your umbrella. | 雨傘 | 
 我又把雨傘忘在捷運上了。 | Wǒ yòu bǎ yǔsǎn wàng zài jiéyùn shàng le. | I left my umbrella on the MRT again. | 雨傘 | 
-臺北的天氣說變就變，所以我包包裡一定放一把雨傘。 | Tái běi de tiānqì shuō biàn jiù biàn, suǒyǐ wǒ bāobāo lǐ yídìng fàng yì bǎ yǔsǎn. | Taipei weather can change in a second, so I always keep an umbrella in my bag. | 雨傘 | 
+臺北的天氣說變就變，所以我包包裡一定放一把雨傘。 | Táiběi de tiānqì shuō biàn jiù biàn, suǒyǐ wǒ bāobāo lǐ yídìng fàng yì bǎ yǔsǎn. | Taipei weather can change in a second, so I always keep an umbrella in my bag. | 雨傘 | 
 我要一杯奶茶。 | Wǒ yào yì bēi nǎichá. | I'll have a milk tea. | 奶茶 | 
 這家店的奶茶不太甜，我很喜歡。 | Zhè jiā diàn de nǎichá bútài tián, wǒ hěn xǐhuān. | The milk tea here isn't too sweet; I really like it. | 奶茶 | 
 我每天下午都想喝奶茶，可是我知道喝太多不好。 | Wǒ měitiān xiàwǔ dōu xiǎng hē nǎichá, kěshì wǒ zhīdào hē tài duō bù hǎo. | I want milk tea every afternoon, but I know too much isn't good for me. | 奶茶 | 
@@ -217,7 +217,7 @@
 這個罐子很漂亮，我吃完餅乾以後就拿來放筆。 | Zhège guànzi hěn piàoliàng, wǒ chī wán bǐnggān yǐhòu jiù ná lái fàng bǐ. | This tin is so pretty; once I've finished the cookies I'll use it for pens. | 罐子 | 
 她今天穿裙子。 | Tā jīntiān chuān qúnzi. | She's wearing a skirt today. | 裙子 | 
 這條裙子很漂亮，可是有點貴。 | Zhè tiáo qúnzi hěn piàoliàng, kěshì yǒu diǎn guì. | This skirt is lovely, but a bit expensive. | 裙子 | 
-臺北的冬天又濕又冷，所以我很少穿裙子出門。 | Tái běi de dōngtiān yòu shī yòu lěng, suǒyǐ wǒ hěn shǎo chuān qúnzi chūmén. | Winter in Taipei is damp and cold, so I rarely go out in a skirt. | 裙子 | 
+臺北的冬天又濕又冷，所以我很少穿裙子出門。 | Táiběi de dōngtiān yòu shī yòu lěng, suǒyǐ wǒ hěn shǎo chuān qúnzi chūmén. | Winter in Taipei is damp and cold, so I rarely go out in a skirt. | 裙子 | 
 我每天早上慢跑。 | Wǒ měitiān zǎoshàng mànpǎo. | I go jogging every morning. | 慢跑 | 
 晚上有很多人在河邊慢跑。 | Wǎnshàng yǒu hěn duō rén zài hé biān mànpǎo. | In the evening lots of people jog along the river. | 慢跑 | 
 我開始每天慢跑以後，身體比以前好多了。 | Wǒ kāishǐ měitiān mànpǎo yǐhòu, shēntǐ bǐ yǐqián hǎo duō le. | Since I started jogging every day, I'm in much better shape. | 慢跑 | 
@@ -262,7 +262,7 @@
 我騎機車去上班，所以機車上一定放一件雨衣。 | Wǒ qí jīchē qù shàngbān, suǒyǐ jīchē shàng yídìng fàng yí jiàn yǔyī. | I ride my scooter to work, so I always keep a raincoat on it. | 雨衣 | 
 這件毛衣是我媽送的。 | Zhè jiàn máoyī shì wǒ mā sòng de. | My mom gave me this sweater. | 毛衣 | 
 毛衣不能放在洗衣機裡洗。 | Máoyī bù néng fàng zài xǐyījī lǐ xǐ. | Sweaters can't go in the washing machine. | 毛衣 | 
-臺北冬天很濕冷，我常常在外套裡面多穿一件毛衣。 | Tái běi dōngtiān hěn shī lěng, wǒ chángcháng zài wàitào lǐmiàn duō chuān yí jiàn máoyī. | Taipei winters are damp and cold, so I often wear a sweater under my jacket. | 毛衣 | 
+臺北冬天很濕冷，我常常在外套裡面多穿一件毛衣。 | Táiběi dōngtiān hěn shī lěng, wǒ chángcháng zài wàitào lǐmiàn duō chuān yí jiàn máoyī. | Taipei winters are damp and cold, so I often wear a sweater under my jacket. | 毛衣 | 
 一張郵票多少錢？ | Yì zhāng yóupiào duōshǎo qián? | How much is a stamp? | 郵票 | 
 我外公有很多很舊的郵票。 | Wǒ wàigōng yǒu hěn duō hěn jiù de yóupiào. | My grandpa has a lot of really old stamps. | 郵票 | 
 我在郵局買了幾張郵票，打算給家人寫明信片。 | Wǒ zài yóujú mǎi le jǐ zhāng yóupiào, dǎsuàn gěi jiārén xiě míng xìn piàn. | I bought a few stamps at the post office; I'm going to write postcards to my family. | 郵票 | 
@@ -319,7 +319,7 @@
 電影還有十分鐘就開始了，我先去一下洗手間。 | Diànyǐng háiyǒu shí fēnzhōng jiù kāishǐ le, wǒ xiān qù yíxià xǐshǒujiān. | The movie starts in ten minutes; I'm going to pop to the restroom first. | 洗手間 | 
 今天是個大晴天。 | Jīntiān shì ge dà qíngtiān. | It's a beautiful sunny day today. | 晴天 | 
 晴天的時候，我們常常去河邊騎腳踏車。 | Qíngtiān de shíhòu, wǒmen chángcháng qù hé biān qí jiǎotàchē. | On sunny days we often go cycling along the river. | 晴天 | 
-臺北的冬天很少有晴天，大部分的時候都在下雨。 | Tái běi de dōngtiān hěn shǎo yǒu qíngtiān, dà bùfèn de shíhòu dōu zài xiàyǔ. | There are few sunny days in a Taipei winter; most of the time it's raining. | 晴天 | 
+臺北的冬天很少有晴天，大部分的時候都在下雨。 | Táiběi de dōngtiān hěn shǎo yǒu qíngtiān, dà bùfèn de shíhòu dōu zài xiàyǔ. | There are few sunny days in a Taipei winter; most of the time it's raining. | 晴天 | 
 我後年就要畢業了。 | Wǒ hòunián jiù yào bìyè le. | I graduate the year after next. | 後年 | 
 我姐姐打算後年回臺灣結婚。 | Wǒ jiějie dǎsuàn hòunián huí Táiwān jiéhūn. | My older sister plans to come back to Taiwan to get married the year after next. | 後年 | 
 我明年還要在臺灣念書，後年才會回國找工作。 | Wǒ míngnián hái yào zài Táiwān niànshū, hòunián cái huì huíguó zhǎo gōngzuò. | I'll still be studying in Taiwan next year; I won't go home to look for work until the year after. | 後年 | 
@@ -329,7 +329,7 @@
 請寫下你的住址。 | Qǐng xiě xià nǐ de zhùzhǐ. | Please write down your address. | 住址 | 
 我搬家了，得(děi)告訴銀行新的住址。 | Wǒ bān jiā le, děi gàosù yínháng xīn de zhùzhǐ. | I've moved, so I need to give the bank my new address. | 住址 | 
 我上網買東西的時候寫錯住址，結果送到別人家了。 | Wǒ shàngwǎng mǎi dōngxi de shíhòu xiě cuò zhùzhǐ, jiéguǒ sòng dào biérén jiā le. | I put the wrong address when I ordered something online, and it got delivered to someone else's place. | 住址 | 
-我姑媽住在高雄。 | Wǒ gūmā zhù zài gāo xióng. | My aunt lives in Kaohsiung. | 姑媽 | 
+我姑媽住在高雄。 | Wǒ gūmā zhù zài Gāoxióng. | My aunt lives in Kaohsiung. | 姑媽 | 
 我姑媽每年過年都回來看我們。 | Wǒ gūmā měi nián guò nián dōu huílái kàn wǒmen. | My aunt comes back to see us every Chinese New Year. | 姑媽 | 
 我姑媽沒有小孩，所以她對我跟我妹妹特別好。 | Wǒ gūmā méiyǒu xiǎohái, suǒyǐ tā duì wǒ gēn wǒ mèimei tèbié hǎo. | My aunt doesn't have kids, so she's especially good to my sister and me. | 姑媽 | 
 在臺灣不用給小費。 | Zài Táiwān búyòng gěi xiǎofèi. | You don't need to tip in Taiwan. | 小費 | 

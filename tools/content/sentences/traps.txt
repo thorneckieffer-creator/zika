@@ -44,7 +44,7 @@ g35-6 | 居然 sits after the subject, right before the verb: 他居然忘了. E
 g35-7 | 既然 does not explain why something happened, that is 因為: ✗ 既然下雨，我沒去. After 既然 comes a decision or advice, and 就 follows the second subject: 既然下雨，我們就別去了.
 g35-8 | Only an action that can go on: 說個不停, 下個不停, but ✗ 高興個不停. And nothing follows 不停: the object goes in front, 電話打個不停, not ✗ 打個不停電話.
 g36-1 | Only for what has already happened; for a plan say 因為…所以: ✗ 因為明天有事，我才不能去.
-g36-2 | Complaints only: ✗ 這裡的菜便宜不說，也很新鮮. Two good things take 不但…還: 不但便宜，還很新鮮.
+g36-2 | Mostly for piling up complaints. Good things are said this way too, but 不但…還 is the usual way to praise. The place differs: 不說 comes after the first point, 不但 before it: 貴不說，也不好吃; 不但便宜，還很新鮮.
 g36-3 | 再加上 adds one more cause, so say what came of it; to add one more argument and stop there, use 再說: 太遠了，再說我也沒錢.
 g36-4 | 就是 names the one exception, so its half goes against the first: 什麼都有，就是沒有咖啡, not ✗ 什麼都有，就是有咖啡.
 g36-5 | The price you pay goes after 寧可 and what you want after 也要; do not turn them round: ✗ 我寧可吃到牛肉麵，也要等半個小時.

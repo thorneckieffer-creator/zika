@@ -18,7 +18,7 @@
 # 燈
 出門前記得關燈。 | Chūmén qián jìde guān dēng. | Remember to turn off the light before you go out. | 燈 |  | 出門以前別忘了把燈關掉。
 我房間的燈壞了，得(děi)找房東。 | Wǒ fángjiān de dēng huài le, děi zhǎo fángdōng. | The light in my room is broken; I have to get hold of the landlord. | 燈
-這條巷子晚上沒有路燈，我每次走都覺得有點害怕。 | Zhè tiáo xiàngzi wǎnshàng méiyǒu lù dēng, wǒ měi cì zǒu dōu juéde yǒu diǎn hàipà. | This lane has no street lights at night; I feel a bit scared every time I walk down it. | 燈
+這條巷子沒有路燈，我每次晚上走都覺得有點害怕。 | Zhè tiáo xiàngzi méiyǒu lùdēng, wǒ měi cì wǎnshàng zǒu dōu juéde yǒu diǎn hàipà. | This lane has no street lights; I feel a bit scared every time I walk down it at night. | 燈
 
 # 電玩
 我弟弟很愛打電玩。 | Wǒ dìdi hěn ài dǎ diànwán. | My little brother loves playing video games. | 電玩
@@ -82,7 +82,7 @@
 
 # 學分
 這門課有三個學分。 | Zhè mén kè yǒu sān ge xuéfēn. | This course is worth three credits. | 學分
-我還差(chà)六個學分就能畢業了。 | Wǒ hái chà liù ge xuéfēn jiù néng bìyè le. | I'm just six credits short of graduating. | 學分 |  | 我再修六個學分就可以畢業了。
+我還差六個學分就能畢業了。 | Wǒ hái chā liù ge xuéfēn jiù néng bìyè le. | I'm just six credits short of graduating. | 學分 |  | 我再修六個學分就可以畢業了。
 他上個學期的學分沒修夠，恐怕得(děi)多念一年才能畢業。 | Tā shàng ge xuéqí de xuéfēn méi xiū gòu, kǒngpà děi duō niàn yì nián cái néng bìyè. | He didn't earn enough credits last term; I'm afraid he'll have to study an extra year before he can graduate. | 學分 | g31-4
 
 # 修
@@ -121,7 +121,7 @@
 因為颱風的關係，本來今天要舉行的球賽改到下週了。 | Yīnwèi táifēng de guānxi, běnlái jīntiān yào jǔxíng de qiúsài gǎi dào xià zhōu le. | Because of the typhoon, the game that was to be held today has been moved to next week. | 舉行 | g37-4
 
 # 遺憾
-真遺憾你不能來。 | Zhēn yíhàn nǐ bù néng lái. | What a pity you can't come. | 遺憾 |  | 你不能來，真可惜。
+你不能來，真遺憾。 | Nǐ bù néng lái, zhēn yíhàn. | What a pity you can't come. | 遺憾 |  | 真可惜你不能來。
 沒去看他的畢業展，我覺得很遺憾。 | Méi qù kàn tā de bìyè zhǎn, wǒ juéde hěn yíhàn. | I really regret not going to see his graduation exhibition. | 遺憾
 爺爺過世的時候我在國外，沒見到他最後一面，非常遺憾。 | Yéye guòshì de shíhòu wǒ zài guówài, méi jiàn dào tā zuìhòu yí miàn, fēicháng yíhàn. | I was abroad when Grandpa passed away and never saw him one last time; I regret it deeply. | 遺憾
 
@@ -243,7 +243,7 @@
 # 彈性
 這個規定沒有彈性。 | Zhège guīdìng méiyǒu tánxìng. | This rule has no flexibility in it. | 彈性
 我想找一個時間比較有彈性的工作。 | Wǒ xiǎng zhǎo yí ge shíjiān bǐjiào yǒu tánxìng de gōngzuò. | I'd like to find a job with more flexible hours. | 彈性 |  | 我想找一個時間比較自由的工作。
-老闆說上班時間可以有彈性，只要把事情做完就行了。 | Lǎobǎn shuō shàngbān shíjiān kěyǐ yǒu tánxìng, zhǐyào bǎ shìqíng zuò wán jiù xíng le. | The boss says working hours can be flexible; all that matters is getting the work done. | 彈性 |  | 老闆說幾點上班都可以，事情做完就好。
+老闆說上班時間可以有彈性，只要把事情做完就好了。 | Lǎobǎn shuō shàngbān shíjiān kěyǐ yǒu tánxìng, zhǐyào bǎ shìqíng zuò wán jiù hǎo le. | The boss says working hours can be flexible; all that matters is getting the work done. | 彈性 |  | 老闆說幾點上班都可以，事情做完就好。
 
 # 改變
 你的想法改變了嗎？ | Nǐ de xiǎngfǎ gǎibiàn le ma? | Have you changed your mind? | 改變 |  | 你的想法跟以前不一樣了嗎？
@@ -268,7 +268,7 @@
 # 公平
 這樣對他不公平。 | Zhèyàng duì tā bù gōngpíng. | That isn't fair to him. | 公平
 我覺得這個制度不太公平。 | Wǒ juéde zhège zhìdù bútài gōngpíng. | I don't think this system is very fair. | 公平
-大家做一樣的工作，薪水卻差(chà)這麼多，真不公平。 | Dàjiā zuò yíyàng de gōngzuò, xīnshuǐ què chà zhème duō, zhēn bù gōngpíng. | Everyone does the same work, yet the pay is so different; it really isn't fair. | 公平 | g38-6 | 大家做的事都一樣，拿的錢卻不一樣，太沒道理了。
+大家做一樣的工作，薪水卻差這麼多，真不公平。 | Dàjiā zuò yíyàng de gōngzuò, xīnshuǐ què chā zhème duō, zhēn bù gōngpíng. | Everyone does the same work, yet the pay is so different; it really isn't fair. | 公平 | g38-6 | 大家做的事都一樣，拿的錢卻不一樣，太沒道理了。
 
 # 出生
 你是哪一年出生的？ | Nǐ shì nǎ yì nián chūshēng de? | What year were you born? | 出生 |  | 你是哪一年生的？
@@ -333,7 +333,7 @@
 # 藝術
 我對藝術很有興趣。 | Wǒ duì yìshù hěn yǒu xìngqù. | I'm very interested in art. | 藝術
 她大學念的是藝術，不是設計。 | Tā dàxué niàn de shì yìshù, búshì shè jì. | What she studied at university was art, not design. | 藝術
-對那位師傅來說，做菜不只是工作，更是一種藝術。 | Duì nà wèi shīfù lái shuō, zuòcài bùzhǐ shì gōngzuò, gèng shì yì zhǒng yìshù. | For that old master, cooking is not just a job; it is an art. | 藝術 | g34-7 | 那位師傅覺得做菜不但是工作，也是藝術。
+對那位師傅來說，做菜不只是工作，更是一種藝術。 | Duì nà wèi shīfù lái shuō, zuòcài bùzhǐ shì gōngzuò, gèng shì yì zhǒng yìshù. | For that master chef, cooking is not just a job; it is an art. | 藝術 | g34-7 | 那位師傅覺得做菜不但是工作，也是藝術。
 
 # 經過
 經過考慮，我決定不去。 | Jīngguò kǎolǜ, wǒ juédìng bú qù. | After thinking it over, I've decided not to go. | 經過 | g38-8 | 我想了很久，最後決定不去。
@@ -446,7 +446,7 @@
 算了吧，都這麼晚了，球賽明天再看也一樣。 | Suàn le ba, dōu zhème wǎn le, qiúsài míngtiān zài kàn yě yíyàng. | Oh, forget it, it's so late already; the game will be just the same if you watch it tomorrow. | 算了… | g38-2
 
 # g38-3 這樣一來
-我室友下個月要搬走了，這樣一來，房租就得(děi)我一個人付了。 | Wǒ shìyǒu xià ge yuè yào bān zǒu le, zhèyàng yì lái, fángzū jiù děi wǒ yí ge rén fù le. | My roommate is moving out next month; that way I'll have to pay the rent all by myself. | 這樣一來 | g38-3 | 我室友下個月搬走以後，房租就得(děi)我一個人付了。
+我室友下個月要搬走了，這樣一來，房租就得(děi)我一個人付了。 | Wǒ shìyǒu xià ge yuè yào bān zǒu le, zhèyàng yì lái, fángzū jiù děi wǒ yí ge rén fù le. | My roommate is moving out next month, which means I'll have to pay the rent all by myself. | 這樣一來 | g38-3 | 我室友下個月搬走以後，房租就得(děi)我一個人付了。
 老闆答應讓我在家工作，這樣一來，我每天可以多睡一個小時。 | Lǎobǎn dāyìng ràng wǒ zài jiā gōngzuò, zhèyàng yì lái, wǒ měitiān kěyǐ duō shuì yí ge xiǎoshí. | The boss has agreed to let me work from home; that way I can sleep an extra hour every day. | 這樣一來 | g38-3
 你先把明天要穿的衣服準備好，這樣一來，早上就不會遲到了。 | Nǐ xiān bǎ míngtiān yào chuān de yīfú zhǔnbèi hǎo, zhèyàng yì lái, zǎoshàng jiù búhuì chídào le. | Get the clothes you'll wear tomorrow ready first; that way you won't be late in the morning. | 這樣一來 | g38-3 | 你先把明天要穿的衣服準備好，早上才不會遲到。
 我決定多修一個輔系，這樣一來，可能要多念一年才能畢業。 | Wǒ juédìng duō xiū yí ge fǔxì, zhèyàng yì lái, kěnéng yào duō niàn yì nián cái néng bìyè. | I've decided to add a minor; that being so, I may need an extra year to graduate. | 這樣一來 | g38-3
@@ -463,7 +463,7 @@
 我早就不打電玩了，現在下班以後都去運動。 | Wǒ zǎo jiù bù dǎ diànwán le, xiànzài xiàbān yǐhòu dōu qù yùndòng. | I gave up video games long ago; these days I go and exercise after work. | 早就…了 | g38-4
 今天的票早就賣完了，你買明天的吧。 | Jīntiān de piào zǎo jiù mài wán le, nǐ mǎi míngtiān de ba. | Today's tickets sold out long ago; buy tomorrow's instead. | 早就…了 | g38-4 | 今天的票已經沒有了，你買明天的吧。
 我早就想換工作了，只是一直找不到合適的。 | Wǒ zǎo jiù xiǎng huàn gōngzuò le, zhǐ shì yìzhí zhǎo bú dào héshì de. | I've wanted to change jobs for ages; I just haven't been able to find a suitable one. | 早就…了 | g38-4
-你不用等他，他早就回家睡覺了。 | Nǐ búyòng děng tā, tā zǎo jiù huí jiā shuìjiào le. | No need to wait for him; he went home to bed ages ago. | 早就…了 | g38-4 | 你別等他了，他很早以前就回家睡覺了。
+你不用等他，他早就回家睡覺了。 | Nǐ búyòng děng tā, tā zǎo jiù huí jiā shuìjiào le. | No need to wait for him; he went home to bed ages ago. | 早就…了 | g38-4 | 你別等他了，他已經回家睡覺了。
 
 # g38-5 從…起
 從明天起，我每天早上六點起床。 | Cóng míngtiān qǐ, wǒ měitiān zǎoshàng liù diǎn qǐchuáng. | Starting tomorrow, I'm getting up at six every morning. | 從…起 | g38-5 | 從明天開始，我每天早上六點起床。
@@ -498,7 +498,7 @@
 # g38-8 經過
 經過一年的練習，我的發音進步了很多。 | Jīngguò yì nián de liànxí, wǒ de fāyīn jìnbù le hěn duō. | After a year of practice, my pronunciation has improved a lot. | 經過… | g38-8 | 練習了一年以後，我的發音進步了很多。
 經過多次討論，我們才決定搬到學校附近。 | Jīngguò duō cì tǎolùn, wǒmen cái juédìng bān dào xuéxiào fùjìn. | Only after many discussions did we decide to move near the school. | 經過… | g38-8 | 我們討論了很多次，最後才決定搬到學校附近。
-經過這件事，我才知道誰是真的朋友。 | Jīngguò zhè jiàn shì, wǒ cái zhīdào shéi shì zhēnde péngyǒu. | Only after going through this did I find out who my real friends are. | 經過… | g38-8
+經過這件事，我才知道誰是真正的朋友。 | Jīngguò zhè jiàn shì, wǒ cái zhīdào shéi shì zhēnzhèng de péngyǒu. | Only after going through this did I find out who my real friends are. | 經過… | g38-8
 經過醫生的檢查，他才發現自己的胃有問題。 | Jīngguò yīshēng de jiǎnchá, tā cái fāxiàn zìjǐ de wèi yǒu wèntí. | Only after the doctor's examination did he find out there was something wrong with his stomach. | 經過… | g38-8
 經過兩個星期的考慮，她終於答應到新加坡的分店工作。 | Jīngguò liǎng ge xīngqí de kǎolǜ, tā zhōngyú dāyìng dào Xīnjiāpō de fēndiàn gōngzuò. | After two weeks of thinking it over, she finally agreed to go and work at the Singapore branch. | 經過… | g38-8
 經過多年的努力，他終於實現了開店的夢想。 | Jīngguò duō nián de nǔlì, tā zhōngyú shíxiàn le kāi diàn de mèngxiǎng. | After many years of hard work, he finally made his dream of opening a shop come true. | 經過… | g38-8

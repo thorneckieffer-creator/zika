@@ -85,8 +85,8 @@ q: 市集請大家怎麼做？ | What does the market ask everyone to do? | 十�
 
 == p2 | passage | A weekend in a farming village
 T: 上個週末，我跟同學到花蓮的一個農村住了兩天。 | Last weekend my classmates and I spent two days in a farming village in Hualien.
-T: 這裡以前很安靜，年輕人都到城市工作去了。 | It used to be very quiet here: the young people had all gone off to work in the cities.
-T: 後來幾個年輕人回來種(zhòng)不用農藥的蔬菜，還把舊屋子變成民宿。 | Then a few young people came back to grow vegetables without pesticide, and turned the old houses into guesthouses.
+T: 那裡以前很安靜，年輕人都到城市工作去了。 | It used to be very quiet there: the young people had all gone off to work in the cities.
+T: 後來幾個年輕人回來種(zhòng)不用農藥的蔬菜，還把舊屋子改成民宿。 | Then a few young people came back to grow vegetables without pesticide, and turned the old houses into guesthouses.
 T: 隨著來觀光的人越來越多，農夫的收入也越來越高了。 | As more and more people have come to visit, the farmers' incomes have been rising too.
 T: 民宿老闆是在台北長大的。他說，一方面想讓孩子接近自然，一方面也受不了城市的壓力，才搬來的。 | The owner of our guesthouse grew up in Taipei. He says he only moved here because, for one thing, he wanted his children to be close to nature and, for another, he couldn't stand the pressure of the city.
 T: 那兩天我們下田摘番茄，雖然曬得很黑，可是自己摘的番茄特別甜。 | For those two days we went out into the fields to pick tomatoes. We got very tanned, but the tomatoes we had picked ourselves were especially sweet.

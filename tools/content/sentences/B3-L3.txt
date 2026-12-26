@@ -2,7 +2,7 @@
 # Words
 這裡的空氣很好。 | Zhèlǐ de kōngqì hěn hǎo. | The air here is really good. | 空氣
 下雨以後，空氣好像乾淨多了。 | Xiàyǔ yǐhòu, kōngqì hǎoxiàng gānjìng duō le. | After the rain the air seems a lot cleaner. | 空氣 |  | 雨停了以後，空氣感覺乾淨很多。
-雖然台北的空氣還可以，但是冬天常常比較差(chà)。 | Suīrán Táiběi de kōngqì hái kěyǐ, dànshì dōngtiān chángcháng bǐjiào chà. | Taipei's air is all right, but in winter it's often worse. | 空氣
+雖然台北的空氣還可以，但是冬天常常比較差。 | Suīrán Táiběi de kōngqì hái kěyǐ, dànshì dōngtiān chángcháng bǐjiào chā. | Taipei's air is all right, but in winter it's often worse. | 空氣
 天氣對心情有影響。 | Tiānqì duì xīnqíng yǒu yǐngxiǎng. | The weather affects your mood. | 影響
 晚上看手機對睡覺影響很大。 | Wǎnshàng kàn shǒujī duì shuìjiào yǐngxiǎng hěn dà. | Looking at your phone at night really affects your sleep. | 影響 |  | 晚上看手機，很容易睡不好。
 我媽說我爸對我的影響最大，因為我們的個性幾乎一樣。 | Wǒ mā shuō wǒ bà duì wǒ de yǐngxiǎng zuì dà, yīnwèi wǒmen de gèxìng jīhū yíyàng. | My mum says my dad has influenced me most, because our personalities are almost the same. | 影響
@@ -31,7 +31,7 @@
 照片看起來很大，實際上房間很小。 | Zhàopiàn kàn qǐlái hěn dà, shíjì shàng fángjiān hěn xiǎo. | It looks big in the photos, but the room is actually tiny. | 實際 |  | 照片上看起來很大，其實房間很小。
 網路上說這家店很便宜，可是實際去吃，一點也不便宜。 | Wǎnglù shàng shuō zhè jiā diàn hěn piányí, kěshì shíjì qù chī, yìdiǎn yě bù piányí. | Online they say this place is cheap, but when you actually go and eat there it isn't cheap at all. | 實際
 難怪你這麼累。 | Nánguài nǐ zhème lèi. | No wonder you're so tired. | 難怪
-你沒吃早餐啊？難怪你這麼餓。 | Nǐ méi chī zǎocān a? nánguài nǐ zhème è. | You skipped breakfast? No wonder you're so hungry. | 難怪 |  | 原來你沒吃早餐，怪不得(de)這麼餓。
+你沒吃早餐啊？難怪你這麼餓。 | Nǐ méi chī zǎocān a? Nánguài nǐ zhème è. | You skipped breakfast? No wonder you're so hungry. | 難怪 |  | 原來你沒吃早餐，怪不得(de)這麼餓。
 原來你在日本住過三年，難怪你的日文說得這麼好。 | Yuánlái nǐ zài Rìběn zhù guò sān nián, nánguài nǐ de Rìwén shuō de zhème hǎo. | So you lived in Japan for three years; no wonder your Japanese is so good. | 難怪
 你最喜歡哪個季節？ | Nǐ zuì xǐhuān nǎge jìjié? | Which season do you like best? | 季節
 這個季節的芒果又甜又便宜。 | Zhège jìjié de mángguǒ yòu tián yòu piányí. | Mangoes this time of year are sweet and cheap. | 季節 |  | 現在正是吃芒果的時候，又甜又便宜。
@@ -166,7 +166,7 @@
 很多人說這是迷信，可是我媽很相信。 | Hěn duō rén shuō zhè shì míxìn, kěshì wǒ mā hěn xiāngxìn. | Lots of people say it's superstition, but my mum really believes it. | 迷信 |  | 不少人覺得這是迷信，不過我媽很信。
 有人覺得拜拜是迷信，可是對我來說，這是一種傳統。 | Yǒu rén juéde bàibài shì míxìn, kěshì duì wǒ lái shuō, zhè shì yì zhǒng chuántǒng. | Some people think making offerings is superstition, but to me it's a tradition. | 迷信
 今年的收成很好。 | Jīnnián de shōuchéng hěn hǎo. | The harvest is good this year. | 收成
-颱風來了，今年的收成恐怕不好。 | Táifēng lái le, jīnnián de shōuchéng kǒngpà bù hǎo. | The typhoon has come; I'm afraid this year's harvest won't be good. | 收成 |  | 颱風一來，今年的收成可能會很差(chà)。
+颱風來了，今年的收成恐怕不好。 | Táifēng lái le, jīnnián de shōuchéng kǒngpà bù hǎo. | The typhoon has come; I'm afraid this year's harvest won't be good. | 收成 |  | 颱風一來，今年的收成可能會很差。
 今年雨太少，芒果的收成不好，所以價錢貴了很多。 | Jīnnián yǔ tài shǎo, mángguǒ de shōuchéng bù hǎo, suǒyǐ jiàqián guì le hěn duō. | There's been too little rain this year and the mango harvest is poor, so prices have gone way up. | 收成
 台灣有很多不同的民族。 | Táiwān yǒu hěn duō bùtóng de mínzú. | Taiwan has many different ethnic groups. | 民族
 每個民族都有自己的節日。 | Měi ge mínzú dōu yǒu zìjǐ de jiérì. | Every ethnic group has its own festivals. | 民族 |  | 不同的民族，有不同的節日。
@@ -244,9 +244,9 @@
 外面在下雨，難怪今天這麼涼快。 | Wàimiàn zài xiàyǔ, nánguài jīntiān zhème liángkuài. | It's raining outside; no wonder it's so cool today. | 難怪… | g33-5 | 原來外面下雨了，怪不得(de)今天這麼涼。
 他昨天熬夜準備考試，難怪上課一直想睡覺。 | Tā zuótiān áoyè zhǔnbèi kǎoshì, nánguài shàngkè yìzhí xiǎng shuìjiào. | He stayed up all night studying for the exam; no wonder he kept nodding off in class. | 難怪… | g33-5
 原來他是老闆的兒子，難怪他每天都不用上班。 | Yuánlái tā shì lǎobǎn de érzi, nánguài tā měitiān dōu búyòng shàngbān. | So he's the boss's son; no wonder he never has to come to work. | 難怪… | g33-5
-冷氣壞了？難怪房間這麼悶。 | Lěngqì huài le? nánguài fángjiān zhème mēn. | The AC's broken? No wonder the room is so stuffy. | 難怪… | g33-5 | 冷氣壞了？我就說房間怎麼這麼悶。
+冷氣壞了？難怪房間這麼悶。 | Lěngqì huài le? Nánguài fángjiān zhème mēn. | The AC's broken? No wonder the room is so stuffy. | 難怪… | g33-5 | 冷氣壞了？我就說房間怎麼這麼悶。
 這家火鍋店今天打折，難怪人這麼多。 | Zhè jiā huǒguō diàn jīntiān dǎzhé, nánguài rén zhème duō. | This hotpot place has a discount today; no wonder it's so crowded. | 難怪… | g33-5 | 原來這家火鍋店今天打折，所以才這麼多人。
-你是台南人啊？難怪你台語說得這麼好。 | Nǐ shì Táinán rén a? nánguài nǐ Táiyǔ shuō de zhème hǎo. | You're from Tainan? No wonder your Taiwanese is so good. | 難怪… | g33-5
+你是台南人啊？難怪你台語說得這麼好。 | Nǐ shì Táinán rén a? Nánguài nǐ Táiyǔ shuō de zhème hǎo. | You're from Tainan? No wonder your Taiwanese is so good. | 難怪… | g33-5
 原來你搬家了，難怪我一直找不到你。 | Yuánlái nǐ bān jiā le, nánguài wǒ yìzhí zhǎo bú dào nǐ. | So you moved; no wonder I couldn't find you. | 難怪… | g33-5
 現在是雨季，難怪最近衣服都有怪味道。 | Xiànzài shì yǔjì, nánguài zuìjìn yīfú dōu yǒu guài wèidào. | It's the rainy season; no wonder the laundry has smelt funny lately. | 難怪… | g33-5
 # Grammar: …死了
