@@ -1,62 +1,78 @@
-/* My real pace (prompt 9, part 4): each sitting of the day's set is timed and kept in its day's record; once five
-   exist, Today's time is his own ("at your pace") instead of the guess ("an estimate"). Steps of the harness scenario
-   taps-pace (tools/snap/scenarios.mjs), on the fake clock: five sittings, a write taking 12 seconds and a new word 30,
-   with a pause of twelve minutes on a new word in the first (two of them away: ten count while one is learned on paper),
-   the page hidden for five on a write in the second (two away: three count), and the Review tab left for five minutes
-   in the third (all away); then the merge of another device's sittings of the same day, Brain's
-   line, and a day that runs past an hour at a slow pace. The day before, twelve words are met and written and eight
-   written cold outside any sitting (as a drill would), so that there are writes as well as new words to time.
-   `PC.ok` throws, so a broken rule fails the run. */
+/* The record of his study (v92, js/study.js): the clock, the amount he chose, and what is made of them. Steps of the
+   harness scenario taps-pace (tools/snap/scenarios.mjs), on the fake clock. The rules held here: a silence counts up to
+   ten minutes while a new word is learned and up to three on another card; past that the app asks once, and the answer
+   corrects the time also when a word was graded meanwhile; Pause and another tab count nothing; an answer taken back is
+   not counted; a session ends at the amount chosen, never by itself in the middle of a word; a reload goes on with it;
+   two devices' records are made one without counting anything twice; time on paper is in the minutes and never in the
+   pace; and the two CSV files hold what the record holds. `PC.ok` throws, so a broken rule fails the run. */
+const M = 60000;
 export default { at: Date.parse('2026-12-01T07:30:00+08:00'), steps: [
-  { name: 'the-day-before', noShot: true, js: `const f = tmNow().fresh.map(x => x.id); if (f.length < 24) throw new Error('taps-pace: only ' + f.length + ' new words on 1 December');
-      f.slice(0, 12).forEach(id => { tmDoLearn(id); tmDoGrade(id, 3); }); f.slice(12, 20).forEach(id => tmDoCold(id)); const sit = (tmGet().days[tmToday()] || {}).sit;
-      if (sit) throw new Error('taps-pace: writes outside a sitting were timed'); __tick(24 * 3600000); return [tmToday(), tmNow().due.length, tmNow().fresh.length]` },
-  { name: 'the-guess', js: `window.PC = { ok(c, m) { if (!c) throw new Error('taps-pace: ' + m); return c; },
-        line() { return document.querySelector('#vHome .hero-line').textContent; },
-        /* k answers in the Review tab, the clock moving 12 s before a write and 30 s before a new word met; mid(i) runs before answer i */
-        sit(k, mid) { go('rev'); PC.ok(TS.on && TS.cur, 'no card to write'); for (let i = 0; i < k && TS.cur; i++) { if (mid) mid(i); const nw = TS.kind === 'new'; __tick(nw ? 20000 : 8000); tmSitReveal(); __tick(nw ? 10000 : 4000); tmSitKey(nw ? 1 : 3); } go('home'); },
-        sits() { return (tmGet().days[tmToday()] || {}).sit || []; },
-        hide(h) { Object.defineProperty(document, 'visibilityState', { get: () => h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); } };
-      go('home'); PC.ok(tmNow().total > 0, 'no set to write on this day'); PC.ok(tmPace() === null, 'a pace before any sitting');
-      PC.ok(/\\(an estimate\\)$/.test(PC.line()), 'the guess is not called an estimate: ' + PC.line()); return PC.line()` },
-  { name: 'sitting-1-a-pause', noShot: true, js: `PC.sit(6, i => { if (i === 3) { PC.ok(TS.kind === 'new', 'the fourth card is not a new word'); __tick(12 * 60000); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); } }); const s = PC.sits(); PC.ok(s.length === 1, 'not one sitting: ' + JSON.stringify(s));
-      PC.ok(s[0].x === 2 * 60000, 'twelve minutes without a touch on a new word are not two away: ' + s[0].x); PC.ok(s[0].tw + s[0].tn === s[0].e - s[0].s - s[0].x, 'the times do not add up'); PC.ok(!TP.away || TP.away === Date.now(), 'the clock did not stop when the tab was left'); __tick(40 * 60000); return s[0]` },
-  { name: 'sitting-2-hidden', noShot: true, js: `PC.sit(6, i => { if (i === 2) { PC.ok(TS.kind === 'pend', 'the third card is not a write: ' + TS.kind); PC.hide(true); __tick(5 * 60000); PC.hide(false); tpTouch(); } }); const s = PC.sits(); PC.ok(s.length === 2, 'the second sitting was not kept apart: ' + s.length);
-      PC.ok(s[1].x === 2 * 60000, 'five minutes with the screen locked on a write are not two away: ' + s[1].x); __tick(40 * 60000); return s[1]` },
-  { name: 'sitting-3-another-tab', noShot: true, js: `PC.sit(3); __tick(5 * 60000); PC.sit(3); const s = PC.sits(); PC.ok(s.length === 3, 'five minutes on another tab started a new sitting: ' + s.length);
-      PC.ok(s[2].x === 5 * 60000 && s[2].w + s[2].n === 6, 'the time on another tab is not away: ' + JSON.stringify(s[2])); __tick(40 * 60000); return s[2]` },
-  { name: 'sitting-4', js: `PC.sit(8); __tick(40 * 60000); PC.ok(PC.sits().length === 4, 'four sittings'); PC.ok(tmPace() === null && /\\(an estimate\\)$/.test(PC.line()), 'four sittings already give a pace: ' + PC.line()); return PC.line()` },
-  { name: 'sitting-5-at-your-pace', js: `PC.sit(8); const p = PC.ok(tmPace(), 'five sittings give no pace'), n = tmNow();
-      PC.ok(p.w === 12 && p.n === 30 && p.sits === 5, 'the pace is not 12 s a write and 30 s a new word: ' + JSON.stringify(p));
-      const want = Math.max(1, Math.round(((n.left + n.again.length) * 12 + n.fresh.length * 30) / 60));
-      PC.ok(!document.querySelector('#vHome .longline'), 'a day under an hour is called long'); PC.ok(PC.line().endsWith('about ' + want + ' minute' + (want === 1 ? '' : 's') + ' at your pace'), 'Today does not say ' + want + ' minutes at your pace: ' + PC.line()); return [PC.line(), p]` },
-  { name: 'undo-keeps-the-count', noShot: true, js: `go('rev'); const n = TS.kind === 'new'; __tick(9000); tmSitReveal(); tmSitKey(n ? 1 : 3); const a = PC.sits().slice(-1)[0], c = a.w + a.n; tmSitUndo(); const b = PC.sits().slice(-1)[0];
-      PC.ok(b.w + b.n === c - 1 && b.s === a.s, 'an undone answer still counts: ' + JSON.stringify([a, b])); tmSitReveal(); tmSitKey(n ? 1 : 3); const d = PC.sits().slice(-1)[0]; PC.ok(d.w + d.n === c, 'the answer again does not count once'); go('home'); return [c, b.w + b.n, d.w + d.n]` },
-  { name: 'the-ladder-is-not-timed', noShot: true, js: `/* Catch-up's ladder runs the same sitting: its answers and its undo leave the day's count alone */
-      go('rev'); const a = JSON.stringify(PC.sits()); TS.src = 'crash'; tpLeave(); const n = TS.kind === 'new'; tmSitReveal(); tmSitKey(n ? 1 : 3); PC.ok(JSON.stringify(PC.sits()) === a, 'an answer in the ladder is timed'); tmSitUndo();
-      PC.ok(JSON.stringify(PC.sits()) === a, 'an undo in the ladder takes an answer off the day’s sitting: ' + a + ' ' + JSON.stringify(PC.sits())); TS.src = 'day'; TS.force = null; go('home'); return PC.sits().length` },
-  { name: 'older-books-not-timed', noShot: true, js: `/* Review goes on to the older books for five minutes of touches: none of it is the sitting's */
-      go('rev'); const a = PC.sits().slice(-1)[0]; revOld(); for (let i = 0; i < 5; i++) { __tick(60000); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }
-      PC.ok(TP.away, 'the clock still runs on the older books'); PC.sit(1); const b = PC.sits().slice(-1)[0];
-      PC.ok(b.s === a.s && b.x - a.x >= 5 * 60000, 'five minutes on the older books were not away: ' + JSON.stringify([a.x, b.x])); return [b.w + b.n, b.x - a.x]` },
-  { name: 'another-device-merged', noShot: true, js: `const day = tmToday(), o = JSON.parse(JSON.stringify(S)), mine = PC.sits();
-      o.term.days[day].sit = [Object.assign({}, mine[0], { e: mine[0].e + 1, w: mine[0].w + 1 }), { s: mine[0].s + 1000, e: mine[0].s + 300000, w: 9, n: 1, x: 0, tw: 270000, tn: 29000, dv: 'ipad-1' }];
-      const m = mgDecks(S, o).deck, list = m.term.days[day].sit; PC.ok(list.length === mine.length + 1, 'the other device’s sitting is not added once: ' + list.length);
-      PC.ok(list.find(x => x.dv === DEVICE.id && x.s === mine[0].s).w === mine[0].w + 1, 'the copy that ran later is not kept');
-      PC.ok(JSON.stringify(mgDecks(m, o).deck) === JSON.stringify(m) && JSON.stringify(mgDecks(m, S).deck.term.days[day].sit) === JSON.stringify(list), 'merging again doubled a sitting');
-      return list.map(x => x.dv === DEVICE.id ? 'here' : x.dv)` },
-  { name: 'brain', js: `go('brain'); const l = PC.ok(document.querySelector('#vBrain .br-pw'), 'no pace line on Brain'); PC.ok(/^12 s a write this week · none last week$/.test(l.textContent), 'the line reads ' + l.textContent);
-      document.querySelector('#vBrain .br-pace').click(); const c = document.querySelector('#shSheet .modal-card'); PC.ok(c && /5 sittings, \\d+ min of study|6 sittings/.test(c.textContent), 'the day does not show its sittings: ' + (c && c.textContent)); const cut = [...c.querySelectorAll('.br-day .d')].filter(d => d.scrollWidth > d.clientWidth); PC.ok(!cut.length, 'a day’s line is cut off: ' + (cut[0] && cut[0].textContent)); shClose(); return l.textContent` },
-  { name: 'over-an-hour', js: `go('home'); __tick(48 * 3600000); const T = tmGet(), y = tmAdd(tmToday(), -2), now = Date.now();
-      /* six slow sittings two days before (the 2nd, which keeps its five): 200 s a write, so the day goes past an hour */
-      for (let i = 0; i < 6; i++) T.days[y].sit.push({ s: now - 32 * 3600000 + i * 600000, e: now - 32 * 3600000 + i * 600000 + 400000, w: 2, n: 1, x: 0, tw: 370000, tn: 30000, dv: DEVICE.id });
-      T.days[y].sit.forEach(x => { if (x.w) x.tw = 200000 * x.w; }); QV++;
-      tmNow().due.forEach(x => { const t = S.cards[x.id + ':prod'].t; if (t.r > 3) t.r = 3; }); QV++;   /* nothing on a longer rung: all of it is owed */ go('home');
-      const el = PC.ok(document.querySelector('#vHome .longline'), 'no line about a long day: ' + PC.line()); PC.ok(/^Over an hour, and all of it is owed today/.test(el.textContent), 'the line reads ' + el.textContent);
-      PC.ok(document.querySelectorAll('#vHome .btn.big').length === 1, 'not one filled button'); return el.textContent` },
-  { name: 'over-an-hour-what-can-wait', js: `/* two words of the day's set put on the fifth rung (a week's wait), due today: they can wait */
-      const ids = tmNow().due.map(x => x.id).slice(0, 2); ids.forEach(id => { const t = S.cards[id + ':prod'].t; t.r = 5; t.d = tmToday(); t.g = 3; }); QV++; go('home');
-      const el = PC.ok(document.querySelector('#vHome .longline'), 'no line about a long day');
-      PC.ok(/^Over an hour\\. Can wait until tomorrow without touching a 聽寫 or a test: 2 writes on the longer rungs \\(B3 L1\\)\\. Without them, about \\d+ minutes\\.$/.test(el.textContent), 'the two words on the fifth rung are not named: ' + el.textContent);
-      return el.textContent` },
+  { name: 'start-says-the-amount', js: `window.PC = { ok(c, m) { if (!c) throw new Error('taps-pace: ' + m); return c; },
+        rec() { return sdDay(tmToday()); }, sess() { return (PC.rec().s || []); }, last() { return PC.sess().slice(-1)[0]; }, sum() { return sdSum(PC.rec()); },
+        touch() { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); },
+        /* one card: 20 s and the answer, 10 s and the grade; a new word is shown first and written when it comes back */
+        card(g, s) { const k = TS.kind; __tick((s || 30) * 1000 * 2 / 3); PC.touch(); tmSitReveal(); __tick((s || 30) * 1000 / 3); tmSitKey(k === 'new' ? 1 : g || 3); return k; },
+        hide(h) { Object.defineProperty(document, 'visibilityState', { get: () => h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); },
+        ask() { sdAskDraw(); return document.getElementById('sdAsk'); }, press(t) { const b = [...PC.ask().querySelectorAll('button')].find(x => x.textContent.startsWith(t)); PC.ok(b, 'no button ' + t); b.click(); } };
+      go('home'); const b = document.querySelector('#vHome .btn.big'); PC.ok(b.textContent === 'Start · 30 minutes', 'the button reads ' + b.textContent);
+      const t = [...document.querySelectorAll('#vHome > *:not(details)')].map(e => e.textContent).join(' '); PC.ok(!/to write|ceiling|tomorrow:|streak/.test(t), 'Today shows a debt: ' + t);
+      PC.ok(/a guess so far/.test(document.querySelector('#vHome .next-fact').textContent), 'a pace nobody has timed is not called a guess'); return [b.textContent, document.querySelector('#vHome .next-fact').textContent]` },
+  { name: 'change-the-amount', js: `document.querySelector('#vHome .next-go .link').click(); const c = document.querySelector('#shSheet .modal-card'); PC.ok(c && /How much/.test(c.textContent) && /Until I stop/.test(c.textContent), 'the amounts are not offered');
+      return [...c.querySelectorAll('.fopts button')].map(b => b.textContent)` },
+  { name: 'ten-minutes', noShot: true, js: `[...document.querySelectorAll('#shSheet .fopts button')].find(b => b.textContent === '10').click(); PC.ok(S.settings.goal === 'm10' && document.querySelector('#vHome .btn.big').textContent === 'Start · 10 minutes', 'the choice is not on the button');
+      return S.settings.goal` },
+  { name: 'the-first-cards', noShot: true, js: `document.querySelector('#vHome .btn.big').click(); PC.ok(view === 'rev' && TS.on && SD.live && SD.live.ch === 'm10', 'Start did not start'); const kinds = []; for (let i = 0; i < 4; i++) kinds.push(PC.card());
+      const s = PC.last(), t = Object.values(s.t).reduce((a, x) => a + x, 0); PC.ok(PC.sess().length === 1 && s.a === 4, 'not one session of four answers: ' + JSON.stringify(PC.sess())); PC.ok(t === 4 * 30000, 'four cards of 30 s are not two minutes: ' + t);
+      PC.ok(s.nw === kinds.filter(k => k === 'new').length && s.w === kinds.filter(k => k !== 'new').length, 'new words and writes are miscounted: ' + JSON.stringify(s)); return [kinds, s.nw, s.nc, s.w, Object.keys(s.t)]` },
+  { name: 'a-new-word-may-take-ten', noShot: true, js: `for (let i = 0; i < 30 && TS.kind !== 'new'; i++) PC.card(3, 3); PC.ok(TS.kind === 'new', 'no new word'); PC.touch(); const a = sdMs(); __tick(9 * ${M}); PC.touch(); PC.ok(sdMs() - a === 9 * ${M} && !PC.ask(), 'nine minutes on a new word are not all study: ' + (sdMs() - a));
+      return sdMs() - a` },
+  { name: 'time-up-is-an-offer', js: `const id = TS.cur; PC.ok(!SD.over && TS.on && id, 'the session ended in the middle of a word'); PC.card(); PC.ok(SD.over === 'goal' && !TS.cur, 'the session went on past ten minutes: ' + JSON.stringify(SD.live)); const t = document.getElementById('vRev').textContent;
+      PC.ok(tmNow().left > 0, 'there is nothing left to test with'); PC.ok(!/left|to write|remaining|not finished/i.test(t), 'the end speaks of what was not done: ' + t); const b = [...document.querySelectorAll('#vRev .sd-two .btn')].map(x => x.textContent);
+      PC.ok(b.length === 2 && /^Keep going/.test(b[0]) && b[1] === 'Done', 'not Keep going and Done: ' + b); return t.replace(/\\s+/g, ' ').trim().slice(0, 260)` },
+  { name: 'keep-going', noShot: true, js: `document.querySelector('#vRev .sd-two .btn').click(); PC.ok(TS.on && TS.cur && !SD.over, 'Keep going did not go on'); PC.card(); PC.ok(PC.sess().length === 1 && TS.cur, 'Keep going began another session, or stopped at once'); return [sdProgress().line, PC.last().a]` },
+  { name: 'was-that-study', js: `for (let i = 0; i < 30 && TS.kind === 'new'; i++) PC.card(1, 3); PC.ok(TS.kind !== 'new', 'no write'); PC.touch(); const a = sdMs(); __tick(25 * ${M}); PC.touch(); PC.ok(sdMs() - a === 3 * ${M}, 'a silence of 25 minutes on a write is not three: ' + (sdMs() - a)); PC.ok(/Were you still studying\\?/.test(PC.ask().textContent) && /Count 25 minutes/.test(PC.ask().textContent), 'it is not asked: ' + (PC.ask() && PC.ask().textContent));
+      return PC.ask().textContent` },
+  { name: 'leave-it-out-after-the-grade', noShot: true, js: `PC.touch(); const a = sdMs(); tmSitReveal(); tmSitKey(3); const tok = sdAnswers(PC.rec()).pop(); PC.ok(PC.ask(), 'the question went away with the grade'); PC.press('Leave it out'); PC.ok(sdMs() === a - 3 * ${M}, 'the three minutes stayed: ' + (sdMs() - a)); PC.ok(!PC.ask(), 'it still asks');
+      const t2 = sdAnswers(PC.rec()).pop(); PC.ok(t2.id === tok.id && tok.s >= 180 && t2.s === 0, 'the answer kept the time: ' + JSON.stringify([tok, t2])); return [tok.s, t2.s]` },
+  { name: 'count-it', noShot: true, js: `if (SD.over) tmSitMore(); for (let i = 0; i < 30 && TS.kind === 'new'; i++) PC.card(1, 3); PC.touch(); const a = sdMs(); __tick(20 * ${M}); PC.touch(); PC.press('Count 20'); PC.ok(sdMs() - a === 20 * ${M}, 'twenty minutes counted are ' + (sdMs() - a)); return sdMs() - a` },
+  { name: 'pause', js: `PC.touch(); const a = sdMs(); sdPause(true); PC.ok(/The clock is stopped/.test(document.getElementById('vRev').textContent), 'the pause does not show'); __tick(15 * ${M}); PC.touch(); PC.ok(sdMs() === a && !PC.ask(), 'a pause was counted: ' + (sdMs() - a)); return document.querySelector('#vRev').textContent.replace(/\\s+/g, ' ').trim().slice(0, 120)` },
+  { name: 'pause-over', noShot: true, js: `sdPause(false); PC.touch(); const a = sdMs(); __tick(5000); PC.touch(); PC.ok(sdMs() - a === 5000, 'the clock did not go on after the pause'); return 'on'` },
+  { name: 'another-tab-counts-nothing', noShot: true, js: `const n = PC.sess().length; go('home'); const a = PC.sum().min; __tick(12 * ${M}); PC.touch(); go('lib'); __tick(5 * ${M}); PC.touch(); go('home'); PC.ok(PC.sum().min === a, 'Today and the Library were counted as study: ' + [a, PC.sum().min]);
+      const b = document.querySelector('#vHome .btn.big'); PC.ok(b.textContent === 'Carry on', 'the session half done is not carried on: ' + b.textContent); b.click(); if (SD.over) tmSitMore(); PC.card(3, 9); PC.ok(PC.sess().length === n, 'coming back began another session'); return [a, n]` },
+  { name: 'an-undone-answer', noShot: true, js: `for (let i = 0; i < 30 && TS.kind === 'new'; i++) PC.card(1, 3); if (SD.over) tmSitMore(); PC.touch(); const a = PC.last().a, w = PC.last().w, t0 = sdMs(); PC.card(); PC.ok(PC.last().a === a + 1 && PC.last().w === w + 1, 'the answer is not counted'); tmSitUndo(); PC.ok(PC.last().a === a && PC.last().w === w, 'an undone answer still counts');
+      PC.ok(sdMs() === t0 + 30000, 'the time it took was taken back too'); const x = String(PC.rec().a[DEVICE.id]).split(',').pop(); PC.ok(x[5] === 'x', 'the answer is not marked in the record: ' + x); tmSitReveal(); tmSitKey(3); PC.ok(PC.last().a === a + 1, 'the answer again is not counted once'); return [a, w]` },
+  { name: 'the-record-so-far', noShot: true, js: `const s = PC.last(); __tick(2000); PC.touch(); window.PC.was = null; sdLeave(); return [s.a, s.nw, s.w]` },
+  { name: 'closed-and-opened', noShot: true, reload: true },
+  { name: 'it-goes-on', js: `window.PC = { ok(c, m) { if (!c) throw new Error('taps-pace: ' + m); return c; }, rec() { return sdDay(tmToday()); }, sess() { return (PC.rec().s || []); }, last() { return PC.sess().slice(-1)[0]; }, sum() { return sdSum(PC.rec()); },
+        touch() { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }, card(g, s) { const k = TS.kind; __tick((s || 30) * 1000 * 2 / 3); PC.touch(); tmSitReveal(); __tick((s || 30) * 1000 / 3); tmSitKey(k === 'new' ? 1 : g || 3); return k; } };
+      PC.ok(SD.live && SD.live.ch === 'm10', 'the session is lost'); go('home'); PC.ok(document.querySelector('#vHome .btn.big').textContent === 'Carry on', 'Today does not carry on'); const n = PC.sess().length, a = PC.last().a; document.querySelector('#vHome .btn.big').click(); if (SD.over) tmSitMore();
+      PC.card(); PC.ok(PC.sess().length === n && PC.last().a === a + 1, 'the reload began another session: ' + JSON.stringify(PC.sess().map(x => x.a))); return [n, a]` },
+  { name: 'ninety-minutes-is-the-end', noShot: true, js: `const n = PC.sess().length; __tick(100 * ${M}); PC.touch(); PC.ok(!SD.ask, 'a session ninety minutes old is asked about'); PC.card(3, 9); PC.ok(PC.sess().length === n + 1, 'the next touch did not begin another session'); return PC.sess().length` },
+  { name: 'five-new-characters', js: `go('home'); __tick(100 * ${M}); sdChoose('c5'); document.querySelector('#vHome .btn.big').click(); PC.ok(SD.live.ch === 'c5', 'not five characters: ' + SD.live.ch); const shown = new Set(); let i = 0;
+      for (; i < 400 && TS.on && TS.cur; i++) { if (TS.kind === 'new') { PC.ok(SD.live.nc < 5, 'a new word after the fifth character'); shown.add(TS.cur); } PC.card(3, 9); }
+      const L = PC.last(); PC.ok(L.nc >= 5 || tmNow().fresh.length === 0, 'it stopped before five: ' + L.nc); PC.ok([...shown].every(id => tmWordSt(id).l === tmToday()), 'a word shown was not written before the end'); PC.ok(tmNow().pend.length === 0, 'words shown are still waiting to be written');
+      return [i, shown.size, L.nc, document.querySelector('#vRev').textContent.replace(/\\s+/g, ' ').trim().slice(0, 160)]` },
+  { name: 'the-other-tabs-count', noShot: true, js: `go('home'); __tick(100 * ${M}); const n = PC.sess().length; go('gram'); PC.touch(); const g0 = sdMs(); __tick(30000); PC.touch(); __tick(8 * ${M}); PC.touch(); PC.ok(sdMs() - g0 === 30000 + 3 * ${M} && SD.k === 'g', 'reading grammar is not grammar, three minutes at most a silence: ' + (sdMs() - g0));
+      PC.ok(!SD.ask, 'a silence on a page that is only read is asked about'); go('home'); const L = PC.last(); PC.ok(PC.sess().length === n + 1 && L.ch === '' && L.t.g >= 30000 + 3 * ${M}, 'the time is not kept as grammar, outside Start: ' + JSON.stringify(L)); return L.t.g >= 210000` },
+  { name: 'the-other-device', noShot: true, js: `const day = tmToday(), o = JSON.parse(JSON.stringify(S)), mine = PC.sess(), D = o.study.days[day];
+      D.s = [Object.assign({}, mine[0], { e: mine[0].e - 1, a: mine[0].a - 1 }), { s: mine[0].s + 1000, e: mine[0].s + 300000, dv: 'ipad-1', ch: 'm30', t: { w: 270000 }, nc: 0, nw: 0, w: 9, a: 9 }]; D.a['ipad-1'] = '0a1bw3' + (1300).toString(36) + '.k'; D.p = [{ at: 5, dv: 'ipad-1', m: 40, l: 31, n: 'paper' }];
+      const m = mgDecks(S, o).deck, r = m.study.days[day]; PC.ok(r.s.length === mine.length + 1, 'the other device’s session is not added once: ' + r.s.length); PC.ok(r.s.find(x => x.dv === DEVICE.id && x.s === mine[0].s).a === mine[0].a, 'the copy that ran later is not kept');
+      PC.ok(r.a['ipad-1'] && r.a[DEVICE.id] === S.study.days[day].a[DEVICE.id], 'the answers are not both there'); PC.ok(sdSum(r).paper === 40, 'the time on paper is lost');
+      PC.ok(JSON.stringify(mgDecks(m, o).deck) === JSON.stringify(m) && JSON.stringify(mgDecks(m, S).deck.study) === JSON.stringify(m.study), 'merging again changed the record'); return [r.s.map(x => x.dv === DEVICE.id ? 'here' : x.dv), sdSum(r).a - sdSum(S.study.days[day]).a]` },
+  { name: 'time-on-paper', js: `go('home'); const a = PC.sum(), p0 = JSON.stringify(sdPace().w); [...document.querySelectorAll('#vHome .strip .link')].find(x => /Time on paper/.test(x.textContent)).click(); const c = PC.ok(document.getElementById('sdPaper'), 'no sheet'); [...c.querySelectorAll('button')].find(b => b.textContent === '45 min').click();
+      document.getElementById('sdPaperN').value = '習字, page 40'; [...document.querySelectorAll('#sdPaper .btn.big')][0].click(); const b = PC.sum(); PC.ok(b.paper === a.paper + 45 && b.min === a.min, 'the paper is not kept apart: ' + JSON.stringify([a, b]));
+      PC.ok(JSON.stringify(sdPace().w) === p0, 'paper changed the pace'); PC.ok(document.querySelector('#vHome .mline').textContent.includes('Today ' + sdDur(b.min + 45)), 'the line does not count it: ' + document.querySelector('#vHome .mline').textContent); return document.querySelector('#vHome .mline').textContent` },
+  { name: 'taken-out-again', noShot: true, js: `sdPaperSheet(); document.querySelector('#sdPaper .drow .xbtn').click(); PC.ok(PC.sum().paper === 0 && PC.rec().p[0].x === 1, 'the entry is not taken out'); shClose(); return PC.rec().p.length` },
+  { name: 'his-own-pace', js: `/* thirty writes of twelve seconds on two earlier days, and twelve new characters of four minutes */
+      const D = sdDays(), y = tmAdd(tmToday(), -1), ids = tmM().lessons[0].sets[0].ids.concat(tmM().lessons[0].sets[1].ids), sing = ids.filter(id => sdOfLesson(byId[id]).length === 1 && !tmWordSt(id)), A = [], had = sdPace().nc.n; let t = 3600;
+      for (let i = 0; i < 30; i++) A.push(sdTok({ t: t += 60, k: 'w', g: 3, id: ids[i % ids.length], s: 12, gap: 1 })); for (let i = 0; i < 12; i++) { const id = sing[i % sing.length] ; A.push(sdTok({ t: t += 60, k: 'n', g: 1, id: i < sing.length ? id : 'w' + (500 + i), s: 200, gap: null })); A.push(sdTok({ t: t += 60, k: 'p', g: 3, id: i < sing.length ? id : 'w' + (500 + i), s: 40, gap: null })); }
+      D[y] = { s: [{ s: tmMs(y) + 3600000, e: tmMs(y) + 3600000 + 54 * ${M}, dv: DEVICE.id, ch: 'm45', t: { w: 6 * ${M}, n: 48 * ${M} }, nc: 12, nw: 12, w: 42, a: 54 }], a: { [DEVICE.id]: A.join(',') } }; QV++;
+      const p = sdPace(); PC.ok(p.nc.own && p.nc.n === had + 12 && p.nc.s > 60 && p.nc.s <= 240, 'twelve new characters of four minutes read ' + JSON.stringify(p.nc)); PC.ok(p.w.own && p.w.s >= 9 && p.w.s <= 30, 'the pace of a write: ' + JSON.stringify(p.w)); sdChoose('m30'); go('home');
+      const f = document.querySelector('#vHome .next-fact').textContent; PC.ok(/at your pace\\./.test(f) && !/guess/.test(f), 'his own pace is still called a guess: ' + f); return [f, p.nc, p.w.n]` },
+  { name: 'brain-my-study', js: `go('brain'); const c = PC.ok(document.querySelector('#vBrain .br-study'), 'no My study on Brain'); PC.ok(c.textContent.includes(brSecs(sdPace().nc.s) + ' a new character') && !/guess/.test(c.textContent), 'the pace is not on it: ' + c.textContent); c.querySelector('.br-pace').click(); const s = PC.ok(document.querySelector('#shSheet .br-st'), 'My study opened nothing');
+      for (const t of ['Where the time went', 'New characters a week', 'Your pace', 'What cost the most minutes', 'When you do best']) PC.ok(s.textContent.includes(t), 'no ' + t); PC.ok(s.querySelectorAll('.br-w').length > 0, 'no character is named'); const wide = [...s.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible'); PC.ok(!wide.length, 'something is cut off: ' + (wide[0] && wide[0].className));
+      return s.textContent.replace(/\\s+/g, ' ').trim().slice(0, 700)` },
+  { name: 'the-two-files', noShot: true, js: `const f = sdCsv(), rows = f.map(x => x.replace(/^\\ufeff/, '').trim().split('\\r\\n')); let ans = 0, ses = 0; for (const d in sdDays()) { ans += sdAnswers(sdDay(d)).length; ses += (sdDay(d).s || []).length + (sdDay(d).p || []).filter(x => !x.x).length; }
+      PC.ok(rows[0].length === ses + 1 && rows[1].length === ans + 1, 'the files do not hold the record: ' + [rows[0].length, ses, rows[1].length, ans]); PC.ok(rows[1].every(r => r.split(',').length === rows[1][0].split(',').length), 'a row with another number of columns'); PC.ok(rows[1][1].includes('習') || /[\\u4e00-\\u9fff]/.test(rows[1][1]), 'the word is not in its row');
+      return [rows[0][0], rows[1][0], rows[1][1].split(',').slice(3, 9)]` },
 ] };

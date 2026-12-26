@@ -1,10 +1,12 @@
-/* Today. Top to bottom, and nothing else above the fold: what is coming (the next three dated things, with how many
-   of their words are ready), today's set (the ring and the one filled button), yesterday when it was left
-   unfinished, the last fourteen days, and the term lesson by lesson. Everything else (tonight's paper, the older
-   books, statistics, the heatmap) is behind one fold at the bottom. The numbers come from the term (js/term.js).
-   Every number and bar answers a tap (v77): the ring and a day of the strip or the heatmap show that day's record
-   (homeDaySheet), a lesson's bar its sheet over Today (libLessonSheet, js/library.js), a bar of the week ahead what is due that day
-   (homeDueSheet), a figure of Progress what it counts (homeStatSheet). */
+/* Today. Top to bottom, and nothing else above the fold: the next 聽寫 or test, how much of it is ready, what is really
+   in it and what his time gets him, with the one filled button, Start, and the amount he chose last on it; his study in
+   one line and fourteen bars; what comes after; and the term lesson by lesson. Nothing here is a debt (v92): no total
+   for the day, no count of what is left, no day marked missed. For the day he asks, "Everything waiting" is the first
+   line behind the fold, with tonight's paper, the older books, statistics and the heatmap. The numbers come from the
+   term (js/term.js) and the record of his study (js/study.js).
+   Every number and bar answers a tap (v77): a day of the bars or the heatmap shows that day's record (homeDaySheet), a
+   lesson's bar and the bar of the next set its lesson over Today (libLessonSheet, js/library.js), a figure of Progress
+   what it counts (homeStatSheet). */
 
 /* ---- PAPER PRACTICE ---- */
 /* Tonight's paper: the day a word is learned it is written out in full (×writeTarget), the next day ×5, the third
@@ -56,11 +58,11 @@ function printPaperSheet(){
 /* ---- TODAY ---- */
 function renderHome(){
   const host=document.getElementById('vHome'); if(!host)return;
-  const T=tmGet(), M=tmM(), today=tmToday(), p=tmNow();
-  host.innerHTML=homeHello()+dvErrLine()+homeLinkTop()+'<div class="home-top">'+homeComing(T,M,today)+homeSet(T,M,today,p)+'</div>'+homeYesterday(T,today,p)+homeStrip(T,today)+homeTerm(T,M,today)+homeFold();
+  const T=tmGet(), M=tmM(), today=tmToday(), ev=tmNextDated();
+  host.innerHTML=homeHello()+dvErrLine()+homeLinkTop()+'<div class="home-top">'+homeNext(T,M,today,ev)+'<div class="home-side">'+homeStudy(today)+homeComing(T,M,today,ev)+'</div>'+homeTerm(T,M,today)+'</div>'+homeFold();
   const f=host.querySelector('details.fold');
   if(f)f.addEventListener('toggle',()=>{try{store.setItem('zika_home_more',f.open?'1':'0');}catch(e){}});
-  badge(); countUp(host); ringArm(host);
+  countUp(host);
 }
 /* the greeting, the date, and where class is */
 function homeHello(){
@@ -68,65 +70,56 @@ function homeHello(){
   return `<div class="hello"><div><h1>${shGreeting()}</h1><div class="sub">${date}</div></div>
     <div class="hello-r"><button class="coursechip" onclick="shCourse()" title="change your book and lesson">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}<i>${esc(LESSON_TITLES[ln]||'')}</i>${SVG(ICON.down)}</button>${notionLink(ln)}</div></div>`;
 }
-/* 1. what is coming: the next three dated things */
-function homeComing(T,M,today){
+/* 1. the next 聽寫 or test after today, and Start */
+function homeNext(T,M,today,ev){
+  const p=tmNow(), waits=p.left+p.again.length>0, now=tmEvents(T,M,today).filter(e=>e.day===today&&e.ids.length), next=tmNextSet(T,M,S.cards,today);
+  let h='';
+  if(ev){
+    const rd=tmReady(S.cards,ev.ids), n=ev.ids.length, has=sdInSet(ev), s=k=>k===1?'':'s', name=bookOf(ev.l)===bookOf(shLesson())?'Lesson '+lnInBook(ev.l):'Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l), when=tmWhen(ev.day,today);
+    const in_=[has.chars?`${has.chars} new character${s(has.chars)}${has.got?` (${has.got} met so far)`:''}`:'',has.old?`${has.old} word${s(has.old)} made of characters you have met`:''].filter(Boolean).join(' · '), fact=sdFact(ev);
+    h=`<div class="row spread next-h"><div class="hero-line">${sdEvName(ev)} · ${name} · ${when.charAt(0).toUpperCase()+when.slice(1)}</div><span class="link small" role="button" tabindex="0" onclick="${homeRehearse(ev)}">${homeMock(ev,today)?'Mock test':'Rehearse'} ›</span></div>
+      <button type="button" class="next-bar" onclick="libLessonSheet(${ev.l})" aria-label="${rd} of ${n} ready; open the lesson’s words"><span class="sbar"><i style="width:${Math.round(100*rd/n)}%"></i></span><span class="next-n">${rd} of ${n} ready</span></button>
+      <div class="small muted">${in_}</div>${fact?`<div class="small next-fact">${fact}</div>`:''}`;
+  }else h=`<div class="hero-line">${waits?'No 聽寫 or test ahead':'Everything due today is written'}</div>`;
+  /* one filled button: Start, with what he chose the last time; when nothing waits, the way to what else there is */
+  const g=sdChoice(), start=sdOpen()?'Carry on':'Start · '+(g==='free'?'until I stop':sdChoiceName(g));
+  const go=waits?`<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
+    :`${ev?'<div class="small next-fact">Everything due today is written.</div>':''}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button></div>${next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:''}`;
+  return `<div class="card hero today">${now.length?`<div class="next-now">${now.map(e=>homeEvRow(e,today)).join('')}</div>`:''}<div class="hero-body">${h}${go}</div></div>`;
+}
+/* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
+function homeStudy(today){
+  const days=[]; for(let i=13;i>=0;i--){const day=tmAdd(today,-i), s=sdSum(sdDay(day));days.push({day,m:s.min+s.paper,on:sdStudied(day)});}
+  const top=Math.max(30,...days.map(d=>d.m)), name=day=>new Date(tmMs(day)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const bars=days.map(d=>{const tip=name(d.day)+' · '+(d.m?sdDur(d.m):d.on?(d.day<sdFrom()?'studied, before the clock was kept':'less than a minute'):'no study kept');
+    return `<button type="button" class="${d.day===today?'now':''}" title="${tip}" aria-label="${tip}" onclick="homeDaySheet('${d.day}')">${d.m?`<i style="height:${Math.max(8,Math.round(100*d.m/top))}%"></i>`:d.on?'<i class="stub"></i>':''}</button>`;}).join('');
+  return `<div class="card strip"><div class="row spread"><div class="lab" style="margin:0">My study</div><span class="link small" role="button" tabindex="0" onclick="sdPaperSheet()">+ Time on paper</span></div>
+    <div class="small mline">${sdLine()}</div><div class="mbars">${bars}</div><div class="row spread small muted mends"><span>${name(days[0].day)}</span><span>today</span></div></div>`;
+}
+/* 3. what is coming after that: the next three dated things */
+function homeComing(T,M,today,next){
   /* the TOCFL dates join from 30 days out (js/levels.js) */
-  const ev=tmEvents(T,M,today).concat(lvEvents(today)).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0).slice(0,3);
-  if(!ev.length)return `<div class="card coming"><div class="lab">Coming up</div><div class="small muted">No dates ahead in the term schedule. Put in your 聽寫 and test dates in <span class="link" onclick="setOpen('termCard')">Settings → Term schedule</span> and each set opens by itself, three days before.</div></div>`;
+  const all=tmEvents(T,M,today).concat(lvEvents(today)).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
+  if(!all.length)return `<div class="card coming"><div class="lab">Coming up</div><div class="small muted">No dates ahead in the term schedule. Put in your 聽寫 and test dates in <span class="link" onclick="setOpen('termCard')">Settings → Term schedule</span> and each set opens by itself, three days before.</div></div>`;
+  const ev=all.filter(e=>!(next&&e.day===next.day&&e.kind===next.kind&&e.l===next.l)&&!(e.day===today&&e.ids&&e.ids.length)).slice(0,3);
+  return ev.length?`<div class="card coming"><div class="lab">Coming up</div>${ev.map(e=>homeEvRow(e,today)).join('')}</div>`:'';
+}
+/* What a dated thing opens: the 聽寫 rehearsal for its set; a lesson test from three days out, the mock test
+   (js/rehearse.js); the final, every word of the term. */
+const homeMock=(e,today)=>e.kind==='test'&&rhMockOn(e.day,today,e.l);
+function homeRehearse(e){return e.kind==='final'?`rhRun(tmM().lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),'Final exam')`:`rhStartEvent('${e.day}','${e.kind}',${e.l})`;}
+/* one dated thing as a row */
+function homeEvRow(e,today){
   const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], wds=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const rows=ev.map(e=>{
-    const d=new Date(tmNum(e.day)*86400000), n=tmNum(e.day)-tmNum(today), when=tmWhen(e.day,today), cap=when.charAt(0).toUpperCase()+when.slice(1);
-    const date=`<div class="ev-d${n<=1?' soon':''}"><b>${n===0?'Today':n===1?'Tmrw':wds[d.getUTCDay()]}</b><span>${d.getUTCDate()} ${mon[d.getUTCMonth()]}</span></div>`;
-    if(e.kind==='tocfl')return `<button class="ev go" onclick="brainView='tocfl';go('brain')" title="Brain → TOCFL">${date}<div class="ev-b"><b>${e.name}</b><div class="small muted">${cap} · ${e.sub}</div></div><span class="ev-r">TOCFL ›</span></button>`;
-    if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
-    const name=e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam', L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
-    if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
-    const ready=tmReady(S.cards,e.ids), go=e.kind==='final'?`rhRun(tmM().lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),'Final exam')`:`rhStartEvent('${e.day}','${e.kind}',${e.l})`;
-    /* a row opens the 聽寫 rehearsal for its set; a lesson test from three days out, the mock test (js/rehearse.js) */
-    const mock=e.kind==='test'&&rhMockOn(e.day,today,e.l);
-    return `<button class="ev go" onclick="${go}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
-      <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
-  }).join('');
-  return `<div class="card coming"><div class="lab">Coming up</div>${rows}</div>`;
-}
-/* 2. today's set: the ring, the one line, the one filled button */
-function homeSet(T,M,today,p){
-  /* a word missed today and still owed is not done yet: it counts among what is left, once */
-  const left=p.left+p.again.length, total=p.total, done=p.done-p.again.length, fin=total>0&&left===0;
-  const newLeft=p.fresh.length+p.pend.length, next=tmNextSet(T,M,S.cards,today);
-  const tom=fin||!total?tmTomorrow():null;
-  let line, sub='';
-  if(fin){line='Done for today';sub=tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?' · '+tom.newTotal+' new':''} · ${tmAbout(tom.total,tom.newTotal)}`:'Nothing is due tomorrow';}
-  else if(!total){line='Nothing to write today';sub=tom.total?`Tomorrow: ${tom.total} to write${tom.newTotal?' · '+tom.newTotal+' new':''}`:(next?'Open the next set to start':'Every word in the app is on its way');}
-  else{line=`${left} to write${newLeft?' · '+newLeft+' new':''} · ${tmAbout(left,p.fresh.length)}`;sub=done?`${done} of ${total} done`:'';}
-  const rolled=p.rolled?`<div class="small muted" style="margin-top:4px">${p.rolled} more moved to tomorrow: today stops at ${p.cap}. Nothing is lost.</div>`:'';
-  const sw=p.sweep, swLine=sw?`<div class="small muted swline" style="margin-top:4px"><b>Review sweep</b> · ${esc(homeSwName(sw))} · ${tmWhen(sw.from,'1970-01-01')} to ${tmWhen(sw.to,'1970-01-01')}: ${sw.done} of ${sw.n} written since it began${sw.extra?` · ${sw.extra} of today’s are for it`:''}.${sw.cap?` Today goes to ${sw.cap} instead of ${p.cap} for it.`:''}</div>`:'';
-  const open=next?`<span class="link small" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span>`:`<span class="small muted">Every set in the app is open</span>`;
-  return `<div class="card hero today">
-    <button type="button" class="hero-ring" onclick="homeDaySheet('${today}')" aria-label="today: ${done} of ${total} written; open the day’s record">${ringSvg(total?done/total:0,92,8,fin?'full':'')}
-      <span class="hero-n"><b data-count="${done}">0</b><span>${fin?'done':'of '+total}</span></span></button>
-    <div class="hero-body">
-      <div class="lab" style="margin-bottom:4px">Today’s set</div>
-      <div class="hero-line">${line}</div>
-      ${sub?`<div class="small muted" style="margin-top:4px">${sub}</div>`:''}${rolled}${fin?'':homeLong(p)}${swLine}
-      ${left?`<div style="margin-top:12px"><button class="btn big" onclick="go('rev')">${done?'Keep going':'Start'}</button></div>`:''}
-      <div style="margin-top:${left?10:12}px">${open}</div>
-      ${fin&&snTodayIds().length?`<div style="margin-top:8px"><button class="btn sm ghost" onclick="snFromToday()">10 sentences · today’s words</button></div>`:''}
-    </div></div>`;
-}
-/* A day that will run past an hour at his own pace says so, and names what could wait for tomorrow without touching
-   a 聽寫 or a test: writes on the longer rungs (three days or more) that no 聽寫, test or sweep is owed, and new words
-   of sets with no date ahead (the backlog). It only names them: the day’s ceiling (Settings → Card strategy, "Most writes in a day") is what
-   moves words to tomorrow. Nothing is said while the time is still a guess (fewer than five sittings). */
-function homeLong(p){
-  const r=tmRate(); if(!r.own)return '';
-  const left=p.left+p.again.length, mins=tmMins(left,p.fresh.length,r); if(mins<=60)return '';
-  const later=p.due.filter(x=>!x.eve&&!x.sw&&x.r>=4), back=p.fresh.filter(x=>x.tier===4);
-  const where=xs=>[...new Set(xs.map(x=>x.l))].sort((a,b)=>a-b).map(l=>l?lnLabel(l):'My words').join(', ');
-  if(!later.length&&!back.length)return `<div class="small muted longline" style="margin-top:4px">Over an hour, and all of it is owed today: to a 聽寫 or a test, or on the first three rungs.</div>`;
-  const parts=[later.length?`${later.length} write${later.length===1?'':'s'} on the longer rungs (${where(later)})`:'',back.length?`${back.length} new word${back.length===1?'':'s'} with no date ahead (${where(back)})`:''].filter(Boolean).join(' · ');
-  const moved=later.length+back.length, rest=tmMins(Math.max(0,left-moved),Math.max(0,p.fresh.length-back.length),r);
-  return `<div class="small muted longline" style="margin-top:4px">Over an hour. Can wait until tomorrow without touching a 聽寫 or a test: ${parts}. Without them, about ${rest} minutes.</div>`;
+  const d=new Date(tmNum(e.day)*86400000), n=tmNum(e.day)-tmNum(today), when=tmWhen(e.day,today), cap=when.charAt(0).toUpperCase()+when.slice(1);
+  const date=`<div class="ev-d${n<=1?' soon':''}"><b>${n===0?'Today':n===1?'Tmrw':wds[d.getUTCDay()]}</b><span>${d.getUTCDate()} ${mon[d.getUTCMonth()]}</span></div>`;
+  if(e.kind==='tocfl')return `<button class="ev go" onclick="brainView='tocfl';go('brain')" title="Brain → TOCFL">${date}<div class="ev-b"><b>${e.name}</b><div class="small muted">${cap} · ${e.sub}</div></div><span class="ev-r">TOCFL ›</span></button>`;
+  if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
+  const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
+  if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
+  const ready=tmReady(S.cards,e.ids), mock=homeMock(e,today);
+  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
+    <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */
 function homeSwName(sw){
@@ -134,22 +127,7 @@ function homeSwName(sw){
   const a=bookOf(sw.lo), b=bookOf(sw.hi);
   return a===b?`Book ${a} Lessons ${lnInBook(sw.lo)}–${lnInBook(sw.hi)}`:`Book ${a} Lesson ${lnInBook(sw.lo)} to Book ${b} Lesson ${lnInBook(sw.hi)}`;
 }
-/* 3. yesterday, when it was left unfinished; or how long it has been */
-function homeYesterday(T,today,p){
-  const y=T.days[tmAdd(today,-1)];
-  if(y&&!y.fin&&y.due>y.done)return `<div class="yline">Yesterday ${y.done} of ${y.due}. The ${y.due-y.done} left ${y.due-y.done===1?'comes':'come'} back in today’s set.</div>`;
-  if(y||!p.total)return '';
-  const last=Object.keys(T.days).sort().pop();
-  if(last&&last<tmAdd(today,-1))return `<div class="yline">Nothing written since ${tmWhen(last,today)}. What was due has come back once, as one day’s work.</div>`;
-  return '';
-}
-/* 4. the last fourteen days: finished, part done, missed */
-function homeStrip(T,today){
-  const cells=tmStrip(T,today,14), streak=tmStreak(T,today), names={fin:'finished',part:'part done',miss:'missed',none:''};
-  return `<div class="card strip"><div class="row spread"><div class="lab" style="margin:0">Last 14 days</div><div class="small muted">${streak?streak+'-day streak':'a day counts when its set is finished'}</div></div>
-    <div class="days">${cells.map(c=>{const r=c.rec, tip=c.day.slice(5).replace('-','/')+(r?' · '+r.done+' of '+r.due:'')+(names[c.k]?' · '+names[c.k]:'');return `<button type="button" class="d-${c.k}${c.day===today?' now':''}" title="${tip}" aria-label="${tip}" onclick="homeDaySheet('${c.day}')"></button>`;}).join('')}</div></div>`;
-}
-/* 5. the term: one bar a lesson */
+/* 4. the term: one bar a lesson */
 function homeTerm(T,M,today){
   if(!M.lessons.length)return '';
   const live=shLesson(), sw=tmSweepOn(T,today);
@@ -165,11 +143,34 @@ function homeTerm(T,M,today){
     <div class="tbars" style="grid-template-columns:repeat(${M.lessons.length},1fr)">${bars}</div>
     <div class="tlegend"><span><i class="far"></i>past the first three writes</span><span><i class="early"></i>first three</span><span><i class="miss"></i>last write missed</span><span><i class="none"></i>not started</span>${sw?`<span><i class="swk"></i>written since the sweep began (${tmWhen(sw.from,'1970-01-01')})</span>`:''}</div></div>`;
 }
-/* the fold: tonight's paper, the older books, My words, statistics, the heatmap */
+/* the fold: everything waiting, tonight's paper, the older books, My words, statistics, the heatmap */
 function homeFold(){
   let open=false; try{open=store.getItem('zika_home_more')==='1';}catch(e){}
-  return `<details class="fold"${open?' open':''}><summary>Paper, older books and progress${SVG(ICON.down)}</summary>
-    ${homePaper()}${homeOlder()}${homeLinkCard()}${homeStats()}</details>`;
+  return `<details class="fold"${open?' open':''}><summary>Everything else${SVG(ICON.down)}</summary>
+    ${homeWaiting()}${homePaper()}${homeOlder()}${homeLinkCard()}${homeStats()}</details>`;
+}
+/* For the day he asks: what the schedule has waiting, counted whole. Only here, and never beside Start. */
+function homeWaiting(){
+  return `<div class="rwl card home-wait">${shRow({on:'homeWaitSheet()',t:'Everything waiting',d:'lesson by lesson, and the week ahead',r:'›'})}</div>`;
+}
+/* every word the plan would serve if there were no end to a day: to write (due, shown and not yet written, missed), and
+   not started, from the sets that are open or past */
+function homeWaits(){
+  const p=tmPlan(tmGet(),tmM(),S.cards,S.hard,tmToday(),1e6), L={};
+  const add=(x,k)=>{const o=L[x.l]=L[x.l]||{w:0,n:0};o[k]++;};
+  p.due.concat(p.pend,p.again).forEach(x=>add(x,'w')); p.fresh.forEach(x=>add(x,'n'));
+  return L;
+}
+function homeWaitSheet(){
+  const T=tmGet(), M=tmM(), today=tmToday(), L=homeWaits(), sw=tmNow().sweep, next=tmNextSet(T,M,S.cards,today), wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const rows=Object.keys(L).map(Number).sort((a,b)=>(a||1e3)-(b||1e3)).map(l=>shRow({on:l?`libLessonSheet(${l})`:"shClose();go('my')",t:l?lnLabel(l):'My words',d:[L[l].w?L[l].w+' to write':'',L[l].n?L[l].n+' not started':''].filter(Boolean).join(' · '),r:'›'})).join('');
+  const fc=homeDue().slice(1).map(d=>d.n), top=Math.max(1,...fc);
+  homeSheet('Everything waiting',`<div class="small muted" style="margin-bottom:12px">None of it has a day it is owed on. Start takes the nearest 聽寫 first.</div>
+    ${rows?`<div>${rows}</div>`:'<div class="small muted">Nothing is waiting to be written.</div>'}
+    ${sw?`<div class="small muted swline" style="margin-top:12px"><b>Review sweep</b> · ${esc(homeSwName(sw))} · ${tmWhen(sw.from,'1970-01-01')} to ${tmWhen(sw.to,'1970-01-01')}: ${sw.done} of ${sw.n} written since it began</div>`:''}
+    <div class="lab dlab">Coming back over the next week</div>
+    <div class="fc">${fc.map((v,i)=>{const day=tmAdd(today,i+1);return `<button type="button" class="bar" onclick="homeDueSheet(${i+1})" aria-label="${v} due ${tmWhen(day,today)}"><i class="growy" style="height:${Math.round(v/top*44)+2}px"></i><span>${wd[new Date(tmNum(day)*86400000).getUTCDay()]}</span><b>${v}</b></button>`;}).join('')}</div>
+    <div class="dnote small">${next?`<span class="link" role="button" tabindex="0" onclick="shClose();tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span>`:'<span class="muted">Every set in the app is open.</span>'}</div>`);
 }
 function homePaper(){
   const pl=paperList(); if(!pl.length)return '';
@@ -179,16 +180,16 @@ function homePaper(){
     <div class="paper-chips" style="margin-top:12px">${pl.map(it=>`<div class="pchip"><span class="tag2">${it.tag} ×${it.reps}</span><span class="c zh">${esc(it.w.t.split('（')[0])}</span><span class="p">${esc(it.w.p)}</span></div>`).join('')}</div>
     </div>`;
 }
-/* what is outside today's set: Catch-up (the older books, served only there), the crash course while it has words
-   to sort, and My words */
+/* what is outside the term: Catch-up (the older books, served only there), the crash course while it has words to sort,
+   and My words */
 function homeOlder(){
   let n=0; try{n=catchCount();}catch(e){}
   const q=myQueue(), mine=myIds().length, ready=q.learn.length+q.rev.length+q.fresh.length;
   let crash='';
   try{if(!(S.settings.born&&!(S.mtest&&S.mtest.started))){const X=mtGet(),m=mtStats();
     if(m.n&&m.todo)crash=`<div class="orow"><div><b>寫字測驗 · Crash course</b><div class="small muted">${esc(lnLabel(X.lo))} → ${esc(lnLabel(X.hi))} · ${m.done} of ${m.n} sorted</div></div><button class="btn sm ghost" onclick="mtResume()">${m.done?'Continue':'Start'}</button></div>`;}}catch(e){}
-  return `<div class="card older"><div class="lab">Outside today’s set</div>
-    <div class="orow"><div><b>Catch-up · ${esc(tmOlderName())}</b><div class="small muted">${n?n+' ready today':'nothing ready today'} · at most ${oldCap()} cards a day, never part of today’s set</div></div><button class="btn sm ghost" onclick="go('catch')">Open</button></div>
+  return `<div class="card older"><div class="lab">Outside the term</div>
+    <div class="orow"><div><b>Catch-up · ${esc(tmOlderName())}</b><div class="small muted">${n?n+' ready today':'nothing ready today'} · at most ${oldCap()} cards a day</div></div><button class="btn sm ghost" onclick="go('catch')">Open</button></div>
     ${crash}
     <div class="orow"><div><b>My words</b><div class="small muted">${mine?mine+' word'+(mine===1?'':'s')+' outside class · '+ready+' ready':'words you meet outside class'}</div></div><button class="btn sm ghost" onclick="go('my')">${mine?'Open':'Add words'}</button></div>
   </div>`;
@@ -198,8 +199,7 @@ function homeStats(){
   const mature=Object.values(S.cards).filter(c=>c.st==='rev'&&c.S>=21).length;
   const charSet=new Set(), tradDiff=new Set();
   trackedWords.forEach(w=>{ if(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).st!==undefined)){ const tr=[...w.t], si=w.s?[...w.s]:null; tr.forEach((ch,i)=>{ if(/\p{Script=Han}/u.test(ch)){charSet.add(ch); if(si&&(si.length!==tr.length||si[i]!==ch))tradDiff.add(ch);} }); } });
-  const due=homeDue(), fc=due.map(d=>d.n);
-  const fmax=Math.max(1,...fc), names=['today','+1','+2','+3','+4','+5','+6'], a=weekCards(0), b=weekCards(1);
+  const a=weekCards(0), b=weekCards(1);
   const st=(k,n,l,cls)=>`<button type="button" class="stat${cls||''}" onclick="homeStatSheet('${k}')"><div class="n">${n}</div><div class="l">${l}</div></button>`;
   HOME_STAT={deck:trackedWords.length,chars:charSet.size,trad:tradDiff.size,solid:mature,week:a,last:b};
   return `<div class="card">
@@ -211,8 +211,6 @@ function homeStats(){
       ${st('solid',mature,'solid cards')}
       ${st('week',a+'<span class="d"> / '+b+'</span>','this week / last',' wk')}
     </div>
-    <div class="fc">${fc.map((v,i)=>`<button type="button" class="bar ${i===0?'t':''}" onclick="homeDueSheet(${i})" aria-label="${v} due ${i?'in '+i+' day'+(i===1?'':'s'):'today'}"><i class="growy" style="height:${Math.round(v/fmax*44)+2}px"></i><span>${names[i]}</span><b>${v}</b></button>`).join('')}</div>
-    <div class="small muted" style="margin-top:4px;text-align:center">cards coming due over the next week</div>
     ${heatmapHtml()}
     <button type="button" class="link small howb" onclick="homeHow()">How this app works ›</button>
   </div>`;
@@ -220,12 +218,13 @@ function homeStats(){
 /* how the app works, in a sheet: asked for, never shown unasked */
 function homeHow(){
   HELP.homeHow={t:'How this app works',h:`
-      <p><b>The term.</b> Your class schedule is in Settings → Term schedule: for each lesson a 聽寫 date for each of its two word sets, a workbook date and a lesson test. A set opens three days before its 聽寫: half its words are new the first day, the other half the second, and on the eve every word of the set is written once. The day before a lesson test, every word of the lesson is written once unless you wrote it right in the last two days. The words of the nearest 聽寫 or test are always asked first, new ones five at a time: five shown, then those five from memory.</p>
-      <p><b>The ladder.</b> A term word has one card that counts: hear it and see its pinyin, write it on paper, check. The English is one tap away; after looking, ~ Shaky is the best you can give it. ✓ Wrote it moves it up a rung, ~ Shaky keeps the rung and brings it back tomorrow, ✗ Missed sends it to the first rung and asks again at the end of the sitting. The rungs are the days to wait: 1, 1, 1, 3, 7, 14, 28. A new word you can already write goes straight to the three-day rung.</p>
-      <p><b>Every write counts once.</b> Write a word anywhere — the 聽寫 rehearsal, the 聽寫 drill, sentence dictation — and it is the same as writing it in today’s set: the first write of the day moves it and takes it out of the set, so drilling makes today’s count go down. 認字 and the tones never move it.</p>
-      <p><b>It never piles up.</b> Miss some days and what was due comes back once, as one day’s work. A day stops at the ceiling (Settings → Card strategy); what does not fit moves to tomorrow with nothing lost, the words with a 聽寫 or a test tomorrow always first.</p>
+      <p><b>The term.</b> Your class schedule is in Settings → Term schedule: for each lesson a 聽寫 date for each of its two word sets, a workbook date and a lesson test. A set opens three days before its 聽寫: half its words are new the first day, the other half the second, and on the eve every word of the set is written once. The day before a lesson test, every word of the lesson is written once unless you wrote it right in the last two days. The words of the nearest 聽寫 or test are always asked first, new ones five at a time, or three when they are hard: shown, then those from memory.</p>
+      <p><b>The ladder.</b> A term word has one card that counts: hear it and see its pinyin, write it on paper, check. The English is one tap away; after looking, ~ Shaky is the best you can give it. ✓ Wrote it moves it up a rung, ~ Shaky keeps the rung and brings it back tomorrow, ✗ Missed sends it to the first rung and asks again later in the session. The rungs are the days to wait: 1, 1, 1, 3, 7, 14, 28. A new word you can already write goes straight to the three-day rung.</p>
+      <p><b>Every write counts once.</b> Write a word anywhere — the 聽寫 rehearsal, the 聽寫 drill, sentence dictation — and it is the same as writing it in Review: the first write of the day moves it, and Review does not ask it again that day. 認字 and the tones never move it.</p>
+      <p><b>You choose how much.</b> Start runs for the time or the number of new characters you chose, and you can stop at any word. A word you do not reach waits for the next time, behind the words of the nearest 聽寫. Nothing is lost and no day is counted against you.</p>
+      <p><b>Your study is timed.</b> The clock runs while you study, on paper too, and stops when you do; “+ Time on paper” adds study away from the app. Your pace and where your time went are in Brain → Progress, and Settings → Backup exports all of it.</p>
       <p><b>Paper.</b> New characters follow a taper on real paper: the day you learn them ×${S.settings.writeTarget||20}, the next day ×5, the third day once. “Tonight's paper list” collects which characters are at which day and prints a 田字格 sheet with the right number of boxes.</p>
-      <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are never part of today’s set: they are in Catch-up, and offered when the set is done. The crash course’s words you could not write join the writing ladder there, ${S.settings.crashIntake??5} a day.</p>
+      <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are in Catch-up, and offered at the end of a session. The crash course’s words you could not write join the writing ladder there, at most ${S.settings.crashIntake??5} a day, when you write there.</p>
       <p><b>Grammar.</b> The Grammar tab holds the patterns for every lesson, each drilled five ways: fill-in-the-blank, multiple choice, build-the-sentence, finish-the-sentence, and create-your-own.</p>`};
   shHelpOpen('homeHow');
 }
@@ -252,35 +251,37 @@ function homeSheet(title,body){
 }
 function homeLine(t,v){return `<div class="drow"><span>${t}</span><b>${v}</b></div>`;}
 function homeDayName(day){return new Date(tmMs(day)).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
-/* one day's record: what its set held and how much of it was written, the cards graded in all, and the words whose
+/* one day's record: how long he studied and on what, session by session, what he wrote and learned, and the words whose
    last write was that day (a word written again since shows on its later day) */
 function homeDaySheet(day){
   if(!tmIsDay(day))return;
-  const T=tmGet(), today=tmToday(), r=(T.days||{})[day], lg=S.log[day], graded=lg?(lg.rev||0)+(lg.new||0):0, ws=[];
+  const T=tmGet(), today=tmToday(), r=(T.days||{})[day], rec=sdDay(day), s=sdSum(rec), all=sdCount(day), ws=[];
   for(const cid in S.cards){if(!cid.endsWith(':prod'))continue;const t=(S.cards[cid]||{}).t;if(t&&t.l===day){const w=byId[cid.slice(0,-5)];if(w)ws.push({w,g:t.g});}}
   ws.sort((a,b)=>a.g-b.g);
   let h='';
-  if(r){
-    h+=homeLine(day===today?'Today’s set':'The day’s set',r.done+' of '+r.due+' written'+(r.fin?' · finished':''));
-    if(r.new)h+=homeLine('New words',r.new);
-    if(r.miss)h+=homeLine('Missed',r.miss);
-    if(r.rolled)h+=homeLine('Moved to the next day',r.rolled);
-  }else if(day===today){const p=tmNow();h+=homeLine('Today’s set',p.total?(p.done-p.again.length)+' of '+p.total+' written':'nothing to write');}
-  if(graded)h+=homeLine('Cards graded in all',graded+(lg.new?' · '+lg.new+' new':''));
-  if(!r&&!graded&&day!==today)h+=`<div class="small muted">${T.since&&day<=T.since?'Before the term began on this device.':day>today?'Not here yet.':'Nothing was written this day.'}</div>`;
+  if(s.min||s.paper)h+=homeLine('Studied',sdDur(s.min+s.paper));
+  Object.keys(SD_KIND).forEach(k=>{const m=Math.round((s.t[k]||0)/60000);if(m)h+=homeLine('<span class="muted">'+SD_KIND[k]+'</span>',sdDur(m));});
+  (rec.p||[]).forEach(x=>{if(!x.x)h+=homeLine('<span class="muted">On paper'+(x.l?' · '+esc(lnLabel(x.l)):'')+(x.n?' · '+esc(x.n):'')+'</span>',sdDur(x.m));});
+  const wr=Math.max(s.w,(r||{}).done||0), nw=Math.max(s.nw,(r||{}).new||0);
+  if(wr)h+=homeLine('Words written',wr);
+  if(s.nc)h+=homeLine('New characters',s.nc);
+  if(nw)h+=homeLine('New words',nw);
+  if(all.log)h+=homeLine('Cards graded in all',all.n+(all.log.new?' · '+all.log.new+' new':''));
+  else if(all.n>wr)h+=homeLine('Answers in all',all.n);
+  if(s.sess)h+=`<div class="lab dlab">Sessions · ${s.sess}</div>`+(rec.s||[]).filter(x=>x.a||sdMsOf(x)>=60000).map(x=>homeLine('<span class="muted">'+sdClock(x.s).slice(11,16)+' to '+sdClock(x.e).slice(11,16)+' · '+esc(sdDevice(x.dv))+'</span>',sdDur(sdMsOf(x)/60000))).join('');
+  if(!h)h=`<div class="small muted">${day>today?'Not here yet.':'No study is kept for this day.'}</div>`;
   if(ws.length)h+=`<div class="lab dlab">Last written this day · ${ws.length}</div><div class="dws">${ws.map(x=>`<span class="dw g${x.g}"><i>${x.g===1?'✗':x.g===2?'~':'✓'}</i><span class="zh">${dcZh(x.w.t.split('（')[0])}</span></span>`).join('')}</div>`;
-  if(day===today&&tmLeft())h+=`<div class="sacts"><button class="btn ghost" onclick="shClose();go('rev')">${r&&r.done?'Keep going':'Start'}</button></div>`;
   homeSheet(homeDayName(day),h);
 }
-/* what is due on one of the next seven days: the term's writes lesson by lesson, then the older books and the grammar */
+/* what is due on one of the next six days: the term's writes lesson by lesson, then the older books and the grammar */
 function homeDueSheet(i){
   const d=homeDue()[i]; if(!d)return; const day=tmAdd(tmToday(),i);
   let h=Object.keys(d.L).map(Number).sort((a,b)=>a-b).map(l=>homeLine('Book '+bookOf(l)+' · Lesson '+lnInBook(l),d.L[l]+' to write')).join('');
   if(d.old)h+=homeLine(esc(tmOlderName()),d.old+' card'+(d.old===1?'':'s'));
   if(d.gram)h+=homeLine('Grammar',d.gram+' card'+(d.gram===1?'':'s'));
   if(!d.n)h='<div class="small muted">Nothing is due this day yet.</div>';
-  else h+=`<div class="small muted dnote">${i?'As things stand today: every write between now and then moves it.':'What is overdue is counted here too. The day’s set stops at its ceiling; the older books are in Catch-up.'}</div>`;
-  homeSheet((i?'Due '+homeDayName(day):'Due today')+' · '+d.n,h);
+  else h+=`<div class="small muted dnote">As things stand today: every write between now and then moves it.</div>`;
+  homeSheet('Due '+homeDayName(day)+' · '+d.n,h);
 }
 /* a figure of Progress: what it counts, and where its detail is */
 function homeStatSheet(k){
@@ -318,18 +319,18 @@ function homeLinkHtml(first){
 /* ---- the heatmap, and the study-day streak the room's summary carries ---- */
 function streakCount(){let n=0;const d=new Date();if(!S.log[dkey(d)])d.setDate(d.getDate()-1);while(S.log[dkey(d)]&&(S.log[dkey(d)].rev+S.log[dkey(d)].new)>0){n++;d.setDate(d.getDate()-1);}return n;}
 function heatmapHtml(){
-  const weeks=16, today=new Date(); today.setHours(0,0,0,0);
+  const weeks=16, from=sdFrom(), today=new Date(tmToday()+'T00:00');
   const start=new Date(today); start.setDate(start.getDate()-(weeks*7-1)-today.getDay());
-  let cells='', total=0, days=0, best=0;
+  let cells='', total=0, days=0;
   const d=new Date(start);
   while(d<=today){
-    const k=dkey(d), l=S.log[k], n=l?(l.rev||0)+(l.new||0):0;
-    if(n){total+=n;days++;best=Math.max(best,n);}
-    const lv=n===0?0:n<15?1:n<40?2:n<90?3:4;
-    cells+=`<i class="hm${lv}" title="${k} · ${n} card${n===1?'':'s'}" onclick="homeDaySheet('${k}')"></i>`;
+    const k=dkey(d), n=sdCount(k,from).n, on=n>0||sdStudied(k);   /* as the sheet it opens; a day of paper alone is a day of study */
+    if(on){total+=n;days++;}
+    const lv=!on?0:n<15?1:n<40?2:n<90?3:4;
+    cells+=`<i class="hm${lv}" title="${k} · ${n||!on?n+' answer'+(n===1?'':'s'):'studied'}" onclick="homeDaySheet('${k}')"></i>`;
     d.setDate(d.getDate()+1);
   }
-  return `<div class="heat"><div class="row spread" style="margin-bottom:8px"><div class="lab" style="margin:0">Last ${weeks} weeks</div><div class="small muted">${days} study days · ${total} cards</div></div>
+  return `<div class="heat"><div class="row spread" style="margin-bottom:8px"><div class="lab" style="margin:0">Last ${weeks} weeks</div><div class="small muted">${days} study days · ${total} answers</div></div>
     <div class="hmgrid">${cells}</div></div>`;
 }
 function nextDueText(){

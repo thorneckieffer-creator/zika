@@ -9,8 +9,9 @@
                     lacks is added; a day both have keeps the larger count
      marks          writing-test marks: one this side lacks is added; its own are kept
      tallies        drills, grammar, phrases, stories, sentences, listening, the tone coach: the copy with more of it, key by key
-     sittings       (v90) the sittings kept in a term day's record (`sit`): the union of both sides', one per device and
-                    start; one both have keeps the copy that ran later
+     his study      (v92) the record of sessions, answers and time on paper (`study`, js/study.js): what either side holds,
+                    each once. The sittings that v90 and v91 kept in a term day's record (`sit`) are moved into it first,
+                    on either side, so a device still on them loses nothing
      hard list      the union, this side's order first
      the time-lapse days this side lacks are put in, in date order; the daily counts the same, by date
      what was seen  for each device, the latest of its copies either side holds (`seen`, js/sync.js)
@@ -54,7 +55,7 @@ function mgShares(a,ab,b,bb,dev,aseen,bseen){
 /* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
    the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
 function mgDecks(liveIn,other,dev){
-  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],spread:0};
+  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],study:[],spread:0};
   delete live._app; delete live._savedAt;
   R.cardsKept=mgKept(live.cards,old.cards)+mgKept(live.my&&live.my.c,old.my&&old.my.c);
   live.cards=live.cards||{}; mgCards(live.cards,old.cards,R,'');
@@ -72,11 +73,12 @@ function mgDecks(liveIn,other,dev){
     for(const day in o){const e=o[day], had=live[f][day];
       if(had===undefined||mgDayTotal(e)>mgDayTotal(had)){live[f][day]=mgClone(e);(R.days[day]=R.days[day]||[]).push(f+(had===undefined?' added':' '+mgDayTotal(had)+' → '+mgDayTotal(e)));}}
   }
-  if(old.term&&old.term.days&&live.term){
+  mgSitsOut(live); const theirs=mgSitsOut(old.term||old.study?{term:mgClone(old.term),study:mgClone(old.study)}:{});
+  if(theirs.study){const m=mgStudy(live.study,theirs.study);if(m!==live.study){R.study=mgStudyNew(live.study,m);live.study=m;}}
+  if(theirs.term&&theirs.term.days&&live.term){
     live.term.days=live.term.days||{};
-    for(const day in old.term.days){const e=old.term.days[day], had=live.term.days[day], sit=mgSits(had&&had.sit,e&&e.sit);
-      if(had===undefined||(e.done||0)>(had.done||0)){const rec=mgClone(e);if(sit&&sit.length)rec.sit=mgClone(sit);live.term.days[day]=rec;R.termDays.push(day);}
-      else if(sit!==had.sit){had.sit=mgClone(sit);R.termDays.push(day);}}
+    for(const day in theirs.term.days){const e=theirs.term.days[day], had=live.term.days[day];
+      if(had===undefined||(e.done||0)>(had.done||0)){live.term.days[day]=e;R.termDays.push(day);}}
   }
   if(old.mtest&&old.mtest.res){
     live.mtest=live.mtest||{}; live.mtest.res=live.mtest.res||{};
@@ -138,26 +140,50 @@ function mgDevs(a,b){
     for(const id in src){const r=src[id]; if(!r||typeof r!=='object')continue; if(!out[id]||(r.at||0)>(out[id].at||0))out[id]=mgClone(r);}}
   return out;
 }
-/* The sittings of one day from both sides: `a` itself when `b` brings nothing it lacks, so that merging a copy in again
-   changes nothing; otherwise the union, in the order they began. A sitting is one device's (dv) from one start (s);
-   the same one on both sides keeps the copy with the later last answer (it ran on after the other copy was sent). */
-function mgSitKey(x){return (x&&x.dv||'')+'@'+(x&&x.s||0);}
-function mgSits(a,b){
-  if(!Array.isArray(b)||!b.length)return a;
-  if(!Array.isArray(a)||!a.length)return mgClone(b);
-  const at={}; a.forEach((x,i)=>{at[mgSitKey(x)]=i;});
-  let out=null;
-  b.forEach(y=>{
-    const k=mgSitKey(y), i=at[k];
-    if(i===undefined){out=out||a.slice();out.push(mgClone(y));at[k]=out.length-1;return;}
-    const x=(out||a)[i], later=(y.e||0)>(x.e||0)||((y.e||0)===(x.e||0)&&(y.w||0)+(y.n||0)>(x.w||0)+(x.n||0));
-    if(later){out=out||a.slice();out[i]=mgClone(y);}
-  });
-  return out?out.sort((p,q)=>(p.s||0)-(q.s||0)||(mgSitKey(p)<mgSitKey(q)?-1:1)):a;
+/* ---- the record of his study ---- */
+/* The sittings v90 and v91 kept in the term's day records become sessions of the study record, on the deck given. What
+   is left behind is the rest of the day's record. Answers the deck. */
+function mgSitsOut(deck){
+  const D=((deck||{}).term||{}).days; if(!D)return deck;
+  for(const day in D){const l=(D[day]||{}).sit; if(l===undefined)continue; delete D[day].sit; if(!Array.isArray(l)||!l.length)continue;
+    const s=l.filter(x=>x&&x.s).map(x=>({s:x.s,e:x.e||x.s,dv:x.dv||'',ch:'',t:Object.assign({},x.tn?{m:x.tn}:{},x.tw?{w:x.tw}:{}),nc:0,nw:x.n||0,w:x.w||0,a:(x.w||0)+(x.n||0)}));
+    deck.study=mgStudy(deck.study,{v:1,days:{[day]:{s}}});}
+  return deck;
 }
+/* what makes an answer, a session and an entry on paper itself, whichever copy it is read from */
+function mgTokKey(x){const i=x.indexOf('.');return x.slice(0,5)+x.slice(6,i<0?undefined:i);}   /* its second, its kind and its word (sdTok, js/study.js) */
+function mgSessKey(x){return (x&&x.dv||'')+'@'+(x&&x.s||0);}
+function mgPaperKey(x){return (x&&x.dv||'')+'@'+(x&&x.at||0);}
+/* Two copies of the record made one: `a` itself when `b` brings nothing it lacks, so that merging a copy in again changes
+   nothing. A session both have keeps the copy that ran later; an answer both have, the one taken back, else the longer;
+   an entry on paper taken out on either side stays out. */
+function mgStudy(a,b){
+  if(!b||!b.days||!Object.keys(b.days).length)return a; if(!a||!a.days)return mgClone(b);
+  let out=null; const day=d=>{out=out||{v:a.v||1,days:Object.assign({},a.days)};if(out.days[d]===a.days[d])out.days[d]=Object.assign({},a.days[d]);return out.days[d];};
+  const rows=(x,y,key,wins)=>{
+    if(!Array.isArray(y)||!y.length)return x; const L=Array.isArray(x)?x.slice():[], at={}; let ch=0; L.forEach((r,i)=>{at[key(r)]=i;});
+    y.forEach(r=>{const i=at[key(r)];if(i===undefined){at[key(r)]=L.length;L.push(mgClone(r));ch=1;}else if(wins(r,L[i])){L[i]=mgClone(r);ch=1;}});
+    return ch?L.sort((p,q)=>(p.s||p.at||0)-(q.s||q.at||0)||(key(p)<key(q)?-1:key(p)>key(q)?1:0)):x;};
+  const secs=x=>parseInt(x.split('.')[1]||'0',36)||0;
+  for(const d in b.days){
+    const x=a.days[d]||{}, y=b.days[d]||{};
+    const s=rows(x.s,y.s,mgSessKey,(r,o)=>((r.x||0)-(o.x||0)||(r.e||0)-(o.e||0)||(r.a||0)-(o.a||0))>0);   /* only its own device changes a session: the copy put right more often is the later one, then the one that ends later */
+    const p=rows(x.p,y.p,mgPaperKey,(r,o)=>!!r.x&&!o.x);
+    if(s!==x.s)day(d).s=s; if(p!==x.p)day(d).p=p;
+    for(const dv in (y.a||{})){
+      const mine=(x.a||{})[dv]||'', his=y.a[dv]||''; if(!his||his===mine)continue;
+      const m=new Map(mine.split(',').filter(Boolean).map(t=>[mgTokKey(t),t])); let ch=0;
+      his.split(',').forEach(t=>{if(!t)return;const k=mgTokKey(t),o=m.get(k);if(o===undefined||(o!==t&&o[5]!=='x'&&(t[5]==='x'||(secs(o)>0&&(!secs(t)||secs(t)>secs(o)))))){m.set(k,t);ch=1;}});
+      if(ch){const r=day(d);r.a=Object.assign({},r.a,{[dv]:[...m.values()].sort((p,q)=>p<q?-1:p>q?1:0).join(',')});}
+    }
+  }
+  return out||a;
+}
+/* the days of the record that a merge changed */
+function mgStudyNew(a,m){return Object.keys(m.days).filter(d=>!a||!a.days||a.days[d]!==m.days[d]);}
 /* what the other copy brought, in a few words, or '' when it brought nothing this side lacked */
 function mgSays(R){
-  const n=R.cardsAdded.length+R.cardsNewer.length, d=Object.keys(R.days).length+R.termDays.length;
+  const n=R.cardsAdded.length+R.cardsNewer.length, d=Object.keys(R.days).length+R.termDays.length+R.study.length;
   const bits=[]; if(n)bits.push(n+' card'+(n===1?'':'s')); if(R.myWords.length)bits.push(R.myWords.length+' of My words'); if(d&&!n)bits.push('its day records');
   return bits.join(' · ');
 }
@@ -170,7 +196,7 @@ function mgLacks(mine,other){const a=mine.seen||{}, b=other.seen||{};return Obje
 /* the part of `mine` that `late(time, name)` says was done here since some moment, as a copy to merge into a deck put back
    on purpose (Import, a snapshot, Erase, Undo of a sync): the cards reviewed since, the words of My words added since or
    with such a card, this device's own share of the days' counts from `day` on, and its
-   own sittings that ran past that moment. The rest is the replacer's to say. */
+   own study recorded after that moment. The rest is the replacer's to say. */
 function mgSince(mine,late,day,dev){
   const cards=c=>{const o={};for(const id in (c||{}))if(mgStudied(c[id])&&late(c[id].last||0,id))o[id]=c[id];return o;}, my=mine.my||{};
   const out={seen:mine.seen||{},cards:cards(mine.cards),log:{},my:{w:{},c:cards(my.c),log:{},by:{},n:my.n,tn:my.tn}};
@@ -178,8 +204,13 @@ function mgSince(mine,late,day,dev){
   for(const d in (mine.log||{})){const s=(mine.log[d].by||{})[dev];if(d>=day&&s)out.log[d]={rev:s[0]||0,new:s[1]||0,by:{[dev]:s}};}
   for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
   for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
-  out.term={days:{}};
-  for(const d in ((mine.term||{}).days||{})){const l=(mine.term.days[d]||{}).sit, own=Array.isArray(l)?l.filter(x=>x.dv===dev&&late(x.e||0,'')):[];if(own.length)out.term.days[d]={due:0,done:0,new:0,miss:0,rolled:0,fin:0,sit:own};}
+  const st=((mine.study||{}).days)||{}, own={};
+  for(const d in st){
+    const s=(st[d].s||[]).filter(x=>x.dv===dev&&late(x.e||0,'')), p=(st[d].p||[]).filter(x=>x.dv===dev&&late(x.at||0,''));
+    const a=String((st[d].a||{})[dev]||'').split(',').filter(t=>t&&late(tmMs(d)+parseInt(t.slice(0,4),36)*1000,'')).join(',');
+    if(s.length||p.length||a)own[d]=Object.assign({},s.length?{s}:{},a?{a:{[dev]:a}}:{},p.length?{p}:{});
+  }
+  out.study={v:1,days:own};
   return out;
 }
 /* the same work in both: every card, word and day count (settings are not work) */

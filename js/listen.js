@@ -87,7 +87,7 @@ function lsStart(id){
 }
 function lsAnswer(qi,c){
   const it=lsItem(LS.id); if(!it||LS.ans[qi]>=0)return;
-  LS.ans[qi]=c; haptic(c===it.q[qi][3]?'good':'again');
+  LS.ans[qi]=c; sdAnswer('l','ls:'+it.id,c===it.q[qi][3]?3:1); haptic(c===it.q[qi][3]?'good':'again');
   if(LS.ans.every(a=>a>=0)){
     const ok=it.q.filter((q,k)=>LS.ans[k]===q[3]).length;
     lsState().done[it.id]=[ok,it.q.length,dkey(new Date())]; save();
@@ -106,7 +106,7 @@ function lsNextItem(){
 function lsTap(t){if(!LS.tapped.includes(t)){LS.tapped.push(t);renderDrill();}dcOpen(t);}
 function lsSave(t,btn){
   const g=myGuess(t), r=lvRow(t), x=myAdd(t,(r&&r.p)||g.p,(r&&r.m)||g.m); if(!x)return;
-  if(!x.dup){save();myBadge();}
+  if(!x.dup){save();}
   if(btn){btn.textContent=x.dup?'in My words':'added ✓';btn.disabled=true;}
 }
 const lsInMy=t=>Object.values(myDeck().w).some(w=>w.t===t);
@@ -241,6 +241,7 @@ function tcfNext(){
 }
 function tcfFinish(){
   const R=T.run; if(!R||R.end)return; lsStop(); tcfTick(false);
+  R.items.forEach((x,i)=>{const it=lsItem(x.id);for(let q=0;q<x.q;q++)if(R.ans[i][q]>=0)sdAnswer(R.s==='l'?'l':'r','ls:'+x.id,R.ans[i][q]===it.q[q][3]?3:1,{run:1});});   /* before the run is over, or its time would be no session's */
   R.end=Date.now(); let ok=0, n=0; const missed=[], words=[];
   /* an unanswered question counts as missed in the score, but only a question answered wrong sends its item's words to
      My words: an item never reached (end now, the clock) adds nothing */
@@ -253,7 +254,7 @@ function tcfFinish(){
   if(gaps.length)dcLoad().then(map=>{if(!map)return;const d=myDeck();let k=0;gaps.forEach(id=>{const w=d.w[id];if(!w)return;const g=myGuess(w.t);if(!w.p&&g.p){w.p=g.p;k++;}if(!w.m&&g.m){w.m=g.m;k++;}});if(k)save();});
   R.ok=ok; R.n=n; R.missed=missed;
   const st=lsState(); st.toc.push({s:R.s,d:dkey(new Date()),ok,n,sec:Math.min(R.sec,Math.round((R.end-R.t0)/1000))}); while(st.toc.length>30)st.toc.shift();
-  save(); if(R.saved)myBadge(); renderDrill(); window.scrollTo(0,0);
+  save(); renderDrill(); window.scrollTo(0,0);
 }
 function tcfRender(){
   const el=document.getElementById('vDrill'); if(!el)return;

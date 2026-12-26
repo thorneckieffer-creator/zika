@@ -55,6 +55,7 @@ const prelude = `(() => {
    is up; it hands back what it answered, and how it left off */
 const visit = `(async ({ max, share, how, seed }) => {
   let s = seed; const die = () => (s = (s * 48271) % 2147483647) / 2147483647, out = [];
+  S.settings.goal = 'free';   /* until he stops: how much is his to choose since v92, and these ways choose it by the word */
   go('rev'); if (!TS.on) tmSitStart();
   let given = 0; const ch = new MessageChannel(), tap = () => new Promise(ok => { ch.port1.onmessage = ok; ch.port2.postMessage(0); });   /* each answer is a tap of its own: the app stores once a tap */
   while (TS.cur && given < share) {
@@ -96,7 +97,7 @@ async function walk(srv, name) {
       const made = []; let left = '';
       const HOW = ['turned', 'instant', 'refused', 'between', 'refused for good']; let k = 0;
       while (left !== 'done') {
-        const how = HOW[k++ % 5], r = await js(`window.__done=${JSON.stringify([...new Set(made.map(x => x.id))])};${visit}(${JSON.stringify({ max: n === Infinity ? 1e9 : n, share: 9 + (k % 5), how, seed: seed += 97 })})`.replace('Infinity', '1e9'));
+        const how = HOW[k++ % 5], r = await js(`window.__done=${JSON.stringify([...new Set(made.map(x => x.id))])};${visit}(${JSON.stringify({ max: n === Infinity ? 1e9 : n, share: Math.max(9, Math.ceil(a.plan.left / 12)) + (k % 5), how, seed: seed += 97 })})`.replace('Infinity', '1e9'));
         made.push(...r.out); left = r.left; const was0 = r.stored; const full = n !== Infinity && new Set(made.map(x => x.id)).size >= n;
         const mem = how === 'instant' && r.left === 'instant' ? null : await js('JSON.stringify([S.cards,S.log])');
         if (r.left === 'instant') { closes++; await ready(); } else await load();

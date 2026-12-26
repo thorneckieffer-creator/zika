@@ -1,12 +1,12 @@
 /* 聽寫 rehearsal: the drill shaped like class. A set (or a lesson, or a list) is played one word at a time in a random
    order with nothing on the screen but the voice; the pinyin and then the meaning come only when asked for. The whole
    run is written on paper, and then every word is marked ✓ / ~ / ✗ on one screen. Each mark is a write (tmWrite,
-   js/term.js): the first of the day moves the word's rung and takes it out of today's set, as in the sitting. A word
+   js/term.js): the first of the day moves the word's rung and takes it out of Review for today, as in the sitting. A word
    whose meaning was looked at can get no better than ~. A word of the older books that is not on the ladder: a miss
    puts it on the hard list, a hit changes nothing.
 
    It is a full-screen drill (DRILL_SCREENS.reh), started from the Drill tab, from Today's "Coming up" rows, from a
-   lesson in the Library and from the end of the day's set. Nothing about a run is stored.
+   lesson in the Library and from the end of a session. Nothing about a run is stored.
 
    The mock test (v76) is a run of the same shape for a lesson whose test is three days away or less: its 25 weakest
    words (lowest rung, most misses, longest since written right), each shown by its pinyin and English and written
@@ -83,9 +83,9 @@ function rhRest(){RH.ids.forEach(id=>{if(!RH.marks[id])RH.marks[id]=RH.seen[id]=
 function rhCount(){const n=Object.keys(RH.marks).length, b=document.getElementById('rhSave');if(b){b.textContent=n?'Save '+n+' mark'+(n===1?'':'s'):'Save';b.disabled=!n;}}
 /* the marks become writes, each once */
 function rhSave(){
-  const c={1:0,2:0,3:0}, before=tmLeft();
-  RH.ids.forEach(id=>{const g=RH.marks[id];if(!g)return;c[g]++;if(!tmWrite(id,g)&&g===1&&byId[id])drillMiss(id,'prod');});
-  RH.saved={c,n:c[1]+c[2]+c[3],before,after:tmLeft()}; RH.phase='done'; save(); badge(); rhRender(); window.scrollTo(0,0);
+  const c={1:0,2:0,3:0};
+  RH.ids.forEach(id=>{const g=RH.marks[id];if(!g)return;c[g]++;sdAnswer('w',id,g,{b:'w',run:1});if(!tmWrite(id,g)&&g===1&&byId[id])drillMiss(id,'prod');});
+  RH.saved={c,n:c[1]+c[2]+c[3]}; RH.phase='done'; save(); rhRender(); window.scrollTo(0,0);
 }
 function rhExit(){const b=RH.back;RH.phase='pick';drillMode=null;dq=null;if(b&&b!=='drill')go(b);else go('drill');}
 
@@ -150,7 +150,7 @@ function rhRender(){
   el.innerHTML=`<div class="card done"><div class="zhd zh">${s.c[1]?'加油':'太好了'}</div>
     <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${s.n} written</div>
     <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
-    <div class="small muted" style="margin-top:12px">${s.before!==s.after?`Today’s set: ${s.before} left before, ${s.after} now.`:`Today’s set: ${s.after} left.`} A miss comes back at the end of today’s set, as it would there.</div>
+    <div class="small muted" style="margin-top:12px">A miss comes back in Review, until it is written right.</div>
     <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="rhExit()">Done</button><button class="btn ghost" onclick="rhRun(RH.ids,RH.title,RH.back)">Again</button></div></div>`;
 }
 /* the mock test's result: the score, what was missed and what was shaky, and the lesson's patterns to go on with */
@@ -161,7 +161,7 @@ function rhMockDone(s){
     <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
     ${!miss.length&&!shaky.length?`<div class="small muted" style="margin-top:12px">${s.n?'Nothing missed.':'Nothing was marked.'}</div>`:''}
     ${list(miss,'Missed')}${list(shaky,'Shaky')}
-    <div class="small muted" style="margin-top:12px">Each mark was that word’s write for today: a miss is back at the end of today’s set and on the first rungs, as always.</div>
+    <div class="small muted" style="margin-top:12px">Each mark was that word’s write for today: a miss is back in Review and on the first rungs, as always.</div>
     <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">${pats?`<button class="btn" onclick="RH.mock=null;wpLesson(${l})">Which pattern? · ${pats} sentence${pats===1?'':'s'}</button><button class="btn ghost" onclick="rhExit()">Done</button>`:`<button class="btn" onclick="rhExit()">Done</button>`}</div></div>`;
 }
 /* keys while a run is playing: space hears it again, p shows the pinyin then the meaning, the arrows move */

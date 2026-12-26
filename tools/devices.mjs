@@ -91,7 +91,7 @@ class Device {
   }
   async old(n, skip = 0) { const w = await this.js(`(() => { __wrote.length = 0; const q = buildQueue().rev.slice(${skip}, ${skip + n}); for (const c of q) { rate(c, 3); __skew += 15000; } return [__wrote.slice(), __skew]; })()`); this.skew = w[1]; this.ledger.push(...w[0].map(x => ({ ...x, dev: this.name }))); }
   async pass(ms) { this.skew = await this.js(`__skew += ${ms}`); }
-  state() { return this.js('JSON.stringify({cards:S.cards,log:S.log,done:tmNow().done,line:((tmGet().days||{})[tmToday()]||{}).done,my:S.my&&S.my.w,dirty:SYNC.dirty})').then(JSON.parse); }
+  state() { return this.js('JSON.stringify({cards:S.cards,log:S.log,done:tmNow().done,line:((tmGet().days||{})[tmToday()]||{}).done,my:S.my&&S.my.w,dirty:SYNC.dirty,study:S.study,read:typeof sdAnswers==="function"?sdAnswers(sdDay(tmToday())).map(x=>x.id):null})').then(JSON.parse); }
 }
 
 /* ---------- the days ---------- */
@@ -151,11 +151,12 @@ const DAYS = [
     await D[2].study(3); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-3).map(x => x.id);
     await D[0].net(false); await D[0].pass(600000); await D[0].study(1, { fresh: true }); await sleep(500); await D[0].js('fbRevert(); 1'); await sleep(500); D[0].online = true; await D[0].load(); },
     after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' of the 3 words back' : '').filter(Boolean) },
-  { name: 'the sittings’ times come through an undo of a sync and a deck put back', async run(D) {
+  /* more than ninety minutes between them, so that each is a session of its own; the iPad's first is taken back with the sync that brought it */
+  { name: 'the sessions come through an undo of a sync and a deck put back', async run(D) {
     const end = d => d.js("go('home'); 1"); await D[0].study(3); await end(D[0]); await settle(D); const snap = await D[0].js('JSON.stringify(S)');
-    await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await end(D[1]); await settle(D); D[1].ledger.splice(-3); await D[0].pass(2400000); await D[0].study(3, { fresh: true }); await end(D[0]); await settle(D); await D[0].js('fbRevert(); 1'); await settle(D);
-    await D[1].net(false); await D[1].pass(3000000); await D[1].study(4, { fresh: true, skip: 14 }); await end(D[1]); await D[0].pass(6000000); await D[0].js('fbReplaced(); save(); 1'); await settle([D[0], D[2]]); await D[1].net(true); },
-    after: async D => (await Promise.all(D.map(d => d.js("JSON.stringify(tmGet().days[tmToday()].sit.map(x => x.dv + ' ' + (x.w + x.n)))")))).map((v, i) => v === '["deva 3","deva 3","devb 4"]' ? '' : D[i].name + ' holds these sittings: ' + v).filter(Boolean) },
+    await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await end(D[1]); await settle(D); D[1].ledger.splice(-3); await D[0].pass(5700000); await D[0].study(3, { fresh: true }); await end(D[0]); await settle(D); await D[0].js('fbRevert(); 1'); await settle(D);
+    await D[1].net(false); await D[1].pass(5700000); await D[1].study(4, { fresh: true, skip: 14 }); await end(D[1]); await D[0].pass(6000000); await D[0].js('fbReplaced(); save(); 1'); await settle([D[0], D[2]]); await D[1].net(true); },
+    after: async D => (await Promise.all(D.slice(0, old ? 2 : 3).map(d => d.js("JSON.stringify(sdDay(tmToday()).s.map(x => x.dv + ' ' + x.a))")))).map((v, i) => v === '["deva 3","deva 3","devb 4"]' ? '' : D[i].name + ' holds these sessions: ' + v).filter(Boolean) },
   /* the iPad's clock is five minutes fast, and the Mac takes its words back within those minutes: on, and off, the net */
   ...[true, false].map(on => ({ name: 'a sync from a fast clock undone at once' + (on ? '' : ', with no connection, and the app opened again'), async run(D) {
     await D[2].study(3); await settle(D); await D[1].pass(300000); await D[1].study(2, { fresh: true, skip: 9 }); await settle(D); D.gone = D[1].ledger.splice(-2).map(x => x.id); await D[0].pass(30000);
@@ -186,6 +187,9 @@ const DAYS = [
     after: async D => (await Promise.all(D.map(d => d.js('S.settings.oldCap+" "+tmGet().final')))).map((v, i) => v === '10 2027-03-05' ? '' : D[i].name + ' went back to the older settings: ' + v).filter(Boolean) },
 ];
 
+/* a word of the term: its write is an answer in the record (the older books' cards are rated straight, by the test itself) */
+const tmDone = (k, s) => !!(s.cards[k] || {}).t;
+
 async function day(srv, { name, run, after }) {
   const B = await chrome(), room = new Room(), D = [0, 1, 2].map(i => new Device(B, room, i)), bad = [];
   try {
@@ -199,6 +203,10 @@ async function day(srv, { name, run, after }) {
       const l = s.log[k0] || { rev: 0, new: 0 }, n = l.rev + l.new - had; if (!old && n !== all.length) bad.push(`${who} counts ${n} writes, ${all.length} were made`);
       if (!old && s.line !== undefined && s.line !== s.done) bad.push(`${who}: the day's line says ${s.line} words done, the cards ${s.done}`);
     }
+    /* the record of his study (v92): the same everywhere, and every word written has its answer in it */
+    /* a phone still on the release before drops the record from the copies it sends: the other two must have put theirs back */
+    S.forEach((s, i) => { if (!s.read) return; if (!old && JSON.stringify(s.study) !== JSON.stringify(rm.study)) bad.push(D[i].name + ' holds another study record than the room');
+      const n = {}; s.read.forEach(id => { n[id] = 1; }); const by = {}; all.forEach(w => { by[w.id] = by[w.id] || w.dev !== 'iPhone' || !old; }); const miss = Object.keys(last).filter(k => by[k] && /^w\d+:prod$/.test(k) && !n[k.slice(0, -5)] && tmDone(k, s)); if (miss.length) bad.push(`${D[i].name}: ${miss.length} written words have no answer in the record`); });
     if (after) bad.push(...await after(D));
     if (D.some(d => d.errors.length)) bad.push('page errors: ' + D.flatMap(d => d.errors).slice(0, 2).join(' / ').slice(0, 300));
     if (all.length < 3) bad.push('nothing was studied');

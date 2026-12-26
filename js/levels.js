@@ -9,8 +9,8 @@
      My word (the Core 1000's gap words among them): its write card on the ladder as above → 3; a reading or
        listening card in review → 2; any card started → 1.
    The Core 1000 is TBCL levels 1 to 3. Its gap words (no course word) come into My words under the topic "Core
-   1000" at `coreIntake` a day (default 5), most frequent first, once the day's set is done, as a reading card and a
-   listening card: the TOCFL test has no handwriting. They are never in the day's set and never copy a course word.
+   1000" `coreIntake` at a tap (default 5), most frequent first, when he asks for them, as a reading card and a
+   listening card: the TOCFL test has no handwriting. They are never written in Review and never copy a course word.
    His class words (js/classwords.js) come in the same way, by the same function (lvIntake), at `classIntake` a day,
    and before them.
    Parts of speech (v74): the book's own labels, a second row of category chips with a card each; the label shows
@@ -124,23 +124,23 @@ function lvCoreAdd(r){
   const d=myDeck(), x=myAdd(r.f[0],r.p,r.m,[LV_CORE_TOPIC]); if(!x||x.dup)return false;
   Object.assign(d.w[x.id],{core:r.i,cd:tmToday(),cm:r.m}); return true;
 }
-/* The daily intake into My words, one function for both sources: his class words (js/classwords.js), then the Core
-   1000. Once the day's set is done, each takes its own daily number of the words it still has to come, each word as
-   a reading card that day and a listening card from the next (myModesOf, myQueue). A word counts against its source's
-   number on the day it came in (cd), unless it came in by a tap (tap). Run when My words or Brain is drawn and when
-   the day's set is finished; nothing comes in twice. Answers how many came in. */
+/* New words into My words from the two sources outside the lessons, his class words (js/classwords.js) and the Core 1000,
+   the next few of either at a tap (`classIntake` and `coreIntake` say how many; 0 takes the button away): offered at the
+   end of a session (tmSitNewWords, js/sitting.js) and in each list, and never brought in by themselves (since v92; they
+   used to wait for a day's set that was never finished). Each word is a reading card that day and a listening card from
+   the next (myModesOf, myQueue). Answers how many came in. */
 const LV_INTAKE=[
-  {set:'classIntake',is:w=>!!w.cls&&!w.tap,waiting:()=>cwWaiting(),add:r=>cwAdd(r)},
-  {set:'coreIntake',is:w=>w.core!==undefined,waiting:()=>lvCoreWaiting(),add:r=>lvCoreAdd(r)}];
-function lvIntake(){
-  let left=1; try{left=tmLeft();}catch(e){} if(left)return 0;
-  const d=myDeck(), today=tmToday(); let took=0;
-  LV_INTAKE.forEach(src=>{
-    const n=S.settings[src.set]??5; if(!n)return;
-    let taken=0; for(const id in d.w)if(d.w[id].cd===today&&src.is(d.w[id]))taken++;
-    if(taken<n)src.waiting().slice(0,n-taken).forEach(r=>{if(src.add(r))took++;});
-  });
+  {set:'classIntake',name:'class words',waiting:()=>cwWaiting(),add:r=>cwAdd(r)},
+  {set:'coreIntake',name:'Core 1000 words',waiting:()=>lvCoreWaiting(),add:r=>lvCoreAdd(r)}];
+function lvTake(set){
+  const x=LV_INTAKE.find(y=>y.set===set), n=S.settings[set]??5; let took=0;
+  x.waiting().slice(0,n).forEach(r=>{if(x.add(r))took++;});
   if(took)save(); return took;
+}
+/* the button for it in the list itself */
+function lvTakeBtn(set,waiting){
+  const x=LV_INTAKE.find(y=>y.set===set), n=Math.min(S.settings[set]??5,waiting);
+  return n>0?`<button class="btn sm ghost lv-take" onclick="const n=lvTake('${set}');if(n){renderMy();toast(n+' ${x.name} came in')}">Bring in the next ${n}</button>`:'';
 }
 /* A Core 1000 word keeps the meaning it came in with (cm) until the learner edits it; when a release brings a better
    one (tools/content/core-glosses.txt), an unedited word takes it. Run at start-up (js/boot.js); answers whether
@@ -179,13 +179,13 @@ function lvCoreHit(x){
 }
 function lvCoreShown(){return lvCoreRows().filter(lvCoreHit);}
 function lvCoreRender(host){
-  const c=lvCoreMeter(), per=S.settings.coreIntake??5, waiting=lvCoreWaiting().length;
+  const c=lvCoreMeter(), waiting=lvCoreWaiting().length;
   const A=shAbout('myCore','The Core 1000',`<p>The Core 1000 is the words of TBCL levels 1 to 3, Taiwan’s official list for the first TOCFL bands. Most of them are taught in the course.</p>
-    <p>Those the course does not teach come into My words by the daily number once the day’s set is done, most frequent first: a reading card that day and a listening card from the next. They have no writing card, as the TOCFL has no handwriting, and they are never in Today’s numbers. The gear opens the daily number; 0 stops them.</p>
+    <p>Those the course does not teach come into My words when you bring them in, a few at a tap, most frequent first: a reading card that day and a listening card from the next. They have no writing card, as the TOCFL has no handwriting. The gear sets how many a tap brings.</p>
     <p>The bar, left to right: can write · can read · met · not met. Tap a part of it, or a count, for those words.</p>`);
-  host.innerHTML=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>Core 1000${A.q}${shGear('stratCard','Core 1000 words a day')}</h1></div></div>${A.note}
+  host.innerHTML=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>Core 1000${A.q}${shGear('stratCard','Core 1000 words at a time')}</h1></div></div>${A.note}
     <div class="card my-meter">${myBar(c,LV_CAT_SEG)}${myCounts(c,[[c.w,'can write',3],[c.r,'can read',2],[c.m,'met',1]])}
-      <div class="small muted">${waiting?myNum(waiting)+' waiting · '+(per?per+' a day come in, most frequent first':'none come in by themselves'):'Every word not taught in class is in My words'}</div></div>
+      <div class="small muted">${waiting?myNum(waiting)+' not in My words yet':'Every word not taught in class is in My words'}</div>${lvTakeBtn('coreIntake',waiting)}</div>
     <div class="my-tools"><input class="search" id="lvQ" placeholder="Search characters, pinyin or meaning" value="${esc(LVC.q).replace(/"/g,'&quot;')}" oninput="LVC.q=this.value;LVC.n=60;lvCoreListOnly()">
       <button class="btn sm ghost" onclick="myFilterSheet()">Filter</button></div>
     ${myFilterChips()}
@@ -203,9 +203,9 @@ function lvCoreList(){
   if(LVC.q.trim()||myFilterOn())
     return all.length?`<div class="small muted my-line">${myCountLine(all.length,lvCoreAll().length)}</div><div class="rwl" data-peek>${some(all)}</div>`:'<div class="small muted my-none">No match.</div>';
   /* a word that came into My words from this list stays under "In My words" when the course comes to teach it */
-  const per=S.settings.coreIntake??5, at=x=>(d.w[x.e.my]||{}).at||0, inMy=x=>!!x.e.my&&(!lvCoreCourse(x)||lvCoreIs(d.w[x.e.my]));
+  const at=x=>(d.w[x.e.my]||{}).at||0, inMy=x=>!!x.e.my&&(!lvCoreCourse(x)||lvCoreIs(d.w[x.e.my]));
   const G=[['in','In My words',all.filter(inMy).sort((a,b)=>at(b)-at(a)),'read, and heard from the day after; newest first'],
-    ['wait','Waiting',all.filter(x=>!lvCoreCourse(x)&&!x.e.my).sort((a,b)=>a.r.rk-b.r.rk||a.r.i-b.r.i),per?per+' a day once the day’s set is done':'none come in: the daily number is 0'],
+    ['wait','Waiting',all.filter(x=>!lvCoreCourse(x)&&!x.e.my).sort((a,b)=>a.r.rk-b.r.rk||a.r.i-b.r.i),'brought in from here, most frequent first'],
     ['course','Taught in the course',all.filter(x=>lvCoreCourse(x)&&!inMy(x)).sort((a,b)=>lvCoreCourse(a).l-lvCoreCourse(b).l||a.r.i-b.r.i),'by lesson']];
   return G.map(([k,t,xs,line])=>{const open=LVC.open===k;
     return `<div class="rwl"${open?' data-peek':''}>${shRow({cls:'lv-grp',on:`lvCoreOpen('${k}')`,t:t+' · '+myNum(xs.length),d:line,r:`<span class="chev">${open?'▾':'▸'}</span>`})}${open?(xs.length?some(xs):'<div class="small muted my-none">None yet.</div>'):''}</div>`;
@@ -481,10 +481,8 @@ function lvTopLine(){
 /* ---------- Brain → TOCFL ---------- */
 /* Since v77 one screen: the dates, the Core 1000, the five levels, Book 3's lessons by level, and a row for the kinds
    of word. Every bar is brBar (js/brain.js): a part of it opens its words in the Brain's sheet (brList), and so does
-   its row. The explanations are behind "?". Opening the view still takes in the day's Core 1000 and class words
-   (lvIntake), as it always did. */
+   its row. The explanations are behind "?". */
 function lvBrain(el,ctrl){
-  const took=lvIntake(); if(took)try{myBadge();}catch(e){}
   const L=lvLevels(5), core=lvCoreMeter(), waiting=lvCoreWaiting().length;
   const a=shAbout('brainTocfl','TBCL levels 1–5',`<p>The levels of Taiwan’s official word list, which the TOCFL test is built on. The Core 1000 is levels 1 to 3.</p><p>A bar is split five ways: <b>can write</b>, <b>can read</b>, <b>met</b>, <b>ahead in the course</b> (a later lesson teaches it) and <b>never met</b> (the course does not). Tap a level, or a part of its bar, for the words.</p><p class="small muted">《TBCL華語文詞表2026修訂版》, 國家教育研究院, CC BY 4.0 (Settings → About).</p>`);
   const b=shAbout('brainLessons','Where my NTNU words fall',`<p>Each Book 3 lesson’s words by TBCL level, in three bands. “Class only” words are in neither official list. Tap a lesson, or a part of its bar, for its words.</p>`);
@@ -502,7 +500,7 @@ function lvBrain(el,ctrl){
   const cats=lvCats();
   el.innerHTML=ctrl+`
   <div class="card">${lvTopLine()}</div>
-  <div class="card lvcore" role="button" tabindex="0" onclick="brCoreOpen()"><div class="br-h"><div class="lab">Core 1000 · TBCL levels 1–3</div>${shGear('stratCard','Core 1000 words a day')}</div>
+  <div class="card lvcore" role="button" tabindex="0" onclick="brCoreOpen()"><div class="br-h"><div class="lab">Core 1000 · TBCL levels 1–3</div>${shGear('stratCard','Core 1000 words at a time')}</div>
     ${brBar(core,BR_SEG,k=>`brCoreOpen('${k}')`)}
     <div class="small muted">${core.n} words · ${core.w} can write · ${core.r} can read · ${core.m} met${waiting?' · '+waiting+' waiting':''}</div></div>
   <div class="card"><div class="lab">TBCL levels 1–5${a.q}</div>${a.note}${lvLegend()}<div class="lvlevels">${lvRowsH}</div></div>

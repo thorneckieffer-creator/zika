@@ -237,6 +237,8 @@ if (WORDS && BOOKS) {
     if (off.length) fail(`radicals.json does not fit strokes.json: ${off.slice(0, 20).join('')} (run python3 tools/add_characters.py)`);
     if (Object.values(strokes).some(d => d.radStrokes)) fail('strokes.json holds radStrokes: the Ministry of Education\'s data stays as it was published'); }
   if (COMPONENTS) { const miss = [...chars].filter(c => !COMPONENTS[c]); if (miss.length) note(`COMPONENTS: ${miss.length} characters without a breakdown: ${miss.slice(0, 20).join('')}`); }
+  /* how many strokes a character has decides what counts as hard (sdHard, js/study.js), before the strokes themselves are loaded */
+  if (COMPONENTS && strokes) { const off = [...chars].filter(c => strokes[c] && (COMPONENTS[c] || {}).n !== strokes[c].strokes.length); if (off.length) fail(`COMPONENTS: ${off.length} characters whose stroke count (n) is not strokes.json's: ${off.slice(0, 20).join('')} (run python3 tools/add_characters.py)`); }
 
   const wanted = new Set(); for (const w of WORDS) { const k = audioKey(w.t); if (k) wanted.add(k); } for (const c of chars) wanted.add(c);
   for (const pack of ['audio-kate', 'audio-tw', 'audio-tw-m', 'audio-me']) {

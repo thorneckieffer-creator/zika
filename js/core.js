@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=91;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=92;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -195,6 +195,7 @@ function rate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else {c.S=stabRecall(c.S,d0,r,g);schedule(nextIntervalDays(c.S));}
   }
+  if(g>=3)c.y=tmToday();   /* the day it was last right (v92): what "days since" is counted from */
   c.rd=today;   /* the day it was last graded here: what the older books' daily cap counts (oldDoneToday); Undo restores the card without it */
   /* mastery timestamps for the Brain view */
   if(c.st==='rev'&&c.S>=MASTER_S){if(!c.mastAt)c.mastAt=now;}
@@ -346,7 +347,7 @@ var LESSON_WORDS={};
 /* ---- 1. leeches ---- */
 const LEECH_TAG=4, LEECH_PARK=7;
 function leechList(){return Object.keys(S.cards).filter(c=>S.cards[c]&&S.cards[c].leech&&S.cards[c].susp);}
-function leechUnpark(cid){const c=S.cards[cid];if(!c)return;delete c.susp;delete c.leech;c.lapses=Math.min(c.lapses||0,2);save();badge();renderSet();}
+function leechUnpark(cid){const c=S.cards[cid];if(!c)return;delete c.susp;delete c.leech;c.lapses=Math.min(c.lapses||0,2);save();renderSet();}
 
 function fmtDay(ms){const d=new Date(ms),t=new Date();t.setHours(0,0,0,0);const dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t)/DAY);const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];return dd<=0?'today':dd===1?'tomorrow':dd<7?wd:(wd+' '+(d.getMonth()+1)+'/'+d.getDate());}
 /* a moment as text: the clock time (with the date when it is not today), and how long ago */
@@ -358,5 +359,6 @@ function normalizeState(){
   S.settings=S.settings||{}; S.settings.modes=Object.assign({rec:true,prod:true},S.settings.modes||{});
   if(!S.settings.retention)S.settings.retention=0.9; if(!S.settings.writeTarget)S.settings.writeTarget=20;
   S.cards=S.cards||{}; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]}; S.cf=S.cf||{}; S.gram=S.gram||{};
+  mgSitsOut(S);   /* the sittings v90 and v91 timed become sessions of the study record (v92). Not behind a flag but on what the deck holds: one from a device still on them may bring more */
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

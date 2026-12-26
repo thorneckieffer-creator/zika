@@ -4,7 +4,7 @@
    day's set not done, so nothing comes in by itself), on the morning of 11 December. A step that proves a rule throws
    when the rule fails. MWT.ok throws; MWT.sheet() is the open sheet's card; MWMWT.close() closes it the way that size does
    (a pull down on a phone and an upright tablet, Escape at the side panel). */
-const head = `window.MWT = { ok(c, msg) { if (!c) throw new Error('taps-my-words: ' + msg); return c; },
+const head = `window.MWT = { ready() { const q = myQueue(); return String(q.learn.length + q.rev.length + q.fresh.length); }, ok(c, msg) { if (!c) throw new Error('taps-my-words: ' + msg); return c; },
   wait: () => new Promise(r => __realSetTimeout(r, 80)),
   sheet() { const m = document.getElementById('shSheet'); return m && m.style.display === 'flex' ? m.firstElementChild : null; },
   txt: el => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '',
@@ -27,18 +27,18 @@ export default { at: Date.parse('2026-12-11T09:30:00+08:00'), local: { zika_sync
   { name: 'seed', noShot: true, js: `${head}
       go('my'); await cwLoad(); await MWT.wait();
       myAdd('夜市', 'yèshì', 'night market', ['t1']); myAdd('悠遊卡', 'yōuyóukǎ', 'EasyCard', ['t2']); myAdd('存錢', 'cún qián', 'save money'); save(); renderMy();
-      return [Object.keys(myDeck().w).length, cwReady(), tmLeft() > 0]` },
+      return [Object.keys(myDeck().w).length, cwReady(), (tmNow().left + tmNow().again.length) > 0]` },
   { name: 'first-view', js: `window.scrollTo(0, 0); const v = document.getElementById('vMy'), h = MWT.page('the first view', 1688);
       MWT.ok(v.querySelectorAll('.btn:not(.ghost)').length === 1 && /^Study/.test(MWT.txt(v.querySelector('.btn.big'))), 'Study is not the one filled button');
       const rows = MWT.rows('#vMy .rw.my-src'); MWT.ok(rows.length === 3 && rows.every(r => r.querySelector('.rw-bar i')), 'not three rows with a thin bar each');
       MWT.ok(/^\\+ Add/.test(MWT.txt(v.querySelector('.my-head .btn.ghost'))), 'no + Add in the title row');
-      return [h, rows.map(r => r.querySelector('b').textContent), 'ready ' + v.querySelector('.my-n').textContent, 'badge ' + document.getElementById('bMy').textContent]` },
+      return [h, rows.map(r => r.querySelector('b').textContent), 'ready ' + v.querySelector('.my-n').textContent, 'in the queue ' + MWT.ready()]` },
   { name: 'about', js: `document.querySelector('#vMy .my-head .qm').click(); const c = MWT.sheet(); MWT.ok(c && c.classList.contains('helpsheet'), 'the ? opened no sheet');
       const t = MWT.txt(c.querySelector('.sheet-h b')), words = MWT.txt(c).length; return [t, words > 200, MWT.close()]` },
   { name: 'add', js: `MWT.btn(document.querySelector('#vMy .my-head'), '+ Add').click(); MWT.ok(document.getElementById('myT'), 'the add sheet did not open');
       const put = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
       put('myT', '滷肉飯'); put('myP', 'lǔròufàn'); put('myM', 'braised pork rice'); mySaveOne();
-      const v = document.getElementById('vMy'), own = MWT.txt(v.querySelector('.rw.my-own b')), n = v.querySelector('.my-n').textContent, b = document.getElementById('bMy').textContent;
+      const v = document.getElementById('vMy'), own = MWT.txt(v.querySelector('.rw.my-own b')), n = v.querySelector('.my-n').textContent, b = MWT.ready();
       MWT.ok(own === 'My own · 4' && n === '4' && b === '4', 'the counts did not follow the new word at once: ' + [own, n, b]);
       __key('Escape'); MWT.ok(!MWT.sheet(), 'Escape left the add sheet open'); return [own, n, b]` },
   { name: 'ready-number', js: `document.querySelector('#vMy .my-n').click(); const c = MWT.sheet(); MWT.ok(c && /^Ready now/.test(MWT.txt(c.querySelector('.sheet-h b'))), 'the number opened no sheet');
@@ -104,15 +104,15 @@ export default { at: Date.parse('2026-12-11T09:30:00+08:00'), local: { zika_sync
       h.up(); MWT.ok(up && p.style.display === 'none', 'a hold in a sheet showed no quick entry'); MWT.ok(MWT.sheet().classList.contains('mwlist'), 'the hold opened the row'); return t` },
   { name: 'learn-one', js: `const r = cwIdx().list.find(x => x.g === __g && !x.cid && !cwMine(x)); window.__r = r.id; [...document.querySelectorAll('#shSheet .rw.mw')].find(e => e.querySelector('.zh').textContent === r.t).click();
       const c = MWT.sheet(); MWT.ok(c.classList.contains('mwsheet') && MWT.btn(c, 'Learn') && MWT.btn(c, 'Write it too') && MWT.btn(c, '‹ ' + __g), 'the sheet of a class word has no Learn, Write it too or way back');
-      const was = [MWT.cls(), document.getElementById('bMy').textContent, MWT.txt(document.querySelector('#vMy .my-counts'))], plan = JSON.stringify(tmNow());
-      MWT.btn(c, 'Learn').click(); const w = myDeck().w[r.id]; MWT.ok(w && w.cls === r.l && w.tap === 1 && (w.g || []).includes('tclass'), 'Learn did not take the word in as a class word');
-      const now = [MWT.cls(), document.getElementById('bMy').textContent, MWT.txt(document.querySelector('#vMy .my-counts'))];
+      const was = [MWT.cls(), MWT.ready(), MWT.txt(document.querySelector('#vMy .my-counts'))], plan = JSON.stringify(tmNow());
+      MWT.btn(c, 'Learn').click(); const w = myDeck().w[r.id]; MWT.ok(w && w.cls === r.l && w.tap === undefined && (w.g || []).includes('tclass'), 'Learn did not take the word in as a class word');
+      const now = [MWT.cls(), MWT.ready(), MWT.txt(document.querySelector('#vMy .my-counts'))];
       MWT.ok(now[0] === was[0] + 1 && +now[1] === +was[1] + 1 && now[2] !== was[2], 'the counts did not follow at once: ' + was + ' → ' + now); MWT.ok(JSON.stringify(tmNow()) === plan, 'Today changed');
       MWT.ok(/in My words/.test(MWT.txt(MWT.sheet().querySelector('.mw-st'))) && !MWT.btn(MWT.sheet(), 'Learn') && MWT.btn(MWT.sheet(), 'Edit') && MWT.btn(MWT.sheet(), 'Delete'), 'the sheet did not follow'); return [r.t, was, now]` },
-  { name: 'undo-it', js: `document.querySelector('#toastHost .tact').click(); MWT.ok(!myDeck().w[__r] && MWT.btn(MWT.sheet(), 'Learn'), 'Undo did not take it out again, or the sheet did not follow'); return [MWT.cls(), document.getElementById('bMy').textContent]` },
+  { name: 'undo-it', js: `document.querySelector('#toastHost .tact').click(); MWT.ok(!myDeck().w[__r] && MWT.btn(MWT.sheet(), 'Learn'), 'Undo did not take it out again, or the sheet did not follow'); return [MWT.cls(), MWT.ready()]` },
   { name: 'learn-all', js: `MWT.btn(MWT.sheet(), '‹ ' + __g).click(); const c = MWT.sheet(), n = +MWT.txt(MWT.btn(c, 'Learn all')).replace(/\\D+/g, ''), was = MWT.cls(); MWT.btn(c, 'Learn all').click();
       MWT.ok(MWT.cls() === was + n, 'Learn all took ' + (MWT.cls() - was) + ' of ' + n); MWT.ok(!MWT.btn(MWT.sheet(), 'Learn all') && /all learned/.test(MWT.txt(MWT.sheet().querySelector('.my-line'))), 'the group sheet did not follow');
-      const badge = document.getElementById('bMy').textContent; document.querySelector('#toastHost .tact').click(); MWT.ok(MWT.cls() === was && MWT.btn(MWT.sheet(), 'Learn all'), 'Undo did not put the group back'); return [n, badge, document.getElementById('bMy').textContent, MWT.close()]` },
+      const then = MWT.ready(); document.querySelector('#toastHost .tact').click(); MWT.ok(MWT.cls() === was && MWT.btn(MWT.sheet(), 'Learn all'), 'Undo did not put the group back'); return [n, then, MWT.ready(), MWT.close()]` },
   { name: 'search-and-taiwan', js: `const q = document.getElementById('cwQ'); q.value = 'qimo'; q.dispatchEvent(new Event('input', { bubbles: true })); const rows = MWT.rows('#cwList .rw.mw').map(r => r.querySelector('.zh').textContent);
       MWT.ok(rows.includes('期末考'), 'pinyin without tones did not find 期末考'); [...document.querySelectorAll('#cwList .rw.mw')].find(r => r.querySelector('.zh').textContent === '期末考').click();
       MWT.ok(MWT.sheet().querySelector('.cw-tw') && MWT.sheet().querySelector('.nlink'), 'the sheet has no Taiwan mark or no Notion link'); const from = MWT.txt(MWT.sheet().querySelector('.mw-from')); MWT.close();
@@ -133,7 +133,7 @@ export default { at: Date.parse('2026-12-11T09:30:00+08:00'), local: { zika_sync
   { name: 'core-waiting-by-key', js: `const g = document.querySelectorAll('#lvCoreList .rw.lv-grp')[1]; g.focus(); __key('Enter', g); const rows = MWT.rows('#lvCoreList .rw.mw'); MWT.ok(rows.length === 60, 'Enter did not open the group to sixty rows');
       document.querySelector('#lvCoreList .rw.my-more').click(); const more = document.querySelectorAll('#lvCoreList .rw.mw').length; MWT.ok(more === 120, 'Show more did not show more');
       const first = lvCoreWaiting()[0].f[0]; MWT.ok(rows[0].querySelector('.zh').textContent === first, 'the waiting words are not in the order they come in'); rows[0].isConnected ? rows[0].click() : document.querySelector('#lvCoreList .rw.mw').click();
-      const c = MWT.sheet(); MWT.ok(/waiting/.test(MWT.txt(c.querySelector('.mw-st'))) && !MWT.btn(c, 'Learn') && MWT.btn(c, 'Open in the dictionary'), 'a waiting word’s sheet is wrong'); const st = MWT.txt(c.querySelector('.mw-st')); return [first, more, st, MWT.close()]` },
+      const c = MWT.sheet(); MWT.ok(/not in My words yet/.test(MWT.txt(c.querySelector('.mw-st'))) && !MWT.btn(c, 'Learn') && MWT.btn(c, 'Open in the dictionary'), 'a waiting word’s sheet is wrong'); const st = MWT.txt(c.querySelector('.mw-st')); return [first, more, st, MWT.close()]` },
   { name: 'core-search', js: `const q = document.getElementById('lvQ'); q.value = 'yinwei'; q.dispatchEvent(new Event('input', { bubbles: true })); const rows = MWT.rows('#lvCoreList .rw.mw').map(r => r.querySelector('.zh').textContent);
       MWT.ok(rows.includes('因為'), 'the search did not find 因為'); document.querySelector('#lvCoreList .rw.mw').click(); const st = MWT.txt(MWT.sheet().querySelector('.mw-st')); MWT.ok(/course · B\\d L\\d/.test(st), 'a course word is not marked as the course’s');
       MWT.close(); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); return [rows, st]` },
@@ -142,7 +142,7 @@ export default { at: Date.parse('2026-12-11T09:30:00+08:00'), local: { zika_sync
   { name: 'study-keeps-its-swipes', js: `go('my'); document.querySelector('#vMy .btn.big').click(); MWT.ok(MY.mode === 'study' && MY.cur, 'Study did not start'); const was = MY.cur; myReveal();
       const sw = [...document.querySelectorAll('#vMy .grades [data-sw]')].map(b => b.dataset.sw).join(''); MWT.ok(sw === 'lur', 'the grade buttons lost their swipes: ' + sw);
       __swipe(document.querySelector('#vMy .stage'), 150, 5); __tick(300); MWT.ok(myDeck().c[was] && MY.done === 1, 'a swipe to the right did not grade the card'); __key('Escape');
-      MWT.ok(MY.mode === 'list' && document.querySelector('#vMy .rw.my-src'), 'Escape did not come back to the first view'); return [was, sw, document.querySelector('#vMy .my-n').textContent, document.getElementById('bMy').textContent]` },
+      MWT.ok(MY.mode === 'list' && document.querySelector('#vMy .rw.my-src'), 'Escape did not come back to the first view'); return [was, sw, document.querySelector('#vMy .my-n').textContent, MWT.ready()]` },
   { name: 'delete-and-undo', js: `myOwnShow(); const id = Object.keys(myDeck().w).find(k => myDeck().w[k].t === '滷肉飯'), before = JSON.stringify(myDeck()); [...document.querySelectorAll('#myList .rw.mw')].find(r => r.textContent.includes('滷肉飯')).click();
       MWT.btn(MWT.sheet(), 'Delete').click(); MWT.ok(!myDeck().w[id] && !MWT.sheet() && document.querySelectorAll('#myList .rw.mw').length === 3, 'Delete did not delete, or left its sheet up');
       document.querySelector('#toastHost .tact').click(); MWT.ok(JSON.stringify(myDeck()) === before && document.querySelectorAll('#myList .rw.mw').length === 4, 'Undo did not put the word back as it was'); myBack(); return MWT.txt(document.querySelector('#vMy .rw.my-own b'))` },

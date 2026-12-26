@@ -105,7 +105,7 @@ function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of 
   }}
   const by=(a,b)=>d.c[a].due-d.c[b].due; learn.sort(by); rev.sort(by); ahead.sort(by);
   const left=Math.max(0,(d.perDay??10)-(d.intro[dkey(new Date())]||0));
-  /* class words and the Core 1000's came in at their own daily numbers (lvIntake), so their new cards are not held
+  /* class words and the Core 1000's came in a few at a tap (lvTake), so their new cards are not held
      back by this one; class words first */
   return {learn,rev,fresh:cls.concat(core,fresh.slice(0,left)),waiting:cls.length+core.length+fresh.length,ahead};
 }
@@ -125,12 +125,12 @@ function myRate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else{c.S=stabRecall(c.S,d0,r,g);sched(nextIntervalDays(c.S));}
   }
+  if(g>=3)c.y=tmToday();   /* the day it was last right, as in rate (js/core.js) */
   d.log[today]=(d.log[today]||0)+1; d.by=d.by||{};
   const own=d.by[today]=d.by[today]||{}; own[DEVICE.id]=[((own[DEVICE.id]||[0])[0]||0)+1];   /* this device's share of the day, as in logCount (js/core.js) */
   for(const k of ['intro','log','by']){const ks=Object.keys(d[k]).sort(); while(ks.length>120)delete d[k][ks.shift()];}
   save();
 }
-function myBadge(){const q=myQueue(), n=q.learn.length+q.rev.length+q.fresh.length, b=document.getElementById('bMy');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}
 function myState(id){
   const d=myDeck(), c=d.c[id+':rec'], now=Date.now();
   if(!c||c.st===undefined)return '<span class="tag">new</span>';
@@ -152,7 +152,6 @@ function renderMy(){
   const host=document.getElementById('vMy'); if(!host)return;
   if(MY.mode==='study'){myStudyRender();return;}
   if(MY.mode==='class'){cwRender();mySheetSync();return;}   /* the list "From class" (js/classwords.js) */
-  try{lvIntake();}catch(e){}   /* today's class words and Core 1000 words, once the day's set is done (js/levels.js) */
   /* a topic asked for from outside the list (a study session of one topic that ended, Brain's "Core 1000 in My words") opens the list that holds it */
   if(MY.mode==='list'&&MY.tp){
     if(MY.tp===LV_CORE_TOPIC){MY.tp=null;lvCoreShow();return;}
@@ -160,7 +159,6 @@ function renderMy(){
   }
   const d=myDeck();
   if(MY.tp&&!myIds().some(id=>myInTopic(d.w[id],MY.tp)))MY.tp=null;      /* the last word left that topic */
-  myBadge();
   /* have the dictionary on the device before it is needed offline; once it is here the line about gaps counts only what it can fill */
   if(!DC.map&&!DC.wait&&!DC.warm&&navigator.onLine!==false){DC.warm=true;setTimeout(()=>dcLoad().then(m=>{
     DC.warm=false; const sh=document.getElementById('shSheet'), at=document.activeElement;
@@ -184,9 +182,9 @@ function myNowCard(f){
     <button class="btn big" ${ready||q.ahead.length?'':'disabled'} onclick="myStart(${arg})">${ready?'Study'+(name?' '+esc(name):''):q.ahead.length?'Keep going · '+q.ahead.length+' still learning':'All caught up'}</button></div>`;
 }
 function myHomeRender(host){
-  const A=shAbout('myHome','My words',`<p>Your own deck for words outside the textbook. It is scheduled like the course and kept apart from it: nothing here is in Today’s numbers.</p>
+  const A=shAbout('myHome','My words',`<p>Your own deck for words outside the textbook. It is scheduled like the course and kept apart from it: nothing here is asked in Review.</p>
     <p><b>From class</b> is every word your teacher used in class beyond the textbook, from your class notes. <b>Core 1000</b> is Taiwan’s official list for the first TOCFL levels. <b>My own</b> is what you add yourself: a word from a menu, a sign, a show or a friend.</p>
-    <p>Class words and Core 1000 words come in by their daily numbers once the day’s set is done. The gear sets how many new cards of your own start each day, and whether they are also asked from the meaning back to the characters.</p>`);
+    <p>Class words and Core 1000 words come in when you ask for them, from their lists or at the end of a session. The gear sets how many new cards of your own start each day, and whether they are also asked from the meaning back to the characters.</p>`);
   const own=myOwnIds(), s=[0,0,0,0]; own.forEach(id=>{s[lvMyState(id)]++;});
   const now=myIds().length?myNowCard()
     :`<div class="card my-now"><div class="lab">Nothing to study yet</div><div class="small muted my-line">Add a word of your own, or learn one from class.</div>
@@ -261,20 +259,19 @@ function myListOnly(){
   const ids=myShown(), n=document.getElementById('myCount'); el.innerHTML=myRows(ids);
   if(n)n.textContent=myCountLine(ids.length,myBase().length);
 }
-/* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins today's set,
+/* A word of my own put on the writing ladder: its write card (S.my.c, id:prod) is met today and joins Review,
    then the same rungs as a class word's. Taken off, the card goes, with an Undo. */
 function myOnLadder(id){const c=myDeck().c[id+':prod'];return !!(c&&c.t);}
 function myLadder(id){
   const d=myDeck(), w=d.w[id], cid=id+':prod'; if(!w)return;
   if(!w.p){toast('Give it its pinyin first: the write card asks with it');return;}
-  if(myOnLadder(id)){const was=d.c[cid];delete d.c[cid];save();badge();myPaint();
-    toast('Off the ladder: '+esc(w.t),{action:'Undo',onAction:()=>{d.c[cid]=was;save();badge();myPaint();}});return;}
-  tmDoLearn(id); badge(); myPaint();
-  toast('On the ladder: '+esc(w.t)+' · written in today’s set');
+  if(myOnLadder(id)){const was=d.c[cid];delete d.c[cid];save();myPaint();
+    toast('Off the ladder: '+esc(w.t),{action:'Undo',onAction:()=>{d.c[cid]=was;save();myPaint();}});return;}
+  tmDoLearn(id); myPaint();
+  toast('On the ladder: '+esc(w.t)+' · written in Review');
 }
 /* after something was done to a word: the counts, the list behind, and the sheet that is open */
 function myPaint(){
-  try{myBadge();}catch(e){}
   if(view==='my'&&MY.mode!=='study')renderMy(); else mySheetSync();
 }
 
@@ -339,7 +336,7 @@ function myWordHtml(k){
   if(c)st=`<span class="tag">course · ${esc(lnLabel(c.l))}</span>${lvStTag(lvState(o.cid))}${w?' '+mine():''}`;
   else if(w)st=mine();
   else if(r)st='<span class="tag">seen in class · not learned yet</span>';
-  else st='<span class="tag">waiting · it comes in by the daily number</span>';
+  else st='<span class="tag">not in My words yet</span>';
   const her=c&&r&&r.m&&String(c.m).trim().toLowerCase()!==String(r.m).trim().toLowerCase()?(o.m===r.m?'in the book: '+esc(c.m):'her meaning: '+esc(r.m)):'';
   const from=r?`<div class="small muted mw-from">Said in class · ${esc(lnLabel(r.l))} · ${esc(cwDay(r.day))} · ${esc(r.g)}${r.tw?' · <span class="cw-tw" title="Taiwan usage">🇹🇼 Taiwan usage</span>':''}${her?' · '+her:''} ${notionA(r.cid?'':notionSec(r.l,'新詞'))}</div>`:'';
   const sents=r?r.s.map(i=>({i,s:cwSent(i)})).filter(x=>x.s):[];
@@ -348,7 +345,7 @@ function myWordHtml(k){
   if(!c&&!w&&r)acts.push(act('Learn',`cwLearn('${r.id}')`,'','into My words: read today, heard from tomorrow'),act('Write it too',`cwWrite('${r.id}')`,'','learn it and put it on the writing ladder'));
   if(w){
     /* a Core 1000 word has no write card unless it was put on the ladder: the TOCFL has no handwriting */
-    if(lad||w.core===undefined)acts.push(act(lad?'Take it off the writing ladder':w.cls?'Write it too':'Put it on the writing ladder',`myLadder('${o.my}')`,'',lad?'its write card goes, with an Undo':'written in today’s set, then on the same schedule as a class word'));
+    if(lad||w.core===undefined)acts.push(act(lad?'Take it off the writing ladder':w.cls?'Write it too':'Put it on the writing ladder',`myLadder('${o.my}')`,'',lad?'its write card goes, with an Undo':'written in Review, then on the same schedule as a class word'));
     acts.push(act('Edit · topics',`myOpenAdd('${o.my}')`));
   }
   acts.push(act('Strokes',`myStrokes('${k}')`),act('Open in the dictionary',`myDict('${k}')`));
@@ -434,9 +431,9 @@ function mySetPanel(){
   const d=myDeck();
   return `<div class="card" id="mySetCard"><div class="lab">My words</div>
     <div class="set-row"><div><b>New cards a day</b><div class="d">how many new cards of your own words start each day; class words and the Core 1000 have their own numbers in Card strategy</div></div>
-      <input type="number" min="0" max="100" aria-label="New cards a day in My words" value="${d.perDay??10}" onchange="const v=parseInt(this.value);myDeck().perDay=Math.max(0,isNaN(v)?10:v);save();myBadge();renderSet()"></div>
+      <input type="number" min="0" max="100" aria-label="New cards a day in My words" value="${d.perDay??10}" onchange="const v=parseInt(this.value);myDeck().perDay=Math.max(0,isNaN(v)?10:v);save();renderSet()"></div>
     <div class="set-row"><div><b>Both directions</b><div class="d">also ask your own words from the meaning back to the characters, to write on paper</div></div>
-      <button class="tgl${d.both?' on':''}" aria-label="both directions" onclick="myDeck().both=!myDeck().both;save();myBadge();renderSet()"><i></i></button></div></div>`;
+      <button class="tgl${d.both?' on':''}" aria-label="both directions" onclick="myDeck().both=!myDeck().both;save();renderSet()"><i></i></button></div></div>`;
 }
 
 /* ---- add / edit ---- */
@@ -535,7 +532,7 @@ function mySaveOne(){
   }
   const r=myAdd(t,p,m,MY.sel);
   if(r&&r.dup){toast('“'+esc(t)+'” is already in My words');return;}
-  save(); myBadge(); toast('Added '+esc(t));
+  save(); toast('Added '+esc(t));
   ['myT','myP','myM'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';}); MY.auto={p:'',m:''}; myHint();
   const el=document.getElementById('myT'); if(el)el.focus();
   if(view==='my')renderMyKeepSheet();
@@ -565,7 +562,7 @@ function mySaveMany(){
     if(x.dup){dup++; if(MY.sel.length)myTag(d.w[x.id],(d.w[x.id].g||[]).concat(MY.sel));}   /* a word already in the deck joins the topics too */
     else added++;
   });
-  save(); shClose(); if(view==='my')renderMy(); else myBadge();
+  save(); shClose(); if(view==='my')renderMy();
   toast('Added '+added+' word'+(added===1?'':'s')+(dup?' · '+dup+' already there':''));
 }
 function myDelete(id){
@@ -633,17 +630,18 @@ function myReveal(){
 }
 function myGrade(g){
   if(!MY.cur||!MY.shown)return; try{haptic(g===1?'bad':'ok');}catch(e){}
-  myRate(MY.cur,g); MY.done++; myNext(); myStudyRender(); myBadge();
+  {const id=MY.cur.split(':')[0];sdAnswer(/:prod$/.test(MY.cur)?'w':/:lis$/.test(MY.cur)?'l':'r',id,g,{gap:sdSinceCard(myDeck().c[MY.cur])});}
+  myRate(MY.cur,g); MY.done++; myNext(); myStudyRender(); 
 }
 function myStudyRender(){
   const host=document.getElementById('vMy'); if(!host)return;
-  const q=myQueue(MY.scope), left=q.learn.length+q.rev.length+q.fresh.length, name=myScopeName(MY.scope);
-  const top=`<div class="my-top"><span class="link" onclick="myStop()">← My words</span><span>${name?esc(name)+' · ':''}${MY.done} done · ${left} left</span></div>`;
+  const q=myQueue(MY.scope), name=myScopeName(MY.scope);
+  const top=`<div class="my-top"><span class="link" onclick="myStop()">← My words</span><span>${name?esc(name)+' · ':''}${MY.done} done</span></div>`;
   if(!MY.cur||!myWord(MY.cur)){
     /* a topic that is finished is not a dead end: the rest of the deck is one button away */
     const rest=name?(r=>r.learn.length+r.rev.length+r.fresh.length)(myQueue()):0;
     host.innerHTML=top+`<div class="stage"><div class="done"><div class="zhd zh">做完了</div><div style="font-weight:600;font-size:var(--fs3)">${name?esc(name)+' is':'My words are'} done for now</div>
-      <div class="small muted" style="margin-top:4px">${MY.done} card${MY.done===1?'':'s'} this session${q.waiting?' · '+q.waiting+' new card'+(q.waiting===1?'':'s')+' waiting for tomorrow':''}</div></div></div>
+      <div class="small muted" style="margin-top:4px">${MY.done} card${MY.done===1?'':'s'} this session</div></div></div>
       <div class="row" style="gap:8px;margin-top:12px">${rest?`<button class="btn" style="flex:1" onclick="myStart()">Study the rest · ${rest}</button><button class="btn ghost" onclick="myStop()">My words</button>`
         :`<button class="btn" style="flex:1" onclick="myStop()">Back to My words</button><button class="btn ghost" onclick="go('home')">Today</button>`}</div>`;
     return;

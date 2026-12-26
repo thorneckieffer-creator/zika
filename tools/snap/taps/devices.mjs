@@ -13,11 +13,11 @@ export default { at: AT, cloud: { code: CODE },
       DV.base = JSON.parse(JSON.stringify(S)); return [SYNC.status, Object.keys(S.devs).length, dvEvents().map(e => e.t)]` },
   { name: 'mac-writes-unsent', noShot: true, js: `SYNC.blocked = true; go('rev'); let n = 0, w = 0; while (TS.on && TS.cur && n < 200 && ((tmGet().days[tmToday()] || {}).done || 0) < 3) { const k = TS.kind; tmSitReveal(); if (k === 'new') tmSitKey(1); else { tmSitKey(w === 1 ? 1 : 3); w++; } __tick(8000); n++; }
       go('home'); __tick(3000); await new Promise(r => __realSetTimeout(r, 30)); DV.ok(SYNC.dirty && (tmGet().days[tmToday()] || {}).done >= 3, 'nothing written and unsent on the Mac');
-      const me = S.devs[DEVICE.id]; DV.ok(me.day === tmToday() && me.done === tmNow().done - tmNow().again.length, 'the row does not hold today as this device sees it: ' + JSON.stringify(me)); return [me.done, me.left]` },
+      const me = S.devs[DEVICE.id]; DV.ok(me.day === tmToday() && me.done === tmNow().done - tmNow().again.length, 'the row does not hold today as this device sees it: ' + JSON.stringify(me)); DV.ok(me.min >= 0 && me.left === undefined, 'the row still counts what is left'); return [me.done, me.min]` },
   { name: 'ipad-saves-and-merges', js: `SYNC.blocked = false;
       const o = JSON.parse(JSON.stringify(DV.base)), mac = DEVICE.id, theirs = Object.keys(o.cards).filter(k => o.cards[k].st === 'rev').slice(0, 3);
       theirs.forEach(k => { o.cards[k].reps += 10; o.cards[k].last = Date.now() - 1000; });
-      o.devs = { 'other-device': { n: 'iPad', k: 'iPad', v: APP_VERSION - 1, at: Date.now() - 500, sv: Date.now() - 600, sy: Date.now() - 500, day: tmToday(), done: 4, left: 21 },
+      o.devs = { 'other-device': { n: 'iPad', k: 'iPad', v: APP_VERSION - 1, at: Date.now() - 500, sv: Date.now() - 600, sy: Date.now() - 500, day: tmToday(), done: 4, min: 21 },
         [mac]: { n: 'Mac', k: 'Mac', v: 70, at: Date.now() - 5 * 86400000, sv: Date.now() - 5 * 86400000 } };   /* the iPad's copy holds an old row of the Mac's */
       __cloud.other(o, 'iPad', Date.now() + 1000); __tick(3000); await new Promise(r => __realSetTimeout(r, 60)); __tick(3000); await new Promise(r => __realSetTimeout(r, 60));
       DV.ok(SYNC.log.some(l => l.kind === 'merge'), 'the copies were not merged: ' + JSON.stringify(SYNC.log.slice(0, 4)));
@@ -28,7 +28,7 @@ export default { at: AT, cloud: { code: CODE },
       return [ev.t, Object.values(S.devs).map(r => r.n + ' v' + r.v)]` },
   { name: 'devices-block', js: `setOpen('dvCard'); const c = DV.ok(document.getElementById('dvCard'), 'no Devices card'); const rows = c.querySelectorAll('#dvRows .rw');
       DV.ok(rows.length === 2, 'not two devices: ' + rows.length); DV.ok(/this device/.test(rows[0].textContent) && !rows[0].querySelector('.dvtag'), 'this device is not first, or is marked older');
-      DV.ok(/iPad/.test(rows[1].textContent) && rows[1].querySelector('.dvtag') && /today 4 done · 21 to write/.test(rows[1].textContent), 'the iPad row: ' + rows[1].textContent);
+      DV.ok(/iPad/.test(rows[1].textContent) && rows[1].querySelector('.dvtag') && /today 4 written · 21 min/.test(rows[1].textContent), 'the iPad row: ' + rows[1].textContent);
       const ev = [...c.querySelectorAll('#dvEvents .rw')]; DV.ok(ev.length >= 2 && ev.length <= 5, 'not the last sync events: ' + ev.length);
       const m = ev.find(r => /Merged with/.test(r.textContent)); DV.ok(m && m.querySelector('button'), 'the merge has no Undo');
       DV.ok(ev.filter(r => r.querySelector('button')).length === 1, 'Undo on more than the one event that can be undone');

@@ -143,6 +143,7 @@ function fbOnRemote(r){
 }
 function fbAdopt(r,how){
   let p=null; try{p=JSON.parse(r.json);}catch(e){}
+  if(p)mgSitsOut(p);   /* a device still on v90 or v91 keeps its sittings in the term's days */
   if(!p||!p.cards){SYNC.lastErr='Cloud state unreadable';dvErr('syncing',new Error('the room’s copy from '+(r.device||'another device')+' could not be read'));syncUI('error');try{shLook();}catch(e){}return;}
   /* merged instead of taken: a clash with unsent work here, or a copy behind this one (a later review here of a card
      both hold). Taking the cloud's copy by hand (Settings, the first-sync question) always takes it whole. */
@@ -162,8 +163,11 @@ function fbAdopt(r,how){
        this one has: work the other device knew, and took out, stays out however fast a clock runs */
     const rep=r.replace>1&&mgLacks(S,p)?r.replace:Infinity, clk=SYNC.clk||0, ahead=SYNC.ahead||{};
     const m=mgDecks(p,mgSince(S,(t,id)=>t>rep||(t>clk&&ahead[id]!==t),dkey(new Date(Math.min(rep,clk))),DEVICE.id),''), R=m.report;
-    if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length){p=m.deck;kept=true;}
+    if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length+R.study.length){p=m.deck;kept=true;}
   }
+  /* the record of his study is only ever added to, so what this device holds of it and the room's copy lacks goes in: a
+     copy made by a device that did not know the record yet (before v92) has dropped it */
+  if(how!=='manual'&&!replaced&&!localEmpty()){const st=mgStudy(p.study,S.study);if(st&&st!==p.study){p.study=st;kept=true;}}
   const before=JSON.stringify(S), devs0=S.devs, keep=voiceKeep(p), prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
   delete prevFlags._oldSpread;   /* the older books' spread is a fact about the cards that came, not about this device: a copy that has not had it gets it below */
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});

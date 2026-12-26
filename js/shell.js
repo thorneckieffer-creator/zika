@@ -26,7 +26,7 @@ function go(v){
   if(from!==v&&!shAsking())shClose();   /* a sheet belongs to the tab it was opened on (a key or a link can change the tab under it); a question stays until answered */
   if(v!=='drill'){tcRelease();recKill();}
   if(v!=='rev')document.body.classList.remove('focus');
-  if(from==='rev'&&v!=='rev')tpLeave();   /* the sitting's clock stops while another tab is open (js/sitting.js) */
+  if(from!==v)sdLeave();   /* the study clock stands still until another study screen is touched (js/study.js) */
   if(view==='drill'&&v!=='drill'&&(drillMode==='listen'||drillMode==='tocfl'))lsStop();
   view=v;
   ['Home','Rev','Drill','Gram','Brain','Lib','Set'].forEach(x=>{document.getElementById('tab'+x).classList.toggle('on',v===x.toLowerCase());document.getElementById('v'+x).style.display=v===x.toLowerCase()?'':'none';});
@@ -51,12 +51,6 @@ function shTab(v){
   else if(v==='set'&&SET.g!=null)setGroup(null);
   else window.scrollTo(0,0);
 }
-/* the counts on the tabs: the Review tab counts what is left of today's set; the older books never add to it, they
-   have Catch-up's count (their cards ready today under the cap, and Catch-up's own writes) */
-function badge(){
-  {const n=tmSitWanted()?tmLeft():dueCount();const b=document.getElementById('bDue');b.textContent=n;b.classList.toggle('zero',n===0);}
-  try{const n=catchCount();const b=document.getElementById('bCatch');if(b){b.textContent=n;b.classList.toggle('zero',n===0);}}catch(e){}
-}
 /* The deck in memory was replaced by another copy (the cloud's, or the one it replaced, put back): what was kept from
    the old one is dropped, and whatever is on screen is painted again from the new one. */
 function rerenderAfterSync(){
@@ -66,7 +60,6 @@ function rerenderAfterSync(){
     /* an answer given before the other copy came in can no longer be taken back: undo puts the whole day's tally back as it
        was, and with it would go what the other device did */
     undoStack.length=0; TS.undo.length=0; TS.force=null; MT.stack=[];
-    badge();
     try{tmFollow();}catch(e){}
     if(view==='rev'&&TS.on){
       const n=TS.cur&&TS.revealed&&tmNext(tmSitPlan());      /* the card he has turned over stays as it is when it is still the next one */
@@ -321,7 +314,7 @@ function shLessonProgress(ln){
 }
 function shSetLesson(v){
   v=Math.min(MAX_LN,Math.max(1,v|0)); S.settings.curLesson=v; try{drillLesson=v;}catch(e){}
-  save(); badge(); shCourse(); if(view==='home')renderHome(); if(view==='set')renderSet();
+  save(); shCourse(); if(view==='home')renderHome(); if(view==='set')renderSet();
 }
 /* ---------- the first run: a device with no deck (js/boot.js, bootFresh) ---------- */
 const WELCOME={ln:1,known:false,name:''};
@@ -479,7 +472,7 @@ function shScrollTop(el){
   window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-top-8));
 }
 function shRepaint(){
-  try{const f={home:renderHome,drill:renderDrill,gram:renderGram,brain:renderBrain,lib:renderLib,set:renderSet,catch:renderCatch,my:renderMy}[view]; if(f)f(); badge();}catch(e){}
+  try{const f={home:renderHome,drill:renderDrill,gram:renderGram,brain:renderBrain,lib:renderLib,set:renderSet,catch:renderCatch,my:renderMy}[view]; if(f)f(); }catch(e){}
 }
 
 /* ---------- "?" : a page explains itself in a sheet, not on the page (rule 2) ---------- */

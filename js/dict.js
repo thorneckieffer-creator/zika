@@ -272,7 +272,7 @@ function dcRank(t,known){
 function dcAdd(){
   const t=dcTop(); if(!t)return;
   const g=myGuess(t), r=myAdd(t,g.p,g.m); if(!r)return;
-  const paint=()=>{if(view==='my'){if(MY.mode!=='study')renderMy();else myBadge();}else if(view==='brain'||view==='lib'||view==='home')shRepaint();else myBadge();   /* the counts on the page behind follow at once */
+  const paint=()=>{if(view==='my'){if(MY.mode!=='study')renderMy();}else if(view==='brain'||view==='lib'||view==='home')shRepaint();   /* the counts on the page behind follow at once */
     if(dcIsOpen()&&dcTop()===t){const box=document.getElementById('dcMy'); if(box)box.innerHTML=dcMine(dcModel(t));}};
   if(r.dup){paint();return;}
   save(); paint();

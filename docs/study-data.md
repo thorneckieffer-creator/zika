@@ -1,0 +1,52 @@
+# The study record
+
+Since v92 the app keeps what he did, answer by answer, and how long it took, so that it can be analysed later ("My amount of studying and time in the app can be tracked for data analysis later on", Thorne, 26 December 2026). The code is `js/study.js` (`sd*`). Nothing leaves the deck: the record syncs and is backed up with it, and two files come out by hand.
+
+## What is stored
+
+`S.study = { v: 1, days: { 'YYYY-MM-DD': { s, a, p } } }`. A day begins at 04:00, as in the term. 200 days are kept.
+
+**`s`, the sessions**, one object each:
+
+| Field | What it is |
+|---|---|
+| `s`, `e` | first moment, and the end of what counts, milliseconds since 1970 |
+| `dv` | the device's id (its name is in `S.devs`) |
+| `ch` | what he had chosen: `m30` thirty minutes, `c10` ten new characters, `free` until he stops, empty for study begun outside Start |
+| `t` | milliseconds studied by kind: `n` new characters, `m` new words made of characters he has met, `w` writing, `r` reading (and Refresh), `l` listening, `s` sentences, `g` grammar |
+| `nc`, `nw` | new characters, new words |
+| `w` | words written from memory, first try of the day |
+| `a` | answers |
+| `x` | how often the session was put right afterwards (a silence answered, an answer taken back); left out when never. In a merge the copy put right more often is the later one, then the one that ends later |
+
+**`a`, the answers**, one string a device: `{ '<device id>': 'answer,answer,…' }`. An answer is about 15 letters:
+
+`0k2jw3zc.c.3` = `0k2j` seconds since 04:00 in base 36, four letters · `w` its kind · `3` its grade · `zc` the word (`w` + this number in base 36; any other name follows a `~`) · `.c` the seconds it took, base 36 · `.3` days since it was last right, base 36, left out when it never was · a `+` at the end when it was written on the screen's pad.
+
+Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memory, `w` write, `a` written again after a miss, `r` read, `l` listened, `s` sentence, `g` grammar, `t` tones. Grades: 1 missed, 2 shaky, 3 right, 4 easy, `x` taken back. For `n` and `c` the grade's place holds how many of the word's characters were new.
+
+**`p`, time on paper** put in by hand: `{ at, dv, m, l, n }`, when it was put in, the device, minutes, lesson, a note; `x: 1` alone when it was taken out again. It counts in his minutes and never in his pace.
+
+**Everything is only ever added to.** An answer taken back is marked, an entry taken out is marked. Of an answer whose seconds differ on two copies, 0 wins (he left a silence out of it), else the larger number. So two devices' copies are made one by keeping what either holds (`mgStudy`, js/merge.js), in any order, as often as they meet. The sittings that v90 and v91 kept in the term's day records (`S.term.days[day].sit`) become sessions (`mgSitsOut`), whenever a deck that holds any is loaded, adopted or merged: a device still on those releases may bring more, so this waits on what the deck holds and not on a flag.
+
+**How big it gets:** 90 answers and three sessions a day over a whole term (88 days, one in ten without study) is 136 KB; 220 answers and six sessions a day is 309 KB. His deck was 450 KB on 25 December. The room and the backup carry it whole. Reset, Import and Restore close the open session with the deck it belongs to.
+
+## The clock
+
+No timer runs. At every touch or key the time since the last one is study if a study screen was showing: up to ten minutes while a new word is learned, up to three on anything else, because he writes on paper and the phone locks itself. After a longer silence on a card he writes, the app asks once, "Were you still studying?", with **Count N minutes** and **Leave it out**; unanswered, the ten or three minutes stand. The answer finds the time wherever it has gone since: into a grade, into the day when he left for another tab, or still waiting on the card, and it moves the amount he chose with it when he had tapped Keep going in between. A touch on the question itself never raises another. The app closed on such a card (an iPhone does it by itself behind another app) is a silence too: up to three minutes count as on any card, and are kept if it is closed again; after a longer one, opened again within ninety minutes, the app asks, and nothing of it counts unless he says so. Ninety minutes away from every study screen (thirty where nothing is written) or a new day end the session, at the last touch on one (after a silence that was too long, at the end of the part of it that stands), whatever he taps when he is back: Finish, Pause, Today, the Library, or the app opened again hours later. A minute on the card after coming back, or an answer, is going on, and then it ends later. **Pause** counts nothing; after ninety minutes of it, or on the last screen, going on starts another session with the same amount. Marking a rehearsal at its end is study. Today, the Library, Brain and Settings are not study screens; a drill, a story, a listening item, a grammar page and Study in My words are. An answer takes the time since the one before it; one given in place of an answer he took back takes that one's time too. An answer taken back is taken out of its session's counts, also when that session is over, and in the crash course too.
+
+## His pace
+
+Three kinds, kept apart, each his own once enough are timed (`sdPaceOf`): a new character (ten; until then his own figure of six minutes), a new word made of characters he has met (ten; one minute), a write of a word he knows (twenty; fifteen seconds). A new word's cost is everything it took on the day it was met, shown and first written, divided by the characters that were new in it. The slowest and the quickest tenth are left out; the last 60, 60 and 200 count. From five of a group on, new characters are also given by strokes (Taiwan's): under 10, 10 to 14, 15 or more.
+
+## The two files
+
+Settings → Backup and sync → **Export study data** (on an iPhone or iPad through the share sheet). UTF-8 with a mark at the front, so that a spreadsheet reads the characters. A note that begins with `=`, `+`, `-` or `@` gets an apostrophe in front, or the spreadsheet would work it out as a formula.
+
+`zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only).
+
+`zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones) · `grade` (1 to 4; empty for a word shown or written cold) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
+
+## For the analysis
+
+The backup file carries the record under `study`, in the form above; his consulting session reads it there. `node -e` with `js/study.js` loaded gives `sdAnswers(day)` and `sdSum(day)`; the page is not needed (the first half of the file touches neither the page nor the deck; `tools/term_sim.mjs` loads it that way). The nightly block `S.term.nj` gains `min`, `paper` and `nc` on days that have them ([term-system.md](term-system.md#the-records)).

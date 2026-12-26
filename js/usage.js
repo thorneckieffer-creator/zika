@@ -78,7 +78,7 @@ function usBegin(src,whole){
 function usShow(){UQ.shown=true;usRender();const c=UQ.q[UQ.i];if(c&&S.settings.autoplayAudio)setTimeout(()=>usSay(c.w.id,c.k),120);}
 function usGrade(ok){
   const c=UQ.q&&UQ.q[UQ.i]; if(!c)return;
-  const st=usState(), x=st[c.w.id]||[0,0,0]; x[ok?0:1]++; x[2]=ok?1:0; st[c.w.id]=x; save();
+  sdAnswer('s',c.w.id,ok?3:1); const st=usState(), x=st[c.w.id]||[0,0,0]; x[ok?0:1]++; x[2]=ok?1:0; st[c.w.id]=x; save();
   if(!ok&&!UQ.miss.includes(c.w.id))UQ.miss.push(c.w.id);
   UQ.i++; UQ.shown=false; usRender(); window.scrollTo(0,0);
 }

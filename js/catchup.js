@@ -1,7 +1,7 @@
 /* The Catch-up tab: the books before the term (tmOlderName: Books 1 and 2 on Thorne's deck), and nothing of the term. Two things, each served only from here (and the first
-   from Review's third offer): the older books' cards on FSRS, at most `oldCap` a day, most-forgotten first; and the
-   crash course's words that could not be written, taken onto the writing ladder `crashIntake` a day once the day's
-   set is done, and written here. Below them, the crash course lesson by lesson.
+   from the end of a session): the older books' cards on FSRS, at most `oldCap` a day, most-forgotten first; and the
+   crash course's words that could not be written, taken onto the writing ladder at most `crashIntake` a day, and
+   written here. Below them, the crash course lesson by lesson.
 
    Since v77 the page is the top block (the count and its one button), three rows of one line each (the writing ladder,
    the lessons already owned, the crash course) with a fourth for tonight's paper when there is any, and a row a
@@ -12,7 +12,7 @@ const CATCH_HELP='<p>One row for each lesson of the crash course that lies befor
   +'<p>★ wrote it · ~ reads it, cannot write it yet · ✗ cannot read it yet. “Not sorted” words have not been through the writing test.</p>'
   +'<p>Tap a lesson for its words pile by pile, its test, a 聽寫 round of it and its page in Notion.</p>';
 
-/* what the tab's count says: the older books' cards ready today, and Catch-up's writes */
+/* the older books' cards ready today, and Catch-up's writes: Today says it in its fold, no tab does (v92) */
 function catchCount(){let n=0;try{n=dueCount();}catch(e){}try{const p=tmCrashPlan();n+=p.left+p.again.length;}catch(e){}return n;}
 /* the words of a lesson the crash course sorts */
 function catchWords(ln){return WORDS.filter(w=>w.l===ln&&!isName(w)&&!/[+＋]|number|noun/i.test(w.t));}
@@ -42,7 +42,7 @@ function renderCatch(){
     ${tot.n?`<div class="hero-ring" role="button" tabindex="0" onclick="catchPilesSheet()" title="the crash course, pile by pile" aria-label="${tot.m} of ${tot.n} crash-course words written: show them pile by pile">${ringSvg(tot.m/tot.n,112,9,'')}<div class="hero-n"><b data-count="${tot.m}">0</b><span>★ of ${tot.n}</span></div></div>`:''}
     <div class="hero-body"><div class="lab">追進度 · Catch-up · ${esc(tmOlderName())}${shGear('stratCard','the older books')}</div>
       <div class="hero-line"${old?' role="button" tabindex="0" onclick="catchReadySheet()" title="the cards behind the count"':''}>${old?old+' card'+(old===1?'':'s')+' ready today':'Nothing from the older books today'}</div>
-      <div class="small muted">At most ${oldCap()} a day, the most-forgotten first. Never part of today’s set.</div>
+      <div class="small muted">At most ${oldCap()} a day, the most-forgotten first.</div>
       ${old?`<button class="btn" onclick="revOld()">Review ${old}</button>`:''}
     </div>
   </div>
@@ -50,7 +50,7 @@ function renderCatch(){
     ${shRow({on:'catchLadderSheet()',t:'Onto the writing ladder',d:lad,ctl:cl?`<button class="btn sm${old?' ghost':''}" onclick="event.stopPropagation();tmCrashStart()">Write ${cl}</button>`:'',r:cl?'':undefined})}
     ${shRow({on:'catchOwnedSheet()',t:'B1 L1–L8 · already owned',d:`${own.done} of ${own.n} parked as mastered`,r:own.n?Math.round(own.done/own.n*100)+'%':''})}
     ${lessons.length?shRow({on:'catchPilesSheet()',t:'The crash course',d:`★ ${tot.m} of ${tot.n} written${todo?' · '+todo+' not sorted':''}`})
-      :shRow({t:'The crash course',d:'All of it is in the term: Today’s set has its words.',r:''})}
+      :shRow({t:'The crash course',d:'All of it is in the term: Review has its words.',r:''})}
     ${pl.length?shRow({on:'catchPaperSheet()',t:'Tonight’s paper · catch-up words',d:pl.length+' word'+(pl.length===1?'':'s')+' to write out by hand'}):''}
   </div>
   ${lessons.length?`<div class="lab catch-lab">Lesson by lesson${a.q}</div>${a.note}
@@ -88,7 +88,7 @@ function catchReadySheet(){
 function catchLadderSheet(){
   const cp=tmCrashPlan(), cl=cp.left+cp.again.length, intake=S.settings.crashIntake??5, todo=catchLessons().map(catchLessonCounts).reduce((a,c)=>a+c.todo,0);
   const line=!cp.waiting&&!tmCrashIds().length?'No crash-course word is waiting'+(todo?': sort more in a lesson’s test.':'.')
-    :`${cp.waiting} crash-course word${cp.waiting===1?'':'s'} you could not write ${cp.waiting===1?'is':'are'} waiting. ${intake?intake+' join the ladder a day,':'None join (Settings → Card strategy),'} once today’s set is done${cp.open?'':' (it is not done yet)'}. They are never in today’s numbers.`;
+    :`${cp.waiting} crash-course word${cp.waiting===1?'':'s'} you could not write ${cp.waiting===1?'is':'are'} waiting. ${intake?'At most '+intake+' join the ladder a day, when you write here.':'None join (Settings → Card strategy).'}`;
   const now=cp.due.concat(cp.pend,cp.fresh,cp.again).map(x=>byId[x.id]).filter(Boolean), taken=new Set(now.map(w=>w.id));
   const wait=tmCrashWaiting().filter(id=>!taken.has(id)).map(id=>byId[id]).filter(Boolean);
   catchSheet('catch-d',catchHead('Onto the writing ladder')+`<div class="helpb"><p>${line}</p></div>

@@ -34,7 +34,7 @@ function snapRestore(k){
     if(!s[k])return;
     if(!confirm('Restore your progress as it was on '+k+'? This replaces what is in this browser now.'))return;
     const p=JSON.parse(s[k]); p.settings=Object.assign({},p.settings||{},voiceKeep(p));
-    const devs0=S.devs; S=p;DECK_EMPTY_OK=true;normalizeState(); dvCarry(devs0); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced(); save(); alert('Restored '+k); renderSet(); badge();
+    const devs0=S.devs; S=p;DECK_EMPTY_OK=true;normalizeState(); dvCarry(devs0); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; sdDrop(); fbReplaced(); save(); alert('Restored '+k); renderSet(); 
   }catch(e){alert('Could not restore that snapshot.');}
 }
 
@@ -108,12 +108,14 @@ function bkPanel(){
       ${bkNeedPerm?`<button class="btn sm" onclick="bkGrant()">Re-allow writing</button>`:`<button class="btn ghost sm" onclick="bkWrite().then(()=>renderSet())">Save now</button>`}</div>`:''}
     <div class="set-row"><div><b>In-browser snapshots</b><div class="d">Automatic daily copies kept inside this browser — a safety net, not a substitute for the file above.</div></div>
       <div class="row">${snapList().length?snapList().map(k=>`<button class="btn ghost sm" onclick="snapRestore('${k}')">${k.slice(5)}</button>`).join(''):'<span class="small muted">none yet</span>'}</div></div>
+    <div class="set-row"><div><b>Study data</b><div class="d">Your sessions and your answers as two tables for a spreadsheet: minutes, new characters, grades, seconds.</div></div>
+      <button class="btn ghost sm" onclick="sdExport()">Export study data</button></div>
     <div class="set-row"><div><b>Manual copy</b><div class="d">A one-off file you can move to another device.</div></div>
       <div class="row">
         <button class="btn ghost sm" onclick="exportData()">Export</button>
         <button class="btn ghost sm" onclick="document.getElementById('impFile').click()">Import</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importData(this)">
-        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();badge();}">Reset</button>
+        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();sdDrop();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();}">Reset</button>
       </div></div>
   </div>`;
 }

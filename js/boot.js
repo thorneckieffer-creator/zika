@@ -144,7 +144,7 @@ function bootMount(){
   /* tab + container */
   (function(){
     const tabs=document.querySelector('.tabs'); if(tabs&&!document.getElementById('tabCatch')){
-      const b=document.createElement('button'); b.id='tabCatch'; b.innerHTML='Catch-up<span id="bCatch" class="b zero">0</span>'; b.onclick=()=>go('catch');
+      const b=document.createElement('button'); b.id='tabCatch'; b.innerHTML='Catch-up'; b.onclick=()=>go('catch');
       const drill=document.getElementById('tabDrill'); drill.insertAdjacentElement('afterend',b);
     }
     if(!document.getElementById('vCatch')){const d=document.createElement('div');d.id='vCatch';d.style.display='none';document.getElementById('vDrill').insertAdjacentElement('afterend',d);}
@@ -165,7 +165,7 @@ function bootMount(){
     const tabs=document.querySelector('.tabs');
     if(tabs&&!document.getElementById('tabMy')){
       const b=document.createElement('button'); b.id='tabMy'; b.type='button'; b.className='t2';
-      b.innerHTML='My words<span id="bMy" class="b zero">0</span>'; b.onclick=()=>shTab('my');
+      b.innerHTML='My words'; b.onclick=()=>shTab('my');
       (document.getElementById('tabLib')||tabs.lastElementChild).insertAdjacentElement('afterend',b);
       const v=document.createElement('div'); v.id='vMy'; v.style.display='none';
       document.getElementById('vSet').insertAdjacentElement('afterend',v);
@@ -250,8 +250,8 @@ function bootListen(){
     else if(e.key==='m'&&!TS.revealed){e.preventDefault();tmSitPeek();}
     else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}
   });
-  /* the sitting's clock (js/sitting.js): a touch or a key in the Review tab is study */
-  ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(view==='rev')tpTouch();},{capture:true,passive:true}));
+  /* the study clock (js/study.js): a touch or a key on a study screen is study */
+  ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,e=>sdTouch(0,!!(e.target.closest&&e.target.closest('#sdAsk'))),{capture:true,passive:true}));
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown',e=>{
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
@@ -268,6 +268,9 @@ function bootListen(){
       else if(dq.state==='done'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();drillNext();}
     }
   });
+  /* a session is kept as it stands whenever the app goes out of sight (js/study.js) */
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sdHold();});
+  window.addEventListener('pagehide',sdHold);
   /* flush on the way out */
   /* an answer the browser would not store (DECK_UNSTORED) is tried once more on the way out: there may be room by now */
   ['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,()=>{if(DECK_UNSTORED)deckStore();clearTimeout(bkTimer);bkWrite();}));
@@ -407,13 +410,14 @@ function bootStart(){
   setTimeout(dcWarm,9000);
   try{store.removeItem('zika_moe_v1');}catch(e){}   /* what the 萌典 button fetched, kept until v64; the dictionary entry replaced it */
   tmDayTurn();   /* notes which day the app started on */
+  sdLoad();      /* a session the app was closed in goes on (js/study.js) */
   /* each tab opens where the term is: Drill on the lesson whose test is nearest, Grammar on the lesson class is on,
      the Brain on its book */
   try{drillLesson=tmNearestTest();}catch(e){drillLesson=S.settings.curLesson||drillLesson;}
   try{gramLesson=shLesson();brainScope=bookOf(shLesson());}catch(e){}
   try{tabsSync();tabIntoView();if(view==='set')renderSet();}catch(e){}
   /* ---------- start ---------- */
-  try{shLook();myBadge();if(view==='home')renderHome();else if(view==='set')renderSet();}catch(e){console.error(e);}
+  try{shLook();if(view==='home')renderHome();else if(view==='set')renderSet();}catch(e){console.error(e);}
 }
 
 /* The app does not start with a piece missing: every step below would run, the missing one would be skipped quietly,

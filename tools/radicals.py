@@ -14,7 +14,8 @@ import math
 
 BY_HAND = {'嚐': [0, 1, 2], '汙': [0, 1, 2], '崁': [0, 1, 2],     # not in hanzi-writer-data; each begins with its radical (口 氵 山)
            '殺': [7, 8, 9, 10], '及': [2, 3],                     # Taiwan's extra stroke is not the radical's (殳, 又), though it lies nearest to it
-           '阿': [0, 1, 2], '蔬': [0, 1, 2, 3]}                   # here it is (阝, 艹), though another lies nearer
+           '阿': [0, 1, 2], '蔬': [0, 1, 2, 3],                   # here it is (阝, 艹), though another lies nearer
+           '興': [6, 7, 8, 9, 10, 11, 12], '營': [0, 1, 2, 3]}    # not 興's long horizontal; one 火 of 營's two
 FAR = .33      # further apart than this, in parts of the character's size, two strokes are not the same one
 
 

@@ -17,7 +17,7 @@ The list the checker holds every change against (`.claude/agents/verify-app.md`)
 5. At 1180 × 796 the answer side of a review card and its grade buttons (three in the day's set, four in the older books) fit without scrolling.
 6. On the phone the grade buttons stay above the bottom bar, however long the answer is.
 7. A sheet is never taller than the screen: it scrolls inside itself. A toast shows above an open sheet, so its Undo can be tapped.
-8. Every finished state offers a way to keep going (a finished day's set offers the rehearsal, extra writes and the older books; an empty deck; a drill's end).
+8. Every finished state offers a way to keep going (the end of a session offers Keep going, the rehearsal, sentences, extra writes, the older books and new words; an empty deck; a drill's end). None of them says what was left undone (v92).
 9. A lesson is always named book by book: "Book 2 · Lesson 7" or "B2 L7". A bare running number ("Lesson 22") anywhere on screen is a fail.
 10. The changed screens are readable in the night colours and with a second accent colour. A white box at night, or text that vanishes, means a literal colour was used instead of a variable.
 11. New work uses a sheet, or acts and offers Undo. It does not open a browser alert or confirm box.
@@ -51,7 +51,7 @@ From [term-system.md](term-system.md). Since v70.
 24. A write card's front shows the pinyin and the speaker, never the characters and never the meaning until "meaning" is tapped; after that ✓ is not offered for that write. The one exception is by design: when another word of the term has the same pinyin, a short gloss of the word meant ("class?") shows under it, and goes once the meaning is shown.
 25. A word written in any drill or the rehearsal moves its rung at most once that day, and leaves the day's set; only a later miss changes it again. Recognition, the tone drills and the tone coach never move it.
 26. Nothing from Books 1 and 2 is counted on Today; the older books never serve more than the cap in Settings → Card strategy in a day; their write cards are not served.
-27. Core 1000 words come into My words only once the day's set is done, at most the daily number, and never change Today's numbers, any course card or any word id; no course word is copied into My words.
+27. Class words, Core 1000 words and crash-course words come in only at a tap, as many as Settings says (v92), and never change the day's plan, any course card or any word id; no course word is copied into My words.
 
 ## When the change adds or edits content
 
@@ -66,7 +66,7 @@ From [term-system.md](term-system.md). Since v70.
 35. One look (v75): interface text uses the four sizes `--fs1`–`--fs4`, spacing steps of 4px, corners `--r` or `--rs` (pills and circles aside); no letter-spaced capitals; a new inline style that sets a size, a gap or a radius is a fail. Settings opens on its five groups (since v77 a list, each row opening its own page). The key line under a card goes away once a key is used and stays away after a reload.
 36. The Brain opens on its three bars; the time-lapse never draws a day before the first record or a line where nothing was recorded (read and write from 12 December 2026 on).
 37. A sync never loses a write (v76): with unsent work on both sides, or a copy behind this device's, the result holds every card's later review, every day's count with each device's share once (v87) and both sides' new words, and goes to the room; Undo gives back the deck as it was, with the work done since (v87); a deck put back on purpose on one device keeps what another had not sent (v87); a device joining a room for the first time with its own deck is still asked. The harness scenario `sync-merge`, `node tools/merge_deck.mjs selftest`, `node tools/devices.mjs` and `node tools/days.mjs` all pass.
-38. The review sweep (v76): in its window every started word of its lessons is written (hard words twice, five days apart), only its own extra words take the day over the ceiling and Today says so; nothing of it shows outside the window; the mock test shows no characters and no voice before marking. `term-sweep` passes.
+38. The review sweep (v76): in its window every started word of its lessons is written (hard words twice, five days apart), only its own extra words take the day over the ceiling and "Everything waiting" says so; nothing of it shows outside the window; the mock test shows no characters and no voice before marking. `term-sweep` passes.
 
 ## The five rules (v77)
 

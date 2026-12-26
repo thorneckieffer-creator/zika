@@ -18,7 +18,7 @@ import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = vm.createContext({});
-vm.runInContext(readFileSync(join(root, 'js', 'merge.js'), 'utf8').replace(/^(const|let) /gm, 'var '), app);
+for (const f of ['data/course', 'data/words', 'js/term', 'js/merge']) vm.runInContext(readFileSync(join(root, f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), app);   /* the course and term.js: when a study day begins */
 const clone = x => JSON.parse(JSON.stringify(x));
 const studied = c => app.mgStudied(c);
 const dayTotal = e => app.mgDayTotal(e);
@@ -105,18 +105,27 @@ function selftest() {
   b.my = b.my || {}; b.my.w = Object.assign({}, b.my.w, { 'uzz-1': { zh: '試', py: 'shì', en: 'try' } });
   const ab = mergeDecks(a, b).deck, ba = mergeDecks(b, a).deck;
   ok('two devices\' unsent days both survive, whichever merges', [ab, ba].every(d => d.cards[x].reps === 50 && d.cards[y].reps === 60 && dayTotal(d.log['2027-01-05']) === 32 && dayTotal(d.log['2027-01-06']) === 21 && d.my.w['uzz-1']));
-  /* v90: the sittings of one term day, one from each device and one both have (sent, then run on here): both
-     devices' survive once each, from either side, and merging again adds nothing */
+  /* the record of his study (v92). The sittings that v90 and v91 kept in a term day become sessions of it, whichever side
+     has them; a session, an answer or an entry on paper of two devices is there once, from either side; merging again adds
+     nothing; an answer taken back and an entry taken out stay so */
   const sit = (dv, s, e, w) => ({ s, e, w, n: 1, x: 0, tw: (e - s) - 1000, tn: 1000, dv }), SD = '2027-01-05';
   const sa = clone(live), sb = clone(live);
   for (const d of [sa, sb]) { d.term = d.term || { lessons: {} }; d.term.days = Object.assign({}, d.term.days); }
   sa.term.days[SD] = { due: 40, done: 12, new: 2, miss: 0, rolled: 0, fin: 0, sit: [sit('mac', 1000, 400000, 12), sit('ipad', 500, 90000, 3)] };
   sb.term.days[SD] = { due: 40, done: 20, new: 2, miss: 1, rolled: 0, fin: 0, sit: [sit('ipad', 500, 200000, 8), sit('iphone', 600000, 900000, 9)] };
-  const sab = mergeDecks(sa, sb).deck, sba = mergeDecks(sb, sa).deck, keys = d => d.term.days[SD].sit.map(x => x.dv + '@' + x.s + ':' + x.w).join(' ');
-  ok('two devices\' sittings of one day both survive, once each, the one that ran later kept', [sab, sba].every(d => keys(d) === 'ipad@500:8 mac@1000:12 iphone@600000:9' && d.term.days[SD].done === 20));
-  ok('merging the sittings in again changes nothing', JSON.stringify(mergeDecks(sab, sb).deck) === JSON.stringify(sab) && JSON.stringify(mergeDecks(sab, sa).deck) === JSON.stringify(sab));
-  const nosit = clone(sa); delete nosit.term.days[SD].sit; delete nosit.term.days[SD];
-  ok('a deck without sittings takes the other\'s, and gives none of its own', keys(mergeDecks(nosit, sa).deck) === keys(sa) && JSON.stringify(mergeDecks(sa, nosit).deck.term.days[SD]) === JSON.stringify(sa.term.days[SD]));
+  sb.study = { v: 1, days: { [SD]: { a: { iphone: '0001w3aa.5,0009w3ab.7' }, p: [{ at: 5, dv: 'iphone', m: 30, l: 35, n: '' }] } } };
+  sa.study = { v: 1, days: { [SD]: { a: { mac: '0003n2ac.9', iphone: '0001w3aa.5' }, p: [{ at: 9, dv: 'mac', m: 15, l: 35, n: '' }] } } };
+  const sab = mergeDecks(sa, sb).deck, sba = mergeDecks(sb, sa).deck, day1 = d => d.study.days[SD], keys = d => day1(d).s.map(x => x.dv + '@' + x.s + ':' + x.w).join(' ');
+  ok('two devices\' sessions of one day both survive, once each, the one that ran later kept, and leave the term\'s day', [sab, sba].every(d => keys(d) === 'ipad@500:8 mac@1000:12 iphone@600000:9' && d.term.days[SD].done === 20 && d.term.days[SD].sit === undefined));
+  ok('two devices\' answers and time on paper both survive, once each', [sab, sba].every(d => day1(d).a.iphone === '0001w3aa.5,0009w3ab.7' && day1(d).a.mac === '0003n2ac.9' && day1(d).p.map(x => x.at).join() === '5,9'));
+  ok('merging the study in again changes nothing', JSON.stringify(mergeDecks(sab, sb).deck) === JSON.stringify(sab) && JSON.stringify(mergeDecks(sab, sa).deck) === JSON.stringify(sab) && !mergeDecks(sab, sb).report.study.length);
+  const back = clone(sab); day1(back).a.iphone = '0001wxaa.5,0009w3ab.7'; day1(back).p[0] = { at: 5, dv: 'iphone', x: 1 };
+  ok('an answer taken back and an entry taken out stay so', [mergeDecks(sab, back).deck, mergeDecks(back, sab).deck].every(d => day1(d).a.iphone === '0001wxaa.5,0009w3ab.7' && day1(d).p[0].x === 1));
+  ok('a record with nothing in it is not something to send', app.mgStudy(undefined, { v: 1, days: {} }) === undefined);
+  const none = clone(sa); delete none.term.days[SD]; delete none.study;
+  ok('a deck without a record takes the other\'s', keys(mergeDecks(none, sa).deck) === 'ipad@500:3 mac@1000:12' && day1(mergeDecks(none, sa).deck).a.mac === '0003n2ac.9');
+  const own = app.mgSince(clone(sab), t => t > app.tmMs(SD) + 2000, SD, 'iphone').study.days[SD];
+  ok('of a device\'s own study, only what came after a deck was put back is kept', own && own.a.iphone === '0009w3ab.7' && !own.a.mac && !own.s && !own.p);
   ok('a copy that is behind is a roll-back; one that is ahead is not', app.mgRolledBack(a, live) && !app.mgRolledBack(live, a) && app.mgRolledBack(a, b) && app.mgRolledBack(b, a));
   /* one day on two devices apart (v87): the shares are added, what no share explains is kept once */
   const D = '2027-01-07', day = (rev, nw, by) => ({ rev, new: nw, by }), p = clone(live), q = clone(live);

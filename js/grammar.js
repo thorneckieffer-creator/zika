@@ -99,7 +99,7 @@ function startGramQuiz(scope){ // scope: array of points
   gq={qs:shuf(qs),i:0,ok:0,state:'ask',chosen:null};
   renderGram();
 }
-function gramAnswer(ok){const q=gq.qs[gq.i];gMark(q.p.id,ok);if(ok)gq.ok++;gq.state='done';renderGram();}
+function gramAnswer(ok){const q=gq.qs[gq.i];sdAnswer('g','g:'+q.p.id,ok?3:1);gMark(q.p.id,ok);if(ok)gq.ok++;gq.state='done';renderGram();}
 function gramPick(idx){ // fib / mc click
   const q=gq.qs[gq.i];
   if(gq.state!=='ask')return;
@@ -224,7 +224,7 @@ function gramJump(ln,i){
   gramLesson=ln;gramOpen={[i]:true};gramMore=false;gramView='lesson';renderGram();
   const r=document.querySelector('#vGram .rw[data-k="p'+i+'"]'); if(r)try{r.scrollIntoView({block:'center'});r.focus({preventScroll:true});}catch(e){}
 }
-function gramUnpark(id){const c=S.cards[gramCid(id)];if(c)delete c.susp;save();badge();renderGram();}
+function gramUnpark(id){const c=S.cards[gramCid(id)];if(c)delete c.susp;save();renderGram();}
 
 function gramLessonView(el){
   const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]);
@@ -312,8 +312,8 @@ function gramLessonSheet(ask){
     <div data-peek>${pairs}</div>
     ${nl?`<div class="gr-nl">${nl}</div>`:''}`);
 }
-function gramTrack(){trackGram(gramLesson);badge();renderGram();gramLessonSheet();}
-function gramUntrack(){untrackGram(gramLesson);badge();renderGram();gramLessonSheet();}
+function gramTrack(){trackGram(gramLesson);renderGram();gramLessonSheet();}
+function gramUntrack(){untrackGram(gramLesson);renderGram();gramLessonSheet();}
 
 /* ---- grammar families, in the order the Grammar Index tells the story ---- */
 const GFAM=[
@@ -363,7 +363,6 @@ function gramBlank(p,s){const t=tgtIn(p,s.zh)||p.tgt[0];return {t,html:esc(s.zh)
 function renderGramCard(){
   const el=document.getElementById('vRev'), id=cur.slice(2), gp=GP[id]; if(!gp)return nextCard();
   const p=gp.p, c=S.cards[cur]||{}, isNew=c.st===undefined, s=gramSentence(p,c), b=gramBlank(p,s);
-  const remaining=rq.learn.length+rq.rev.length+rq.fresh.length, tot=SES.n+remaining, frac=tot?SES.n/tot:0;
   const shown=s.zh.split(b.t).map(dcZh).join('<b class="hit">'+dcZh(b.t)+'</b>');
   const front=`<div class="qtype" style="margin-bottom:4px">語法 · ${esc(lnLabel(gp.l))}</div>
     <div class="bigzh zh cloze">${b.html}</div>
@@ -375,10 +374,9 @@ function renderGramCard(){
     <div class="meaning">${esc(s.en)}</div>
     <div class="gcard-pt"><b>${esc(p.t)}</b>${p.pat?`<div class="patline" style="margin:4px auto 0">${esc(p.pat)}</div>`:''}
       <div class="row" style="justify-content:center;gap:8px;margin-top:8px">${spkBtnText(s.zh)}${notionA(notionGram(gp.id,gp.l))}</div></div>`;
-  el.innerHTML=`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
-    <div class="srow"><span class="small muted">${SES.n} done · ${remaining} left</span>${SES.run>=3?`<span class="runchip">${SES.run} in a row</span>`:''}</div>
+  el.innerHTML=`<div class="srow"><span class="small muted">${SES.n} done</span>${SES.run>=3?`<span class="runchip">${SES.run} in a row</span>`:''}</div>
     <div class="rev-top"><span class="mtag gram">Grammar · 造句</span>
-      <span>${undoStack.length?`<span class="link" onclick="doUndo()">← back</span> · `:''}${isNew?'<b style="color:var(--acc)">new</b> · ':''}${remaining} left · <span class="link" onclick="gramSuspend()" title="take this pattern out of the queue">skip pattern</span></span></div>
+      <span>${undoStack.length?`<span class="link" onclick="doUndo()">← back</span> · `:''}${isNew?'<b style="color:var(--acc)">new</b> · ':''}<span class="link" onclick="gramSuspend()" title="take this pattern out of the queue">skip pattern</span></span></div>
     <div class="stage gstage">${revealed?back:front}</div>
     ${revealed?`<div class="grades">
       <button data-sw="l" onclick="grade(1)"><span class="g1">Again</span><span class="iv">${previewIv(isNew?null:c,cur,1)}</span></button>
@@ -395,7 +393,7 @@ function gramSuspend(){if(!cur||!isGram(cur))return;const c=S.cards[cur];if(c)c.
 function gramSetPanel(){const s=S.settings,n=Object.keys(S.cards).filter(isGram).length;
   return `<div class="card" id="gramSetCard"><div class="lab">Grammar in the queue</div>
     <div class="set-row"><div><b>Cloze cards</b><div class="d">a tracked grammar point is a fill-the-blank card on the older books’ timing · ${n} in the deck</div></div>
-      <button class="tgl ${s.gramCards!==false?'on':''}" aria-label="Cloze cards" aria-pressed="${s.gramCards!==false?'true':'false'}" onclick="S.settings.gramCards=S.settings.gramCards===false?true:false;save();renderSet();badge()"><i></i></button></div></div>`;}
+      <button class="tgl ${s.gramCards!==false?'on':''}" aria-label="Cloze cards" aria-pressed="${s.gramCards!==false?'true':'false'}" onclick="S.settings.gramCards=S.settings.gramCards===false?true:false;save();renderSet();"><i></i></button></div></div>`;}
 
 /* ---- 3. Grasp by family (Grammar tab → Families) ---- */
 /* every pattern up to the learner's lesson, family by family: {f, pts:[{p, l, i: its place in its lesson}]} */
@@ -422,7 +420,7 @@ function gramFamView(el){
       </div>`:'');}).join('')}</div>`;
 }
 function famPoints(k){const cl=S.settings.curLesson||22,out=[];for(let l=1;l<=cl;l++)(GRAMMAR[l]||[]).forEach(p=>{if(famOf(p)===k)out.push(p);});return out;}
-function trackGramIds(ids){let n=0;ids.forEach(id=>{const gp=GP[id];if(gp&&gramClozable(gp.p)&&!S.cards[gramCid(id)]){S.cards[gramCid(id)]={};n++;}});save();badge();toast(n?n+' cloze card'+(n>1?'s':'')+' added':'already in the deck');renderGram();}
+function trackGramIds(ids){let n=0;ids.forEach(id=>{const gp=GP[id];if(gp&&gramClozable(gp.p)&&!S.cards[gramCid(id)]){S.cards[gramCid(id)]={};n++;}});save();toast(n?n+' cloze card'+(n>1?'s':'')+' added':'already in the deck');renderGram();}
 
 /* ---- 句型 "which pattern?": pairs of patterns that both look as if they fit (data/pairs.js, installed by
    tools/check_pairs.py from tools/content/pairs.txt). A sentence with a blank and the pair as the choices; the answer
@@ -483,7 +481,7 @@ function wpPick(i){
   /* a miss comes back once at the end of the round */
   if(!ok&&!it.again)WP.qs.push({p:it.p,q:it.q,opts:it.q.pick?shuf(it.q.opts):it.opts,again:true});
   WP.chosen=i;WP.state='done';if(ok)WP.ok++;
-  wpMark(it.p,it.q,ok);haptic(ok?'good':'again');wpRender();
+  sdAnswer('g','g:'+((it.p.pts||{})[it.q.a]||it.p.k),ok?3:1); wpMark(it.p,it.q,ok);haptic(ok?'good':'again');wpRender();
 }
 function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();window.scrollTo(0,0);}
 function wpHome(){WP.qs=null;wpRender();window.scrollTo(0,0);}

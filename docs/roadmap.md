@@ -21,7 +21,6 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - **The final exam** has no date on the 進度表. The field is in Settings → Term schedule, empty.
 - **The review sweep** (v76): 3 to 14 February over Lessons 1–10, and the 14 days before the final once it has a date ([term-system.md](term-system.md#the-review-sweep-v76)). To look at after 14 February: how many extra writes it added on his real deck, and whether hard words first was the right order.
 - **What a drill counts for.** In v69 a word written right in the 聽寫 drill counts as its write for the day when it was due, and a miss drops it on the ladder. The other drills (recognition, tones) still only add a miss to the hard list. To look at after a week of use: whether a correct write in the drill of a word that was not due should count for anything.
-- **The term's time estimate** ("about 20 minutes") is fifteen seconds a write and forty a new word, by guess. Measure it from his own sittings once there are some.
 - **The no-class days** are shown under the schedule and cannot be edited there yet; nothing depends on them, since the ladder runs through holidays.
 - **A learner who is not Thorne** gets a term for their own book with no dates, and opens each set by hand. That is all the thought other learners have had in this release ([decisions.md](decisions.md)).
 

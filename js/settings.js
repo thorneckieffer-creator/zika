@@ -91,8 +91,8 @@ function setYouCard(){
 function setTypesCard(){
   const s=S.settings;
   return `<div class="card" id="typesCard"><div class="lab">Card types</div>
-    ${MODES.map(m=>setRow(MODE_LABEL[m],m==='rec'?'see the 字 → recall meaning, pinyin and tones':'see the English → recall the 字, its pinyin and tones',setTgl(s.modes[m],`S.settings.modes.${m}=!S.settings.modes.${m};save();renderSet();badge()`,MODE_LABEL[m]))).join('')}
-    ${setRow('Include names','people like 陳月美; off by default',setTgl(s.includeNames,'S.settings.includeNames=!S.settings.includeNames;save();renderSet();badge()','Include names'))}
+    ${MODES.map(m=>setRow(MODE_LABEL[m],m==='rec'?'see the 字 → recall meaning, pinyin and tones':'see the English → recall the 字, its pinyin and tones',setTgl(s.modes[m],`S.settings.modes.${m}=!S.settings.modes.${m};save();renderSet();`,MODE_LABEL[m]))).join('')}
+    ${setRow('Include names','people like 陳月美; off by default',setTgl(s.includeNames,'S.settings.includeNames=!S.settings.includeNames;save();renderSet();','Include names'))}
   </div>`;
 }
 function setPaperCard(){
@@ -163,8 +163,8 @@ function importData(inp){
     if(!spread)delete p.settings._oldSpread;                         /* but not the older books' spread: it belongs to the cards, and a file without it gets it here */
     delete p._app; delete p._savedAt; p.devs=mgDevs(p.devs,S.devs);   /* the devices either copy knows (js/devices.js) */
     S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
-    DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; fbReplaced();
-    save(); alert('Imported ✓'); renderSet(); badge();
+    DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; sdDrop(); fbReplaced();
+    save(); alert('Imported ✓'); renderSet(); 
   };
   r.readAsText(f);
 }
@@ -182,24 +182,24 @@ function polishPanel(){
     ${setRow('Parts of speech','how a word’s label reads: “Adjective · Vs”, “Adjective” or “Vs”',`<div class="seg" role="group" aria-label="Parts of speech">${[['both','Both'],['en','English'],['code','The book’s code']].map(([k,t])=>`<button class="${lvPosMode()===k?'on':''}" aria-pressed="${lvPosMode()===k}" onclick="S.settings.posShow='${k}';save();renderSet()">${t}</button>`).join('')}</div>`,'posShowRow')}
   </div>`;
 }
-/* Card strategy: how the ladder works, in three lines, and the numbers that steer it: the day's ceiling, the older
-   books' daily cap and the crash course's intake onto the ladder; then the grammar cards' allowance and FSRS's
+/* Card strategy: how the ladder works, in three lines, and the numbers that steer it: his last amount (js/study.js), the
+   older books' daily cap, and how many new words from outside the lessons come in at a time; then the grammar cards' allowance and FSRS's
    retention, which only the older books and the grammar cards use. */
 function cardStratPanel(){
-  const s=S.settings, T=tmGet(), L=leechList();
-  const num=(k,min,max,def,label,blur='')=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();badge()"${blur?` onblur="${blur}"`:''}>`;
+  const s=S.settings, L=leechList();
+  const num=(k,min,max,def,label,blur='')=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();"${blur?` onblur="${blur}"`:''}>`;
   const a=shAbout('setStrat','Card strategy',`<p><b>The ladder.</b> Every word of the term is written from its pinyin: ✓ moves it up a rung (1, 1, 1, 3, 7, 14, 28 days), ~ brings it back tomorrow, ✗ starts it again. A write anywhere in the app counts, once a day.</p>
-      <p><b>The ceiling.</b> A day holds at most ${T.cap||TM_CAP} writes; the rest moves to tomorrow, a 聽寫 or a test next always first.</p>
-      <p><b>The older books.</b> ${esc(tmOlderName())} stay on FSRS, ${oldCap()} a day in Catch-up, the most-forgotten first; the crash-course words you could not write join the ladder there, ${s.crashIntake??5} a day.</p>
-      <p><b>Class words and the Core 1000</b> come into My words only once today’s set is done: read and listen, never in Today’s numbers.</p>
+      <p><b>Your amount.</b> You choose how long to study, or how many new characters. The words of the nearest 聽寫 or test always come first, and a word you do not reach is never lost.</p>
+      <p><b>The older books.</b> ${esc(tmOlderName())} stay on FSRS, ${oldCap()} a day in Catch-up, the most-forgotten first; the crash-course words you could not write join the ladder there, at most ${s.crashIntake??5} a day.</p>
+      <p><b>Class words and the Core 1000</b> come into My words when you ask for them, at the end of a session or in their lists: read and listen, no writing.</p>
       <p><b>Desired retention</b> steers the older books and the grammar cards only: 85–90% is the sweet spot, 95% roughly doubles their load.</p>
       <p><b>Leeches.</b> A word missed 4 times goes to the hard list and tonight’s paper; missed 7 times it is parked until you un-park it.</p>`);
   return `<div class="card" id="stratCard"><div class="lab">Card strategy${a.q}</div>${a.note}
-    ${setRow('Most writes in a day','the ceiling of the day’s set',`<input type="number" aria-label="Daily ceiling" min="20" max="400" value="${T.cap||TM_CAP}" onchange="tmSetNum('cap',this.value,20,400,${TM_CAP});renderSet()">`)}
+    ${setRow('Your amount','what Start is set to; “change” beside it asks the same',`<button class="btn ghost sm" onclick="sdChange()">${sdChoiceName(sdChoice())}</button>`)}
     ${setRow('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first',num('oldCap',0,200,15,'Older books a day','if(tmWallDue())save()')   /* on leaving the box: its arrows pass through 1, 2, 3 on the way to the number he means */)}
-    ${setRow('Crash-course words onto the ladder','a day, in Catch-up, once today’s set is done; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
-    ${setRow('Class words a day','into My words once today’s set is done, newest class first; 0 stops them',num('classIntake',0,50,5,'Class words a day'))}
-    ${setRow('Core 1000 words a day','TOCFL levels 1–3 the course does not teach, most frequent first; 0 stops them',num('coreIntake',0,50,5,'Core 1000 words a day'))}
+    ${setRow('Crash-course words onto the ladder','at most this many a day, when you write in Catch-up; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
+    ${setRow('Class words at a time','what one tap brings into My words, newest class first; 0 takes the button away',num('classIntake',0,50,5,'Class words at a time'))}
+    ${setRow('Core 1000 words at a time','what one tap brings in: TOCFL levels 1–3 the course does not teach, most frequent first; 0 takes the button away',num('coreIntake',0,50,5,'Core 1000 words at a time'))}
     ${setRow('New grammar cards a day','cloze cards; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4,'New grammar cards a day'))}
     ${setRow('Desired retention','the older books and the grammar cards only',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" aria-label="Desired retention" onchange="S.settings.retention=this.value/100;save()" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
     ${setRow('Leeches',L.length?'parked after 7 misses; tap one to un-park it':'none parked',`<div class="row setbtns">${L.map(c=>`<button class="btn ghost sm zh" onclick="leechUnpark('${c}')" title="un-park">${esc(byId[c.split(':')[0]].t)} ↩</button>`).join('')}</div>`)}
@@ -268,7 +268,7 @@ function termPanel(){
     <p>A set opens by itself so many days before its 聽寫; the day before a 聽寫 or a test its words are written once more.</p>
     <p>Every date can be changed or left empty; a set with no date opens when you open it on Today.</p>
     <p><b>Final exam.</b> With a date, the 14 days that end two days before it are a review sweep of every lesson, and nothing is scheduled after it.</p>
-    <p><b>Review sweep.</b> A window of days in which every word met so far is written once more (twice, five days apart, if it has been missed three times); the day’s ceiling rises for it if it has to.</p>`);
+    <p><b>Review sweep.</b> A window of days in which every word met so far is written once more (twice, five days apart, if it has been missed three times).</p>`);
   const rows=M.lessons.map(Lm=>{
     const L=T.lessons[Lm.l]||{}, n1=Lm.sets[0].ids.length, n2=Lm.sets[1].ids.length;
     return shRow({on:`tmLessonSheet(${Lm.l})`,cls:Lm.test&&Lm.test<today?'past':'',t:esc(lnLabel(Lm.l))+' · '+esc(tmLessonLine(L)),
@@ -310,7 +310,7 @@ function tmLessonSheet(l){
    the field away from under the click. */
 let TM_SET_DIRTY=false, TM_SET_T=0;
 function tmEdited(l){
-  try{tmFollow();}catch(e){} save(); tmDayRefresh(); badge(); TM_SET_DIRTY=true;
+  try{tmFollow();}catch(e){} save(); tmDayRefresh(); TM_SET_DIRTY=true;
   if(l&&document.getElementById('tmLsCard'))tmLessonSheet(l);     /* the split moved: its sheet shows the new counts */
   tmSetLeave();
 }

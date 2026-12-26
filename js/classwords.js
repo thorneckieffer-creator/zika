@@ -6,10 +6,10 @@
    One word, one record. A class word the course teaches is never copied: the course word shows a quiet "said in class"
    mark, with her meaning where it differs. The others are seen in the list "From class" (My words) from the first
    day, and become cards only when learned: a tap on Learn (one word, or a whole group of hers), or `classIntake` a
-   day (default 5, 0 stops them), newest class day first, once the day's set is done. Learned, a word goes into My
+   tap (`classIntake`, default 5), newest class day first, when he asks for them. Learned, a word goes into My
    words under the topic "From class" with the id the data gives it (uc<lesson>-<its characters hashed>, starting with u as every My words id does: the same on
    every device, never from a counter), as a reading card that day and a listening card from the next: the Core 1000's
-   way, shared (js/levels.js, lvIntake). It is never in Today's numbers. "Write it too" puts it on the writing ladder.
+   way, shared (js/levels.js, lvTake). "Write it too" puts it on the writing ladder.
    A word he put in My words himself stays his: it shows the class mark and is never taken in a second time. */
 
 const CW_TOPIC='tclass';
@@ -57,11 +57,11 @@ function cwMeter(rows){
   return o;
 }
 const CW_SEG=[['w','can write'],['r','can read'],['m','met'],['g','seen in class']];
-/* still to come in by the daily number: not a course word, not yet in My words by its id or its characters; newest
+/* still to come in: not a course word, not yet in My words by its id or its characters; newest
    class day first, then her order */
 function cwWaiting(){
   if(!cwReady()){
-    cwLoad().then(ok=>{if(ok&&lvIntake()){try{myBadge();}catch(e){} if(view==='my'&&MY.mode!=='study')renderMy();}});
+    cwLoad().then(ok=>{if(ok&&view==='rev'&&TS.on&&!TS.cur)tmSitRender();});   /* the offer at the end of a session, once the list is here */
     return [];
   }
   const mine=lvMine();
@@ -73,12 +73,11 @@ function cwTopic(){
   return t;
 }
 /* one class word into My words: answers whether it came in */
-function cwAdd(r,tap){
+function cwAdd(r){
   if(!r||r.cid)return false;
   cwTopic();
   const d=myDeck(), x=myAdd(r.t,r.p,r.m,[CW_TOPIC],r.id); if(!x||x.dup)return false;
   Object.assign(d.w[x.id],{cls:r.l,cd:tmToday(),cm:r.m});
-  if(tap)d.w[x.id].tap=1;   /* learned by a tap: it does not use up the day's number */
   return true;
 }
 function cwPaint(){myPaint();if(dcIsOpen())dcRender();}
@@ -89,21 +88,21 @@ function cwForget(ids){
 }
 /* Learn, on one word */
 function cwLearn(id){
-  const r=cwIdx().byId[id]; if(!cwAdd(r,true))return;
+  const r=cwIdx().byId[id]; if(!cwAdd(r))return;
   save(); cwPaint();
   toast('Learning '+esc(r.t)+' · in My words, read today and heard from tomorrow',{action:'Undo',ms:7000,onAction:()=>cwForget([id])});
 }
 /* Learn, on a whole group of hers: every word of it still to come that the list shows */
 function cwLearnGroup(l,day,g){
   const mine=lvMine(), rs=cwIdx().list.filter(r=>r.l===l&&r.day===day&&r.g===g&&!r.cid&&!cwMine(r,mine)&&cwHit(r,mine));
-  const ids=rs.filter(r=>cwAdd(r,true)).map(r=>r.id); if(!ids.length)return;
+  const ids=rs.filter(r=>cwAdd(r)).map(r=>r.id); if(!ids.length)return;
   save(); cwPaint();
   toast('Learning '+ids.length+' word'+(ids.length===1?'':'s')+' of “'+esc(g)+'”',{action:'Undo',ms:7000,onAction:()=>cwForget(ids)});
 }
 /* Write it too: onto the writing ladder, learned first if it was not */
 function cwWrite(id){
   const r=cwIdx().byId[id]; if(!r||r.cid)return;
-  let my=cwMine(r); if(!my){if(!cwAdd(r,true))return;save();my=r.id;}
+  let my=cwMine(r); if(!my){if(!cwAdd(r))return;save();my=r.id;}
   myLadder(my); cwPaint();
 }
 const cwOpen=id=>{const r=cwIdx().byId[id];if(r)dcOpen(r.t);};
@@ -134,18 +133,18 @@ function cwShow(){MY.mode='class';MY.tp=null;myFilterReset();CW.q='';renderMy();
 function cwRender(){
   const host=document.getElementById('vMy'); if(!host)return;
   const A=shAbout('myClass','From class',`<p>Every word your teacher used in class beyond the textbook, from your class notes: by lesson, then class day, then her groups.</p>
-    <p>A word becomes a card only when it is learned: tap it and <b>Learn</b>, open a group and <b>Learn all</b>, or let the daily number bring them in once the day’s set is done, newest class first. Learned, it is read that day and heard from the next, and is never in Today’s numbers. <b>Write it too</b> puts it on the writing ladder. The gear opens the daily number; 0 stops them.</p>
+    <p>A word becomes a card only when it is learned: tap it and <b>Learn</b>, open a group and <b>Learn all</b>, or bring in the next few, newest class first. Learned, it is read that day and heard from the next. <b>Write it too</b> puts it on the writing ladder. The gear sets how many come at a time.</p>
     <p>A word the course teaches is never copied: it stays in the course, marked “said in class”.</p>
     <p>The bar, left to right: can write · can read · met · seen in class only. Tap a part of it, or a count, for those words.</p>`);
-  const head=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>From class${A.q}${shGear('stratCard','class words a day')}</h1></div></div>${A.note}`;
+  const head=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>From class${A.q}${shGear('stratCard','class words at a time')}</h1></div></div>${A.note}`;
   if(!cwReady()){
     host.innerHTML=head+'<div class="card"><div class="small muted">Loading the list…</div></div>';
     cwLoad().then(ok=>{if(view==='my'&&MY.mode==='class')ok?renderMy():host.innerHTML=head+'<div class="card"><div class="small muted">The list needs a connection the first time it is opened.</div></div>';});
     return;
   }
-  const rows=cwIdx().list, o=cwMeter(rows), per=S.settings.classIntake??5;
+  const rows=cwIdx().list, o=cwMeter(rows);
   host.innerHTML=head+`<div class="card my-meter">${myBar(o,CW_SEG)}${myCounts(o,[[o.w,'can write',3],[o.r,'can read',2],[o.m,'met',1]])}
-      <div class="small muted">${per?per+' a day come in, newest class first':'None come in by themselves: learn them here'}</div></div>
+      ${lvTakeBtn('classIntake',cwWaiting().length)}</div>
     <div class="my-tools"><input class="search" id="cwQ" placeholder="Search characters, pinyin, meaning or her group" value="${esc(CW.q).replace(/"/g,'&quot;')}" oninput="CW.q=this.value;cwListOnly()">
       <button class="btn sm ghost" onclick="myFilterSheet()">Filter</button></div>
     ${myFilterChips()}
@@ -168,7 +167,7 @@ const CW_LIM=150;
 function cwFlat(mine){return cwIdx().list.filter(r=>cwHit(r,mine)).sort((a,b)=>b.l-a.l||(b.day||'').localeCompare(a.day||'')||a.i-b.i);}
 /* Learn every word the search or the filter shows that is not learned yet: what "Learn all" under a search was */
 function cwLearnShown(){
-  const mine=lvMine(), ids=cwFlat(mine).slice(0,CW_LIM).filter(r=>!r.cid&&!cwMine(r,mine)).filter(r=>cwAdd(r,true)).map(r=>r.id); if(!ids.length)return;
+  const mine=lvMine(), ids=cwFlat(mine).slice(0,CW_LIM).filter(r=>!r.cid&&!cwMine(r,mine)).filter(r=>cwAdd(r)).map(r=>r.id); if(!ids.length)return;
   save(); cwPaint();
   toast('Learning '+ids.length+' word'+(ids.length===1?'':'s'),{action:'Undo',ms:7000,onAction:()=>cwForget(ids)});
 }

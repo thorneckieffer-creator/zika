@@ -48,7 +48,7 @@ export default {
     { name: 'review-says-so', js: `go('rev'); await new Promise(r => __realSetTimeout(r, 30)); tmSitDone(document.getElementById('vRev'), tmNow());
       const row = [...document.querySelectorAll('#vRev .orow')].find(r => /Older books/.test(r.textContent)), t = row ? row.textContent.replace(/\\s+/g, ' ').trim() : '';
       /* two of today's fifteen keep their own time later this morning: the line counts what Review serves now */
-      WLT.ok(t.includes(dueCount() + ' waiting today') && dueCount() <= 15 && /the rest are spread over the days ahead, at most 15 a day/.test(t) && !/held over/.test(t), 'Review\\'s older-books line: ' + t);
+      WLT.ok(t.includes(dueCount() + ' flashcard') && dueCount() <= 15 && !/held over|waiting|spread/.test(t), 'Review\\'s older-books line: ' + t);
       row.scrollIntoView(); return t` },
     { name: 'run-twice', noShot: true, js: `const keep = localStorage.getItem('zika_pre_spread');
       delete S.settings._oldSpread; const ran = tmWallDue(); const n = tmWallRun();

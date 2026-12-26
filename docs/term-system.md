@@ -56,7 +56,7 @@ A term word has one job: **write it from what is heard.** Only its write card (`
 
 - **Three grades**, keys 1 to 3, with no intervals shown: **✗ Missed**, **~ Shaky**, **✓ Wrote it**.
 - **The rungs** are waits of 1, 1, 1, 3, 7, 14 and 28 days, then 28 again until the term ends. Calendar days, no fuzz. The day turns at 04:00.
-- **✓** moves the word up a rung. **~** leaves it on its rung and brings it back tomorrow. **✗** sends it to the first rung, due tomorrow, and it is asked again at the end of the same sitting until it has been written right once; that repeat does not move the rung.
+- **✓** moves the word up a rung. **~** leaves it on its rung and brings it back tomorrow. **✗** sends it to the first rung, due tomorrow, and it is asked again in the same sitting, after eight other words (v92; it used to wait for the end of the day's set, which a session of thirty minutes does not reach) or at the end, until it has been written right once; that repeat does not move the rung.
 - **A new word** is shown to copy (the learn step), then asked from memory once five have been shown, and lands on the first rung. One written right before it was shown ("I can already write this", key 3) goes straight to the fourth rung and comes back in three days.
 - **The fourth miss** on a word puts it on the hard list, which also puts it on the paper list.
 - **Skipped days do not stack.** A word due on Monday and not written until Friday is due once on Friday.
@@ -72,14 +72,16 @@ A term word has one job: **write it from what is heard.** Only its write card (`
 
 ### The day never piles up
 
-- **A ceiling of 100 writes a day** (a setting). Past it, words are chosen in this order (v91, `rank` in `tmPlan`): a word shown today and not written yet, which is always asked, even on a day already at its ceiling; one of the nearest date's shown on a day before; a 聽寫 or a test tomorrow, the words never written first; the words of the nearest 聽寫 or test on the first three rungs, and its new ones; the same of the other dates; the nearest date's words on the longer rungs; then the rest. Within each, the lesson whose test is nearest, then the longest overdue. A write on a rung of seven days or more that is less than two days late gives way first.
-- **What does not fit moves to tomorrow** with nothing lost, and Today says how many.
+- **A ceiling of 100 writes a day, inside the plan and out of sight** (v92: a constant, `TM_CAP`; whatever number a deck holds in `S.term.cap` is ignored, since his amount is now the time he chooses and a low ceiling would hide words from "Everything waiting"). It shapes the day and does not end it: when the hundred are written and more is due, another hundred open (`tmPlanOn`); past lessons' words he has not started stay at their few a day, since each one started comes back on the next three days. Past it, words are chosen in this order (v91, `rank` in `tmPlan`): a word shown today and not written yet, which is always asked, even on a day already at its ceiling; one of the nearest date's shown on a day before; a 聽寫 or a test tomorrow, the words never written first; the words of the nearest 聽寫 or test on the first three rungs, and its new ones; the same of the other dates; the nearest date's words on the longer rungs; then the rest. Within each, the lesson whose test is nearest, then the longest overdue. A write on a rung of seven days or more that is less than two days late gives way first.
+- **What does not fit moves to tomorrow** with nothing lost. Nothing on the screen says so (v92): a day has no total and owes nothing. "Everything waiting", behind the fold on Today, counts the plan with no ceiling, lesson by lesson.
 - **Flattening.** A write that lands on a rung of seven days or more is put on the rung's own day unless that day is already at the ceiling; then on the lightest day within two either side, never today and never on or past a 聽寫, a test or the final that it came before.
 - **Nothing from Books 1 and 2 is in the day's set.** Their cards stay on FSRS and are reached from Catch-up and from Review's third offer (below).
 
 ### One sitting
 
-Review is the day's set (since v70, always, once the term has a schedule). When the set is done, or there is none, it shows what is next, in this order and nothing else: the 聽寫 rehearsal for the next dated set; extra writes for the twenty weakest words of the term; the older books' cards due, at most the day's cap. **The order (v91, `tmPlan`'s `groups` and `tmNext`): the nearest 聽寫 or test first.** The day's words are put in groups by the next date they are for (their set's 聽寫 while it is ahead, then the lesson's test), the nearest date first, everything with no date ahead last, the misses again at the very end. Inside a group: its words due, those first written in the last three days first (yesterday's at the head), then its new words. On the eve of the group's date the new words come first, since a word never written is the one that cannot be missed. New words are shown and asked by turns: once five are waiting they are written from memory, all of them, before the next is shown (a last one left over joins them: alone it would be asked the moment after it was shown); a word shown on an earlier day and never written comes before either. Nothing is stored for it (`tmAsking`): of the words met today and not written cold, a first write later than the last word shown means the asking has begun, and it goes on until none waits, so a rehearsal or a drill in between cannot make it lose count. So a sitting stopped at any point leaves few words shown and not written, and never a new word of this week's 聽寫 behind an old one. The day's words, their number and their dates are what they were; only the order changed, and one thing at the ceiling (below).
+Review is the term's words (since v70, always, once the term has a schedule), for as long as he chose (below, "His amount"). Under the end screen is what else there is, each one tap and none by itself: ten sentences with the words written today; the 聽寫 rehearsal for the next dated set (the mock test from three days before a lesson test); extra writes for the twenty weakest words of the term; the older books' cards due, at most the day's cap; new words from outside the lessons (class words, the Core 1000, the crash course's). **The order (v91, `tmPlan`'s `groups` and `tmNext`): the nearest 聽寫 or test first.** The day's words are put in groups by the next date they are for (their set's 聽寫 while it is ahead, then the lesson's test), the nearest date first, everything with no date ahead last, the misses again at the very end. Inside a group: its words due, those first written in the last three days first (yesterday's at the head), then its new words. On the eve of the group's date the new words come first, since a word never written is the one that cannot be missed. New words are shown and asked by turns: once five are waiting they are written from memory, all of them, before the next is shown (a last one left over joins them: alone it would be asked the moment after it was shown); a word shown on an earlier day and never written comes before either. Nothing is stored for it (`tmAsking`): of the words met today and not written cold, a first write later than the last word shown means the asking has begun, and it goes on until none waits, so a rehearsal or a drill in between cannot make it lose count. So a sitting stopped at any point leaves few words shown and not written, and never a new word of this week's 聽寫 behind an old one. The day's words, their number and their dates are what they were; only the order changed, and one thing at the ceiling (below).
+
+**Hard words (v92, `sdHard`):** a word is hard when a character that is new in its lesson has fifteen strokes or more as Taiwan writes it, or a part no earlier lesson has used. They are spread evenly among the others over the whole set (`tmMix`: worked out on every word of the set, learned or not, so that the order holds from day to day), and three of them waiting are asked before the next is shown, not five. Before he writes one, its parts are on the card: those he knows plain, each with a character he knows it from, the new ones marked; the steps are said once (trace it, cover it, write it from memory), and no clock is in sight.
 
 Why: with the order before it (every due word, then the new ones), a learner 120 words behind who writes 24 to 40 words a day reached the eve of Lesson 5's first 聽寫 with none to 8 of its 33 words written. With this one all 33 are written by then at 24 a day, whether he starts three days before or two, at a ceiling of 40 or of 100 (the term self-test holds both; the same on a copy of his deck of 25 December).
 
@@ -87,24 +89,31 @@ Undo takes back the last answer exactly (the card, the day's count, the hard lis
 
 ### Today
 
-Five blocks and one filled button:
+**Rebuilt in v92. The app never sets an amount and never shows a debt.** Four blocks and one filled button:
 
-1. **What is coming**: the next three dated things, each with how many of its words are ready (last write right, written on at least two days). A workbook is a plain line.
-2. **Today's set**: a ring, the count, the time it should take, and one button (Start, or Keep going). When it is finished: "Done for today" and tomorrow's count.
-3. **Yesterday**, only when it was left unfinished.
-4. **The last fourteen days**: finished, part done, missed. The streak counts finished days.
-5. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).
+1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
+2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Time on paper** beside it.
+3. **Coming up**: the next three dated things after that, each a button that opens its rehearsal (v70). A workbook is a plain line.
+4. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).
 
-Each coming 聽寫 or test is a button that opens its rehearsal (v70). Then one fold at the bottom: the paper list, the older books (a line pointing to Catch-up), the crash course while it is unsorted, My words, the statistics and the heatmap.
+Then one fold at the bottom: **Everything waiting** (every word the plan would serve if there were no end to a day, lesson by lesson, the sweep when one is on, and the week ahead), the paper list, the older books (a line pointing to Catch-up), the crash course while it is unsorted, My words, the statistics and the heatmap.
 
-Removed in the same release: the three-lanes panel, the weekday plan, the Up-next queue editor (and the pick button for term words), the "live window" that held write cards to the current lesson, `capEarly` and its setting, the "New words per day" setting, the quick-20 button, and the crash course's line on Today once every word is sorted.
+Gone in v92, from Today, Review and the tabs (Catch-up's and My words' numbers too, and "N left" in the older books, Grammar and My words): the day's total and the ring that counted toward it, "N to write", "N moved to tomorrow", "Yesterday: …", part done, missed, the streak of finished days, and the line about a long day. Gone since v69: the three-lanes panel, the weekday plan, the Up-next queue editor, the "live window" that held write cards to the current lesson, `capEarly`, the "New words per day" setting, the quick-20 button, and the crash course's line once every word is sorted.
+
+### His amount (v92)
+
+- **What he chooses** (`S.settings.goal`, synced, thirty minutes until he has chosen once): 10, 20, 30, 45 or 60 minutes; 5, 10 or 15 new characters; or until he stops. It is remembered and never set for him.
+- **When it is reached** (`sdGoal`) the word he is on is finished first. Minutes: the session ends there. New characters: no more are shown, and the words shown are written from memory before the end.
+- **The end** (`tmSitDone`), the same however he stops: what he did ("32 minutes · 6 new characters · 14 words written · 生詞一 went from 9 to 15 ready"), **Keep going** (the same amount again) and **Done**. Nothing says what was left.
+- **What waited for a finished day** (class words, the Core 1000, the crash course's words: "once the day's set is done", which a day behind never is) no longer waits and never comes by itself: a button under the end screen and in the word's own list brings in as many as Settings says, each time it is tapped (`lvTake`, `tmCrashStart`).
+- **The clock, his pace and the record** are in [study-data.md](study-data.md).
 
 ### One word, one record (v70)
 
 Every graded write of a word is the same event, wherever it happens: the day's set, the 聽寫 drill (one word at a time), the 聽寫 rehearsal, 句子聽寫 where the word is the sentence's target, the crash-course test, the Library's "try it first". One function takes them all (`tmWrite` in `js/term.js`):
 
 - **The first graded write of a day moves the rung**, exactly as in the day's set, and takes the word out of the day's set. A word not started yet becomes a word written cold (✓, fourth rung) or a word met today (✗ or ~: it is then written from memory at the end of the day's set).
-- **A later write the same day changes nothing**, unless it is a miss: that drops the word to the first rung and it is asked again at the end of the day's set until written right, as a miss in the sitting is.
+- **A later write the same day changes nothing**, unless it is a miss: that drops the word to the first rung and it is asked again that day until written right, as a miss in the sitting is.
 - **認字 (recognition), 聲調 (the tone drills) and the tone coach never move the ladder.** They are not writes.
 - A word not on the ladder (the older books) keeps what it had: a miss in a 聽寫 drill puts it on the hard list.
 
@@ -112,14 +121,14 @@ The harness scenario `one-record` checks this end to end: a word of the day's se
 
 ### 聽寫 rehearsal (v70)
 
-The way his class does it: a set's words are heard one by one, in a random order, with nothing on the screen but a number. The pinyin is one tap (or `p`), then the meaning one more; he writes the whole run on paper. At the end every word is on one screen with ✗ ~ ✓ beside it, "the rest ✓" fills what is left, and Save turns each mark into that word's write for today (by the rule above; a word whose meaning he looked at cannot be marked ✓). It opens from the Drill tab (first tile, on the lesson with the nearest test), from each coming 聽寫 or test on Today, from a lesson's header in the Library, and from Review once the day's set is done. The code is `js/rehearse.js` (`rh*`).
+The way his class does it: a set's words are heard one by one, in a random order, with nothing on the screen but a number. The pinyin is one tap (or `p`), then the meaning one more; he writes the whole run on paper. At the end every word is on one screen with ✗ ~ ✓ beside it, "the rest ✓" fills what is left, and Save turns each mark into that word's write for today (by the rule above; a word whose meaning he looked at cannot be marked ✓). It opens from the Drill tab (first tile, on the lesson with the nearest test), from each coming 聽寫 or test on Today, from a lesson's header in the Library, and from the end of a session. The code is `js/rehearse.js` (`rh*`).
 
 ### Older books and grammar (v70)
 
 FSRS runs them as before, with three changes:
 
 - **A daily cap**, Settings → Card strategy → "Older books a day", 15 by default. Past it nothing more is served that day; the rest waits. The most-forgotten come first (lowest retrievability, then the longest overdue). A card begun today (a miss coming back) always finishes, and does not count twice. Grammar cards share the cap.
-- **Their write cards are not served.** Writing is the ladder's job. A crash-course word he could not write (any pile but ✓ mastered) joins the ladder only through Catch-up's "Onto the writing ladder", at most "Crash-course words onto the ladder" a day (5 by default, 0 allowed), and only once the day's set is done. These words are never in Today's numbers.
+- **Their write cards are not served.** Writing is the ladder's job. A crash-course word he could not write (any pile but ✓ mastered) joins the ladder only through Catch-up's "Onto the writing ladder", "Crash-course words onto the ladder" at a time (5 by default, 0 takes the button away), when he asks (v92; before, once the day's set was done). These words are never in Today's numbers.
 - **A crash-course word on the ladder carries `c:1` on its rung** (`tmCrashTag`), set only when Catch-up's intake starts it. A write card of the older books can hold a rung from an older release (the welcome sheet's "I know the earlier lessons" marked them while the term still covered that book); without the mark such a rung is ignored: the word is not on the ladder, is not in Catch-up's writes, and a drill does not write to it.
 - **The cap counts grades only.** `rate()` stamps the day on the card it grades (`rd`); the cap counts the cards stamped today. Marking a word known, sorting it in the crash course and "Know it all" do not use it up.
 - **The lanes are gone** (`laneOf`, `laneCounts`, `queueLanes`, `startLane`), with the backlog mode and the settings that only they used ("This week's new words", the write-card scope, the exam day, new and review limits per day). The `_v70` migration deletes those settings from the deck and sets the two new ones.
@@ -215,7 +224,7 @@ The daily number (v70) stopped the older books from arriving all at once, but th
 - **Again changes nothing.** A deck already spread has no day over the number, nothing in a sweep, nothing before the first day and every card at the start of its day, and a day in order keeps its cards: a second run changes no card.
 - **Kept before it runs.** The deck as it was goes to the browser's storage as `zika_pre_spread` (the first copy is kept, never overwritten), beside `zika_pre_v69`.
 - **Sync.** The spread is saved and sent like a change made on the device, so the room holds the spread deck. A copy taken whole that has not had the spread (from a device on an older release, or an imported file) gets it on arrival, from that day, and is sent back; `fbAdopt` never carries this mark over from the device, because it belongs to the cards that came. In a merge, the days of the spread that began earlier are taken for every read and grammar card whose last review is the same on both sides.
-- **Review's line** for the older books, once the set is done: "13 waiting today · the rest are spread over the days ahead, at most 15 a day" (and "· N more held over to the next days" if more are due than today's number serves). Before the spread it reads as in v70.
+- **The line** for the older books under the end of a session says how many cards there are and nothing about the rest (v92).
 
 What it does to his deck (the copy of the backup of 25 December, first run on the 26th, `node tools/term_sim.mjs spread --deck FILE --md 1`; from another day the table only shifts). "Before" is the deck as it is and what the daily number of 15 would serve from it (a served card taken as answered); "After" is what falls due each day once it is spread. A card overdue on 26 December is counted on that day. "(sweep)" marks the review sweep's days.
 
@@ -311,10 +320,10 @@ Days with nothing in any column are left out.
 
 ### The records
 
-- `S.log` keeps counting every graded card by calendar day, as the heatmap and his nightly Notion job read it. A word counts as new on the day it is learned and first written from memory (or written cold); a word he had marked ✓ or ★ by hand counts as a review when it is first written.
-- `S.term.days` holds one line per term day: due, done, new, missed, rolled, finished.
-- **The day's sittings** (prompt 9, part 4): `S.term.days[day].sit`, one entry per sitting of the day's set, written at each answer by `js/sitting.js` (`tp*`): `{s, e, w, n, x, tw, tn, dv}`, its start and last answer (ms), the writes and the new words met, the time away inside it, the time on the writes and on the new words (ms, `tw + tn = e − s − x`), and the device (`DEVICE.id`). Time away is the Review tab left, or the part of a pause without a touch or a key past what the card can take on paper: ten minutes on a new word being learned, three on any other (v91; two on every card before it, and a hidden page all of it). A page that was hidden is judged by the same pause, since a phone locks itself while he writes; a pause of thirty minutes or more, or the day turning, starts a new sitting. No timer runs: a pause is measured at the next touch. `tmRecord` keeps the list when it rewrites the day's line; the merge takes the union keyed by device and start ([architecture.md](architecture.md#sync)); an undo in the sitting takes the answer out of its count and keeps its time.
-- **His pace** (`tmPace`, `tmRate` in `js/term.js`): once five sittings of three answers or more exist, Today's time is his median seconds a write and median seconds more a new word over his last twenty sittings, and reads "about 34 minutes at your pace"; until then the guess (15 s a write, 25 s more a new word) and "about 20 minutes (an estimate)". When the day left runs past 60 minutes at his pace, Today says so under the count and names what could wait for tomorrow without touching a 聽寫 or a test (`homeLong` in `js/home.js`: writes on the fourth rung or above that are not the eve pass or a sweep's, and new words of sets with no date ahead); it moves nothing. Brain's pace line adds his seconds a write this week and last.
+- `S.log` keeps counting every graded card by calendar day, as his nightly Notion job reads it (the heatmap reads it for the days before the study record began). A word counts as new on the day it is learned and first written from memory (or written cold); a word he had marked ✓ or ★ by hand counts as a review when it is first written.
+- `S.term.days` holds one line per term day: due, done, new, missed, rolled, finished. Nothing on the screen reads it as a total any more; the nightly job and the report do.
+- **His study** (v92): every answer, every session, time by kind, time on paper: `S.study`, described with its clock and his pace in [study-data.md](study-data.md). The sittings v90 and v91 kept in a day's line (`days[day].sit`) are moved into it.
+- **The day a word was last right** is on its rung as `y` (v92), and on an FSRS card too, for "days since I last got it right".
 - The confidence snapshot (`S.conf`) keeps its 1 to 4 scale and its keys. For a term word: hard list → 1; rungs 1 to 3 → 2; rungs 4 and 5 → 3; rung 6 and up → 4.
 - The backup file keeps its name.
 - **For the nightly Notion job** (v76): `S.term.nj`, written with every day's record (`tmRecord` → `tmDigest`), so the backup file always carries it:
@@ -323,7 +332,8 @@ Days with nothing in any column are left out.
   nj = { v: 1, at: 'YYYY-MM-DD',                    the day it was written
          days: [ 14 entries, oldest first, the last one `at` itself:
                  { day, due, done, new, miss, rolled, fin }   that day's record (fin 1 = the set was finished)
-                 { day, none: 1 }                            no record that day ],
+                 { day, none: 1 }                            no record that day
+                 and since v92, on a day with study kept: min, paper (minutes), nc (new characters) ],
          next: [ up to 3, soonest first, from `at` on: 聽寫 1, 聽寫 2, lesson tests and the final (no workbooks)
                  { day, kind: 'd1'|'d2'|'test'|'final', what: '聽寫 1 · Book 3 Lesson 5', book: 3, lesson: 5,
                    words: N, ready: N } ] }               ready = last write right and written on two days or more
@@ -542,7 +552,7 @@ The brief's list for v69, and where each stands.
 | … the eve pass | Wednesday 2 December: all 32 words of 生詞一 once. |
 | … a miss drops to the first rung and returns in the sitting | 私立 missed: rung 1, asked twice more until written right, the repeat moving nothing. |
 | … ✓ on three days reaches the 3-day rung | 開學 written on 1, 2 and 3 December: rung 4, due 6 December. |
-| … skipped days come back as one day under the ceiling | Four days skipped: 9 December's set is 85, no word twice, and Today says "Nothing written since Fri 4 Dec". Ten more days, none over 100 (15 and 16 December at 100, with 12 and 16 moved on). |
+| … skipped days come back as one day under the ceiling | Four days skipped: 9 December's set is 85, no word twice, and Today says how long ago that was (until v92; since then it says nothing of days away). Ten more days, none over 100 (15 and 16 December at 100, with 12 and 16 moved on). |
 | … flattening | A write due 26 December, a day already full in the test, is put on the 27th. |
 | … Lesson 1 is still written when class is on Lesson 3 | By 19 December the live lesson is Lesson 4, and Lesson 1 words have been written 64 times since class reached Lesson 3. |
 | … the migration | `term-migrate`: only the Book 3 write cards change, 2295 other cards identical, the flag set once, the copy of the old deck not overwritten on a second start. `term-real` (a copy of his deck, run by hand with `ZIKA_DECK`): every other card untouched, 1844 cards. |
@@ -562,9 +572,10 @@ The brief's list for v69, and where each stands.
 
 ## What is approximate, and what nobody has tested
 
-- **The time on Today** is fifteen seconds a write and forty a new word, a guess, until five sittings are timed; then it is his own median (above, "The records"). It measures the time on the screen, not the time with the pen after the last answer of a sitting, and a sitting ended by a long pause loses the writing time of the card it ended on.
+- **What his time gets him** (the line under the next 聽寫) plays the days forward by the app's own rules with every word written right at his pace (`sdPlay`). It is a guess until ten new characters are timed, and says so; misses make it later than it says.
+- **The clock** measures touches, not the pen: ten minutes of silence on a new word and three on another card count as study unless he says otherwise.
 - **"Ready" for a test** means the last write was right and the word has been written on two different days. It is a count, not a prediction of his mark.
-- **A day shown as missed** in the fourteen-day strip is a day after the term began on this deck with nothing written. Days before v69 are shown as nothing, since the term's record starts with it.
+- **A day with a stub for a bar** was studied before the clock was kept (the day's tally knows it, not how long).
 - **The forecast** assumes every word is written right. It shows the shape of the load, not his real count.
 - **The split number** in Settings → Term schedule counts every word of the lesson in the book's order, names of people included, while the set sizes beside it ("32 + 21 words") leave the names out, as his settings do. Lesson 1 reads 35 and 32 for that reason.
 - **The lessons the app does not hold** (9 to 12 since v79) have dates and no words. Their rows say "not in the app yet"; the moment they are imported their sets fill, with nothing to change here.

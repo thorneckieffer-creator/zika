@@ -20,6 +20,7 @@ import tapsKnownBugs from './taps/knownbugs.mjs';
 import tapsSpread from './taps/spread.mjs';
 import tapsDevices from './taps/devices.mjs';
 import tapsPace from './taps/pace.mjs';
+import tapsClock from './taps/clock.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -493,13 +494,13 @@ export const scenarios = [
     { name: 'sunday-nothing-open', js: `
         window.TT = { ok(c, msg) { if (!c) throw new Error('term: ' + msg); return c; },
           plan() { const p = tmNow(); return { day: p.day, total: p.total, due: p.due.length, eve: p.due.filter(x => x.eve).length, fresh: p.fresh.length, done: p.done, rolled: p.rolled, l1: p.due.filter(x => x.l === 31).length }; },
-          /* the whole of today's set, through the sitting's own functions: a new word is learned, then written from memory */
-          sit(grade) { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind, id = TS.cur; tmSitReveal(); tmSitKey(grade ? grade(id, k) : k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          /* everything the day has, with no amount to stop at, through the sitting's own functions: a new word is learned, then written from memory */
+          sit(grade) { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind, id = TS.cur; tmSitReveal(); tmSitKey(grade ? grade(id, k) : k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
           next(days) { const d = new Date(__now() + (days || 1) * 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
           sets() { return tmM().lessons.map(L => L.sets.map(s => s.ids.length)); }, t(id) { return (S.cards[id + ':prod'] || {}).t; } };
         go('home'); const p = TT.plan(); TT.ok(p.total === 0, 'something is due before any set has opened');
         TT.ok(/Open the next set now/.test(document.getElementById('vHome').textContent), 'Today has no "Open the next set now"');
-        TT.ok(document.querySelectorAll('#vHome .btn.big').length === 0, 'a filled button with nothing to write');
+        TT.ok(document.querySelectorAll('#vHome .btn.big').length === 1 && !/Start/.test(document.querySelector('#vHome .btn.big').textContent), 'Today says Start with nothing to write');
         return [p, TT.sets().slice(0, 4), S.settings.curLesson, SYNC.code]` },
     { name: 'opened-by-hand', js: `const s = tmNextSet(tmGet(), tmM(), S.cards, tmToday()); tmOpenNext(); const p = TT.plan(), said = document.getElementById('toastHost').textContent;
         TT.ok(s.l === 31 && s.k === 1 && p.fresh > 0, 'opening the next set by hand gave nothing to learn');
@@ -536,25 +537,28 @@ export const scenarios = [
         TT.sit(); const t = TT.t(TT.w0); TT.ok(t.n === 4 && t.r === 4 && t.d === '2026-12-06', 'a word learned on Monday was not written Tuesday, Wednesday and Thursday and then sent three days out: ' + JSON.stringify(t));
         return [byId[TT.w0].t, t, TT.plan()]` },
     { name: 'friday', js: `TT.next(); return [TT.sit(), TT.plan()]`, noShot: true },
-    { name: 'four-days-away', js: `TT.next(5); const p = tmNow(), ids = p.due.concat(p.fresh, p.pend).map(x => x.id), y = document.querySelector('#vHome .yline');
+    { name: 'four-days-away', js: `TT.next(5); const p = tmNow(), ids = p.due.concat(p.fresh, p.pend).map(x => x.id), top = [...document.querySelectorAll('#vHome > *:not(details)')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.tlegend').forEach(x => x.remove()); return c.textContent; }).join(' ');
         TT.ok(p.day === '2026-12-09' && p.total <= 100, 'after four skipped days the set is ' + p.total + ', over the ceiling');
         TT.ok(new Set(ids).size === ids.length, 'a word is in the set twice'); TT.ok(p.due.length > 0, 'nothing came back');
-        TT.ok(y && /Nothing written since/.test(y.textContent), 'Today does not say how long it has been');
-        return [TT.plan(), y.textContent, tmStrip(tmGet(), p.day, 14).map(c => c.k[0]).join('')]` },
-    { name: 'back-at-it', js: `const n = TT.sit(); return [n, TT.plan(), tmTomorrow().total]` },
+        TT.ok(!/to write|tomorrow:|missed|part done|come back|streak|ceiling/i.test(top), 'after four days away Today shows a debt: ' + top); TT.ok(/studied \\d+ of the last 14 days/.test(top), 'Today does not say how often he studied');
+        return [TT.plan(), document.querySelector('#vHome .mline').textContent, [...document.querySelectorAll('#vHome .mbars button')].map(b => b.firstElementChild ? b.firstElementChild.className || 'min' : '-').join(' ')]` },
+    { name: 'everything-waiting', js: `homeWaitSheet(); const t = document.getElementById('homeSheet').textContent; TT.ok(/Everything waiting/.test(t) && /B3 L1/.test(t) && /to write/.test(t), 'the sheet does not list the lessons: ' + t); TT.ok(document.querySelectorAll('#homeSheet .fc .bar').length === 6, 'not six days ahead'); return t.replace(/\\s+/g, ' ').slice(0, 200)` },
+    { name: 'everything-waiting-closed', noShot: true, js: `shClose()` },
+    { name: 'back-at-it', js: `const n = TT.sit(); return [n, TT.plan()]` },
     { name: 'ten-more-days', js: `const out = []; let l1 = 0; for (let i = 0; i < 10; i++) { TT.next(); const p = TT.plan(); TT.ok(p.total <= 100, 'a day over the ceiling: ' + JSON.stringify(p)); if (tmLive(tmGet(), p.day) >= 33) l1 += p.l1; TT.sit(); out.push([p.day.slice(5), p.total, p.fresh, p.rolled, p.l1].join(' ')); }
         window.TT.l1 = l1; return out`, noShot: true },
     { name: 'class-two-lessons-on', js: `const live = tmLive(tmGet(), tmToday()); TT.ok(live === 34 && S.settings.curLesson === 34, 'the schedule is not on Book 3 Lesson 4 by 19 December: ' + live);
         TT.ok(TT.l1 > 0, 'Lesson 1 was not written once after class reached Lesson 3');
         const ahead = tmM().lessons[0].sets.flatMap(s => s.ids).filter(id => tmWordSt(id) && tmWordSt(id).d > tmToday()).length; TT.ok(ahead > 0, 'no word of Lesson 1 has a write ahead of it');
-        return [tmToday(), live, TT.l1, ahead, tmStreak(tmGet(), tmToday())]` },
+        return [tmToday(), live, TT.l1, ahead]` },
     { name: 'a-full-day-is-flattened', js: `const T = tmGet(), M = tmM(), today = tmToday(), nominal = tmAdd(today, 7), load = tmLoad(T, M, S.cards, today);
         const id = Object.keys(M.of).find(w => { const t = tmWordSt(w); return t && t.r === 4 && t.l !== today && M.of[w].l <= 33; }); TT.ok(id, 'no word on the three-day rung to try');
-        const full = Math.floor(load(nominal)); TT.ok(full >= 1, 'nothing is due a week from today');
-        T.cap = full; tmDoGrade(id, 3); const d = TT.t(id).d; T.cap = 100; save();
+        const full = Math.floor(load(nominal)), others = Object.keys(M.of).filter(w => w !== id && tmWordSt(w) && tmWordSt(w).l !== today).slice(0, 101 - full), was = others.map(w => tmWordSt(w).d); TT.ok(full >= 1, 'nothing is due a week from today');
+        others.forEach(w => { tmWordSt(w).d = nominal; }); QV++; TT.ok(load.length >= 0 && tmLoad(T, M, S.cards, today)(nominal) >= 100, 'the day was not filled');
+        tmDoGrade(id, 3); const d = TT.t(id).d; others.forEach((w, i) => { tmWordSt(w).d = was[i]; }); QV++; save();
         TT.ok(d !== nominal && Math.abs(tmNum(d) - tmNum(nominal)) <= 2 && d > today, 'a seven-day write due on a full day went to ' + d + ' (the full day is ' + nominal + ')');
         return [byId[id].t, nominal, full, d, [-2, -1, 0, 1, 2].map(k => Math.round(load(tmAdd(nominal, k))))]`, noShot: true },
-    { name: 'today', js: `go('home'); window.scrollTo(0, 0); return [...document.querySelectorAll('#vHome > .card, #vHome > .home-top > .card, #vHome > .yline, #vHome > details')].map(e => e.className)` },
+    { name: 'today', js: `go('home'); window.scrollTo(0, 0); return [...document.querySelectorAll('#vHome > .card, #vHome > .home-top > .card, #vHome > .home-top .home-side > .card, #vHome > .yline, #vHome > details')].map(e => e.className)` },
     { name: 'today-fold-open', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView(); return [...f.querySelectorAll('.card .lab')].map(e => e.textContent)` },
     { name: 'older-books', js: `revOld(); const old = [TS.on, cur && bookOf(wordOf(cur) ? wordOf(cur).l : 1)]; if (cur) { reveal(); grade(3); } TT.ok(!cur || !wordOf(cur) || !tmHas(wordOf(cur).id), 'a term word is in the older books\\' review'); return [old, dueCount()]`, noShot: true },
     { name: 'library-lesson', js: `shOpenLesson(31); return [...document.querySelectorAll('#shSheet .lib-wsl .rw')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
@@ -562,7 +566,7 @@ export const scenarios = [
     { name: 'a-date-moves', js: `tmSetDate(34, 'd1', '2026-12-23'); const a = tmGet().lessons[34].d1; tmSetSplit(34, 30); const cut = tmM().lessons[3].sets.map(s => s.ids.length); tmSetSplit(34, ''); tmSetDate(34, 'd1', '2026-12-21');
         return [a, cut, tmM().lessons[3].sets.map(s => s.ids.length), tmGet().lessons[34].d1]`, noShot: true },
     { name: 'open-again', reload: true },
-    { name: 'still-the-same-day', js: `go('home'); const p = tmNow(); return [tmToday(), p.total, p.done, p.left, tmStreak(tmGet(), tmToday())]`, noShot: true }] },
+    { name: 'still-the-same-day', js: `go('home'); const p = tmNow(); return [tmToday(), p.total, p.done, p.left]`, noShot: true }] },
 
   /* v79: Book 3 Lesson 5 on the real 進度表, with its real words, from the day its first set opens to its lesson test
      (26 December to 4 January). Every day before is done in full; then, with a throw where a rule does not hold: 生詞一
@@ -590,7 +594,7 @@ export const scenarios = [
     { name: 'saturday-the-set-opens', js: `const p = L5.next(), [s1] = L5.sets(L5.l), a = L5.of(p, L5.l, 1);
         L5.ok(p.day === '2026-12-26' && a.fresh === Math.ceil(s1.length / 2) && L5.of(p, L5.l, 2).fresh === 0, 'three days before 聽寫 1, half of Lesson 5\\'s 生詞一 is not what is new: ' + JSON.stringify(a));
         L5.ok(!p.fresh.concat(p.due).some(x => x.l > L5.l), 'a word of Lesson 6 or later is asked for');
-        const row = L5.row(/聽寫 1 · Book 3 Lesson 5/); L5.ok(row && row.textContent.includes(s1.length + ' words'), 'Today does not show Lesson 5\\'s 聽寫 1 with its ' + s1.length + ' words');
+        const row = document.querySelector('#vHome .hero'); L5.ok(/聽寫 1 · Lesson 5/.test(row.textContent) && row.textContent.includes(' of ' + s1.length + ' ready'), 'Today does not lead with Lesson 5\\'s 聽寫 1 and its ' + s1.length + ' words: ' + row.textContent);
         L5.ok(!/not in the app yet/.test(document.getElementById('vHome').textContent), 'Today still says a lesson is not in the app');
         return [p.day, p.total, a, row.textContent.replace(/\\s+/g, ' ').trim(), S.settings.curLesson === L5.l ? 'class is on Lesson 5' : 'class is on another lesson']` },
     { name: 'a-new-word-of-lesson-5', js: `go('rev'); let n = 0; while (TS.on && TS.cur && TS.kind !== 'new' && n < 200) { tmSitReveal(); tmSitKey(3); __tick(8000); n++; }
@@ -606,7 +610,7 @@ export const scenarios = [
         L5.ok(p.day === '2026-12-28' && a.eve === s1.length, 'the eve of 聽寫 1 does not hold every word of 生詞一 once: ' + JSON.stringify(a));
         L5.ok(b.fresh === s2.length - Math.ceil(s2.length / 2), 'the other half of 生詞二 is not new on its second day: ' + JSON.stringify(b));
         return [p.day, p.total, a, b]` },
-    { name: 'its-rehearsal', js: `L5.row(/聽寫 1 · Book 3 Lesson 5/).click(); const [s1] = L5.sets(L5.l);
+    { name: 'its-rehearsal', js: `document.querySelector('#vHome .next-h .link').click(); const [s1] = L5.sets(L5.l);
         L5.ok(view === 'drill' && !RH.mock && RH.ids.length === s1.length && RH.ids.every(id => s1.includes(id)), 'the 聽寫 line did not open the rehearsal of 生詞一: ' + RH.ids.length);
         L5.ok(!document.querySelector('#vDrill .stage, #vDrill').textContent.includes(byId[RH.ids[0]].t.split('（')[0]), 'the rehearsal shows the word before it is written');
         return [RH.title, RH.ids.length]` },
@@ -615,9 +619,9 @@ export const scenarios = [
         L5.ok(p.day === '2026-12-29' && b.eve === s2.length, 'the eve of 聽寫 2 does not hold every word of 生詞二 once: ' + JSON.stringify(b));
         L5.day(); return [p.day, p.total, b]`, noShot: true },
     { name: 'friday-the-mock-test-is-offered', js: `let p; while (tmToday() < '2027-01-01') { p = L5.next(); L5.ok(!p.fresh.concat(p.due).some(x => x.l > L5.l), 'a word of Lesson 6 is asked for on ' + p.day); if (tmToday() < '2027-01-01') L5.day(); }
-        const row = L5.row(/Lesson test · Book 3 Lesson 5/); L5.ok(row && /Mock test/.test(row.textContent), 'three days before Lesson 5\\'s test, Today does not offer the mock test');
+        const row = document.querySelector('#vHome .hero'); L5.ok(/Lesson test · Lesson 5/.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before Lesson 5\\'s test, Today does not offer the mock test');
         row.scrollIntoView(); return [p.day, p.total, row.textContent.replace(/\\s+/g, ' ').trim()]` },
-    { name: 'the-mock-test', js: `L5.row(/Lesson test · Book 3 Lesson 5/).click(); L5.ok(view === 'drill' && RH.mock && RH.mock.l === L5.l && RH.ids.length > 0 && RH.ids.length <= 25 && RH.ids.every(id => byId[id].l === L5.l), 'the mock test of Lesson 5 did not start: ' + RH.ids.length);
+    { name: 'the-mock-test', js: `document.querySelector('#vHome .next-h .link').click(); L5.ok(view === 'drill' && RH.mock && RH.mock.l === L5.l && RH.ids.length > 0 && RH.ids.length <= 25 && RH.ids.every(id => byId[id].l === L5.l), 'the mock test of Lesson 5 did not start: ' + RH.ids.length);
         const el = document.getElementById('vDrill'); L5.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
         return [RH.title, RH.ids.length]` },
     { name: 'saturday-lesson-6-opens', js: `rhExit(); L5.day(); const p = L5.next(), [t1] = L5.sets(L5.l + 1), a = L5.of(p, L5.l + 1, 1);
@@ -867,7 +871,7 @@ export const scenarios = [
           inSet(id) { const p = tmNow(); return p.due.concat(p.fresh, p.pend, p.again).some(x => x.id === id); },
           write(id, g) { drillDictRun([id], 'one word'); dq.state = 'reveal'; renderDrill(); drillGrade(g); },
           next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
-          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; } };
+          sit() { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; } };
         go('home'); const p = tmNow(); O.ok(p.fresh.length > 1, 'nothing new on the first day of the set'); window.O.w = p.fresh[0].id; window.O.n0 = p.left;
         return [p.day, p.total, p.fresh.length, byId[O.w].t, SYNC.code]`, noShot: true },
     { name: 'the-write-card-front', js: `go('rev'); const st = document.querySelector('#vRev .stage'), w = byId[TS.cur];
@@ -905,7 +909,7 @@ export const scenarios = [
     { name: 'rehearsal-from-today', js: `go('home'); const b = document.querySelector('#vHome .ev.go'); O.ok(b, 'Today has no coming 聽寫 to rehearse'); b.click(); O.ok(drillMode === 'reh' && RH.phase === 'play', 'the coming row did not open the rehearsal'); return [RH.title, RH.ids.length]` },
     { name: 'rehearsal-pinyin', js: `rhShow(); return document.querySelector('#vDrill .rh-stage').textContent.replace(/\s+/g, ' ').trim()` },
     { name: 'rehearsal-marks', js: `RH.phase = 'mark'; rhRender(); RH.ids.slice(0, 3).forEach((id, i) => rhMark(id, [3, 2, 1][i])); return [Object.keys(RH.marks).length, document.getElementById('rhSave').textContent]` },
-    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 2 && o.length <= 3, 'Review does not offer the next things: ' + o); return o` },
+    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 3 && o.length <= 5 && o.includes('聽寫 rehearsal'), 'the end of a session does not offer the rest: ' + o); O.ok([...document.querySelectorAll('#vRev .sd-two .btn')].map(b => b.textContent).join() === 'Done', 'with nothing left there is more than Done'); return o` },
     { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
     { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); gramLessonSheet(); const pairs = !!document.querySelector('#shSheet .wp-here'); shClose(); return [gramLesson, pairs]` },   /* v77: the lesson's pairs are in its "…" sheet */
     { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
@@ -930,7 +934,7 @@ export const scenarios = [
   ...(process.env.ZIKA_DECK ? [{ name: 'term-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
     local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
     { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69') || 'null') || { cards: {} }; let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
-        return { code: SYNC.code, untouched: bad === 0, moved: !!localStorage.getItem('zika_pre_v69'), oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount(), tomorrow: tmTomorrow().total }` },
+        return { code: SYNC.code, untouched: bad === 0, moved: !!localStorage.getItem('zika_pre_v69'), oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount() }` },
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
     { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `setOpen('termCard')` },
@@ -940,48 +944,47 @@ export const scenarios = [
         return { levels: [1, 2, 3, 4, 5].map(l => [l, L[l].n, L[l].w, L[l].r, L[l].m, L[l].a, L[l].g].join('/')), core: [c.n, c.w, c.r, c.m, c.g].join('/'), my: Object.keys(myDeck().w).length, code: SYNC.code }` },
     { name: 'tocfl-level-1', js: `lvLevelOpen(1)` }, { name: 'tocfl-lessons', js: `shClose(); [...document.querySelectorAll('#vBrain .card')].find(c => /NTNU/.test(c.textContent)).scrollIntoView()` },
     /* v74: his class words installed on that deck: the migration twice, the list loaded and opened, entries opened: My words, the cards and Today's numbers as they were */
-    { name: 'class-words', js: `const my = JSON.stringify(myDeck()), cards = JSON.stringify(S.cards), p0 = tmNow(), left = tmLeft();
+    { name: 'class-words', js: `const my = JSON.stringify(myDeck()), cards = JSON.stringify(S.cards), p0 = tmNow(), left = (tmNow().left + tmNow().again.length);
         delete S.settings._v74; bootMigrate(); bootMigrate(); await cwLoad(); go('my'); cwShow(); const r = cwIdx().list.find(x => x.cid), q = cwIdx().list.find(x => !x.cid); dcOpen(byId[r.cid].t); dcOpen(q.t); dcClose(); myBack(); go('home');
         const p = tmNow(), d = myDeck(), own = Object.keys(d.w).filter(id => !d.w[id].cls && cwOf(d.w[id].t) && !cwOf(d.w[id].t).cid).map(id => d.w[id].t);
-        return { setDone: !left, myUnchanged: JSON.stringify(myDeck()) === my, cardsUnchanged: JSON.stringify(S.cards) === cards, today: [p0.total, p.total, p0.left, p.left], classWords: cwIdx().list.length, hisOwnThatAreClassWords: own, classIntake: S.settings.classIntake }` },
+        return { nothingLeft: !left, myUnchanged: JSON.stringify(myDeck()) === my, cardsUnchanged: JSON.stringify(S.cards) === cards, today: [p0.total, p.total, p0.left, p.left], classWords: cwIdx().list.length, hisOwnThatAreClassWords: own, classIntake: S.settings.classIntake }` },
     { name: 'from-class', js: `go('my'); cwShow()` }] }] : []),
 
   /* the whole app under random use, with days passing */
-  /* v71: the Core 1000's gap words come into My words at the daily number, only once the day's set is done, and never
-     touch Today's set; the TOCFL map, a category, its drill, the chips, the dates */
+  /* v71: the Core 1000's gap words come into My words a few at a tap (v92: whenever he asks, never by themselves), and
+     never touch the day's plan; the TOCFL map, a category, its drill, the chips, the dates */
   { name: 'core-1000', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-01T09:30:00+08:00'), steps: [
     { name: 'before-the-set', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('core-1000: ' + msg); return c; },
           core() { const d = myDeck(); return Object.keys(d.w).filter(id => d.w[id].core !== undefined); },
           today() { const d = myDeck(), t = tmToday(); return Object.keys(d.w).filter(id => d.w[id].cd === t); },
-          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          sit() { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
           next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
           course: new Set(WORDS.flatMap(w => [w.t, w.t.split('（')[0]])) };
         S.settings.classIntake = 0;   /* the class words have their own scenario (class-words) */
-        go('home'); const p = tmNow(); C.ok(p.left > 0, 'the day set is empty: nothing to wait for');
-        C.ok(lvIntake() === 0, 'Core 1000 words came in before the day set was done'); go('my');
-        C.ok(C.core().length === 0, 'Core 1000 words are in My words before the day set was done');
+        go('home'); const p = tmNow(); C.ok(p.left > 0, 'nothing is waiting to be written'); go('my');
+        C.ok(C.core().length === 0, 'Core 1000 words are in My words before he asked');
         return [p.day, p.total, p.left, S.settings.coreIntake, tmGet().tocfl, tmGet().tocflReg]`, noShot: true },
-    { name: 'the-set-done', js: `const n = C.sit(), p = tmNow(); C.ok(tmLeft() === 0, 'the day set is not done'); window.C.total = p.total; window.C.done = p.done; return [n, p.total, p.done]`, noShot: true },
-    { name: 'my-words-takes-five', js: `go('my'); const ids = C.today(), d = myDeck();
+    { name: 'the-day-written', js: `const n = C.sit(), p = tmNow(); C.ok((tmNow().left + tmNow().again.length) === 0, 'something is left to write'); window.C.total = p.total; window.C.done = p.done; go('my'); C.ok(C.today().length === 0, 'words came in by themselves'); return [n, p.total, p.done]`, noShot: true },
+    { name: 'five-at-a-tap', js: `go('rev'); const b = [...document.querySelectorAll('#vRev .sd-new button')].find(x => /5 Core 1000 words/.test(x.textContent)); C.ok(b, 'the end of a session does not offer the Core 1000'); b.click(); go('my'); const ids = C.today(), d = myDeck();
         C.ok(ids.length === 5, 'took ' + ids.length + ' Core 1000 words, not 5');
         C.ok(ids.every(id => !C.course.has(d.w[id].t)), 'a course word was copied into My words');
         C.ok(ids.every(id => (d.w[id].g || []).includes('tcore')), 'a Core 1000 word is not in its topic');
         const p = tmNow(); C.ok(p.total === C.total && p.left === 0 && p.done === C.done, 'Today set changed: ' + [p.total, p.left, p.done]);
         return ids.map(id => d.w[id].t + ' ' + d.w[id].p + ' · ' + d.w[id].m)` },
-    { name: 'none-twice', js: `C.ok(lvIntake() === 0, 'more came in the same day'); renderMy(); C.ok(C.today().length === 5, 'more came in the same day'); return C.core().length`, noShot: true },
+    { name: 'no-more-by-themselves', js: `renderMy(); go('home'); go('my'); C.ok(C.today().length === 5, 'more came in without a tap'); return C.core().length`, noShot: true },
     { name: 'no-listen-card-today', js: `myStart('tcore'); let n = 0, lis = 0; while (MY.cur && n < 40) { if (MY.cur.endsWith(':lis')) lis++; myReveal(); myGrade(3); n++; }
         C.ok(lis === 0, 'a listening card came the day its word came in'); myStop(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return n`, noShot: true },
-    { name: 'next-day-none', js: `myStop(); S.settings.coreIntake = 0; save(); const day = C.next(); C.sit(); go('my'); C.ok(C.today().length === 0, 'words came in with the number at 0'); return [day, C.core().length]`, noShot: true },
-    { name: 'next-day-five', js: `S.settings.coreIntake = 5; save(); const day = C.next(); go('my'); const before = C.today().length; C.sit(); go('my'); const ids = C.today(), rows = lvIdx().rows, d = myDeck();
-        C.ok(before === 0 || tmLeft() === 0, 'words came in before the set was done'); C.ok(ids.length === 5, 'took ' + ids.length);
+    { name: 'next-day-none', js: `myStop(); S.settings.coreIntake = 0; save(); const day = C.next(); C.sit(); go('rev'); C.ok(!/Core 1000 words/.test(document.getElementById('vRev').textContent), 'a button for no words'); go('my'); C.ok(C.today().length === 0, 'words came in by themselves'); return [day, C.core().length]`, noShot: true },
+    { name: 'next-day-five', js: `S.settings.coreIntake = 5; save(); const day = C.next(); go('my'); C.ok(C.today().length === 0, 'words came in by themselves'); C.ok((tmNow().left + tmNow().again.length) > 0, 'nothing waits on this day'); lvCoreShow(); const b = document.querySelector('#vMy .lv-take'); C.ok(b, 'no button in the list'); b.click(); myBack(); const ids = C.today(), rows = lvIdx().rows, d = myDeck();
+        C.ok(ids.length === 5, 'took ' + ids.length);
         const ranks = C.core().map(id => rows[d.w[id].core].rk); C.ok(ranks.every((r, i) => !i || r >= ranks[i - 1]), 'not most frequent first');
         return [day, C.core().length, ranks.slice(0, 10)]`, noShot: true },
-    { name: 'a-listen-card', js: `C.total = tmNow().total; myStart('tcore'); let n = 0; while (MY.cur && !MY.cur.endsWith(':lis') && n < 40) { myReveal(); myGrade(3); n++; }
+    { name: 'a-listen-card', js: `C.total = tmNow().total; C.left = tmNow().left; myStart('tcore'); let n = 0; while (MY.cur && !MY.cur.endsWith(':lis') && n < 40) { myReveal(); myGrade(3); n++; }
         C.ok(MY.cur && MY.cur.endsWith(':lis'), 'no listening card'); const st = document.querySelector('#vMy .stage');
         C.ok(!st.textContent.includes(myWord(MY.cur).t), 'the listening card shows the word on its front');
         return [n, MY.cur.split(':')[1], st.querySelector('.mtag').textContent]` },
-    { name: 'a-listen-answer', js: `myReveal(); const p = tmNow(); C.ok(p.total === C.total && p.left === 0, 'Today set changed'); return document.querySelector('#vMy .stage .bigzh').textContent` },
+    { name: 'a-listen-answer', js: `myReveal(); const p = tmNow(); C.ok(p.total === C.total && p.left === C.left, 'the day plan changed'); return document.querySelector('#vMy .stage .bigzh').textContent` },
 
     { name: 'brain-tocfl', js: `brainView = 'tocfl'; go('brain'); const t = document.getElementById('vBrain').textContent;
         C.ok(/Core 1000/.test(t) && /TBCL levels 1–5/.test(t) && /TOCFL · listening and reading/.test(t), 'the TOCFL view is missing a part');
@@ -1014,7 +1017,7 @@ export const scenarios = [
     { name: 'not-at-start-up', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('sentences: ' + msg); return c; },
           wait: () => new Promise(r => __realSetTimeout(r, 60)),
-          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          sit() { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
           next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); go('home'); return tmToday(); },
           answer() { const q = snCur(); if (!q) return; if (q.mode === 'build') { q.words.forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck(); }
             else if (q.mode === 'fill') snPick(q.t); else { if (q.state === 'ask') snShow(); snMark(true); } },
@@ -1057,9 +1060,8 @@ export const scenarios = [
     { name: 'translate', js: `snExit(); startDrill('sn'); C.round('tran'); await C.wait(); const q = snCur(); C.ok(!document.querySelector('#vDrill .sn-model'), 'the Chinese shows before it is asked for'); C.ok(q.s.alt, 'the first 翻一翻 sentence has no other way'); return q.s.en` },
     { name: 'translate-shown', js: `snShow(); C.ok(document.querySelectorAll('#vDrill .sn-model').length === 2, 'not two ways to say it'); return [...document.querySelectorAll('#vDrill .sn-model .zh')].map(e => e.textContent)` },
     { name: 'the-log', js: `snMark(true); const L = snLogOf(dkey(new Date())); C.ok(L.n === 4 && L.ok === 4, 'the day log is wrong: ' + JSON.stringify(L)); snExit(); startDrill('sn'); return document.querySelector('#vDrill .card').textContent.match(/Today: [^·]*(· \\d+ right first time)?/)[0]` },
-    { name: 'today-offer', js: `snExit(); C.sit(); go('home'); C.ok(tmLeft() === 0, 'the day set is not done'); const b = [...document.querySelectorAll('#vHome button')].find(x => /10 sentences · today/.test(x.textContent));
-        C.ok(b, 'Today does not offer the sentences'); C.ok(!b.classList.contains('big') || b.classList.contains('ghost'), 'the offer is a second filled button');
-        C.ok(b.getBoundingClientRect().height < 44, 'the offer wraps onto two lines'); b.click(); await snLoad(); await C.wait();
+    { name: 'today-offer', js: `snExit(); C.sit(); go('rev'); C.ok((tmNow().left + tmNow().again.length) === 0, 'something is left to write'); const b = [...document.querySelectorAll('#vRev .offers .orow')].find(x => /Sentences/.test(x.textContent))?.querySelector('button');
+        C.ok(b, 'the end of a session does not offer the sentences'); C.ok(b.classList.contains('ghost'), 'the offer is a second filled button'); b.click(); await snLoad(); await C.wait();
         C.ok(view === 'drill' && SN.R && SN.R.title === 'Today’s words', 'the offer did not start a round'); return [SN.R.qs.length, SN.R.mode]` },
     { name: 'word-page', js: `snExit(); dcOpen('開學'); await snLoad(); await C.wait(); const p = document.getElementById('dcPage'); C.ok(p && /搭配/.test(p.textContent) && /句子/.test(p.textContent) && /比一比/.test(p.textContent), 'the word page is not in the entry');
         p.scrollIntoView(); return p.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
@@ -1121,7 +1123,7 @@ export const scenarios = [
     { name: 'not-at-start-up', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('class-words: ' + msg); return c; },
           wait: () => new Promise(r => __realSetTimeout(r, 60)),
-          sit() { go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
+          sit() { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } go('home'); return n; },
           cls() { const d = myDeck(); return Object.keys(d.w).filter(id => d.w[id].cls); },
           urls() { const N = NOTIONLINKS, u = new Set([N.i]); for (const l in N.L) { u.add(N.L[l].p); Object.values(N.L[l].s).forEach(x => u.add(x)); } Object.values(N.g).forEach(x => u.add(x)); return u; },
           hrefs(sel) { return [...document.querySelectorAll((sel || '') + ' .nlink')].map(a => a.getAttribute('href')); } };
@@ -1158,7 +1160,7 @@ export const scenarios = [
         CW.q = '🇹🇼'; CW.q = 'popcorn'; cwListOnly(); document.querySelector('#cwList .rw.mw').click(); C.ok(document.querySelector('#shSheet .cw-tw'), 'the Taiwan mark is not shown'); shClose();
         CW.q = ''; cwListOnly(); return rows` },
     { name: 'learn-by-tap', js: `const plan = JSON.stringify(tmNow()), r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.day); cwLearn(r.id); C.id = r.id;
-        const d = myDeck(), w = d.w[r.id]; C.ok(w && w.cls === r.l && w.tap === 1 && w.cd === tmToday() && (w.g || []).includes('tclass'), 'the word did not come into My words as a class word: ' + JSON.stringify(w));
+        const d = myDeck(), w = d.w[r.id]; C.ok(w && w.cls === r.l && w.cd === tmToday() && (w.g || []).includes('tclass'), 'the word did not come into My words as a class word: ' + JSON.stringify(w));
         C.ok(d.tp.find(x => x.id === 'tclass' && x.n === 'From class'), 'no topic From class');
         const q = myQueue(); C.ok(q.fresh[0] === r.id + ':rec', 'the class word is not first among the new cards: ' + q.fresh.slice(0, 3));
         C.ok(!q.fresh.includes(r.id + ':lis') && !q.fresh.includes(r.id + ':prod'), 'a listening or writing card came the day it was learned');
@@ -1168,12 +1170,11 @@ export const scenarios = [
         const n = cwIdx().list.filter(y => y.l === r.l && y.g === r.g && y.day === r.day && !y.cid && !cwMine(y)).length; const before = C.cls().length;
         cwLearnGroup(r.l, r.day, r.g); C.ok(C.cls().length === before + n, 'Learn all did not take the group: ' + (C.cls().length - before) + ' of ' + n); return [r.g, n]`, noShot: true },
     { name: 'write-it-too', js: `const r = cwIdx().list.find(x => !x.cid && !cwMine(x) && x.p); cwWrite(r.id); C.ok(myOnLadder(r.id), 'Write it too did not put it on the ladder'); return r.t`, noShot: true },
-    { name: 'daily-number-after-set', js: `const before = C.cls().length, mine = cwIdx().list.filter(r => myDeck().w[r.id]).map(r => r.id);
-        C.ok(lvIntake() === 0 || tmLeft() === 0, 'class words came in before the set was done'); C.sit(); C.ok(tmLeft() === 0, 'the day set is not done');
-        const plan = tmNow(); go('my'); const t = tmToday(), d = myDeck(), took = C.cls().filter(id => d.w[id].cd === t && !d.w[id].tap);
+    { name: 'five-at-a-tap', js: `const had = new Set(C.cls()); C.sit(); C.ok((tmNow().left + tmNow().again.length) === 0, 'something is left to write'); go('rev'); C.ok(C.cls().length === had.size, 'class words came in by themselves');
+        const plan = tmNow(), b = [...document.querySelectorAll('#vRev .sd-new button')].find(x => /5 class words/.test(x.textContent)); C.ok(b, 'the end of a session does not offer the class words'); b.click(); go('my'); const d = myDeck(), took = C.cls().filter(id => !had.has(id));
         C.ok(took.length === 5, 'took ' + took.length + ' class words, not 5');
         const days = took.map(id => cwIdx().byId[id].day), next = cwWaiting()[0]; C.ok(days.every((x, i) => !i || x <= days[i - 1]) && (!next || next.day <= days[days.length - 1]), 'not the newest class day first: ' + days);
-        C.ok(lvIntake() === 0, 'more came in the same day'); const p = tmNow(); C.ok(p.total === plan.total && p.left === 0, 'Today set changed');
+        const p = tmNow(); C.ok(p.total === plan.total && p.left === 0, 'Today set changed');
         const q = myQueue(); C.ok(q.fresh.slice(0, took.length).every(c => c.split(':')[0] in d.w && d.w[c.split(':')[0]].cls), 'class words are not first among the new cards');
         return took.map(id => d.w[id].t + ' · ' + cwIdx().byId[id].day)` },
     { name: 'course-word-mark', js: `myBack(); const r = cwIdx().list.find(x => x.cid && x.m && byId[x.cid] && x.m.toLowerCase() !== byId[x.cid].m.toLowerCase()); dcOpen(byId[r.cid].t); await C.wait();
@@ -1288,8 +1289,8 @@ export const scenarios = [
         go('home'); const T = tmGet(); SW.ok(T.sweeps && T.sweeps.length === 1 && T.sweeps[0].from === '2027-02-03' && T.sweeps[0].to === '2027-02-14' && T.sweeps[0].lo === 31 && T.sweeps[0].hi === 40, 'the 春假 sweep is not in the schedule: ' + JSON.stringify(T.sweeps));
         return [T.sweeps, tmSweeps(T).length]`, noShot: true },
     { name: 'to-the-mock-test', js: `go('lib'); const rows = SW.to('2026-12-05'); go('home');
-        const row = [...document.querySelectorAll('#vHome .ev')].find(e => /Lesson test/.test(e.textContent));
-        SW.ok(row && /Mock test/.test(row.textContent), 'three days before the lesson test, Today does not offer the mock test'); row.scrollIntoView(); return [rows.length, row.textContent.replace(/ +/g, ' ').trim()]` },
+        const row = document.querySelector('#vHome .hero');
+        SW.ok(/Lesson test/.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before the lesson test, Today does not offer the mock test'); row.scrollIntoView(); return [rows.length, row.textContent.replace(/ +/g, ' ').trim()]` },
     { name: 'mock-test', js: `rhStartEvent('2026-12-08', 'test', 31); SW.ok(view === 'drill' && RH.mock && RH.mock.l === 31 && RH.ids.length > 0 && RH.ids.length <= 25, 'the mock test did not start: ' + RH.ids.length);
         SW.ok(RH.ids.every(id => byId[id].l === 31), 'a word of another lesson is in the mock test');
         const el = document.getElementById('vDrill'); SW.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
@@ -1308,11 +1309,11 @@ export const scenarios = [
         window.SW.hard = started.filter(id => (S.cards[id + ':prod'].lapses || 0) >= 3);
         if (SW.hard.length < 3) started.filter(id => !SW.hard.includes(id)).slice(0, 3 - SW.hard.length).forEach(id => { S.cards[id + ':prod'].lapses = 3; SW.hard.push(id); });
         window.SW.started = started; save(); return [rows.length, started.length, SW.hard.length, SW.over]`, noShot: true },
-    { name: 'sweep-today', js: `SW.to('2027-02-05'); go('home'); const p = tmNow(), line = document.querySelector('#vHome .swline');
-        SW.ok(p.sweep && line && /Review sweep/.test(line.textContent) && /Book 3 Lessons 1–10/.test(line.textContent), 'Today does not say the sweep is on');
+    { name: 'sweep-today', js: `SW.to('2027-02-05'); go('home'); homeWaitSheet(); const p = tmNow(), line = document.querySelector('#homeSheet .swline');
+        SW.ok(p.sweep && line && /Review sweep/.test(line.textContent) && /Book 3 Lessons 1–10/.test(line.textContent), 'Everything waiting does not say the sweep is on'); shClose();
         SW.ok(document.querySelectorAll('#vHome .tbar .swm').length >= 4 && /written since the sweep began/.test(document.querySelector('#vHome .tlegend').textContent), 'the term bars have no sweep marks');
         document.querySelector('#vHome .term').scrollIntoView(); return [p.sweep, line.textContent.trim()]` },
-    { name: 'sweep-raises-the-ceiling', js: `const T = tmGet(), cap = T.cap; T.cap = 5; QV++; const p = tmNow(); T.cap = cap; QV++; go('home');
+    { name: 'sweep-raises-the-ceiling', js: `const p = tmPlan(tmGet(), tmM(), S.cards, S.hard, tmToday(), 5); go('home');
         SW.ok(p.sweep.cap > 5 && p.total === p.sweep.cap, 'a ceiling below the sweep\\'s share was not raised for it'); return [p.sweep.cap, p.total]`, noShot: true },
     { name: 'sweep-done', js: `SW.to('2027-02-14'); const miss = SW.started.filter(id => !(SW.on[id] || []).length);
         SW.ok(!miss.length, miss.length + ' words started before the sweep were not written in it: ' + miss.slice(0, 5).map(id => byId[id].t).join(' '));
@@ -1372,7 +1373,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace })
+  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

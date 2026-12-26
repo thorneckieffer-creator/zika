@@ -1,7 +1,7 @@
 /* The FSRS review: everything outside the term (the older books' read cards, the grammar cards), at most the day's
    cap (buildQueue, js/core.js). The session's queue, the card front and back, grading, undo, the progress line and
    the summary at the end. The Review tab opens the day's sitting instead (js/sitting.js) whenever there is a term;
-   this one is reached by name only: Catch-up's "Review", and the third offer when the day's set is done. */
+   this one is reached by name only: Catch-up's "Review", and "Older books" at the end of a session. */
 
 /* ---- REVIEW ---- */
 let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false;
@@ -43,7 +43,6 @@ function renderRev(){
 }
 function renderRevBase(){
   const el=document.getElementById('vRev');
-  badge();
   if(!cur){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">做得好</div>
@@ -54,7 +53,6 @@ function renderRevBase(){
   }
   const w=wordOf(cur), m=modeOf(cur), c=S.cards[cur]||{};
   const isNew=c.st===undefined;
-  const remaining=rq.learn.length+rq.rev.length+rq.fresh.length;
   let front='',back='';
   if(m==='rec'){
     front=`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">meaning · pinyin · tones — say it aloud</div>`;
@@ -83,7 +81,7 @@ function renderRevBase(){
   el.innerHTML=`
   <div class="rev-top">
     <span class="mtag ${m}">${MODE_LABEL[m]}</span>
-    <span>${undoStack.length?`<span class="link" onclick="doUndo()" title="step back through your last ${undoStack.length} answers">← back</span> · `:''}${isNew?'<b style="color:var(--acc)">new</b> · ':''}${remaining} left${isNew?` · <span class="link" onclick="skipKnown('k')">know ✓</span> · <span class="link" onclick="skipKnown('m')">mastered ★</span>`:''}</span>
+    <span>${undoStack.length?`<span class="link" onclick="doUndo()" title="step back through your last ${undoStack.length} answers">← back</span>${isNew?' · ':''}`:''}${isNew?'<b style="color:var(--acc)">new</b> · <span class="link" onclick="skipKnown(\'k\')">know ✓</span> · <span class="link" onclick="skipKnown(\'m\')">mastered ★</span>':''}</span>
   </div>
   <div class="stage">${revealed?back:front}</div>
   ${revealed?`<div class="grades">
@@ -113,16 +111,14 @@ function renderRevMotion(){
 function renderRevSession(){try{
   const el=document.getElementById('vRev');
   if(cur){
-    const remaining=rq.learn.length+rq.rev.length+rq.fresh.length, tot=SES.n+remaining, frac=tot?SES.n/tot:0;
     const run=SES.run, show=run>=3, pop=show&&run!==SES.lastRun; SES.lastRun=run;
-    el.insertAdjacentHTML('afterbegin',`<div class="sbar"><i style="width:${Math.round(frac*100)}%"></i></div>
-      <div class="srow"><span class="small muted">${SES.n} done · ${remaining} left</span>${show?`<span class="runchip ${pop?'pop':''}">${run} in a row${run>=10?' ✦':''}</span>`:''}</div>`);
+    el.insertAdjacentHTML('afterbegin',`<div class="srow"><span class="small muted">${SES.n} done</span>${show?`<span class="runchip ${pop?'pop':''}">${run} in a row${run>=10?' ✦':''}</span>`:''}</div>`);
   } else if(SES.n>0){
     const done=el.querySelector('.card.done'); if(!done)return;
-    const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000)), streak=streakCount();
-    const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length
+    const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000));
+    const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length;
     done.innerHTML=`<div class="zhd zh">${acc>=90?'太棒了':acc>=70?'做得好':'加油'}</div>
-      <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${soon?'Session done — '+soon+' more ready':'All caught up'}</div>
+      <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${soon?'Session done':'All caught up'}</div>
       <div class="sum">
         <div><b data-count="${SES.n}">0</b><span>cards</span></div>
         <div><b data-count="${acc}" data-suf="%">0</b><span>recalled</span></div>
@@ -131,7 +127,6 @@ function renderRevSession(){try{
         ${SES.newN?`<div><b data-count="${SES.newN}">0</b><span>new words</span></div>`:''}
       </div>
       <div class="hero-meta" style="justify-content:center;margin-top:12px">
-        <span class="chip ${streak?'hot':''}">${streak?'🔥 '+streak+'-day streak':'streak starts tomorrow'}</span>
         ${nextDueText()?`<span class="chip">${esc(nextDueText())}</span>`:''}
         ${SES.g[1]?`<span class="chip warn">${SES.g[1]} to revisit</span>`:''}
       </div>
@@ -172,6 +167,7 @@ function grade(g){
   const snap=o=>JSON.parse(JSON.stringify(o||{}));
   undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES),rq:snap(rq)});
   if(undoStack.length>25)undoStack.shift();
+  undoStack[undoStack.length-1].sd=sdAnswer(isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r',isGram(cur)?cur:cur.split(':')[0],g,{gap:sdSinceCard(S.cards[cur])});
   const was=S.cards[cur]; if(!was||was.st===undefined)SES.newN++;
   SES.n++; SES.g[g]=(SES.g[g]||0)+1;
   if(g>=3){SES.run++;if(SES.run>SES.best)SES.best=SES.run;} else SES.run=0;
@@ -183,13 +179,13 @@ function grade(g){
   nextCard();
 }
 function doUndo(){ // step back through as many cards as the stack holds
-  const u=undoStack.pop(); if(!u)return;
+  const u=undoStack.pop(); if(!u)return; sdUndo(u.sd);
   const had=Object.keys(u.card).length;
   S.cards[u.cid]=had?u.card:{};
   S.log=u.log;S.intro=u.intro;
   if(u.hard){S.gintro=u.gintro;S.hard=u.hard;S.pick=u.pick;}
   if(u.ses)Object.assign(SES,u.ses);
-  rq=u.rq;   /* and the session's queue, so that "N left" counts the card again */
+  rq=u.rq;   /* and the session's queue, so that the card is in it again */
   save();
   cur=u.cid;revealed=true;sessionN=Math.max(0,sessionN-1);renderRev();
 }

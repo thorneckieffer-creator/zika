@@ -7,7 +7,8 @@
                            Writer's format). Copied unchanged: the licence, CC BY-NC-ND 3.0 TW, allows no edits and no
                            paid use. The one character it lacks (曬) keeps the mainland data it had.
   • assets/radicals.json ← which of those strokes are the radical: our own file (tools/radicals.py)
-  • COMPONENTS           ← Make Me a Hanzi dictionary (decomposition, etymology, gloss)
+  • COMPONENTS           ← Make Me a Hanzi dictionary (decomposition, etymology, gloss), and `n`, how many strokes the
+                           Ministry's character has (what makes a word hard: sdHard, js/study.js)
 
 Run after tools/import_dangdai.py. A character's reading is, in this order: the publisher's character
 table when a --volume is given (Taiwan readings); the reading it has in the course's own words, in
@@ -27,6 +28,10 @@ HAN = re.compile(r'[㐀-鿿]')
 NPM = 'https://registry.npmjs.org/{0}/-/{0}-{1}.tgz'
 TAIWAN, MAINLAND = ('taiwan-strokes', '1.0.0'), ('hanzi-writer-data', '2.0.1')     # the second only for its radicals, and for what the first lacks
 DICT_URL = 'https://raw.githubusercontent.com/skishore/makemeahanzi/master/dictionary.txt'
+# Taiwan's forms that the dictionary does not list, taken apart by hand
+BY_HAND = {'嚐': {'p': 'cháng', 'g': 'to taste, to try the flavour of', 'd': ['口', '嘗'], 't': 'pictophonetic', 'h': 'mouth', 's': '口', 'ph': '嘗'},
+           '汙': {'p': 'wū', 'g': 'dirty, to stain', 'd': ['氵', '于'], 't': 'pictophonetic', 'h': 'water', 's': '氵', 'ph': '于'},
+           '崁': {'p': 'kǎn', 'g': 'cliff, a step in the ground (in place names)', 'd': ['山', '坎'], 't': 'pictophonetic', 'h': 'mountain', 's': '山', 'ph': '坎'}}
 CACHE = Path.home() / '.cache' / 'zika-chars'
 
 
@@ -102,6 +107,7 @@ def main():
     print('  look at these (their radical is not always the same number of strokes; put a wrong one in BY_HAND of tools/radicals.py): ' + (' · '.join(odd) or 'none'))
 
     def entry(c):
+        if c in BY_HAND: return dict(BY_HAND[c])
         d = DICT.get(c)
         if not d: return None
         e = {'p': readings.get(c) or (d.get('pinyin') or [''])[0], 'g': d.get('definition') or ''}
@@ -122,8 +128,13 @@ def main():
         for part in e.get('d', []):                 # the parts need their own reading and gloss on the card
             if part not in COMP and entry(part):
                 pe = entry(part); pe.pop('d', None); COMP[part] = pe
-    if added:
+    counted = 0                                      # how many strokes the character has as Taiwan writes it: what makes one hard (js/study.js)
+    for c in chars:
+        n = len(strokes[c]['strokes']) if c in strokes else 0
+        if c in COMP and n and COMP[c].get('n') != n: COMP[c]['n'] = n; counted += 1
+    if added or counted:
         applib.write_data('COMPONENTS', COMP)
+    print(f'stroke counts: {counted} written or changed')
     print(f'components: {added} added, {len(nodata)} without dictionary data' + (': ' + ''.join(nodata) if nodata else ''))
     plain = [c for c in new if 'd' not in COMP[c]]
     if new:

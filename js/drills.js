@@ -102,6 +102,7 @@ function drillAnswer(ok){
   /* a miss comes back once at the end of the round */
   try{const q=dq&&dq.qs[dq.i];if(q&&!ok&&!q._requeued&&q.w){const c=Object.assign({},q,{_requeued:true,_played:0});dq.qs.push(c);}}catch(e){}
   const q=dq.qs[dq.i];
+  if(q.w)sdAnswer(q.mode==='tone'?'t':'r',q.w.id,ok?3:1);
   if(ok)dq.ok++;
   if(!ok&&q.w)drillMiss(q.w.id,'rec');
   dq.state='done';renderDrill();
@@ -113,7 +114,7 @@ function drillGrade(g){
   const q=dq&&dq.qs[dq.i]; if(!q||!q.w||dq.state!=='reveal')return;
   if(q.peek&&g===3)g=2;
   if(g===1&&!q._requeued)dq.qs.push(Object.assign({},q,{_requeued:true,_played:0,peek:0}));
-  if(g===3)dq.ok++;
+  sdAnswer('w',q.w.id,g); if(g===3)dq.ok++;
   if(!tmWrite(q.w.id,g)&&g===1)drillMiss(q.w.id,'prod');
   dq.state='done';renderDrill();
 }
@@ -221,7 +222,7 @@ function drillRenderBase(){
     /* the menu: where the words come from, on one line that opens its sheet; the drills themselves are the tiles */
     const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
     const a=shAbout('drillMenu','What a drill counts for',
-      `<p>Every word you write and mark counts as its write for today, as in today’s set; 認字 and the tones never move it.</p>
+      `<p>Every word you write and mark counts as its write for today, as in Review; 認字 and the tones never move it.</p>
        <p>The scope is where a drill takes its words and grammar points from: one lesson, your hard list, the cards due now, or the whole deck. Tap the line to change it.</p>`);
     const ex=shAbout('drillExam','口試 · Exam simulator','<p>Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</p>');
     el.innerHTML=`
@@ -242,7 +243,7 @@ function drillRenderBase(){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
       <div style="font-weight:600;font-size:var(--fs3)">${dq.ok} / ${dq.qs.length} · ${pct}%</div>
-      <div class="muted small" style="margin-top:4px">${drillMode==='dict'?'Each write counted as today’s write of its word, as in today’s set. A missed word outside the term went on your hard list.':'Missed words went on your hard list.'}</div>
+      <div class="muted small" style="margin-top:4px">${drillMode==='dict'?'Each write counted as today’s write of its word, as in Review. A missed word outside the term went on your hard list.':'Missed words went on your hard list.'}</div>
       <div class="qfoot" style="margin-top:16px">
         <button class="btn ghost" onclick="dq=null;renderDrill()">Back</button>
         ${drillScope==='cat'&&drillMode==='rec'?`<button class="btn ghost" onclick="startDrill('rec')">Again</button><button class="btn" onclick="dq=null;startDrill('reh')">聽寫 rehearsal · ${esc(lvCatName())}</button>`

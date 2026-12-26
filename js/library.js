@@ -211,7 +211,7 @@ function startTriage(ln,dlg){
   tri={ln,dlg:dlg||0,list,i:0,n:{hard:0,learn:0,know:0,mast:0,skip:0}};
   if(view==='lib')renderLib(); else go('lib');   /* a lesson's sheet starts it from Today and Catch-up too */
 }
-function endTriage(){tri=null;renderLib();badge();}
+function endTriage(){tri=null;renderLib();}
 function triageBack(){if(tri&&tri.i>0){tri.i--;renderLib();}}
 function triageAct(a){
   if(!tri)return;
@@ -225,7 +225,7 @@ function triageAct(a){
   else if(a==='know'){markKnown(wid);tri.n.know++;}
   else if(a==='mast'){markMastered(wid);tri.n.mast++;}
   else tri.n.skip++;
-  save();tri.i++;badge();renderLib();
+  save();tri.i++;renderLib();
 }
 function renderTriage(){
   const el=document.getElementById('vLib');

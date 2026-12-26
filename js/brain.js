@@ -148,7 +148,7 @@ function brListPaint(open){
 /* ============ PROGRESS ============ */
 /* Three bars: Book 3's words, the Core 1000 and the TOCFL level he is working through, each split can write, can read,
    met, not yet (the TOCFL map's states, js/levels.js). A part of a bar opens its words; the name opens the bar's first
-   part. Under them the pace line, then the characters he knows, ring by ring, and the rows that open the wall and the
+   part. Then his study over thirty days (js/study.js), its details behind one tap, the characters he knows, ring by ring, and the rows that open the wall and the
    word types. */
 const BR_SEG=[['w','can write'],['r','can read'],['m','met'],['g','not yet']];
 function brBook3(){
@@ -174,44 +174,64 @@ function brBook3Open(k){
 function brCoreOpen(k){
   const mine=lvMine(), P={w:[],r:[],m:[],g:[]};
   lvCoreAll().forEach(r=>{const e=lvEntry(r,mine);P[e.k==='a'?'g':e.k].push(lvRowOf(r,e,'L'+r.lv));});
-  const waiting=lvCoreWaiting().length, per=S.settings.coreIntake??5, has=myIds().some(id=>myDeck().w[id].core!==undefined);
+  const waiting=lvCoreWaiting().length, has=myIds().some(id=>myDeck().w[id].core!==undefined);
   brList({t:'Core 1000 · TBCL levels 1–3',on:k,parts:BR_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:P[x]})),
-    sub:waiting?`${waiting} not taught in class are waiting; ${per?per+' a day join My words once today’s set is done':'none join for now'}.`:'Every word not taught in class is in My words.',
+    sub:waiting?`${waiting} not taught in class are waiting; they join My words when you bring them in.`:'Every word not taught in class is in My words.',
     acts:`<button class="btn ghost" onclick="shClose();go('my');lvCoreShow()">Core 1000 in My words</button>`
       +(brainView==='tocfl'?'':`<button class="btn ghost" onclick="shClose();brGo('tocfl')">The TOCFL levels</button>`)});
 }
-/* the pace line: cards graded this week against last (weekCards, js/home.js; a week starts on Monday) */
-function brPace(){
-  const a=weekCards(0), b=weekCards(1), p=brWeekPace(0), q=brWeekPace(1);
-  /* his own pace in the day's set, this week against last, from the timed sittings (js/sitting.js) */
-  const pw=p.w||q.w?`<span class="br-pw">${p.w?p.w+' s a write this week':'no pace yet this week'} · ${q.w?q.w+' s last week':'none last week'}</span>`:'';
-  return `<button type="button" class="br-pace" onclick="brPaceSheet()"><span>Pace</span><span><b>${a}</b> card${a===1?'':'s'} this week · ${b} last week${pw}</span><span class="rw-r">›</span></button>`;
+/* ---- My study: minutes a day over thirty days, and one sheet with the rest (the numbers: js/study.js) ---- */
+const BR_STUDY=30;
+function brStudyDays(n){const out=[];for(let i=n-1;i>=0;i--){const day=tmAdd(tmToday(),-i), s=sdSum(sdDay(day));out.push({day,s,m:s.min+s.paper,on:sdStudied(day)});}return out;}
+function brStudy(){
+  const L=brStudyDays(BR_STUDY), sum=L.reduce((a,d)=>a+d.m,0), top=Math.max(30,...L.map(d=>d.m)), r=sdPace();
+  const name=day=>new Date(tmMs(day)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const bars=L.map(d=>{const tip=name(d.day)+' · '+(d.m?sdDur(d.m):d.on?(d.day<sdFrom()?'studied, before the clock was kept':'less than a minute'):'no study kept');
+    return `<button type="button" title="${tip}" aria-label="${tip}" onclick="homeDaySheet('${d.day}')">${d.m?`<i style="height:${Math.max(6,Math.round(100*d.m/top))}%"></i>`:d.on?'<i class="stub"></i>':''}</button>`;}).join('');
+  return `<div class="card br-study"><div class="br-h"><div class="lab">My study</div><span class="small muted"><b>${sdDur(sum)}</b> in ${BR_STUDY} days</span></div>
+    <div class="mbars m30">${bars}</div><div class="row spread small muted mends"><span>${name(L[0].day)}</span><span>today</span></div>
+    <button type="button" class="br-pace" onclick="brStudySheet()"><span>Pace</span><span><b>${brSecs(r.nc.s)}</b> a new character${r.nc.own?'':', a guess so far'}</span><span class="rw-r">›</span></button></div>`;
 }
-/* a week's sittings of the day's set (0 this week, 1 last), Monday to Sunday: how many, the median seconds a write,
-   the minutes of study in them */
-function brWeekPace(off){
-  const d=new Date(); d.setHours(0,0,0,0); const st=new Date(d); st.setDate(d.getDate()-(d.getDay()+6)%7-7*off); const en=new Date(st); en.setDate(st.getDate()+6);
-  const L=tmSits(tmGet(),dkey(st),dkey(en)), w=L.filter(x=>x.w>0).map(x=>x.tw/x.w/1000);
-  return {n:L.length,w:w.length?Math.round(tmMedian(w)):0,min:Math.round(L.reduce((a,x)=>a+(x.tw||0)+(x.tn||0),0)/60000)};
+/* seconds said shortly: 45 s · 6 min · 2 min 30 */
+function brSecs(s){s=Math.round(s);if(s<60)return s+' s';const m=Math.floor(s/60), r=s%60;return s>=600||r<8?Math.round(s/60)+' min':m+' min '+r;}
+/* the characters that took the most of his time since the clock was kept: every answer's seconds go to its word, and a
+   word's are shared between the characters that were new in its lesson (all of them when none was) */
+function brCostly(n){
+  const word={}, ch={}; for(const day in sdDays())sdAnswers(sdDay(day)).forEach(o=>{if('npwac'.includes(o.k))word[o.id]=(word[o.id]||0)+o.s;});
+  for(const id in word){const w=tmW(id); if(!w)continue; const own=w.l?sdOfLesson(w):[], cs=own.length?own:sdHan(w.t); cs.forEach(c=>{const x=ch[c]=ch[c]||{c,s:0,in:[]};x.s+=word[id]/cs.length;x.in.push(w);});}
+  return Object.values(ch).filter(x=>x.s>=60).sort((a,b)=>b.s-a.s).slice(0,n);
 }
-/* the days behind it: each day of the two weeks, what was graded and, where the term kept one, the day's set */
-function brPaceSheet(){
-  const d0=new Date(); d0.setHours(0,0,0,0);
-  const dow=(d0.getDay()+6)%7, today=dkey(new Date()), T=tmGet(), wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const week=off=>{
-    const start=new Date(d0); start.setDate(d0.getDate()-dow-7*off); let n=0, rows='';
-    for(let i=0;i<7;i++){
-      const d=new Date(start.getTime()+i*DAY), k=dkey(d); if(k>today)break;
-      const l=S.log[k]||{}, c=(l.rev||0)+(l.new||0), r=(T.days||{})[k]; n+=c;
-      const set=r?`the day’s set ${r.done} of ${r.due}${r.fin?', finished':''}${r.new?' · '+r.new+' new':''}${r.miss?' · '+r.miss+' missed':''}`:'';
-      const sits=r&&Array.isArray(r.sit)?r.sit.filter(x=>(x.w||0)+(x.n||0)>0):[], mins=Math.round(sits.reduce((a,x)=>a+(x.tw||0)+(x.tn||0),0)/60000);
-      const sat=sits.length?`${sits.length} sitting${sits.length===1?'':'s'}, ${mins} min of study`:'';
-      rows+=shRow({cls:'br-day',t:wd[d.getDay()]+' '+tlShort(k),d:[c?(l.new?l.new+' new · ':'')+(l.rev||0)+' reviewed':'nothing graded',set,sat].filter(Boolean).join(' · '),r:String(c)});
-    }
-    return `<div class="dc-lab">${off?'Last week':'This week'} · ${n} card${n===1?'':'s'}</div><div class="br-days">${rows}</div>`;
-  };
+/* when he does best: first writes of the day right, by the part of the day, from twenty sessions on */
+const BR_PART=[['Morning',4,11],['Midday',11,14],['Afternoon',14,18],['Evening',18,22],['Night',22,28]];
+function brHours(){
+  const P=BR_PART.map(([t])=>({t,n:0,ok:0})); let sess=0;
+  for(const day in sdDays()){sess+=sdSum(sdDay(day)).sess;sdAnswers(sdDay(day)).forEach(o=>{if(o.k!=='w'&&o.k!=='p')return;const h=4+o.t/3600, i=BR_PART.findIndex(x=>h>=x[1]&&h<x[2]);if(i<0)return;P[i].n++;if(+o.g>=3)P[i].ok++;});}
+  return {sess,parts:P.filter(x=>x.n>=20)};
+}
+/* rows of a bar beside its name and its figure: [{t, v, f}] */
+function brBars(rows){const top=Math.max(1,...rows.map(r=>r.v));return `<div class="hbars">${rows.map(r=>`<div><span>${r.t}</span><span class="hb"><i style="width:${(100*r.v/top).toFixed(1)}%"></i></span><b>${r.f}</b></div>`).join('')}</div>`;}
+/* a column a week, its figure on it and the week's Monday under it: [{t, v, f}] */
+function brCols(cols){const top=Math.max(1,...cols.map(c=>c.v));return `<div class="vbars">${cols.map(c=>`<div><b>${c.f}</b><span class="vb"><i style="height:${(100*c.v/top).toFixed(1)}%"></i></span><span>${c.t}</span></div>`).join('')}</div>`;}
+function brStudySheet(){
+  const L=brStudyDays(BR_STUDY), today=tmToday(), r=sdPace(), dow=(new Date(tmNum(today)*86400000).getUTCDay()+6)%7, t={}; let paper=0;
+  L.forEach(d=>{for(const k in d.s.t)t[k]=(t[k]||0)+d.s.t[k];paper+=d.s.paper;});
+  const time=Object.keys(SD_KIND).map(k=>({t:SD_KIND[k],v:Math.round((t[k]||0)/60000)})).concat([{t:'On paper',v:paper}]).filter(x=>x.v>0).map(x=>Object.assign(x,{f:sdDur(x.v)}));
+  /* eight weeks, Monday to Sunday: new characters, and the time one took where at least five were timed */
+  const weeks=[]; for(let i=7;i>=0;i--){const a=tmAdd(today,-dow-7*i), b=tmAdd(a,6); let nc=0; for(let d=a;d<=b&&d<=today;d=tmAdd(d,1))nc+=sdSum(sdDay(d)).nc;
+    const c=r.costs.nc.filter(x=>x.day>=a&&x.day<=b), n=c.reduce((q,x)=>q+x.c,0); weeks.push({t:+a.slice(8)+'/'+(+a.slice(5,7)),nc,s:n>=5?sdMean(c):0});}
+  const say=(x,k,what)=>homeLine(what+(x.own?'':`<br><span class="small muted">a guess so far: ${x.n} of ${SD_MIN[k]} timed</span>`),brSecs(x.s));
+  const cost=brCostly(8), H=brHours(), top=H.parts.slice().sort((a,b)=>b.ok/b.n-a.ok/a.n)[0], none='<div class="small muted">Nothing yet.</div>';
   const m=shHost();
-  m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>Pace</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>${week(0)}${week(1)}</div>`;
+  m.innerHTML=`<div class="modal-card br-sheet br-st"><div class="sheet-h"><b>My study</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    <div class="lab">Where the time went · ${BR_STUDY} days</div>${time.length?brBars(time):none}
+    <div class="lab dlab">New characters a week</div>${weeks.some(w=>w.nc)?brCols(weeks.map(w=>({t:w.t,v:w.nc,f:w.nc||''}))):none}
+    <div class="lab dlab">Your pace</div>${say(r.nc,'nc','A new character')}${say(r.mw,'mw','A new word of characters you know')}${say(r.w,'w','Writing a word you know')}
+    ${r.by.map(x=>homeLine('<span class="muted">New characters '+x.t+'</span>',brSecs(x.s))).join('')}
+    ${weeks.filter(w=>w.s).length>1?`<div class="small muted" style="margin:12px 0 4px">Minutes a new character took, week by week</div>${brCols(weeks.map(w=>({t:w.t,v:w.s,f:w.s?(w.s/60).toFixed(1):''})))}`:''}
+    <div class="lab dlab">What cost the most minutes</div>${cost.length?`<div data-peek>${cost.map(x=>shRow({on:`dcOpen('${x.c}')`,cls:'br-w',t:`<span class="zh">${esc(x.c)}</span><i>${sdStrokes(x.c)} strokes</i>`,d:'in '+[...new Set(x.in.map(w=>w.t.split('（')[0]))].slice(0,3).map(t=>`<span class="zh">${esc(t)}</span>`).join(' · '),r:brSecs(x.s)})).join('')}</div>`:none}
+    <div class="lab dlab">When you do best</div>${H.sess<20?`<div class="small muted">Said after 20 sessions: ${H.sess} so far.</div>`:H.parts.length<2?'<div class="small muted">Your sessions are all at one time of the day so far.</div>'
+      :`<div class="small" style="margin-bottom:8px">${top.t}: ${Math.round(100*top.ok/top.n)}% of your writes are right.</div>`+brBars(H.parts.map(x=>({t:x.t,v:Math.round(100*x.ok/x.n),f:Math.round(100*x.ok/x.n)+'% of '+x.n})))}
+    <div class="small muted br-foot">The clock has been kept since version 90, answer by answer since version 92. Time on paper counts in the minutes and never in the pace.</div></div>`;
   m.style.display='flex';
 }
 /* ---- the characters he knows, ring by ring (the Library's card until v76; its counting is still the Library's) ---- */
@@ -256,13 +276,13 @@ function brCharsOpen(k){
     acts:ln?`<button class="btn ghost" onclick="shClose();shOpenLesson(${ln})">${lnLabel(ln)} in the Library</button>`:''});
 }
 function brProgress(){
-  const a=shAbout('brainProgress','Progress',`<p>Three bars: the words of Book 3, the Core 1000 (Taiwan’s TBCL levels 1 to 3) and the TOCFL level you are working through, which is the lowest one not yet four-fifths read.</p><p>Each bar is split four ways. <b>Can write</b>: written from memory, well up the ladder. <b>Can read</b>: its reading card is in review, or it was written well. <b>Met</b>: a card of it has started, or class has reached its lesson. <b>Not yet</b>: the rest. Tap a part of a bar for its words.</p><p><b>Pace</b> is the cards you graded this week against last week; a week starts on Monday. Tap it for the days.</p>`);
+  const a=shAbout('brainProgress','Progress',`<p>Three bars: the words of Book 3, the Core 1000 (Taiwan’s TBCL levels 1 to 3) and the TOCFL level you are working through, which is the lowest one not yet four-fifths read.</p><p>Each bar is split four ways. <b>Can write</b>: written from memory, well up the ladder. <b>Can read</b>: its reading card is in review, or it was written well. <b>Met</b>: a card of it has started, or class has reached its lesson. <b>Not yet</b>: the rest. Tap a part of a bar for its words.</p><p><b>Pace</b> is how long a new character takes you by the clock: everything it took on the day you met it, shown and first written. Tap it for where your time went.</p>`);
   const c=lvCoreMeter(), lv=brLevel(), b3=brBook3();
   const row=(name,o,fn)=>o&&o.n?`<div class="brbar" role="button" tabindex="0" onclick="${fn('')}"><span class="brbar-h"><b>${name}</b><span>${o.w} can write · ${o.r} can read · ${o.n}</span></span>${brBar(o,BR_SEG,fn)}</div>`:'';
   const q=k=>k?`'${k}'`:'';
   return `<div class="card brbars"><div class="lab">Progress${a.q}</div>${a.note}
     ${row('Book 3',b3,k=>`brBook3Open(${q(k)})`)}${row('Core 1000',c,k=>`brCoreOpen(${q(k)})`)}${row('TOCFL level '+lv.l,{...lv.o,g:lv.o.g+lv.o.a,a:0},k=>`lvLevelOpen(${lv.l},${k?q(k):'null'},1)`)}
-    ${lvLegend(BR_SEG)}${brPace()}</div>
+    ${lvLegend(BR_SEG)}</div>${brStudy()}
   ${brRings()}
   <div class="rwl">${shRow({on:'brWall()',t:'The wall',d:'every character and word as a tile'})}${shRow({on:'brTypes()',t:'By word type',d:'nouns, verbs and the rest, a ring each'})}</div>`;
 }

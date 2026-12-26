@@ -131,7 +131,7 @@ function snRun(mode,scope,n,title,back){
 }
 function snStart(){snRun(SN.mode,SN.scope,10);}
 function snGram(gid){const p=GP[gid]&&GP[gid].p;snRun('build','g:'+gid,5,'排一排 · '+(p?p.t.split(' · ')[0]:'a grammar point'),'gram');}
-/* Today, once the day's set is done: ten sentences with the words written today */
+/* on Today, once words have been written: ten sentences with them */
 function snTodayIds(){
   const today=tmToday(), out=[];
   try{tmM().lessons.forEach(Lm=>Lm.sets.forEach(s=>s.ids.forEach(id=>{const t=tmWordSt(id);if(t&&(t.l===today||t.a===today))out.push(id);})));}catch(e){}
@@ -165,7 +165,7 @@ function snHearIt(){const q=snCur();if(q)snSpeak(q.s.zh,Math.min(LS.rate,0.85));
 /* the end of a question: right first time or not; 聽一聽 writes its word */
 function snMark(ok){
   const q=snCur(); if(!q||q.state==='done')return;
-  q.state='done'; q.ok=ok; if(ok)SN.R.ok++; snLog(ok);
+  sdAnswer('s',q.s.key,ok?3:1); q.state='done'; q.ok=ok; if(ok)SN.R.ok++; snLog(ok);
   if(q.mode==='hear'&&byId[q.s.key]&&tmOnLadder(q.s.key)){const b=JSON.stringify(tmWordSt(q.s.key));tmWrite(q.s.key,ok?3:1);if(JSON.stringify(tmWordSt(q.s.key))!==b)q.wrote=1;}
   haptic(ok?'good':'again'); renderDrill();
   if(q.mode==='build'||q.mode==='fill')setTimeout(()=>{if(snCur()===q)snHearIt();},200);

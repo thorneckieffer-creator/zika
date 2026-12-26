@@ -67,8 +67,8 @@ export default {
         B.ok(!B.sheet() && scrollY === y, 'the sheet did not close, or the page behind moved'); return shSheetLow() ? 'pulled down' : 'a side panel: Escape'` },
     { name: 'level-bar', js: `const bar = document.querySelectorAll('#vBrain .brbar')[2]; B.tap(bar.querySelector('.brseg button:last-child')); await B.wait();
         B.ok(/^TOCFL level [1-5]$/.test(B.title()) && B.parts().length === 4 && B.parts().some(p => p[2]), 'the TOCFL bar did not open its level'); return [B.title(), B.parts()]` },
-    { name: 'pace', js: `shClose(); B.tap(document.querySelector('#vBrain .br-pace')); const d = document.querySelectorAll('#shSheet .br-days .rw').length;
-        B.ok(B.title() === 'Pace' && d >= 8 && d <= 14, 'the pace line did not open its days: ' + d); return [d, [...document.querySelectorAll('#shSheet .dc-lab')].map(e => e.textContent)]` },
+    { name: 'pace', js: `shClose(); B.tap(document.querySelector('#vBrain .br-pace')); const L = [...document.querySelectorAll('#shSheet .lab')].map(e => e.textContent);
+        B.ok(B.title() === 'My study' && L.length === 5, 'the pace line did not open My study: ' + [B.title(), L]); return L` },
     { name: 'ring', js: `shClose(); const r = document.querySelector('#vBrain .br-ring'), n = +r.title.match(/of (\\d+) characters/)[1]; B.tap(r); await B.wait();
         B.ok(/^Characters · B\\d L\\d+$/.test(B.title()) && B.parts().reduce((a, p) => a + p[1], 0) === n, 'a ring did not open its ' + n + ' characters');
         B.ok(document.querySelector('#shSheet .br-list .tile'), 'no character in the list'); return [B.title(), B.parts()]` },

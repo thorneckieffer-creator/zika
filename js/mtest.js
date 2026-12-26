@@ -52,18 +52,18 @@ function mtApply(wid,r){
 function mtMark(r){
   {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
   const T=mtGet(),wid=T.order[T.i];if(!wid)return;
-  T.res[wid]=r;mtApply(wid,r);haptic(r==='h'?'again':'good');
-  T.i++;MT.revealed=false;save();badge();
+  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,{m:3,h:1}[r]||2); T.res[wid]=r;mtApply(wid,r);haptic(r==='h'?'again':'good');
+  T.i++;MT.revealed=false;save();
   mtRender();
 }
-function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();
+function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();sdUndo(u.sd);
   MODES.forEach((m,i)=>{const c=u.cards[i];if(c)S.cards[cardId(u.wid,m)]=c;else delete S.cards[cardId(u.wid,m)];});
   S.hard=(S.hard||[]).filter(x=>x!==u.wid);if(u.hard)S.hard.push(u.wid);
   S.pick=(S.pick||[]).filter(x=>x!==u.wid);if(u.pick)S.pick.push(u.wid);
   if(u.prev)T.res[u.wid]=u.prev;else delete T.res[u.wid];
   if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];}
   if(tmOnLadder(u.wid)||tmHas(u.wid)){QV++;try{tmRecord();}catch(e){}}   /* the ladder's line for today, worked out again from the restored card */
-  T.i=u.i;MT.revealed=false;save();badge();mtRender();}
+  T.i=u.i;MT.revealed=false;save();mtRender();}
 /* counts per pile, for the whole test or one lesson; w = can read but not write, x = cannot read yet */
 function mtStats(ln){const T=mtGet();const ids=T.order.length?T.order:mtWords();const sub=ln?ids.filter(id=>byId[id].l===ln):ids;const n={m:0,r:0,l:0,b:0,s:0,h:0,todo:0};sub.forEach(id=>{const r=T.res[id];if(r)n[r]++;else n.todo++;});n.n=sub.length;n.done=n.n-n.todo;n.w=n.r+n.l;n.x=n.b+n.s+n.h;return n;}
 function mtRender(){
@@ -105,7 +105,7 @@ function mtRenderLookup(){
 function mtOwnEarly(){
   let n=0;
   WORDS.filter(w=>w.l<=8&&!isName(w)).forEach(w=>{if(!(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt))){markMastered(w.id);n++;}});
-  S.hard=(S.hard||[]).filter(x=>byId[x].l>8); save(); badge(); toast(n+' words parked');
+  S.hard=(S.hard||[]).filter(x=>byId[x].l>8); save(); toast(n+' words parked');
   shRepaint();
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */
