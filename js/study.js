@@ -1,12 +1,13 @@
 /* The record of his study (v92): how long, what was answered, and what his pace is. docs/study-data.md describes what
    is stored and the two CSV files it can be exported to. Prefix sd*.
 
-   `S.study.days[day]`, by the study day that turns at 04:00, holds three things:
+   `S.study.days[day]`, by the study day that turns at 04:00, holds four things:
      s  the sessions: { s, e, dv, ch, o, t, nc, nw, w, a }: first and last moment (ms), the device, what was chosen
         ('m30' thirty minutes, 'c10' ten new characters, 'free' until he stops, '' for study begun outside Start), what it was over ('w' writes
         only, 'r' Refresh only, left out when both), the
         time studied by kind (ms, SD_KIND), new characters, new words, words written, answers
      a  the answers, one string a device: { '<device id>': 'token,token,…' } (sdTok), so that a term of them stays small
+     q  how a 聽寫 or a test went, and how many of its words were ready that morning (js/marks.js, whose head has the fields)
      p  time on paper, put in by hand: { at, dv, m (minutes), l (lesson), n (what it was), x: 1 when taken out again }
    Everything in it is only ever added to (an answer taken back is marked, an entry taken out is marked), so two devices'
    copies are made one by keeping what either holds (mgStudy, js/merge.js). 200 days are kept, as in T.days.
@@ -19,7 +20,7 @@ const SD_KEEP=200;
 /* where time goes: the kinds of S.study.days[day].s[].t */
 const SD_KIND={n:'New characters',m:'New words of characters you know',w:'Writing',r:'Reading and Refresh',l:'Listening',s:'Sentences',g:'Grammar'};
 /* the kinds of an answer, one letter each */
-const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones'};
+const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones',e:'written in class'};
 
 /* ---------- one answer in a few letters ---------- */
 /* time (seconds since the day began at 04:00, four letters of base 36) · kind · grade · word · '.' · seconds it took ·
@@ -302,7 +303,7 @@ function sdPause(on){
    what was new in a word, and how long ago it was right, are read from the card as it was. Answers the name of the
    record, for sdUndo. */
 function sdAnswer(k,id,g,o){
-  o=o||{}; sdTouch(); const now=Date.now();
+  o=o||{}; txSnap(); sdTouch(); const now=Date.now();
   if(!SD.live)sdBegin('',now);
   const L=SD.live, word=k==='n'||k==='c', nc=word?sdNewChars(id).length:0;
   const b=o.b||(word?(nc?'n':'m'):k==='p'?sdWordKind(id):k==='w'||k==='a'?'w':SD.k||{r:'r',l:'l',t:'l',s:'s',g:'g'}[k]);
@@ -317,6 +318,14 @@ function sdAnswer(k,id,g,o){
   const name=L.day+' '+mgTokKey(tok);
   if(SD.ask&&!SD.ask.tok&&!SD.ask.put){SD.ask.tok=name;SD.ask.k=b;}
   delete SD.back[ref]; sdPut(); save(); return name;   /* stored by itself: a drill that changes no card has nothing else to save (save() writes once a tap) */
+}
+/* A write in class with the teacher's mark on it (js/marks.js): an answer like any other, but of no session, and with no
+   time, since the clock did not see it. On a day gone by it stands at noon. Answers its name, for sdEdit. */
+function sdClass(day,id,g){
+  const today=tmToday(), k=knGet(id,'w'), gap=k&&k.y&&k.y<=day?knSince(k,day):null, rec=sdMine(day), A=rec.a=rec.a||{};
+  const it={t:day===today?Math.floor((Date.now()-tmMs(day))/1000):8*3600,k:'e',g,id,s:0,gap}, keys=new Set(String(A[DEVICE.id]||'').split(',').map(mgTokKey));
+  let tok=sdTok(it); while(keys.has(mgTokKey(tok))){it.t++;tok=sdTok(it);}   /* saved again after an undo */
+  A[DEVICE.id]=A[DEVICE.id]?A[DEVICE.id]+','+tok:tok; return day+' '+mgTokKey(tok);
 }
 /* change one answer of this device's in place */
 function sdEdit(name,f){

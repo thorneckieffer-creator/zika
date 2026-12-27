@@ -141,7 +141,7 @@ function tmSpread(T,M,cards,wid,nominal,today){
    let go, anything else and it stays. A word met today for the first time (rung 0) lands on rung 1 whatever the grade.
    Answers {repeat, first, miss4}. */
 function tmGrade(T,M,cards,wid,g,today,now){
-  const cid=wid+':prod', was=tmOf(cards,wid); let c=cards[cid]; const rc=cards[wid+':rec'], kn=knNext(knOf(c,knStar(wid)),g,today,rc&&rc.k&&rc.k.l===today?today:was&&was.r===0?was.f:'');   /* how long the word had held, read off the card as it was (js/know.js) */
+  const cid=wid+':prod', was=tmOf(cards,wid); let c=cards[cid]; const kn=knNext(knOf(c,knStar(wid)),g,today,tmSeen(cards,wid,today));   /* how long the word had held, read off the card as it was (js/know.js) */
   if(!c||c.st===undefined)c=cards[cid]=Object.assign(c||{},{st:'rev',S:1,D:5,due:0,last:now,reps:0,lapses:0,days:0});
   const t=c.t||(c.t=Object.assign({},was||{r:0,d:today,l:'',g:0,n:0,f:today}));
   c.reps=(c.reps||0)+1; c.last=now;
@@ -162,6 +162,11 @@ function tmGrade(T,M,cards,wid,g,today,now){
   c.st='rev'; c.S=TM_LADDER[t.r-1]; c.due=tmMs(t.d); delete c.known; delete c.mastAt;
   return {first,miss4:g===1&&c.lapses===4};
 }
+/* The day the characters of a word were last in front of him other than by writing them: read today, on Refresh's card or
+   an older book's, or shown to be learned and not yet written. The gap a write proves is counted from there (knNext). */
+function tmSeen(cards,wid,today){
+  const rc=cards[wid+':rec'], t=tmOf(cards,wid); return rc&&rc.k&&rc.k.l===today?today:t&&t.r===0?t.f:'';
+}
 /* a new word, looked at and copied out: it waits at rung 0 for its first write from memory, a few cards later (tmNext) */
 function tmLearn(cards,wid,today,now){
   const cid=wid+':prod';
@@ -169,8 +174,41 @@ function tmLearn(cards,wid,today,now){
 }
 /* a new word written right before it was shown: it skips the three daily writes and comes back in three days */
 function tmCold(cards,wid,today,now){
-  const cid=wid+':prod', d=tmAdd(today,TM_LADDER[3]), k=knNext(knOf(cards[cid]),3,today);   /* a word the crash course sorted lately may have a record: it was held since then */
+  const cid=wid+':prod', d=tmAdd(today,TM_LADDER[3]), k=knNext(knOf(cards[cid]),3,today,tmSeen(cards,wid,today));   /* a word the crash course sorted lately may have a record: it was held since then */
   cards[cid]=Object.assign(cards[cid]||{},{k,st:'rev',S:TM_LADDER[3],D:5,due:tmMs(d),last:now,reps:1,lapses:0,days:1,t:{r:4,d,l:today,g:3,n:1,f:today}});
+}
+
+/* The teacher's mark (3 right, 1 wrong) on a word written in class on `day`, a day gone by (js/marks.js). Not written in
+   the app since, it is that day's write, as if it had been marked then: what has come due meanwhile is due now. Never
+   started, it is started that day, as tmWrite does it. Written since: right changes nothing, because what he wrote later
+   says more; wrong, and the word was not there when it counted, so its level starts again and its rung is no higher than
+   the second. Answers whether it was the fourth miss.
+   The card's time is noon of that day (or its last answer's, when that is later) and a thousandth of a second for every
+   minute until the mark was put in: a write another device made after the class is the later one when the two meet
+   (js/merge.js), and of two marks the second. `mk` is when it was put in. */
+function tmMarked(T,M,cards,wid,g,day,today,now){
+  const cid=wid+':prod', was=tmOf(cards,wid), at=Math.min(now,Math.max(tmMs(day)+8*3600000,(cards[cid]||{}).last||0)+Math.ceil((now-tmMs(day))/1000)), put=r=>{cards[cid].mk=now;return r;};
+  if(!was||(!was.n&&was.r===0)){if(g===3)tmCold(cards,wid,day,at);else tmLearn(cards,wid,day,at);return put(false);}
+  if(was.l<=day){
+    if(was.l===day&&(g===3?was.a!==day:was.a===day))return false;      /* written in the app that day: as tmWrite has it */
+    return put(!!tmGrade(T,M,cards,wid,g,day,at).miss4);
+  }
+  if(g===3)return false;
+  const c=cards[cid], t=c.t||(c.t=Object.assign({},was)), k=Object.assign({},knOf(c,knStar(wid)));
+  if(t.g!==1){t.r=Math.min(t.r,2);const d=tmAdd(t.l,TM_LADDER[1]);if(d<t.d)t.d=d;}
+  k.b=Math.max(k.b||0,k.p||0);k.p=0;delete k.u;delete k.h;c.k=k;
+  c.lapses=(c.lapses||0)+1;c.last=at;c.S=TM_LADDER[Math.max(1,t.r)-1];c.due=tmMs(t.d);delete c.known;delete c.mastAt;
+  return put(c.lapses===4);
+}
+/* The words of a set most likely to go wrong this morning, at most `most`: missed the last time, then shaky, then never
+   written; then those written on one day only; then those whose last right write is further back than they have ever held.
+   A word written right today is left alone. */
+function tmLook(cards,ids,today,most){
+  const rank=id=>{
+    const c=cards[id+':prod'], t=tmSt(c), s=knNow(knOf(c),today); if(t&&t.l===today&&t.g===3)return 9;
+    return !t||!t.n?2:t.g===1||s==='slipped'?0:t.g===2||s==='shaky'?1:t.n<2?3:s==='fresh'?9:4;
+  };
+  return ids.map((id,i)=>({id,i,r:rank(id)})).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.i-b.i).slice(0,most).map(x=>x.id);
 }
 
 /* ---------- the review sweep ---------- */
@@ -557,11 +595,14 @@ function tmNow(){
 
 /* The day's line in the term's own record, beside S.log: how much the plan held, done, new, missed and rolled. No screen
    shows what was left of it; the nightly job reads it (tmDigest). */
-function tmRecord(){
-  const T=tmGet(), p=tmNow();
+function tmLine(p){
   /* the day's own set is what the ceiling let in; past it, it is done, and what he adds is no debt */
   const own=p.more?Math.max(p.cap,p.done):p.total;
-  T.days[p.day]={due:own,done:p.done,new:p.newDone,miss:p.missed,rolled:p.rolled,fin:(p.more?p.done>=p.cap:p.left+p.again.length===0)?1:0};
+  return {due:own,done:p.done,new:p.newDone,miss:p.missed,rolled:p.rolled,fin:(p.more?p.done>=p.cap:p.left+p.again.length===0)?1:0};
+}
+function tmRecord(){
+  const T=tmGet(), p=tmNow(), un=(T.days[p.day]||{}).un;
+  T.days[p.day]=Object.assign(un&&!p.done?{due:0,done:0,new:0,miss:0,rolled:0,fin:0}:tmLine(p),un?{un}:{});   /* un: marks were taken back from it (js/marks.js), and with nothing else written it is a day without a write */
   const keep=tmAdd(p.day,-200); for(const k in T.days)if(k<keep)delete T.days[k];
   T.nj=tmDigest(T,tmM(),tmCards(),p.day,d=>sdSum(sdDay(d)));
 }
@@ -571,7 +612,7 @@ function tmRecord(){
    with every day's record (tmRecord); its shape is in docs/term-system.md ("For the nightly Notion job"). */
 function tmDigest(T,M,cards,today,sum){
   const days=[]; for(let i=13;i>=0;i--){
-    const day=tmAdd(today,-i), r=(T.days||{})[day], s=sum(day), d=r?{day,due:r.due,done:r.done,new:r.new,miss:r.miss,rolled:r.rolled,fin:r.fin?1:0}:{day,none:1};
+    const day=tmAdd(today,-i), r=(T.days||{})[day], s=sum(day), d=r&&(r.due||r.done)?{day,due:r.due,done:r.done,new:r.new,miss:r.miss,rolled:r.rolled,fin:r.fin?1:0}:{day,none:1};
     if(s.min||s.paper||s.nc)Object.assign(d,{min:s.min,paper:s.paper,nc:s.nc}); days.push(d);}
   const names={d1:'聽寫 1',d2:'聽寫 2',test:'Lesson test',final:'Final exam'};
   const next=tmEvents(T,M,today).filter(e=>names[e.kind]).slice(0,3).map(e=>({day:e.day,kind:e.kind,
@@ -579,8 +620,14 @@ function tmDigest(T,M,cards,today,sum){
   return {v:1,at:today,days,next};
 }
 /* The plan changed without a word being written (a set opened by hand, a date moved): today's line, if the day has
-   one, is brought up to date, so that a day shown as finished is not left finished with words newly owed. */
-function tmDayRefresh(){const T=tmGet();if(T.days&&T.days[tmToday()])tmRecord();}
+   one or a merge brought a word written today, is brought up to date, so that a day shown as finished is not left
+   finished with words newly owed. The line of a day gone by from which marks were taken back wins in a merge whatever
+   the other copy had written (mgDecks): it holds at least the words the record of his study has for that day. */
+function tmDayRefresh(){
+  const T=tmGet(), today=tmToday(), L=(T.days||{})[today]||{}; if(!T.days)return; if(L.done||L.un||tmNow().done)tmRecord();
+  for(let d=tmAdd(today,-7);d<today;d=tmAdd(d,1)){const x=T.days[d];if(!x||!x.un)continue;
+    const n=new Set(sdAnswers(sdDay(d)).filter(o=>'cpwa'.includes(o.k)&&tmHas(o.id)).map(o=>o.id)).size;if(n>x.done){x.done=n;x.due=Math.max(x.due||0,n);}}
+}
 /* every graded card still counts in S.log, which the heatmap and the nightly Notion job read */
 function tmCount(isNew){logCount(isNew);}   /* js/core.js */
 
@@ -622,6 +669,20 @@ function tmWrite(wid,g){
   else if(t.l===today){if(g===1&&t.a!==today)tmDoGrade(wid,1);else if(g===3&&t.a===today)tmDoGrade(wid,3);}
   else tmDoGrade(wid,g);
   return true;
+}
+
+/* The answers that the record of his study holds of a word since the one its card holds, put in again, each as it was taken
+   at the time (tmWrite, tmMarked). An answer that is taken back may have stood in the place of a write that another device
+   made before it (the later one wins when two copies meet, js/merge.js): that write counts as if the other had never been. */
+function tmReplay(id){
+  const T=tmGet(), M=tmM(), cards=tmDeckOf(id), today=tmToday(), first=tmAdd(today,-7), from=Math.floor(((cards[id+':prod']||{}).last||0)/1000)*1000, d0=from?tmDay(from):first;
+  for(let d=d0>first?d0:first;d<=today;d=tmAdd(d,1))sdAnswers(sdDay(d)).forEach(o=>{
+    const at=tmMs(d)+o.t*1000, g=o.k==='c'?3:+o.g, t=tmOf(cards,id); if(o.id!==id||at<=from)return;
+    if(o.k==='e'){tmMarked(T,M,cards,id,g,d,today,Date.now());return;}
+    if(!'ncpwa'.includes(o.k))return;
+    if(!t){if(g===3)tmCold(cards,id,d,at);else tmLearn(cards,id,d,at);}
+    else if(o.k!=='n'&&(t.l!==d||(g===1&&t.a!==d)||(g===3&&t.a===d)))tmGrade(T,M,cards,id,g,d,at);
+  });
 }
 
 /* ---------- the crash course's words, onto the ladder from Catch-up ---------- */

@@ -134,6 +134,15 @@ const DAYS = [
     for (let k = 0; k < 4; k++) await Promise.all(D.map((d, i) => d.study(1, { skip: i * 4 }))); } },
   { name: 'an undo after another device’s work came in', async run(D) {
     await D[0].study(2); await D[1].net(false); await D[1].study(3, { skip: 5 }); await D[1].net(true); await settle(D); const back = await D[0].js(`(() => { const n = TS.undo.length; if (n) tmSitUndo(); return n; })()`); if (back) D[0].ledger.pop(); } },
+  /* the marks of a 聽寫 (js/marks.js) are put in for the day, over a write another device made before them; taken back, that write
+     counts again: marked and undone on a phone that knows nothing of it, or on a Mac that is out of reach when it comes in */
+  ...(old ? [] : [true, false]).map(phone => ({ name: 'a 聽寫 marked and taken back ' + (phone ? 'on a phone with no connection' : 'on a Mac that is offline by then') + ': what was written before it stays', async run(D) {
+    const E = "tmEvents(tmGet(), tmM(), tmToday()).find(e => e.kind === 'd1' && e.day === tmToday())", [w, m] = phone ? [D[0], D[2]] : [D[1], D[0]];
+    await D[0].js("(() => { const e = tmEvents(tmGet(), tmM(), tmToday()).find(e => e.kind === 'd1' && e.day > tmToday()); tmGet().lessons[e.l].d1 = tmToday(); QV++; save(); return 1; })()"); await settle(D); await (phone ? m : w).net(false);
+    const r = await w.js(`(() => { __wrote.length = 0; ${E}.ids.slice(2, 8).forEach(id => { window.__now = id + ':prod'; sdAnswer(tmWordSt(id) ? 'w' : 'c', id, 3); tmWrite(id, 3); __skew += 20000; }); return [__wrote.slice(), __skew]; })()`); w.skew = r[1]; w.ledger.push(...r[0].map(x => ({ ...x, dev: w.name })));
+    await settle(D.filter(d => d.online)); await m.pass(4 * 3600000); await m.js(`(() => { const e = ${E}; txSheet(e.day, e.kind, e.l); TX.marks = {}; txDraw(); e.ids.slice(0, 3).forEach(txTap); txSave(); return 1; })()`); await sleep(400);
+    if (phone) await m.pass(5000); else { await settle([D[0], D[2]]); await m.net(false); await w.pass(4.5 * 3600000); await w.net(true); await settle([D[1], D[2]]); await m.pass(300000); }
+    await m.js('txUndo(); 1'); await sleep(400); await m.net(true); } })),
   { name: 'a sync undone after more words: the words stay', async run(D) {
     await D[0].study(2); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D[1].ledger.splice(-3);
     await D[0].pass(600000); await D[0].study(2, { fresh: true }); await D[0].js('fbRevert(); 1'); } },

@@ -24,13 +24,17 @@ Since v92 the app keeps what he did, answer by answer, and how long it took, so 
 
 `0k2jw3zc.c.3` = `0k2j` seconds since 04:00 in base 36, four letters · `w` its kind · `3` its grade · `zc` the word (`w` + this number in base 36; any other name follows a `~`) · `.c` the seconds it took, base 36 · `.3` days since it was last right, base 36, left out when it never was · a `+` at the end when it was written on the screen's pad.
 
-Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memory, `w` write, `a` written again after a miss, `r` read, `l` listened, `s` sentence, `g` grammar, `t` tones. Grades: 1 missed, 2 shaky, 3 right, 4 easy, `x` taken back. For `n` and `c` the grade's place holds how many of the word's characters were new.
+Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memory, `w` write, `a` written again after a miss, `r` read, `l` listened, `s` sentence, `g` grammar, `t` tones, `e` written in class, with the teacher's mark (v94; no session and no time, at noon on a day gone by). Grades: 1 missed, 2 shaky, 3 right, 4 easy, `x` taken back. For `n` and `c` the grade's place holds how many of the word's characters were new.
 
 **`p`, time on paper** put in by hand: `{ at, dv, m, l, n }`, when it was put in, the device, minutes, lesson, a note; `x: 1` alone when it was taken out again. It counts in his minutes and never in his pace.
+
+**`q`, how a 聽寫 or a test went** (v94, `js/marks.js`), under the day it was written: `{ at, dv, l, k, n, … }`, `k` being `d1`, `d2` or `test`, `l` the lesson, `n` its words. One row holds `rd`, the ids that were ready that morning, kept before the day's first write; another `w`, the ids marked wrong (and, for a test, `r`, those marked right: the rest was not on it), or `skip: 1` when he does not want to be asked. `x: 1` on one taken back; the last one that is not says how it went.
 
 **Everything is only ever added to.** An answer taken back is marked, an entry taken out is marked. Of an answer whose seconds differ on two copies, 0 wins (he left a silence out of it), else the larger number. So two devices' copies are made one by keeping what either holds (`mgStudy`, js/merge.js), in any order, as often as they meet. The sittings that v90 and v91 kept in the term's day records (`S.term.days[day].sit`) become sessions (`mgSitsOut`), whenever a deck that holds any is loaded, adopted or merged: a device still on those releases may bring more, so this waits on what the deck holds and not on a flag.
 
 **How big it gets:** 90 answers and three sessions a day over a whole term (88 days, one in ten without study) is 136 KB; 220 answers and six sessions a day is 309 KB. His deck was 450 KB on 25 December. The room and the backup carry it whole. Reset, Import and Restore close the open session with the deck it belongs to.
+
+**On the device only, never synced:** `zika_marks_undo`, what Undo needs for the last result of a 聽寫 (v94).
 
 ## How long a word has held
 
@@ -61,7 +65,7 @@ Settings → Backup and sync → **Export study data** (on an iPhone or iPad thr
 
 `zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went; Refresh is under `reading_min`) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only) · `what` (v93: both, write or refresh).
 
-`zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones) · `grade` (1 to 4; empty for a word shown or written cold) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
+`zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones, written in class) · `grade` (1 to 4; empty for a word shown or written cold) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
 
 ## For the analysis
 

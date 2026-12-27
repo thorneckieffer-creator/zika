@@ -133,7 +133,7 @@ function dvReport(){
   const T=tmGet();
   for(let i=6;i>=0;i--){const d=tmAdd(today,-i), r=(T.days||{})[d];
     const g=(S.log||{})[dkey(new Date(tmMs(d)))]||null;   /* and the cards graded that day anywhere in the app (S.log) */
-    add('  '+d+'  '+(r?'planned '+(r.due||0)+' · written '+(r.done||0)+' · new '+(r.new||0)+' · missed '+(r.miss||0):'no record')+(x=>x.min||x.paper?' · '+x.min+' min'+(x.paper?' and '+x.paper+' on paper':''):'')(sdSum(sdDay(d)))+(g?' · graded '+((g.rev||0)+(g.new||0)):''));}
+    add('  '+d+'  '+(r&&(r.due||r.done)?'planned '+(r.due||0)+' · written '+(r.done||0)+' · new '+(r.new||0)+' · missed '+(r.miss||0):'no record')+(x=>x.min||x.paper?' · '+x.min+' min'+(x.paper?' and '+x.paper+' on paper':''):'')(sdSum(sdDay(d)))+(g?' · graded '+((g.rev||0)+(g.new||0)):''));}
   add('');
   add('Devices:');
   const rows=dvRows(); if(!rows.length)add('  none yet (a device appears once it has saved)');

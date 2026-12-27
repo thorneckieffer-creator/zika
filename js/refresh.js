@@ -22,12 +22,14 @@ const RF_FIVE=5, RF_MOST=8;    /* cards in a group; groups in a row between two 
 function rfPool(M,cards,today,l){
   const out=[]; M.lessons.forEach(L=>{if(l&&L.l!==l)return;L.sets.forEach(s=>s.ids.forEach(id=>{const t=tmOf(cards,id);if(s.D&&s.D<=today||t&&t.l&&(l||!s.D))out.push(id);}));}); return out;
 }
+/* how its reading stands now: a word answered with a sound off and never yet right has been tested, and is shaky */
+function rfNow(k,today){const s=knNow(k,today);return s==='met'&&k.l?'shaky':s;}
 /* The order: slipped; then faded or due, the most faded first (days since it was right against the gap it has proved); then
    never tested; then what is not due yet, the soonest first. Within each the lessons are mixed. A word read or written
    today is left out: it would prove nothing. [{id, k: its record, g: 0 to 3, by}] */
 function rfOrder(ids,cards,today){
   const out=[]; ids.forEach(id=>{
-    const c=cards[id+':rec'], k=knOf(c), t=tmOf(cards,id), s=knNow(k,today); if(k&&k.l===today||t&&(t.l===today||t.f===today))return;
+    const c=cards[id+':rec'], k=knOf(c), t=tmOf(cards,id), s=rfNow(k,today); if(k&&k.l===today||t&&(t.l===today||t.f===today))return;
     const g=s==='slipped'?0:s==='new'||s==='said'||s==='met'?2:s!=='fresh'||tmDay(c.due)<=today?1:3;
     out.push({id,k,g,by:g===1?-knSince(k,today)/Math.max(1,k.p):g===3?c.due:0,h:tmHash(id)});
   });
@@ -36,7 +38,7 @@ function rfOrder(ids,cards,today){
 /* {n, fade, slip, none: not tested yet} */
 function rfTally(ids,cards,today){
   const o={n:ids.length,fade:0,slip:0,none:0};
-  ids.forEach(id=>{const s=knNow(knOf(cards[id+':rec']),today);if(s==='slipped')o.slip++;else if(s==='fading'||s==='shaky')o.fade++;else if(s!=='fresh')o.none++;}); return o;
+  ids.forEach(id=>{const s=rfNow(knOf(cards[id+':rec']),today);if(s==='slipped')o.slip++;else if(s==='fading'||s==='shaky')o.fade++;else if(s!=='fresh')o.none++;}); return o;
 }
 /* days until a word read right comes back: the scheduler's own, held to the cap */
 const rfWait=(days,k)=>Math.max(1,Math.min(days,knLv(k)>=KN_HELD?RF_CAP2:RF_CAP));
@@ -91,7 +93,7 @@ function rfPut(k,v){S.settings.rf=Object.assign(rfPref(),{[k]:v});save();}
 const rfLessonOf=sc=>/^l\d+$/.test(sc)?+sc.slice(1):0;
 function rfIds(sc){
   const today=tmToday(), l=rfLessonOf(sc||''), ids=rfPool(tmM(),S.cards,today,l);
-  return sc==='fad'?ids.filter(id=>knFaded(knNow(knOf(S.cards[id+':rec']),today))):ids;
+  return sc==='fad'?ids.filter(id=>knFaded(rfNow(knOf(S.cards[id+':rec']),today))):ids;
 }
 /* "Book 3": the books its lessons are of */
 function rfName(){const bs=[...new Set(rfPool(tmM(),S.cards,tmToday()).map(id=>bookOf(byId[id].l)))].sort();return bs.length?'Book'+(bs.length>1?'s ':' ')+bs.join(' and '):'';}

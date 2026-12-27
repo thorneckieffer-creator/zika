@@ -1816,4 +1816,21 @@ body.focus .sd-ask{top:calc(env(safe-area-inset-top) + 8px)}   /* no top bar the
 .rf-alt .link{padding:8px 0}
 .sd-up{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:var(--fs2);color:var(--mut)} .sd-up .zh{color:var(--ink)}
 .sd-what{margin-top:8px}
+/* how a 聽寫 went (js/marks.js): the set's words as tiles, a tap marks one */
+.tx .tx-how{margin:8px 0 12px}
+.tx .tx-g{flex:1 1 auto;min-height:144px;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;align-content:start;margin:4px -4px 0;padding:4px 4px 12px}
+.tx-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1px solid var(--line2);background:var(--panel);border-radius:var(--r);font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.tx-c .zh{font-size:var(--fs3);line-height:1.2;white-space:nowrap}
+.tx-c .tx-p{font-size:var(--fs1);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-c i{position:absolute;top:4px;right:8px;font-style:normal;font-size:var(--fs1);font-weight:700}
+.tx-c.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)} .tx-c.bad i{color:var(--red)}
+.tx-c.ok{border-color:var(--acc)} .tx-c.ok i{color:var(--acc)}
+.tx-c:disabled{cursor:default}
+.tx-f{display:flex;align-items:center;gap:16px;padding-top:12px;border-top:1px solid var(--line)} .tx-f #txN{flex:1} .tx-f .btn{min-height:44px}
+.tx-lib{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+.tx-lib .link,.tx-f .link{padding:4px 0;font-size:var(--fs2)}
+.tx-t{width:100%;border-collapse:collapse;font-size:var(--fs2)}
+.tx-t th{font-size:var(--fs1);font-weight:400;color:var(--mut);text-align:right;padding:0 0 4px}
+.tx-t td{padding:8px 0;border-top:1px solid var(--tint);text-align:right;font-variant-numeric:tabular-nums} .tx-t td:first-child{text-align:left}
+.tx-fair{margin-top:8px}
 html{--zika-css-whole:1}

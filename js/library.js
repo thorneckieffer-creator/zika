@@ -147,7 +147,7 @@ function libLessonHtml(){
   const mark=w=>term||by==='crash'?undefined:(wordStatus(w.id)||{}).k==='due'?'<span class="tag due">due</span>':undefined;
   return `<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${LESSON_TITLES[ln]?`<div class="lib-lt">${esc(LESSON_TITLES[ln])}</div>`:''}
-    ${term?`<div class="lib-dates">${libTermDates(ln)}<button class="gearb" type="button" onclick="shClose();setOpen('termCard')" title="settings for the term schedule" aria-label="settings for the term schedule">${SVG(ICON.set)}</button></div>`:''}
+    ${term?`<div class="lib-dates">${libTermDates(ln)}<button class="gearb" type="button" onclick="shClose();setOpen('termCard')" title="settings for the term schedule" aria-label="settings for the term schedule">${SVG(ICON.set)}</button></div>${txLesson(ln)}`:''}
     <div class="lib-sum">${sum}</div>
     ${gs.length?`<div class="lib-wsl" data-peek>${gs.map(g=>`<div class="lib-g"><i class="${g.k}"></i>${g.t}<b>${g.ws.length}</b></div>`+g.ws.map(w=>libWordRow(w,{dict:1,mark:mark(w)})).join('')).join('')}</div>`:''}
     ${libLessonActs(ln)}`;

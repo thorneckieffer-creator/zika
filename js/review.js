@@ -180,9 +180,8 @@ function grade(g){
 }
 function doUndo(){ // step back through as many cards as the stack holds
   const u=undoStack.pop(); if(!u)return; sdUndo(u.sd);
-  const had=Object.keys(u.card).length;
-  S.cards[u.cid]=had?u.card:{};
-  S.log=u.log;S.intro=u.intro;
+  mgBack(S,S.cards,u.cid,u.card);
+  S.log=u.log;logKeep(dkey(new Date()));S.intro=u.intro;
   if(u.hard){S.gintro=u.gintro;S.hard=u.hard;S.pick=u.pick;}
   if(u.ses)Object.assign(SES,u.ses);
   rq=u.rq;   /* and the session's queue, so that the card is in it again */

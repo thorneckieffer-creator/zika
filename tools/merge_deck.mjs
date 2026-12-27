@@ -121,6 +121,27 @@ function selftest() {
   ok('merging the study in again changes nothing', JSON.stringify(mergeDecks(sab, sb).deck) === JSON.stringify(sab) && JSON.stringify(mergeDecks(sab, sa).deck) === JSON.stringify(sab) && !mergeDecks(sab, sb).report.study.length);
   const back = clone(sab); day1(back).a.iphone = '0001wxaa.5,0009w3ab.7'; day1(back).p[0] = { at: 5, dv: 'iphone', x: 1 };
   ok('an answer taken back and an entry taken out stay so', [mergeDecks(sab, back).deck, mergeDecks(back, sab).deck].every(d => day1(d).a.iphone === '0001wxaa.5,0009w3ab.7' && day1(d).p[0].x === 1));
+  /* how a 聽寫 went (v94): the number that was ready and the result are kept from either side, and one taken back stays so */
+  const q1 = { at: 7, dv: 'mac', l: 35, k: 'd1', n: 33, rd: ['w1482'] }, q2 = { at: 7, dv: 'mac', l: 35, k: 'd1', n: 33, w: ['w1483'] }, qa = clone(sab), qb = clone(sab); day1(qa).q = [q1]; day1(qb).q = [q1, q2];
+  const qs = d => day1(d).q.map(x => (x.rd ? 'ready' : 'result') + (x.x || '')).sort().join(' '), out = clone(qb); day1(out).q[1] = Object.assign({}, q2, { x: 1 });
+  ok('how a 聽寫 went survives a merge, once, and taken back stays so', [mergeDecks(qa, qb).deck, mergeDecks(qb, qa).deck].every(d => qs(d) === 'ready result') && [mergeDecks(qb, out).deck, mergeDecks(out, qb).deck].every(d => qs(d) === 'ready result1') && JSON.stringify(mergeDecks(qb, qb).deck) === JSON.stringify(qb));
+  /* a mark put in a day late (tmMarked, js/term.js) is dated the day of the class: what another device wrote after it stays */
+  const noon = Date.parse(SD + 'T12:00:00+08:00'), tw = (last, r, o) => Object.assign({ st: 'rev', S: 1, D: 5, due: 0, last, reps: 2, lapses: 0, days: 2, t: { r, d: SD, l: SD, g: 3, n: 2, f: SD } }, o), ma = clone(sa), mb = clone(sa); ma.cards['w9:prod'] = tw(noon + 72000000, 1); mb.cards['w9:prod'] = tw(noon + 1500, 6, { mk: noon + 80000000 });
+  ok('a late mark does not undo a write made after the class', [mergeDecks(ma, mb).deck, mergeDecks(mb, ma).deck].every(d => d.cards['w9:prod'].t.r === 1));
+  /* an answer taken back (mgBack) goes back on the devices that had it already, a real answer given since stays, and a mark for a day gone by put in on a clock ahead is known as such */
+  const wb = clone(sa), wc = clone(sa), wd = clone(sa), w9 = d => (d.cards['w9:prod'].t || {}).r; ma.cards['w8:prod'] = tw(noon + 9000, 4);
+  wb.cards = clone(ma.cards); wc.cards = clone(ma.cards); wd.cards = clone(ma.cards); app.mgBack(wc, wc.cards, 'w9:prod', tw(noon - 864e5, 3)); app.mgBack(wc, wc.cards, 'w8:prod', undefined); wd.cards['w9:prod'] = tw(noon + 72000900, 5);
+  ok('an answer taken back stays back on a device that had it', [mergeDecks(wb, wc).deck, mergeDecks(wc, wb).deck].every(d => w9(d) === 3 && !d.cards['w8:prod']) && app.mgRolledBack(wc, wb) && !app.mgRolledBack(wb, wc));
+  ok('and a real answer given elsewhere after it is kept', [mergeDecks(wd, wc).deck, mergeDecks(wc, wd).deck].every(d => w9(d) === 5));
+  const we = clone(sa); we.cards = clone(ma.cards); we.cards['w9:prod'] = tw(noon - 36e5, 6); we.cards['w8:prod'] = tw(noon + 100, 2);
+  ok('and one given elsewhere before it, that never knew of it', [mergeDecks(we, wc).deck, mergeDecks(wc, we).deck, mergeDecks(mergeDecks(we, wc).deck, wb).deck, mergeDecks(wb, mergeDecks(wc, we).deck).deck].every(d => w9(d) === 6 && d.cards['w8:prod'].t.r === 2));
+  const put = clone(sa), took = app.mgSince(wc, (t, id) => /^un:/.test(id), SD, 'mac'); put.cards = { 'w9:prod': clone(ma.cards['w9:prod']), 'w8:prod': clone(ma.cards['w8:prod']) }; const put2 = clone(put); put2.cards['w9:prod'] = tw(noon - 5 * 864e5, 1);
+  ok('an answer taken back since a deck was put back stays back in it, and touches nothing else', w9(mergeDecks(put, took).deck) === 3 && !mergeDecks(put, took).deck.cards['w8:prod'] && w9(mergeDecks(put2, took).deck) === 1);
+  const c0 = clone(sa), c1 = clone(sa); c0.log[SD] = { rev: 11, new: 22, by: { mac: [11, 22] } }; c0.seen = { mac: 5 }; c1.log[SD] = { rev: 0, new: 0, by: { mac: [0, 0] } }; c1.seen = { mac: 9 };
+  ok('a share that came to nothing is not filled again from an older copy', [mergeDecks(c0, c1, 'ipad').deck, mergeDecks(c1, c0, 'ipad').deck, mergeDecks(c1, c0, 'mac').deck].every(d => dayTotal(d.log[SD]) === 0));
+  ok('a mark for a day gone by, put in on a clock that is ahead, is not taken for work done here since', app.mgAhead(mb, noon + 7e7)['w9:prod'] === noon + 8e7 && !app.mgSince(mb, (t, id) => t > noon + 7e7 && app.mgAhead(mb, noon + 7e7)[id] !== t, SD, 'mac').cards['w9:prod']);
+  const ln = (done, un) => { const d = clone(sa); d.term.days[SD] = Object.assign({ due: 40, done, new: 0, miss: 0, rolled: 0, fin: 0 }, un ? { un } : {}); return d; };
+  ok('and the line of a day marks were taken back from stays the smaller one', [mergeDecks(ln(38), ln(5, 9)).deck, mergeDecks(ln(5, 9), ln(38)).deck].every(d => d.term.days[SD].done === 5));
   ok('a record with nothing in it is not something to send', app.mgStudy(undefined, { v: 1, days: {} }) === undefined);
   const none = clone(sa); delete none.term.days[SD]; delete none.study;
   ok('a deck without a record takes the other\'s', keys(mergeDecks(none, sa).deck) === 'ipad@500:3 mac@1000:12' && day1(mergeDecks(none, sa).deck).a.mac === '0003n2ac.9');

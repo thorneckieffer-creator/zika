@@ -245,6 +245,7 @@ function brStudySheet(){
     ${weeks.filter(w=>w.s).length>1?`<div class="small muted" style="margin:12px 0 4px">Minutes a new character took, week by week</div>${brCols(weeks.map(w=>({t:w.t,v:w.s,f:w.s?(w.s/60).toFixed(1):''})))}`:''}
     <div class="lab dlab">What cost the most minutes</div>${cost.length?`<div data-peek>${cost.map(x=>shRow({on:`dcOpen('${x.c}')`,cls:'br-w',t:`<span class="zh">${esc(x.c)}</span><i>${sdStrokes(x.c)} strokes</i>`,d:'in '+[...new Set(x.in.map(w=>w.t.split('（')[0]))].slice(0,3).map(t=>`<span class="zh">${esc(t)}</span>`).join(' · '),r:brSecs(x.s)})).join('')}</div>`:none}
     <div class="lab dlab">Still right after a gap</div>${waits.some(x=>x.n)?brBars(waits.filter(x=>x.n).map(x=>({t:'about '+x.g+' day'+(x.g===1?'':'s'),v:Math.round(100*x.ok/x.n),f:Math.round(100*x.ok/x.n)+'% of '+x.n})))+brShort(waits):none}
+    <div class="tx-tab">${txTable()}</div>
     <div class="lab dlab">When you do best</div>${H.sess<20?`<div class="small muted">Said after 20 sessions: ${H.sess} so far.</div>`:H.parts.length<2?'<div class="small muted">Your sessions are all at one time of the day so far.</div>'
       :`<div class="small" style="margin-bottom:8px">${top.t}: ${Math.round(100*top.ok/top.n)}% of your writes are right.</div>`+brBars(H.parts.map(x=>({t:x.t,v:Math.round(100*x.ok/x.n),f:Math.round(100*x.ok/x.n)+'% of '+x.n})))}
     <div class="small muted br-foot">The clock has been kept since version 90, answer by answer since version 92. Time on paper counts in the minutes and never in the pace.</div></div>`;

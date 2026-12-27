@@ -143,6 +143,14 @@ The checker empties the deck on its own local origin before each run, so every r
 
 Every drill has a way out in the middle of a round, "exit" in its top line (Reading sprint and the tone coach since v86). While a round, a story or a rehearsal is on screen the letter keys of the tabs do nothing; the tabs themselves, "exit" and Escape leave it. No key reaches a card behind an open sheet or the key list. A round's confetti falls once. Recognition marks the right choice, and a wrong one taken, on all three of its questions.
 
+## The day of a 聽寫 *(new in v94; harness scenario `taps-marks`)*
+
+- **Where:** the first card of Today on the day of a 聽寫 or a lesson test; the head of Coming up on the days after; a lesson's sheet in the Library for any past one; My study → "Ready, and right in class".
+- **Good looks like, before noon:** "聽寫 1 · Book 3 Lesson 5", "About 5 minutes · 12 words", **Morning look ›**, which runs those words as the rehearsal does. When nothing needs a look: "You are ready" and nothing to tap.
+- **From noon:** "How did 聽寫 1 go?" **Mark it ›** opens the set's words as tiles, characters and pinyin. A tap marks one wrong (red, ✗), a second takes it back; "30 of 33 right" follows; **Save**, then a message with **Undo**. The line then says "30 of 33 right" with **See it ›**, where **Undo** stays until the day turns (four in the morning), also after a reload; it holds on every device, and the words can then be marked again. After that a result stands. **Don't ask** closes it for good. For a lesson test one tap is wrong, two right, three not on the test, and **The rest was right** marks the others.
+- **How to test:** set the clock to a morning with a 聽寫, do the look, mark two; after noon mark one word wrong that you wrote right that morning, save, look at its entry (slipped, last wrong today), Undo, and see every card and count as before; the same after one more word was written, whose own write and count stay; fill one in the next day, undo and save again (each answer counts once); close the sheet half-way and open it again (the marks are kept). Fill in a past one from the Library.
+- **Must not:** count as time or in his pace; move a word twice in a day; count a word of a test he did not say was on it; change a word written right since.
+
 ## Which pattern? 句型 *(new in v66; walked by the checker on both passes)*
 
 - **Where:** Drill tab → 句型 Which pattern? (the fourth of the Drill tab's top tiles since v70). Also Grammar → Families → a family → **Which one?**, on a family whose pair the learner's lesson has reached, and (v77) Grammar → a lesson's "…" → a pair, or **Practise all N**.

@@ -6,6 +6,17 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **On the branch `build/v91-daily-loop`, not pushed to `main`:** [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), seven releases, built in the cloud at his word of 26 December ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."). Each release waits for his yes before `main`. While that branch is open, build nothing of prompt 13 anywhere else.
 
+## v94 (prompt 13, Release 4): the day of a 聽寫
+
+- **What it is:** until noon on the day, a morning look of at most twelve words of the set; from noon "How did 聽寫 1 go?", where he taps the words marked wrong. Each mark is that day's write. My study keeps how many were ready beside how many were right (`js/marks.js`, `S.study.days[day].q`).
+- **Repaired from the fourth check of v93:** its known items 1, 3 and 4.
+- **Open every device once after this is live.** A device still on v93 that has study of its own to send drops `q` from the days it also has when it makes two copies one, so a result marked elsewhere is asked for again (its writes, which are answers and cards, stay).
+- **Repaired in passing, live since the first sync:** an answer taken back (← back, Undo) returned from another device that had it already. It stays back now (`un` in the deck, js/merge.js); all devices need this release for it.
+- **Not tested by anyone:** Safari's engine, a real iPhone or iPad.
+- **The checker:** `verify-app` failed four states of this release on its own, each with fewer faults; the last (fingerprint f53e73f78057) held one: marks made and undone on an offline phone wiped the writes another device had made before. That is repaired (`tmReplay`, two new days in `tools/devices.mjs`), and the repaired files were **not checked again as a release of their own**: they passed as part of the finished app, v97 (81e8eb8e6da3). Go back to v97, not to this commit.
+- **Known, for the next release:** one 聽寫 marked on two devices that had not met keeps both results, and Undo on both then says "Taken back" while the cards keep the marks (`txUndo` finds each card "answered since", because `tmReplay` put the mark back with another `last`; found by the checker, script not in the repository). No answer is lost, and marking once more sets all but one new word right. Until then: mark a 聽寫 on one device.
+- **Also known:** `tmReplay` does not put back a sentence dictation's write (kind `s`); the first answer of a day, taken back, can return in the day's count; a word marked wrong and written again before Undo keeps the mark's miss; ← back on an older book's card can still lose another device's write, as in v93.
+
 ## v93 (prompt 13, Release 3): knowing has a length, and Refresh
 
 - **What it is:** one rule for how well he knows a word (`js/know.js`): the longest gap he came back from right, reading and writing apart, fading once it is older than that. Everything that said Mastered, Solid, Known or a confidence asks it now. Refresh (`js/refresh.js`): flashcards for the lessons behind him, by eye or by ear, with typed pinyin; a session of both gives it a quarter of the time. [decisions.md](decisions.md), [study-data.md](study-data.md#how-long-a-word-has-held).

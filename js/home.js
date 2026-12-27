@@ -86,7 +86,8 @@ function homeNext(T,M,today,ev){
   const can=sdCan(waits), written=!waits&&ev?'<div class="small next-fact">Everything due today is written.</div>':'';
   const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
     :`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
-  return `<div class="card hero today">${now.length?`<div class="next-now">${now.map(e=>homeEvRow(e,today)).join('')}</div>`:''}<div class="hero-body">${h}${go}</div></div>`;
+  const rows=now.map(e=>txToday(e,today)).join('');   /* the morning look, or how it went (js/marks.js) */
+  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}</div></div>`;
 }
 /* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
 function homeStudy(today){
@@ -107,9 +108,10 @@ function homeWeek(){
 function homeComing(T,M,today,next){
   /* the TOCFL dates join from 30 days out (js/levels.js) */
   const all=tmEvents(T,M,today).concat(lvEvents(today)).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
-  if(!all.length)return `<div class="card coming"><div class="lab">Coming up</div><div class="small muted">No dates ahead in the term schedule. Put in your 聽寫 and test dates in <span class="link" onclick="setOpen('termCard')">Settings → Term schedule</span> and each set opens by itself, three days before.</div></div>`;
+  const ask=txAsk().filter(e=>e.day<today).map(e=>txRow(e,today)).join('');   /* how the last ones went, until he says */
+  if(!all.length&&!ask)return `<div class="card coming"><div class="lab">Coming up</div><div class="small muted">No dates ahead in the term schedule. Put in your 聽寫 and test dates in <span class="link" onclick="setOpen('termCard')">Settings → Term schedule</span> and each set opens by itself, three days before.</div></div>`;
   const ev=all.filter(e=>!(next&&e.day===next.day&&e.kind===next.kind&&e.l===next.l)&&!(e.day===today&&e.ids&&e.ids.length)).slice(0,3);
-  return ev.length?`<div class="card coming"><div class="lab">Coming up</div>${ev.map(e=>homeEvRow(e,today)).join('')}</div>`:'';
+  return ev.length||ask?`<div class="card coming">${ask}${ev.length?`<div class="lab${ask?' dlab':''}">Coming up</div>${ev.map(e=>homeEvRow(e,today)).join('')}`:''}</div>`:'';
 }
 /* What a dated thing opens: the 聽寫 rehearsal for its set; a lesson test from three days out, the mock test
    (js/rehearse.js); the final, every word of the term. */
@@ -269,6 +271,7 @@ function homeDaySheet(day){
   if(s.min||s.paper)h+=homeLine('Studied',sdDur(s.min+s.paper));
   Object.keys(SD_KIND).forEach(k=>{const m=Math.round((s.t[k]||0)/60000);if(m)h+=homeLine('<span class="muted">'+SD_KIND[k]+'</span>',sdDur(m));});
   (rec.p||[]).forEach(x=>{if(!x.x)h+=homeLine('<span class="muted">On paper'+(x.l?' · '+esc(lnLabel(x.l)):'')+(x.n?' · '+esc(x.n):'')+'</span>',sdDur(x.m));});
+  txPast(day).filter(e=>e.day===day).forEach(e=>{const x=txRes(e);if(x&&x.w){const o=txScore(e,x);h+=homeLine(sdEvName(e)+' in class',o.ok+' of '+o.n+' right');}});
   const wr=Math.max(s.w,(r||{}).done||0), nw=Math.max(s.nw,(r||{}).new||0);
   if(wr)h+=homeLine('Words written',wr);
   if(s.nc)h+=homeLine('New characters',s.nc);

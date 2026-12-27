@@ -28,7 +28,7 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 export function load() {
   const ctx = vm.createContext({ console });
   for (const f of ['course', 'words']) vm.runInContext(readFileSync(join(root, 'data', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
-  for (const f of ['text', 'term', 'study', 'know', 'refresh']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+  for (const f of ['text', 'term', 'merge', 'study', 'know', 'refresh']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
   const { WORDS, BOOKS, DLGMAP } = ctx, LW = {}, DLG = {};
   for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
   for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
@@ -303,6 +303,9 @@ function selftest() {
     X.cards['w1_5:prod'] = { st: 'rev', reps: 1, last: noon(D), t: { r: 1, d: add(1), l: D, g: 3, n: 1, f: add(-1) } };
     const o = tm.rfOrder(tm.rfPool(X.M, X.cards, D), X.cards, D).map(x => x.id + x.g).join(' '); ok(/^w1_20 w1_01 w1_11 w1_[67]2 w1_[67]2 w1_33$/.test(o), 'the order is not slipped, most faded, never tested, then what is not due, without the words of today: ' + o);
     const t = tm.rfTally(tm.rfPool(X.M, X.cards, D), X.cards, D); ok(t.n === 8 && t.fade === 2 && t.slip === 1 && t.none === 3, 'the words are not counted: ' + JSON.stringify(t));
+    { const Y = { 'w1_0:rec': { st: 'learning', reps: 1, last: noon(add(-2)), due: 0, k: { p: 0, b: 0, y: '', l: add(-2) } } }, u = tm.rfTally(['w1_0'], Y, D); ok(u.none === 0 && u.fade === 1 && tm.rfOrder(['w1_0'], Y, D)[0].g === 1, 'a word read with the wrong sound and never yet right counts as not tested'); }
+    { const Y = { 'w1_0:prod': { st: 'rev', k: { p: 0, b: 3, y: add(-30), l: add(-30), x: 1 } }, 'w1_0:rec': { st: 'rev', reps: 2, last: noon(D), k: { p: 1, b: 0, y: D, l: D } } }; tm.tmCold(Y, 'w1_0', D, noon(D)); ok(tm.knLv(Y['w1_0:prod'].k) === 1, 'read on a flashcard and written an hour later, it held for a month');
+      Y['w1_0:prod'] = { st: 'rev', k: { p: 0, b: 3, y: add(-30), l: add(-30), x: 1 } }; Y['w1_0:rec'].k.l = add(-1); tm.tmCold(Y, 'w1_0', D, noon(D)); ok(tm.knLv(Y['w1_0:prod'].k) === 5, 'a write a month after the last, with nothing seen that day, proves no month'); }
     ok(tm.rfWait(40, { p: 7 }) === 14 && tm.rfWait(40, { p: 14 }) === 28 && tm.rfWait(5, { p: 28 }) === 5 && tm.rfWait(0, null) === 1, 'a word waits longer than 14 days before it has held for two weeks, or than 28 after');
     /* "didn't know": its writing comes first, but after a 聽寫 that is tomorrow; written right it keeps its rung, since he had just seen it */
     const Y = mk([[4, 4], [6, 6]], [[-10, -9, null, null], [2, 3, null, 6]]); for (let i = 0; i < 4; i++) Y.cards[`w1_${i}:prod`] = { st: 'rev', S: 7, D: 5, reps: 5, lapses: 0, last: noon(add(-3)), t: { r: 5, d: add(4), l: add(-3), g: 3, n: 5, f: add(-10) } };
@@ -313,6 +316,19 @@ function selftest() {
     const Z = mk([[4, 4], [6, 6]], [[-10, -9, null, null], [1, 3, null, 6]]); Z.cards['w1_2:prod'] = { st: 'rev', S: 7, D: 5, reps: 5, lapses: 0, last: noon(add(-3)), t: { r: 5, d: add(4), l: add(-3), g: 3, n: 5, f: add(-10) } }; Z.cards['w1_2:rec'] = { st: 'rev', w: D, k: { p: 0, b: 0, y: '', l: D, x: 1 } };
     ok(/ w2_/.test(first(Z, D)), 'the 聽寫 of tomorrow does not come before a word he could not read: ' + first(Z, D));
     tm.tmGrade(Z.T, Z.M, Z.cards, 'w1_2', 1, D, noon(D)); ok(Z.cards['w1_2:prod'].t.r === 1, 'missed in writing as well, it stays on its rung'); }
+  /* the day of a 聽寫 (v94): the morning look's words, and the teacher's mark on a day gone by */
+  { const X = mk([[8, 5]], [[0, 1, null, 5]]), put = (i, t, o) => { X.cards[`w1_${i}:prod`] = Object.assign({ st: 'rev', S: 1, D: 5, reps: 3, lapses: 0, last: noon(t.l || D), t: Object.assign({ d: D, f: add(-9) }, t) }, o); };
+    put(0, { r: 4, l: add(-1), g: 3, n: 4 }); put(1, { r: 1, l: add(-1), g: 3, n: 1, f: add(-1) }); put(2, { r: 1, l: add(-1), g: 1, n: 3 }); put(3, { r: 2, l: add(-1), g: 2, n: 3 }, { k: { p: 1, b: 0, y: add(-2), l: add(-1) } }); put(4, { r: 0, d: D, l: '', g: 0, n: 0, f: add(-1) });
+    put(5, { r: 4, l: add(-8), g: 3, n: 4 }, { k: { p: 3, b: 0, y: add(-8), l: add(-8) } }); put(6, { r: 1, d: add(1), l: D, g: 3, n: 1, f: D });
+    const ids = X.M.lessons[0].sets[0].ids, look = n => tm.tmLook(X.cards, ids, D, n).join(' '); ok(look(12) === 'w1_2 w1_3 w1_4 w1_7 w1_1 w1_5', 'the morning look is not missed, shaky, never written, written on one day, faded: ' + look(12)); ok(look(3) === 'w1_2 w1_3 w1_4', 'the morning look holds more than it may');
+    const day = add(-6), mark = (i, g) => tm.tmMarked(X.T, X.M, X.cards, `w1_${i}`, g, day, D, noon(D)), c = i => X.cards[`w1_${i}:prod`], keep = i => JSON.stringify(c(i));
+    mark(7, 3); ok(c(7).t.r === 4 && c(7).t.l === day && c(7).t.d === add(-3) && tm.knNow(tm.knOf(c(7)), day) === 'fresh', 'a word never started and right in class is not a cold write of that day: ' + keep(7));
+    put(8, { r: 3, l: add(-13), d: add(-10), g: 3, n: 3, f: add(-15) }); mark(8, 3); ok(c(8).t.r === 4 && c(8).t.l === day && c(8).t.n === 4 && tm.knLv(c(8).k) === 3, 'right in class a week after its last write does not prove a week: ' + keep(8));
+    put(9, { r: 5, l: add(-13), d: add(1), g: 3, n: 6 }, { k: { p: 7, b: 0, y: add(-13), l: add(-13) } }); mark(9, 1); ok(c(9).t.r === 1 && c(9).t.d < D && c(9).lapses === 1 && c(9).k.x === 1 && c(9).k.b === 7, 'wrong in class is not a miss of that day: ' + keep(9));
+    put(10, { r: 5, l: add(-2), d: add(5), g: 3, n: 6 }, { k: { p: 7, b: 0, y: add(-2), l: add(-2) } }); const was = keep(10); mark(10, 3); ok(keep(10) === was, 'right in class changed a word written since'); mark(10, 1); ok(c(10).t.r === 2 && c(10).t.d === add(-1) && c(10).t.l === add(-2) && tm.knLv(c(10).k) === 1 && c(10).k.b === 7 && c(10).lapses === 1, 'wrong in class, and written since, keeps its level: ' + keep(10));
+    put(11, { r: 4, l: day, d: add(-3), g: 3, n: 4 }); const same = keep(11); mark(11, 3); ok(keep(11) === same, 'a word written right in the app that day counted twice'); mark(11, 1); ok(c(11).t.r === 1 && c(11).t.g === 1 && c(11).t.n === 4, 'the teacher’s mark does not count over his own of that day: ' + keep(11));
+    ok(c(7).last > noon(day) && c(7).last < noon(day) + 3600000 * 2 && c(7).mk === noon(D), 'a mark for a day gone by is not dated that day: ' + keep(7)); const early = c(7).last; delete X.cards['w1_7:prod']; tm.tmMarked(X.T, X.M, X.cards, 'w1_7', 1, day, D, noon(D) + 120000); ok(c(7).last > early, 'of two marks on two devices the later is not the later');
+    put(12, { r: 3, l: day, d: add(-5), g: 1, n: 4 }); const redone = keep(12); X.cards['w1_12:prod'].t.a = undefined; mark(12, 3); ok(keep(12) === redone, 'missed, written again and right that day, the mark moves it a second time: ' + keep(12)); }
   /* the pinyin he types: numbers or marks, Taiwan's readings, and what was off */
   { const g = (x, p, zh) => tm.rfCheck(x, p, zh).g, off = (x, p, zh) => tm.rfSayOff(tm.rfCheck(x, p, zh), x);
     ok(g('li3xiang3', 'lǐxiǎng', '理想') === 3 && g('lǐ xiǎng', 'lǐxiǎng', '理想') === 3 && g('li3xiang4', 'lǐxiǎng', '理想') === 2 && g('ni3xiang3', 'lǐxiǎng', '理想') === 2 && g('hao3', 'lǐxiǎng', '理想') === 1 && g('', 'lǐxiǎng', '理想') === 1, 'typed pinyin is not graded: ' + ['li3xiang3', 'li3xiang4', 'ni3xiang3', 'hao3'].map(x => g(x, 'lǐxiǎng', '理想')));

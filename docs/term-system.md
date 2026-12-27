@@ -95,6 +95,7 @@ Undo takes back the last answer exactly (the card, the day's count, the hard lis
 
 1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days, and since v93 still fresh: within the days its proof covers), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
 2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Time on paper** beside it.
+   On the day of a 聽寫 or test its line stands above that: **Morning look** until noon, **How did 聽寫 1 go?** after it (v94, below).
 3. **Coming up**: the next three dated things after that, each a button that opens its rehearsal (v70). A workbook is a plain line.
 4. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).
 
@@ -109,6 +110,13 @@ Gone in v92, from Today, Review and the tabs (Catch-up's and My words' numbers t
 - **The end** (`tmSitDone`), the same however he stops: what he did ("32 minutes · 6 new characters · 14 words written · 生詞一 went from 9 to 15 ready"), **Keep going** (the same amount again) and **Done**. Nothing says what was left.
 - **What waited for a finished day** (class words, the Core 1000, the crash course's words: "once the day's set is done", which a day behind never is) no longer waits and never comes by itself: a button under the end screen and in the word's own list brings in as many as Settings says, each time it is tapped (`lvTake`, `tmCrashStart`).
 - **The clock, his pace and the record** are in [study-data.md](study-data.md).
+
+### The day of a 聽寫 (v94)
+
+- **Until noon, the morning look** (`tmLook`): at most twelve words of the set, about 25 seconds each, as a rehearsal: missed or shaky the last time, never written, written on one day only, then faded. Nothing qualifies: "You are ready".
+- **From noon, "How did 聽寫 1 go?"** until the lesson's test is over (a test: a week), or until he answers or says "Don't ask". He taps the words marked wrong and saves. Each mark is that day's write, once: ✗ a miss, the others right (`tmWrite`; for a day gone by `tmMarked`). A test counts only the words he says were on it. Undo puts back the cards, the counts and the hard list.
+- **Ready against right:** how many of the set were ready is kept before the day's first write. My study shows both in one table, and after three results and ten ready words one line says whether "ready" is too generous.
+- **A past one** is filled in from its lesson's sheet in the Library.
 
 ### One word, one record (v70)
 

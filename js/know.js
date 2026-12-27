@@ -92,8 +92,8 @@ const KN_WAITS=[[1,1,1],[3,2,4],[7,5,10],[14,11,20],[28,21,60]];
 function knWaits(days){
   const out=KN_WAITS.map(([g])=>({g,n:0,ok:0})), last={};
   Object.keys(days||{}).sort().forEach(day=>sdAnswers(days[day]).forEach(o=>{
-    if(!'npwac'.includes(o.k))return;
-    const d=last[o.id]; last[o.id]=day; if(o.k!=='w'||!d||d===day)return;
+    if(!'npwace'.includes(o.k))return;
+    const d=last[o.id]; last[o.id]=day; if((o.k!=='w'&&o.k!=='e')||!d||d===day)return;
     const gap=tmNum(day)-tmNum(d), i=KN_WAITS.findIndex(x=>gap>=x[1]&&gap<=x[2]); if(i<0)return;
     out[i].n++; if(+o.g>=3)out[i].ok++;
   }));
@@ -132,7 +132,7 @@ function knTwo(id){
 const knLines=id=>knLinesOf({r:knGet(id,'r'),w:knGet(id,'w')});
 function knLinesOf(ks){
   const d=tmToday(); return ['r','w'].filter(x=>x in ks).map(x=>{const k=ks[x], n=knSince(k,d);
-    return `<div class="kn-line"><i class="kn-sw ${knCls(k,d)}"></i><b>${KN_WAY[x]}</b><span>${esc(knSay(k,d,x))}${n>=0?`<small> · last right ${n===0?'today':n===1?'yesterday':n+' days ago'}</small>`:''}</span></div>`;}).join('');
+    return `<div class="kn-line"><i class="kn-sw ${knCls(k,d)}"></i><b>${KN_WAY[x]}</b><span>${esc(knSay(k,d,x))}${n>=0&&!k.e?`<small> · last right ${n===0?'today':n===1?'yesterday':n+' days ago'}</small>`:''}</span></div>`;}).join('');
 }
 /* a bar cut by level, the longest held first, faded parts paler: on(part) is the js a tap runs, or nothing */
 function knParts(o){
@@ -174,7 +174,7 @@ function knWeek(from,to){
   const up=[], ids=new Set(); let slip=0;
   const see=(id,way)=>{const k=knGet(id,way);if(k&&k.u&&k.u>=from&&k.u<=to&&knLv(k)>=3)up.push({id,way,lv:knLv(k)});};
   WORDS.forEach(w=>{see(w.id,'r');see(w.id,'w');}); if(S.my&&S.my.w)Object.keys(S.my.w).forEach(id=>{see(id,'r');see(id,'w');});
-  const was=new Set(); for(let n=tmNum(from);n<=tmNum(to);n++)sdAnswers(sdDay(tmStr(n))).forEach(o=>{if((o.k==='w'||o.k==='r')&&o.g==='1'&&o.gap>=0&&!was.has(o.k+o.id)){was.add(o.k+o.id);slip++;ids.add(o.id);}});
+  const was=new Set(); for(let n=tmNum(from);n<=tmNum(to);n++)sdAnswers(sdDay(tmStr(n))).forEach(o=>{const k=o.k==='e'?'w':o.k;if((k==='w'||k==='r')&&o.g==='1'&&o.gap>=0&&!was.has(k+o.id)){was.add(k+o.id);slip++;ids.add(o.id);}});
   return {up,slip,ids:[...ids]};
 }
 /* "4 h 10 studied · 11 new characters · 23 words reached 1 week or more · 6 slipped"; nothing for a week with nothing in it */

@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=93;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=94;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -169,6 +169,9 @@ function logCount(isNew){
   const k=dkey(new Date()), e=S.log[k]=S.log[k]||{rev:0,new:0}; e.by=e.by||{};
   const own=e.by[DEVICE.id]=e.by[DEVICE.id]||[0,0]; e[isNew?'new':'rev']=(e[isNew?'new':'rev']||0)+1; own[isNew?1:0]++;
 }
+/* an answer taken back: this device's share of day `k` stays in the count though it came to nothing, or another copy's older
+   share of it would be put back in (mgShares, js/merge.js) */
+function logKeep(k){const e=S.log[k]=S.log[k]||{rev:0,new:0};e.by=e.by||{};e.by[DEVICE.id]=e.by[DEVICE.id]||[0,0];}
 function rate(cid,g){
   const now=Date.now(), today=dkey(new Date()), gram=isGram(cid);
   const fresh=!S.cards[cid]||S.cards[cid].st===undefined, introBefore=S.intro[today]||0;

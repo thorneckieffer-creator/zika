@@ -45,7 +45,7 @@ function mtApply(wid,r){
   S.hard=(S.hard||[]).filter(x=>x!==wid);
   /* how long the word had held goes on from here (js/know.js): ★ is a write of today that was right, any other pile one
      that was not, and a pile of a word he cannot read says as much of its reading. A word with nothing proved keeps an empty card. */
-  const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday())}:{};};
+  const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday(),way==='prod'?tmSeen(S.cards,wid,tmToday()):'')}:{};};
   if(r==='m'){const n=next('prod',3);markMastered(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],n);return;}
   const w=next('prod',1), rd=next('rec',r==='h'||r==='s'?1:2);
   if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]=w;return;}
@@ -61,11 +61,11 @@ function mtMark(r){
   mtRender();
 }
 function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();sdUndo(u.sd);
-  MODES.forEach((m,i)=>{const c=u.cards[i];if(c)S.cards[cardId(u.wid,m)]=c;else delete S.cards[cardId(u.wid,m)];});
+  MODES.forEach((m,i)=>mgBack(S,S.cards,cardId(u.wid,m),u.cards[i]||undefined));
   S.hard=(S.hard||[]).filter(x=>x!==u.wid);if(u.hard)S.hard.push(u.wid);
   S.pick=(S.pick||[]).filter(x=>x!==u.wid);if(u.pick)S.pick.push(u.wid);
   if(u.prev)T.res[u.wid]=u.prev;else delete T.res[u.wid];
-  if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];}
+  if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];logKeep(u.lk);}
   if(tmOnLadder(u.wid)||tmHas(u.wid)){QV++;try{tmRecord();}catch(e){}}   /* the ladder's line for today, worked out again from the restored card */
   T.i=u.i;MT.revealed=false;save();mtRender();}
 /* counts per pile, for the whole test or one lesson; w = can read but not write, x = cannot read yet */

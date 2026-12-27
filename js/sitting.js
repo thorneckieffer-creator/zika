@@ -50,7 +50,7 @@ function tmSitNext(){
     if(!n&&day)SD.over=goal?'goal':'none';
   }
   if(!n||n.id!==TS.cur||n.kind!=='read')TS.draft='';
-  TS.cur=n?n.id:null; TS.kind=n?n.kind:''; TS.how=n&&n.how||'see'; TS.typed=null; TS.revealed=!!(n&&n.shown);
+  TS.cur=n?n.id:null; TS.kind=n?n.kind:''; TS.how=n&&n.how||'see'; TS.typed=n&&n.typed||null; TS.revealed=!!(n&&n.shown);
   if(SD.over)sdHold();                          /* closed here, the app opens on Start and not on Carry on */
   if(!(n&&n.shown))TS.peek='';                  /* a new card starts unpeeked; an undone one keeps what it had */
   tmSitRender();
@@ -63,14 +63,14 @@ function tmSitCapped(){return !!TS.cur&&TS.peek===TS.cur;}
 /* everything one answer can change, so that undo is exact */
 function tmSitSnap(){
   const cid=TS.cur+(TS.kind==='read'?':rec':':prod'), deck=tmDeckOf(TS.cur), T=tmGet(), day=tmToday(), copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,had:cid in deck,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:''});
+  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:''});
   if(TS.undo.length>25)TS.undo.shift();
 }
 function tmSitUndo(){
   const u=TS.undo.pop(); if(!u)return;
   const cid=u.cid, deck=tmDeckOf(u.id), T=tmGet();
-  if(u.had)deck[cid]=u.card; else delete deck[cid];
-  S.log=u.log; S.hard=u.hard;
+  mgBack(S,deck,cid,u.card);
+  S.log=u.log; logKeep(dkey(new Date())); S.hard=u.hard;
   if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
   sdUndo(u.sd);
   TS.n=u.n; TS.right=u.right; TS.rf=u.rf; TS.rg=u.rg; TS.peek=u.peek===u.id?u.id:''; QV++; save();
