@@ -16,6 +16,7 @@ function drillMiss(wid,mode){
 /* the drills, in the order their tiles are shown: [mode, name, what it is] */
 const DMODES=[
   ['reh','聽寫 rehearsal','a set, as in class · hear it all, write it all, mark it'],
+  ['slip','Your slips','the characters you write wrong · see what differs, then write them'],
   ['sn','句子 Sentences','排一排 · 填一填 · 聽一聽 · 說一說 · 翻一翻 · rounds of ten'],
   ['rec','認字 Recognition','see it · know it'],
   ['wp','句型 Which pattern?','他十點＿＿來 · 就 or 才？ · the test that decides'],
@@ -115,7 +116,7 @@ function drillGrade(g){
   if(q.peek&&g===3)g=2;
   if(g===1&&!q._requeued)dq.qs.push(Object.assign({},q,{_requeued:true,_played:0,peek:0}));
   sdAnswer('w',q.w.id,g); if(g===3)dq.ok++;
-  if(!tmWrite(q.w.id,g)&&g===1)drillMiss(q.w.id,'prod');
+  slWrote(q.w.id,g); if(!tmWrite(q.w.id,g)&&g===1)drillMiss(q.w.id,'prod');
   dq.state='done';renderDrill();
 }
 /* a 聽寫 round over given words, straight to the first: Review's "extra writes", a lesson's "try it first" */

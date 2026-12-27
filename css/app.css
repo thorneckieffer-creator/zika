@@ -1862,4 +1862,13 @@ body.focus .sd-ask{top:calc(env(safe-area-inset-top) + 8px)}   /* no top bar the
 .pd-stage .rh-num{margin:0}
 .pd-skip{text-align:center;margin-top:12px}
 .grades button.on{background:var(--tint);border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+/* your slips (js/slips.js): a character beside the one he mixes it up with, what differs in colour */
+.sl-two{display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.sl-t{display:flex;flex-direction:column;align-items:center;gap:4px;width:140px;min-width:0;text-align:center}
+.sl-zi{width:100%;aspect-ratio:1;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.sl-zi svg{width:100%;height:100%;fill:var(--ink)} .sl-zi svg .on{fill:var(--red)}
+.sl-w{font-size:var(--fs4);text-align:center}
+.dc-slip{font-size:var(--fs2);color:var(--ink);margin:8px 0}
+/* Ask Claude (js/ask.js) */
+.ak{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px} .ak .link{padding:8px 0;font-size:var(--fs2)} .qbox .ak{justify-content:center}
 html{--zika-css-whole:1}

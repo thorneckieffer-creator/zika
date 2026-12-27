@@ -192,6 +192,7 @@ function bootBusy(){
     case 'usage':return UQ.scr==='quiz'&&!!UQ.q&&UQ.i<UQ.q.length;
     case 'story':return RD.i>=0;
     case 'reh':return RH.phase==='play'||RH.phase==='ask';
+    case 'slip':return !!SL.step&&SL.step!=='end';
     case 'tcoach':return tcRound();
   }
   return false;
@@ -297,6 +298,7 @@ function bootListen(){
     else if(dq.state==='reveal'&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='2'&&!tmOnLadder(q.w.id))return;drillGrade(+e.key);}
   },true);
   document.addEventListener('keydown',rhKey,true);   /* 聽寫 rehearsal (js/rehearse.js) */
+  document.addEventListener('keydown',slKey,true);   /* Your slips (js/slips.js) */
   document.addEventListener('keydown',snKey,true);   /* 句子 Sentences (js/sentences.js) */
   document.addEventListener('keydown',lsKey,true);   /* 聽力 Listening, TOCFL practice (js/listen.js) */
   document.addEventListener('visibilitychange',lsWake);   /* the voice stopped while the screen was locked */

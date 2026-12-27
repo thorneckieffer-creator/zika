@@ -31,7 +31,7 @@ const pdHere=()=>pdOn()&&TS.on&&!!TS.cur&&TS.kind!=='read'&&pdHan((tmW(TS.cur)||
 /* Paper · Screen */
 function pdPut(on){
   pdEnd(); shUi('pad',on?'screen':null); if(on)loadStrokes(); else{if(!pdInked(PD.sheet))PD.sheet=null;PD.fix=null;const id=RH.ids[RH.i];if(RH.phase==='play'&&!pdInked(RH.ink[id]))delete RH.ink[id];}   /* a word he writes on paper after all is not an empty box */
-  if(view==='set')renderSet(); else if(view==='rev'&&TS.on)tmSitRender(); else if(view==='drill'&&drillMode==='reh')rhRender();
+  if(view==='set')renderSet(); else if(view==='rev'&&TS.on)tmSitRender(); else if(view==='drill'&&drillMode==='reh')rhRender(); else if(view==='drill'&&drillMode==='slip'){SL.s=null;slRender();}
 }
 function pdSwitch(){const s=pdOn();return `<div class="seg pd-sw" role="group" aria-label="write on">${[['Paper',0],['Screen',1]].map(([t,v])=>`<button type="button" class="${s===!!v?'on':''}" aria-pressed="${s===!!v}" onclick="pdPut(${v})">${t}</button>`).join('')}</div>`;}
 
@@ -46,7 +46,7 @@ const pdTools=()=>`<div class="pd-tools"><button class="btn sm ghost" type="butt
 const pdPage=()=>document.getElementById(view==='drill'?'vDrill':'vRev');
 const pdAll=q=>[...pdPage().querySelectorAll(q)];
 /* which sheet a canvas belongs to */
-function pdOf(c){return c.closest('#vDrill')?RH.ink[c.closest('.pd').dataset.id]:PD.fix&&c.closest('.pd-fix')?PD.fix.s:PD.sheet;}
+function pdOf(c){return c.closest('#vDrill')?drillMode==='slip'?SL.s:RH.ink[c.closest('.pd').dataset.id]:PD.fix&&c.closest('.pd-fix')?PD.fix.s:PD.sheet;}
 /* The boxes he writes in are as large as fits with the buttons under them and nothing to scroll: side by side, two in a
    row on a phone (three for a word of five or more). Measured on the page as it is, with the boxes at nothing. */
 function pdFit(root){

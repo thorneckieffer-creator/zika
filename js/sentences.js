@@ -117,27 +117,36 @@ const SN_MODES=[
   ['fix','改一改','Fix it','what a student said in class: put it right, then see how the teacher put it']];
 let SN={mode:'build',hard:false,scope:'week',today:new Set(),R:null,back:''};
 function snOpen(){drillMode='sn';dq=null;SN.R=null;SN.back='';go('drill');snLoad().then(()=>{if(view==='drill'&&drillMode==='sn')renderDrill();});}
-function snExit(){recKill();try{speechSynthesis.cancel();}catch(e){}const b=SN.back;SN.R=null;drillMode=null;dq=null;if(b&&b!=='drill')go(b);else go('drill');}
+function snExit(){recKill();try{speechSynthesis.cancel();}catch(e){}const b=SN.back;SN.R=null;drillMode=null;dq=null;shBackTo(b);}
 /* a round: from the menu, from a grammar point (Build 5), from Today (today's words) */
 function snRun(mode,scope,n,title,back){
   snLoad().then(ok=>{
     if(!ok){toast('The sentences did not load: check the connection and try again');return;}
-    const qs=snChoose(mode,scope,n||10).map(s=>snQ(mode,s));
-    if(!qs.length){toast('No sentences for that yet');return;}
-    recKill(); recState=null;
-    SN.mode=mode; SN.R={mode,qs,k:0,ok:0,title:title||'',scope}; if(back)SN.back=back;
-    drillMode='sn'; dq=null; if(view!=='drill')go('drill'); else renderDrill();
+    SN.mode=mode; snBegin(mode,snChoose(mode,scope,n||10).map(s=>snQ(mode,s)),scope,title,back);
   });
+}
+function snBegin(mode,qs,scope,title,back){
+  if(!qs.length){toast('No sentences for that yet');return;}
+  recKill(); recState=null; SN.R={mode,qs,k:0,ok:0,title:title||'',scope}; if(back)SN.back=back;
+  drillMode='sn'; dq=null; if(view!=='drill')go('drill'); else renderDrill();
 }
 function snStart(){snRun(SN.mode,SN.scope,10);}
 function snGram(gid){const p=GP[gid]&&GP[gid].p;snRun('build','g:'+gid,5,'排一排 · '+(p?p.t.split(' · ')[0]:'a grammar point'),'gram');}
-/* on Today, once words have been written: ten sentences with them */
+/* at the end of a session, once words have been written: which they were */
 function snTodayIds(){
   const today=tmToday(), out=[];
   try{tmM().lessons.forEach(Lm=>Lm.sets.forEach(s=>s.ids.forEach(id=>{const t=tmWordSt(id);if(t&&(t.l===today||t.a===today))out.push(id);})));}catch(e){}
   return out;
 }
-function snFromToday(){SN.today=new Set(snTodayIds());snRun(SN.mode,'today',10,'Today’s words','home');}
+/* two sentences with today's words, one filled in and one heard and written, each around another word */
+function snTwo(){
+  SN.today=new Set(snTodayIds());
+  snLoad().then(ok=>{
+    if(!ok){toast('The sentences did not load: check the connection and try again');return;}
+    const a=snChoose('fill','today',1)[0], b=snChoose('hear','today',2).find(s=>!a||s.key!==a.key);
+    snBegin('two',[a&&snQ('fill',a),b&&snQ('hear',b)].filter(Boolean),'today','Today’s words','rev');
+  });
+}
 
 /* one question */
 function snQ(mode,s){
@@ -166,7 +175,7 @@ function snHearIt(){const q=snCur();if(q)snSpeak(q.s.zh,Math.min(LS.rate,0.85));
 function snMark(ok){
   const q=snCur(); if(!q||q.state==='done')return;
   sdAnswer('s',q.s.key,ok?3:1); q.state='done'; q.ok=ok; if(ok)SN.R.ok++; snLog(ok);
-  if(q.mode==='hear'&&byId[q.s.key]&&tmOnLadder(q.s.key)){const b=JSON.stringify(tmWordSt(q.s.key));tmWrite(q.s.key,ok?3:1);if(JSON.stringify(tmWordSt(q.s.key))!==b)q.wrote=1;}
+  if(q.mode==='hear'&&byId[q.s.key]&&tmOnLadder(q.s.key)){const b=JSON.stringify(tmWordSt(q.s.key));tmWrite(q.s.key,ok?3:1);if(ok)slWrote(q.s.key,3);if(JSON.stringify(tmWordSt(q.s.key))!==b)q.wrote=1;}
   haptic(ok?'good':'again'); renderDrill();
   if(q.mode==='build'||q.mode==='fill')setTimeout(()=>{if(snCur()===q)snHearIt();},200);
 }
@@ -203,6 +212,12 @@ function snShow(){const q=snCur();if(!q||q.state!=='ask')return;const i=document
 function snBoth(){const q=snCur();if(!q)return;snSpeak(q.s.zh,0.85,()=>setTimeout(recPlay,250));}
 
 /* ---------- drawing it ---------- */
+/* Ask Claude about the sentence's word or pattern (js/ask.js). A sentence from his class is his class's: only the word goes along */
+function snAsk(q){
+  const s=q.s, x=Object.assign(s.src?{}:{in:s.zh},!s.src&&!q.ok&&(q.mode==='fill'||q.mode==='build')?{mine:q.mode==='fill'?q.chosen:q.mine.join(''),right:q.mode==='fill'?q.t:s.zh}:{});
+  if(byId[s.key])return akWord(byId[s.key],x); if(s.g)return akGram(s.g,x); if(s.key.startsWith('g:'))return akGram(s.key.slice(2),x);
+  if(!/^cl?:/.test(s.key))return ''; const t=s.key.replace(/^cl?:/,''), w=tmW(lvMine()[t])||{}; return akHtml(Object.assign({t,p:w.p,m:w.m},x));   /* a word of the Core 1000, or one said in class */
+}
 const snSrc=s=>s&&s.src?`<span class="sn-src" title="${s.src==='老師'?'said in class by the teacher':'a classmate’s sentence the teacher accepted'}">${s.src}</span>`:'';
 function snSentHtml(s){return `<div class="sn-model"><div class="zh sn-zh">${snSrc(s)}${dcZh(s.zh)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>
   ${S.settings.showPy!==false?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}<div class="small muted">${esc(s.en)}</div></div>`;}
@@ -268,7 +283,7 @@ function snRender(){
   el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*R.k/R.qs.length)}%"></i></div>
     <div class="rev-top"><span class="mtag rec">${esc(M[1]+' · '+M[2])}</span><span>${R.k+1} / ${R.qs.length} · ${R.ok} right · <span class="link" onclick="snExit()">exit</span></span></div>
     <div class="qbox sn-box">${R.title?`<div class="small muted" style="text-align:center;margin-bottom:4px">${esc(R.title)}</div>`:''}${body}
-      ${done?`<div class="qfoot"><button class="btn big" onclick="snNext()">${R.k+1<R.qs.length?'Next':'Finish'}</button></div>`:''}</div>`;
+      ${done?`<div class="qfoot"><button class="btn big" onclick="snNext()">${R.k+1<R.qs.length?'Next':'Finish'}</button></div>${snAsk(q)}`:''}</div>`;
   if(q.mode==='fill'&&SN.hard&&!done){const i=document.getElementById('snIn');if(i&&document.activeElement!==i)i.focus({preventScroll:true});}
 }
 function snMenu(el){
@@ -295,7 +310,7 @@ function snEnd(el){
   el.innerHTML=`<div class="card done"><div class="zhd zh">${R.ok>=R.qs.length*0.8?'太好了！':R.ok>=R.qs.length/2?'不錯！':'加油！'}</div>
     <div style="font-weight:600;font-size:var(--fs3)">${R.ok} of ${R.qs.length} right first time</div>
     <div class="small muted" style="margin-top:4px">Today: ${t.n} sentences · ${t.ok} right first time${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn ghost" onclick="snExit()">Done</button><button class="btn" onclick="snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)">Another round</button></div></div>`;
+    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn ghost" onclick="snExit()">Done</button><button class="btn" onclick="${R.mode==='two'?'snTwo()':'snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)'}">${R.mode==='two'?'Two more':'Another round'}</button></div></div>`;
   partyIfDone('#vDrill');
 }
 /* keys: space hears it again in 聽一聽 and 說一說; Enter goes on once a question is done */

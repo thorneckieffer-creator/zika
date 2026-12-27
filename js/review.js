@@ -8,6 +8,7 @@ let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false
 /* The Review tab. REV_OLD (the older books were asked for by name) and CRASH_SIT (Catch-up's ladder) are set by
    whoever starts it and used once. */
 function startReview(){
+  if(SIT_END){SIT_END=false;tmSitEnd();return;}
   if(CRASH_SIT){CRASH_SIT=false;REV_OLD=false;tmSitStart('crash');return;}
   if(!REV_OLD&&tmSitWanted()){if(RF.open)rfShow();else tmSitStart();return;}
   REV_OLD=false; TS.on=false; TS.cur=null;

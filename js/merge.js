@@ -21,6 +21,7 @@
      the older books' spread  its due days belong together: where both copies have had it, the one that began earlier gives
                     them, where one has, that one, for every card whose last review is the same on both sides (v88)
      devices        the union of both copies' rows (js/devices.js), keyed by device id: the row written later wins
+     slips          (v96) the same for the characters he writes wrong (js/slips.js), keyed by character
      everything else (settings, the term schedule, the exam, the up-next list) stays this side's.
    What it cannot know: a thing deleted on the other side (a word taken out of My words, a lesson's grammar cards
    removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
@@ -141,6 +142,7 @@ function mgDecks(liveIn,other,dev){
     if(old.my.c){live.my.c=live.my.c||{};mgCards(live.my.c,old.my.c,R,'my:',un,old.my.spare);}
   }
   if(live.devs||old.devs)live.devs=mgDevs(live.devs,old.devs);
+  if(live.slip||old.slip)live.slip=mgDevs(live.slip,old.slip);   /* a row a character, the later one wins */
   return {deck:live,report:R};
 }
 /* how many studied cards this side holds that the other lacks, or has studied later: what this side brings */
@@ -228,6 +230,7 @@ function mgSince(mine,late,day,dev){
   for(const d in (mine.log||{})){const s=(mine.log[d].by||{})[dev];if(d>=day&&s)out.log[d]={rev:s[0]||0,new:s[1]||0,by:{[dev]:s}};}
   for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
   for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
+  const sl={}; for(const c in (mine.slip||{}))if(late(mine.slip[c].at||0,''))sl[c]=mine.slip[c]; if(Object.keys(sl).length)out.slip=sl;
   const st=((mine.study||{}).days)||{}, own={};
   for(const d in st){
     const s=(st[d].s||[]).filter(x=>x.dv===dev&&late(x.e||0,'')), p=(st[d].p||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), q=(st[d].q||[]).filter(x=>x.dv===dev&&late(x.at||0,''));

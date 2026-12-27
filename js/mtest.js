@@ -54,9 +54,9 @@ function mtApply(wid,r){
   if(r==='h'){S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);}
 }
 function mtMark(r){
-  {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
+  {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),slip:JSON.stringify(S.slip||{}),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
   const T=mtGet(),wid=T.order[T.i];if(!wid)return;
-  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,r==='m'?3:1); mtApply(wid,r);T.res[wid]=r;haptic(r==='h'?'again':'good');
+  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,r==='m'?3:1); mtApply(wid,r); slWrote(wid,r==='m'?3:1);T.res[wid]=r;haptic(r==='h'?'again':'good');
   T.i++;MT.revealed=false;save();
   mtRender();
 }
@@ -65,6 +65,7 @@ function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();sdUndo(u.s
   S.hard=(S.hard||[]).filter(x=>x!==u.wid);if(u.hard)S.hard.push(u.wid);
   S.pick=(S.pick||[]).filter(x=>x!==u.wid);if(u.pick)S.pick.push(u.wid);
   if(u.prev)T.res[u.wid]=u.prev;else delete T.res[u.wid];
+  slBack(slRows(),JSON.parse(u.slip||'{}'),Date.now());
   if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];logKeep(u.lk);}
   if(tmOnLadder(u.wid)||tmHas(u.wid)){QV++;try{tmRecord();}catch(e){}}   /* the ladder's line for today, worked out again from the restored card */
   T.i=u.i;MT.revealed=false;save();mtRender();}

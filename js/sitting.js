@@ -70,14 +70,14 @@ function tmSitCapped(){return !!TS.cur&&TS.peek===TS.cur;}
 /* everything one answer can change, so that undo is exact */
 function tmSitSnap(){
   const cid=TS.cur+(TS.kind==='read'?':rec':':prod'), deck=tmDeckOf(TS.cur), T=tmGet(), day=tmToday(), copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:'',pad:PD.sheet});
+  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:'',pad:PD.sheet,slip:copy(S.slip)});
   if(TS.undo.length>25)TS.undo.shift();
 }
 function tmSitUndo(){
   const u=TS.undo.pop(); if(!u)return;
   const cid=u.cid, deck=tmDeckOf(u.id), T=tmGet();
   mgBack(S,deck,cid,u.card);
-  S.log=u.log; logKeep(dkey(new Date())); S.hard=u.hard;
+  S.log=u.log; logKeep(dkey(new Date())); S.hard=u.hard; slBack(slRows(),u.slip,Date.now());
   if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
   sdUndo(u.sd);
   PD.fix=null; PD.sheet=u.pad;
@@ -103,7 +103,7 @@ function tmSitGrade(g){
 }
 /* after an answer: a miss on the pad, and a new word to learn there, is written again first; then the next card */
 function tmSitThen(g){const s=pdOn()?PD.sheet:null;   /* written on paper after all: what is in the boxes is no answer */
-  PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(g===1&&TS.cur&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
+  PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(TS.cur&&TS.kind!=='new'){slWrote(TS.cur,g,s);save();}if(g===1&&TS.cur&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
 /* the answer into the record of his study, before the card changes; its name is kept for the undo */
 function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g,{pad:pdHere()&&pdInked(PD.sheet)});}
 function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();tmSitNote('n',0);TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);tmSitThen(1);}
@@ -245,6 +245,11 @@ function tmSitRender(){
 function tmSitFinish(){if(TS.typed)rfGrade(TS.typed.r.g);pdEnd();PD.fix=null;sdTouch();sdFlush();SD.over='stop';TS.cur=null;TS.kind='';sdHold();tmSitRender();}
 function tmSitMore(){sdMore();tmSitNext();}
 function tmSitLeave(){PD.fix=null;sdEnd();SD.over=0;TS.on=false;TS.page='';go('home');}
+/* back from what the last screen offers: the last screen again, and not a new session, which the Review tab would begin. What
+   he did meanwhile is his latest answer now, so "← back" has nothing to take back */
+let SIT_END=false;
+function tmSitBack(){if(SD.live&&SD.over){SIT_END=true;go('rev');}else go('home');}
+function tmSitEnd(){TS.on=true;TS.src='day';TS.page='';TS.cur=null;TS.kind='';TS.revealed=false;TS.undo.length=0;cur=null;rq=null;undoStack.length=0;tmSitRender();}
 /* the answers of a session, open or just finished, on this device */
 function tmSitAnswers(L){const D=tmMs(L.day);return sdAnswers(sdDay(L.day)).filter(o=>o.dv===L.dv&&D+o.t*1000>=L.s-1000);}
 /* what has now held for two weeks or a month, said once, on the last screen of the session it happened in */
@@ -272,12 +277,15 @@ function tmSitSaid(){
 function tmSitDone(el,p){
   const today=tmToday(), ev=tmNextDated(), weak=tmWeakest(20), said=tmSitSaid(), L=SD.live, read=!!L&&L.o==='r', left=p.left+p.again.length>0, more=read?!!rfNext(false,L.sc):left, up=L?tmSitUp(L):[], did=TS.n>0||!!SD.live&&(SD.live.a>0||sdMs()>=30000);
   let old=0; try{old=dueCount();}catch(e){}
+  const slips=slN();
   const offer=(t,d,js)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm ghost" onclick="${js}">Start</button></div>`;
   const evName=ev?sdEvName(ev)+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';
   const F=rfAny()&&!read?rfTally(rfIds('all'),S.cards,today):null;
   const offers=[read&&left?offer('Write','new words and the writes that are due',`tmSitStart('write')`):'',
     F&&rfNext(true)?offer('Refresh',`flashcards of the past lessons, ${F.fade+F.slip?F.fade+F.slip+' of '+F.n+' words fading':F.n+' words'}`,'rfOpen()'):'',
-    snTodayIds().length?offer('Sentences','ten sentences with the words you wrote today','snFromToday()'):'',
+    slips?offer('Your slips',`${slips} character${slips===1?'':'s'} you write wrong · ${slMin(slips)}`,'slStart()'):'',
+    snTodayIds().length?offer('Two sentences','with today’s words · 1 minute','snTwo()'):'',
+    lsDue()?offer('One listening',`from Lesson ${lnInBook(shLesson())} · 1 minute`,'lsOne()'):'',
     ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
       ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}, then the lesson’s patterns`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',

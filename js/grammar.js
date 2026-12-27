@@ -265,6 +265,7 @@ function gramCard(p,i,x){
     ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
     ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
     <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),'Notion ↗ this point')}</span>`:''}</div>
+    ${akGram(p.id)}
   </div>`;
 }
 
@@ -486,6 +487,7 @@ function wpPick(i){
 function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();window.scrollTo(0,0);}
 function wpHome(){WP.qs=null;wpRender();window.scrollTo(0,0);}
 function wpStop(){WP.qs=null;drillMode=null;renderDrill();}
+const wpSay=o=>o===WP_NONE?'nothing, no word goes there':o;   /* the same, for the question to Claude */
 function wpOpt(o){return o===WP_NONE?'∅ nothing':esc(o);}
 function wpRender(){
   const el=document.getElementById('vDrill');if(!el||drillMode!=='wp')return;
@@ -536,7 +538,8 @@ function wpRender(){
     <div class="opts ${pick?'sm':''}" ${pick?'style="grid-template-columns:1fr"':''}>${it.opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(WP.chosen===i?'wrong':'')):''}" onclick="wpPick(${i})">${done&&pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${esc(q.why)}</div>
     <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}${p.pts&&p.pts[q.a]&&GP[p.pts[q.a]]?' '+notionA(notionGram(p.pts[q.a],GP[p.pts[q.a]].l)):''}</div>
-    <div class="wp-side">${sides.map(s=>`<div class="wp-row${s[0]===q.a?' on':''}"><b class="zh">${wpOpt(s[0])}</b><span class="z zh">${dcZh(s[1])}</span><span class="e">${esc(s[2])}</span></div>`).join('')}</div>`:''}
+    <div class="wp-side">${sides.map(s=>`<div class="wp-row${s[0]===q.a?' on':''}"><b class="zh">${wpOpt(s[0])}</b><span class="z zh">${dcZh(s[1])}</span><span class="e">${esc(s[2])}</span></div>`).join('')}</div>
+    ${akHtml({t:p.zh,m:'which one fits?',l:q.l,in:pick?q.en:`${q.zh.replace('⬚','＿')} (${q.en})`,mine:right?'':wpSay(it.opts[WP.chosen]),right:wpSay(q.a)})}`:''}
   </div>
   <div class="qfoot wp-foot" style="margin-top:12px">${done?`<button class="btn" onclick="wpNext()">Next →</button>`:''}<button class="btn ghost sm" onclick="wpHome()">Stop</button></div>`;
 }

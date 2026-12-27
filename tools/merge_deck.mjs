@@ -128,6 +128,9 @@ function selftest() {
   /* a mark put in a day late (tmMarked, js/term.js) is dated the day of the class: what another device wrote after it stays */
   const noon = Date.parse(SD + 'T12:00:00+08:00'), tw = (last, r, o) => Object.assign({ st: 'rev', S: 1, D: 5, due: 0, last, reps: 2, lapses: 0, days: 2, t: { r, d: SD, l: SD, g: 3, n: 2, f: SD } }, o), ma = clone(sa), mb = clone(sa); ma.cards['w9:prod'] = tw(noon + 72000000, 1); mb.cards['w9:prod'] = tw(noon + 1500, 6, { mk: noon + 80000000 });
   ok('a late mark does not undo a write made after the class', [mergeDecks(ma, mb).deck, mergeDecks(mb, ma).deck].every(d => d.cards['w9:prod'].t.r === 1));
+  /* the characters he writes wrong (v96): a row a character, the later one, so that one closed or taken back stays so */
+  const s1 = clone(sa), s2 = clone(sa); s1.slip = { 網: { at: 5, id: 'w1', l: SD, c: [], w: { 綱: 1 } }, 感: { at: 9, c: [SD, SD] } }; s2.slip = { 網: { at: 7, id: 'w1', l: SD, c: [SD], w: { 綱: 1 } }, 感: { at: 4, id: 'w2', l: SD, c: [], m: { 12: 2 } }, 末: { at: 1, c: [] } };
+  ok('the slips of two copies: the later row of each character', [mergeDecks(s1, s2).deck, mergeDecks(s2, s1).deck].every(d => Object.keys(d.slip).sort().join('') === ['網', '感', '末'].sort().join('') && d.slip['網'].c.length === 1 && !d.slip['感'].m));
   /* an answer taken back (mgBack) goes back on the devices that had it already, a real answer given since stays, and a mark for a day gone by put in on a clock ahead is known as such */
   const wb = clone(sa), wc = clone(sa), wd = clone(sa), w9 = d => (d.cards['w9:prod'].t || {}).r; ma.cards['w8:prod'] = tw(noon + 9000, 4);
   wb.cards = clone(ma.cards); wc.cards = clone(ma.cards); wd.cards = clone(ma.cards); app.mgBack(wc, wc.cards, 'w9:prod', tw(noon - 864e5, 3)); app.mgBack(wc, wc.cards, 'w8:prod', undefined); wd.cards['w9:prod'] = tw(noon + 72000900, 5);

@@ -6,6 +6,14 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **On the branch `build/v91-daily-loop`, not pushed to `main`:** [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), seven releases, built in the cloud at his word of 26 December ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."). Each release waits for his yes before `main`. While that branch is open, build nothing of prompt 13 anywhere else.
 
+## v96 (prompt 13, Release 6): his slips, words in use, Ask Claude
+
+- **What it is:** the characters he writes wrong, and how, kept from every write (`js/slips.js`), offered under the end of a session; two sentences and one listening there too; a question for Claude on a word, a point or a sentence he got wrong (`js/ask.js`).
+- **A device still on v95 knows nothing of `S.slip`** and can leave it out of the deck it sends. Open every device once after a release.
+- **Not tested:** whether the Claude app on his iPhone and iPad opens the link with the question filled in; **Copy the question** is there for that.
+- **The checker:** `verify-app` passed this release (3a6e22581f20) before the last repairs of v94 and v95 were carried into it; with them it was checked as part of v97 (81e8eb8e6da3).
+- **Known, small, for later:** a learner on Book 1 is offered "Two sentences".
+
 ## v95 (prompt 13, Release 5): the writing pad
 
 - **What it is:** Paper · Screen on the question side; on Screen he writes in empty boxes with a finger or a Pencil, and the app marks the strokes against the Ministry's (`js/marker.js`, `js/pad.js`). His word is final.

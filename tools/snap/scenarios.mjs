@@ -24,6 +24,7 @@ import tapsClock from './taps/clock.mjs';
 import tapsRefresh from './taps/refresh.mjs';
 import tapsMarks from './taps/marks.mjs';
 import tapsPad from './taps/pad.mjs';
+import tapsSlips from './taps/slips.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -912,7 +913,7 @@ export const scenarios = [
     { name: 'rehearsal-from-today', js: `go('home'); const b = document.querySelector('#vHome .ev.go'); O.ok(b, 'Today has no coming 聽寫 to rehearse'); b.click(); O.ok(drillMode === 'reh' && RH.phase === 'play', 'the coming row did not open the rehearsal'); return [RH.title, RH.ids.length]` },
     { name: 'rehearsal-pinyin', js: `rhShow(); return document.querySelector('#vDrill .rh-stage').textContent.replace(/\s+/g, ' ').trim()` },
     { name: 'rehearsal-marks', js: `RH.phase = 'mark'; rhRender(); RH.ids.slice(0, 3).forEach((id, i) => rhMark(id, [3, 2, 1][i])); return [Object.keys(RH.marks).length, document.getElementById('rhSave').textContent]` },
-    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 3 && o.length <= 5 && o.includes('聽寫 rehearsal'), 'the end of a session does not offer the rest: ' + o); O.ok([...document.querySelectorAll('#vRev .sd-two .btn')].map(b => b.textContent).join() === 'Done', 'with nothing left there is more than Done'); return o` },
+    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 3 && o.length <= 6 && o.includes('聽寫 rehearsal'), 'the end of a session does not offer the rest: ' + o); O.ok([...document.querySelectorAll('#vRev .sd-two .btn')].map(b => b.textContent).join() === 'Done', 'with nothing left there is more than Done'); return o` },
     { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
     { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); gramLessonSheet(); const pairs = !!document.querySelector('#shSheet .wp-here'); shClose(); return [gramLesson, pairs]` },   /* v77: the lesson's pairs are in its "…" sheet */
     { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
@@ -1063,9 +1064,9 @@ export const scenarios = [
     { name: 'translate', js: `snExit(); startDrill('sn'); C.round('tran'); await C.wait(); const q = snCur(); C.ok(!document.querySelector('#vDrill .sn-model'), 'the Chinese shows before it is asked for'); C.ok(q.s.alt, 'the first 翻一翻 sentence has no other way'); return q.s.en` },
     { name: 'translate-shown', js: `snShow(); C.ok(document.querySelectorAll('#vDrill .sn-model').length === 2, 'not two ways to say it'); return [...document.querySelectorAll('#vDrill .sn-model .zh')].map(e => e.textContent)` },
     { name: 'the-log', js: `snMark(true); const L = snLogOf(dkey(new Date())); C.ok(L.n === 4 && L.ok === 4, 'the day log is wrong: ' + JSON.stringify(L)); snExit(); startDrill('sn'); return document.querySelector('#vDrill .card').textContent.match(/Today: [^·]*(· \\d+ right first time)?/)[0]` },
-    { name: 'today-offer', js: `snExit(); C.sit(); go('rev'); C.ok((tmNow().left + tmNow().again.length) === 0, 'something is left to write'); const b = [...document.querySelectorAll('#vRev .offers .orow')].find(x => /Sentences/.test(x.textContent))?.querySelector('button');
+    { name: 'today-offer', js: `snExit(); C.sit(); go('rev'); C.ok((tmNow().left + tmNow().again.length) === 0, 'something is left to write'); const b = [...document.querySelectorAll('#vRev .offers .orow')].find(x => /Two sentences/.test(x.textContent))?.querySelector('button');
         C.ok(b, 'the end of a session does not offer the sentences'); C.ok(b.classList.contains('ghost'), 'the offer is a second filled button'); b.click(); await snLoad(); await C.wait();
-        C.ok(view === 'drill' && SN.R && SN.R.title === 'Today’s words', 'the offer did not start a round'); return [SN.R.qs.length, SN.R.mode]` },
+        C.ok(view === 'drill' && SN.R && SN.R.qs.length === 2, 'the offer did not start two sentences'); return [SN.R.qs.length, SN.R.mode]` },
     { name: 'word-page', js: `snExit(); dcOpen('開學'); await snLoad(); await C.wait(); const p = document.getElementById('dcPage'); C.ok(p && /搭配/.test(p.textContent) && /句子/.test(p.textContent) && /比一比/.test(p.textContent), 'the word page is not in the entry');
         p.scrollIntoView(); return p.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
     { name: 'pattern-card', js: `dcClose(); go('gram'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await snLoad(); await C.wait(); const c = document.querySelector('#vGram .sn-pat');
@@ -1376,7 +1377,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ slips: tapsSlips, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

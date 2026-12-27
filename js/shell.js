@@ -43,6 +43,8 @@ function go(v){
    if(v==='my'){renderMy(); try{if(animOn()){c.classList.remove('view-in');void c.offsetWidth;c.classList.add('view-in');}}catch(e){}}}
   try{tabsSync();if(from!==v)window.scrollTo(0,0);}catch(e){}   /* a new place starts at its top; re-rendering the same one keeps your position */
 }
+/* a drill is left for where it was started: the last screen of a session, another tab, or the Drill menu */
+function shBackTo(b){if(b==='rev')tmSitBack();else go(b||'drill');}
 /* A tap on a tab: the tab, or, on the tab that is already open, its first view (My words out of a list, Settings
    out of a group) at its top. */
 function shTab(v){

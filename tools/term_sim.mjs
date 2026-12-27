@@ -26,9 +26,9 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 
 /* the course, and the app's own term rules */
 export function load() {
-  const ctx = vm.createContext({ console });
+  const ctx = vm.createContext({ console, DRILL_SCREENS: {} });
   for (const f of ['course', 'words']) vm.runInContext(readFileSync(join(root, 'data', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
-  for (const f of ['text', 'term', 'merge', 'study', 'know', 'refresh']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+  for (const f of ['text', 'term', 'merge', 'study', 'know', 'refresh', 'marker', 'slips']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
   const { WORDS, BOOKS, DLGMAP } = ctx, LW = {}, DLG = {};
   for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
   for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
@@ -434,5 +434,21 @@ function selftest() {
     const per = {}; items.forEach(x => { const d = out[x.id] || x.day; per[d] = (per[d] || 0) + 1; });
     ok(Object.keys(per).every(d => per[d] <= 3 - o.load(d) && !shut(d) && d >= from), 'after the spread a day is over the number, shut, or before the first day: ' + JSON.stringify(per));
     const again = tm.tmWall(items.map(x => ({ ...x, day: out[x.id] || x.day })), o); ok(!Object.keys(again).length, 'a second run moved ' + Object.keys(again).join(' ')); }
+  /* his slips (v96, js/slips.js): what opens one, what closes it, what is said of it, and the strokes by which two characters differ */
+  { const { slWrong, slRight, slOpen, slClosed, slList, slTidy, slBack, slMost, slStroke, slDiff } = tm, ST = JSON.parse(readFileSync(join(root, 'assets', 'strokes.json'), 'utf8')), md = c => ST[c].medians;
+    let r = slWrong(null, { m: [3] }, D, 1, 'w1'); ok(slOpen(r) && r.m[3] === 1 && r.id === 'w1', 'a stroke the pad saw left out is a slip at once');
+    ok(slMost(r).m === 3 && slMost(slWrong(r, { w: '未' }, add(1), 2, 'w1')).w === '未', 'as often one as the other, the character he wrote instead is what is said');
+    let p = slWrong(null, {}, D, 1, 'w1'); ok(!slOpen(p) && !slOpen(slWrong(p, {}, D, 2, 'w1')) && slOpen(slWrong(p, {}, add(1), 2, 'w1')), 'missed on paper it is a slip on the second day, not the second time');
+    r = slRight(r, add(1), 2); ok(slOpen(r) && slRight(r, add(1), 3) === null, 'one right day does not close it, and counts once'); ok(slWrong(r, { m: [3] }, add(2), 3, 'w1').c.length === 0, 'wrong again, the right day is forgotten');
+    r = slRight(r, add(2), 4); ok(slClosed(r) && !slOpen(r) && !r.m && r.at === 4, 'two right days close it'); ok(slRight(null, D, 1) === null, 'a right write of a character that was never wrong is not kept');
+    { const w = slWrong(null, { m: [1] }, add(3), 1, 'w1'); ok(slRight(w, add(1), 2) === null && slRight(w, add(3), 2).c.length === 1, 'a right write from before the slip counts towards closing it');   /* a result of a day gone by, put in later */
+      const h = slRight(w, add(5), 2), l = slWrong(h, {}, add(4), 3, 'w1'); ok(l.c.join() === add(5) && l.l === add(4) && slWrong(h, {}, add(1), 3, 'w1').l === add(3), 'a miss put in later is not of its own day: ' + JSON.stringify(l));
+      ok(slWrong(slRight(slRight(w, add(5), 2), add(6), 3), {}, add(4), 4, 'w1') === null, 'a miss from before two right days opens it again'); ok(slList({ a: h }, add(5)).join() === 'a' && !slList({ a: { ...h, g: add(5) } }, add(5)).length && slList({ a: { ...h, g: add(5) } }, add(6)).join() === 'a', 'one gone over today is offered again today, or one only written right today is not'); ok(!slWrong({ ...h, g: add(5) }, { m: [1] }, add(5), 4, 'w1').g && slWrong(slWrong(slWrong(null, {}, add(1), 1, 'w1'), {}, add(3), 2, 'w1'), {}, add(1), 3, 'w1').p === 2, 'a miss after the round is not offered, or one day is counted twice'); }
+    r = slWrong(r, { x: 1 }, add(9), 5, 'w2'); ok(slOpen(r) && r.x === 1 && !r.m, 'a slip after it closed starts afresh');
+    const many = {}; 'abcdefg'.split('').forEach((c, i) => { many[c] = slWrong(null, { m: [i] }, D, i, 'w' + i); }); many.b = slWrong(many.b, { w: 'z' }, D, 1, 'w1'); ok(slList(many).join('') === 'bgfed', 'five a round, the most often wrong first, then the latest: ' + slList(many));
+    const at = tm.tmMs(D) + 1, old = { a: { at, c: [D, add(1)] }, b: { at, c: [] }, c: slWrong(null, { m: [1] }, D, at, 'w1') }; slTidy(old, add(40)); ok(Object.keys(old).length === 3, 'a closed one is kept for a while'); slTidy(old, add(90)); ok(Object.keys(old).join() === 'c', 'closed and empty ones go in the end, an open one never does: ' + Object.keys(old));
+    const now = { a: slWrong(many.a, { m: [0] }, add(1), 50, 'w0'), n: slWrong(null, { m: [1] }, add(1), 50, 'w9') }; slBack(now, { a: many.a }, 60); ok(now.a.m[0] === 1 && now.a.at === 60 && !slOpen(now.n) && now.n.at === 60, 'an undo gives the row back with a later time, and leaves an empty one for the row that was new');
+    ok(slStroke(md('流'), md('流').length - 1).startsWith('the last ') && /^the (dot|first |second |third |vertical|horizontal)/.test(slStroke(md('太'), 0)) && slStroke(md('太'), 3) === 'the dot' && slStroke(md('心'), 3) === 'the last dot' && slStroke(md('打'), 2) === 'the rising stroke', 'a stroke is named by its shape and its place: ' + slStroke(md('流'), md('流').length - 1) + ', ' + slStroke(md('太'), 0) + ', ' + slStroke(md('太'), 3));
+    const d = slDiff(md('大'), md('太')); ok(!d.a.length && d.b.join() === '3', '大 and 太 differ by the dot: ' + JSON.stringify(d)); const far = slDiff(md('我'), md('一')); ok(far.a.length && far.a.length < md('我').length || !far.a.length, 'two characters with nothing in common'); }
   return bad;
 }

@@ -33,6 +33,7 @@ const lsZh=line=>String(line[1]).replace(/ /g,'');
 function lsState(){S.ls=S.ls||{};S.ls.done=S.ls.done||{};S.ls.toc=S.ls.toc||[];return S.ls;}
 const LS_KIND={d:'對話 dialogue',p:'短文 passage',r:'閱讀 reading'};
 const LS_RATES=[0.7,0.85,1];
+const LS_FROM=31;                 /* Book 3 Lesson 1: the first with items of its own */
 const LS_MOCK='https://tocfl.edu.tw/TW/';
 
 /* ---------- speech: one line, a voice per speaker ---------- */
@@ -79,7 +80,17 @@ function lsWake(){if(document.visibilityState==='visible'&&LS.playing&&view==='d
 
 /* ---------- the studio ---------- */
 function lsOpen(){lsStop();drillMode='listen';dq=null;LS.mode='menu';LS.id=null;go('drill');lsLoad().then(()=>{if(view==='drill'&&drillMode==='listen')renderDrill();});}
-function lsExit(){lsStop();const b=LS.back;LS.back='';LS.mode='menu';LS.id=null;drillMode=null;dq=null;go(b&&b!=='drill'?b:'drill');}
+function lsExit(){lsStop();const b=LS.back;LS.back='';LS.mode='menu';LS.id=null;drillMode=null;dq=null;shBackTo(b);}
+/* one item at the end of a session, once a day: his lesson's next one not heard yet, else the latest lesson's before it, else
+   the one heard longest ago */
+const lsDue=()=>shLesson()>=LS_FROM&&!Object.values(lsState().done).some(x=>x[2]===tmToday());
+function lsOne(){
+  lsLoad().then(()=>{
+    const D=lsState().done, live=shLesson(), L=lsItems().filter(x=>x.L<=live), it=L.filter(x=>!D[x.id]).sort((a,b)=>b.L-a.L)[0]||L.sort((a,b)=>String(D[a.id][2])<String(D[b.id][2])?-1:1)[0];
+    if(!it){toast('No listening for your lesson yet');return;}
+    LS.back='rev'; drillMode='listen'; dq=null; go('drill'); lsStart(it.id);
+  });
+}
 function lsStart(id){
   const it=lsItem(id); if(!it)return;
   lsStop(); Object.assign(LS,{mode:'item',id,i:0,last:0,ans:it.q.map(()=>-1),upto:-1,text:false,tapped:[],once:false});
@@ -90,7 +101,7 @@ function lsAnswer(qi,c){
   LS.ans[qi]=c; sdAnswer('l','ls:'+it.id,c===it.q[qi][3]?3:1); haptic(c===it.q[qi][3]?'good':'again');
   if(LS.ans.every(a=>a>=0)){
     const ok=it.q.filter((q,k)=>LS.ans[k]===q[3]).length;
-    lsState().done[it.id]=[ok,it.q.length,dkey(new Date())]; save();
+    lsState().done[it.id]=[ok,it.q.length,tmToday()]; save();
     LS.text=true; LS.upto=LS.playing?LS.i:-1;
   }
   renderDrill();

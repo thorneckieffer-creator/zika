@@ -128,13 +128,14 @@ function txBack(){
 function txSave(){
   const e=TX.cur, today=tmToday(), T=tmGet(), M=tmM(), D=e.day, test=e.kind==='test', w=[], r=[], copy=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
   TX.snap=''; txSnap();
-  const b={at:0,day:today,on:D,was:{},now:{},toks:[],hard:[],k:dkey(new Date()),rev:0,nw:0}, hard=new Set(S.hard||[]), n0=S.log[b.k]||{}, r0=n0.rev||0, w0=n0.new||0;
+  const b={at:0,day:today,on:D,was:{},now:{},toks:[],hard:[],slip:copy(S.slip||{}),k:dkey(new Date()),rev:0,nw:0}, hard=new Set(S.hard||[]), n0=S.log[b.k]||{}, r0=n0.rev||0, w0=n0.new||0;
   e.ids.forEach(id=>{
     const g=txMark(id), cid=id+':prod'; if(!g)return; (g===1?w:r).push(id);
     b.was[cid]=copy(S.cards[cid]); b.toks.push(sdClass(D,id,g));
     if(D===today)tmWrite(id,g); else if(tmMarked(T,M,S.cards,id,g,D,today,Date.now()))addHard(id);
-    b.now[cid]=txFlat(S.cards[cid]);
+    b.now[cid]=txFlat(S.cards[cid]); slWrote(id,g,null,D);
   });
+  b.slipNow={}; for(const c in (S.slip||{}))if(txFlat(S.slip[c])!==txFlat(b.slip[c]))b.slipNow[c]=txFlat(S.slip[c]);
   QV++; tmDayRefresh();
   txKeep(D,Object.assign({l:e.l,k:e.kind,n:e.ids.length,w},test?{r}:{})); b.at=txRes(e).at; b.hard=(S.hard||[]).filter(id=>!hard.has(id)); const n1=S.log[b.k]||{}; b.rev=(n1.rev||0)-r0; b.nw=(n1.new||0)-w0;
   TX.back=b; try{store.setItem(TX_BACK,JSON.stringify(b));}catch(x){} save(); txLeave();
@@ -146,6 +147,7 @@ function txUndo(){
   for(const cid in b.now){const id=cid.split(':')[0];if(txFlat(S.cards[cid])!==b.now[cid]){kept.add(id);continue;} if(txFlat(b.was[cid])===b.now[cid])continue; mgBack(S,S.cards,cid,b.was[cid]); tmReplay(id);}      /* one answered since keeps its answer */
   S.hard=(S.hard||[]).filter(id=>!b.hard.includes(id)||kept.has(id));
   logKeep(b.k); const L=S.log[b.k], own=L.by[DEVICE.id]; L.rev=Math.max(0,(L.rev||0)-b.rev);L.new=Math.max(0,(L.new||0)-b.nw);own[0]=Math.max(0,own[0]-b.rev);own[1]=Math.max(0,own[1]-b.nw);
+  slBack(slRows(),b.slip,Date.now(),Object.keys(b.slipNow).filter(c=>txFlat((S.slip||{})[c])===b.slipNow[c]));
   const x=(sdDay(b.on).q||[]).find(q=>q.at===b.at&&q.dv===DEVICE.id&&q.w); if(x)x.x=1;
   QV++; if((T.days||{})[b.day]){T.days[b.day].un=Date.now();tmDayRefresh();}
   save(); shClose(); if(view==='home')renderHome(); toast('Taken back');

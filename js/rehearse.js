@@ -120,10 +120,10 @@ function rhCount(){const n=Object.keys(RH.marks).length, b=document.getElementBy
 /* the marks become writes, each once */
 function rhSave(){
   const c={1:0,2:0,3:0};
-  RH.ids.forEach(id=>{const g=RH.marks[id];if(!g)return;c[g]++;const s=RH.ink[id];sdAnswer('w',id,g,{b:'w',run:1,pad:pdInked(s)});if(s)pdKeepInk(s,g);if(!tmWrite(id,g)&&g===1&&byId[id])drillMiss(id,'prod');});
+  RH.ids.forEach(id=>{const g=RH.marks[id];if(!g)return;c[g]++;const s=RH.ink[id];sdAnswer('w',id,g,{b:'w',run:1,pad:pdInked(s)});if(s)pdKeepInk(s,g);slWrote(id,g,s);if(!tmWrite(id,g)&&g===1&&byId[id])drillMiss(id,'prod');});
   RH.saved={c,n:c[1]+c[2]+c[3]}; RH.phase='done'; RH.ink={}; if((pdRunGet()||{}).title===RH.title)pdRunDrop(); save(); rhRender(); window.scrollTo(0,0);
 }
-function rhExit(){pdEnd();pdRunPut();const b=RH.back;RH.phase='pick';drillMode=null;dq=null;if(b&&b!=='drill')go(b);else go('drill');}
+function rhExit(){pdEnd();pdRunPut();const b=RH.back;RH.phase='pick';drillMode=null;dq=null;shBackTo(b);}
 
 function rhRow(id){
   const w=tmW(id), g=RH.marks[id]||0, peek=RH.seen[id]===2;

@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-27 — v96, his slips, words in use, and Ask Claude (prompt 13, Release 6)
+
+- **A slip is kept only when he agrees it went wrong.** A character he grades right is right, whatever the marker said, and counts as one of its two right days; one he marks ✗ never does, though every stroke is there, and ~ says nothing either way. What the pad saw (the stroke left out, the character he wrote instead) opens one at once; on paper only his ✗ is known, so it takes two days, and it is put on the characters the word's lesson teaches, not on 行 in 流行.
+- **It never comes by itself.** "Your slips" is one line under the end of a session and one in More drills, five characters at most. A round moves no card and no count: it is a write of a character, not of a word. It has its own letter in the record of his study (`q`): kept as `a`, a word written again, an Undo of a 聽寫 result on another device would have played it back as a write of the word. When he leaves one of the offers he is on the last screen again (`shBackTo`); going back to the Review tab began a new session.
+- **Two right days close a slip**, in the round or in any write. A closed one stays sixty days as its days alone, so that an older copy of the deck does not open it again; of two copies the later row wins. An undo gives the rows back with a later time, for the same reason.
+- **The character he mixes it up with is shown even when the app has no strokes for it** (綱, 未: the course has not taught them), as plain type and without colour.
+- **Two sentences, not ten, and one listening,** at the end of a session: what fits after thirty minutes of writing. The ten are in Drill as before.
+- **Ask Claude is a link, not a chat.** It opens claude.ai with a question about the word, the grammar point or the sentence he just got wrong; no key, no server, no cost. Nothing of his deck, scores or name is in it. **Copy the question** stands beside it for an app that does not take the link.
+
 ## 2026-12-27 — v95, the writing pad (prompt 13, Release 5)
 
 - **It is a way of writing the same card, not a drill of its own.** The switch Paper · Screen stands on the question side; the grade, the ladder, undo and the clock are the card's. Paper is what a device starts with, and the choice is the device's (`shUi`), because the phone and the iPad are held differently.

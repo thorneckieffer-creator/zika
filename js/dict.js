@@ -191,7 +191,7 @@ function dcRender(){
   const head=`<div class="dc-head"><div class="dc-big zh" lang="zh-Hant" style="font-size:${size}px">${M.single?esc(t):dcZh(t)}</div>
       <div class="dc-id"><div class="row" style="gap:8px">${M.p?`<span class="pyline dc-py">${tonePinyin(esc(M.p))}</span>`:''}<button class="spk" title="pronounce" onclick="dcHear()">${SPK_SVG}</button>${awBtn(t,M.p)}${M.cws.length?lvChipW(M.cws[0]):lvChipW({t,mine:1})}</div><div id="dcPos">${dcPosLine(M,t)}</div>${dcStanding(M)}</div></div>
     <div class="dc-senses">${senses}<div id="dcDefs">${M.bare&&!M.dict&&!DC.map?'<div class="small muted">Looking it up…</div>':''}</div></div>
-    ${M.han.length?`<div id="dcMy" class="row dc-my">${mine}</div>`:''}`;
+    ${M.single?'<div id="dcSlip"></div>':''}${M.han.length?`<div id="dcMy" class="row dc-my">${mine}</div>`:''}`;
   /* a word: its characters, each one tap from its own entry */
   let charsSec='';
   if(!M.single&&M.han.length){
@@ -214,7 +214,7 @@ function dcRender(){
   m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary" data-peek>
     <div class="sheet-h"><div class="row" style="gap:8px;flex-wrap:nowrap">${DCV.stack.length>1?`<button class="xbtn" onclick="dcBack()" aria-label="back" title="back">‹</button>`:''}<b>Dictionary</b></div><button class="xbtn" onclick="dcClose()" aria-label="close">✕</button></div>
     ${head}<div id="dcClass"></div><div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
-    ${M.han.length?`<div class="dc-sec">${lookupRow(t)}</div>`:''}
+    <div class="dc-sec">${M.han.length?lookupRow(t):''}<div id="dcAsk"></div></div>
     <div class="small muted dc-credit">Outside the course: <a class="link" href="https://cc-cedict.org/wiki/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0)</div></div>`;
   m.style.display='flex';
   const card=m.firstElementChild; card.scrollTop=0; try{card.focus({preventScroll:true});}catch(e){}
@@ -223,9 +223,15 @@ function dcRender(){
     if(M.single)loadStrokes().then(d=>{const el=document.getElementById('dcStrokeN'), x=d&&d[t]; if(!el||dcTop()!==t||!x||!x.strokes)return;
       el.textContent=' · '+x.strokes.length+' stroke'+(x.strokes.length===1?'':'s')+(x.radStrokes&&x.radStrokes.length?' · radical in green':'');});
   }
-  dcFill();
+  dcAsk(M); dcFill();
   snPageFill(M);   /* a course word's page: 搭配, 句子, 比一比 (js/sentences.js) */
   cwEntryFill(M);   /* said in class: the mark, her meaning, her sentences, Learn (js/classwords.js) */
+}
+/* two quiet parts of the entry: what he usually gets wrong in this character (js/slips.js), and the question for Claude (js/ask.js) */
+function dcAsk(M){
+  const a=document.getElementById('dcAsk'), s=document.getElementById('dcSlip'), c=M.cws[0];
+  if(a)a.innerHTML=akHtml({t:M.t,p:M.p,m:c?c.m:M.my&&M.my.m||M.comp&&M.comp.g||M.dict&&M.dict[0].m||'',l:c&&c.l});
+  if(s&&M.single&&(S.slip||{})[M.t])loadStrokes().then(()=>{if(dcTop()===M.t&&s.isConnected)s.innerHTML=slSay(M.t)?`<div class="dc-slip">${esc(slSay(M.t))}</div>`:'';});
 }
 /* the dictionary's part of the entry: its readings and meanings, and more words that contain this one. It is filled in when the
    dictionary is in memory; an entry that has nothing else to go on, or no reading, is painted again once it arrives. */
@@ -243,6 +249,7 @@ function dcFill(){
   }
   const M=dcModel(t), flat=s=>libStrip(s).replace(/[^a-z]/g,''), own=M.cws.length||(M.comp&&M.comp.g)||(M.my&&M.my.m);
   const mine=document.getElementById('dcMy'); if(mine)mine.innerHTML=dcMine(M);   /* the button waits for the dictionary: it saves the reading and meaning from it */
+  if(M.dict&&!own)dcAsk(M);
   if(M.dict)defs.innerHTML=(own?'<div class="dc-lab" style="margin:8px 0 2px">In the dictionary</div>':'')
     +M.dict.map(x=>`<div class="dc-sense">${M.dict.length>1||flat(x.p)!==flat(M.p)?`<span class="dc-rp">${tonePinyin(esc(x.p))}</span> `:''}${esc(x.m)}</div>`).join('');
   else defs.innerHTML=M.bare?`<div class="small muted">${M.han.length?'Not in the dictionary as one word.':'Not in the dictionary.'}</div>`:'';

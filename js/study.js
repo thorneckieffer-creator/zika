@@ -20,7 +20,7 @@ const SD_KEEP=200;
 /* where time goes: the kinds of S.study.days[day].s[].t */
 const SD_KIND={n:'New characters',m:'New words of characters you know',w:'Writing',r:'Reading and Refresh',l:'Listening',s:'Sentences',g:'Grammar'};
 /* the kinds of an answer, one letter each */
-const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones',e:'written in class'};
+const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones',q:'a slip gone over',e:'written in class'};
 
 /* ---------- one answer in a few letters ---------- */
 /* time (seconds since the day began at 04:00, four letters of base 36) · kind · grade · word · '.' · seconds it took ·
@@ -207,7 +207,7 @@ function sdScreen(){
   if(view==='drill'&&drillMode==='reh'&&(RH.phase==='mark'||RH.phase==='ask'))return 'w';   /* checking what he wrote */
   if(view==='lib'||!bootBusy())return '';
   if(view==='my')return !MY.cur?'':/:prod$/.test(MY.cur)?'w':/:lis$/.test(MY.cur)?'l':'r';
-  return {dict:'w',reh:'w',mtest:'w',sn:'s',usage:'s',speak:'s',wp:'g',listen:'l',tocfl:T.run&&T.run.s==='r'?'r':'l',tone:'l',tcoach:'l'}[drillMode]||'r';
+  return {dict:'w',reh:'w',slip:'w',mtest:'w',sn:'s',usage:'s',speak:'s',wp:'g',listen:'l',tocfl:T.run&&T.run.s==='r'?'r':'l',tone:'l',tcoach:'l'}[drillMode]||'r';
 }
 /* a new word's time goes to the new characters when it holds one: as it was when the word was shown today, else as it is now */
 function sdWordKind(id){
