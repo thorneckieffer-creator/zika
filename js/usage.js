@@ -1,7 +1,26 @@
 /* 用法, usage phrases: the short phrases and sentences each word lives in (data/usage.js), shown on card backs and
    drilled lesson by lesson. */
 
-function usOf(wid){return USAGE[wid]||[];}
+/* 690 KB, so it is not one of the files the app starts with: it comes in while he is on his first card (tmSitWarm), or
+   when a screen that shows phrases opens before that. Until then a word has none. */
+let US_LOADING=null;
+function usReady(){return typeof USAGE!=='undefined'&&!!USAGE;}
+function usLoad(){
+  if(usReady())return Promise.resolve(true);
+  if(US_LOADING)return US_LOADING;
+  US_LOADING=new Promise(res=>{
+    const el=document.createElement('script'); el.src='data/usage.js?v='+APP_VERSION;
+    el.onload=()=>{DCI=null;res(usReady());}; el.onerror=()=>{US_LOADING=null;el.remove();res(false);};   /* the dictionary's index counts them again */
+    document.head.appendChild(el);
+  });
+  return US_LOADING;
+}
+/* a place kept on a card for phrases that are still on their way, filled when they arrive */
+function usWait(w,kind){
+  usLoad().then(ok=>{document.querySelectorAll('.us-wait').forEach(b=>{const x=ok&&byId[b.dataset.w];b.outerHTML=!x?'':b.dataset.k==='hint'?usHint(x):usBlock(x);}); if(ok)tmSitFit();});
+  return `<div class="us-wait" data-w="${w.id}" data-k="${kind}"></div>`;
+}
+function usOf(wid){return usReady()&&USAGE[wid]||[];}
 /* X分之Y: the letters stand for the numbers put in, so its phrases are marked at 分之 */
 function usHeads(w){if(/^[A-Z][㐀-鿿]+[A-Z]$/.test(w.t))return [w.t.slice(1,-1)];const m=w.t.match(/（([^）]+)）/);return [w.t.split('（')[0].replace(/\s*\+\s*[a-z]+|[a-z]+\s*\+\s*/g,'').trim()].concat(m?[m[1]]:[]);}
 /* the phrase with its headword marked, or (cloze) replaced by a blank of the same length; null if the word is split up inside it */
@@ -25,6 +44,7 @@ function usRow(w,i){
 /* all: every phrase; max: how many to show before "N more" (three, or fewer where the answer has to fit: tmSitFit) */
 function usBlock(w,all,max){
   if(!w||S.settings.usageCards===false)return '';
+  if(!usReady())return usWait(w,'back');
   const ks=usOrder(w); if(!ks.length)return '';
   const n=all?ks.length:Math.min(max||3,ks.length);
   return `<div class="us-box" data-w="${w.id}"><div class="us-h">用法 · how it is used</div>${ks.slice(0,n).map(k=>usRow(w,k)).join('')}${n<ks.length?`<div class="us-more"><span class="link" onclick="event.stopPropagation();usExpand(this)">${ks.length-n} more</span></div>`:''}</div>`;
@@ -32,6 +52,7 @@ function usBlock(w,all,max){
 /* optional, on the question side of a write card: the word's sentence with the word left blank */
 function usHint(w){
   if(!w||S.settings.usageHint!==true||S.settings.usageCards===false)return '';
+  if(!usReady())return usWait(w,'hint');
   const l=usOf(w.id), k=usKs(w).find(x=>usIsSent(l[x][0])); if(k===undefined)return '';
   return `<div class="us-hint"><div class="zh" lang="zh-Hant">${usMark(l[k][0],w,true)}</div><div class="us-sub">${esc(l[k][2])}</div></div>`;
 }
@@ -45,9 +66,9 @@ function usSay(wid,i){const p=usOf(wid)[i];if(p)speakText(p[0]);}
 const UQ={scr:'start',ln:0,src:'lesson',q:null,i:0,shown:false,miss:[],added:false,whole:false};
 const US_ROUND=12;
 function usState(){S.us=S.us||{};return S.us;}
-function usLessons(){const s=new Set();WORDS.forEach(w=>{if(USAGE[w.id])s.add(w.l);});return [...s].sort((a,b)=>a-b);}
+function usLessons(){const s=new Set();WORDS.forEach(w=>{if(usOf(w.id).length)s.add(w.l);});return [...s].sort((a,b)=>a-b);}
 function usKs(w){const l=usOf(w.id);return l.map((p,k)=>k).filter(k=>usMark(l[k][0],w,true)!==null);}
-function usLessonWords(ln){return WORDS.filter(w=>w.l===ln&&USAGE[w.id]);}
+function usLessonWords(ln){return WORDS.filter(w=>w.l===ln&&usOf(w.id).length);}
 function usDue(w){return MODES.some(m=>{const c=S.cards[cardId(w.id,m)];return c&&c.st!==undefined&&c.due<=Date.now();});}
 function usSrcWords(src){
   const all=src==='hard'?(S.hard||[]).map(id=>byId[id]).filter(Boolean):src==='due'?WORDS.filter(usDue):WORDS.filter(w=>w.l===UQ.ln);
@@ -57,11 +78,14 @@ function usSrcName(){return UQ.src==='hard'?'hard list':UQ.src==='due'?'due now'
 function usProg(ws){const st=usState();let ok=0,seen=0;ws.forEach(w=>{const x=st[w.id];if(x){seen++;if(x[2])ok++;}});return {n:ws.length,ok,seen};}
 function usSetLn(ln){UQ.ln=ln;UQ.src='lesson';drillScope='lesson';drillLesson=ln;usRender();}
 function usStart(){
+  if(!usReady()){usLater(usStart);return;}
   drillMode='usage'; dq=null; UQ.scr='start'; UQ.q=null; UQ.src='lesson';
   const have=usLessons(), want=drillScope==='lesson'?drillLesson:(S.settings.curLesson||have[0]);
   if(!UQ.ln||drillScope==='lesson')UQ.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]||want);
   go('drill');
 }
+/* the phrases on their way: go on when they are here, unless he has gone on himself */
+function usLater(f){const at=()=>[view,drillMode,!!dq].join(),was=at(); usLoad().then(ok=>{if(at()!==was)return; if(ok)f(); else toast('The phrases have not arrived. Check the connection.');});}
 /* never asked first, then the ones missed last time, then the rest; each group in a fresh order */
 function usRank(ws){
   const st=usState(), g=w=>{const x=st[w.id];return !x?0:x[2]?2:1;};
@@ -101,7 +125,7 @@ function usRender(){
     el.innerHTML=top(esc(lnLabel(ln)))+`<div class="us-bar"><div><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><div class="small muted">${esc(title)} · ${ws.length} words · tap a phrase to hear it</div></div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="usBegin('lesson',false)">Quiz me</button><button class="btn ghost sm" onclick="usHome()">Back</button></div></div>
       <div class="us-browse">${ws.map(usWordCard).join('')}</div>
-      <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn" onclick="usBegin('lesson',false)">Quiz me on these</button><button class="btn ghost" onclick="usHome()">Back</button></div>`;
+      <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost" onclick="usBegin('lesson',false)">Quiz me on these</button><button class="btn ghost" onclick="usHome()">Back</button></div>`;
     return;
   }
   if(UQ.scr==='start'||!UQ.q){
@@ -132,7 +156,7 @@ function usRender(){
     return;
   }
   const c=UQ.q[UQ.i], w=c.w, p=usOf(w.id)[c.k], others=usOrder(w).filter(k=>k!==c.k);
-  el.innerHTML=top(`${UQ.i+1} / ${n} · ${esc(usSrcName())}`)+`<div class="sbar"><i style="width:${Math.round(UQ.i/n*100)}%"></i></div>
+  el.innerHTML=top(`${UQ.i+1} / ${n} · ${esc(usSrcName())} · <span class="link" onclick="usHome()">stop</span>`)+`<div class="sbar"><i style="width:${Math.round(UQ.i/n*100)}%"></i></div>
     <div class="stage us-stage"><div class="rv-main">
       <div class="hint">${UQ.shown?'did you say all of it?':'say it in Chinese, then check'}</div>
       <div class="us-en">${esc(p[2])}</div>
@@ -142,9 +166,9 @@ function usRender(){
       ${UQ.shown&&others.length?`<div class="us-box"><div class="us-h">also</div>${others.map(k=>usRow(w,k)).join('')}</div>`:''}
     </div>
     ${UQ.shown?`<div class="grades us-grades"><button data-sw="l" onclick="usGrade(0)"><span class="g1">Missed</span><span class="iv">go over it again</span></button><button data-sw="r" onclick="usGrade(1)"><span class="g3">Got it</span><span class="iv">next phrase</span></button></div>
-      <div class="small muted" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> got it · <span class="link" onclick="usHome()">stop</span></div>`
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> got it</div>`
     :`<div style="margin-top:16px"><button class="btn big" onclick="usShow()">Show answer</button></div>
-      <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span><span class="link" onclick="usHome()">stop</span></div>`}`;
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
 }
 DRILL_SCREENS.usage={start:usStart,render:usRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

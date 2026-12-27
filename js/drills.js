@@ -288,7 +288,7 @@ function drillRenderBase(){
         ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button>`:''}
       </div>
       ${recState&&recState.err?`<div class="small" style="color:var(--red)">${esc(recState.err)}</div>`:''}
-      <div class="qfoot" style="margin-top:4px"><button class="btn ghost" onclick="drillAnswer(false)">Rough</button><button class="btn" onclick="drillAnswer(true)">Clean ✓</button></div>`;
+      ${done?'':`<div class="qfoot" style="margin-top:4px"><button class="btn ghost" onclick="drillAnswer(false)">Rough</button><button class="btn" onclick="drillAnswer(true)">Clean ✓</button></div>`}`;
   }
   el.innerHTML=`
   <div class="rev-top">
@@ -296,7 +296,7 @@ function drillRenderBase(){
     <span>${dq.i+1} / ${dq.qs.length} · ${dq.ok} right · <span class="link" onclick="dq=null;renderDrill()">exit</span></span>
   </div>
   <div class="qbox">${body}</div>
-  ${done?`<div class="qfoot" style="margin-top:12px"><button class="btn" onclick="drillNext()">Next →</button></div>`:''}`;
+  ${done?`<div class="qfoot wp-foot" style="margin-top:12px"><button class="btn" onclick="drillNext()">Next →</button></div>`:''}`;
 }
 /* a 聽寫 question: the voice and the pinyin (the same front as the day's set: js/sitting.js, tmFront), the meaning one
    tap away; then the character, and the three grades for a word on the ladder, two for any other */

@@ -106,7 +106,7 @@ function tcItem(id){return byId[id]||TC.items[id];}
    than the headword alone. They have no clip of their own, so there is no native curve and the system voice reads them. */
 function tcPhrases(){
   const seen=new Set(), out=[];
-  for(const w of drillWords())(typeof usOf==='function'?usOf(w.id):[]).forEach((x,i)=>{
+  for(const w of drillWords())usOf(w.id).forEach((x,i)=>{
     const it={id:'p:'+w.id+':'+i,t:x[0],p:x[1],m:x[2],phr:true};
     if(x[0]===audioKey(x[0])&&x[0]!==audioKey(w.t)&&[...x[0]].length>=2&&!seen.has(x[0])&&tcCan(it)){seen.add(x[0]);out.push(it);}
   });
@@ -116,6 +116,7 @@ function tcSay(){const w=tcItem(TC.list[TC.i]); if(!w)return; if(w.phr)playAudio
 function tcStart(pair){
   tcRelease(); TC.items={}; TC.kind=null;
   if(pair==='phr'){
+    if(!usReady()){usLater(()=>tcStart('phr'));return;}
     const ph=shuf(tcPhrases()).slice(0,10); if(ph.length<2){toast('No short phrases for that scope yet');return;}
     ph.forEach(x=>{TC.items[x.id]=x;}); TC.kind='phr'; TC.focus=null;
     TC.list=ph.map(x=>x.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0;

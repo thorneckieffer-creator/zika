@@ -181,7 +181,7 @@ function tmSitWrite(w){
   /* a hard new word: its parts first, the ones he knows from other characters plain and the new one marked, and how to learn it */
   const parts=kind==='new'&&(w.mine||sdHard(w))?sdParts(w):'';
   const back=`${parts?`<div class="sd-learn">${parts}<div class="small">Trace it once. Cover it. Write it from memory.</div></div>`:''}<div class="rv-main">${pad&&sheet.res?pdBoxes(sheet,'back')+pdSay(sheet):''}<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
-      ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
+      ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow">${strokeRoom(zh)}</div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
       <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
@@ -213,20 +213,20 @@ function tmSitRender(){
   if(!w){TS.cur=null;tmSitRender();return;}
   const go=crash?{frac:0,line:p.done?p.done+' written today':''}:sdProgress();
   const head=`<div class="sbar${go.frac||kind==='new'||crash?'':' none'}"><i style="width:${Math.round(go.frac*100)}%"></i></div>
-    <div class="srow"><span class="small muted">${go.line}</span><span class="small srow-r"><span class="link" role="button" tabindex="0" onclick="sdPause(${SD.paused?0:1})">${SD.paused?'Go on':'Pause'}</span>${crash?'':`<span class="link" role="button" tabindex="0" onclick="tmSitFinish()">Finish</span>`}<span class="link focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></span></div>`;
+    <div class="ts-head"><div class="srow"><span class="small muted sd-line">${go.line}</span><span class="small srow-r">${TS.undo.length&&!SD.paused?`<span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span>`:''}<span class="link" role="button" tabindex="0" onclick="sdPause(${SD.paused?0:1})">${SD.paused?'Go on':'Pause'}</span>${crash?'':`<span class="link" role="button" tabindex="0" onclick="tmSitFinish()">Finish</span>`}<span class="link focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></span></div>`;
   if(SD.paused){
-    el.innerHTML=head+`<div class="stage sd-paused"><div class="zhd zh">休息</div><div class="small muted">The clock is stopped.</div><button class="btn" onclick="sdPause(0)">Go on</button></div>`;
+    el.innerHTML=head+`</div><div class="stage sd-paused"><div class="zhd zh">休息</div><div class="small muted">The clock is stopped.</div><button class="btn" onclick="sdPause(0)">Go on</button></div>`;
     return;
   }
   const x=read?rfParts(w):tmSitWrite(w);
   el.innerHTML=(!crash&&!TS.n&&!TS.undo.length?rfSeg(read&&SD.live&&SD.live.o==='r'?'r':'w'):'')+head+`
     <div class="rev-top ts-top">
       <span class="mtag ${read?'rec':'prod'}">${PD.fix?'Write it again':x.tag}</span>
-      <span>${TS.undo.length?`<span class="link" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span> · `:''}${x.where}</span>
-    </div>
+      <span class="ts-where">${x.where}</span>
+    </div></div>
     ${PD.fix?pdFixHtml():`<div class="stage${TS.revealed&&!read?' ts':x.pad?' pd-stage':''}">${TS.revealed?x.back:x.front}</div>
     ${TS.revealed?x.grades:x.show}`}`;
-  pdMount(el); pdSuggest(el);
+  shQuiet(); pdMount(el); pdSuggest(el);
   if(PD.fix)return;
   if(read)rfSaySoon(w);
   else if(TS.revealed){
@@ -236,6 +236,7 @@ function tmSitRender(){
   }else if(TS.spoke!==w.id+kind){
     TS.spoke=w.id+kind; if(S.settings.autoplayAudio)setTimeout(()=>{if(TS.cur===w.id&&view==='rev')speakWord(w.id);},200);
   }
+  if(!TS.revealed)shWarm();
   if(animOn()){const st=el.querySelector('.stage');if(st){st.classList.add(TS.revealed?'flip-in':'slide-in');
     if(TS.grade&&!TS.revealed){st.classList.add(TS.grade===1?'from-again':TS.grade===2?'from-hard':'from-good');TS.grade=0;}
     st.addEventListener('animationend',()=>st.classList.remove('slide-in','flip-in'),{once:true});}}
@@ -290,7 +291,9 @@ function tmSitDone(el,p){
       ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}, then the lesson’s patterns`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
-    old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].join('');
+    old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
+  const soon=ev&&tmNum(ev.day)-tmNum(today)<=1?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1; if(soon>0)offers.unshift(offers.splice(soon,1)[0]);   /* the day before, its rehearsal is the first of them */
+  const first=offers.slice(0,offers.length>4?3:4).join(''), rest=offers.slice(offers.length>4?3:4);
   el.innerHTML=rfSeg(read?'r':'w')+`<div class="card done sd-done">
     ${TS.undo.length?`<div class="small sd-back"><span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span></div>`:''}
     <div class="zhd zh">${did?'做得好':'今天'}</div>
@@ -299,8 +302,8 @@ function tmSitDone(el,p){
     ${did&&!more&&read?'<div class="small muted">You have been through all of these today.</div>':did&&!more?'<div class="small muted">Everything due today is written.</div>':''}
     <div class="row sd-two">${more?'<button class="btn" onclick="tmSitMore()">Keep going</button><button class="btn ghost" onclick="tmSitLeave()">Done</button>':'<button class="btn" onclick="tmSitLeave()">Done</button>'}</div>
     </div>
-    ${offers?`<div class="card offers"><div class="lab">More, if you like</div>${offers}</div>`:''}`;
-  if(TS.n>0&&!TS.party){TS.party=1;if(animOn())confetti();haptic('done');}
+    ${first?`<div class="card offers"><div class="lab">More, if you like</div>${first}${rest.length?`<details class="offers-more"><summary class="link small">${rest.length} more</summary>${rest.join('')}</details>`:''}</div>`:''}`;
+  if(TS.n>0&&!TS.party){TS.party=1;haptic('done');}
 }
 /* new words from outside the lessons, a few at a tap: class words and the Core 1000's go to My words, the crash course's
    to Catch-up's writes. A number set to 0 in Settings takes its button away. */
@@ -322,6 +325,6 @@ function tmCrashDone(el,p){
     <div class="small muted">${p.done?p.done+' written today. ':''}${!p.waiting?'Every crash-course word is on its way.':(S.settings.crashIntake??5)?`${S.settings.crashIntake??5} more of the crash course’s words can join tomorrow.`:'None join while “Crash-course words to the ladder” is 0 in Settings.'}</div>
     <div style="margin-top:16px"><button class="btn" onclick="go('catch')">Back to Catch-up</button></div></div>`;
   countUp(el);
-  if(TS.n>0&&!TS.party){TS.party=1;if(animOn())confetti();haptic('done');}
+  if(TS.n>0&&!TS.party){TS.party=1;haptic('done');}
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

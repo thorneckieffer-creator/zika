@@ -13,7 +13,7 @@ v48 tried putting the rest of the old look back as well (the paper grain, 明體
 Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-categories.md)); they hold for every change from now on.
 
 - **Nothing new gets a tab.** Practice lives in Drill, progress and maps live in Brain, words live in Library and My words.
-- **One filled button per screen.** A new screen must be usable without reading an explanation.
+- **One filled button per screen** (`taps-calm` counts them). A new screen must be usable without reading an explanation.
 - **The site is public and static.** No API key in the repository and no call to an AI service at run time. Anything "generated" is written at build time into data files and checked by a tool.
 - **Content written for the app is original**, in traditional characters and Taiwan wording, and never the publisher's text.
 - **His progress is untouched.** The seven rules that protect it (CLAUDE.md) and the term system's rules hold. No word id changes. Old-book cards and Book 3 write cards are not rescheduled by anything new.
@@ -103,8 +103,9 @@ after it.
 2. **Content first, chrome quiet.** Flat surfaces a shade lighter than the page, hairline borders, no shadows, no textures, no hover lift. Colour is reserved for meaning.
 3. **Colours with jobs.** `--brand` fills things you tap (the primary button, toggles, the active tab line) and `--brandInk` is brand-coloured text and strokes on the page (links, the progress ring). With the default *Classic* accent those are ink and tea green; the other accents make both one colour. `--acc` (green) means learned or correct. Never write a result in `--brand`, or fill a button with `--acc`.
 4. **Plain words.** Sentence case. No letter-spaced capitals. Labels say what the thing is.
-5. **Fast.** No full-screen effects, short transitions (150–200 ms), nothing that re-renders more than its own view.
-6. **Book by book.** Always "Book 2 · Lesson 7", never a running lesson number.
+5. **Fast.** No full-screen effects, short transitions (150–200 ms, never longer: v97, `taps-calm` reads every rule of the style sheet for it), nothing that re-renders more than its own view.
+6. **Quiet while he works (v97).** On a phone a card or a round has the screen to itself; its way out is in sight without scrolling, at the top right for a new one. A new round names itself in `bootBusy()` (js/boot.js) and gets this with no code of its own.
+7. **Book by book.** Always "Book 2 · Lesson 7", never a running lesson number.
 
 ## The shell
 

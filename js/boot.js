@@ -173,18 +173,19 @@ function bootMount(){
     shTabIcons();
   })();
   /* a11y micro-pass: icon-only buttons announce their title; Han text is tagged zh-Hant for screen readers and font selection */
-  (function(){const mo=new MutationObserver(()=>{document.querySelectorAll('button[title]:not([aria-label]),a[title]:not([aria-label])').forEach(b=>{if(!b.textContent.trim()||/^[☾☀▶↻‹›←→✓✗★!＋−]+$/.test(b.textContent.trim()))b.setAttribute('aria-label',b.title);});document.querySelectorAll('.zh:not([lang])').forEach(el=>el.setAttribute('lang','zh-Hant'));});mo.observe(document.body,{childList:true,subtree:true});})();
+  (function(){const mo=new MutationObserver(()=>{shQuiet();document.querySelectorAll('button[title]:not([aria-label]),a[title]:not([aria-label])').forEach(b=>{if(!b.textContent.trim()||/^[☾☀▶↻‹›←→✓✗★!＋−]+$/.test(b.textContent.trim()))b.setAttribute('aria-label',b.title);});document.querySelectorAll('.zh:not([lang])').forEach(el=>el.setAttribute('lang','zh-Hant'));});mo.observe(document.body,{childList:true,subtree:true});})();
 }
 
-/* a round, a story or a rehearsal is on screen: a letter key does not leave it for another tab */
+/* a round, a story or a rehearsal is on screen and not at its end: a letter key does not leave it for another tab, and on
+   a phone it has the screen to itself (shQuiet) */
 function bootBusy(){
   if(view==='gram')return !!(gq&&gq.i<gq.qs.length);
-  if(view==='lib')return !!tri;
-  if(view==='my')return MY.mode==='study';
+  if(view==='lib')return !!tri&&tri.i<tri.list.length;
+  if(view==='my')return MY.mode==='study'&&!!MY.cur;
   if(view!=='drill')return false;
-  if(dq)return true;
+  if(dq)return dq.i<dq.qs.length;
   switch(drillMode){
-    case 'mtest':return true;
+    case 'mtest':{const T=mtGet();return T.i<T.order.length;}
     case 'wp':return !!(WP.qs&&WP.i<WP.qs.length);
     case 'sn':return !!(SN.R&&SN.R.k<SN.R.qs.length);
     case 'listen':return LS.mode==='item';
@@ -383,7 +384,7 @@ function bootStart(){
            if(p==='granted'){bkWrite();} else {bkNeedPerm=true;} }catch(e){bkNeedPerm=true;}
     }
     snapshot();
-    if(bkStale()){const b=document.getElementById('bkBanner');if(b){b.style.display='block';}}
+    bkReady=true; if(view==='home'&&bkStale())renderHome();   /* the reminder, if no backup is a week old (homeBackup) */
   })();
   takeSnapshot(true);
   swStart();
@@ -417,9 +418,9 @@ function bootStart(){
   tmDayTurn();   /* notes which day the app started on */
   sdLoad();      /* a session the app was closed in goes on (js/study.js) */
   /* each tab opens where the term is: Drill on the lesson whose test is nearest, Grammar on the lesson class is on,
-     the Brain on its book */
+     the Brain, the Library and the pattern pairs on its book */
   try{drillLesson=tmNearestTest();}catch(e){drillLesson=S.settings.curLesson||drillLesson;}
-  try{gramLesson=shLesson();brainScope=bookOf(shLesson());}catch(e){}
+  try{gramLesson=shLesson();brainScope=libBook=WP.book=bookOf(shLesson());}catch(e){}
   try{tabsSync();tabIntoView();if(view==='set')renderSet();}catch(e){}
   /* ---------- start ---------- */
   try{shLook();if(view==='home')renderHome();else if(view==='set')renderSet();}catch(e){console.error(e);}
@@ -435,7 +436,7 @@ function bootLost(){
   const got=window.zikaGot||{};
   for(const s of document.scripts){const src=s.getAttribute('src')||''; if(/^js\//.test(src)&&!/^js\/boot\.js/.test(src)&&!got[src])return src.split('?')[0];}
   const data=[['data/course.js',typeof BOOKS!=='undefined'&&typeof LESSON_TITLES!=='undefined'&&typeof DLGMAP!=='undefined'],['data/words.js',typeof WORDS!=='undefined'],
-    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/readings.js',typeof READINGS!=='undefined'],['data/usage.js',typeof USAGE!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined'],['data/levels.js',typeof LEVELS!=='undefined'],['data/categories.js',typeof CATEGORIES!=='undefined']];
+    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/readings.js',typeof READINGS!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined'],['data/levels.js',typeof LEVELS!=='undefined'],['data/categories.js',typeof CATEGORIES!=='undefined']];
   for(const [f,whole] of data)if(!whole)return f;
   if(typeof qrcode==='undefined')return 'assets/qrcode.min.js';
   /* the stylesheet's last rule sets this; a stylesheet that arrived empty or cut short has not got that far. Where

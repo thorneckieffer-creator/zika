@@ -2,6 +2,21 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-27 — v97, nothing between him and the next word (prompt 13, Release 7)
+
+[prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md). His rule: "nothing between me and the next word", counted and measured, and no new look. No migration.
+
+- **The taps, before (v90) and after (v97), from Today:** the first word 1, 1. The next 聽寫's rehearsal 1, 1. A card of Refresh: there was none, 2. How a 聽寫 went: there was none, 1. Two sentences or one listening: 3 and more, 1 from the end of a session (Drill as before). A lesson's words, a word's entry, the grammar of the lesson: 1 or 2, as before.
+- **A round has the screen to itself on a phone** (`shQuiet()`, `body.quiet`): the header, the tabs and the foot step aside while `bootBusy()` says that something is open, so the rule for "do not reload now" and the rule for "keep quiet" are one. The link **focus** in the older books, which does the same by hand, is on the tablet only now. The way out had to move for it: into the top line of a story and of the crash course. An end card is not a round: the tabs are back there. The one banner that stays is the one that says his progress is not being saved.
+- **On a tablet nothing steps aside:** there is room, and he asked for the tabs to stay.
+- **`data/usage.js` waits for the first card** (`usLoad`): half a megabyte that Today never needs. The strokes and their drawing library come in at the same moment (`shWarm()`), while he is on the question, so no answer waits for them; a character's square keeps its room from the start (`strokeRoom()`), so nothing jumps.
+- **The speeds**, processor slowed four times, on the copy of his deck, in Chrome: opening to Today 0.45 to 0.7 s before and 0.56 to 0.7 s after; Start to the first word 0.11 s and 0.07 s; showing an answer 0.09 s and 0.08 s, a grade to the next word 0.09 s and 0.08 s (the middle one of fourteen; the slowest 0.12 s and 0.12 s). His limits were 1 s, 1 s and 0.1 s, so nothing else was touched: the start was fast enough already, and what is gained is what an answer used to fetch.
+- **Motion is 200 ms at most** and there is none where the device asks for less. The confetti at the end of a set went with it. A coloured edge on the next card may stand still a moment before it fades: that is not motion.
+- **The faint grey** (`--mut2`) was 1.6 to 1 on the light page and is over 4.5 to 1; white on the accent at night too.
+- **On the eve of a 聽寫** the end of a session offers its rehearsal first. Offers past the third fold behind "N more"; exactly four are all shown.
+- **Undo in the crash course** takes back that mark alone: the slips and the day's count made since stay (they went back with it; the slips since v96, the count since long before).
+- **Left as it was:** the figures of Progress inside Everything else, whose rules between columns are uneven on a phone. A restyle, which this release was not to be.
+
 ## 2026-12-27 — v96, his slips, words in use, and Ask Claude (prompt 13, Release 6)
 
 - **A slip is kept only when he agrees it went wrong.** A character he grades right is right, whatever the marker said, and counts as one of its two right days; one he marks ✗ never does, though every stroke is there, and ~ says nothing either way. What the pad saw (the stroke left out, the character he wrote instead) opens one at once; on paper only his ✗ is known, so it takes two days, and it is put on the characters the word's lesson teaches, not on 行 in 流行.

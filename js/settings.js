@@ -184,7 +184,7 @@ function polishPanel(){
         <option value="auto" ${th==='auto'?'selected':''}>Auto (system)</option><option value="light" ${th==='light'?'selected':''}>Day</option><option value="dark" ${th==='dark'?'selected':''}>Night</option>
       </select>`)}
     ${setRow('Haptics','a tap on correct, a double tap on Again; Android and desktop only',setTgl(s.haptics!==false,"S.settings.haptics=S.settings.haptics===false?true:false;save();renderSet();haptic('good')",'Haptics'))}
-    ${setRow('Animations','a card turning, a ring filling, confetti when a session ends',setTgl(s.anim!==false,'S.settings.anim=S.settings.anim===false?true:false;save();shLook();renderSet()','Animations'))}
+    ${setRow('Animations','a card turning, a ring filling',setTgl(s.anim!==false,'S.settings.anim=S.settings.anim===false?true:false;save();shLook();renderSet()','Animations'))}
     ${setRow('Palette','Paper is the warm original; Clean is white and grey',`<div class="seg">${Object.keys(PALETTES).map(k=>`<button class="${pal===k?'on':''}" onclick="shSetLook('palette','${k}')">${PALETTES[k]}</button>`).join('')}</div>`)}
     ${setRow('Accent colour','buttons, links and the active tab; follows you to your other devices',`<div class="swatches">${Object.keys(ACCENTS).map(k=>`<button class="swatch${acc===k?' on':''}" style="background:${ACCENTS[k]}" title="${k}" aria-label="${k}" onclick="shSetLook('accent','${k}')"></button>`).join('')}</div>`)}
     ${setRow('Character style','the face study characters are shown in; 楷體 is closest to handwriting',`<div class="seg">${Object.keys(ZH_FONTS).map(k=>`<button class="${z===k?'on':''}" onclick="shSetLook('zhFont','${k}')">${ZH_FONTS[k]}</button>`).join('')}</div>`)}

@@ -25,6 +25,7 @@ import tapsRefresh from './taps/refresh.mjs';
 import tapsMarks from './taps/marks.mjs';
 import tapsPad from './taps/pad.mjs';
 import tapsSlips from './taps/slips.mjs';
+import tapsCalm from './taps/calm.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -723,7 +724,7 @@ export const scenarios = [
              (0 or less: the card and the grades are on screen with that many pixels to spare; more: the card runs under them) */
           at() { scrollTo(0, 0); const d = document.documentElement, ge = document.querySelector('#vRev .grades'), g = ge.getBoundingClientRect(), st = document.querySelector('#vRev .stage').getBoundingClientRect(), z = document.querySelector('#vRev .bigzh').getBoundingClientRect();
             return { down: Math.round(st.bottom + parseFloat(getComputedStyle(ge).marginTop) + g.height - innerHeight), wide: d.scrollWidth - innerWidth, lines: Math.round(z.height / 70), n: document.querySelectorAll('#vRev .grades button').length }; } };
-        go('rev'); if (!document.querySelector('.banner, #bkBanner, .bkwarn') && !/No backup/.test(document.body.textContent)) throw new Error('fit: the backup banner is not showing');
+        go('home'); if (!/No backup in over a week/.test(document.getElementById('vHome').textContent)) throw new Error('fit: Today does not say that no backup was made'); go('rev'); if (/No backup in over a week/.test(document.body.innerText)) throw new Error('fit: the backup line is on another tab than Today');
         for (const w of ws) for (const kind of ['due', 'new']) { FIT.show(w.id, kind); await FIT.wait(); const a = FIT.at();
           /* at his iPad's size (796) every answer fits. At the shorter size the promise is tmSitFit's (v81): an answer shows fewer usage
              phrases where that makes it fit, still one, with how many more there are; one that cannot fit that way is not cut at all */
@@ -1377,7 +1378,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ slips: tapsSlips, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ calm: tapsCalm, slips: tapsSlips, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

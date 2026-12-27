@@ -30,7 +30,7 @@ for (const f of styles.filter(f => existsSync(join(root, f)))) { const css = rea
   if (srcs[firstJs] !== 'js/core.js') fail('index.html: js/core.js must be the first script of the app (it defines the deck and reads the saved one)'); }
 /* what the worker fetches into its long-lived cache exists */
 for (const m of (read('sw.js').match(/const ASSET_FILES = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'\.\/([^'?]+)/g)) if (!onDiskExactly(m[1])) fail(`sw.js: ASSET_FILES names ${m[1]}, which does not exist`);
-for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/readings.js', 'data/usage.js', 'data/pairs.js', 'data/levels.js', 'data/categories.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
+for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/readings.js', 'data/pairs.js', 'data/levels.js', 'data/categories.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
 if (!/window\.zikaStarted=true/.test(read('js/boot.js'))) fail('js/boot.js: the last line must set window.zikaStarted (index.html reports a failed start by its absence)');
 for (const f of onDisk) if (!code.includes(f)) fail(`${f} is not loaded by index.html`);
 if (code[code.length - 1] !== 'js/boot.js') fail('index.html: js/boot.js must be the last script (it starts the app once everything is defined)');
@@ -106,6 +106,7 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
 
 /* the sentences (v72): loaded on demand, not by index.html, but part of the release; every key and index it names exists */
 { const SN = data('SENTENCES'), ids = new Set((WORDS || []).map(w => w.id)), gids = new Set(Object.values(GRAMMAR || {}).flat().map(g => g.id));
+  if (srcs.includes('data/usage.js')) fail('index.html: data/usage.js is loaded on demand (js/usage.js: usLoad), never at start-up');
   if (srcs.includes('data/sentences.js')) fail('index.html: data/sentences.js is loaded on demand (js/sentences.js), never at start-up');
   if (SN) {
     const n = (SN.s || []).length, key = k => k.startsWith('c:') || k.startsWith('cl:') || (k.startsWith('g:') ? gids.has(k.slice(2)) : ids.has(k));

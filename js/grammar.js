@@ -165,7 +165,7 @@ function gramPaint(){
     el.innerHTML=`
     <div class="rev-top gq-top"><span class="qtype">${GTYPES.find(t=>t[0]===q.type)[1]}</span><span class="qprog"><span class="gq-what">${gq.i+1} / ${gq.qs.length} · ${esc(p.t)}</span><span class="gq-x">&nbsp;· <span class="link" onclick="gq=null;renderGram()">exit</span></span></span></div>
     <div class="qbox">${body}</div>
-    ${done?`${(q.type==='fib'||q.type==='mc')&&q.s.py?`<div class="py2" style="text-align:center;margin-top:8px">${tonePinyin(esc(q.s.py))} ${aud(q.s.zh)}</div>`:''}<div class="qfoot" style="margin-top:12px"><button class="btn" onclick="gramNext()">Next →</button></div>
+    ${done?`${(q.type==='fib'||q.type==='mc')&&q.s.py?`<div class="py2" style="text-align:center;margin-top:8px">${tonePinyin(esc(q.s.py))} ${aud(q.s.zh)}</div>`:''}<div class="qfoot wp-foot" style="margin-top:12px"><button class="btn" onclick="gramNext()">Next →</button></div>
     <div class="small muted" style="text-align:center;margin-top:8px">${esc(p.e)}</div>`:''}`;
     return;
   }

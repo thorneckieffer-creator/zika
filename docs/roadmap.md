@@ -27,19 +27,16 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 **Known and left** (v86, 26 December 2026: every item the checkers had left open was tried again; the fixed ones are gone from this file, [decisions.md](decisions.md) says what was done). None of these stops a button or a drill:
 
 - A crash-course mark on a term word rewrites its rung, and a word written today can leave today's "done" that way. Whether the crash course should skip term words is his to say.
-- Restart (the crash course) uses the browser's confirm box, not the app's sheet.
 - Opening the next lesson's set by hand does not move where-you-are.
 - A card type switched on in Settings makes no cards for the words already in the deck.
 - 117 words of the older books are queued in his deck and never served (the maintenance allowance is 0). They count nowhere.
-- On the phone a long meaning hides the lesson chip in a Library search; between 561 and about 700 px wide the reading and meaning have under 20 px.
-- The faint grey of the light theme (`--mut2`) is below the contrast a small text should have; the night one was repaired. White on the accent colour at night is 4.35 to 1 (4.5 is the rule).
 - A device with no sync code still loads the Firebase SDK and makes one sign-in lookup (nothing is written).
 - At 1180 × 740 some answers of Books 1 and 2 are taller than the screen and scroll.
 - The tone coach's first take, for the range of the voice, waits for Stop.
 - Review's own header starts again at "0 done" after a reload, while Today's ring keeps the count.
-- Today on a deck in progress and My words each show two filled buttons.
 - A new learner, parked: the old crash-course range, "already owned", "No backup in over a week" on a new deck, "Confidence · shared with Notion".
-- A card undone on one device can come back with its undone grade from another device that had already received it; a word deleted from My words comes back from a copy that still has it.
+- One 聽寫 marked on two devices that had not met: Undo on both leaves the marks on the cards (v94, [handoff.md](handoff.md)). First in line.
+- A word deleted from My words comes back from a copy that still has it. (A card undone stays undone since v94.)
 - A deck put back (Import, a snapshot, Erase) on a device that was offline does not know what another device had already sent meanwhile: that work goes. And a device that missed the putting back, and comes after another device's ordinary copy, can bring the old deck's cards back. Put a deck back with every device online.
 - A device on an older release than v87 follows none of the new sync rules, and v84 itself can lose words when devices come back together on a slow connection: open the app on every device once, online, after the push. Until then do not press "Keep … version" on a joining device: v84 takes the kept deck whole and drops what it has not sent.
 - When two copies merge, the settings of the device that merges stand: a setting changed on the other at the same time is lost.
@@ -142,7 +139,7 @@ Structure (the restructure of November 2026 shipped as v63; see [decisions.md](d
 - **Build Settings directly.** Today was rebuilt as one pass in v69. `renderSet` still builds a page and then inserts, moves and removes parts of it, in the order the versions added those steps (it builds rows it then deletes). Rewrite it as one pass that builds the final page; the harness says when it is the same page. `renderRev` (the old-book review) and `renderDrill` next.
 - **Remove what is dead.** The tier plan, the two empty panels, the unused Notion links and the unused style rules went in November 2026. What is left to look at: run `node tools/snap.mjs check --coverage` and go through `never-called.txt` once the scenarios below reach more of the app.
 - **Scenarios for what the harness never reaches** (about a fifth of the functions): import through the file picker, snapshot restore, the backup file, the exam's marking and undo, the tone coach with a recorded take. (v67 added scripted ones for a My words sitting, the export's name and contents, a full storage, the time-lapse's days and the tone coach's marker.)
-- **Load the course on demand.** `data/usage.js` is half a megabyte and is only needed on a card's answer side; a learner on Book 1 does not need Book 3. Split `data/` by book and fetch what the learner's position needs.
+- **Load the course on demand.** `data/usage.js`, half a megabyte, waits for the first card since v97; the rest is still read at the start; a learner on Book 1 does not need Book 3. Split `data/` by book and fetch what the learner's position needs.
 - **Modules.** The scripts share one global scope and inline `onclick` handlers call functions by name. Moving to ES modules would let a file say what it uses; it means replacing the inline handlers first.
 - **Leaner sync.** Send changes rather than the whole deck: it comes with the backend above (352 bytes a review instead of the whole deck).
 

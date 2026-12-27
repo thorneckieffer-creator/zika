@@ -142,11 +142,11 @@ function txSave(){
   toast(`${r.length} of ${r.length+w.length} right${w.length?` · ${w.length===1?'the other comes':'the others come'} back`:''}`,{action:'Undo',onAction:txUndo,ms:9000});
 }
 function txUndo(){
-  const b=txBack(), T=tmGet(), kept=new Set(); if(!b)return; TX.back=null; try{store.removeItem(TX_BACK);}catch(e){}
+  const b=txBack(), T=tmGet(), kept=new Set(); if(!b){shClose();toast('Its day is over: the result stands');return;} TX.back=null; try{store.removeItem(TX_BACK);}catch(e){}
   b.toks.forEach(n=>sdEdit(n,x=>{x.g='x';}));
   for(const cid in b.now){const id=cid.split(':')[0];if(txFlat(S.cards[cid])!==b.now[cid]){kept.add(id);continue;} if(txFlat(b.was[cid])===b.now[cid])continue; mgBack(S,S.cards,cid,b.was[cid]); tmReplay(id);}      /* one answered since keeps its answer */
   S.hard=(S.hard||[]).filter(id=>!b.hard.includes(id)||kept.has(id));
-  logKeep(b.k); const L=S.log[b.k], own=L.by[DEVICE.id]; L.rev=Math.max(0,(L.rev||0)-b.rev);L.new=Math.max(0,(L.new||0)-b.nw);own[0]=Math.max(0,own[0]-b.rev);own[1]=Math.max(0,own[1]-b.nw);
+  logTake(b.k,b.rev,b.nw);
   slBack(slRows(),b.slip,Date.now(),Object.keys(b.slipNow).filter(c=>txFlat((S.slip||{})[c])===b.slipNow[c]));
   const x=(sdDay(b.on).q||[]).find(q=>q.at===b.at&&q.dv===DEVICE.id&&q.w); if(x)x.x=1;
   QV++; if((T.days||{})[b.day]){T.days[b.day].un=Date.now();tmDayRefresh();}

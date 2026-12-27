@@ -17,7 +17,7 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 
 11. `12-kate-voice.md` (26 December): Kate's voice. **The words and characters are built as v84**, waiting for his yes; the usage phrases are a second release. It replaces an earlier Prompt 12, withdrawn.
 
-12. `13-the-daily-loop.md` (26 December): his pace, his amount, what he really knows, in seven releases. **Built in the cloud**, on the branch `build/v91-daily-loop`, one version a release from v91; `main` moves only on his yes. Two changes since it was written: coloured radicals stay, and nothing needs the Mac.
+12. `13-the-daily-loop.md` (26 December): his pace, his amount, what he really knows, in seven releases. **All seven built in the cloud and live since 27 December on his yes**, v91 to v97, one commit a release. Two changes since it was written: coloured radicals stay, and nothing needs the Mac.
 
 ## Running them one after another, with Thorne away
 

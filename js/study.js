@@ -390,7 +390,7 @@ function sdOpen(){const L=SD.live;return !!(L&&L.ch&&!SD.over&&L.day===tmToday()
 /* the sitting starts: a session begun today with Start goes on, otherwise a new one with the last choice. `src` is 'write' or
    'read' when he asked for that section of Review by name; `sc`: which words Refresh is over */
 function sdStart(src,sc){
-  if(sdOpen()&&src!=='read'&&!(src==='write'&&SD.live.o==='r')){SD.last=SD.at=SD.re=Date.now();SD.paused=false;return;}
+  if(sdOpen()&&src!=='read'&&!(src==='write'&&SD.live.o==='r')){SD.last=SD.at=SD.re=Date.now();SD.paused=false;if(sdGoal()==='over')sdMore();return;}   /* his minutes ran out on the card he left open: Carry on is another round of them */
   const w=sdWhat(), o=src==='read'||!src&&w==='read'?'r':w==='both'?'':'w';
   sdBegin(src==='read'?rfPref().g:sdChoice(),0,{o,sc:o==='r'?sc||'all':''}); SD.last=Date.now();
 }

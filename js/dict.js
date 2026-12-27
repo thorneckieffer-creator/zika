@@ -179,6 +179,7 @@ function dcPosLine(M,t){
 }
 function dcRender(){
   const t=dcTop(); if(!t)return;
+  if(!usReady())usLoad().then(ok=>{if(!ok||dcTop()!==t)return;const c=dcHost().querySelector('.modal-card'),y=c?c.scrollTop:0;dcRender();const d=dcHost().querySelector('.modal-card');if(d)d.scrollTop=y;});   /* its example phrases, with the page left where he has it */
   const m=dcHost(), M=dcModel(t), I=dcIdx(); DCV.links=[]; DCV.sents=[]; DCV.p=M.p;
   const names=w=>S.settings.includeNames||!isName(w);
   const n=[...t].length, size=n<=1?64:n<=2?50:n<=4?38:n<=7?28:22;

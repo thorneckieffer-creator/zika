@@ -16,7 +16,7 @@ function toggleTheme(){const t=curTheme()==='dark'?'light':'dark';S.settings.the
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
 
 /* ============ VIEWS ============ */
-let view='home', libFilter='all', libSearch='', libBook=1;
+let view='home', libFilter='all', libSearch='', libBook=1;   /* the book his class is in, from the start (js/boot.js) */
 /* Show a view: stop what the view being left was doing (recording, the listening player), mark its tab, paint it. */
 function go(v){
   if(v!=='my'&&typeof MY!=='undefined'){MY.mode='list';}
@@ -103,28 +103,27 @@ function haptic(kind){
   try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(kind==='again'?[18,40,18]:kind==='done'?[10,30,10,30,30]:10);}catch(e){}
 }
 function animOn(){return S.settings.anim!==false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
-/* drills and grammar: confetti on a finished set */
-function partyIfDone(host){const d=document.querySelector(host+' .card.done');if(d&&!d.dataset.party){d.dataset.party=1;if(animOn())confetti();haptic('done');}}
-
-function confetti(){
-  if(!animOn())return;
-  let cv=document.getElementById('confettiCv');
-  if(!cv){cv=document.createElement('canvas');cv.id='confettiCv';document.body.appendChild(cv);}
-  const dpr=window.devicePixelRatio||1; cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; cv.style.display='block';
-  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-  const cols=[cssVar('--lant'),cssVar('--acc'),cssVar('--gold'),cssVar('--blue'),cssVar('--plum'),cssVar('--amber')];
-  const P=[]; for(let i=0;i<140;i++)P.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:4+Math.random()*4,c:cols[i%cols.length]});
-  const t0=performance.now();
-  (function frame(t){
-    const k=(t-t0)/1000; ctx.clearRect(0,0,innerWidth,innerHeight);
-    P.forEach(p=>{p.vy+=0.35;p.vx*=0.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-Math.max(0,k-1.6)/0.8);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
-    if(k<2.6)requestAnimationFrame(frame); else {cv.style.display='none';ctx.clearRect(0,0,innerWidth,innerHeight);}
-  })(t0);
+/* On a phone a card, a round or a run has the screen to itself: while one is open the header and the tabs step aside
+   (css/app.css, body.quiet), and they are back when it is paused, left or over. Called whenever the page changes
+   (js/boot.js), and by a renderer that measures its room as it paints. */
+let SH_BNR=0;
+function shQuiet(){
+  const on=view==='rev'?(TS.on?!!TS.cur&&!TS.page&&!SD.paused:!!cur):bootBusy(); document.body.classList.toggle('quiet',on);
+  /* the warning that nothing is being saved stays, and the card gives up its height (--bnr) */
+  const b=on?['storageBanner','saveBanner'].reduce((n,id)=>{const e=document.getElementById(id);return n+(e&&e.style.display==='block'?e.offsetHeight+12:0);},0):0;
+  if(b!==SH_BNR){SH_BNR=b;document.body.style.setProperty('--bnr',b+'px');}
 }
-/* numbers that count up — small, fast, easing out */
+/* What an answer shows, brought in while he is still on the question: the strokes, their drawing library and the usage
+   phrases are large files, so they wait for the first card, and then no answer has to wait for them. The voice pack comes
+   in by itself a moment after the start (js/boot.js). */
+let SH_WARM=false;
+function shWarm(){if(SH_WARM)return;SH_WARM=true;setTimeout(()=>{if(S.settings.strokeAnim){ensureHW();loadStrokes();}usLoad();},400);}
+/* drills and grammar: a finished set is felt */
+function partyIfDone(host){const d=document.querySelector(host+' .card.done');if(d&&!d.dataset.party){d.dataset.party=1;haptic('done');}}
+
 function countUp(root){
   (root||document).querySelectorAll('[data-count]').forEach(el=>{
-    const to=parseFloat(el.dataset.count)||0, suf=el.dataset.suf||'', t0=performance.now(), dur=650;
+    const to=parseFloat(el.dataset.count)||0, suf=el.dataset.suf||'', t0=performance.now(), dur=200;
     if(!animOn()||to===0){el.textContent=to+suf;return;}
     (function f(t){const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f);})(t0);
   });

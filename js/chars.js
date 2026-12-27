@@ -73,6 +73,8 @@ function strokeDataLoader(char,onComplete,onErr){
   });
 }
 const STROKE_W={};   /* host id → the writers drawn in it, so that one set of boxes (a card) is not replayed by another (the dictionary sheet over it) */
+/* the boxes, empty: they take their room at once, so that nothing under them moves when the strokes arrive */
+function strokeRoom(text){return [...text].filter(ch=>/\p{Script=Han}/u.test(ch)).map(()=>'<div class="strokebox"></div>').join('');}
 function renderStrokes(hostId,text,opts){   /* opts.still: draw the finished characters and wait for Replay. opts.done: called once they have played */
   opts=opts||{};
   const host=document.getElementById(hostId); if(!host)return;

@@ -4,7 +4,21 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**On the branch `build/v91-daily-loop`, not pushed to `main`:** [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), seven releases, built in the cloud at his word of 26 December ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."). Each release waits for his yes before `main`. While that branch is open, build nothing of prompt 13 anywhere else.
+**Live since 27 December 2026, on his word** ("Yeah, we can release it all today."): v91 to v97, all seven releases of [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), one commit each, pushed together once the checker had passed the finished app. They were built in the cloud on the branch `build/v91-daily-loop` ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."); the branch is at the same commit as `main` and is no longer needed. **A clone on the Mac is behind until it is pulled.**
+
+**After this push:** each of his devices is opened once, online, before he studies on two of them: a device on an older release drops the study record, a result marked and his slips from the copy it sends (the others put theirs back at the next sync). Not tested by anyone: Safari's engine, a real iPhone, iPad or Pencil.
+
+**Next:** the Undo of a 聽寫 marked on two devices (v94, below). Then what is open in [roadmap.md](roadmap.md).
+
+## v97 (prompt 13, Release 7): nothing between him and the next word
+
+- **What it is:** one tap from Today to the first word, one to the next 聽寫's rehearsal, two to Refresh; on a phone a card or a round has the screen to itself with its way out in sight; lists open at the class's book; the backup reminder is on Today alone; motion of 200 ms at most and no confetti; `data/usage.js`, the strokes and their library wait for the first card. Taps and speeds before and after: [decisions.md](decisions.md).
+- **His limits for speed** (1 s, 1 s, a tenth of a second, processor slowed four times) are kept in Chrome on this container. A real iPhone may differ.
+- **Not tested by anyone:** Safari's engine, a real iPhone or iPad, the safe areas of a phone with no home button while the header is away.
+- **Known, small, for later:** the figures of Progress inside Everything else have uneven rules between them on a phone.
+- **The checker:** `verify-app` passed the third state (fingerprint 81e8eb8e6da3, 27 December), and that pass covers the finished app, v91 to v97 together, at 390, 375, 820 and 1180 wide: the core path, 35 to 40 rounds and their ways out, the pad, the day of a 聽寫, Refresh, his slips, Ask Claude, My study; a deck of v90 opened in it (2,031 cards, none changed); sync with a v90 device on the local stand-in. The first failed on two faults (no tabs on the last card of five drills; no way out of one rehearsal page), the second on one (the lower half of "exit" on the older books' cards pressed the link under it).
+- **Run beside it on the same files, all passed:** `devices` (38 days), `days`, `swtest --from` v90, and 74 harness runs (`taps-*` and the wider set, most of them on the phone only). The golden recording is still v83's.
+- **Known, small, for later:** at 1180 × 796 the last line of the first card's answer is partly under the grade buttons; at 375 × 667 "exit" scrolls out of sight after a long Dictation answer; a study screen opened for a second moves the session's end.
 
 ## v96 (prompt 13, Release 6): his slips, words in use, Ask Claude
 
@@ -63,7 +77,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Pushed together on 26 December 2026, on his word** ("go, run the final checks and push it all"): v85, v86, v87, v88, v89 and v90 (below), one commit each, every one with the checker's PASS on its exact files. Nothing of those waits to be pushed.
 
-**What is live:** v90. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v97, since 27 December. Before it v90, from 26 December. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 

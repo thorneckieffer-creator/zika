@@ -30,6 +30,11 @@ function mtGet(){
    The lanes and the writing cards go by this, so that starting a test over takes nothing out of the day's work. */
 function mtOf(wid){const T=S.mtest;if(!T)return;return (T.res||{})[wid]||(T.was&&T.was.res||{})[wid];}
 /* every word is sorted again; each keeps the mark it has until then */
+/* the question before it, on a sheet of the app's own */
+function mtAsk(){
+  const m=shHost(); m.innerHTML=`<div class="modal-card mid"><div class="sheet-h"><b>Restart the crash course?</b></div><p class="small">Every word is asked again from the first. What this run found stays in the deck.</p>
+    <div class="row" style="gap:8px;margin-top:16px"><button class="btn" onclick="shClose();mtRestart()">Restart</button><button class="btn ghost" onclick="shClose()">Leave it</button></div></div>`; m.style.display='flex';
+}
 function mtRestart(){const T=mtGet();T.was={lo:T.lo,hi:T.hi,res:Object.assign({},T.was&&T.was.res,T.res)};T.res={};T.order=[];MT.stack=[];mtStart();}
 function mtWords(){const T=mtGet();return WORDS.filter(w=>w.l>=T.lo&&w.l<=T.hi&&!isName(w)&&!/[+＋]|number|noun/i.test(w.t)).map(w=>w.id);}
 function mtStart(lo,hi){const T=mtGet();if(lo)T.lo=lo;if(hi)T.hi=hi;T.order=mtWords();T.i=T.order.findIndex(id=>!T.res[id]);if(T.i<0)T.i=0;T.started=T.started||Date.now();save();drillMode='mtest';dq=null;MT.revealed=false;go('drill');}
@@ -54,19 +59,20 @@ function mtApply(wid,r){
   if(r==='h'){S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);}
 }
 function mtMark(r){
-  {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),slip:JSON.stringify(S.slip||{}),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
+  {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),n:[(S.log[lk]||{}).rev||0,(S.log[lk]||{}).new||0],lk,hard:isHard(wid),slip:JSON.stringify(S.slip||{}),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
   const T=mtGet(),wid=T.order[T.i];if(!wid)return;
-  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,r==='m'?3:1); mtApply(wid,r); slWrote(wid,r==='m'?3:1);T.res[wid]=r;haptic(r==='h'?'again':'good');
+  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,r==='m'?3:1); mtApply(wid,r); slWrote(wid,r==='m'?3:1); {const u=MT.stack[MT.stack.length-1],L=S.log[u.lk]||{};u.n=[(L.rev||0)-u.n[0],(L.new||0)-u.n[1]];u.at=MODES.map(m=>(S.cards[cardId(wid,m)]||{}).last);}   /* what this mark added to the day, and the time it gave the cards */
+  T.res[wid]=r;haptic(r==='h'?'again':'good');
   T.i++;MT.revealed=false;save();
   mtRender();
 }
 function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();sdUndo(u.sd);
-  MODES.forEach((m,i)=>mgBack(S,S.cards,cardId(u.wid,m),u.cards[i]||undefined));
+  MODES.forEach((m,i)=>{const id=cardId(u.wid,m);if((S.cards[id]||{}).last===u.at[i])mgBack(S,S.cards,id,u.cards[i]||undefined);});   /* one answered since keeps its answer */
   S.hard=(S.hard||[]).filter(x=>x!==u.wid);if(u.hard)S.hard.push(u.wid);
   S.pick=(S.pick||[]).filter(x=>x!==u.wid);if(u.pick)S.pick.push(u.wid);
   if(u.prev)T.res[u.wid]=u.prev;else delete T.res[u.wid];
-  slBack(slRows(),JSON.parse(u.slip||'{}'),Date.now());
-  if(u.lk){const l=JSON.parse(u.log);if(l)S.log[u.lk]=l;else delete S.log[u.lk];logKeep(u.lk);}
+  slBack(slRows(),JSON.parse(u.slip||'{}'),Date.now(),slHan(byId[u.wid],1));   /* this word's characters alone: he may have written others since */
+  logTake(u.lk,u.n[0],u.n[1]);
   if(tmOnLadder(u.wid)||tmHas(u.wid)){QV++;try{tmRecord();}catch(e){}}   /* the ladder's line for today, worked out again from the restored card */
   T.i=u.i;MT.revealed=false;save();mtRender();}
 /* counts per pile, for the whole test or one lesson; w = can read but not write, x = cannot read yet */
@@ -84,22 +90,24 @@ function mtRenderBase(){
   if(!w){el.innerHTML=`<div class="card done"><div class="zhd zh">寫完了</div><div style="font-weight:600;font-size:var(--fs3)">Crash course sorted · ${tot.n} words</div>
     <div class="sum" style="margin-top:12px">${MT_GRADES.slice().reverse().map(g=>`<div><b>${tot[g.r]}</b><span>${g.s}</span></div>`).join('')}</div>
     <div class="small muted" style="margin-top:12px">Every word but the ★ ones is in your deck and in the Catch-up tab. The ones you cannot read yet are on the hard list; the ones you did not know at all are on tonight’s paper too. ★ words are parked and resurface in about three months.</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="if(confirm('Restart the whole test? Results stay applied to the deck.'))mtRestart()">Restart</button></div></div>`;return;}
+    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="go('catch')">Open Catch-up</button><button class="btn ghost" onclick="mtAsk()">Restart</button></div></div>`;return;}
   const r=MT.revealed, s=mtStats(w.l);
+  const left=(MT.stack.length?`<span class="link" onclick="mtUndo()">← undo last</span> · `:'')+`${tot.done} of ${tot.n} overall`;   /* the line under the buttons */
   const lad=tmOnLadder(w.id);   /* a word on the writing ladder: a sort is one write of it (tmWrite), none of the piles' own effects */
-  el.innerHTML=`<div class="rev-top"><span class="qtype">寫字測驗 · Crash course</span><span class="qprog">${esc(lnLabel(w.l))} · ${s.done+1} / ${s.n} · ${tot.done} of ${tot.n} overall</span></div>
+  el.innerHTML=`<div class="rev-top"><span class="qtype">寫字測驗 · Crash course</span><span class="qprog">${esc(lnLabel(w.l))} · ${s.done+1} / ${s.n} · <span class="link" onclick="go('home')">pause</span></span></div>
   ${strip}
   <div class="stage ${animOn()?(r?'flip-in':'slide-in'):''}" style="min-height:300px">
     <div class="hint">read it · write the 字 on paper · say the tones · then check</div>
     ${w.pos?`<div class="pos">${lvPosHtml(w.pos)}</div>`:''}
     <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
     <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
-    ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
+    ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow">${strokeRoom(w.t.split('（')[0])}</div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
   </div>
   ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button${g.r==='h'?' data-sw="l"':g.r==='m'?' data-sw="r"':g.r==='r'?' data-sw="u"':''} onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
-    <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${MT.stack.length?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause</span></div>`
-  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${MT.stack.length?`<span class="link" onclick="mtUndo()">← undo last</span> · `:''}<span class="link" onclick="go('home')">pause — progress is saved</span></div>`}`;
+    <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${left}</div>`
+  :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${left}</div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
+  if(!r)shWarm();
   if(!r&&S.settings.autoplayAudio&&MT.lastSpoken!==wid){MT.lastSpoken=wid;setTimeout(()=>speakWord(wid),200);}
 }
 /* a function of its own, so that its early return ends only this step */

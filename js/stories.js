@@ -49,7 +49,7 @@ function rdDone(){
 function rdRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='story')return;
   const have=rdLessons(), list=READINGS[RD.ln]||[], R=rdState();
-  const head=`<div class="rev-top"><span class="qtype">短文 · Stories</span><span class="qprog">${esc(lnLabel(RD.ln))}</span></div>`;
+  const head=`<div class="rev-top"><span class="qtype">短文 · Stories</span><span class="qprog">${esc(lnLabel(RD.ln))}${RD.i>=0?' · <span class="link" onclick="rdQuiet();RD.i=-1;rdRender()">exit</span>':''}</span></div>`;
   if(RD.i<0){
     el.innerHTML=head+`<div class="card"><div class="lab">Pick a lesson</div>
         <div class="rd-lessons">${have.map(l=>`<button class="${l===RD.ln?'on':''}" onclick="RD.ln=${l};rdRender()">${esc(lnLabel(l))}</button>`).join('')}</div>
@@ -70,7 +70,7 @@ function rdRender(){
       <div class="rd-gloss">${gloss}</div>
       ${RD.en?`<div class="rd-en">${esc(p.tr)}</div>`:''}
       <div class="row" style="justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" onclick="rdListen()">▶ Listen</button><button class="btn ghost sm" onclick="RD.en=!RD.en;rdRender()">${RD.en?'Hide':'Show'} English</button><button class="btn" onclick="rdDone()">Done ✓${RD.unk.size?' · '+RD.unk.size+' to review':''}</button></div>
-      <div class="small muted" style="text-align:center;margin-top:8px">underlined = this lesson's new words · <span class="link" onclick="rdQuiet();RD.i=-1;rdRender()">back to the list</span></div></div>`;
+      <div class="small muted" style="text-align:center;margin-top:8px">underlined = this lesson's new words</div></div>`;
 }
 DRILL_SCREENS.story={start:rdStart,render:rdRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

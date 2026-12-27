@@ -39,8 +39,8 @@ function renderRev(){
   document.querySelectorAll('#vRev .grades button .iv').forEach(el=>{const m=el.textContent.match(/^(\d+)d$/);if(m){el.textContent=m[1]+'d · '+fmtDay(Date.now()+(+m[1])*DAY);}});
 }catch(e){}
   renderRevLookup();
-  /* the focus link */
-  try{const row=document.querySelector('#vRev .srow');if(row&&!row.querySelector('.focuslink'))row.insertAdjacentHTML('beforeend',`<span class="link small focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span>`);}catch(e){}
+  /* the way out, and the focus link */
+  try{const row=document.querySelector('#vRev .srow');if(row&&!row.querySelector('.focuslink'))row.insertAdjacentHTML('beforeend',`<span class="small srow-r"><span class="link" role="button" tabindex="0" onclick="go('home')">exit</span><span class="link focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></span>`);}catch(e){}
 }
 function renderRevBase(){
   const el=document.getElementById('vRev');
@@ -71,7 +71,7 @@ function renderRevBase(){
       ${window.usHint?usHint(w):''}
       <div class="hint">which 字? — say it aloud with the tones, then check</div>`;
     back=`<div class="rv-main"><div class="bigzh zh" style="font-size:56px">${dcZh(w.t)}</div>
-      ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
+      ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow">${strokeRoom(w.t.split('（')[0])}</div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
       <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
@@ -94,6 +94,7 @@ function renderRevBase(){
     <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>`
   :`<div style="margin-top:16px"><button class="btn big" onclick="reveal()">Show answer</button></div>
     <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
+  if(!revealed)shWarm();
   if(revealed){
     if(S.settings.autoplayAudio)setTimeout(()=>speakWord(w.id),120);
     if(m==='prod'&&S.settings.strokeAnim&&document.getElementById('strokeHost')){
@@ -103,7 +104,7 @@ function renderRevBase(){
 }
 /* review: card slides in; the grade you just gave colours the edge of the next card for a beat */
 function renderRevMotion(){
-  const done=document.querySelector('#vRev .card.done'); if(done&&sessionN>0&&!done.dataset.party){done.dataset.party=1;if(animOn())confetti();haptic('done');}
+  const done=document.querySelector('#vRev .card.done'); if(done&&sessionN>0&&!done.dataset.party){done.dataset.party=1;haptic('done');}
   if(!animOn())return;const st=document.querySelector('#vRev .stage');if(!st)return;
   st.classList.add(revealed?'flip-in':'slide-in'); if(lastGrade&&!revealed){st.classList.add(lastGrade===1?'from-again':lastGrade===2?'from-hard':'from-good');lastGrade=0;}
   st.addEventListener('animationend',()=>st.classList.remove('slide-in','flip-in'),{once:true});

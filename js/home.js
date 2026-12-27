@@ -59,7 +59,7 @@ function printPaperSheet(){
 function renderHome(){
   const host=document.getElementById('vHome'); if(!host)return;
   const T=tmGet(), M=tmM(), today=tmToday(), ev=tmNextDated();
-  host.innerHTML=homeHello()+dvErrLine()+homeLinkTop()+'<div class="home-top">'+homeNext(T,M,today,ev)+'<div class="home-side">'+homeStudy(today)+homeComing(T,M,today,ev)+'</div>'+homeTerm(T,M,today)+'</div>'+homeFold();
+  host.innerHTML=homeHello()+dvErrLine()+homeLinkTop()+homeBackup()+'<div class="home-top">'+homeNext(T,M,today,ev)+'<div class="home-side">'+homeStudy(today)+homeComing(T,M,today,ev)+'</div>'+homeTerm(T,M,today)+'</div>'+homeFold();
   const f=host.querySelector('details.fold');
   if(f)f.addEventListener('toggle',()=>{try{store.setItem('zika_home_more',f.open?'1':'0');}catch(e){}});
   countUp(host);
@@ -70,6 +70,8 @@ function homeHello(){
   return `<div class="hello"><div><h1>${shGreeting()}</h1><div class="sub">${date}</div></div>
     <div class="hello-r"><button class="coursechip" onclick="shCourse()" title="change your book and lesson">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}<i>${esc(LESSON_TITLES[ln]||'')}</i>${SVG(ICON.down)}</button>${notionLink(ln)}</div></div>`;
 }
+/* no backup for a week: one line, here and on no other tab */
+function homeBackup(){return bkReady&&bkStale()?`<div class="bk-line small" role="button" tabindex="0" onclick="setOpen('bkCard')">No backup in over a week<span class="link">Back up ›</span></div>`:'';}
 /* 1. the next 聽寫 or test after today, and Start */
 function homeNext(T,M,today,ev){
   const p=tmNow(), waits=p.left+p.again.length>0, now=tmEvents(T,M,today).filter(e=>e.day===today&&e.ids.length), next=tmNextSet(T,M,S.cards,today);
@@ -86,8 +88,9 @@ function homeNext(T,M,today,ev){
   const can=sdCan(waits), written=!waits&&ev?'<div class="small next-fact">Everything due today is written.</div>':'';
   const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
     :`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
+  const past=rfAny()?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="rfOpen()">Refresh ${rfName()} ›</span></div>`:'';   /* the flashcards of the past lessons: here and one more tap */
   const rows=now.map(e=>txToday(e,today)).join('');   /* the morning look, or how it went (js/marks.js) */
-  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}</div></div>`;
+  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${past}</div></div>`;
 }
 /* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
 function homeStudy(today){
@@ -127,7 +130,7 @@ function homeEvRow(e,today){
   const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
   if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
   const ready=tmReady(S.cards,e.ids,today), mock=homeMock(e,today);
-  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
+  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
     <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */

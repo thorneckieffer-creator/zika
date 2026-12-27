@@ -176,7 +176,7 @@ function rhRender(){
     pdMount(el); return;
   }
   if(RH.phase==='ask'){
-    const s=rhAsked(); el.innerHTML=`<div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span></span></div>
+    const s=rhAsked(); el.innerHTML=`<div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span><span class="link" onclick="rhExit()">exit</span></span></div>
     <div class="stage rh-stage pd-stage">${s?pdAskHtml(s,pdAsk(s),'rhPick'):'<div class="small muted">Looking at what you wrote…</div>'}</div>`;
     pdMount(el); return;
   }
