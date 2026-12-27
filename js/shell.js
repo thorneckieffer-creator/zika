@@ -64,7 +64,7 @@ function rerenderAfterSync(){
     if(view==='rev'&&TS.on){
       const n=TS.cur&&TS.revealed&&(TS.kind==='read'?{id:TS.cur,kind:'read',how:TS.how}:tmNext(tmSitPlan()));      /* the card he has turned over stays as it is when it is still the next one */
       if(n&&n.id===TS.cur&&n.kind===TS.kind)TS.force={id:n.id,kind:n.kind,how:n.how,shown:true,typed:TS.typed};
-      if(TS.page)tmSitRender(); else tmSitNext();
+      if(TS.page||PD.fix)tmSitRender(); else tmSitNext();
     }
     else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
     else if(view==='set')renderSet(); else go(view);
@@ -525,7 +525,8 @@ function spBtn(k){return [...document.querySelectorAll('[data-sw="'+k+'"]')].fin
 function spStart(e){
   SP.on=false; SP.tap=false; if(e.touches.length!==1)return;
   const card=e.target.closest('.stage,.qbox,.swcard'); if(!card||e.target.closest('.wqbox,button,a,input,textarea,select,canvas,.modal'))return;
-  SP.tap=view==='rev'&&!!e.target.closest('#vRev .stage')&&!!(cur||(TS.on&&TS.cur));
+  if(PD.pen&&card.querySelector('.pd'))return;   /* the hand that holds the Pencil lies on the card */
+  SP.tap=view==='rev'&&!!e.target.closest('#vRev .stage')&&!!(cur||(TS.on&&TS.cur))&&!card.querySelector('.pd');
   SP.on=true; SP.card=card; SP.x=e.touches[0].clientX; SP.y=e.touches[0].clientY; SP.t=Date.now(); SP.dir='';
 }
 function spMove(e){

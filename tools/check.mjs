@@ -333,6 +333,10 @@ catch (e) { fail('term self-test (node tools/term_sim.mjs selftest):\n      ' + 
 try { execFileSync(process.execPath, [join(root, 'tools/merge_deck.mjs'), 'selftest'], { stdio: 'pipe' }); note('merge: two copies of a deck are made one card by card, and nothing in either goes back'); }
 catch (e) { fail('merge self-test (node tools/merge_deck.mjs selftest):\n      ' + String(e.stdout || e.stderr || e.message).trim().split('\n').filter(l => /✗|Error/.test(l)).join('\n      ')); }
 
+/* the marker of the writing pad (js/marker.js, v95) on made-up handwriting, by tools/marker_lab.mjs */
+try { execFileSync(process.execPath, [join(root, 'tools/marker_lab.mjs'), 'selftest'], { stdio: 'pipe' }); note('marker: right, short of a stroke, out of order, joined and look-alike characters are told apart on made-up handwriting'); }
+catch (e) { fail('marker self-test (node tools/marker_lab.mjs selftest):\n      ' + String(e.stderr || e.message).trim().split('\n').join('\n      ')); }
+
 for (const n of notes) console.log('  · ' + n);
 if (problems.length) { console.error('\nFAILED\n' + problems.map(p => '  ✗ ' + p).join('\n')); process.exit(1); }
 console.log(`\nOK — v${appV}`);

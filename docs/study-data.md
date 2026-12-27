@@ -34,7 +34,7 @@ Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memor
 
 **How big it gets:** 90 answers and three sessions a day over a whole term (88 days, one in ten without study) is 136 KB; 220 answers and six sessions a day is 309 KB. His deck was 450 KB on 25 December. The room and the backup carry it whole. Reset, Import and Restore close the open session with the deck it belongs to.
 
-**On the device only, never synced:** `zika_marks_undo`, what Undo needs for the last result of a 聽寫 (v94).
+**On the device only, never synced:** `zika_marks_undo`, what Undo needs for the last result of a 聽寫 (v94); `zika_ink`, the last 200 characters whose suggested grade he changed on the writing pad (v95; the character, what the marker said, what he said, his lines on a square of 1000), for Settings' **Copy for tuning**; `zika_run`, a rehearsal or mock test under way, so that a closed app goes on where it was.
 
 ## How long a word has held
 

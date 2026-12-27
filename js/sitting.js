@@ -31,7 +31,7 @@ function tmSitWanted(){try{return tmM().lessons.length>0||tmOwn().length>0;}catc
    session begun today goes on, and otherwise one begins as Start is set */
 function tmSitStart(src,sc){
   TS.on=true; TS.src=src==='crash'?'crash':'day'; TS.page=''; TS.rf=TS.rg=0; TS.typed=null; cur=null; rq=null; undoStack.length=0;
-  TS.undo.length=0; TS.n=0; TS.right=0; TS.t0=Date.now(); TS.force=null; TS.last=''; TS.grade=0; TS.party=0; TS.peek='';
+  TS.undo.length=0; TS.n=0; TS.right=0; TS.t0=Date.now(); PD.fix=null; if(src)PD.sheet=null; TS.force=null; TS.last=''; TS.grade=0; TS.party=0; TS.peek='';
   if(TS.src==='day')sdStart(src,sc);
   tmSitNext();
 }
@@ -39,7 +39,8 @@ function tmSitStart(src,sc){
 function tmCrashStart(){CRASH_SIT=true;go('rev');}
 let CRASH_SIT=false;
 function tmSitNext(){
-  const p=tmSitPlan(), day=TS.src==='day'; let n=TS.force; TS.force=null;
+  const p=tmSitPlan(), day=TS.src==='day'; let n=TS.force; TS.force=null; pdEnd();
+  if(!n&&!TS.revealed&&pdHere()&&pdInked(PD.sheet)&&PD.sheet.id===TS.cur&&tmStill(p,TS.cur,TS.kind))n={id:TS.cur,kind:TS.kind,same:true};   /* a word he is writing on the screen stays, whatever another tab or another device did meanwhile */
   if(n)SD.over=0;
   else if(!(day&&SD.over)){
     const goal=day?sdGoal():'';
@@ -52,18 +53,24 @@ function tmSitNext(){
   if(!n||n.id!==TS.cur||n.kind!=='read')TS.draft='';
   TS.cur=n?n.id:null; TS.kind=n?n.kind:''; TS.how=n&&n.how||'see'; TS.typed=n&&n.typed||null; TS.revealed=!!(n&&n.shown);
   if(SD.over)sdHold();                          /* closed here, the app opens on Start and not on Carry on */
-  if(!(n&&n.shown))TS.peek='';                  /* a new card starts unpeeked; an undone one keeps what it had */
+  if(!(n&&(n.shown||n.same)))TS.peek='';                  /* a new card starts unpeeked; an undone one keeps what it had */
   tmSitRender();
 }
-function tmSitReveal(){if(!TS.cur||TS.revealed||SD.paused)return;sdTouch();TS.revealed=true;tmSitRender();}
+function tmSitReveal(){
+  if(!TS.cur||TS.revealed||SD.paused||PD.fix)return; sdTouch();
+  const s=pdHere()&&pdSheet(), show=()=>{TS.revealed=true;tmSitRender();}; if(!s){show();return;}
+  if(!s.res&&!PD.busy)pdCheck(s,()=>{if(PD.sheet!==s||s.id!==TS.cur||TS.revealed)return;if(pdAsk(s)>=0)tmSitRender();else show();});   /* written on the screen: checked first (js/pad.js) */
+}
+/* which of two look-alikes he wrote, answered: the next one, or the answer side */
+function tmSitPick(c){const s=PD.sheet,i=pdAsk(s);if(i<0||SD.paused)return;sdTouch();pdPick(s,i,c);if(pdAsk(s)<0)TS.revealed=true;tmSitRender();}
 /* the English, asked for on the front: the card can then get no better than ~ Shaky */
-function tmSitPeek(){if(!TS.cur||TS.revealed||SD.paused||TS.kind==='read')return;sdTouch();TS.peek=TS.cur;tmSitRender();}
+function tmSitPeek(){if(!TS.cur||TS.revealed||SD.paused||PD.fix||TS.kind==='read')return;pdEnd();sdTouch();TS.peek=TS.cur;tmSitRender();}
 function tmSitCapped(){return !!TS.cur&&TS.peek===TS.cur;}
 
 /* everything one answer can change, so that undo is exact */
 function tmSitSnap(){
   const cid=TS.cur+(TS.kind==='read'?':rec':':prod'), deck=tmDeckOf(TS.cur), T=tmGet(), day=tmToday(), copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:''});
+  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:'',pad:PD.sheet});
   if(TS.undo.length>25)TS.undo.shift();
 }
 function tmSitUndo(){
@@ -73,13 +80,14 @@ function tmSitUndo(){
   S.log=u.log; logKeep(dkey(new Date())); S.hard=u.hard;
   if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
   sdUndo(u.sd);
+  PD.fix=null; PD.sheet=u.pad;
   TS.n=u.n; TS.right=u.right; TS.rf=u.rf; TS.rg=u.rg; TS.peek=u.peek===u.id?u.id:''; QV++; save();
   TS.force={id:u.id,kind:u.kind,how:u.how,shown:true}; TS.grade=0; tmSitNext();
 }
 /* the keys and the swipes: 1 missed, 2 shaky, 3 wrote it; on a new word 1 and 2 learn it, 3 is a cold write. After
    "meaning" a 3 counts as a 2, and a new word can only be learned. */
 function tmSitKey(g){
-  if(!TS.cur||!TS.revealed||SD.paused)return;
+  if(!TS.cur||!TS.revealed||SD.paused||PD.fix)return;
   if(TS.kind==='read'){rfKey(g);return;}
   const capped=tmSitCapped();
   if(TS.kind==='new'){if(g===3&&!capped)tmSitCold();else tmSitLearn();return;}
@@ -91,12 +99,15 @@ function tmSitAway(g){haptic(g===1?'again':'good');if(animOn()){const st=documen
 function tmSitGrade(g){
   if(!TS.cur)return; if(tmSitCapped()&&g===3)g=2; tmSitAway(g); tmSitSnap();
   tmSitNote({pend:'p',again:'a'}[TS.kind]||'w',g); TS.n++; if(g===3)TS.right++; TS.grade=g; TS.last=TS.cur;
-  tmDoGrade(TS.cur,g); tmSitNext();
+  tmDoGrade(TS.cur,g); tmSitThen(g);
 }
+/* after an answer: a miss on the pad, and a new word to learn there, is written again first; then the next card */
+function tmSitThen(g){const s=pdOn()?PD.sheet:null;   /* written on paper after all: what is in the boxes is no answer */
+  PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(g===1&&TS.cur&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
 /* the answer into the record of his study, before the card changes; its name is kept for the undo */
-function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g);}
-function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();tmSitNote('n',0);TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);tmSitNext();}
-function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();tmSitNote('c',3);TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tmDoCold(TS.cur);tmSitNext();}
+function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g,{pad:pdHere()&&pdInked(PD.sheet)});}
+function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();tmSitNote('n',0);TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);tmSitThen(1);}
+function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();tmSitNote('c',3);TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tmDoCold(TS.cur);tmSitThen(3);}
 
 /* a date said the way a person would: today, tomorrow, Wednesday, Mon 4 Jan */
 function tmWhen(day,today){
@@ -127,14 +138,14 @@ function tmNextLine(wid){
   return 'next written '+tmWhen(t.d,today);
 }
 /* the question side of a write: the voice and the pinyin, the shortest gloss when the pinyin alone is ambiguous, and
-   the English one tap away */
-function tmFront(w,peek,onPeek){
+   the English one tap away; `on`: the switch Paper · Screen */
+function tmFront(w,peek,onPeek,on){
   const twin=tmHomophone(w);
   return `<div style="text-align:center;margin:2px 0">${spkBtn(w.id,1)}</div>
       <div class="pyline wfront">${tonePinyin(esc(w.p))}</div>
       ${twin&&!peek?`<div class="twin" title="another word you have met is said the same way: this is the one meant">${esc(twin)}</div>`:''}
       ${peek?`<div class="meaning peeked">${esc(w.m)}</div><div class="small muted">best grade now ~ Shaky</div>`:`<div><span class="link small" onclick="${onPeek}">meaning</span></div>`}
-      ${window.usHint?usHint(w):''}`;
+      ${window.usHint?usHint(w):''}${on||''}`;
 }
 
 
@@ -164,10 +175,12 @@ function tmSitWrite(w){
   const kind=TS.kind, capped=tmSitCapped(), crash=TS.src==='crash';
   const tag=kind==='new'?'New · try it first':kind==='pend'?'New · from memory':kind==='again'?'Again · until right':crash?'Catch-up · Write':'聽寫 · Write';
   const zh=w.t.split('（')[0], where=w.mine?'My words':esc(lnLabel(w.l));
-  const front=`<div class="hint">${kind==='new'?'a new word: try to write it before you look':'listen, write it on paper, then check'}</div>`+tmFront(w,capped,'tmSitPeek()');
+  const pad=pdHere(), sheet=pad?pdSheet():null, ask=TS.revealed?-1:pdAsk(sheet), can=pdHan(w.t).length>0;
+  const hint=kind==='new'?'a new word: try to write it before you look':pad?'':'listen, write it on paper, then check', top=(hint?`<div class="hint">${hint}</div>`:'')+tmFront(w,capped,'tmSitPeek()',can?pdSwitch():'');
+  const front=ask>=0?pdAskHtml(sheet,ask,'tmSitPick'):pad?`<div class="pd-head">${top}</div>${pdBoxes(sheet,'write')}${pdTools()}`:top;
   /* a hard new word: its parts first, the ones he knows from other characters plain and the new one marked, and how to learn it */
   const parts=kind==='new'&&(w.mine||sdHard(w))?sdParts(w):'';
-  const back=`${parts?`<div class="sd-learn">${parts}<div class="small">Trace it once. Cover it. Write it from memory.</div></div>`:''}<div class="rv-main"><div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
+  const back=`${parts?`<div class="sd-learn">${parts}<div class="small">Trace it once. Cover it. Write it from memory.</div></div>`:''}<div class="rv-main">${pad&&sheet.res?pdBoxes(sheet,'back')+pdSay(sheet):''}<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
       ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow"></div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
@@ -187,12 +200,12 @@ function tmSitWrite(w){
     :`<div class="grades ${capped?'g2':'g3'}"><button data-sw="l" onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button><button data-sw="u" onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>${capped?'':`<button data-sw="r" onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>
       <div class="small muted swh" style="text-align:center;margin-top:8px">or swipe the card: ← missed · ↑ shaky${capped?'':' · → wrote it'}</div>`;
-  return {tag,where:where+(kind==='again'?'':' · '+(kind==='new'||kind==='pend'?'new':esc(tmWordLine(w.id)))),front,back,grades:grades+cap,
-    show:`<div style="margin-top:16px"><button class="btn big" onclick="tmSitReveal()">Show answer</button></div>
+  return {tag,pad:pad&&!TS.revealed&&ask<0,where:where+(kind==='again'?'':' · '+(kind==='new'||kind==='pend'?'new':esc(tmWordLine(w.id)))),front,back,grades:grades+cap,
+    show:ask>=0?'':`<div class="pd-go" style="margin-top:16px"><button class="btn big" data-check="Show answer" onclick="tmSitReveal()">Show answer</button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> · <kbd>m</kbd> meaning</div>`};
 }
 function tmSitRender(){
-  const el=document.getElementById('vRev'); if(!el)return;
+  const el=document.getElementById('vRev'); if(!el)return; pdEnd();   /* a line being drawn ends here */
   if(TS.page){rfPage(el);return;}
   const p=tmSitPlan(), crash=TS.src==='crash';
   if(!TS.cur){(crash?tmCrashDone:tmSitDone)(el,p);return;}
@@ -208,11 +221,13 @@ function tmSitRender(){
   const x=read?rfParts(w):tmSitWrite(w);
   el.innerHTML=(!crash&&!TS.n&&!TS.undo.length?rfSeg(read&&SD.live&&SD.live.o==='r'?'r':'w'):'')+head+`
     <div class="rev-top ts-top">
-      <span class="mtag ${read?'rec':'prod'}">${x.tag}</span>
+      <span class="mtag ${read?'rec':'prod'}">${PD.fix?'Write it again':x.tag}</span>
       <span>${TS.undo.length?`<span class="link" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span> · `:''}${x.where}</span>
     </div>
-    <div class="stage${TS.revealed&&!read?' ts':''}">${TS.revealed?x.back:x.front}</div>
-    ${TS.revealed?x.grades:x.show}`;
+    ${PD.fix?pdFixHtml():`<div class="stage${TS.revealed&&!read?' ts':x.pad?' pd-stage':''}">${TS.revealed?x.back:x.front}</div>
+    ${TS.revealed?x.grades:x.show}`}`;
+  pdMount(el); pdSuggest(el);
+  if(PD.fix)return;
   if(read)rfSaySoon(w);
   else if(TS.revealed){
     if(S.settings.strokeAnim&&document.getElementById('strokeHost'))renderStrokes('strokeHost',w.t.split('（')[0],{});
@@ -227,9 +242,9 @@ function tmSitRender(){
 }
 
 /* he stops here: the same screen as when the amount is reached */
-function tmSitFinish(){if(TS.typed)rfGrade(TS.typed.r.g);sdTouch();sdFlush();SD.over='stop';TS.cur=null;TS.kind='';sdHold();tmSitRender();}
+function tmSitFinish(){if(TS.typed)rfGrade(TS.typed.r.g);pdEnd();PD.fix=null;sdTouch();sdFlush();SD.over='stop';TS.cur=null;TS.kind='';sdHold();tmSitRender();}
 function tmSitMore(){sdMore();tmSitNext();}
-function tmSitLeave(){sdEnd();SD.over=0;TS.on=false;TS.page='';go('home');}
+function tmSitLeave(){PD.fix=null;sdEnd();SD.over=0;TS.on=false;TS.page='';go('home');}
 /* the answers of a session, open or just finished, on this device */
 function tmSitAnswers(L){const D=tmMs(L.day);return sdAnswers(sdDay(L.day)).filter(o=>o.dv===L.dv&&D+o.t*1000>=L.s-1000);}
 /* what has now held for two weeks or a month, said once, on the last screen of the session it happened in */

@@ -191,7 +191,7 @@ function bootBusy(){
     case 'tocfl':return !!(T.run&&!T.run.end);
     case 'usage':return UQ.scr==='quiz'&&!!UQ.q&&UQ.i<UQ.q.length;
     case 'story':return RD.i>=0;
-    case 'reh':return RH.phase==='play';
+    case 'reh':return RH.phase==='play'||RH.phase==='ask';
     case 'tcoach':return tcRound();
   }
   return false;
@@ -246,7 +246,9 @@ function bootListen(){
     const sheet=document.getElementById('shSheet');if(sheet&&sheet.style.display==='flex')return;
     if(e.key==='u'){e.preventDefault();tmSitUndo();return;}
     if(!TS.cur)return;
+    if(PD.fix){if((e.code==='Space'||e.key==='Enter')&&!(tg&&tg.closest&&tg.closest('button,[role=button]'))){e.preventDefault();pdFixGo();}return;}
     if(e.code==='Space'&&!TS.revealed){e.preventDefault();tmSitReveal();}
+    else if(TS.revealed&&(e.code==='Space'||e.key==='Enter')&&pdHere()){if(!(tg&&tg.closest&&tg.closest('button,[role=button]'))){e.preventDefault();pdTake();}}
     else if(e.key==='m'&&!TS.revealed){e.preventDefault();tmSitPeek();}
     else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}
   });
@@ -334,7 +336,7 @@ function bootListen(){
     const tip=document.createElement('div'); tip.id='ptr'; document.body.appendChild(tip);
     let y0=null,pull=0;
     const rest=()=>{tip.style.opacity=0;tip.style.transform='translate(-50%,0)';};
-    document.addEventListener('touchstart',e=>{pull=0;y0=(window.scrollY<=0&&e.touches.length===1&&!e.target.closest('.modal,.tabs'))?e.touches[0].clientY:null;},{passive:true});
+    document.addEventListener('touchstart',e=>{pull=0;y0=(window.scrollY<=0&&e.touches.length===1&&!e.target.closest('.modal,.tabs,.pd'))?e.touches[0].clientY:null;},{passive:true});
     document.addEventListener('touchmove',e=>{if(y0===null)return;pull=e.touches[0].clientY-y0;if(pull<=0||window.scrollY>0){rest();return;}
       tip.textContent=pull>110?'↻ release to refresh':'↓ pull to refresh';tip.style.opacity=Math.min(1,pull/110);tip.style.transform='translate(-50%,'+Math.min(56,pull/2.2)+'px)';},{passive:true});
     document.addEventListener('touchend',()=>{if(y0!==null&&pull>110&&window.scrollY<=0){tip.textContent='Refreshing…';appRefresh();}else rest();y0=null;},{passive:true});
@@ -348,6 +350,7 @@ function bootListen(){
     if(e.code==='Space'||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(MY.shown)myGrade(3);else myReveal();return;}
     if(MY.shown&&/^[1-4]$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();myGrade(+e.key);}
   },true);
+  pdListen();   /* the writing pad (js/pad.js) */
   window.addEventListener('resize',tlResize);   /* the time-lapse grid, drawn for its width (js/brain.js) */
   document.addEventListener('keydown',shSheetKey,true);   /* the quizzes in a sheet (js/shell.js) */
   window.addEventListener('keydown',shKbhSeen,true);      /* the key line, shown until a key is used (js/shell.js); on the window, so that no handler on the page can stop it first */

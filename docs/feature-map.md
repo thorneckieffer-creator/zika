@@ -151,6 +151,16 @@ Every drill has a way out in the middle of a round, "exit" in its top line (Read
 - **How to test:** set the clock to a morning with a 聽寫, do the look, mark two; after noon mark one word wrong that you wrote right that morning, save, look at its entry (slipped, last wrong today), Undo, and see every card and count as before; the same after one more word was written, whose own write and count stay; fill one in the next day, undo and save again (each answer counts once); close the sheet half-way and open it again (the marks are kept). Fill in a past one from the Library.
 - **Must not:** count as time or in his pace; move a word twice in a day; count a word of a test he did not say was on it; change a word written right since.
 
+## The writing pad *(new in v95; harness scenario `taps-pad`)*
+
+- **Where:** the switch **Paper · Screen** on the question side of a card he writes: the day's set, the 聽寫 rehearsal, the mock test; also Settings → Study → Writing on the screen. Each device remembers it; Paper is the default, and with Paper nothing on any screen differs from v94.
+- **Good looks like, writing:** one empty 田字格 a character, as large as fits with no scrolling: side by side on the iPad, two in a row on the phone (three for five characters or more). **Undo stroke · Clear · Check** below. No outline, no count, no snapping, no sound.
+- **After Check:** his ink stays; missing strokes in red, what does not belong struck out; one line says it: "感: one stroke missing", "you wrote 網, this word has 綱", "right, but in Taiwan the vertical comes first". ✓ or ✗ is chosen already and one tap changes it. On a doubt "Not sure" and nothing is chosen. For 未 末 and their like both are shown large: "Which did you write?"
+- **After ✗:** the character plays once in Taiwan's order, he traces it over a faint outline, then writes it from memory. It comes back at the end as on paper.
+- **Rehearsal and mock test:** he writes word after word and sees nothing of the marking until the end; closed and opened again, it offers **Go on** where it was.
+- **How to test:** set the switch to Screen; write with the mouse, a finger and (emulated) a pen; Undo stroke, Clear, Check with nothing written; leave a stroke out, add one, write another character, join two strokes; change the grade; undo the card (the ink is back); turn the screen; a sync, another tab, a pause and a reload in the middle of a word (only a reload loses it). Leave Review on "What you wrote" and start a rehearsal: its boxes write. At 375 × 667, 390 × 844, 820 × 1180, 1180 × 820, day and night. Pages must scroll everywhere but on the boxes.
+- **Must not:** mark a right character wrong on a doubt; lower a grade for the order; let the page scroll, select or swipe while he writes; take a palm for a stroke after a Pencil; send any ink anywhere.
+
 ## Which pattern? 句型 *(new in v66; walked by the checker on both passes)*
 
 - **Where:** Drill tab → 句型 Which pattern? (the fourth of the Drill tab's top tiles since v70). Also Grammar → Families → a family → **Which one?**, on a family whose pair the learner's lesson has reached, and (v77) Grammar → a lesson's "…" → a pair, or **Practise all N**.

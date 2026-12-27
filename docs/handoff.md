@@ -6,6 +6,16 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **On the branch `build/v91-daily-loop`, not pushed to `main`:** [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), seven releases, built in the cloud at his word of 26 December ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."). Each release waits for his yes before `main`. While that branch is open, build nothing of prompt 13 anywhere else.
 
+## v95 (prompt 13, Release 5): the writing pad
+
+- **What it is:** Paper · Screen on the question side; on Screen he writes in empty boxes with a finger or a Pencil, and the app marks the strokes against the Ministry's (`js/marker.js`, `js/pad.js`). His word is final.
+- **On simulated handwriting** (`tools/marker_lab.mjs`, 576 characters a line): right characters taken 100%, a missing stroke seen 98% and the rest a doubt, one too many 98%, swapped strokes 100%, joined strokes a doubt (one, two and three joins called wrong in 0, 0.2 and 1%), a wrong part of a character called wrong in 95 of 100; in much messier writing 92.7% right and the rest a doubt, never wrong. **None of it is his hand.**
+- **The ink follows the pen** by one frame: 17 ms (17 ms at the 95th percentile), 21 ms (24 ms) with the CPU slowed four times. Checking a word of two characters takes 19 ms (79 ms slowed); reading every character once at the first use 19 ms (83 ms slowed).
+- **Not tested by anyone:** a real Pencil, a real finger, a palm, Safari's engine. All input was scripted.
+- **When he has used it for a week:** Settings → Study → Writing on the screen → Copy for tuning, and set the limits in `js/marker.js` from that.
+- **The checker:** `verify-app` failed four states of this release on its own; the last (63cb7d6684e7) showed the missing strokes in red on the question side after ← back in a rehearsal, and Undo stroke was dead after a rehearsal was reopened. Both are repaired, each with a step in `taps-pad` (34 steps) that fails on the old files; checked as part of v97 (81e8eb8e6da3), not as a release of its own.
+- **Known, small, for later:** about 8 of 288 very unevenly written right characters are called wrong, and 犭 for 扌 passes; leaving Review during a rewrite drops the rest of it; one kept rehearsal at a time; strokes that arrive after 3.5 seconds do not show on that card.
+
 ## v94 (prompt 13, Release 4): the day of a 聽寫
 
 - **What it is:** until noon on the day, a morning look of at most twelve words of the set; from noon "How did 聽寫 1 go?", where he taps the words marked wrong. Each mark is that day's write. My study keeps how many were ready beside how many were right (`js/marks.js`, `S.study.days[day].q`).

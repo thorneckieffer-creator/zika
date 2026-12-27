@@ -73,7 +73,7 @@ function strokeDataLoader(char,onComplete,onErr){
   });
 }
 const STROKE_W={};   /* host id → the writers drawn in it, so that one set of boxes (a card) is not replayed by another (the dictionary sheet over it) */
-function renderStrokes(hostId,text,opts){   /* opts.still: draw the finished characters and wait for Replay */
+function renderStrokes(hostId,text,opts){   /* opts.still: draw the finished characters and wait for Replay. opts.done: called once they have played */
   opts=opts||{};
   const host=document.getElementById(hostId); if(!host)return;
   const chars=[...text].filter(ch=>/\p{Script=Han}/u.test(ch));
@@ -101,13 +101,13 @@ function renderStrokes(hostId,text,opts){   /* opts.still: draw the finished cha
         ws.push(wtr);
       }catch(e){}
     });
-    if(!opts.still)playStrokes(hostId);
+    if(!opts.still)playStrokes(hostId,opts.done);
     setTimeout(()=>{if(host.isConnected&&!host.querySelector('svg path'))none();},3500);   /* no stroke data ever arrived */
   });
 }
-function playStrokes(hostId){
+function playStrokes(hostId,done){
   const ws=(STROKE_W[hostId]||[]).slice(); if(!ws.length)return;
-  const next=i=>{ if(i>=ws.length)return; try{ws[i].animateCharacter({onComplete:()=>setTimeout(()=>next(i+1),260)});}catch(e){next(i+1);} };
+  const next=i=>{ if(i>=ws.length){if(done)done();return;} try{ws[i].animateCharacter({onComplete:()=>setTimeout(()=>next(i+1),260)});}catch(e){next(i+1);} };
   ws.forEach(w=>{try{w.hideCharacter({duration:0})}catch(e){}});
   next(0);
 }

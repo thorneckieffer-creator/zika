@@ -6,7 +6,7 @@
 const SET={g:null,q:'',hit:null};   /* the group whose page is open (null: the list) · what the search box holds · the card and row to show */
 const SET_GROUPS=[
   {t:'You and the term',d:'Your name and lesson · the term schedule · look and feel',cards:['setYouCard','termPanel','polishPanel']},
-  {t:'Study',d:'The ladder and its numbers · card types · My words · grammar · paper',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','confPanel']},
+  {t:'Study',d:'The ladder and its numbers · card types · My words · grammar · paper and screen',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','setPadCard','confPanel']},
   {t:'Sound',d:'Voice, speed and strokes · the offline pack',cards:['setAudioCard','offlinePanel']},
   {t:'Backup and sync',d:'Your devices and a report · cloud sync · the backup file',cards:['dvPanel','ipadPanel','syncPanel','bkPanel']},
   {t:'About',d:'Sources and licences',cards:['setAboutCard']}];
@@ -98,6 +98,15 @@ function setTypesCard(){
 function setPaperCard(){
   return `<div class="card" id="paperCard"><div class="lab">Paper</div>
     ${setRow('Day-1 paper reps','boxes per new character on the 田字格 sheet; day 2 is 5, day 3 is 1',`<input type="number" aria-label="Day-1 paper reps" min="1" max="100" value="${S.settings.writeTarget}" onchange="S.settings.writeTarget=Math.max(1,parseInt(this.value)||20);save()">`)}
+  </div>`;
+}
+function setPadCard(){
+  const n=pdInkGet().length, a=shAbout('setPad','Writing on the screen',`<p>The question side of a write has a switch, <b>Paper · Screen</b>. On the screen you write in empty boxes with a finger or an Apple Pencil, and what you wrote is compared stroke by stroke with the Ministry of Education’s.</p>
+    <p>The grade it comes to is chosen for you and one tap changes it. When it is not sure it says so and chooses none. The order of the strokes is mentioned and never costs a grade.</p>
+    <p><b>Copy for tuning</b> puts on the clipboard the words where you gave another grade than it chose, or where it was not sure: the word, both grades and your ink. It is kept on this device only, the last ${PD_KEEP}, and its limits can be set from it.</p>`);
+  return `<div class="card" id="padCard"><div class="lab">Writing on the screen${a.q}</div>${a.note}
+    ${setRow('Write on','the switch on every write card; for this device',pdSwitch())}
+    ${setRow('Ink you marked otherwise',n?`${n} word${n===1?'':'s'}, on this device only`:'none yet; kept when you change the grade it chose',`<button class="btn sm ghost" ${n?'':'disabled'} onclick="pdCopy()">Copy for tuning</button>`)}
   </div>`;
 }
 function setAudioCard(){

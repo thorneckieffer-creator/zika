@@ -2,6 +2,18 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-27 — v95, the writing pad (prompt 13, Release 5)
+
+- **It is a way of writing the same card, not a drill of its own.** The switch Paper · Screen stands on the question side; the grade, the ladder, undo and the clock are the card's. Paper is what a device starts with, and the choice is the device's (`shUi`), because the phone and the iPad are held differently.
+- **The marker lays the ink over the character and pairs strokes** (`js/marker.js`): moved, stretched and turned a little, never bent; the pairs are found all together (the least total distance, not each stroke's nearest), the fit is made again on the pairs, until nothing changes. The square root replaces `Math.hypot`, and pairs that are far apart are never compared: 22 to 33 ms a character on this machine.
+- **A doubt chooses no grade.** Joined strokes, a stroke drawn in two, one far off its place or half as long: "not sure", and he says. In fast writing two strokes run together often, and the first version called that a missing stroke; now a missing stroke that lies along another line is a join (`mkInside`), and so are two to four strokes that one line covers together (`mkRunOn`; 糸 with its third and fourth in one go was called "one stroke too many"). And when something is still left over, the whole is read once more in the order written (`mkInRow`): is every line one to four strokes that follow one another, with nothing left? Then it is a doubt. A rule that only counted lines and strokes stood here first, and called a wrong part of a character (各 for 青 beside 氵) "not sure" seven times in ten; read in order, a wrong part is wrong in 95 of 100 and one or two joins in none or almost none (tools/marker_lab.mjs). A line read as several strokes must also lie nearer to them than to the one stroke it was paired with: without that, 心 without its first dot was a doubt.
+- **Twins are asked, never judged:** characters that differ in a length or in one stroke poking out (未 末, 己 已, 土 士, 日 曰) are shown large, "which did you write?". `tools/marker_lab.mjs twins` looks for such pairs among every character of the course; `MK_TWINS` is the list.
+- **The order never lowers a grade.** It is said in one line, in Taiwan's order.
+- **The rehearsal and the mock test show nothing of the marking until the end**, as a real one.
+- **What he changed is what the limits should learn from:** the ink of a grade he overruled is kept on the device, the last 200, not synced, and Settings copies it for tuning. The limits come from simulated handwriting until then.
+- **A Pencil switches the finger off on the boxes** (his palm), until he says "Use a finger".
+- **A rehearsal is stored at each word** (`zika_run`, this device), so a closed app costs the word on the screen; on the last page, with the marks he gave and his answers about look-alikes. Such an answer belongs to the ink it was given for: a line more or less in that box and it is gone, and he is asked again. So does the mark he gave the word.
+
 ## 2026-12-27 — v94, the day of a 聽寫 (prompt 13, Release 4)
 
 - **The morning look is the rehearsal, on twelve words at most**, picked by `tmLook`: missed or shaky the last time, never written, written on one day only, then faded. A word written right that morning is left alone. No screen of its own was built.

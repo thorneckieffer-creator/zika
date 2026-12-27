@@ -1833,4 +1833,33 @@ body.focus .sd-ask{top:calc(env(safe-area-inset-top) + 8px)}   /* no top bar the
 .tx-t th{font-size:var(--fs1);font-weight:400;color:var(--mut);text-align:right;padding:0 0 4px}
 .tx-t td{padding:8px 0;border-top:1px solid var(--tint);text-align:right;font-variant-numeric:tabular-nums} .tx-t td:first-child{text-align:left}
 .tx-fair{margin-top:8px}
+/* v95: the writing pad (js/pad.js). --pd: the side of a box, --pdc: how many stand in a row; both set by pdFit */
+.pd{display:grid;grid-template-columns:repeat(var(--pdc,2),var(--pd,120px));gap:8px;justify-content:center;width:100%}
+.pd-box{position:relative;width:var(--pd,120px);height:var(--pd,120px);border:1px solid var(--line2);border-radius:var(--rs);background:
+  repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px) 0 50%/100% 1px no-repeat,
+  repeating-linear-gradient(0deg,var(--line) 0 4px,transparent 4px 8px) 50% 0/1px 100% no-repeat,var(--padbg)}
+.pd-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pd-write,.pd-write *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pd-write canvas{touch-action:none;cursor:crosshair}
+.pd-under{position:absolute;inset:0}
+.pd-under .strokebox{width:100%;height:100%;border:0;background:none}
+.stage.pd-stage{min-height:0;padding:12px;justify-content:flex-start;gap:8px}
+.stage.pd-stage .wfront{font-size:var(--fs4)}
+.pd-tools{display:flex;justify-content:center;gap:8px}
+.pd-note:empty{display:none}
+.pd-sw{align-self:center}
+/* the question in one or two lines above the boxes, so that they get the room */
+.pd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px}
+.pd-head>div{margin:0!important} .pd-head>.hint,.pd-head>.twin,.pd-head>.us-hint,.pd-head>.meaning{flex-basis:100%}
+.pd-fix+.pd-go{margin-top:16px}
+.pd-say .no{color:var(--red)} .pd-say .yes{color:var(--acc)} .pd-say b.zh{font-size:var(--fs3);font-weight:500}
+.pd-ask{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pd-pick{display:flex;gap:12px;justify-content:center;width:100%}
+.pd-pick button{flex:0 1 112px;min-width:0;aspect-ratio:1;padding:0;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);color:var(--ink);font-size:min(72px,16vw);line-height:1;cursor:pointer}
+.rh-row:has(.rh-ink){flex-wrap:wrap}
+.rh-ink{flex-basis:100%;padding-left:30px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px} .rh-ink .pd{width:auto;flex:none}
+.rh-kept{margin-bottom:12px}
+.pd-stage .rh-num{margin:0}
+.pd-skip{text-align:center;margin-top:12px}
+.grades button.on{background:var(--tint);border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
 html{--zika-css-whole:1}

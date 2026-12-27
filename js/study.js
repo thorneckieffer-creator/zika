@@ -204,7 +204,7 @@ function sdScreen(){
     return !cur?'':isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r';
   }
   if(view==='gram')return 'g';   /* reading a grammar point is study too */
-  if(view==='drill'&&drillMode==='reh'&&RH.phase==='mark')return 'w';   /* checking what he wrote */
+  if(view==='drill'&&drillMode==='reh'&&(RH.phase==='mark'||RH.phase==='ask'))return 'w';   /* checking what he wrote */
   if(view==='lib'||!bootBusy())return '';
   if(view==='my')return !MY.cur?'':/:prod$/.test(MY.cur)?'w':/:lis$/.test(MY.cur)?'l':'r';
   return {dict:'w',reh:'w',mtest:'w',sn:'s',usage:'s',speak:'s',wp:'g',listen:'l',tocfl:T.run&&T.run.s==='r'?'r':'l',tone:'l',tcoach:'l'}[drillMode]||'r';
@@ -299,7 +299,8 @@ function sdPause(on){
 /* ---------- the record written ---------- */
 /* One answer. k: SD_ANS; id: the word (or 'g:…' for a grammar point); g: 1 to 4. o: {b: the kind of time it belongs to,
    when the screen does not say, gap: days since it was last right, when that is known, run: many are marked at once at
-   the end of a run (the rehearsal, a TOCFL set): the time is the session's, and none of them is timed}. Call it before the card changes:
+   the end of a run (the rehearsal, a TOCFL set): the time is the session's, and none of them is timed, pad: written on
+   the screen}. Call it before the card changes:
    what was new in a word, and how long ago it was right, are read from the card as it was. Answers the name of the
    record, for sdUndo. */
 function sdAnswer(k,id,g,o){
@@ -312,7 +313,7 @@ function sdAnswer(k,id,g,o){
   L.e=SD.at=SD.to=now; SD.re=0; L.day=tmToday();
   const rec=sdMine(L.day), A=rec.a=rec.a||{}, keys=new Set(String(A[DEVICE.id]||'').split(',').map(mgTokKey));
   const gap=o.gap!==undefined?o.gap:word?-1:knSince(knGet(id,'w'),tmToday());
-  const it={t:Math.floor((now-tmMs(L.day))/1000),k,g:word?Math.min(9,nc):g,id,s:whole?ms/1000+(was||0):0,gap:gap>=0?gap:null};
+  const it={t:Math.floor((now-tmMs(L.day))/1000),k,g:word?Math.min(9,nc):g,id,s:whole?ms/1000+(was||0):0,gap:gap>=0?gap:null,pad:!!o.pad};
   let tok=sdTok(it); while(keys.has(mgTokKey(tok))){it.t++;tok=sdTok(it);}   /* the same word again within the second, after an undo */
   A[DEVICE.id]=A[DEVICE.id]?A[DEVICE.id]+','+tok:tok;
   const name=L.day+' '+mgTokKey(tok);
@@ -332,6 +333,11 @@ function sdEdit(name,f){
   const [day,key]=String(name).split(' '), A=sdDay(day).a; if(!A||!A[DEVICE.id])return null; let got=null;
   A[DEVICE.id]=A[DEVICE.id].split(',').map(x=>{if(got||mgTokKey(x)!==key)return x;const o=sdUntok(x);if(!o)return x;got=Object.assign({},o);if(o.gap<0)o.gap=null;f(o);return sdTok(o);}).join(',');
   return got;
+}
+/* time spent on a word after its answer (a miss traced and written again on the pad) is that answer's */
+function sdAlso(name){
+  const L=SD.live, ms=SD.pend; if(!L||!name||!SD.k||!(ms>0))return;
+  L.t[SD.k]=(L.t[SD.k]||0)+ms; SD.pend=0; L.e=Math.max(L.e,SD.to); sdEdit(name,o=>{if(o.s)o.s+=Math.round(ms/1000);}); sdPut(); save();
 }
 /* an answer taken back: marked, and no longer counted in its session, open or closed; the time it took stays */
 function sdUndo(name){

@@ -480,6 +480,9 @@ function tmNextNew(g,day){
   return x?{id:x.id,kind:'new'}:null;
 }
 
+/* is this word still asked in this way, wherever in the plan it stands? (a word he is in the middle of writing) */
+const tmStill=(p,id,kind)=>(kind==='again'?p.again:(p.groups||[p]).flatMap(g=>g[kind==='new'?'fresh':kind]||[])).some(x=>x.id===id);
+
 /* ---------- what is coming ---------- */
 /* every dated thing from `today` on, soonest first: {day, kind:'d1'|'d2'|'wb'|'test'|'final', l, ids} */
 function tmEvents(T,M,today){
