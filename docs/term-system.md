@@ -8,6 +8,8 @@ Changed on 25 December 2026 as v79 ([prompts/11-book3-lessons-5-8.md](prompts/11
 
 Changed on 26 December 2026 as v91 ([prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), Release 1): the sitting asks for the nearest 聽寫 first and shows new words five at a time.
 
+Changed on 27 December 2026 as v93 (the same prompt, Release 3): a word he could not read in Refresh is written first; "ready" also means fresh; the read cards are back, for Refresh alone.
+
 This note holds the rules the term system runs by, the audit of his deck taken before it was built, the before-and-after table for every Book 3 word, the writes it expects of him day by day until 26 February, and what "done" means for the release. The code is `js/term.js` (the rules, and the same rules applied to the deck) and `js/sitting.js` (the sitting). `tools/term_sim.mjs` runs the app's own rules outside the app.
 
 ## What was wrong
@@ -50,7 +52,7 @@ The lesson the rest of the app calls "where you are" follows the schedule: it mo
 
 ### The ladder
 
-A term word has one job: **write it from what is heard.** Only its write card (`w123:prod`) is scheduled. Its read card keeps its state and is not served.
+A term word has one job: **write it from what is heard.** Only its write card (`w123:prod`) is scheduled. Its read card is asked by Refresh alone (v93, [decisions.md](decisions.md)), and nothing it is answered moves the ladder: not the rung, not the day, not what the writing has proved. One thing crosses over: a word he did not know there (`w` on the read card) comes first in the next session that writes (`tmUrge`, group `0`), after the words of tomorrow's 聽寫 and before every other date. Written right before its day it keeps its rung and its day.
 
 - **The front** (since v70) is the voice and the pinyin with its tones, nothing else. The English is one tap away ("meaning", key `m`), and once it has been looked at the best grade that write can get is **~ Shaky**: ✓ is not offered. When another word he has met is said exactly the same way (same syllables, same tones), the front adds the shortest English gloss of the word meant (嚴 yán: "stern", since 鹽 yán is met too; the shortest of its senses, and "or" parts only a sense of three words or fewer, so that "without rhyme or reason" does not become "reason"), until the meaning is shown; that hint does not cap the grade. A word written with the same characters as the one asked (成功 "to succeed" in Lesson 5 and 成功 "successful" in Lesson 8; 亂 twice in Lesson 7, "arbitrarily" and "be in chaos"; 經過, 種, 長 and others against the older books) counts as a twin only when it is on the ladder too: then two write cards really do look alike, and the gloss says which is due. Against an older book's word it does not count, or half the fronts of the term would carry their meaning (v79). My words put on the ladder use the same card.
 
@@ -91,7 +93,7 @@ Undo takes back the last answer exactly (the card, the day's count, the hard lis
 
 **Rebuilt in v92. The app never sets an amount and never shows a debt.** Four blocks and one filled button:
 
-1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
+1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days, and since v93 still fresh: within the days its proof covers), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
 2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Time on paper** beside it.
 3. **Coming up**: the next three dated things after that, each a button that opens its rehearsal (v70). A workbook is a plain line.
 4. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).
@@ -336,7 +338,7 @@ Days with nothing in any column are left out.
                  and since v92, on a day with study kept: min, paper (minutes), nc (new characters) ],
          next: [ up to 3, soonest first, from `at` on: 聽寫 1, 聽寫 2, lesson tests and the final (no workbooks)
                  { day, kind: 'd1'|'d2'|'test'|'final', what: '聽寫 1 · Book 3 Lesson 5', book: 3, lesson: 5,
-                   words: N, ready: N } ] }               ready = last write right and written on two days or more
+                   words: N, ready: N } ] }               ready = last write right, on two days or more, and still fresh (js/know.js)
   ```
 
   A day with nothing written has no record and the block is not rewritten that day: the job reads `at` to know how old it is. `words: 0` means the lesson's words are not in the app yet.

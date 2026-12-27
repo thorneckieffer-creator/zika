@@ -45,18 +45,18 @@ const cwShort=day=>day?(+day.slice(5,7))+'/'+(+day.slice(8)):'';
 /* its id in My words: the class id once learned, or a word of his with the same characters (his own, or one he
    learned from this list before the course came to teach it: that word keeps the id it was learned under) */
 function cwMine(r,mine){const d=myDeck();if(!r.cid&&d.w[r.id])return r.id;return (mine||lvMine())[lvPlain(r.t)]||'';}
-/* where he stands with it: 0 seen in class · 1 met (taken in, or met in the course) · 2 can read · 3 can write; for
+/* where he stands with it, as lvState has it: 0 seen in class · 1 you said so · 2 met (taken in, or met in the course) · 3 can read · 4 can write; for
    a course word he also holds in My words, the better of the two */
 function cwState(r,mine){
-  const id=cwMine(r,mine), ms=id?Math.max(1,lvMyState(id)):0;
+  const id=cwMine(r,mine), ms=id?lvState(id)||2:0;
   return r.cid?Math.max(lvState(r.cid),ms):ms;
 }
 function cwMeter(rows){
-  const mine=lvMine(), o={n:rows.length,w:0,r:0,m:0,g:0};
-  rows.forEach(r=>{o[['g','m','r','w'][cwState(r,mine)]]++;});
+  const mine=lvMine(), o={n:rows.length,w:0,r:0,m:0,s:0,g:0};
+  rows.forEach(r=>{o[LV_K[cwState(r,mine)]]++;});
   return o;
 }
-const CW_SEG=[['w','can write'],['r','can read'],['m','met'],['g','seen in class']];
+const CW_SEG=[['w','can write'],['r','can read'],['m','met'],['s','you said so'],['g','seen in class']];
 /* still to come in: not a course word, not yet in My words by its id or its characters; newest
    class day first, then her order */
 function cwWaiting(){
@@ -127,7 +127,7 @@ function cwHomeRow(){
   CW.failed=false;
   const rows=cwIdx().list; if(!rows.length)return '';
   const o=cwMeter(rows);
-  return shRow({on:'cwShow()',cls:'my-src my-class',t:'From class · '+myNum(o.n),d:`${o.w} can write · ${o.r} can read · ${o.m} met`+myThin(o.m+o.r+o.w,o.n)});
+  return shRow({on:'cwShow()',cls:'my-src my-class',t:'From class · '+myNum(o.n),d:lvSay(o)+myThin(lvMet(o),o.n)});
 }
 function cwShow(){MY.mode='class';MY.tp=null;myFilterReset();CW.q='';renderMy();window.scrollTo(0,0);}
 function cwRender(){
@@ -135,7 +135,7 @@ function cwRender(){
   const A=shAbout('myClass','From class',`<p>Every word your teacher used in class beyond the textbook, from your class notes: by lesson, then class day, then her groups.</p>
     <p>A word becomes a card only when it is learned: tap it and <b>Learn</b>, open a group and <b>Learn all</b>, or bring in the next few, newest class first. Learned, it is read that day and heard from the next. <b>Write it too</b> puts it on the writing ladder. The gear sets how many come at a time.</p>
     <p>A word the course teaches is never copied: it stays in the course, marked “said in class”.</p>
-    <p>The bar, left to right: can write · can read · met · seen in class only. Tap a part of it, or a count, for those words.</p>`);
+    <p>The bar, left to right: can write · can read (right after three days or more) · met · you said so · seen in class only. Tap a part of it, or a count, for those words.</p>`);
   const head=`<div class="my-head"><div><div class="small"><span class="link" role="button" tabindex="0" onclick="myBack()">← My words</span></div><h1>From class${A.q}${shGear('stratCard','class words at a time')}</h1></div></div>${A.note}`;
   if(!cwReady()){
     host.innerHTML=head+'<div class="card"><div class="small muted">Loading the list…</div></div>';
@@ -143,7 +143,7 @@ function cwRender(){
     return;
   }
   const rows=cwIdx().list, o=cwMeter(rows);
-  host.innerHTML=head+`<div class="card my-meter">${myBar(o,CW_SEG)}${myCounts(o,[[o.w,'can write',3],[o.r,'can read',2],[o.m,'met',1]])}
+  host.innerHTML=head+`<div class="card my-meter">${myBar(o,CW_SEG)}${myCounts(o,lvParts(o))}
       ${lvTakeBtn('classIntake',cwWaiting().length)}</div>
     <div class="my-tools"><input class="search" id="cwQ" placeholder="Search characters, pinyin, meaning or her group" value="${esc(CW.q).replace(/"/g,'&quot;')}" oninput="CW.q=this.value;cwListOnly()">
       <button class="btn sm ghost" onclick="myFilterSheet()">Filter</button></div>

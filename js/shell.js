@@ -62,9 +62,9 @@ function rerenderAfterSync(){
     undoStack.length=0; TS.undo.length=0; TS.force=null; MT.stack=[];
     try{tmFollow();}catch(e){}
     if(view==='rev'&&TS.on){
-      const n=TS.cur&&TS.revealed&&tmNext(tmSitPlan());      /* the card he has turned over stays as it is when it is still the next one */
-      if(n&&n.id===TS.cur&&n.kind===TS.kind)TS.force={id:n.id,kind:n.kind,shown:true};
-      tmSitNext();
+      const n=TS.cur&&TS.revealed&&(TS.kind==='read'?{id:TS.cur,kind:'read',how:TS.how}:tmNext(tmSitPlan()));      /* the card he has turned over stays as it is when it is still the next one */
+      if(n&&n.id===TS.cur&&n.kind===TS.kind)TS.force={id:n.id,kind:n.kind,how:n.how,shown:true};
+      if(TS.page)tmSitRender(); else tmSitNext();
     }
     else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
     else if(view==='set')renderSet(); else go(view);

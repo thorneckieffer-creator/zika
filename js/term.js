@@ -23,6 +23,7 @@ const TM_LADDER=[1,1,1,3,7,14,28];   /* days to wait after a write, by rung; the
 const TM_TOP=TM_LADDER.length;
 const TM_TURN=4;                     /* the day turns at 04:00 local */
 const TM_LEAD=3, TM_CAP=100, TM_BACK=8;         /* a set opens this many days before its 聽寫; the most writes the plan puts in a day; a missed word is asked again after this many others */
+const TM_URGE='0';                    /* the group of the words he could not read (tmUrge) */
 const TM_BATCH=5, TM_HARD=3;         /* new words shown before they are asked for from memory; hard ones, fewer (js/study.js: sdHard) */
 
 /* ---------- days ---------- */
@@ -81,7 +82,7 @@ function tmModel(T,env){
 
 /* ---------- the ladder ---------- */
 /* What a started write card with no ladder state amounts to. Marked by hand and never written: ✓ Know is a claim the
-   next write checks in three days (rung 4), ★ Mastered in two weeks (rung 6). Graded by FSRS before v69: the rung
+   next write checks in three days (rung 4), ★ in two weeks (rung 6). Graded by FSRS before v69: the rung
    whose wait is nearest the interval it had reached, due no later than that rung would have set. */
 function tmDerive(c){
   const last=tmDay(c.last||0);
@@ -95,6 +96,8 @@ function tmDerive(c){
 /* a word's place on the ladder, or null when it has not been started */
 function tmSt(c){if(!c)return null;if(c.t)return c.t;if(c.st===undefined)return null;return tmDerive(c);}
 function tmOf(cards,wid){return tmSt(cards[wid+':prod']);}
+/* he could not read the word (`w` on its reading card, js/refresh.js): its writing comes first, until it has been written */
+function tmUrge(cards,wid,t){const c=cards[wid+':rec'];return !!(c&&c.w&&!(t&&t.l>=c.w));}
 
 /* How many writes a day is already expected to hold: the words due that day, and what the schedule will add (a set's
    new words and their next three days, the pass on the eve of a 聽寫 or a test). An estimate, used only to choose
@@ -138,17 +141,19 @@ function tmSpread(T,M,cards,wid,nominal,today){
    let go, anything else and it stays. A word met today for the first time (rung 0) lands on rung 1 whatever the grade.
    Answers {repeat, first, miss4}. */
 function tmGrade(T,M,cards,wid,g,today,now){
-  const cid=wid+':prod', was=tmOf(cards,wid); let c=cards[cid];
+  const cid=wid+':prod', was=tmOf(cards,wid); let c=cards[cid]; const rc=cards[wid+':rec'], kn=knNext(knOf(c,knStar(wid)),g,today,rc&&rc.k&&rc.k.l===today?today:was&&was.r===0?was.f:'');   /* how long the word had held, read off the card as it was (js/know.js) */
   if(!c||c.st===undefined)c=cards[cid]=Object.assign(c||{},{st:'rev',S:1,D:5,due:0,last:now,reps:0,lapses:0,days:0});
   const t=c.t||(c.t=Object.assign({},was||{r:0,d:today,l:'',g:0,n:0,f:today}));
   c.reps=(c.reps||0)+1; c.last=now;
   if(t.a===today&&t.l===today){if(g===3)delete t.a;return {repeat:true};}
-  if(!t.y&&t.g===3&&t.l)t.y=t.l; if(g===3)t.y=today;
+  c.k=kn;
   const first=t.r===0, tomorrow=tmAdd(today,1);        /* new = met today (or left half-met) and now written from memory; a word marked by hand and written for the first time is a write, not a new word */
   if(t.l!==today){t.n=(t.n||0)+1;c.days=t.n;}
   const sw=tmSweepOn(T,today); if(sw&&!(t.s&&t.s>=sw.from))t.s=today;   /* its first write in the sweep */
+  const early=t.d>today&&tmUrge(cards,wid,t);
   delete t.a;
   if(t.r===0){t.r=1;t.d=tomorrow;if(g===1)t.a=today;}
+  else if(g===3&&early){}                              /* asked before its day because he could not read it: it was in front of him a moment ago, so it keeps its rung and its day */
   else if(g===3){t.r=Math.min(TM_TOP,t.r+1);const d=tmAdd(today,TM_LADDER[t.r-1]);t.d=t.r>=5?tmSpread(T,M,cards,wid,d,today):d;}
   else if(g===2){t.d=tomorrow;}
   else {t.r=1;t.d=tomorrow;t.a=today;}
@@ -164,8 +169,8 @@ function tmLearn(cards,wid,today,now){
 }
 /* a new word written right before it was shown: it skips the three daily writes and comes back in three days */
 function tmCold(cards,wid,today,now){
-  const cid=wid+':prod', d=tmAdd(today,TM_LADDER[3]);
-  cards[cid]=Object.assign(cards[cid]||{},{st:'rev',S:TM_LADDER[3],D:5,due:tmMs(d),last:now,reps:1,lapses:0,days:1,t:{r:4,d,l:today,g:3,n:1,f:today,y:today}});
+  const cid=wid+':prod', d=tmAdd(today,TM_LADDER[3]), k=knNext(knOf(cards[cid]),3,today);   /* a word the crash course sorted lately may have a record: it was held since then */
+  cards[cid]=Object.assign(cards[cid]||{},{k,st:'rev',S:TM_LADDER[3],D:5,due:tmMs(d),last:now,reps:1,lapses:0,days:1,t:{r:4,d,l:today,g:3,n:1,f:today}});
 }
 
 /* ---------- the review sweep ---------- */
@@ -311,18 +316,19 @@ function tmPlan(T,M,cards,hard,today,most,more){
       const ev=s.D>today?s.D:testAhead?Lm.test:'';            /* the next date its words are for: its 聽寫, then the lesson test */
       const ids=tmMix(s.ids,M.hv||{});
       ids.forEach((id,i)=>{
-        const t=tmOf(cards,id);
+        const t=tmOf(cards,id), ug=tmUrge(cards,id,t)&&!dEve, grp=ug?TM_URGE:ev;
+        if(!t&&ug&&s.D&&s.D<=today){items.push({id,l:Lm.l,k:s.k,i,kind:'new',tier:2,testIn,ev,ug,grp,over:0,slack:0,r:-1,f:'',hv:(M.hv||{})[id]||0});return;}
         if(!t){un.push(id);return;}
         started++; if(t.f===today){startedToday++;if(behind){bStarted++;if(t.l===today)bDone++;}}
-        const it={id,l:Lm.l,k:s.k,i,r:t.r,f:t.f||'',testIn,ev,hv:(M.hv||{})[id]||0,at:(cards[id+':prod']||{}).last||0};
-        tmMetNote(met,ev,t,cards[id+':prod'],today);
+        const it={id,l:Lm.l,k:s.k,i,r:t.r,f:t.f||'',testIn,ev,ug,grp,hv:(M.hv||{})[id]||0,at:(cards[id+':prod']||{}).last||0};
+        tmMetNote(met,grp,t,cards[id+':prod'],today);
         const owes=swOn?tmSwOwes(sw,t,cards[id+':prod'],today):0;
         if(swOn){swN++;if(t.l&&t.l>=sw.from)swDone++;if(owes===1||owes===2)it.sw=owes;}
         if(t.l===today||t.f===today)at.push(it.at);
         if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
         if(t.r===0){items.push(Object.assign(it,{kind:'pend',tier:2,over:0,slack:0,b:behind&&t.f===today?1:0}));return;}
         const eve=dEve||(testEve&&!(t.g===3&&t.l&&tmNum(t.l)>=N-2));
-        if(!eve&&t.d>today){if(it.sw===1)swPool.push(Object.assign(it,{hard:tmSwHard(cards[id+':prod'])?1:0}));else if(it.sw===2)swSecond.push(it);return;}
+        if(!eve&&!ug&&t.d>today){if(it.sw===1)swPool.push(Object.assign(it,{hard:tmSwHard(cards[id+':prod'])?1:0}));else if(it.sw===2)swSecond.push(it);return;}
         const over=Math.max(0,N-tmNum(t.d));
         items.push(Object.assign(it,{kind:'due',tier:eve?1:t.r<=3?2:3,over,slack:(!eve&&t.r>=5&&over<2)?1:0,eve:eve?1:0}));
       });
@@ -354,7 +360,7 @@ function tmPlan(T,M,cards,hard,today,most,more){
      rungs and its new ones, then the other dates'; the nearest date's on the longer rungs; and only then the words with
      no date ahead. So an older word goes to tomorrow before one of the nearest 聽寫 does. */
   const near=items.reduce((m,x)=>x.ev&&(!m||x.ev<m)?x.ev:m,'');
-  const rank=x=>x.kind==='pend'&&x.f===today?0:x.kind==='pend'&&x.ev&&x.ev===near?.5:x.tier===1||!x.ev?x.tier:x.tier===2?(x.ev===near?1.2:1.4):x.ev===near?1.6:x.tier;
+  const rank=x=>x.kind==='pend'&&x.f===today?0:x.ug?1.1:x.kind==='pend'&&x.ev&&x.ev===near?.5:x.tier===1||!x.ev?x.tier:x.tier===2?(x.ev===near?1.2:1.4):x.ev===near?1.6:x.tier;
   const order=(a,b)=>rank(a)-rank(b)||a.testIn-b.testIn||a.slack-b.slack||((a.kind==='new')-(b.kind==='new'))*(a.tier===1?-1:1)||b.over-a.over||a.l-b.l||a.k-b.k||a.i-b.i;
   const all=items.sort(order).concat(backlog.slice(0,quota)), room=Math.max(items.filter(x=>x.kind==='pend'&&x.f===today).length,cap+(more||0)-done), served=all.slice(0,room);
   /* the sweep's words on top: today's share of the window, less what today's set writes for it anyway */
@@ -371,15 +377,17 @@ function tmPlan(T,M,cards,hard,today,most,more){
   const h=x=>tmHash(x.id+today), F=N-3;
   const recent=x=>x.f&&x.f<today&&tmNum(x.f)>=F;
   /* The set in the order it is asked in: one group for each date ahead (a 聽寫, a lesson test), the nearest first, and
-     last everything that has no date. tmNext walks the groups; the three lists are the same words end to end. */
+     last everything that has no date. A word he could not read in Refresh is in a group of its own, asked before every
+     date but tomorrow's. tmNext walks the groups; the three lists are the same words end to end. */
+  const key=x=>x.grp||x.ev||'', first=ev=>ev===tomorrow?0:ev===TM_URGE?1:ev?2:3;
   const groupOf=ev=>{
-    const xs=served.filter(x=>(x.ev||'')===ev), due=xs.filter(x=>x.kind==='due');
+    const xs=served.filter(x=>key(x)===ev), due=xs.filter(x=>x.kind==='due');
     return {ev,asking:tmAsking(met[ev]),
       due:due.filter(recent).sort((a,b)=>(a.f<b.f?1:a.f>b.f?-1:0)||h(a)-h(b)).concat(due.filter(x=>!recent(x)).sort((a,b)=>a.tier-b.tier||h(a)-h(b))),
       fresh:xs.filter(x=>x.kind==='new').sort((a,b)=>a.tier-b.tier||a.testIn-b.testIn||(b.hard||0)-(a.hard||0)||a.l-b.l||a.k-b.k||a.i-b.i),
       pend:xs.filter(x=>x.kind==='pend').sort((a,b)=>(a.f<b.f?-1:a.f>b.f?1:0)||a.at-b.at||a.l-b.l||a.k-b.k||a.i-b.i)};   /* asked in the order they were shown */
   };
-  const groups=[...new Set(served.map(x=>x.ev||''))].sort((a,b)=>a&&b?(a<b?-1:1):a?-1:b?1:0).map(groupOf);
+  const groups=[...new Set(served.map(key))].sort((a,b)=>first(a)-first(b)||(a<b?-1:a>b?1:0)).map(groupOf);
   const plan={day:today,cap,more:more||0,groups,
     due:groups.flatMap(g=>g.due),fresh:groups.flatMap(g=>g.fresh),pend:groups.flatMap(g=>g.pend),
     again:tmAgain(again,at).sort((a,b)=>h(a)-h(b)),
@@ -446,8 +454,10 @@ function tmEvents(T,M,today){
   if(tmIsDay(T.final)&&T.final>=today)out.push({day:T.final,kind:'final',l:0,ids:M.lessons.reduce((a,Lm)=>a.concat(Lm.sets[0].ids,Lm.sets[1].ids),[]),ord:5});
   return out.sort((a,b)=>(a.day<b.day?-1:a.day>b.day?1:0)||a.l-b.l||a.ord-b.ord);
 }
-/* ready for a test: the last write was right, and it has been written on at least two different days */
-function tmReady(cards,ids){let n=0;ids.forEach(id=>{const t=tmOf(cards,id);if(t&&t.g===3&&t.n>=2)n++;});return n;}
+/* ready for a test on `day`: the last write was right, it has been written on at least two different days, and on that
+   day it is still fresh, no longer since the last right write than the gap the word has proved (js/know.js) */
+function tmReady(cards,ids,day){let n=0;ids.forEach(id=>{if(tmReadyOne(cards[id+':prod'],day))n++;});return n;}
+function tmReadyOne(c,day){const t=tmSt(c);return !!t&&t.g===3&&t.n>=2&&knNow(knOf(c),day)==='fresh';}
 /* a lesson's words by where they stand: not started, on the first three rungs, beyond, and (of the started) last written wrong */
 function tmBar(cards,Lm,sw){
   const b={n:0,none:0,early:0,far:0,miss:0,sw:-1};
@@ -565,7 +575,7 @@ function tmDigest(T,M,cards,today,sum){
     if(s.min||s.paper||s.nc)Object.assign(d,{min:s.min,paper:s.paper,nc:s.nc}); days.push(d);}
   const names={d1:'聽寫 1',d2:'聽寫 2',test:'Lesson test',final:'Final exam'};
   const next=tmEvents(T,M,today).filter(e=>names[e.kind]).slice(0,3).map(e=>({day:e.day,kind:e.kind,
-    what:names[e.kind]+(e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):''),book:e.l?bookOf(e.l):0,lesson:e.l?lnInBook(e.l):0,words:e.ids.length,ready:tmReady(cards,e.ids)}));
+    what:names[e.kind]+(e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):''),book:e.l?bookOf(e.l):0,lesson:e.l?lnInBook(e.l):0,words:e.ids.length,ready:tmReady(cards,e.ids,today)}));
   return {v:1,at:today,days,next};
 }
 /* The plan changed without a word being written (a set opened by hand, a date moved): today's line, if the day has
@@ -706,7 +716,7 @@ let TM_SEEN='';
 function tmDayTurn(){
   const day=tmToday(); if(TM_SEEN===day)return; const first=!TM_SEEN; TM_SEEN=day; if(first)return;
   try{if(tmFollow())saveLocal();}catch(e){}
-  if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitNext(); else if(view==='gram'&&!gq)renderGram();
+  if(view==='home')renderHome(); else if(view==='rev'&&TS.on){if(TS.page)tmSitRender();else tmSitNext();} else if(view==='gram'&&!gq)renderGram();
 }
 
 /* a term word marked ✓ or ★ by hand (the Library, triage): its write card is given the rung the mark amounts to at once */

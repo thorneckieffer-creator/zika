@@ -152,31 +152,23 @@ function dcMine(M){
   if(!M.dict&&!DC.map)return '';   /* nothing to save with it yet: the button comes with the dictionary */
   return `<button class="btn sm ghost" onclick="dcAdd()">Add to My words</button>`;
 }
-/* where the learner stands with it: the stage, and the memory line the Brain used to show */
+/* where he stands with it: how long he has read it and written it for (js/know.js), and when it comes next. A character that
+   is no word of its own is read by the words it is in, the one that holds it best. */
 function dcStanding(M){
-  let stage=null, due=false, mem=null, first=null, mast=null, simp='', cards='';
+  let ks=null, next='', due=false, first=0, simp='';
   if(M.cws.length){
-    const w=M.cws.find(x=>tracked(x.id))||M.cws[0];
-    stage=wordStage(w.id); due=wordDueNow(w.id); mem=tmHas(w.id)?null:wordMem(w.id);   /* a term word stands on the ladder, not on FSRS's memory */
-     mast=wordMastAt(w.id); simp=w.s||'';
-    if(tmHas(w.id)&&tmSkips(w)){stage=null;cards='<span>Not asked in writing</span>';}   /* a name while names are off, a word with no character (EMBA): no write is waiting */
-    else if(tmHas(w.id))cards='<span>Write <b>'+tmWordLine(w.id)+'</b></span>';       /* a term word has one job, and stands on the ladder */
-    else cards=MODES.filter(m=>S.settings.modes[m]).map(m=>{
-      const c=S.cards[cardId(w.id,m)], nm=m==='rec'?'Recognize':'Recall';
-      if(!c)return '';
-      return '<span>'+nm+' <b>'+(c.st===undefined?'queued':(c.S<1?'<1':Math.round(c.S))+'d hold')+'</b>'+(c.st===undefined?'':' · '+fmtDueIn(c))+'</span>';
-    }).join('');
+    const w=M.cws.find(x=>tracked(x.id))||M.cws[0]; simp=w.s||'';
+    if(tracked(w.id)||tmHas(w.id)){ks={r:knGet(w.id,'r'),w:knGet(w.id,'w')};next=libWordNext(w.id);due=knDue(w.id,'w')||knDue(w.id,'r');}
+    if(tmHas(w.id)&&tmSkips(w)){ks=knGet(w.id,'r')?{r:knGet(w.id,'r')}:null;due=false;}   /* a name while names are off, a word with no character (EMBA): its writing is not asked, and the line says so */
   }
   if(M.single){
-    const e=charModel().find(c=>c.ch===M.t);
-    if(e){first=e.lesson; if(!M.cws.length){stage=e.stage; due=e.due; mem=e.mem;}}
+    const e=charModel('w').find(c=>c.ch===M.t);
+    if(e){first=e.lesson; if(!M.cws.length&&knChars('w')[M.t]!==undefined)ks={r:knChars('r')[M.t],w:e.k};}
     simp=SIMP_CHAR[M.t]||simp;
   }
-  if(stage===null&&!simp)return '';
-  const pct=mem!==null?Math.round(mem*100):null;
-  return `<div class="row dc-tags">${stage!==null?`<span class="tag ${stage>=3?'mat':stage>0?'ok':''}">${STAGE_NAMES[stage]}</span>`:''}${simp?`<span class="tag simp">简 ${esc(simp)}</span>`:''}${due?'<span class="tag due">due now</span>':''}${mast?`<span class="tag known">mastered ${fmtAgo(mast)}</span>`:''}</div>`
-    +(pct!==null||first||cards?`<div class="kv">${pct!==null?`<span>memory right now <b>${pct}%</b></span>`:''}${first&&M.single?`<span>first met in <b>${esc(lnLabel(first))}</b></span>`:''}${cards}</div>`:'')
-    +(pct!==null?`<div class="membar"><i style="width:${pct}%"></i></div>`:'');
+  if(!ks&&!simp&&!next&&!first)return '';
+  const tags=(simp?`<span class="tag simp">简 ${esc(simp)}</span>`:'')+(due?'<span class="tag due">due now</span>':''), kv=(next&&!due?`<span>${esc(next)}</span>`:'')+(first?`<span>first met in <b>${esc(lnLabel(first))}</b></span>`:'');
+  return (tags?`<div class="row dc-tags">${tags}</div>`:'')+(ks?`<div class="dc-kn">${!M.cws.length?'<div class="small muted">In the word that holds it best</div>':''}${knLinesOf(ks)}</div>`:'')+(kv?`<div class="kv">${kv}</div>`:'');
 }
 /* under the label: the rule that follows from it, in a sentence with the word (js/levels.js, pgRuleLine); the guide and
    the sentences arrive on demand, and the line is filled in when they do */

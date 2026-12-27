@@ -9,7 +9,7 @@ let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false
    whoever starts it and used once. */
 function startReview(){
   if(CRASH_SIT){CRASH_SIT=false;REV_OLD=false;tmSitStart('crash');return;}
-  if(!REV_OLD&&tmSitWanted()){tmSitStart();return;}
+  if(!REV_OLD&&tmSitWanted()){if(RF.open)rfShow();else tmSitStart();return;}
   REV_OLD=false; TS.on=false; TS.cur=null;
   sesReset(); undoStack.length=0; rq=buildQueue(); sessionN=0;
   nextCard();
@@ -81,7 +81,7 @@ function renderRevBase(){
   el.innerHTML=`
   <div class="rev-top">
     <span class="mtag ${m}">${MODE_LABEL[m]}</span>
-    <span>${undoStack.length?`<span class="link" onclick="doUndo()" title="step back through your last ${undoStack.length} answers">← back</span>${isNew?' · ':''}`:''}${isNew?'<b style="color:var(--acc)">new</b> · <span class="link" onclick="skipKnown(\'k\')">know ✓</span> · <span class="link" onclick="skipKnown(\'m\')">mastered ★</span>':''}</span>
+    <span>${undoStack.length?`<span class="link" onclick="doUndo()" title="step back through your last ${undoStack.length} answers">← back</span>${isNew?' · ':''}`:''}${isNew?'<b style="color:var(--acc)">new</b> · <span class="link" onclick="skipKnown(\'k\')">know ✓</span> · <span class="link" onclick="skipKnown(\'m\')">know it well ★</span>':''}</span>
   </div>
   <div class="stage">${revealed?back:front}</div>
   ${revealed?`<div class="grades">
@@ -167,7 +167,7 @@ function grade(g){
   const snap=o=>JSON.parse(JSON.stringify(o||{}));
   undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES),rq:snap(rq)});
   if(undoStack.length>25)undoStack.shift();
-  undoStack[undoStack.length-1].sd=sdAnswer(isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r',isGram(cur)?cur:cur.split(':')[0],g,{gap:sdSinceCard(S.cards[cur])});
+  undoStack[undoStack.length-1].sd=sdAnswer(isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r',isGram(cur)?cur:cur.split(':')[0],g,{gap:knSince(knOf(S.cards[cur]),tmToday())});
   const was=S.cards[cur]; if(!was||was.st===undefined)SES.newN++;
   SES.n++; SES.g[g]=(SES.g[g]||0)+1;
   if(g>=3){SES.run++;if(SES.run>SES.best)SES.best=SES.run;} else SES.run=0;

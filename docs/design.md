@@ -117,6 +117,8 @@ after it.
 
 All colour comes from variables at the top of the stylesheet. The palette (`:root` is Paper, `html[data-pal="clean"]` is Clean) and its night side (`html[data-theme="dark"]`) define the same names; an accent choice (`html[data-accent]`) redefines `--brand`, `--brandInk`, `--brandFg` and `--brandT` (the tint), and the mark's `--logo`. The face study characters are set in is `--cjk`, switched by `html[data-zh]` (sans, 明體, 楷體); interface text uses `--ui` and is always sans.
 
+**How long a word has held (v93)** has its own steps in every palette, day and night: `--k1` (just learned) to `--k5` (a month), each with its text colour (`--k1f`…), the same five faded (`--o1`…`--o5`, drawn with an edge in the full colour so that faded is seen without comparing), and `--kh`, plum, for a word only marked by hand. Reading and writing use the same colours and are told apart by the letters R and W, never by colour.
+
 New styles use the variables and never a literal colour, so they work in dark mode and with every accent.
 
 ## What the choices rest on

@@ -89,7 +89,7 @@ export default { steps: [
       libFilterClear(); ${wait} LB.ok(!document.querySelector('#libBar .fchip') && libFilter === 'all', 'the filters were not cleared'); return [one, t.slice(0, 60)]` },
   { name: 'word-sheet', js: `const w = WORDS.find(x => tracked(x.id) && !isHard(x.id) && !tmHas(x.id) && !isName(x)), before = LB.deck(); libQueue(w.t); __tick(200); ${wait}
       const row = [...document.querySelectorAll('#libRows .rw')].find(r => (r.getAttribute('onclick') || '').includes("'" + w.id + "'")); row.click(); const c = LB.sheet(); LB.ok(c && c.classList.contains('lib-ws'), 'a tap on a word did not open its sheet');
-      const acts = [...c.querySelectorAll('.sacts .btn')].map(b => b.textContent.trim()); for (const t of ['Dictionary entry', 'Put on the hard list', 'Mastered ★', 'I know this ✓', 'Remove from the deck']) LB.ok(acts.includes(t), 'the word\\'s sheet lacks ' + t);
+      const acts = [...c.querySelectorAll('.sacts .btn')].map(b => b.textContent.trim()); for (const t of ['Dictionary entry', 'Put on the hard list', 'I know this well ★', 'I know this ✓', 'Remove from the deck']) LB.ok(acts.includes(t), 'the word\\'s sheet lacks ' + t);
       LB.ok(c.querySelector('.lvc') && c.querySelector('.spk') && c.querySelectorAll('.btn:not(.ghost)').length === 0, 'the sheet lacks the level, the speaker, or has a filled button');
       [...c.querySelectorAll('.sacts .btn')].find(b => b.textContent.trim() === 'Put on the hard list').click();
       const tag = () => { const r = [...document.querySelectorAll('#libRows .rw')].find(r => (r.getAttribute('onclick') || '').includes("'" + w.id + "'")); return r && r.querySelector('.tag') ? r.querySelector('.tag').textContent : ''; };

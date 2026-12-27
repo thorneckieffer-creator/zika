@@ -56,7 +56,7 @@ function startDrill(mode){
   tcRelease();if(mode==='tcoach')return tcStart();
   /* speech and the microphone never outlive the screen that started them */
   recKill();try{lsStop();}catch(e){}
-  /* the mastery test */
+  /* the writing test */
   if(mode==='mtest')return mtResume();
   /* the reading sprint */
   if(mode==='read')return startRead();
@@ -200,7 +200,7 @@ function drillRenderInner(){
   drillRenderScreens();
   drillAnswerFlash();
 }
-/* the mastery test paints itself; anything else is the
+/* the writing test paints itself; anything else is the
    card below followed by the dictation repaint. Its early returns come back to drillRenderInner's last two steps. */
 function drillRenderScreens(){
   if(drillMode==='mtest'&&!dq){mtRender();return;}

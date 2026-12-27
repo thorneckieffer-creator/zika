@@ -13,6 +13,7 @@ Since v92 the app keeps what he did, answer by answer, and how long it took, so 
 | `s`, `e` | first moment, and the end of what counts, milliseconds since 1970 |
 | `dv` | the device's id (its name is in `S.devs`) |
 | `ch` | what he had chosen: `m30` thirty minutes, `c10` ten new characters, `free` until he stops, empty for study begun outside Start |
+| `o` | what the session was for (v93): `w` write only, `r` Refresh only; left out for both |
 | `t` | milliseconds studied by kind: `n` new characters, `m` new words made of characters he has met, `w` writing, `r` reading (and Refresh), `l` listening, `s` sentences, `g` grammar |
 | `nc`, `nw` | new characters, new words |
 | `w` | words written from memory, first try of the day |
@@ -31,6 +32,21 @@ Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memor
 
 **How big it gets:** 90 answers and three sessions a day over a whole term (88 days, one in ten without study) is 136 KB; 220 answers and six sessions a day is 309 KB. His deck was 450 KB on 25 December. The room and the backup carry it whole. Reset, Import and Restore close the open session with the deck it belongs to.
 
+## How long a word has held
+
+Since v93 a word's reading card (`:rec`) and writing card (`:prod`) carry what they have proved, in `S.cards[…].k` (`js/know.js`, whose head says the rule):
+
+| Field | What it is |
+|---|---|
+| `p` | the longest gap in days he came back from right, since the last miss: 3, 7, 14 and 28 are the levels. A gap starts at the last answer, or later when the characters were put in front of him later (shown to be learned: the writing gap only; or read in Refresh that day) |
+| `b` | the best before that miss |
+| `y`, `l` | the day it was last right, the day it was last answered |
+| `x` | 1 while the last answer is a miss |
+| `u` | the day its level, a week or more, was reached |
+| `e` | 1 while `y` is a guess: the word was shaky last time, before v93, on a rung only a right write reaches, and `y` is the first day that write can have been. No screen gives such a day, and an answer after it is kept without its gap |
+
+A card without `k`, or whose scheduler has a later answer than `l` (a device on an older release), is read by `knOf`. A ✓ or ★ by hand leaves `k` as it was; a ★ in the crash course is a right write of its day, and its other piles are a miss of one (and, for a word he cannot read, of its reading) when something was proved. `S.cards['w…:rec'].w` is the day a word was not known in Refresh; it goes with the next right answer or write. Settings: `S.settings.what` (`both`, `write`, `read`), `S.settings.rf` (`sc` the words Refresh was last on, `ty` typing, `g` its amount). `S.hist.c[day]` has a fourth number since v93, the words only marked by hand, and a day that has it holds the new digits in `S.hist.s`.
+
 ## The clock
 
 No timer runs. At every touch or key the time since the last one is study if a study screen was showing: up to ten minutes while a new word is learned, up to three on anything else, because he writes on paper and the phone locks itself. After a longer silence on a card he writes, the app asks once, "Were you still studying?", with **Count N minutes** and **Leave it out**; unanswered, the ten or three minutes stand. The answer finds the time wherever it has gone since: into a grade, into the day when he left for another tab, or still waiting on the card, and it moves the amount he chose with it when he had tapped Keep going in between. A touch on the question itself never raises another. The app closed on such a card (an iPhone does it by itself behind another app) is a silence too: up to three minutes count as on any card, and are kept if it is closed again; after a longer one, opened again within ninety minutes, the app asks, and nothing of it counts unless he says so. Ninety minutes away from every study screen (thirty where nothing is written) or a new day end the session, at the last touch on one (after a silence that was too long, at the end of the part of it that stands), whatever he taps when he is back: Finish, Pause, Today, the Library, or the app opened again hours later. A minute on the card after coming back, or an answer, is going on, and then it ends later. **Pause** counts nothing; after ninety minutes of it, or on the last screen, going on starts another session with the same amount. Marking a rehearsal at its end is study. Today, the Library, Brain and Settings are not study screens; a drill, a story, a listening item, a grammar page and Study in My words are. An answer takes the time since the one before it; one given in place of an answer he took back takes that one's time too. An answer taken back is taken out of its session's counts, also when that session is over, and in the crash course too.
@@ -43,7 +59,7 @@ Three kinds, kept apart, each his own once enough are timed (`sdPaceOf`): a new 
 
 Settings → Backup and sync → **Export study data** (on an iPhone or iPad through the share sheet). UTF-8 with a mark at the front, so that a spreadsheet reads the characters. A note that begins with `=`, `+`, `-` or `@` gets an apostrophe in front, or the spreadsheet would work it out as a formula.
 
-`zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only).
+`zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went; Refresh is under `reading_min`) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only) · `what` (v93: both, write or refresh).
 
 `zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones) · `grade` (1 to 4; empty for a word shown or written cold) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
 

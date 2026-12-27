@@ -28,7 +28,7 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 export function load() {
   const ctx = vm.createContext({ console });
   for (const f of ['course', 'words']) vm.runInContext(readFileSync(join(root, 'data', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
-  for (const f of ['term', 'study']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+  for (const f of ['text', 'term', 'study', 'know', 'refresh']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
   const { WORDS, BOOKS, DLGMAP } = ctx, LW = {}, DLG = {};
   for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
   for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
@@ -212,6 +212,10 @@ function selftest() {
     for (let k = 0; k < 3; k++) { const day = add(8 + k); const r = tm.tmGrade(X.T, X.M, X.cards, id, 1, day, noon(day)); ok(!!r.miss4 === (k === 2), 'the hard list is not told on the fourth miss, and only then'); } }
 
   /* a new word written right before it is shown starts on rung 4 */
+  /* a word with a record that is shown again (the crash course sorted it, then it joined the ladder): nothing is proved by a write minutes later */
+  { const k = () => ({ p: 0, b: 30, y: add(-40), l: add(-10), x: 1 }), w = f => { const X = mk([[1, 0]], []); X.cards['w1_0:prod'] = { k: k() }; f(X); return X.cards['w1_0:prod'].k; };
+    const now = w(X => { tm.tmLearn(X.cards, 'w1_0', D, noon(D)); tm.tmGrade(X.T, X.M, X.cards, 'w1_0', 3, D, noon(D)); }), next = w(X => { tm.tmLearn(X.cards, 'w1_0', D, noon(D)); tm.tmGrade(X.T, X.M, X.cards, 'w1_0', 3, add(1), noon(add(1))); }), cold = w(X => tm.tmCold(X.cards, 'w1_0', D, noon(D)));
+    ok(now.p === 0 && next.p === 1 && cold.p === 10 && !now.x && now.b === 30, 'a word shown today is held for the days before it: ' + JSON.stringify([now, next, cold])); }
   { const X = mk([[1, 0]], []); tm.tmCold(X.cards, 'w1_0', D, noon(D)); const t = X.cards['w1_0:prod'].t; ok(t.r === 4 && t.d === add(3) && t.n === 1, 'a cold write does not start on rung 4, three days out'); }
 
   /* four skipped days come back as one day's work, each word once, under the ceiling */
@@ -266,7 +270,55 @@ function selftest() {
 
   /* what is coming, and readiness */
   { const X = mk([[4, 4]], [[1, 2, 3, 4]]); const ev = tm.tmEvents(X.T, X.M, D).map(e => e.kind).join(','); ok(ev === 'd1,d2,wb,test', 'the events of a lesson are ' + ev);
-    for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"'); }
+    for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1, D) === 4 && tm.tmReady(X.cards, s1, add(1)) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"');
+    ok(tm.tmReady(X.cards, s1, add(3)) === 0, 'a word written on two days running is called ready three days later, when it has faded'); }
+
+  /* how long a word has held (js/know.js, v93): the longest gap after which it was still right, and how it stands now */
+  { const at = (k, ...xs) => xs.reduce((a, [n, g, seen]) => tm.knNext(a, g, add(n), seen === undefined ? '' : add(seen)), k), say = (k, n) => tm.knLv(k) + ' ' + tm.knNow(k, add(n));
+    const wk = at(null, [0, 3], [1, 3], [8, 3]); ok(say(wk, 8) === '3 fresh' && say(wk, 15) === '3 fresh' && say(wk, 16) === '3 fading', 'a word right after a week is not "1 week", fresh for a week and then fading: ' + [say(wk, 8), say(wk, 15), say(wk, 16)]);
+    ok(tm.knSay(at(wk, [22, 1]), add(22), 'w') === 'slipped · best: 1 week' && tm.knLv(at(wk, [22, 1], [23, 3])) === 1 && tm.knLv(at(wk, [22, 1], [23, 3], [37, 3])) === 4, 'a miss does not start the level again and keep the best: ' + tm.knSay(at(wk, [22, 1]), add(22), 'w'));
+    ok(tm.knNow(at(wk, [22, 1], [22, 3]), add(22)) === 'slipped', 'written again the same day, a miss is forgotten');
+    const sh = at(wk, [10, 2]); ok(say(sh, 10) === '3 shaky' && tm.knLv(at(sh, [24, 3])) === 4 && tm.knLv(at(sh, [12, 3])) === 3, 'a shaky answer takes the level away, or proves one: ' + say(sh, 10));
+    ok(tm.knLv(at(wk, [40, 3, 40])) === 3 && tm.knLv(at(wk, [40, 3])) === 5 && tm.knNow(at(wk, [40, 3, 40]), add(40)) === 'fresh' && at(wk, [40, 3, 28]).p === 12, 'a write just after the characters were seen proves the gap before it');
+    ok(at(null, [0, 3], [14, 3]).u === add(14) && at(null, [0, 3], [4, 3]).u === undefined && at(at(null, [0, 3], [14, 3]), [20, 3]).u === add(14), 'the day a level was reached is not kept, or moves');
+    /* cards from before v93 hold no record: only what they prove is taken from them */
+    const card = (t, o) => Object.assign({ st: 'rev', reps: 1, lapses: 0, last: noon(t && t.l || D), t }, o), of = (c, star) => { const k = tm.knOf(c, star); return tm.knLv(k) + ' ' + tm.knNow(k, D); };
+    ok(of(card({ r: 5, d: add(7), l: D, g: 3, n: 5, f: add(-6) })) === '1 fresh', 'a rung of an older deck is read as more than it proves: ' + of(card({ r: 5, d: add(7), l: D, g: 3, n: 5, f: add(-6) })));
+    ok(of(card({ r: 3, d: add(1), l: D, g: 3, n: 3, f: add(-16) })) === '3 fresh' && of(card({ r: 3, d: add(1), l: D, g: 3, n: 3, f: add(-16) }, { lapses: 1 })) === '1 fresh', 'three writes over sixteen days do not prove a week, or do in spite of a miss: ' + of(card({ r: 3, d: add(1), l: D, g: 3, n: 3, f: add(-16) })));
+    ok(of(card({ r: 1, d: add(1), l: D, g: 1, n: 3, f: add(-5) })) === '1 slipped' && of(card({ r: 0, d: D, l: '', g: 0, n: 0, f: D })) === '1 met', 'a missed or a half-met word of an older deck is read wrong');
+    const hand = { st: 'rev', known: 1, reps: 1, lapses: 0, last: noon(add(-30)) }; ok(of(hand) === '0 said' && of(hand, true) === '1 fading' && of(undefined) === '0 new', 'a mark by hand is taken for proof, or a ★ of the crash course is not one write: ' + [of(hand), of(hand, true)]);
+    ok(of({ st: 'rev', reps: 6, lapses: 0, last: noon(D), S: 40 }) === '1 fresh' && of({ st: 'relearn', reps: 6, lapses: 1, last: noon(D), S: 2 }) === '1 slipped', 'a flashcard of an older deck is read as more than it proves');
+    const shaky = (r, n, o) => tm.knOf(card(Object.assign({ r, d: add(1), l: D, g: 2, n, f: add(-10) }, o))), sk = shaky(3, 4); ok(tm.knSay(sk, D, 'w') === 'just learned, shaky last time' && sk.y === add(-8) && sk.e === 1 && tm.knSince(sk, D) === -1 && tm.knNext(sk, 3, add(1)).e === undefined && shaky(4, 2).y === add(-10) && !shaky(1, 4).y && !shaky(1, 1, { f: D }).y, 'a word shaky last time, on a rung only a right write reaches, is read as never right: ' + JSON.stringify([sk, shaky(4, 2), shaky(1, 4)]));
+    ok(tm.knOf({ k: wk }) === wk && tm.knOf({}) === null && tm.knLv(tm.knNext(tm.knOf({ k: wk }), 3, add(12))) === 3, 'what a mark by hand left behind on a card is lost at the next answer');
+    const kept = { st: 'rev', reps: 9, lapses: 0, last: noon(D), k: wk }; kept.k = Object.assign({}, wk, { l: add(-20), y: add(-20) }); ok(of(kept) === '3 fresh' && of(Object.assign({}, kept, { st: 'relearn' })) === '1 slipped', 'an answer given on a device with an older release is not seen on the card');
+    const n = tm.knCount([null, { h: 1 }, wk, at(wk, [22, 1]), at(null, [0, 3], [14, 3], [28, 3])], add(30)); ok(n.n === 5 && n.none === 1 && n.said === 1 && n.lv[3].o === 1 && n.lv[1].o === 1 && n.lv[4].f === 1 && tm.knHeld(n) === 1, 'the levels are not added up: ' + JSON.stringify(n));
+    /* the ladder's waits against his memory: a line once thirty answers are there and fewer than eight in ten are right */
+    const tok = (k, g, id) => tm.sdTok({ t: 9, k, g, id, s: 5, gap: null }), days = {}; for (let i = 0; i < 30; i++) { (days[add(0)] = days[add(0)] || { a: { a: '' } }).a.a += ',' + tok('w', 3, 'w' + i); (days[add(7)] = days[add(7)] || { a: { a: '' } }).a.a += ',' + tok('w', i < 20 ? 3 : 1, 'w' + i); }
+    const w = tm.knWaits(days), sh7 = tm.knShort(w); ok(w[2].n === 30 && w[2].ok === 20 && sh7 && sh7.g === 7 && sh7.add === 5 && tm.knShort(w.map(x => Object.assign({}, x, { ok: x.n }))) === null, 'the waits are not held against his answers: ' + JSON.stringify([w, sh7])); }
+
+  /* Refresh (js/refresh.js, v93): whose turn it is, how long it waits, and what a word he cannot read does to the writing */
+  { const X = mk([[4, 4], [4, 4]], [[-10, -9, null, null], [2, 3, null, 6]]), rec = (id, k, due) => X.cards[id + ':rec'] = { st: 'rev', reps: 3, S: 5, D: 5, last: noon(k.l), due: tm.tmMs(add(due)), k };
+    ok(tm.rfPool(X.M, X.cards, D).length === 8 && tm.rfPool(X.M, X.cards, D, 2).length === 0 && tm.rfPool(X.M, X.cards, add(2)).length === 12, 'Refresh is not over the sets whose 聽寫 is behind');
+    rec('w1_0', { p: 3, b: 0, y: add(-9), l: add(-9) }, -5); rec('w1_1', { p: 14, b: 0, y: add(-16), l: add(-16) }, -2); rec('w1_2', { p: 0, b: 7, y: add(-20), l: add(-1), x: 1 }, 0); rec('w1_3', { p: 7, b: 0, y: add(-1), l: add(-1) }, 6); rec('w1_4', { p: 3, b: 0, y: D, l: D }, 3);
+    X.cards['w1_5:prod'] = { st: 'rev', reps: 1, last: noon(D), t: { r: 1, d: add(1), l: D, g: 3, n: 1, f: add(-1) } };
+    const o = tm.rfOrder(tm.rfPool(X.M, X.cards, D), X.cards, D).map(x => x.id + x.g).join(' '); ok(/^w1_20 w1_01 w1_11 w1_[67]2 w1_[67]2 w1_33$/.test(o), 'the order is not slipped, most faded, never tested, then what is not due, without the words of today: ' + o);
+    const t = tm.rfTally(tm.rfPool(X.M, X.cards, D), X.cards, D); ok(t.n === 8 && t.fade === 2 && t.slip === 1 && t.none === 3, 'the words are not counted: ' + JSON.stringify(t));
+    ok(tm.rfWait(40, { p: 7 }) === 14 && tm.rfWait(40, { p: 14 }) === 28 && tm.rfWait(5, { p: 28 }) === 5 && tm.rfWait(0, null) === 1, 'a word waits longer than 14 days before it has held for two weeks, or than 28 after');
+    /* "didn't know": its writing comes first, but after a 聽寫 that is tomorrow; written right it keeps its rung, since he had just seen it */
+    const Y = mk([[4, 4], [6, 6]], [[-10, -9, null, null], [2, 3, null, 6]]); for (let i = 0; i < 4; i++) Y.cards[`w1_${i}:prod`] = { st: 'rev', S: 7, D: 5, reps: 5, lapses: 0, last: noon(add(-3)), t: { r: 5, d: add(4), l: add(-3), g: 3, n: 5, f: add(-10) } };
+    Y.cards['w1_2:rec'] = { st: 'rev', w: D, k: { p: 0, b: 3, y: '', l: D, x: 1 } }; Y.cards['w1_6:rec'] = { st: 'rev', w: D, k: { p: 0, b: 0, y: '', l: D, x: 1 } };
+    const first = (y, day) => { const x = tm.tmNext(tm.tmPlan(y.T, y.M, y.cards, [], day)); return x.kind + ' ' + x.id; }; ok(first(Y, D) === 'due w1_2', 'a word he could not read is not written first: ' + first(Y, D));
+    tm.tmGrade(Y.T, Y.M, Y.cards, 'w1_2', 3, D, noon(D)); const c = Y.cards['w1_2:prod']; ok(c.t.r === 5 && c.t.d === add(4) && c.t.l === D && tm.knLv(c.k) === 1, 'written right just after it was shown, it climbed the ladder: ' + JSON.stringify(c.t));
+    ok(first(Y, D) === 'new w1_6', 'a word he could not read and never wrote is not shown first: ' + first(Y, D)); tm.tmLearn(Y.cards, 'w1_6', D, noon(D)); tm.tmGrade(Y.T, Y.M, Y.cards, 'w1_6', 3, D, noon(D)); ok(!/w1_/.test(first(Y, D)), 'and it is asked again after it was written: ' + first(Y, D));
+    const Z = mk([[4, 4], [6, 6]], [[-10, -9, null, null], [1, 3, null, 6]]); Z.cards['w1_2:prod'] = { st: 'rev', S: 7, D: 5, reps: 5, lapses: 0, last: noon(add(-3)), t: { r: 5, d: add(4), l: add(-3), g: 3, n: 5, f: add(-10) } }; Z.cards['w1_2:rec'] = { st: 'rev', w: D, k: { p: 0, b: 0, y: '', l: D, x: 1 } };
+    ok(/ w2_/.test(first(Z, D)), 'the 聽寫 of tomorrow does not come before a word he could not read: ' + first(Z, D));
+    tm.tmGrade(Z.T, Z.M, Z.cards, 'w1_2', 1, D, noon(D)); ok(Z.cards['w1_2:prod'].t.r === 1, 'missed in writing as well, it stays on its rung'); }
+  /* the pinyin he types: numbers or marks, Taiwan's readings, and what was off */
+  { const g = (x, p, zh) => tm.rfCheck(x, p, zh).g, off = (x, p, zh) => tm.rfSayOff(tm.rfCheck(x, p, zh), x);
+    ok(g('li3xiang3', 'lǐxiǎng', '理想') === 3 && g('lǐ xiǎng', 'lǐxiǎng', '理想') === 3 && g('li3xiang4', 'lǐxiǎng', '理想') === 2 && g('ni3xiang3', 'lǐxiǎng', '理想') === 2 && g('hao3', 'lǐxiǎng', '理想') === 1 && g('', 'lǐxiǎng', '理想') === 1, 'typed pinyin is not graded: ' + ['li3xiang3', 'li3xiang4', 'ni3xiang3', 'hao3'].map(x => g(x, 'lǐxiǎng', '理想')));
+    ok(g('ming2zi', 'míngzi', '名字') === 3 && g('nv3er2', "nǚ'ér", '女兒') === 3 && g('bu4cuo4', 'búcuò', '不錯') === 3 && g('bu2cuo4', 'búcuò', '不錯') === 3 && g('xi1an1', "Xī'ān", '西安') === 3, 'a syllable with no tone, ü, 不 or an apostrophe is marked wrong');
+    ok(g('ping2an1', "píng'ān", '平安') === 3 && g("ke3'ai4", "kě'ài", '可愛') === 3 && g('pingan', "píng'ān", '平安') === 2 && g('nver', "nǚ'ér", '女兒') === 2 && g('ｌｉ３ｘｉａｎｇ３', 'lǐxiǎng', '理想') === 3 && g('na3li3', 'Nǎlǐ, nǎlǐ', '哪裡，哪裡') === 2 && g('na3li3 na3li3', 'Nǎlǐ, nǎlǐ', '哪裡，哪裡') === 3, 'a missing apostrophe, full-width letters or half a phrase are graded wrong: ' + [g('pingan', "píng'ān", '平安'), g('nver', "nǚ'ér", '女兒'), g('ｌｉ３ｘｉａｎｇ３', 'lǐxiǎng', '理想'), g('na3li3', 'Nǎlǐ, nǎlǐ', '哪裡，哪裡')]);
+    ok(off('li3xiang4', 'lǐxiǎng', '理想') === '想 xiǎng is 3rd tone, you typed 4th' && off('ming2zi4', 'míngzi', '名字') === '字 zi has no tone, you typed 4th', 'what was off is not said: ' + off('li3xiang4', 'lǐxiǎng', '理想')); }
   /* the nearest 聽寫 first (v91): 124 overdue words of four earlier lessons and a day that stops after 24 writes. Whoever
      starts three days before a 聽寫, or only two, has written every word of its set by the end of its eve, whether the
      day's ceiling is 100 or 40; and a day over the ceiling sends an older word to tomorrow before one of that set. */

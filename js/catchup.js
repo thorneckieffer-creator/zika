@@ -26,7 +26,7 @@ function catchLessonCounts(ln){
 function catchLessons(){const T=mtGet(), term=tmGet().lessons||{}, out=[];for(let l=T.lo;l<=T.hi;l++)if(!term[l])out.push(l);return out;}
 /* tonight's paper, the part of it that is Catch-up's */
 function catchPaper(){const T=mtGet(), term=tmGet().lessons||{};return paperList().filter(it=>it.w.l<=T.hi&&it.w.l>=T.lo&&!term[it.w.l]);}
-/* Book 1 Lessons 1–8, "already owned": how many are parked as mastered, and the ones that are not */
+/* Book 1 Lessons 1–8, "already owned": how many are marked known and parked, and the ones that are not */
 function catchOwned(){
   const early=WORDS.filter(w=>w.l<=8&&!isName(w)), left=early.filter(w=>!MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt));
   return {n:early.length,done:early.length-left.length,left};
@@ -48,7 +48,7 @@ function renderCatch(){
   </div>
   <div class="rwl" id="catchRows">
     ${shRow({on:'catchLadderSheet()',t:'Onto the writing ladder',d:lad,ctl:cl?`<button class="btn sm${old?' ghost':''}" onclick="event.stopPropagation();tmCrashStart()">Write ${cl}</button>`:'',r:cl?'':undefined})}
-    ${shRow({on:'catchOwnedSheet()',t:'B1 L1–L8 · already owned',d:`${own.done} of ${own.n} parked as mastered`,r:own.n?Math.round(own.done/own.n*100)+'%':''})}
+    ${shRow({on:'catchOwnedSheet()',t:'B1 L1–L8 · already owned',d:`${own.done} of ${own.n} marked known`,r:own.n?Math.round(own.done/own.n*100)+'%':''})}
     ${lessons.length?shRow({on:'catchPilesSheet()',t:'The crash course',d:`★ ${tot.m} of ${tot.n} written${todo?' · '+todo+' not sorted':''}`})
       :shRow({t:'The crash course',d:'All of it is in the term: Review has its words.',r:''})}
     ${pl.length?shRow({on:'catchPaperSheet()',t:'Tonight’s paper · catch-up words',d:pl.length+' word'+(pl.length===1?'':'s')+' to write out by hand'}):''}
@@ -97,15 +97,15 @@ function catchLadderSheet(){
 }
 function catchOwnedSheet(){
   const o=catchOwned();
-  catchSheet('catch-o',catchHead('B1 L1–L8 · already owned')+`<div class="helpb"><p>${o.done} of the ${o.n} words of Book 1 Lessons 1–8 are parked as mastered. They resurface in about three months as a check.</p></div>
+  catchSheet('catch-o',catchHead('B1 L1–L8 · already owned')+`<div class="helpb"><p>${o.done} of the ${o.n} words of Book 1 Lessons 1–8 are marked known and parked. They are asked again after about three months, and only then is any of them proved.</p></div>
     ${catchList('Not parked',o.left)}
-    ${o.left.length?`<div class="sacts" id="catchOwnActs"><button class="btn ghost" onclick="catchOwnAsk()">Mark all mastered</button></div>`:''}`);
+    ${o.left.length?`<div class="sacts" id="catchOwnActs"><button class="btn ghost" onclick="catchOwnAsk()">Mark all as known</button></div>`:''}`);
 }
-/* Mark all mastered asks in the sheet before it parks the words for three months */
+/* Mark all as known asks in the sheet before it parks the words for three months */
 function catchOwnAsk(){
   const a=document.getElementById('catchOwnActs'), n=catchOwned().left.length; if(!a)return;
-  a.innerHTML=`<div class="small">Mark the ${n} word${n===1?'':'s'} not parked as mastered? They leave the queue and come back in about three months.</div>
-    <button class="btn ghost" onclick="shClose();mtOwnEarly()">Yes, mark ${n} mastered</button><button class="btn ghost" onclick="catchOwnedSheet()">No</button>`;
+  a.innerHTML=`<div class="small">Mark the ${n} word${n===1?'':'s'} not parked as known? They leave the queue and come back in about three months.</div>
+    <button class="btn ghost" onclick="shClose();mtOwnEarly()">Yes, mark ${n} known</button><button class="btn ghost" onclick="catchOwnedSheet()">No</button>`;
 }
 /* the crash course outside the term, pile by pile; with a pile, that pile's words */
 function catchPilesSheet(pile){

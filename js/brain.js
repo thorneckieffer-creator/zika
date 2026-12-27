@@ -1,9 +1,17 @@
-/* The Brain, four views since v77: Progress (three bars, the pace line, the characters he knows, and behind a tap the
-   wall of tiles and the word types), Time-lapse, TOCFL (drawn by js/levels.js) and Families (sound families and the
-   mastered shelf). Every bar, ring, count and day opens what stands behind it. */
+/* The Brain, four views since v77: Progress (what has held, lesson by lesson; the Core 1000 and TOCFL bars; his study;
+   the characters ring by ring, and behind a tap the wall of tiles and the word types), Time-lapse, TOCFL (drawn by
+   js/levels.js) and Families (sound families, and the shelf of the words held for two weeks or more). How well a word is
+   known is said by js/know.js and by nothing here. Every bar, ring, count and day opens what stands behind it. */
 
 /* ============ TIME-LAPSE SNAPSHOTS ============ */
-function stageString(){return WORDS.map(w=>wordStage(w.id)).join('');}
+/* A day of the record is a digit a word. Until v92 it was the stage the scheduler gave it; since v93 it is how long its
+   WRITING has held: 0 not started, 1 just learned (or only read), 2 three days or a week, 3 two weeks, 4 a month, 5 only
+   marked by hand. The days recorded before keep their digits, and the film says from which day the new ones are. */
+function tlDigit(id){
+  const w=knGet(id,'w'), r=knGet(id,'r'), l=knLv(w);
+  return w&&!w.h?l>=5?4:l>=4?3:l>=2?2:1:r&&!r.h?1:w||r?5:0;
+}
+function stageString(){return WORDS.map(w=>tlDigit(w.id)).join('');}
 /* S.hist is two lists side by side, the days (d) and each day's stages (s), oldest first, 180 days at most.
    Today's entry is found by its date. It is not always the last: with two devices a later day can already be
    there (a clock ahead, a deck taken from a device in another time zone), and writing to "the last one" would then
@@ -16,7 +24,7 @@ function takeSnapshot(quiet){
   try{
     if(!S.hist)S.hist={d:[],s:[]};
     const H=S.hist, today=dkey(new Date()), s=stageString(), i=H.d.lastIndexOf(today);
-    /* since v75 a count a day beside the stages: [met, can read, can write], by date, so that a day's place in the
+    /* since v75 a count a day beside the stages: [met, can read, can write, and since v93 marked by hand], by date, so that a day's place in the
        lists never matters; kept as long as the stages are */
     if(!H.c)H.c={};
     const c=tlCounts(), had=H.c[today], cc=!had||had.join()!==c.join();
@@ -36,29 +44,7 @@ function takeSnapshot(quiet){
    this device showed last (shUi('brainView')), and on a device that remembers none, on Progress. 'chars' and 'words',
    the two walls that were views until v76, are Progress now: the wall is a sheet there (brWall), and brainWall says
    which of the two it shows. */
-let brainView='', brainGroup='stage', brainScope=1, brainWall='chars';
-const STAGE_NAMES=['Not started','Learning','Young','Solid','Mastered'];
-const STAGE_DESC=['not yet studied','in short-step drilling (first days)','memory holds < 3 weeks','memory holds 3–6 weeks','memory holds 6+ weeks'];
-function wordCards(wid){return MODES.filter(m=>S.settings.modes[m]).map(m=>S.cards[cardId(wid,m)]).filter(Boolean);}
-function wordStage(wid){
-  const cards=wordCards(wid); if(!cards.length)return 0;
-  const started=cards.filter(c=>c.st!==undefined);
-  if(!started.length)return 0;
-  if(started.length<cards.length||started.some(c=>c.st==='learn'||c.st==='relearn'))return 1;
-  const minS=Math.min(...started.map(c=>c.S));
-  if(minS<7)return 1; if(minS<21)return 2; if(minS<MASTER_S)return 3; return 4;
-}
-function wordMem(wid){ // current recall probability (weakest card)
-  const started=wordCards(wid).filter(c=>c.st!==undefined&&c.st==='rev');
-  if(!started.length)return null;
-  return Math.min(...started.map(c=>retrievability(Math.max(0.01,(Date.now()-c.last)/DAY),c.S)));
-}
-function wordDueNow(wid){return wordCards(wid).some(c=>c.st!==undefined&&c.due<=Date.now());}
-function wordMastAt(wid){
-  const cards=wordCards(wid); if(!cards.length)return null;
-  if(!cards.every(c=>c.mastAt))return null;
-  return Math.max(...cards.map(c=>c.mastAt));
-}
+let brainView='', brainGroup='level', brainScope=1, brainWall='chars';
 function studyWords(){
   const ws=WORDS.filter(w=>!isName(w)||S.settings.includeNames);
   return (brainCat&&brNarrow)?ws.filter(w=>wordCat(w)===brainCat):ws;   /* in the Brain's wall, a chosen word type narrows everything */
@@ -79,21 +65,6 @@ function posGroup(w){
   if(p==='Ph')return 'Phrases 語';
   return 'Other';
 }
-function fmtAgo(ts){const d=Math.floor((Date.now()-ts)/DAY);return d<=0?'today':d===1?'1d ago':d+'d ago';}
-function fmtDueIn(c){
-  if(!c||c.st===undefined)return 'not started';
-  const ms=c.due-Date.now();
-  if(ms<=0)return 'due now';
-  if(ms<DAY)return 'due in '+Math.max(1,Math.round(ms/3600000))+'h';
-  return 'due in '+Math.round(ms/DAY)+'d';
-}
-function stageCounts(items){const c=[0,0,0,0,0];items.forEach(i=>c[i.stage!==undefined?i.stage:wordStage(i.id)]++);return c;}
-function tileTitle(label,stage,mem,due){
-  let t=label+' · '+STAGE_NAMES[stage];
-  if(mem!==null&&mem!==undefined)t+=' · memory now '+Math.round(mem*100)+'%';
-  if(due)t+=' · due for review';
-  return t;
-}
 const BRAIN_VIEWS=[['progress','Progress'],['time','Time-lapse'],['tocfl','TOCFL'],['fam','Families']];
 /* which view to draw, and the note of it this device keeps */
 function brViewNow(){
@@ -109,7 +80,7 @@ function renderBrain(){
   takeSnapshot();
   const bar='<div class="seg wide br-views" role="tablist" aria-label="Brain views">'+BRAIN_VIEWS.map(x=>`<button role="tab" aria-selected="${v===x[0]}" class="${v===x[0]?'on':''}" onclick="brGo('${x[0]}')">${x[1]}</button>`).join('')+'</div>';
   if(v==='tocfl'){lvBrain(el,bar);return;}   /* the TOCFL map is drawn by js/levels.js */
-  el.innerHTML=bar+(v==='time'?tlCard():v==='fam'?phoneticPanel()+brShelfCard():brProgress());
+  el.innerHTML=bar+(v==='time'?tlCard():v==='fam'?knWaySeg('renderBrain()')+phoneticPanel()+brShelfCard():brProgress());
   ringArm(el); countUp(el);
   if(v==='time')tlMount();   /* the grid is a canvas drawn for its width: only while its view is on the page */
 }
@@ -146,33 +117,72 @@ function brListPaint(open){
 }
 
 /* ============ PROGRESS ============ */
-/* Three bars: Book 3's words, the Core 1000 and the TOCFL level he is working through, each split can write, can read,
-   met, not yet (the TOCFL map's states, js/levels.js). A part of a bar opens its words; the name opens the bar's first
-   part. Then his study over thirty days (js/study.js), its details behind one tap, the characters he knows, ring by ring, and the rows that open the wall and the
+/* First what has held (v93): the words proved for two weeks or more, reading and writing apart, a row a lesson of the
+   term, and the week in a line. Then two bars, the Core 1000 and the TOCFL level he is working through, each split can
+   write, can read, met, you said so, not yet (the TOCFL map's states, js/levels.js). A part of a bar opens its words; the
+   name opens the bar's first part. Then his study over thirty days (js/study.js), its details behind one tap, the characters he knows, ring by ring, and the rows that open the wall and the
    word types. */
-const BR_SEG=[['w','can write'],['r','can read'],['m','met'],['g','not yet']];
-function brBook3(){
-  const b=BOOKS.find(x=>x.n===3); if(!b)return null;
-  const [lo,hi]=bookRange(3), o={n:0,w:0,r:0,m:0,a:0,g:0};
-  /* names are left out, and a word with no character to write (EMBA): it could never be written, and the bar never full */
-  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w)||tmNoHan(w))return;const s=lvState(w.id);o.n++;o[s===3?'w':s===2?'r':s===1?'m':'g']++;});
-  return o;
+const BR_SEG=[['w','can write'],['r','can read'],['m','met'],['s','you said so'],['g','not yet']];
+/* ---- what has held ---- */
+/* the week whose line is shown: this one so far, and until Monday noon the one that has just ended */
+function brWeek(){
+  const today=tmToday(), mon=knMonday(today);
+  return today===mon&&new Date().getHours()<12?{from:tmAdd(mon,-7),to:tmAdd(mon,-1),t:'Last week'}:{from:mon,to:today,t:'This week'};
 }
-/* the lowest TOCFL level not yet four-fifths read, or 5 */
-function brLevel(){const L=lvLevels(5);for(let l=1;l<=5;l++){const o=L[l];if(o.n&&(o.w+o.r)<o.n*0.8)return {l,o};}return {l:5,o:L[5]};}
+const brWeekH=()=>{const w=brWeek(), t=knWeekLine(w.from,w.to);return t?`<b>${w.t}</b> ${t}`:'';};
+/* the words asked one way: every word of the course (a name only while names are on, a word with nothing to write only for
+   reading), and his own */
+function brAsked(way){
+  return WORDS.filter(w=>(!isName(w)||S.settings.includeNames)&&!(way==='w'&&tmNoHan(w))).map(w=>w.id).concat(myIds());
+}
+/* the ones proved for two weeks or more, and how many of them have faded since */
+function brHeld(way){
+  const d=tmToday(), ids=brAsked(way).filter(id=>{const k=knGet(id,way);return !!k&&!k.x&&knLv(k)>=KN_HELD;});
+  return {ids,old:ids.filter(id=>knNow(knGet(id,way),d)!=='fresh').length};
+}
+/* the lessons that get a row: the term's, up to the one he is in; outside a term, the book he is in up to there */
+function brLessons(){
+  const cur=shLesson(), T=Object.keys(tmGet().lessons||{}).map(Number).filter(l=>l<=cur), [lo]=bookRange(bookOf(cur)), out=[];
+  if(T.length)return T.sort((a,b)=>a-b);
+  for(let l=lo;l<=cur;l++)out.push(l); return out;
+}
+const brLessonIds=(l,way)=>(LESSON_WORDS[l]||[]).filter(w=>(!isName(w)||S.settings.includeNames)&&!(way==='w'&&tmNoHan(w))).map(w=>w.id);
+/* while nothing has been proved for two weeks: how far the longest have come */
+function brSoFar(way){
+  const n=[0,0,0,0]; brAsked(way).forEach(id=>{const k=knGet(id,way);if(k&&!k.x)n[knLv(k)]++;});
+  const l=n[3]?3:n[2]?2:0; return `<small>${l?n[l]+' at '+KN_LV[l]:'none proved yet'}</small>`;
+}
+function brHeldCard(){
+  const a=shAbout('brainHeld','What has held',`<p>A word’s level is the longest gap after which you still got it right with no help: just learned, 3 days, 1 week, 2 weeks, 1 month. Reading (you see or hear it and know its sound and meaning) and writing are kept apart.</p>
+    <p>The two numbers are the words proved for two weeks or more. They only grow by proof. A word fades by itself once it has been left for longer than the gap it has proved; it keeps its colour, fainter. A miss starts the level again and keeps the best it had.</p>
+    <p>A mark you made by hand proves nothing: it is “you said so”, in a colour of its own, until the word is answered. A ★ in the crash course was one real write, so it counts as one.</p>
+    <p>A row is a lesson, its words cut by level. Tap it for them, the weakest first.</p>`), d=tmToday(), H={r:brHeld('r'),w:brHeld('w')};
+  const big=way=>`<button type="button" class="br-big" onclick="brShelfOpen('','${way}')"><b>${H[way].ids.length}</b><span>${KN_WAY[way]}${H[way].ids.length?H[way].old?`<small>${H[way].old} of them faded</small>`:'':brSoFar(way)}</span></button>`;
+  const row=l=>{const bar=way=>{const o=knCount(brLessonIds(l,way).map(id=>knGet(id,way)),d);return `<span class="br-lb"><i>${way==='r'?'R':'W'}</i>${knBar(o)}</span>`;}, n=lnInBook(l);
+    return `<button type="button" class="br-lrow" onclick="brLessonOpen(${l})" aria-label="${esc(lnLabel(l))}: its words, the weakest first"><b>L${n}</b><span class="br-lbs">${bar('r')}${bar('w')}</span><span class="rw-r">›</span></button>`;};
+  const ls=brLessons();
+  return `<div class="card br-held"><div class="lab">Held two weeks or more${a.q}</div>${a.note}
+    <div class="br-bigs">${big('r')}${big('w')}</div>
+    ${ls.length?`<div class="br-lrows"><div class="small muted">Book ${[...new Set(ls.map(bookOf))].join(' and ')}, lesson by lesson: <b>R</b> reading, <b>W</b> writing</div>${ls.map(row).join('')}</div>${knLegend()}`:''}
+    ${brWeekH()?`<div class="br-week small">${brWeekH()}</div>`:''}</div>`;
+}
+/* a lesson's words, the weakest first, by writing and by reading */
+function brLessonOpen(l,way){
+  const d=tmToday(), rows=x=>brLessonIds(l,x).map((id,i)=>({id,i,k:knGet(id,x)})).sort((a,b)=>knRank(a.k,d)-knRank(b.k,d)||knSince(b.k,d)-knSince(a.k,d)||a.i-b.i)
+    .map(o=>Object.assign(brWordRow(byId[o.id],knTag(o.k,d,x)),{mark:`<i class="kn-sw ${knCls(o.k,d)}"></i>`}));
+  const can=rfIds('l'+l).length;
+  brList({t:lnLabel(l)+(LESSON_TITLES[l]?' · '+esc(LESSON_TITLES[l]):''),on:way||knWay(),parts:[{k:'r',l:'Read',rows:rows('r')},{k:'w',l:'Write',rows:rows('w')}],sub:'The weakest first.',
+    acts:(can?`<button class="btn acc" onclick="shClose();rfOpen('l${l}')">Refresh these</button>`:'')+`<button class="btn ghost" onclick="shClose();shOpenLesson(${l})">In the Library</button>`});
+}
+/* the lowest TOCFL level with fewer than four in five of its words met, or 5 */
+function brLevel(){const L=lvLevels(5);for(let l=1;l<=5;l++){const o=L[l];if(o.n&&lvMet(o)<o.n*0.8)return {l,o};}return {l:5,o:L[5]};}
 /* a stacked bar whose parts answer a tap: on(k) is the js a tap on part k runs. The colours are lvBar's. */
 function brBar(o,segs,on,cls){
   const n=o.n||1;
   return `<span class="brseg${cls?' '+cls:''}">${segs.filter(([k])=>o[k]).map(([k,l,c,txt])=>`<button type="button" class="${c||'k'+k} growx" style="width:${(100*o[k]/n).toFixed(2)}%" title="${o[k]} ${l}" aria-label="${o[k]} ${l}" onclick="event.stopPropagation();${on(k)}">${txt||''}</button>`).join('')}</span>`;
 }
-function brBook3Open(k){
-  const [lo,hi]=bookRange(3), P={w:[],r:[],m:[],g:[]};
-  WORDS.forEach(w=>{if(w.l<lo||w.l>hi||isName(w)||tmNoHan(w))return;const s=lvState(w.id);P[s===3?'w':s===2?'r':s===1?'m':'g'].push(brWordRow(w,lnLabel(w.l)));});
-  brList({t:'Book 3',on:k,parts:BR_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:P[x]})),
-    acts:`<button class="btn ghost" onclick="shClose();shOpenLesson(${lo})">Book 3 in the Library</button>`});
-}
 function brCoreOpen(k){
-  const mine=lvMine(), P={w:[],r:[],m:[],g:[]};
+  const mine=lvMine(), P={w:[],r:[],m:[],s:[],g:[]};
   lvCoreAll().forEach(r=>{const e=lvEntry(r,mine);P[e.k==='a'?'g':e.k].push(lvRowOf(r,e,'L'+r.lv));});
   const waiting=lvCoreWaiting().length, has=myIds().some(id=>myDeck().w[id].core!==undefined);
   brList({t:'Core 1000 · TBCL levels 1–3',on:k,parts:BR_SEG.map(([x,l])=>({k:x,l:brCap(l),rows:P[x]})),
@@ -190,7 +200,7 @@ function brStudy(){
     return `<button type="button" title="${tip}" aria-label="${tip}" onclick="homeDaySheet('${d.day}')">${d.m?`<i style="height:${Math.max(6,Math.round(100*d.m/top))}%"></i>`:d.on?'<i class="stub"></i>':''}</button>`;}).join('');
   return `<div class="card br-study"><div class="br-h"><div class="lab">My study</div><span class="small muted"><b>${sdDur(sum)}</b> in ${BR_STUDY} days</span></div>
     <div class="mbars m30">${bars}</div><div class="row spread small muted mends"><span>${name(L[0].day)}</span><span>today</span></div>
-    <button type="button" class="br-pace" onclick="brStudySheet()"><span>Pace</span><span><b>${brSecs(r.nc.s)}</b> a new character${r.nc.own?'':', a guess so far'}</span><span class="rw-r">›</span></button></div>`;
+    <button type="button" class="br-pace" onclick="brStudySheet()"><span>Pace</span><span><b>${brSecs(r.nc.s)}</b> a new character${r.nc.own?'':', a guess so far'}</span><span class="rw-r">›</span></button>${brShort()}</div>`;
 }
 /* seconds said shortly: 45 s · 6 min · 2 min 30 */
 function brSecs(s){s=Math.round(s);if(s<60)return s+' s';const m=Math.floor(s/60), r=s%60;return s>=600||r<8?Math.round(s/60)+' min':m+' min '+r;}
@@ -212,6 +222,11 @@ function brHours(){
 function brBars(rows){const top=Math.max(1,...rows.map(r=>r.v));return `<div class="hbars">${rows.map(r=>`<div><span>${r.t}</span><span class="hb"><i style="width:${(100*r.v/top).toFixed(1)}%"></i></span><b>${r.f}</b></div>`).join('')}</div>`;}
 /* a column a week, its figure on it and the week's Monday under it: [{t, v, f}] */
 function brCols(cols){const top=Math.max(1,...cols.map(c=>c.v));return `<div class="vbars">${cols.map(c=>`<div><b>${c.f}</b><span class="vb"><i style="height:${(100*c.v/top).toFixed(1)}%"></i></span><span>${c.t}</span></div>`).join('')}</div>`;}
+/* the ladder's waits against his memory, in one line, once thirty answers say that one of them is too long; it changes nothing */
+function brShort(waits){
+  const s=knShort(waits||knWaits(sdDays())); if(!s)return '';
+  return `<div class="small br-short">After about ${s.g} days without a word you wrote it right ${s.ok} of ${s.n} times. A write at ${s.add} days, between ${s.from} and ${s.g}, would catch it sooner. The ladder has not been changed.</div>`;
+}
 function brStudySheet(){
   const L=brStudyDays(BR_STUDY), today=tmToday(), r=sdPace(), dow=(new Date(tmNum(today)*86400000).getUTCDay()+6)%7, t={}; let paper=0;
   L.forEach(d=>{for(const k in d.s.t)t[k]=(t[k]||0)+d.s.t[k];paper+=d.s.paper;});
@@ -220,7 +235,7 @@ function brStudySheet(){
   const weeks=[]; for(let i=7;i>=0;i--){const a=tmAdd(today,-dow-7*i), b=tmAdd(a,6); let nc=0; for(let d=a;d<=b&&d<=today;d=tmAdd(d,1))nc+=sdSum(sdDay(d)).nc;
     const c=r.costs.nc.filter(x=>x.day>=a&&x.day<=b), n=c.reduce((q,x)=>q+x.c,0); weeks.push({t:+a.slice(8)+'/'+(+a.slice(5,7)),nc,s:n>=5?sdMean(c):0});}
   const say=(x,k,what)=>homeLine(what+(x.own?'':`<br><span class="small muted">a guess so far: ${x.n} of ${SD_MIN[k]} timed</span>`),brSecs(x.s));
-  const cost=brCostly(8), H=brHours(), top=H.parts.slice().sort((a,b)=>b.ok/b.n-a.ok/a.n)[0], none='<div class="small muted">Nothing yet.</div>';
+  const cost=brCostly(8), waits=knWaits(sdDays()), H=brHours(), top=H.parts.slice().sort((a,b)=>b.ok/b.n-a.ok/a.n)[0], none='<div class="small muted">Nothing yet.</div>';
   const m=shHost();
   m.innerHTML=`<div class="modal-card br-sheet br-st"><div class="sheet-h"><b>My study</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="lab">Where the time went · ${BR_STUDY} days</div>${time.length?brBars(time):none}
@@ -229,6 +244,7 @@ function brStudySheet(){
     ${r.by.map(x=>homeLine('<span class="muted">New characters '+x.t+'</span>',brSecs(x.s))).join('')}
     ${weeks.filter(w=>w.s).length>1?`<div class="small muted" style="margin:12px 0 4px">Minutes a new character took, week by week</div>${brCols(weeks.map(w=>({t:w.t,v:w.s,f:w.s?(w.s/60).toFixed(1):''})))}`:''}
     <div class="lab dlab">What cost the most minutes</div>${cost.length?`<div data-peek>${cost.map(x=>shRow({on:`dcOpen('${x.c}')`,cls:'br-w',t:`<span class="zh">${esc(x.c)}</span><i>${sdStrokes(x.c)} strokes</i>`,d:'in '+[...new Set(x.in.map(w=>w.t.split('（')[0]))].slice(0,3).map(t=>`<span class="zh">${esc(t)}</span>`).join(' · '),r:brSecs(x.s)})).join('')}</div>`:none}
+    <div class="lab dlab">Still right after a gap</div>${waits.some(x=>x.n)?brBars(waits.filter(x=>x.n).map(x=>({t:'about '+x.g+' day'+(x.g===1?'':'s'),v:Math.round(100*x.ok/x.n),f:Math.round(100*x.ok/x.n)+'% of '+x.n})))+brShort(waits):none}
     <div class="lab dlab">When you do best</div>${H.sess<20?`<div class="small muted">Said after 20 sessions: ${H.sess} so far.</div>`:H.parts.length<2?'<div class="small muted">Your sessions are all at one time of the day so far.</div>'
       :`<div class="small" style="margin-bottom:8px">${top.t}: ${Math.round(100*top.ok/top.n)}% of your writes are right.</div>`+brBars(H.parts.map(x=>({t:x.t,v:Math.round(100*x.ok/x.n),f:Math.round(100*x.ok/x.n)+'% of '+x.n})))}
     <div class="small muted br-foot">The clock has been kept since version 90, answer by answer since version 92. Time on paper counts in the minutes and never in the pace.</div></div>`;
@@ -241,7 +257,7 @@ function brScopeSheet(){
   const m=shHost(), opts=BOOKS.map(b=>[b.n,'Book '+b.n]).concat([['all','Everything']]);
   m.innerHTML=`<div class="modal-card"><div class="sheet-h"><b>Which book</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="fopts">${opts.map(v=>`<button class="${brainScope===v[0]?'on':''}" aria-pressed="${brainScope===v[0]}" onclick="brScopeSet(${typeof v[0]==='number'?v[0]:"'all'"})">${v[1]}</button>`).join('')}</div>
-    <div class="small muted br-foot">The rings, the wall, the word types and the mastered shelf show it.</div></div>`;
+    <div class="small muted br-foot">The rings, the wall, the word types and the shelf show it.</div></div>`;
   m.style.display='flex';
 }
 function brScopeSet(v){brainScope=v;shClose();renderBrain();}
@@ -251,45 +267,46 @@ function brCharsOf(k){
   if(typeof k==='number')add(k,k); else if(k==='all')add(1,MAX_LN); else add(...bookRange(+String(k).slice(1)));
   return [...s];
 }
-function brTally(chars,csm){
-  let known=0,learn=0; chars.forEach(c=>{const st=csm[c]||0;if(st>=3)known++;else if(st>=1)learn++;});
-  const n=chars.length; return {n,known,learn,frac:n?known/n:0,lfrac:n?(known+learn)/n:0};
-}
+/* some characters as a ring shows them (knTally): m is knChars' map, the way asked for or the one this device shows */
+const brTally=(chars,m)=>knTally(chars.map(c=>m[c]));
+const brRingSay=(o,way)=>`${KN_WAY[way]}: ${o.held} of ${o.n} characters held 2 weeks or more, ${o.right} right at least once${o.said?', '+o.said+' marked by hand':''}`;
 function brRings(){
-  const csm=charStageMap(), all=brainScope==='all', key=all?'all':'b'+brainScope, tot=brTally(brCharsOf(key),csm);
-  const a=shAbout('brainChars','Characters you know',`<p>A ring is a lesson (or a book, when every book is shown). Its dark arc is the characters that hold for three weeks or more; the pale arc is those met and still being learned.</p><p>A character counts once you know it in any word, so later lessons fill in before you reach them. Tap a ring for its characters.</p><p>The wall shows every character or word as a tile: a deeper colour is a stronger memory, and a red dot means it is waiting in your review queue. A character or word is mastered once every card of it holds ${MASTER_S} days or more.</p>`);
+  const way=knWay(), map=knChars(way), all=brainScope==='all', key=all?'all':'b'+brainScope, tot=brTally(brCharsOf(key),map);
+  const a=shAbout('brainChars','Characters you know',`<p>A ring is a lesson (or a book, when every book is shown), for reading or for writing. Its dark arc is the characters held for two weeks or more, the pale arc those you got right at least once, and the plum one those you only marked by hand. The figure under it is the share you got right at least once.</p><p>A character counts by the word that holds it best, so later lessons fill in before you reach them. Tap a ring for its characters.</p><p>The wall shows every character or word as a tile in the colour of its level: a deeper colour has held for longer, a fainter one has faded, and a red dot means it is due.</p>`);
   const items=[];
-  if(all)BOOKS.forEach(b=>{const m=brTally(brCharsOf('b'+b.n),csm);if(m.n)items.push({k:`'b${b.n}'`,n:'B'+b.n,m,tt:'Book '+b.n});});
-  else{const [lo,hi]=bookRange(brainScope);for(let l=lo;l<=hi;l++){const m=lessonMastery(l,csm);if(m.n)items.push({k:l,n:lnInBook(l),m,tt:lnLabel(l)+(LESSON_TITLES[l]?' · '+LESSON_TITLES[l]:''),cur:(S.settings.curLesson||0)===l});}}
-  const ring=x=>`<button type="button" class="br-ring${x.cur?' cur':''}${x.m.known?'':' none'}" onclick="brCharsOpen(${x.k})" title="${esc(x.tt)} · ${x.m.known} of ${x.m.n} characters known" aria-label="${esc(x.tt)}: ${x.m.known} of ${x.m.n} characters known">${ring2(x.m,40,4)}<span class="br-ring-n">${x.n}</span><span class="br-ring-p">${Math.round(x.m.frac*100)}%</span></button>`;
+  if(all)BOOKS.forEach(b=>{const m=brTally(brCharsOf('b'+b.n),map);if(m.n)items.push({k:`'b${b.n}'`,n:'B'+b.n,m,tt:'Book '+b.n});});
+  else{const [lo,hi]=bookRange(brainScope);for(let l=lo;l<=hi;l++){const m=brTally(brCharsOf(l),map);if(m.n)items.push({k:l,n:lnInBook(l),m,tt:lnLabel(l)+(LESSON_TITLES[l]?' · '+LESSON_TITLES[l]:''),cur:(S.settings.curLesson||0)===l});}}
+  const ring=x=>`<button type="button" class="br-ring${x.cur?' cur':''}${x.m.right||x.m.said?'':' none'}" onclick="brCharsOpen(${x.k})" title="${esc(x.tt)} · ${brRingSay(x.m,way)}" aria-label="${esc(x.tt)} · ${brRingSay(x.m,way)}">${ring2(x.m,40,4)}<span class="br-ring-n">${x.n}</span><span class="br-ring-p">${Math.round(x.m.lfrac*100)}%</span></button>`;
   return `<div class="card"><div class="br-h"><div class="lab">Characters you know${a.q}</div>${brScopeBtn()}</div>${a.note}
-    <button type="button" class="br-count" onclick="brCharsOpen('${key}')"><span><b data-count="${tot.known}">0</b> of ${tot.n} · ${tot.n?Math.round(tot.frac*100):0}%</span><span class="rw-r">›</span></button>
+    ${knWaySeg('renderBrain()')}
+    <button type="button" class="br-count" onclick="brCharsOpen('${key}')"><span><b data-count="${tot.held}">0</b> held 2 weeks · <strong>${tot.right}</strong> right at least once · of ${tot.n}</span><span class="rw-r">›</span></button>
     <div class="br-rings">${items.map(ring).join('')}</div></div>`;
 }
-/* the characters behind a ring or the count: known (three weeks or more), learning, not yet */
+/* the characters behind a ring or the count: held two weeks or more, right at least once, marked by hand, not yet */
 function brCharsOpen(k){
-  const csm=charStageMap(), P={k:[],l:[],n:[]};
-  brCharsOf(k).forEach(ch=>{const st=csm[ch]||0, i=COMPONENTS[ch]||{};
-    P[st>=3?'k':st>=1?'l':'n'].push({mark:`<span class="tile s${st} zh br-tile">${esc(ch)}</span>`,p:i.p||'',m:(i.g||'').split(',')[0],on:`dcOpen('${ch}')`});});
+  const way=knWay(), map=knChars(way), d=tmToday(), P={h:[],r:[],s:[],n:[]};
+  brCharsOf(k).forEach(ch=>{const r=map[ch], i=COMPONENTS[ch]||{};
+    P[!r?'n':r.h?'s':r.y||r.b?knLv(r)>=KN_HELD?'h':'r':'n'].push({mark:`<span class="tile ${knCls(r,d)} zh br-tile">${esc(ch)}</span>`,p:i.p||'',m:(i.g||'').split(',')[0],on:`dcOpen('${ch}')`,tag:knTag(r,d,way)});});
   const ln=typeof k==='number'?k:0, name=ln?lnLabel(ln):k==='all'?'every book':'Book '+String(k).slice(1);
-  brList({t:'Characters · '+name,parts:[{k:'k',l:'Known',rows:P.k},{k:'l',l:'Learning',rows:P.l},{k:'n',l:'Not yet',rows:P.n}],
+  brList({t:'Characters · '+name,sub:way==='r'?'By reading.':'By writing.',parts:[{k:'h',l:'2 weeks or more',rows:P.h},{k:'r',l:'Right at least once',rows:P.r},{k:'s',l:'You said so',rows:P.s},{k:'n',l:'Not yet',rows:P.n}],
     acts:ln?`<button class="btn ghost" onclick="shClose();shOpenLesson(${ln})">${lnLabel(ln)} in the Library</button>`:''});
 }
 function brProgress(){
-  const a=shAbout('brainProgress','Progress',`<p>Three bars: the words of Book 3, the Core 1000 (Taiwan’s TBCL levels 1 to 3) and the TOCFL level you are working through, which is the lowest one not yet four-fifths read.</p><p>Each bar is split four ways. <b>Can write</b>: written from memory, well up the ladder. <b>Can read</b>: its reading card is in review, or it was written well. <b>Met</b>: a card of it has started, or class has reached its lesson. <b>Not yet</b>: the rest. Tap a part of a bar for its words.</p><p><b>Pace</b> is how long a new character takes you by the clock: everything it took on the day you met it, shown and first written. Tap it for where your time went.</p>`);
-  const c=lvCoreMeter(), lv=brLevel(), b3=brBook3();
+  const a=shAbout('brainProgress','The Core 1000 and TOCFL',`<p>Two bars: the Core 1000 (Taiwan’s TBCL levels 1 to 3) and the TOCFL level you are working through, which is the lowest one with fewer than four in five of its words met.</p><p>Each bar is split. <b>Can write</b> and <b>can read</b>: still right after three days or more without the word, and not missed since. <b>Met</b>: it was asked at least once, or class has reached its lesson. <b>You said so</b>: marked by hand, and never tested. <b>Not yet</b>: the rest. Tap a part of a bar for its words.</p>`);
+  const c=lvCoreMeter(), lv=brLevel();
   const row=(name,o,fn)=>o&&o.n?`<div class="brbar" role="button" tabindex="0" onclick="${fn('')}"><span class="brbar-h"><b>${name}</b><span>${o.w} can write · ${o.r} can read · ${o.n}</span></span>${brBar(o,BR_SEG,fn)}</div>`:'';
   const q=k=>k?`'${k}'`:'';
-  return `<div class="card brbars"><div class="lab">Progress${a.q}</div>${a.note}
-    ${row('Book 3',b3,k=>`brBook3Open(${q(k)})`)}${row('Core 1000',c,k=>`brCoreOpen(${q(k)})`)}${row('TOCFL level '+lv.l,{...lv.o,g:lv.o.g+lv.o.a,a:0},k=>`lvLevelOpen(${lv.l},${k?q(k):'null'},1)`)}
+  return `${brHeldCard()}
+  <div class="card brbars"><div class="lab">Core 1000 and TOCFL${a.q}</div>${a.note}
+    ${row('Core 1000',c,k=>`brCoreOpen(${q(k)})`)}${row('TOCFL level '+lv.l,{...lv.o,g:lv.o.g+lv.o.a,a:0},k=>`lvLevelOpen(${lv.l},${k?q(k):'null'},1)`)}
     ${lvLegend(BR_SEG)}</div>${brStudy()}
   ${brRings()}
   <div class="rwl">${shRow({on:'brWall()',t:'The wall',d:'every character and word as a tile'})}${shRow({on:'brTypes()',t:'By word type',d:'nouns, verbs and the rest, a ring each'})}</div>`;
 }
 
 /* ============ THE WALL (a sheet since v77) ============ */
-/* Every character or word of the scope as a tile in the colour of its stage, grouped by stage, lesson, script, word
-   type or tone. A tile opens its dictionary entry; a part of the stage bar goes to that stage's tiles. brNarrow is on
+/* Every character or word of the scope as a tile in the colour of its level (js/know.js), for reading or for writing, grouped
+   by level, lesson, script, word type or tone. A tile opens its dictionary entry; a part of the bar goes to its tiles. brNarrow is on
    while the wall is built: studyWords() then keeps to the word type chosen in "By word type" (brainCat). */
 let brNarrow=false;
 function brWall(v){if(v)brainWall=v;brWallPaint(true);}
@@ -300,41 +317,40 @@ function brWallPaint(open){
   m.style.display='flex';
 }
 function brWallSet(k,v){
-  if(k==='scope')brainScope=v; else if(k==='show')brainWall=v; else if(k==='group')brainGroup=v; else if(k==='cat')brainCat=v;
-  brWallPaint(); if(k==='scope'&&view==='brain')renderBrain();   /* the page behind shows the scope too */
+  if(k==='scope')brainScope=v; else if(k==='show')brainWall=v; else if(k==='group')brainGroup=v; else if(k==='cat')brainCat=v; else if(k==='way')knWay(v);
+  brWallPaint(); if((k==='scope'||k==='way')&&view==='brain')renderBrain();   /* the page behind shows both too */
 }
-function brWallStage(st){
-  if(brainGroup!=='stage'){brainGroup='stage';brWallPaint();}
+function brWallLevel(st){
+  if(brainGroup!=='level'){brainGroup='level';brWallPaint();}
   const g=document.getElementById('brG'+st), c=g&&g.closest('.modal-card'); if(c)c.scrollTop+=g.getBoundingClientRect().top-c.getBoundingClientRect().top-8;
 }
+/* the groups by level, the longest held first; what a hand mark says stands after them, and what is not started last */
+const BR_GRP=[[5,'1 month','still right after 28 days: solid'],[4,'2 weeks','still right after 14 days'],[3,'1 week','still right after 7 days'],[2,'3 days','still right after 3 days'],[1,'Just learned','no gap of 3 days proved yet, or missed last time'],['h','You said so','marked by hand, not tested'],[0,'New','not started']];
+const brGrpOf=k=>k&&k.h?'h':k?Math.max(1,knLv(k)):0;
 function brWallHtml(){
-  const isChars=brainWall!=='words', what=isChars?'characters':'words';
-  let items=isChars?charModel().sort((a,b)=>a.lesson-b.lesson||a.stage-b.stage)
-    :studyWords().map(w=>({...w,stage:wordStage(w.id),due:wordDueNow(w.id),mem:wordMem(w.id)}));
+  const isChars=brainWall!=='words', what=isChars?'characters':'words', way=knWay(), today=tmToday();
+  let items=isChars?charModel(way).sort((a,b)=>a.lesson-b.lesson||knRank(a.k,today)-knRank(b.k,today))
+    :studyWords().filter(w=>!(way==='w'&&tmNoHan(w))).map(w=>({...w,k:knGet(w.id,way),due:knDue(w.id,way)}));
   if(brainScope!=='all'){const [lo,hi]=bookRange(brainScope);items=items.filter(i=>{const l=isChars?i.lesson:i.l;return l>=lo&&l<=hi;});}
-  const counts=stageCounts(items), total=items.length;
-  const bar='<div class="stagebar">'+counts.map((n,i)=>({n,i})).filter(s=>s.n>0).map(s=>`<button type="button" class="s${s.i} growx" style="flex:${s.n}" title="${STAGE_NAMES[s.i]}: ${s.n}" aria-label="${STAGE_NAMES[s.i]}: ${s.n}" onclick="brWallStage(${s.i})">${s.n/total>.07?s.n:''}</button>`).join('')+'</div>'
-    +'<div class="legend">'+counts.map((n,i)=>'<button type="button"'+(n?'':' disabled')+' onclick="brWallStage('+i+')"><span class="sw s'+i+'"></span>'+STAGE_NAMES[i]+' · '+n+'</button>').join('')+'<span><span class="sw due"></span>due now</span></div>';
-  const groups=isChars?[['stage','Stage'],['lesson','Lesson'],['simp','Trad ≠ Simp']]:[['stage','Stage'],['lesson','Lesson'],['pos','Word type'],['tone','Tone']];
-  if(!groups.some(g=>g[0]===brainGroup))brainGroup='stage';
+  const G=BR_GRP.map(([g,name,note])=>({g,name,note,c:g==='h'?'kh':'k'+g,list:items.filter(i=>brGrpOf(i.k)===g)})), total=items.length, on=g=>`brWallLevel(${g==='h'?"'h'":g})`;
+  const bar='<div class="stagebar">'+G.filter(x=>x.list.length).map(x=>`<button type="button" class="${x.c} growx" style="flex:${x.list.length}" title="${x.name}: ${x.list.length}" aria-label="${x.name}: ${x.list.length}" onclick="${on(x.g)}">${x.list.length/total>.07?x.list.length:''}</button>`).join('')+'</div>'
+    +'<div class="legend">'+G.map(x=>`<button type="button"${x.list.length?'':' disabled'} onclick="${on(x.g)}"><span class="sw ${x.c}"></span>${x.name} · ${x.list.length}</button>`).join('')+'<span><span class="sw k5 old"></span>fainter: fading</span><span><span class="sw due"></span>due now</span></div>';
+  const groups=isChars?[['level','Level'],['lesson','Lesson'],['simp','Trad ≠ Simp']]:[['level','Level'],['lesson','Lesson'],['pos','Word type'],['tone','Tone']];
+  if(!groups.some(g=>g[0]===brainGroup))brainGroup='level';
   const seg=(cap,k,cur,list)=>'<div class="segbar"><span class="cap">'+cap+'</span>'+list.map(v=>'<button class="'+(cur===v[0]?'on':'')+'" aria-pressed="'+(cur===v[0])+'" onclick="brWallSet(\''+k+'\','+(typeof v[0]==='number'?v[0]:'\''+v[0]+'\'')+')">'+v[1]+'</button>').join('')+'</div>';
   const cat=brainCat&&WCATS.find(x=>x[0]===brainCat);
   const ctrl=(cat?shChips([{t:cat[1]+' only',off:"brWallSet('cat',null)"}]):'')
     +seg('Show','show',isChars?'chars':'words',[['chars','Characters'],['words','Words']])
+    +'<div class="segbar"><span class="cap">For</span>'+['r','w'].map(x=>'<button class="'+(way===x?'on':'')+'" aria-pressed="'+(way===x)+'" onclick="brWallSet(\'way\',\''+x+'\')">'+KN_WAY[x]+'</button>').join('')+'</div>'
     +seg('Scope','scope',brainScope,BOOKS.map(b=>[b.n,'Book '+b.n]).concat([['all','Everything']]))
     +seg('Group','group',brainGroup,groups);
-  function tile(it){   /* a tile opens the dictionary entry of its character or word (js/dict.js) */
-    if(isChars)return '<div class="tile zh s'+it.stage+'" title="'+esc(tileTitle(it.ch,it.stage,it.mem,it.due))+'" onclick="dcOpen(\''+it.ch+'\')">'+esc(it.ch)+(it.due?'<span class="dot"></span>':'')+'</div>';
-    return '<div class="tile zh s'+it.stage+'" title="'+esc(tileTitle(it.t+' '+it.p,it.stage,it.mem,it.due))+'" onclick="dcOpenWord(\''+it.id+'\')">'+esc(it.t)+(it.due?'<span class="dot"></span>':'')+'</div>';
-  }
+  /* a tile opens the dictionary entry of its character or word (js/dict.js) */
+  const tile=it=>`<div class="tile zh ${knCls(it.k,today)}" title="${esc((isChars?it.ch:it.t+' '+it.p)+' · '+KN_WAY[way]+': '+knSay(it.k,today,way)+(it.due?' · due':''))}" onclick="${isChars?`dcOpen('${it.ch}')`:`dcOpenWord('${it.id}')`}">${esc(isChars?it.ch:it.t)}${it.due?'<span class="dot"></span>':''}</div>`;
   const wall=list=>'<div class="wall'+(isChars?'':' words')+'" data-peek>'+list.map(tile).join('')+'</div>';
   const grpHdr=(name,list,note,id)=>'<div class="grp"'+(id?' id="'+id+'"':'')+'><span>'+name+(note?' <span class="gn">· '+note+'</span>':'')+'</span><span class="gn">'+list.length+'</span></div>';
   let groupsHtml='';
-  if(brainGroup==='stage'){
-    [4,3,2,1,0].forEach(st=>{
-      const list=items.filter(i=>i.stage===st);
-      if(list.length)groupsHtml+=grpHdr(STAGE_NAMES[st],list,STAGE_DESC[st],'brG'+st)+wall(list);
-    });
+  if(brainGroup==='level'){
+    G.forEach(x=>{if(x.list.length)groupsHtml+=grpHdr(x.name,x.list,x.note,'brG'+x.g)+wall(x.list);});
   } else if(brainGroup==='lesson'){
     for(let ln=1;ln<=MAX_LN;ln++){
       const list=isChars?items.filter(i=>i.lesson===ln):items.filter(i=>i.l===ln);
@@ -355,23 +371,34 @@ function brWallHtml(){
     });
   }
   return `<div class="sheet-h"><b>The wall</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="br-hero"><b>${counts[4]}</b> of ${total} ${what} mastered · ${total-counts[0]} met so far</div>
+    <div class="br-hero"><b>${G[0].list.length+G[1].list.length}</b> of ${total} ${what} held 2 weeks or more · ${KN_WAY[way].toLowerCase()}</div>
     ${bar}${ctrl}${groupsHtml||`<div class="small muted">No ${what} here.</div>`}`;
 }
 
 /* ============ v75: THE TIME-LAPSE ============ */
 /* The deck from its first recorded day to today on one grid of tiles, a tile per course word in the book's order, as
-   S.hist recorded it: a day with no record shows the last one before it, and nothing is drawn before the first.
+   S.hist recorded it: a day with no record shows the last one before it, and nothing is drawn before the first. Since v93
+   a day's digits say how long each word's writing has held (tlDigit); the days before it keep the stages they were given,
+   in their own colours and under their own names, and the lines for read and written stop there and start again.
    Under it, three lines: words met (from the same record), and from the day v75 began recording them, words read and
    words written (S.hist.c, a count per day; nothing is made up for the days before). A lighter line is the words met a
    month earlier. Markers are the term's 聽寫 and lesson tests. */
 const TL={day:null,play:0,ws:null,raf:0};
-/* the counts recorded for today: [met, can read, can write] over the course's words (names left out) */
+/* the counts recorded for today: [met, can read, can write, only marked by hand] over the course's words (names left out).
+   The fourth is what tells a day counted by proof (since v93) from one counted by the scheduler's stages. */
 function tlCounts(){
-  let m=0,r=0,w=0;
-  WORDS.forEach(x=>{if(isName(x))return;const s=lvState(x.id);if(s>=1)m++;if(s>=2)r++;if(s===3)w++;});
-  return [m,r,w];
+  let m=0,r=0,w=0,h=0;
+  WORDS.forEach(x=>{if(isName(x))return;const s=lvState(x.id);if(s>=1)m++;if(s===1)h++;if(s>=3)r++;if(s===4)w++;});
+  return [m,r,w,h];
 }
+const tlProved=(H,day)=>((H.c||{})[day]||[]).length>3;
+/* the names and the colours of a day's digits, by proof and by the stages of the days before v93 */
+const TL_NAME=[['Not started','Learning','Under 3 weeks','3 to 6 weeks','6 weeks or ★'],['Not started','Just learned','3 days or a week','2 weeks','1 month','You said so']];
+const TL_COL=[['--s0bg','--s1bg','--s2bg','--s3bg','--s4bg'],['--s0bg','--k1','--k3','--k4','--k5','--kh']];
+const tlRise=k=>k===5?.5:k;   /* a word marked by hand stands below one answered once */
+const tlSay=C=>C?` · ${C[1]} can read · ${C[2]} can write${C[3]?` · ${C[3]} you said so`:''}`:'';
+/* the first day counted by proof, as a day number, or 0 */
+function tlTurn(H){const d=Object.keys(H.c||{}).filter(x=>tlProved(H,x)).sort()[0];return d?tmNum(d):0;}
 /* the days the film runs over, as day numbers; the snapshot to show on each */
 function tlSpan(){
   const H=S.hist||{d:[],s:[]};
@@ -402,10 +429,10 @@ function tlDraw(cv,sp,n,opts){
   const dpr=o.dpr||window.devicePixelRatio||1;
   if(!o.ctx){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';}
   const g=o.ctx||cv.getContext('2d'); g.save(); if(!o.ctx)g.scale(dpr,dpr); if(o.y)g.translate(o.x||0,o.y);
-  const col=[0,1,2,3,4].map(k=>cssVar('--s'+k+'bg'));
+  const col=TL_COL[i>=0&&tlProved(sp.H,sp.H.d[i])?1:0].map(k=>cssVar(k));
   g.fillStyle=cssVar('--panel')||'#fff'; g.fillRect(0,0,W,H);
   const pad=Math.max(0.6,cell*0.12);
-  ws.forEach((wi,k)=>{const st=s?+(s[wi]||0):0;g.fillStyle=col[st];const x=(k%cols)*cell,y=Math.floor(k/cols)*cell;g.fillRect(x+pad/2,y+pad/2,cell-pad,cell-pad);});
+  ws.forEach((wi,k)=>{const st=s?+(s[wi]||0):0;g.fillStyle=col[st]||col[0];const x=(k%cols)*cell,y=Math.floor(k/cols)*cell;g.fillRect(x+pad/2,y+pad/2,cell-pad,cell-pad);});
   g.restore();
   return {H,i};
 }
@@ -414,27 +441,33 @@ function tlLines(sp,n){
   const H=sp.H, Wd=640, Hh=120, span=Math.max(1,sp.z-sp.a), x=d=>((d-sp.a)/span*Wd);
   const ws=tlWords(), met=H.d.map((d,i)=>[tmNum(d),ws.reduce((a,wi)=>a+(+(H.s[i][wi]||0)>=1?1:0),0)]);
   const C=H.c||{}, rec=Object.keys(C).sort().map(d=>[tmNum(d),C[d]]).filter(r=>r[0]>=sp.a&&r[0]<=sp.z);   /* never a point before the first record */
-  const read=rec.map(r=>[r[0],r[1][1]]), wrote=rec.map(r=>[r[0],r[1][2]]);
+  const halves=[rec.filter(r=>r[1].length<4),rec.filter(r=>r[1].length>3)], lines=(k,cls)=>halves.map(h=>path(h.map(r=>[r[0],r[1][k]]),cls)).join('');   /* counted differently before v93: never joined up */
   const ago=met.map(p=>[p[0]+30,p[1]]).filter(p=>p[0]<=sp.z);
   const top=Math.max(1,...met.map(p=>p[1]),...rec.map(r=>r[1][0]));
   const y=v=>Hh-6-v/top*(Hh-16);
   const path=(pts,cls)=>pts.length?`<polyline class="${cls}" points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`+(pts.length===1?`<circle class="${cls}" cx="${x(pts[0][0]).toFixed(1)}" cy="${y(pts[0][1]).toFixed(1)}" r="3"/>`:''):'';
   const marks=tlMarks().filter(m=>m[0]>=sp.a&&m[0]<=sp.z).map(m=>`<line class="tl-mk" x1="${x(m[0]).toFixed(1)}" x2="${x(m[0]).toFixed(1)}" y1="0" y2="${Hh}"/>`).join('');
-  return `<svg class="tl-lines" viewBox="0 0 ${Wd} ${Hh}" preserveAspectRatio="none">${marks}${path(ago,'tl-ago')}${path(met,'tl-met')}${path(read,'tl-read')}${path(wrote,'tl-write')}<line class="tl-cur" id="tlCur" x1="${x(n).toFixed(1)}" x2="${x(n).toFixed(1)}" y1="0" y2="${Hh}"/></svg>`;
+  return `<svg class="tl-lines" viewBox="0 0 ${Wd} ${Hh}" preserveAspectRatio="none">${marks}${path(ago,'tl-ago')}${path(met,'tl-met')}${lines(1,'tl-read')}${lines(2,'tl-write')}<line class="tl-cur" id="tlCur" x1="${x(n).toFixed(1)}" x2="${x(n).toFixed(1)}" y1="0" y2="${Hh}"/></svg>`;
 }
 function tlCard(){
-  const sp=tlSpan(), first=Object.keys((sp&&sp.H.c)||{}).sort()[0];
-  const a=shAbout('brainTime','Time-lapse',`<p>The film runs from the first day the app recorded your deck to today. The grid has a tile for every course word, in the book’s order, in the colour of its stage that day; a day with no record shows the last one before it.</p><p>The chart under it: words met, can read and can write. Read and write are recorded a day at a time${first?' from '+tlDayLabel(tmNum(first)):''}; before that the record holds only what was met. The dashed line is the words met a month earlier, and the gold marks are the term’s 聽寫 and lesson tests.</p><p>Tap the chart for a day, and the date or the grid for that day’s words: those that moved up, those that fell back, and each stage.</p>`);
+  const sp=tlSpan(), first=Object.keys((sp&&sp.H.c)||{}).sort()[0], turn=sp?tlTurn(sp.H):0;
+  const a=shAbout('brainTime','Time-lapse',`<p>The film runs from the first day the app recorded your deck to today. The grid has a tile for every course word, in the book’s order, in the colour it had that day; a day with no record shows the last one before it.</p>${turn?`<p>From ${tlDayLabel(turn)} a tile says how long you have proved you can write the word. Before that day it is the stage the scheduler gave it, where a mark by hand counted like a word you knew, so the colours and the two lower lines start again there.</p>`:''}<p>The chart under it: words met, can read and can write. Read and write are recorded a day at a time${first?' from '+tlDayLabel(tmNum(first)):''}; before that the record holds only what was met. The dashed line is the words met a month earlier, and the gold marks are the term’s 聽寫 and lesson tests.</p><p>Tap the chart for a day, and the date or the grid for that day’s words: those that moved up, those that fell back, and each level.</p>`);
   if(!sp||sp.z-sp.a<1)return `<div class="card"><div class="lab">Time-lapse${a.q}</div>${a.note}<div class="small muted">The film starts tomorrow: each day the app is opened adds a frame.</div></div>`;
   const n=TL.day==null?sp.z:Math.max(sp.a,Math.min(sp.z,TL.day));
   const marks=tlMarks().filter(m=>m[0]>=sp.a&&m[0]<=sp.z), span=sp.z-sp.a;
   return `<div class="card tl" id="tlCard"><div class="br-h"><div class="lab">Time-lapse${a.q}</div><button class="btn ghost sm" onclick="tlSave()">Save as picture</button></div>${a.note}
     <div class="tl-head"><button class="tl-play" id="tlPlay" onclick="tlToggle()" aria-label="Play">${TL.play?'❚❚':'▶'}</button><button type="button" class="tl-day" onclick="tlDaySheet()" title="the words of this day"><b id="tlDate">${tlDayLabel(n)}</b><span class="muted" id="tlNote">${esc(tlNoteFor(n,sp))}</span><span class="rw-r">›</span></button></div>
     <canvas id="tlGrid" class="tl-grid" onclick="tlDaySheet()" title="the words of this day"></canvas>
+    <div class="lvleg tl-key" id="tlKey">${tlKey(n,sp)}</div>
     <div class="tl-track"><input type="range" id="tlScrub" min="${sp.a}" max="${sp.z}" value="${n}" oninput="tlGo(+this.value)" aria-label="Day">${marks.map(m=>`<i style="left:${((m[0]-sp.a)/span*100).toFixed(2)}%" title="${esc(m[1])}"></i>`).join('')}</div>
     <div class="tl-tap" onclick="tlTap(event)" title="tap a day">${tlLines(sp,n)}</div>
     <div class="tl-leg"><span><i class="tl-met"></i>met</span><span><i class="tl-read"></i>can read</span><span><i class="tl-write"></i>can write</span><span><i class="tl-ago"></i>met, a month before</span><span><i class="tl-mk"></i>聽寫 and tests</span></div>
   </div>`;
+}
+/* what the tiles' colours say on day n */
+function tlKey(n,sp){
+  const i=tlSnapAt(sp,n), p=i>=0&&tlProved(sp.H,sp.H.d[i])?1:0;
+  return TL_NAME[p].map((t,k)=>`<span><i style="background:var(${TL_COL[p][k]})"></i>${t}</span>`).slice(1).join('');
 }
 /* a tap on the chart: the day under the finger is shown on the grid, and its words open */
 function tlTap(e){
@@ -443,26 +476,27 @@ function tlTap(e){
   tlGo(n); tlDaySheet(n);
 }
 /* the day behind a frame: what the record of that day holds (or the last one before it), the words that moved up or
-   fell back since the record before, and the words of each stage */
+   fell back since the record before (unless the two were counted differently), and the words of each level */
 function tlDaySheet(n){
   const sp=tlSpan(); if(!sp)return;
   if(TL.play)tlToggle();
   if(n==null)n=TL.day==null?sp.z:TL.day;
   const H=sp.H, i=tlSnapAt(sp,n), s=i>=0?H.s[i]:'', prev=i>0?H.s[i-1]:'', C=(H.c||{})[tmStr(n)], mk=tlMarks().filter(x=>x[0]===n).map(x=>x[1]);
-  const up=[], down=[], by=[[],[],[],[],[]];
+  const up=[], down=[], p=i>=0&&tlProved(H,H.d[i])?1:0, same=i>0&&!!tlProved(H,H.d[i-1])===!!p, NM=TL_NAME[p], by=NM.map(()=>[]);
   tlWords().forEach(wi=>{
     const w=WORDS[wi], b=s?+(s[wi]||0):0, a=prev?+(prev[wi]||0):0;
-    by[b].push(brWordRow(w,lnLabel(w.l)));
-    if(i>0&&b>a)up.push(brWordRow(w,'→ '+STAGE_NAMES[b])); else if(i>0&&b<a)down.push(brWordRow(w,'→ '+STAGE_NAMES[b]));
+    (by[b]||by[0]).push(brWordRow(w,lnLabel(w.l)));
+    if(same&&tlRise(b)>tlRise(a))up.push(brWordRow(w,'→ '+NM[b])); else if(same&&tlRise(b)<tlRise(a))down.push(brWordRow(w,'→ '+NM[b]));
   });
-  const met=by[1].length+by[2].length+by[3].length+by[4].length, own=i>=0&&tmNum(H.d[i])===n;
-  const sub=[mk.map(x=>esc(x)).join(' · '),i<0?'Not recorded yet.':met+' words met'+(C?' · '+C[1]+' can read · '+C[2]+' can write':''),
+  const met=by.slice(1).reduce((q,x)=>q+x.length,0), own=i>=0&&tmNum(H.d[i])===n;
+  const sub=[mk.map(x=>esc(x)).join(' · '),i<0?'Not recorded yet.':met+' words met'+tlSay(C),
     i>=0&&!own?'No record this day: this is '+tlDayLabel(tmNum(H.d[i]))+', the last one before it.':'',
-    i>0?'Moved since '+tlDayLabel(tmNum(H.d[i-1]))+', the record before.':''].filter(Boolean).join('<br>');
-  brList({t:tlDayLabel(n),sub,parts:[{k:'up',l:'Moved up',rows:up},{k:'down',l:'Fell back',rows:down}].concat([4,3,2,1,0].map(st=>({k:'s'+st,l:STAGE_NAMES[st],rows:by[st]})))});
+    same?'Moved since '+tlDayLabel(tmNum(H.d[i-1]))+', the record before.':i>0?'From this day a word stands by how long you have proved you can write it, so nothing is compared with the day before.':''].filter(Boolean).join('<br>');
+  brList({t:tlDayLabel(n),sub,parts:(same?[{k:'up',l:'Moved up',rows:up},{k:'down',l:'Fell back',rows:down}]:[]).concat((p?[4,3,2,1,5,0]:[4,3,2,1,0]).map(k=>({k:'s'+k,l:NM[k],rows:by[k]})))});
 }
 function tlNoteFor(n,sp){
   const m=tlMarks().find(x=>x[0]===n); if(m)return ' · '+m[1];
+  if(n===tlTurn(sp.H)&&n>sp.a)return ' · from here, what you have proved';
   return tlSnapAt(sp,n)<0?' · not recorded yet':'';
 }
 /* the grid is drawn for its width: drawn again when the window changes (an iPad turning). The canvas is on the page
@@ -476,6 +510,7 @@ function tlGo(n){
   const cv=document.getElementById('tlGrid'); if(cv)tlDraw(cv,sp,n);
   const d=document.getElementById('tlDate'); if(d)d.textContent=tlDayLabel(n);
   const t=document.getElementById('tlNote'); if(t)t.textContent=tlNoteFor(n,sp);
+  const ky=document.getElementById('tlKey'); if(ky)ky.innerHTML=tlKey(n,sp);
   const s=document.getElementById('tlScrub'); if(s&&+s.value!==n)s.value=n;
   const c=document.getElementById('tlCur'); if(c){const x=((n-sp.a)/Math.max(1,sp.z-sp.a)*640).toFixed(1);c.setAttribute('x1',x);c.setAttribute('x2',x);}
 }
@@ -501,7 +536,7 @@ function tlSave(){
   g.fillStyle=cssVar('--ink')||'#000'; g.font='600 26px '+(cssVar('--ui')||'sans-serif'); g.fillText('字卡 · '+tlDayLabel(n),24,44);
   const i=tlSnapAt(sp,n), s=i>=0?sp.H.s[i]:'', met=s?tlWords().filter(wi=>+(s[wi]||0)>=1).length:0, C=(sp.H.c||{})[tmStr(n)];
   g.font='16px '+(cssVar('--ui')||'sans-serif'); g.fillStyle=cssVar('--mut')||'#666';
-  g.fillText(met+' words met'+(C?' · '+C[1]+' can read · '+C[2]+' can write':''),24,74);
+  g.fillText(met+' words met'+tlSay(C),24,74);
   tlDraw(cv,sp,n,{ctx:g,w:W-48,x:24,y:head});
   cv.toBlob(b=>{
     if(!b)return; const name='zika-'+tmStr(n)+'.png', f=new File([b],name,{type:'image/png'});
@@ -510,42 +545,41 @@ function tlSave(){
   },'image/png');
 }
 
-/* ============ v75: THE MASTERED SHELF, BY LESSON ============ */
-/* ★ words (every card mastered), lesson by lesson, each with the day a write last proved it (a write in the day's set or
-   the older books, or ★ in the crash course); a word marked ★ by hand and never written since says "claimed". Since
-   v77 the shelf is in the Families view, a row per lesson, and its words are in the row's sheet. */
-function brProven(id){
-  const c=S.cards[id+':prod']; if(!c)return null;
-  const t=tmSt(c); if(t&&t.l)return t.l;
-  /* ★ in the crash course is a write from memory too: the card was marked on the day it was written */
-  if(S.mtest&&S.mtest.res&&S.mtest.res[id]==='m'&&c.last)return tmDay(c.last);
-  if(!c.known&&c.last&&(c.reps||0)>0)return tmDay(c.last);
-  if(c.known&&(c.reps||0)>1&&c.last)return tmDay(c.last);
-  return null;
+/* ============ THE SHELF: HELD TWO WEEKS OR MORE, BY LESSON (v75; by proof since v93) ============ */
+/* Lesson by lesson, newest first, the words proved for two weeks or more, by reading or by writing, each with its level,
+   paler when it has faded. Under them the words that wait for proof: marked by hand, or written once in the crash course. */
+function brShelfBy(way,all){
+  const inScope=id=>{const w=byId[id];if(all||brainScope==='all')return true;if(!w)return false;const [lo,hi]=bookRange(brainScope);return w.l>=lo&&w.l<=hi;};
+  const by={}, ids=brHeld(way).ids.filter(inScope), hand=[], once=[];
+  ids.forEach(id=>{const l=byId[id]?byId[id].l:0;(by[l]=by[l]||[]).push(id);});
+  brAsked(way).filter(inScope).forEach(id=>{const k=knGet(id,way);if(!k)return;if(k.h)hand.push(id);else if(way==='w'&&knStar(id)&&!k.p&&!k.b&&!k.x&&k.l===k.y)once.push(id);});
+  return {by,n:ids.length,ls:Object.keys(by).map(Number).sort((a,b)=>b-a),hand,once,wait:hand.length+once.length};
 }
-/* the ★ words of the scope by lesson, newest lesson first */
-function brShelfBy(){
-  let ws=studyWords(), n=0; const by={};
-  if(brainScope!=='all'){const [lo,hi]=bookRange(brainScope);ws=ws.filter(w=>w.l>=lo&&w.l<=hi);}
-  ws.forEach(w=>{if(wordMastAt(w.id)||wordStage(w.id)===4){(by[w.l]=by[w.l]||[]).push(w);n++;}});
-  return {by,n,ls:Object.keys(by).map(Number).sort((a,b)=>b-a)};
-}
-/* on the page: the two newest lessons, a row each; a row opens its words, the last row the whole shelf */
+const brShelfName=l=>l?lnLabel(l)+(LESSON_TITLES[l]?' · '+esc(LESSON_TITLES[l]):''):'My words';
+/* on the page: the two newest lessons, a row each; a row opens its words, the last rows the whole shelf and what waits */
 function brShelfCard(){
-  const a=shAbout('brainShelf','Mastered shelf',`<p>The ★ words: every card of the word holds ${MASTER_S} days or more. They stand by lesson, newest first.</p><p>In a lesson’s sheet each word carries the day a write last proved it. A word marked ★ by hand and not written since says “claimed”.</p>`);
-  const sh=brShelfBy(), head=`<div class="br-h"><div class="lab">Mastered shelf${sh.n?' · '+sh.n:''}${a.q}</div>${brScopeBtn()}</div>${a.note}`, SHOW=2;
-  if(!sh.n)return `<div class="card">${head}<div class="small muted">Nothing mastered yet in ${brainScope==='all'?'any book':brScopeName()}.</div></div>`;
-  return `<div class="card" data-peek>${head}${sh.ls.slice(0,SHOW).map(l=>shRow({on:`brShelfOpen(${l})`,t:lnLabel(l)+(LESSON_TITLES[l]?' · '+esc(LESSON_TITLES[l]):''),d:`<span class="zh">${sh.by[l].slice(0,10).map(w=>esc(w.t)).join(' ')}</span>`,r:String(sh.by[l].length)})).join('')}
-    ${sh.ls.length>SHOW?shRow({on:'brShelfOpen()',t:'The whole shelf',d:`${sh.n} words in ${sh.ls.length} lessons`}):''}</div>`;
+  const a=shAbout('brainShelf','Held 2 weeks or more',`<p>The words you still got right after two weeks or more without them, by lesson, newest first. They get here by proof only. A fainter one has been left for longer than the gap it has proved.</p><p><b>Waiting for proof</b>: the words you marked by hand and have never been asked, and those you wrote once in the crash course and not since. The next right answer after a gap of days gives each one its level.</p>`);
+  const way=knWay(), sh=brShelfBy(way), SHOW=2;
+  return `<div class="card" data-peek><div class="br-h"><div class="lab">Held 2 weeks or more${sh.n?' · '+sh.n:''}${a.q}</div>${brScopeBtn()}</div>${a.note}
+    ${sh.n?'':`<div class="small muted">Nothing in ${brainScope==='all'?'any book':brScopeName()} has been proved for two weeks yet.</div>`}
+    ${sh.ls.slice(0,SHOW).map(l=>shRow({on:`brShelfOpen(${l})`,t:brShelfName(l),d:`<span class="zh">${sh.by[l].slice(0,10).map(id=>esc(tmW(id).t)).join(' ')}</span>`,r:String(sh.by[l].length)})).join('')}
+    ${sh.ls.length>SHOW?shRow({on:'brShelfOpen()',t:'The whole shelf',d:`${sh.n} words in ${sh.ls.length} lessons`}):''}
+    ${sh.wait?shRow({on:'brWaitOpen()',t:'Waiting for proof',d:`${sh.wait} word${sh.wait===1?'':'s'} you marked${way==='w'?' or wrote once':''}`}):''}</div>`;
 }
-/* a lesson's shelf, or with no lesson the whole shelf of the scope: each word with the day a write last proved it */
-function brShelfOpen(l){
-  const sh=brShelfBy(), ls=l?[l].filter(x=>sh.by[x]):sh.ls, m=shHost(); let claimed=0;
-  const body=ls.map(x=>`<div class="dc-lab">${lnLabel(x)}${LESSON_TITLES[x]?' · '+esc(LESSON_TITLES[x]):''} · ${sh.by[x].length}</div><div class="shchips" data-peek>${sh.by[x].map(w=>{const d=brProven(w.id);if(!d)claimed++;
-    return `<button type="button" class="shchip${d?'':' claimed'}" onclick="dcOpenWord('${w.id}')"><b class="zh">${esc(w.t)}</b><i>${d?tlShort(d):'claimed'}</i></button>`;}).join('')}</div>`).join('');
-  m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>Mastered shelf · ${l?lnLabel(l):brScopeName()}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="small muted br-sub">The date is the last write that proved it${claimed?`; ${claimed} marked ★ by hand and not written since ${claimed===1?'says':'say'} “claimed”`:''}.</div>${body||'<div class="small muted">Nothing here yet.</div>'}</div>`;
+/* a lesson's shelf; with no lesson the whole shelf of the scope, or, asked for one way (the two numbers of Progress), of every book */
+function brShelfOpen(l,way){
+  const all=!l&&!!way, w=way||knWay(), d=tmToday(), sh=brShelfBy(w,all), ls=l?[l].filter(x=>sh.by[x]):sh.ls, m=shHost();
+  const body=ls.map(x=>`<div class="dc-lab">${brShelfName(x)} · ${sh.by[x].length}</div><div class="shchips" data-peek>${sh.by[x].map(id=>{const k=knGet(id,w), old=knNow(k,d)!=='fresh';
+    return `<button type="button" class="shchip${old?' faded':''}" onclick="dcOpenWord('${id}')"><b class="zh">${esc(tmW(id).t)}</b><i>${knTag(k,d,w)}</i></button>`;}).join('')}</div>`).join('');
+  m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>${KN_WAY[w]}, 2 weeks or more · ${l?lnLabel(l):all?'every book':brScopeName()}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    ${body||'<div class="small muted">Nothing here yet: a word comes here when you get it right after two weeks without it.</div>'}
+    ${!l&&sh.wait?`<div class="sacts"><button class="btn ghost" onclick="brWaitOpen('${w}',${all})">Waiting for proof · ${sh.wait}</button></div>`:''}</div>`;
   m.style.display='flex';
+}
+/* the words only marked, and the ones written once */
+function brWaitOpen(way,all){
+  const w=way||knWay(), sh=brShelfBy(w,all), rows=ids=>ids.map(id=>brWordRow(tmW(id),byId[id]?lnLabel(byId[id].l):'My words'));
+  brList({t:'Waiting for proof',sub:`${KN_WAY[w]}. A right answer after a gap of days gives a word its level.`,parts:[{k:'h',l:'You said you know it',rows:rows(sh.hand)}].concat(w==='w'?[{k:'o',l:'Written once, in the crash course',rows:rows(sh.once)}]:[])});
 }
 function tlShort(day){const p=day.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
@@ -568,44 +602,42 @@ function wordCat(w){ if(isName(w)||!w.pos)return 'name'; for(const c of WCATS){i
 /* the word types of the scope, a ring each, as a sheet (Progress → By word type); a type opens the wall on its words */
 let brainCat=null;
 function brTypes(){
-  const [lo,hi]=brainScope==='all'?[1,MAX_LN]:bookRange(brainScope);
+  const [lo,hi]=brainScope==='all'?[1,MAX_LN]:bookRange(brainScope), way=knWay();
   const ws=WORDS.filter(w=>(!isName(w)||S.settings.includeNames)&&w.l>=lo&&w.l<=hi);
   const bins={}; ws.forEach(w=>{const k=wordCat(w);(bins[k]=bins[k]||[]).push(w);});
   const tiles=WCATS.filter(c=>bins[c[0]]).map(c=>{
-    const list=bins[c[0]]; let known=0,learn=0;
-    list.forEach(w=>{const st=wordStage(w.id); if(st>=3)known++; else if(st>=1)learn++;});
-    const m={n:list.length,frac:known/list.length,lfrac:(known+learn)/list.length};
-    return `<button type="button" class="ctile ${brainCat===c[0]?'on':''} ${known?'':'none'}" onclick="brainCat='${c[0]}';brWall('words')" aria-label="${esc(c[1])}: ${known} of ${list.length} known">
-      ${ring2(m,46,5)}<span class="ct-b"><b>${esc(c[1])}</b><span class="zh">${c[2]}</span><span class="ct-n">${known}<i>/${list.length}</i></span></span></button>`;
+    const list=bins[c[0]], m=knTally(list.map(w=>knGet(w.id,way)));
+    return `<button type="button" class="ctile ${brainCat===c[0]?'on':''} ${m.right||m.said?'':'none'}" onclick="brainCat='${c[0]}';brWall('words')" aria-label="${esc(c[1])}: ${m.held} of ${m.n} words held 2 weeks or more, ${m.right} right at least once">
+      ${ring2(m,46,5)}<span class="ct-b"><b>${esc(c[1])}</b><span class="zh">${c[2]}</span><span class="ct-n">${m.right}<i>/${m.n}</i></span></span></button>`;
   }).join('');
   const m=shHost();
   m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>By word type · ${brScopeName()}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="small muted br-sub">Known of all, in ${brainScope==='all'?'every book':brScopeName()}. A type opens the wall on its words.</div><div class="cgrid">${tiles}</div></div>`;
+    <div class="small muted br-sub">${KN_WAY[way]}: right at least once, of all in ${brainScope==='all'?'every book':brScopeName()}; the dark arc has held for two weeks. A type opens the wall on its words.</div><div class="cgrid">${tiles}</div></div>`;
   m.style.display='flex'; ringArm(m);
 }
 
 /* ---- Sound families (Brain → Families) ---- */
 /* the families with a character met: every character of the course under each sound part, most met first */
 function phSeries(){
-  const csm=charStageMap(), met=new Set(Object.keys(csm));
+  const map=knChars(knWay()), met=new Set(Object.keys(map));
   const series={}; BCHARS.forEach(ch=>{const c=COMPONENTS[ch];if(c&&c.ph)(series[c.ph]=series[c.ph]||[]).push(ch);});
-  return {csm,rows:Object.entries(series).map(([ph,chs])=>({ph,chs,met:chs.filter(c=>met.has(c)).length})).filter(r=>r.chs.length>=2&&r.met>=1).sort((a,b)=>b.met-a.met||b.chs.length-a.chs.length)};
+  return {map,rows:Object.entries(series).map(([ph,chs])=>({ph,chs,met:chs.filter(c=>met.has(c)).length})).filter(r=>r.chs.length>=2&&r.met>=1).sort((a,b)=>b.met-a.met||b.chs.length-a.chs.length)};
 }
 /* on the page those with the most met: at most 24 families and 140 tiles (a phone's page stays under two screens
    whichever families lead); the rest are behind the last row */
 function phoneticPanel(){
-  const a=shAbout('brainFam','Sound families · 聲旁',`<p>Characters that share a sound part usually share a sound. Know one, and the rest come cheap.</p><p>Each group is a family: its sound part, then the course’s characters with it, coloured by how well you know them; the grey ones you have not met yet. Tap a sound part for its family and a drill on its readings, and a character for its dictionary entry.</p>`);
-  const F=phSeries(), csm=F.csm, rows=[]; let tiles=0;
+  const a=shAbout('brainFam','Sound families · 聲旁',`<p>Characters that share a sound part usually share a sound. Know one, and the rest come cheap.</p><p>Each group is a family: its sound part, then the course’s characters with it, in the colour of the level each has reached, by reading or by writing; the grey ones are not started. Tap a sound part for its family and a drill on its readings, and a character for its dictionary entry.</p>`);
+  const F=phSeries(), today=tmToday(), rows=[]; let tiles=0;
   for(const r of F.rows){tiles+=r.chs.length+1;if(rows.length&&(rows.length>=24||tiles>140))break;rows.push(r);}
   if(!rows.length)return `<div class="card"><div class="lab">Sound families · 聲旁${a.q}</div>${a.note}<div class="small muted">None yet: a family shows once one of its characters is met.</div></div>`;
   return `<div class="card"><div class="lab">Sound families · 聲旁${a.q}</div>${a.note}
-    <div class="phgrid" data-peek>${rows.map(r=>`<div class="ph"><button class="ph-k zh" onclick="phOpen('${esc(r.ph)}')" title="the ${esc(r.ph)} family: its readings, and a drill">${esc(r.ph)}</button>${r.chs.map(ch=>`<span class="tile s${csm[ch]||0} zh ph-t" title="${esc(ch)}${COMPONENTS[ch]&&COMPONENTS[ch].p?' '+esc(COMPONENTS[ch].p):''}" onclick="dcOpen('${esc(ch)}')">${esc(ch)}</span>`).join('')}</div>`).join('')}</div>
+    <div class="phgrid" data-peek>${rows.map(r=>`<div class="ph"><button class="ph-k zh" onclick="phOpen('${esc(r.ph)}')" title="the ${esc(r.ph)} family: its readings, and a drill">${esc(r.ph)}</button>${r.chs.map(ch=>`<span class="tile ${knCls(F.map[ch],today)} zh ph-t" title="${esc(ch)}${COMPONENTS[ch]&&COMPONENTS[ch].p?' '+esc(COMPONENTS[ch].p):''}" onclick="dcOpen('${esc(ch)}')">${esc(ch)}</span>`).join('')}</div>`).join('')}</div>
     ${F.rows.length>rows.length?shRow({on:'brFamAll()',t:`All ${F.rows.length} families`,d:'every sound part with a character you have met'}):''}</div>`;
 }
 function brFamAll(){
   const F=phSeries(), m=shHost();
   m.innerHTML=`<div class="modal-card br-sheet"><div class="sheet-h"><b>Sound families · ${F.rows.length}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="br-list" data-peek>${F.rows.map(r=>shRow({on:`phOpen('${esc(r.ph)}')`,cls:'br-w',mark:`<span class="tile s0 zh br-tile">${esc(r.ph)}</span>`,
+    <div class="br-list" data-peek>${F.rows.map(r=>shRow({on:`phOpen('${esc(r.ph)}')`,cls:'br-w',mark:`<span class="tile k0 zh br-tile">${esc(r.ph)}</span>`,
       t:`<span class="zh">${r.chs.map(c=>esc(c)).join(' ')}</span>`,d:`${(COMPONENTS[r.ph]||{}).p?tonePinyin(esc(COMPONENTS[r.ph].p))+' · ':''}${r.met} of ${r.chs.length} met`,r:''})).join('')}</div></div>`;
   m.style.display='flex';
 }

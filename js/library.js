@@ -1,6 +1,7 @@
 /* The Library: search (the course's words, then the dictionary's: js/dict.js), its two views (the lessons of a book,
    the flat list of words under a filter), a lesson's sheet and a word's sheet, triage of a lesson of the older books,
-   confidence levels (hard / learning / know / mastered) and their export, and which dialogue each word belongs to. */
+   the confidence levels shared with Notion and their export, and which dialogue each word belongs to. How well a word is
+   known is said by js/know.js: two squares on a row (R reading, W writing), two lines on a word's sheet. */
 
 /* ---- LIBRARY ---- */
 /* The page, top to bottom: the search; two views, Lessons (one row a lesson of the chosen book) and Words (the flat
@@ -12,9 +13,9 @@
 var LIBV={view:'lessons',book:0,cat:'',pos:'',n:0};
 var LIBS=null;            /* the sheet that is up ({k:'lesson',ln,by,ask} · {k:'word',wid,ask} · {k:'filter'}), to paint it again in place */
 var LIBCAT={};            /* a kind of word's course words, as a set, by the kind's key */
-const LIB_STATES=[['tracked','In deck'],['due','Due'],['untracked','Not started'],['c1','Hard'],['c2','Learning'],['c3','Know'],['c4','Mastered'],['simp','Trad ≠ Simp']];
-const LIB_HELP='<p><b>Lessons</b> lists the chosen book. A lesson’s ring is its characters: the dark arc for those that hold for three weeks or more, the pale arc for those met and still being learned. A character counts once you know it in any word, so later lessons fill in before you reach them. Tap a lesson for its words and everything that can be done with it.</p>'
-  +'<p><b>Words</b> is every word of the course in one list. <b>Filter</b> narrows it by book, state, kind of word and part of speech. Tap a word for its sheet: the hard list, known, mastered, into or out of the deck, and its dictionary entry. Tap a character for that character’s entry, or press and hold a word for its quick entry.</p>'
+const LIB_STATES=[['tracked','In deck'],['due','Due'],['untracked','Not started'],['hard','Hard list'],['fad','Fading'],['slip','Slipped'],['said','You said so'],['held','2 weeks or more'],['simp','Trad ≠ Simp']];
+const LIB_HELP='<p><b>Lessons</b> lists the chosen book. A lesson’s ring is its characters, by reading or by writing, whichever Brain → Progress shows: the dark arc for those held for two weeks or more, the pale arc for those right at least once, plum for those you only marked. A character counts by the word that holds it best, so later lessons fill in before you reach them. Tap a lesson for its words and everything that can be done with it.</p>'
+  +'<p><b>Words</b> is every word of the course in one list. <b>Filter</b> narrows it by book, state, kind of word and part of speech. The two squares beside a word are how long it has held, <b>R</b> reading and <b>W</b> writing: deeper is longer, fainter is fading, plum is a mark you made by hand. Tap a word for its sheet: both in words, the hard list, “I know this”, into or out of the deck, and its dictionary entry. Tap a character for that character’s entry, or press and hold a word for its quick entry.</p>'
   +'<p><b>Search</b> takes 字, pinyin with or without tones, or English. The course’s words come first (an exact 字, then pinyin, then meaning), then your class words and the dictionary.</p>';
 
 function renderLib(){
@@ -23,22 +24,14 @@ function renderLib(){
 }
 
 /* ---------- a word's row, and its sheet ---------- */
-/* what stands beside a word: its rung as seven dots when it is on the ladder, otherwise its level (Hard, Learning,
-   Know, Mastered), which pops when it has just changed */
-function libWordMark(w){
-  const l=confOf(w.id), prev=confSeen[w.id]; confSeen[w.id]=l;
-  if(tmOnLadder(w.id)&&tmWordSt(w.id))return tmDots(w.id);
-  if(!l)return '';
-  return `<span class="tag ${CONF[l].c}${prev!==undefined&&prev!==l&&animOn()?' pop':''}" title="${CONF[l].d}">${CONF[l].t}</span>`;
-}
 /* the row: the word, its reading with where it stands beside it, its meaning, and the speaker as its one control. A
    tap opens the word's sheet, or (o.dict: a row inside a sheet) its dictionary entry; o.ln puts the lesson before the
-   meaning; o.mark stands in place of the rung or level. */
+   meaning; o.mark is said beside the two squares, and a word on the hard list says that it is. */
 function libWordRow(w,o){
   o=o||{};
   return shRow({cls:'lib-w',on:o.dict?`dcOpenWord('${w.id}')`:`libWordSheet('${w.id}')`,
     mark:`<span class="zh" lang="zh-Hant">${dcZh(w.t)}</span>`,
-    t:`<span class="lib-p">${tonePinyin(esc(w.p))}</span>${o.mark!==undefined?o.mark:libWordMark(w)}`,
+    t:`<span class="lib-p">${tonePinyin(esc(w.p))}</span>${isHard(w.id)?`<span class="tag c1" title="${CONF[1].d}">${CONF[1].t}</span>`:''}${knTwo(w.id)}${o.mark||''}`,
     d:(o.ln?`<span class="lib-ln">${esc(lnLabel(w.l))}</span>`:'')+esc(w.m),
     ctl:spkBtn(w.id),r:''});
 }
@@ -48,7 +41,7 @@ function libWordNext(id){
   if(!cs.length&&!tmHas(id))return 'not in the deck';
   if(tmOnLadder(id))return tmNextLine(id);
   const started=cs.filter(c=>c.st!==undefined);
-  if(!started.length)return tmHas(id)?'comes with its set':'in the deck · not started';
+  if(!started.length)return 'in the deck';
   const due=Math.min(...started.map(c=>c.due));
   return due<=Date.now()?'due now':'back '+fmtDay(due);
 }
@@ -58,7 +51,7 @@ function libWordSheet(wid){
   const m=shHost(); m.innerHTML=`<div class="modal-card lib-ws" data-peek>${libWordHtml()}</div>`; m.style.display='flex';
 }
 function libWordHtml(){
-  const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), mast=wordMastAt(id);
+  const w=byId[LIBS.wid], id=w.id, st=wordStatus(id), mast=isKnown(id)&&MODES.some(m=>(S.cards[cardId(id,m)]||{}).mastAt);
   const b=(act,label,title,cls)=>`<button class="btn ghost${cls?' '+cls:''}" title="${title}" onclick="libWordAct('${act}')">${label}</button>`;
   const out=tmHas(id)&&tmSkips(w);   /* never asked (a name while names are off, EMBA): nothing to line up, mark or add; cards it was given can still go */
   const acts=LIBS.ask?`<div class="lib-ask"><div class="lib-aq">Remove this word’s cards and their progress?</div>
@@ -66,15 +59,15 @@ function libWordHtml(){
     :out?`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>${st?b('ask','Remove from the deck','its cards and their progress are deleted'):''}</div>`
     :`<div class="sacts"><button class="btn ghost" onclick="dcOpenWord('${id}')">Dictionary entry</button>
       ${b('hard',isHard(id)?'On the hard list · take it off':'Put on the hard list','the hard list is what the drills take first',isHard(id)?'on':'')}
-      ${b('mast',mast?'Mastered ★ · marked '+esc(fmtAgo(mast)):'Mastered ★','straight onto the shelf: it resurfaces in about three months, with no paper reps',mast?'on':'')}
-      ${b('know','I know this ✓','skip learning it: it is checked in about three weeks',isKnown(id)?'on':'')}
+      ${b('know','I know this ✓','skip learning it: it is asked in about three weeks. A mark proves nothing until then',isKnown(id)&&!mast?'on':'')}
+      ${b('mast','I know this well ★','it is asked in about three months, with no paper reps. A mark proves nothing until then',mast?'on':'')}
       ${st?b('ask','Remove from the deck','its cards and their progress are deleted'):tmHas(id)?'':b('add','Add to the deck','make its cards')}</div>`;
   return `<div class="sheet-h"><b>Book ${bookOf(w.l)} · Lesson ${lnInBook(w.l)}${dlgTag(id)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="lib-wh"><div class="lib-wz zh" lang="zh-Hant">${dcZh(w.t)}</div>
       <div class="lib-wi"><div class="row"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(id)}</div>
         <div class="row">${lvChipW(w)}${w.s?`<span class="tag simp">简 ${esc(w.s)}</span>`:''}</div></div></div>
     <div class="lib-wm">${esc(w.m)}</div>
-    <div class="lib-wn">${libWordMark(w)}<span>${esc(libWordNext(id))}</span></div>${acts}`;
+    <div class="lib-kn">${st?knLines(id):''}</div><div class="lib-wn">${tmOnLadder(id)?tmDots(id):''}<span>${esc(libWordNext(id))}</span></div>${acts}`;
 }
 /* one of the word's actions: each changes the deck as the row's small buttons did before v77 */
 function libWordAct(act){
@@ -99,7 +92,8 @@ function libSheetPaint(){
 
 /* ---------- a lesson's sheet: the one lesson sheet of the app ---------- */
 /* Top to bottom: the lesson and its name; for a lesson of the term its dates; one line of counts; its words, a term
-   lesson's by rung, an older lesson's by level (by 'crash': by the crash course's piles, as Catch-up counts them),
+   lesson's by rung, an older lesson's by how long their writing has held (by 'crash': by the crash course's piles, as
+   Catch-up counts them),
    each a row that opens the word's dictionary entry; then what can be done with the lesson. `ln` is the lesson's
    internal number and is never shown. A lesson whose words are not in the app yet says so. */
 function libLessonSheet(ln,by){
@@ -132,8 +126,9 @@ function libLessonGroups(ln,by){
     ws.forEach(w=>{const t=tmWordSt(w.id);put(tmSkips(w)?'out':!t?'none':t.g===1?'miss':t.r<=3?'early':'far',w);});
     order=[['miss','Last write missed','miss'],['early','First three writes','early'],['far','Past the first three','far'],['none','Not started','none'],['out','Not asked in writing','none']];
   }else{
-    ws.forEach(w=>put('c'+confOf(w.id),w));
-    order=[['c1','Hard','miss'],['c2','Learning','mid'],['c3','Know','know'],['c4','Mastered','mast'],['c0','Not in the deck','none']];
+    /* by its writing, the weakest first; a word on the hard list stands first of all */
+    ws.forEach(w=>{const k=knGet(w.id,'w');put(isHard(w.id)?'hard':!k?tracked(w.id)?'new':'out':k.h?'said':k.x?'slip':'k'+Math.max(1,knLv(k)),w);});
+    order=[['hard','On the hard list','miss'],['slip','Slipped','miss']].concat(KN_LV.slice(1).map((t,i)=>['k'+(i+1),t,'k'+(i+1)]),[['said','You said so','kh'],['new','In the deck, not started','none'],['out','Not in the deck','none']]);
   }
   return order.filter(o=>g[o[0]]).map(o=>({t:o[1],k:o[2],ws:g[o[0]]}));
 }
@@ -143,14 +138,13 @@ function libCrashTodo(ln){
   return catchLessonCounts(ln).todo;
 }
 function libLessonHtml(){
-  const ln=LIBS.ln, by=LIBS.by, term=!!(tmGet().lessons||{})[ln], all=LESSON_WORDS[ln]||[], gs=libLessonGroups(ln,by), m=lessonMastery(ln);
-  const chars=m.n?` · ${m.known} of ${m.n} 字 known`:'';
+  const ln=LIBS.ln, by=LIBS.by, term=!!(tmGet().lessons||{})[ln], all=LESSON_WORDS[ln]||[], gs=libLessonGroups(ln,by), chars=libCharSay(brTally(lessonChars(ln),knChars(knWay())));
   let sum;
   if(!all.length)sum='Its words are not in the app yet.';
   else if(by==='crash'){const c=catchLessonCounts(ln);sum=`${c.n} words · ${c.todo?c.todo+' not sorted · ':''}★ ${c.m} · ~ ${c.w} · ✗ ${c.x}${c.lad?' · '+c.lad+' on the ladder':''}`;}
   else if(term)sum=`${all.length} words · ${all.filter(w=>tmWordSt(w.id)).length} started${chars}`;
   else sum=`${all.length} words · ${all.filter(w=>tracked(w.id)).length} in deck${chars}`;
-  const mark=w=>term||by==='crash'?undefined:(wordStatus(w.id)||{}).k==='due'?'<span class="tag due">due</span>':'';
+  const mark=w=>term||by==='crash'?undefined:(wordStatus(w.id)||{}).k==='due'?'<span class="tag due">due</span>':undefined;
   return `<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${LESSON_TITLES[ln]?`<div class="lib-lt">${esc(LESSON_TITLES[ln])}</div>`:''}
     ${term?`<div class="lib-dates">${libTermDates(ln)}<button class="gearb" type="button" onclick="shClose();setOpen('termCard')" title="settings for the term schedule" aria-label="settings for the term schedule">${SVG(ICON.set)}</button></div>`:''}
@@ -216,8 +210,8 @@ function triageBack(){if(tri&&tri.i>0){tri.i--;renderLib();}}
 function triageAct(a){
   if(!tri)return;
   const wid=tri.list[tri.i];
-  /* 'learn' on a word already marked known or hard starts it over as a new card */
-  if(wid&&a==='learn'){ if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid); if(confOf(wid)>=3)MODES.forEach(m=>{if(S.settings.modes[m])S.cards[cardId(wid,m)]={};}); }
+  /* 'learn' takes a word off the hard list, and a card that was only marked by hand starts over as a new one */
+  if(wid&&a==='learn'){ if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid); MODES.forEach(m=>{const cid=cardId(wid,m), k=knOf(S.cards[cid],m==='prod'&&knStar(wid));if(S.settings.modes[m]&&k&&k.h)S.cards[cid]={};}); }
   if(!wid)return;
   tri.acts=tri.acts||{}; if(tri.acts[wid])tri.n[tri.acts[wid]]--; tri.acts[wid]=['hard','learn','know','mast'].includes(a)?a:'skip';
   if(a==='hard'){trackWord(wid);addHard(wid);S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);tri.n.hard++;}
@@ -234,7 +228,7 @@ function renderTriage(){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">分類完成</div>
       <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">${lnLabel(tri.ln)} triaged</div>
-      <div class="muted small">${tri.n.hard} hard · ${tri.n.learn} learning · ${tri.n.know} known · ${tri.n.mast} mastered · ${tri.n.skip} skipped</div>
+      <div class="muted small">${tri.n.hard} hard · ${tri.n.learn} learning · ${tri.n.know} known · ${tri.n.mast} known well · ${tri.n.skip} skipped</div>
       <div class="qfoot" style="margin-top:16px">
         <button class="btn ghost" onclick="endTriage()">Back to Library</button>
         ${tri.n.hard?`<button class="btn" onclick="const l=tri.ln;endTriage();drillScope='hard';drillLesson=l;go('drill')">Drill the hard ones →</button>`:''}
@@ -262,7 +256,7 @@ function renderTriage(){
     <button class="tbn hard" onclick="triageAct('hard')"><b>1</b> Hard — drill it</button>
     <button class="tbn" onclick="triageAct('learn')"><b>2</b> Learning</button>
     <button class="tbn ok" onclick="triageAct('know')"><b>3</b> Know ✓</button>
-    <button class="tbn ok" onclick="triageAct('mast')"><b>4</b> Mastered ★</button>
+    <button class="tbn ok" onclick="triageAct('mast')"><b>4</b> Know it well ★</button>
     <button class="tbn skip" onclick="triageAct('skip')"><b>5</b> Skip</button>
   </div>
   <div class="small muted kbh" style="text-align:center;margin-top:8px">keys <kbd>1</kbd>–<kbd>5</kbd> · <kbd>space</kbd> hear it again</div>`;
@@ -344,7 +338,11 @@ function libCatHas(k,id){
 function libStateOk(w){
   const f=libFilter; if(f==='all')return true;
   if(f==='simp')return !!w.s;
-  if(/^c[1-4]$/.test(f))return confOf(w.id)===+f[1];
+  if(f==='hard')return isHard(w.id);
+  if(['fad','slip','said','held'].includes(f)){   /* either way counts: reading or writing */
+    const ks=['r','w'].map(x=>knGet(w.id,x)), d=tmToday(), now=ks.map(k=>knNow(k,d));
+    return f==='fad'?now.some(s=>s==='fading'||s==='shaky'):f==='slip'?now.includes('slipped'):f==='said'?now.includes('said')&&!ks.some(k=>k&&!k.h):ks.some(k=>k&&!k.x&&knLv(k)>=KN_HELD);
+  }
   const st=wordStatus(w.id);
   return f==='tracked'?!!st:f==='untracked'?!st:f==='due'?!!st&&st.k==='due':true;
 }
@@ -407,7 +405,7 @@ function libFilterHtml(){
     ${libFiltered()?`<div class="lib-clr"><span class="link" role="button" tabindex="0" onclick="libFilterClear()">Clear the filters</span></div>`:''}`;
 }
 /* a count of Settings' Confidence card answers a tap: the Words view on that level */
-function libShowLevel(l){libSearch='';libFilter='c'+l;LIBV.view='words';LIBV.book=0;LIBV.cat='';LIBV.pos='';LIBV.n=0;libShowAll=false;go('lib');}
+
 
 /* ---------- chrome: built once, never rebuilt while typing ---------- */
 function libEnsureChrome(){
@@ -516,14 +514,16 @@ function libLessonLine(ln,m){
   const all=LESSON_WORDS[ln]||[], term=!!(tmGet().lessons||{})[ln], next=term?libNextDate(ln):'';
   if(!all.length)return esc((next?next+' · ':'')+'not in the app yet');
   if(term)return esc((next?next+' · ':'')+all.filter(w=>tmWordSt(w.id)).length+' of '+all.length+' started');
-  return `${all.filter(w=>tracked(w.id)).length} of ${all.length} in deck · ${m.known}/${m.n} 字 known`;
+  return `${all.filter(w=>tracked(w.id)).length} of ${all.length} in deck${libCharSay(m)}`;
 }
+/* a lesson's characters in a few words, by the way Brain shows (knWay) */
+function libCharSay(m){return m.n?` · ${m.right} of ${m.n} 字 ${knWay()==='r'?'read':'written'} right`:'';}
 function libLessonsPaint(box){
-  const csm=charStageMap(), cur=S.settings.curLesson||0;
+  const map=knChars(knWay()), cur=S.settings.curLesson||0;
   box.innerHTML=`<div class="rwl" id="libLessons">${libLessonList().map(ln=>{
-    const m=lessonMastery(ln,csm);
+    const m=brTally(lessonChars(ln),map);
     return shRow({on:`libLessonSheet(${ln})`,cls:cur===ln?'cur':'',
-      mark:`<span class="lib-ring" title="${m.known} of ${m.n} characters known: ${m.n?Math.round(m.frac*100):0}%">${ring2(m,40,4)}<span>${m.n?Math.round(m.frac*100):'–'}</span></span>`,
+      mark:`<span class="lib-ring" title="${brRingSay(m,knWay())}">${ring2(m,40,4)}<span>${m.n?Math.round(m.lfrac*100):'–'}</span></span>`,
       t:esc(lnLabel(ln))+(LESSON_TITLES[ln]?' · '+esc(LESSON_TITLES[ln]):''),d:libLessonLine(ln,m)});
   }).join('')}</div>`;
   ringArm(box);
@@ -546,21 +546,19 @@ function libDictPaint(q,tok){
   dcIndex().then(ix=>{if(ix)paint(); else if(tok===libPaintTok&&box.isConnected)box.innerHTML='<div class="small muted lib-wait">The dictionary could not be reached, so only the course was searched. It needs a connection the first time.</div>';});
 }
 
+/* The Confidence column of his Notion table has four levels, in Notion's own words, and hears of a word from here: the hard
+   list is 1; then its writing, once that has started, otherwise its reading (js/know.js). A mark by hand is a 3 until the
+   word is answered. */
 const CONF=[null,
-  {t:'Hard',     c:'c1', d:'on the hard list — drill it'},
-  {t:'Learning', c:'c2', d:'in the deck, not yet stable'},
-  {t:'Know',     c:'c3', d:'stable for 3 weeks or more; a term word past its first three writes'},
-  {t:'Mastered', c:'c4', d:'stable for 2 months or more; a term word on the two-week rung or beyond'}];
+  {t:'Hard',     c:'c1', d:'on the hard list'},
+  {t:'Learning', c:'c2', d:'in the deck, not yet right after three days'},
+  {t:'Know',     c:'c3', d:'right after three days or a week; or marked by hand'},
+  {t:'Mastered', c:'c4', d:'right after two weeks or more'}];
 function confOf(wid){
   if(isHard(wid))return 1;
-  /* a term word is as sure as its place on the ladder: the first three rungs Learning, the 3- and 7-day rungs Know, beyond that Mastered */
-  if(tmHas(wid)){const t=tmWordSt(wid);if(t)return t.r>=6?4:t.r>=4?3:2;return tracked(wid)?2:0;}
-  const cs=MODES.map(m=>S.cards[cardId(wid,m)]).filter(Boolean);
-  if(!cs.length)return 0;
-  const real=cs.filter(c=>c.st!==undefined);
-  if(!real.length||real.length<cs.length)return 2;
-  const minS=Math.min(...real.map(c=>c.S||0));
-  return minS>=60?4:minS>=21?3:2;
+  const k=knGet(wid,'w')||knGet(wid,'r'); if(!k)return tracked(wid)?2:0;
+  if(k.h||(knStar(wid)&&!k.p&&!k.b&&!k.x&&k.l===k.y))return 3;   /* marked, or ★ in the crash course and not asked since */
+  return k.x?2:knLv(k)>=KN_HELD?4:knLv(k)>=2?3:2;
 }
 function confCounts(ln){
   const n=[0,0,0,0,0];
@@ -585,42 +583,26 @@ function confDownload(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='zika-notion-sync-'+dkey(new Date())+'.json';a.click();
 }
-/* Settings' card (js/settings.js shows it). A count answers a tap with its words, in the Library. */
+/* the words behind a level of the card */
+function confOpen(l){
+  const P=[[],[],[],[],[]]; WORDS.forEach(w=>{if(S.settings.includeNames||!isName(w))P[confOf(w.id)].push(brWordRow(w,lnLabel(w.l)));});
+  brList({t:'Confidence, as Notion hears it',on:'c'+l,parts:[1,2,3,4].map(i=>({k:'c'+i,l:CONF[i].t,rows:P[i]})),sub:CONF.slice(1).map(c=>`<b>${c.t}</b>: ${c.d}`).join('<br>')});
+}
+/* Settings' card (js/settings.js shows it). A count answers a tap with its words. */
 function confPanel(){
-  const n=confCounts(), a=shAbout('setConf','Confidence, shared with Notion','<p>The same four levels as the <b>Confidence</b> column of the Notion Characters table. They come from your real card state. Triage sets them, and reviews move them: stable for three weeks or more is Know, for two months or more Mastered, and a lapse goes back to Learning. Hard always wins while a word is on the hard list.</p><p>Your automatic backup file carries these levels, so Claude can read it and update Notion. The sync file is just the levels, keyed by word and lesson: copy or download it and hand it to Claude to update Notion right now.</p>');
+  const n=confCounts(), a=shAbout('setConf','Confidence, shared with Notion','<p>The same four levels as the <b>Confidence</b> column of the Notion Characters table. The names are the column’s own. They come from how long you have been able to write a word (or read it, while its writing has not started): right after three days or a week is Know, after two weeks or more Mastered, and a miss goes back to Learning. A mark you made by hand is Know until the word is answered. Hard always wins while a word is on the hard list.</p><p>Your automatic backup file carries these levels, so Claude can read it and update Notion. The sync file is just the levels, keyed by word and lesson: copy or download it and hand it to Claude to update Notion right now.</p>');
   return `<div class="card" id="confCard"><div class="lab">Confidence · shared with Notion${a.q}</div>${a.note}
-    <div class="confrow">${[1,2,3,4].map(l=>`<div class="stat" role="button" tabindex="0" onclick="libShowLevel(${l})" title="these words, in the Library"><div class="n">${n[l]}</div><div class="l"><span class="tag ${CONF[l].c}">${l} · ${CONF[l].t}</span></div></div>`).join('')}</div>
+    <div class="confrow">${[1,2,3,4].map(l=>`<div class="stat" role="button" tabindex="0" onclick="confOpen(${l})" title="these words"><div class="n">${n[l]}</div><div class="l"><span class="tag ${CONF[l].c}">${l} · ${CONF[l].t}</span></div></div>`).join('')}</div>
     <div class="set-row"><div><b>Sync file</b><div class="d">The levels, to hand to Claude for Notion.</div></div>
       <div class="row"><button class="btn ghost sm" onclick="confCopy()">Copy</button><button class="btn ghost sm" onclick="confDownload()">Download</button></div></div>
   </div>`;
 }
 
-/* confidence badges: pills that pop when a word's level changes */
-const confSeen={};
-
-/* character stage map: ch → best stage across every tracked word that contains it */
-function charStageMap(){
-  const m={};
-  for(const cid in S.cards){
-    const c=S.cards[cid]; if(!c||c.st===undefined)continue;
-    const w=byId[cid.split(':')[0]]; if(!w)continue;
-    const st=wordStage(w.id);
-    for(const ch of w.t){ if(/\p{Script=Han}/u.test(ch)&&(m[ch]===undefined||st>m[ch]))m[ch]=st; }
-  }
-  return m;
-}
 function lessonChars(ln){const set=new Set();(LESSON_WORDS[ln]||[]).forEach(w=>{if(!S.settings.includeNames&&isName(w))return;for(const ch of w.t)if(/\p{Script=Han}/u.test(ch))set.add(ch);});return [...set];}
-/* per lesson: how many of its characters are solid (stage ≥3), learning (1–2), untouched */
-function lessonMastery(ln,csm){
-  csm=csm||charStageMap();
-  const chars=lessonChars(ln); let solid=0,learn=0,mast=0;
-  chars.forEach(ch=>{const st=csm[ch]||0; if(st>=4)mast++; else if(st===3)solid++; else if(st>=1)learn++;});
-  return {n:chars.length,mast,solid,learn,known:mast+solid,frac:chars.length?(mast+solid)/chars.length:0,lfrac:chars.length?(mast+solid+learn)/chars.length:0};
-}
-/* two-tone ring: outer solid arc (known) drawn over a paler arc (learning) */
+/* a ring with up to three arcs, each drawn over the one before: marked by hand (sfrac), right at least once (lfrac), held (frac) */
 function ring2(m,size,stroke){
   const r=(size-stroke)/2, C=2*Math.PI*r;
   const arc=(f,cls)=>`<circle class="${cls}" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-Math.max(0,Math.min(1,f)))}"/>`;
-  return `<svg class="ring r2 ${m.frac>=0.999&&m.n?'full':''}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}"/>${arc(m.lfrac,'fg soft')}${arc(m.frac,'fg')}</svg>`;
+  return `<svg class="ring r2 ${m.frac>=0.999&&m.n?'full':''}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}"/>${m.sfrac?arc(m.sfrac,'fg said'):''}${arc(m.lfrac,'fg soft')}${arc(m.frac,'fg')}</svg>`;
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

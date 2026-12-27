@@ -110,7 +110,7 @@ function myQueue(f){   /* f: a topic filter as in MY.tp; the daily allowance of 
   return {learn,rev,fresh:cls.concat(core,fresh.slice(0,left)),waiting:cls.length+core.length+fresh.length,ahead};
 }
 function myRate(cid,g){
-  const d=myDeck(), now=Date.now(), today=dkey(new Date()); let c=d.c[cid];
+  const d=myDeck(), now=Date.now(), today=dkey(new Date()); let c=d.c[cid]; const kn=knNext(knOf(c),g,tmToday());   /* js/know.js */
   const sched=days=>{c.due=now+fuzz(days)*DAY;c.days=(c.days||0)+1;};
   if(!c||c.st===undefined){
     if(!myIntook(myWord(cid)))d.intro[today]=(d.intro[today]||0)+1;   /* a Core 1000 or class card does not use up the deck's own new cards */
@@ -125,7 +125,7 @@ function myRate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else{c.S=stabRecall(c.S,d0,r,g);sched(nextIntervalDays(c.S));}
   }
-  if(g>=3)c.y=tmToday();   /* the day it was last right, as in rate (js/core.js) */
+  c.k=kn;
   d.log[today]=(d.log[today]||0)+1; d.by=d.by||{};
   const own=d.by[today]=d.by[today]||{}; own[DEVICE.id]=[((own[DEVICE.id]||[0])[0]||0)+1];   /* this device's share of the day, as in logCount (js/core.js) */
   for(const k of ['intro','log','by']){const ks=Object.keys(d[k]).sort(); while(ks.length>120)delete d[k][ks.shift()];}
@@ -147,7 +147,6 @@ function mySay(id){const w=myDeck().w[id], o=w||myItem(id);if(o)playAudio(w?w.t:
    'core' the Core 1000 (js/levels.js) · 'study' the sitting. A list shows a word as one row (myRow): the word, its
    pinyin, its meaning and the speaker. Everything else that can be done to it is in its sheet (myWordSheet). */
 const myNum=n=>Number(n||0).toLocaleString('en-US');
-const MY_ST=['not met','met','can read','can write'];
 function renderMy(){
   const host=document.getElementById('vMy'); if(!host)return;
   if(MY.mode==='study'){myStudyRender();return;}
@@ -185,14 +184,14 @@ function myHomeRender(host){
   const A=shAbout('myHome','My words',`<p>Your own deck for words outside the textbook. It is scheduled like the course and kept apart from it: nothing here is asked in Review.</p>
     <p><b>From class</b> is every word your teacher used in class beyond the textbook, from your class notes. <b>Core 1000</b> is Taiwan’s official list for the first TOCFL levels. <b>My own</b> is what you add yourself: a word from a menu, a sign, a show or a friend.</p>
     <p>Class words and Core 1000 words come in when you ask for them, from their lists or at the end of a session. The gear sets how many new cards of your own start each day, and whether they are also asked from the meaning back to the characters.</p>`);
-  const own=myOwnIds(), s=[0,0,0,0]; own.forEach(id=>{s[lvMyState(id)]++;});
+  const own=myOwnIds(), s={w:0,r:0,m:0,s:0,g:0}; own.forEach(id=>{s[LV_K[lvState(id)]]++;});
   const now=myIds().length?myNowCard()
     :`<div class="card my-now"><div class="lab">Nothing to study yet</div><div class="small muted my-line">Add a word of your own, or learn one from class.</div>
       <button class="btn big" onclick="myOpenAdd()">Add your first word</button></div>`;
   host.innerHTML=`<div class="my-head"><h1>My words${A.q}</h1><button class="btn sm ghost" onclick="myOpenAdd()">+ Add</button></div>${A.note}
     ${now}
     <div class="rwl my-srcs">${cwHomeRow()}${lvCoreHomeRow()}${shRow({on:'myOwnShow()',cls:'my-src my-own',t:'My own · '+myNum(own.length),
-      d:(own.length?`${s[3]} can write · ${s[2]} can read · ${s[1]} met`:'words you meet outside class')+myThin(own.length-s[0],own.length)})}</div>`;
+      d:(own.length?lvSay(s):'words you meet outside class')+myThin(lvMet(s),own.length)})}</div>`;
 }
 
 /* ---- the list "My own" ---- */
@@ -332,7 +331,7 @@ function myWordHtml(k){
   const core=!!o.row&&o.row.lv>=1&&o.row.lv<=3, b=MY.back;
   /* where it stands */
   let st;
-  const mine=()=>{const s=lvMyState(o.my);return `<span class="tag">in My words</span>${lad?tmDots(o.my):myState(o.my)}${s>=2?lvStTag(s):''}`;};
+  const mine=()=>{const s=lvState(o.my);return `<span class="tag">in My words</span>${lad?tmDots(o.my):myState(o.my)}${s>=3?lvStTag(s):''}`;};
   if(c)st=`<span class="tag">course · ${esc(lnLabel(c.l))}</span>${lvStTag(lvState(o.cid))}${w?' '+mine():''}`;
   else if(w)st=mine();
   else if(r)st='<span class="tag">seen in class · not learned yet</span>';
@@ -381,7 +380,7 @@ function myUniverse(){
   if(MY.mode==='core')return lvCoreAll().map(r=>({cid:r.cid&&byId[r.cid]?r.cid:'',f:r.f,w:null}));
   return myOwnIds().map(id=>({cid:'',f:[lvPlain(d.w[id].t)],w:d.w[id]}));
 }
-const myStNames=()=>MY.mode==='class'?['seen in class only','met','can read','can write']:MY_ST;
+const myStNames=()=>MY.mode==='class'?['seen in class only',...LV_ST.slice(1)]:LV_ST;
 function myFilterOn(){return !!(MY.kind||MY.pos||(MY.mode==='own'?MY.tp:MY.st!==null));}
 function myFilterClear(){if(MY.mode==='own')MY.tp=null;myFilterReset();renderMy();}
 function myFilterSheet(){mySheet('myfilter',myFilterHtml,false);}
@@ -397,7 +396,7 @@ function myFilterHtml(){
     first=grp('Topic',used.map(t=>opt(MY.tp===t.id,`mySetTopic('${MY.tp===t.id?'':t.id}')`,esc(t.n)+`<span class="n">${c[t.id]}</span>`))
         .concat(none?[opt(MY.tp==='-',`mySetTopic('${MY.tp==='-'?'':'-'}')`,'No topic'+`<span class="n">${none}</span>`)]:[]),
       `<div class="small muted my-line">${used.length?'':'Sort words by the part of life they belong to, in a word’s Edit. '}<span class="link" role="button" tabindex="0" onclick="myTopicsSheet()">Edit topics</span></div>`);
-  }else first=grp('Where it stands',[0,1,2,3].map(n=>opt(MY.st===n,`mySetSt(${n})`,myStNames()[n])));
+  }else first=grp('Where it stands',[0,1,2,3,4].map(n=>opt(MY.st===n,`mySetSt(${n})`,myStNames()[n])));
   const n=MY.mode==='class'?cwShown().length:MY.mode==='core'?lvCoreShown().length:myShown().length;
   return `<div class="sheet-h"><b>Filter</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     ${first}
@@ -418,12 +417,14 @@ function myFilterChips(){
 }
 /* a stacked bar whose parts answer a tap: each filters the list to the words that stand there (o and segs as lvBar takes them) */
 function myBar(o,segs){
-  const n=o.n||1, st={w:3,r:2,m:1,g:0,a:0};
-  return `<div class="lvbar my-bar">${segs.filter(([k])=>o[k]).map(([k,l])=>`<i class="k${k} growx${MY.st===st[k]?' on':''}" role="button" tabindex="0" style="width:${(100*o[k]/n).toFixed(2)}%" title="${o[k]} ${l}: show them" aria-label="${o[k]} ${l}: show them" onclick="mySetSt(${st[k]})"></i>`).join('')}</div>`;
+  const n=o.n||1, st=k=>Math.max(0,LV_K.indexOf(k));
+  return `<div class="lvbar my-bar">${segs.filter(([k])=>o[k]).map(([k,l])=>`<i class="k${k} growx${MY.st===st(k)?' on':''}" role="button" tabindex="0" style="width:${(100*o[k]/n).toFixed(2)}%" title="${o[k]} ${l}: show them" aria-label="${o[k]} ${l}: show them" onclick="mySetSt(${st(k)})"></i>`).join('')}</div>`;
 }
-/* the counts under it, each one a tap too: parts are [count, its name, the state it filters to] */
+/* the counts under it, each one a tap too: parts are [count, its name, the state it filters to]. One line: a count of
+   nothing is left out, and with all four there the last is said by the bar alone on a phone */
 function myCounts(o,parts){
-  return `<div class="small muted my-counts">${myNum(o.n)} words${parts.map(([n,l,st])=>` · <span class="mw-c${MY.st===st?' on':''}" role="button" tabindex="0" onclick="mySetSt(${st})">${myNum(n)} ${l}</span>`).join('')}</div>`;
+  parts=parts.filter(([n])=>n);
+  return `<div class="small muted my-counts">${myNum(o.n)} words${parts.map(([n,l,st],i)=>`<span class="${i>2?'mw-more':''}"> · <span class="mw-c${MY.st===st?' on':''}" role="button" tabindex="0" onclick="mySetSt(${st})">${myNum(n)} ${l}</span></span>`).join('')}</div>`;
 }
 
 /* ---- Settings → My words (rule 4: the two settings that stood on the page) ---- */
@@ -630,7 +631,7 @@ function myReveal(){
 }
 function myGrade(g){
   if(!MY.cur||!MY.shown)return; try{haptic(g===1?'bad':'ok');}catch(e){}
-  {const id=MY.cur.split(':')[0];sdAnswer(/:prod$/.test(MY.cur)?'w':/:lis$/.test(MY.cur)?'l':'r',id,g,{gap:sdSinceCard(myDeck().c[MY.cur])});}
+  {const id=MY.cur.split(':')[0];sdAnswer(/:prod$/.test(MY.cur)?'w':/:lis$/.test(MY.cur)?'l':'r',id,g,{gap:knSince(knOf(myDeck().c[MY.cur]),tmToday())});}
   myRate(MY.cur,g); MY.done++; myNext(); myStudyRender(); 
 }
 function myStudyRender(){

@@ -36,7 +36,7 @@ function bootMigrate(){
   if(!S.settings._a2){S.settings._a2=1;}
   if(!S.settings._a3){S.settings._a3=1;S.settings.audioSpeed=0.9;S.pick=S.pick||[];}
   S.pick=S.pick||[];
-  // _a4: known/mastered cards must never join the paper-practice list, and ★-mastered rests ~3 months
+  // _a4: cards marked ✓ or ★ must never join the paper-practice list, and ★ rests ~3 months
   if(!S.settings._a4){
     S.settings._a4=1;
     try{for(const k in S.cards){const c=S.cards[k];
@@ -44,7 +44,7 @@ function bootMigrate(){
         if(c.mastAt&&c.st==='rev'&&c.S<90){c.S=90;c.due=Math.max(c.due||0,(c.last||Date.now())+90*86400000);}
       }}}catch(e){dvErr('migrating',e);}
   }
-  // backfill mastery timestamps for cards from before this feature
+  // the day a card came to rest for 45 days or more, for cards from before it was kept
   try{for(const k in S.cards){const c=S.cards[k];if(c&&c.st==='rev'&&c.S>=MASTER_S&&!c.mastAt)c.mastAt=c.last||Date.now();}}catch(e){}
   S.hard = S.hard || [];
   if(!S.settings.curLesson) S.settings.curLesson = 22; /* B2 L7 */

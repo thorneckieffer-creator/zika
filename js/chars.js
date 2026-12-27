@@ -112,20 +112,16 @@ function playStrokes(hostId){
   next(0);
 }
 const SIMP_CHAR={}; WORDS.forEach(w=>{if(w.s&&w.s.length===w.t.length){for(let i=0;i<w.t.length;i++){if(w.t[i]!==w.s[i])SIMP_CHAR[w.t[i]]=w.s[i];}}});
-function charModel(){
-  const map=new Map();
+/* every character of the words studied: {ch, words, lesson: the first, k: the record of the word that holds it best (js/know.js), due} */
+function charModel(way){
+  const map=new Map(), rec=knChars(way);
   studyWords().forEach(w=>{
+    const due=knDue(w.id,way);
     for(const ch of w.t){
       if(!/\p{Script=Han}/u.test(ch))continue;
-      if(!map.has(ch))map.set(ch,{ch,words:[],stage:0,due:false,lesson:99,mem:null,mastAt:null});
+      if(!map.has(ch))map.set(ch,{ch,words:[],k:rec[ch]||null,due:false,lesson:99});
       const e=map.get(ch);
-      e.words.push(w.id);
-      e.lesson=Math.min(e.lesson,w.l);
-      const st=wordStage(w.id);
-      if(st>e.stage){e.stage=st;}
-      if(wordDueNow(w.id))e.due=true;
-      const m=wordMem(w.id); if(m!==null)e.mem=e.mem===null?m:Math.max(e.mem,m);
-      const ma=wordMastAt(w.id); if(ma)e.mastAt=e.mastAt?Math.min(e.mastAt,ma):ma;
+      e.words.push(w.id); e.lesson=Math.min(e.lesson,w.l); if(due)e.due=true;
     }
   });
   return [...map.values()];
@@ -163,8 +159,7 @@ function anatomyHtml(word){
 /* A family is the course's characters that share a sound part (COMPONENTS[ch].ph). The answer side of a card shows a
    character's sound part and its siblings, the ones already met lit; a tap opens the family as a sheet, and from there
    a short drill: a character of the family, which reading? Nothing is stored. */
-let PH_MET=null;
-function phMet(){if(PH_MET&&PH_MET.v===QV)return PH_MET.m;PH_MET={v:QV,m:charStageMap()};return PH_MET.m;}
+const phMet=()=>knChars(knWay());   /* the characters of the words started, each with the record that holds it best (js/know.js) */
 function phFam(ph){return BCHARS.filter(c=>(COMPONENTS[c]||{}).ph===ph);}
 /* the line under a character on an answer side: the sound part, then the siblings, met ones first and lit */
 function phLine(ch){
@@ -179,7 +174,7 @@ function phOpen(ph){
   const known=fam.filter(c=>met[c]!==undefined);
   m.innerHTML=`<div class="modal-card lvsheet"><div class="sheet-h"><b><span class="zh">${esc(ph)}</span> family${pp?' · '+tonePinyin(esc(pp)):''}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="small muted" style="margin-bottom:8px">${fam.length} characters of the course share this sound part; ${known.length} met so far.</div>
-    <div class="phlist" data-peek>${fam.map(c=>{const i=COMPONENTS[c]||{};return `<div class="lvrow" onclick="dcOpen('${c}')"><span class="zh tile s${met[c]||0}">${esc(c)}</span><span class="py">${tonePinyin(esc(i.p||''))}</span><span class="mn">${esc((i.g||'').split(',')[0])}</span></div>`;}).join('')}</div>
+    <div class="phlist" data-peek>${fam.map(c=>{const i=COMPONENTS[c]||{};return `<div class="lvrow" onclick="dcOpen('${c}')"><span class="zh tile ${knCls(met[c],tmToday())}">${esc(c)}</span><span class="py">${tonePinyin(esc(i.p||''))}</span><span class="mn">${esc((i.g||'').split(',')[0])}</span></div>`;}).join('')}</div>
     ${phReadings(fam).length>=2?`<button class="btn ghost" style="margin-top:12px;width:100%" onclick="phDrill('${ph}')">Which reading? · ${Math.min(10,fam.length)}</button>`:''}</div>`;
   m.style.display='flex';
 }

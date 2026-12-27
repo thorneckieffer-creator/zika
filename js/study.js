@@ -2,8 +2,9 @@
    is stored and the two CSV files it can be exported to. Prefix sd*.
 
    `S.study.days[day]`, by the study day that turns at 04:00, holds three things:
-     s  the sessions: { s, e, dv, ch, t, nc, nw, w, a }: first and last moment (ms), the device, what was chosen
-        ('m30' thirty minutes, 'c10' ten new characters, 'free' until he stops, '' for study begun outside Start), the
+     s  the sessions: { s, e, dv, ch, o, t, nc, nw, w, a }: first and last moment (ms), the device, what was chosen
+        ('m30' thirty minutes, 'c10' ten new characters, 'free' until he stops, '' for study begun outside Start), what it was over ('w' writes
+        only, 'r' Refresh only, left out when both), the
         time studied by kind (ms, SD_KIND), new characters, new words, words written, answers
      a  the answers, one string a device: { '<device id>': 'token,token,…' } (sdTok), so that a term of them stays small
      p  time on paper, put in by hand: { at, dv, m (minutes), l (lesson), n (what it was), x: 1 when taken out again }
@@ -88,13 +89,13 @@ function sdPaceBy(costs,strokes){
 }
 
 /* ---------- what his time gets him ---------- */
-/* how many seconds until every word of `ids` is ready (written right on two different days): r = sdPaceOf, chars(id) =
-   how many of its characters are new */
-function sdNeed(cards,ids,r,chars){
+/* how many seconds until every word of `ids` is ready on `day` (written right on two different days, and still fresh
+   then): r = sdPaceOf, chars(id) = how many of its characters are new */
+function sdNeed(cards,ids,r,chars,day){
   let s=0; ids.forEach(id=>{
     const t=tmOf(cards,id);
     if(!t){const c=chars(id);s+=(c?c*r.nc.s:r.mw.s)+r.w.s;return;}
-    if(t.g===3&&t.n>=2)return;
+    if(tmReadyOne(cards[id+':prod'],day))return;
     s+=r.w.s*Math.max(1,2-(t.n||0));
   });
   return s;
@@ -124,7 +125,7 @@ function sdPlay(T,M,cards,hard,today,ev,o,r,chars){
       }
     }
   }
-  return {rd:tmReady(C,ev.ids),on:ev.ids.filter(id=>(tmOf(C,id)||{}).l).length};
+  return {rd:tmReady(C,ev.ids,ev.day),on:ev.ids.filter(id=>(tmOf(C,id)||{}).l).length};
 }
 
 /* ============ WHAT IS NEW IN A WORD ============ */
@@ -198,7 +199,7 @@ const sdHand=k=>k==='n'||k==='m'||k==='w';   /* the kinds he writes on paper for
 function sdScreen(){
   if(SD.paused)return '';
   if(view==='rev'){
-    if(TS.on)return !TS.cur?'':TS.kind==='new'||TS.kind==='pend'?sdWordKind(TS.cur):'w';
+    if(TS.on)return !TS.cur?'':TS.kind==='read'?'r':TS.kind==='new'||TS.kind==='pend'?sdWordKind(TS.cur):'w';
     return !cur?'':isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r';
   }
   if(view==='gram')return 'g';   /* reading a grammar point is study too */
@@ -218,9 +219,11 @@ function sdDay(day){return sdDays()[day]||{};}
 function sdMine(day){const D=sdDays();return D[day]=D[day]||{};}
 const sdMs=()=>{const L=SD.live;return L?Object.values(L.t).reduce((a,x)=>a+x,0)+SD.pend:0;};
 
-function sdBegin(ch,at){
-  sdEnd(); const now=at||Date.now();
+/* `as`: the session it goes on from (the same kind, the same words), or {o, sc} (js/refresh.js) */
+function sdBegin(ch,at,as){
+  const o=as&&as.o||'', sc=as&&as.sc||''; sdEnd(); const now=at||Date.now();
   SD.live={s:now,e:now,day:tmToday(),dv:DEVICE.id,ch:ch||'',t:{},nc:0,nw:0,w:0,a:0,f:{ms:0,nc:0},r0:sdReady()};
+  if(o)SD.live.o=o; if(sc)SD.live.sc=sc;
   SD.k=''; SD.pend=0; SD.at=SD.to=now; SD.re=0; SD.over=0; SD.paused=false; SD.back={}; sdAskShow(null);
 }
 /* the session closed: what is in it is stored already, but for the time since the last answer */
@@ -245,7 +248,7 @@ function sdTouch(now,quiet){
   if(!L||L.day!==tmToday()||over){
     if(L&&!over&&SD.k===k){SD.pend+=Math.min(gap,most);SD.to=was+Math.min(gap,most);}   /* the day turned while he was on this card: the time is the old day's */
     const first=!L&&!over;   /* no session yet, and the time since the last touch was spent on this screen */
-    sdBegin(L&&view==='rev'&&TS.on?L.ch:'',first?was:now); if(!first&&TS.on&&TS.cur)SD.out=TS.cur; SD.k=k;
+    {const same=L&&view==='rev'&&TS.on;sdBegin(same?L.ch:'',first?was:now,same?L:null);} if(!first&&TS.on&&TS.cur)SD.out=TS.cur; SD.k=k;
     if(!first)return;
   }else if(SD.k&&SD.k!==k)sdFlush();
   const no=SD.to; SD.k=k; SD.at=now; SD.pend+=Math.min(gap,most);
@@ -286,7 +289,7 @@ function sdAskSay(yes){
   else if(view==='rev'&&TS.on&&!TS.cur){if(SD.over==='goal'&&!sdGoal()){SD.over=0;tmSitNext();}else tmSitRender();}   /* the last screen says the minutes; with them left out the amount may not be reached */
 }
 /* back after Pause or on the last screen: the same session, or another with the same amount when he was away for ninety minutes */
-function sdBack(){const L=SD.live, now=Date.now(), gone=!!L&&now-SD.at>=SD_LONG;if(gone){sdBegin(L.ch);if(TS.on&&TS.cur)SD.out=TS.cur;}SD.last=SD.at=SD.re=now;return gone;}
+function sdBack(){const L=SD.live, now=Date.now(), gone=!!L&&now-SD.at>=SD_LONG;if(gone){sdBegin(L.ch,0,L);if(TS.on&&TS.cur)SD.out=TS.cur;}SD.last=SD.at=SD.re=now;return gone;}
 function sdPause(on){
   if(on){sdTouch();SD.paused=true;sdHold();}else{SD.paused=false;sdBack();}
   if(view==='rev'&&TS.on)tmSitRender();
@@ -307,7 +310,7 @@ function sdAnswer(k,id,g,o){
   L.t[b]=(L.t[b]||0)+ms; L.a++; if(word){L.nw++;L.nc+=nc;} if(k==='p'||k==='w'||k==='c')L.w++;
   L.e=SD.at=SD.to=now; SD.re=0; L.day=tmToday();
   const rec=sdMine(L.day), A=rec.a=rec.a||{}, keys=new Set(String(A[DEVICE.id]||'').split(',').map(mgTokKey));
-  const gap=o.gap!==undefined?o.gap:word?-1:sdSince(tmWordSt(id));
+  const gap=o.gap!==undefined?o.gap:word?-1:knSince(knGet(id,'w'),tmToday());
   const it={t:Math.floor((now-tmMs(L.day))/1000),k,g:word?Math.min(9,nc):g,id,s:whole?ms/1000+(was||0):0,gap:gap>=0?gap:null};
   let tok=sdTok(it); while(keys.has(mgTokKey(tok))){it.t++;tok=sdTok(it);}   /* the same word again within the second, after an undo */
   A[DEVICE.id]=A[DEVICE.id]?A[DEVICE.id]+','+tok:tok;
@@ -315,10 +318,6 @@ function sdAnswer(k,id,g,o){
   if(SD.ask&&!SD.ask.tok&&!SD.ask.put){SD.ask.tok=name;SD.ask.k=b;}
   delete SD.back[ref]; sdPut(); save(); return name;   /* stored by itself: a drill that changes no card has nothing else to save (save() writes once a tap) */
 }
-/* days since a card was last right: the day itself is kept since v92 (`y`); before that, the last write if it was right */
-function sdSince(t){const y=t&&(t.y||(t.g===3?t.l:''));return y?Math.max(0,tmNum(tmToday())-tmNum(y)):-1;}
-/* an FSRS card's: the day kept with it, or, before v92, its last review if it came through that one */
-function sdSinceCard(c){const y=c&&c.st!==undefined&&(c.y||(c.st==='rev'&&c.last?tmDay(c.last):''));return y?Math.max(0,tmNum(tmToday())-tmNum(y)):-1;}
 /* change one answer of this device's in place */
 function sdEdit(name,f){
   const [day,key]=String(name).split(' '), A=sdDay(day).a; if(!A||!A[DEVICE.id])return null; let got=null;
@@ -337,7 +336,7 @@ function sdUndo(name){
 function sdPut(){
   const L=SD.live; if(!L)return; const rec=sdMine(tmDay(L.s)), list=rec.s=Array.isArray(rec.s)?rec.s:[];
   const i=list.findIndex(x=>x.dv===L.dv&&x.s===L.s), t={}; for(const k in L.t)if(L.t[k])t[k]=Math.round(L.t[k]);
-  const ent={s:L.s,e:L.e,dv:L.dv,ch:L.ch,t,nc:L.nc,nw:L.nw,w:L.w,a:L.a}; if(L.x)ent.x=L.x;
+  const ent={s:L.s,e:L.e,dv:L.dv,ch:L.ch,t,nc:L.nc,nw:L.nw,w:L.w,a:L.a}; if(L.o)ent.o=L.o; if(L.x)ent.x=L.x;
   if(i<0&&!L.a&&!Object.keys(t).length)return;            /* nothing in it yet */
   if(i>=0)list[i]=ent; else list.push(ent);
   const D=sdDays(), keep=tmAdd(tmToday(),-SD_KEEP); for(const d in D)if(d<keep)delete D[d];
@@ -365,12 +364,27 @@ function sdLoad(){
 /* What he chose the last time (`S.settings.goal`): minutes, new characters, or until he stops. It is remembered and
    never set for him; thirty minutes stands on the button until he has chosen once. */
 const SD_CHOICES=[['m10','10 minutes'],['m20','20 minutes'],['m30','30 minutes'],['m45','45 minutes'],['m60','60 minutes'],['c5','5 new characters'],['c10','10 new characters'],['c15','15 new characters'],['free','Until I stop']];
-function sdChoice(){const g=S.settings.goal;return SD_CHOICES.some(x=>x[0]===g)?g:'m30';}
+function sdChoice(){const g=S.settings.goal;return SD_CHOICES.some(x=>x[0]===g)&&!(g[0]==='c'&&sdWhat()==='read')?g:'m30';}   /* Refresh has no new characters to count */
+/* what Start studies (`S.settings.what`, js/refresh.js): new words, writes and a quarter of Refresh (the default), writes only, or
+   Refresh only. Before the first 聽寫 is behind there is nothing to refresh, and it is writes only. */
+const SD_WHAT=[['both','Both'],['write','Write only'],['read','Refresh only']];
+function sdWhat(){const w=S.settings.what;return !rfAny()?'write':w==='write'||w==='read'?w:'both';}
 const sdChoiceName=g=>(SD_CHOICES.find(x=>x[0]===g)||SD_CHOICES[2])[1];
 /* a session begun with Start and not finished: Start goes on with it */
 function sdOpen(){const L=SD.live;return !!(L&&L.ch&&!SD.over&&L.day===tmToday()&&Date.now()-SD.at<SD_LONG);}
-/* the sitting starts: a session begun today with Start goes on, otherwise a new one with the last choice */
-function sdStart(){if(sdOpen()){SD.last=SD.at=SD.re=Date.now();SD.paused=false;return;}sdBegin(sdChoice());SD.last=Date.now();}
+/* the sitting starts: a session begun today with Start goes on, otherwise a new one with the last choice. `src` is 'write' or
+   'read' when he asked for that section of Review by name; `sc`: which words Refresh is over */
+function sdStart(src,sc){
+  if(sdOpen()&&src!=='read'&&!(src==='write'&&SD.live.o==='r')){SD.last=SD.at=SD.re=Date.now();SD.paused=false;return;}
+  const w=sdWhat(), o=src==='read'||!src&&w==='read'?'r':w==='both'?'':'w';
+  sdBegin(src==='read'?rfPref().g:sdChoice(),0,{o,sc:o==='r'?sc||'all':''}); SD.last=Date.now();
+}
+/* does Start bring a card? The same choice as sdStart's: the open session as it is, or a new one with what he chose.
+   `waits`: is there a write today */
+function sdCan(waits){
+  const L=sdOpen()?SD.live:null, w=sdWhat(), o=L?L.o:w==='read'?'r':w==='both'?'':'w';
+  return o==='r'?!!rfNext(false,L&&L.sc):waits||!o&&(L?L.ch:sdChoice())[0]!=='c'&&!!rfNext(true);
+}
 /* '' go on; 'drain' the characters chosen are met: write the ones shown, show no more; 'over' the time is up */
 function sdGoal(){
   const L=SD.live; if(!L||!L.ch||L.ch==='free')return ''; const n=+L.ch.slice(1);
@@ -390,15 +404,23 @@ function sdProgress(){
 function sdChange(){
   const now=sdChoice(), of=k=>SD_CHOICES.filter(x=>x[0][0]===k).map(([g,t])=>`<button class="${g===now?'on':''}" aria-pressed="${g===now}" onclick="sdChoose('${g}')">${k==='f'?t:t.split(' ')[0]}</button>`).join('');
   const m=shHost();
-  m.innerHTML=`<div class="modal-card"><div class="sheet-h"><b>How much?</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
-    <div class="lab">Minutes</div><div class="fopts">${of('m')}</div><div class="lab dlab">New characters</div><div class="fopts">${of('c')}</div><div class="fopts" style="margin-top:12px">${of('f')}</div>
+  const w=sdWhat(), what=rfAny()?`<div class="lab">What</div><div class="fopts">${SD_WHAT.map(([k,t])=>`<button class="${k===w?'on':''}" aria-pressed="${k===w}" onclick="sdPick('${k}')">${t}</button>`).join('')}</div>
+    <div class="small muted sd-what">${w==='both'?'New words and writing, with a quarter of the time on Refresh: flashcards of the past lessons.':w==='write'?'New words and writing.':'Flashcards of the past lessons, no writing.'}</div>`:'';
+  m.innerHTML=`<div class="modal-card"><div class="sheet-h"><b>${what?'What, and how much?':'How much?'}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
+    ${what}<div class="lab${what?' dlab':''}">Minutes</div><div class="fopts">${of('m')}</div>${w==='read'?'':`<div class="lab dlab">New characters</div><div class="fopts">${of('c')}</div>`}<div class="fopts" style="margin-top:12px">${of('f')}</div>
     <div class="small muted br-foot">You can stop at any word, whatever you choose.</div></div>`;
   m.style.display='flex';
 }
+/* A choice made while a session is open is that session's too; one that is over stays over, and Start begins one with it. */
 function sdChoose(g){
-  S.settings.goal=g; if(sdOpen()){SD.live.ch=g;sdPut();}   /* a session that is over stays over: Start begins one with this */
+  S.settings.goal=g; if(sdOpen()&&!(SD.live.o==='r'&&g[0]==='c')){SD.live.ch=g;sdPut();}
   save(); shClose();
-  if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitRender();
+  if(view==='home')renderHome(); else if(view==='rev'&&TS.on)tmSitRender(); else if(view==='set')renderSet();
+}
+function sdPick(w){
+  S.settings.what=w; const L=SD.live;
+  if(sdOpen()){if(w==='both')delete L.o;else L.o=w==='read'?'r':'w';if(w==='read'){L.sc='all';if(L.ch[0]==='c')L.ch=sdChoice();}sdPut();}
+  save(); sdChange(); if(view==='home')renderHome();
 }
 
 /* ============ WHAT THE SCREENS SAY ============ */
@@ -412,7 +434,7 @@ function sdPace(){
 /* the next dated set or test after today, and how it stands: {ev, n, rd: ready, on: started} */
 function sdReady(){
   let ev=null; try{ev=tmNextDated();}catch(e){} if(!ev)return null;
-  return {day:ev.day,kind:ev.kind,l:ev.l,n:ev.ids.length,rd:tmReady(S.cards,ev.ids),on:ev.ids.filter(id=>{const t=tmWordSt(id);return t&&t.l;}).length};
+  return {day:ev.day,kind:ev.kind,l:ev.l,n:ev.ids.length,rd:tmReady(S.cards,ev.ids,tmToday()),on:ev.ids.filter(id=>{const t=tmWordSt(id);return t&&t.l;}).length};
 }
 function sdEvName(e){return e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam';}
 /* how many new characters each word brings when the words are learned one after the other: asked word by word, in that order */
@@ -421,16 +443,22 @@ const sdCharsNext=()=>{const used=new Set();return id=>{const w=tmW(id);if(!w||!
    second day's write, what gets written is said, and how much of it is ready. Kept until the deck or the choice changes. */
 let SD_FACT=null;
 function sdFact(ev){
-  const today=tmToday(), g=sdChoice(), at=[QV,today,g,ev.day,ev.kind].join(); if(SD_FACT&&SD_FACT.at===at)return SD_FACT.h;
-  const r=sdPace(), T=tmGet(), M=tmM(), need=sdNeed(S.cards,ev.ids,r,sdCharsNext()), sum=sdSum(sdDay(today)); let h='';
+  const today=tmToday(), g=sdChoice(), at=[QV,today,g,sdWhat(),ev.day,ev.kind].join(); if(SD_FACT&&SD_FACT.at===at)return SD_FACT.h;
+  const r=sdPace(), T=tmGet(), M=tmM(), need=sdNeed(S.cards,ev.ids,r,sdCharsNext(),ev.day), sum=sdSum(sdDay(today)); let h='';
   if(need>0){
     const near=tmNum(ev.day)-tmNum(today)<=21;   /* further off than three weeks, what a day's amount gets is not worth working out */
     const guess=!(r.nc.own||r.w.own&&!sdInSet(ev).chars), amt=g==='free'?sdUsual():+g.slice(1);
-    const o=g[0]==='c'?{nc:amt,usedNc:sum.nc}:{min:amt,used:sum.min*60}, got=near?sdPlay(T,M,S.cards,S.hard,today,ev,o,r,sdCharsNext()):null, n=ev.ids.length, by=tmWhen(ev.day,today);
+    const o=sdToward(g,amt,ev), got=near&&o?sdPlay(T,M,S.cards,S.hard,today,ev,o,r,sdCharsNext()):null, n=ev.ids.length, by=tmWhen(ev.day,today);
     const gets=!got||!got.on?'':got.rd>=got.on?`gets you to ${got.rd===n?'all '+n:got.rd+' of '+n} ready by ${by}`:`gets ${got.on===n?'all '+n:got.on+' of '+n} written by ${by}${got.rd?', '+got.rd+' of them ready':''}`;
     h=`About ${sdDur(Math.max(1,need/60))} more at your pace${guess?' (a guess so far)':''}.${gets?` ${amt} ${g[0]==='c'?'new characters':'minutes'} a day ${gets}.`:''}`;
   }
   SD_FACT={at,h}; return h;
+}
+/* the part of a day's amount that goes to writing, for sdPlay: new characters as chosen, or minutes less Refresh's part;
+   null when he has chosen Refresh alone */
+function sdToward(g,amt,ev){
+  const w=sdWhat(), today=tmToday(), sum=sdSum(sdDay(today)); if(w==='read')return null; if(g[0]==='c')return {nc:amt,usedNc:sum.nc};
+  const part=w==='both'?1-rfPart(amt,tmNum(ev.day)-tmNum(today)):1; return {min:amt*part,used:sum.min*60*part};
 }
 /* what he usually does on a day he studies, over the last fourteen; thirty minutes until three such days are kept */
 function sdUsual(){const xs=[];for(let i=1;i<=14;i++){const m=sdSum(sdDay(tmAdd(tmToday(),-i))).min;if(m>0)xs.push(m);}return xs.length<3?30:Math.max(5,Math.round(xs.reduce((a,x)=>a+x,0)/xs.length/5)*5);}
@@ -489,11 +517,11 @@ function sdExport(){
   toast('Two files: your sessions and your answers');
 }
 function sdCsv(){
-  const D=sdDays(), ses=[['day','start','end','device','chosen','minutes','new_characters_min','new_words_min','writing_min','reading_min','listening_min','sentences_min','grammar_min','paper_min','new_characters','new_words','words_written','answers','lesson','note']];
+  const D=sdDays(), ses=[['day','start','end','device','chosen','minutes','new_characters_min','new_words_min','writing_min','reading_min','listening_min','sentences_min','grammar_min','paper_min','new_characters','new_words','words_written','answers','lesson','note','what']];
   const ans=[['day','time','device','word','pinyin','book','lesson','kind','grade','right','seconds','days_since_right','new_characters','strokes','on']], m1=x=>x?(x/60000).toFixed(1):'';
   Object.keys(D).sort().forEach(day=>{
-    (D[day].s||[]).forEach(x=>{const t=x.t||{};ses.push([day,sdClock(x.s),sdClock(x.e),sdDevice(x.dv),x.ch||'',m1(sdMsOf(x)),m1(t.n),m1(t.m),m1(t.w),m1(t.r),m1(t.l),m1(t.s),m1(t.g),'',x.nc,x.nw,x.w,x.a,'','']);});
-    (D[day].p||[]).forEach(x=>{if(!x.x)ses.push([day,sdClock(x.at),'',sdDevice(x.dv),'','','','','','','','','',x.m,'','','','',x.l?lnLabel(x.l):'',x.n||'']);});
+    (D[day].s||[]).forEach(x=>{const t=x.t||{};ses.push([day,sdClock(x.s),sdClock(x.e),sdDevice(x.dv),x.ch||'',m1(sdMsOf(x)),m1(t.n),m1(t.m),m1(t.w),m1(t.r),m1(t.l),m1(t.s),m1(t.g),'',x.nc,x.nw,x.w,x.a,'','',x.ch?x.o==='r'?'refresh':x.o==='w'?'write':'both':'']);});
+    (D[day].p||[]).forEach(x=>{if(!x.x)ses.push([day,sdClock(x.at),'',sdDevice(x.dv),'','','','','','','','','',x.m,'','','','',x.l?lnLabel(x.l):'',x.n||'','']);});
     sdAnswers(D[day]).forEach(o=>{
       const w=tmW(o.id), gp=/^g:/.test(o.id)&&GP[o.id.slice(2)], word=o.k==='n'||o.k==='c', l=w&&w.l||gp&&gp.l||0;
       ans.push([day,sdClock(tmMs(day)+o.t*1000),sdDevice(o.dv),w?w.t:gp?gp.p.t:o.id,w?w.p:'',l?bookOf(l):'',l?lnInBook(l):'',SD_ANS[o.k]||o.k,word?'':o.g,o.k==='n'?'':o.k==='c'||+o.g>=3?1:0,o.s,o.gap>=0?o.gap:'',word?o.g:'',w?sdHan(w.t).reduce((a,c)=>a+sdStrokes(c),0)||'':'','ncpwa'.includes(o.k)?(o.pad?'screen':'paper'):'']);});

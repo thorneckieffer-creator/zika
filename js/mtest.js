@@ -43,16 +43,20 @@ function mtApply(wid,r){
      with every other (js/term.js, tmWrite): ★ written right, any other pile a miss. Its cards and lists are the ladder's. */
   if(tmOnLadder(wid)){tmWrite(wid,r==='m'?3:1);return;}
   S.hard=(S.hard||[]).filter(x=>x!==wid);
-  if(r==='m'){markMastered(wid);return;}
-  if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]={};return;}
-  untrackWord(wid);trackWord(wid);
+  /* how long the word had held goes on from here (js/know.js): ★ is a write of today that was right, any other pile one
+     that was not, and a pile of a word he cannot read says as much of its reading. A word with nothing proved keeps an empty card. */
+  const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday())}:{};};
+  if(r==='m'){const n=next('prod',3);markMastered(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],n);return;}
+  const w=next('prod',1), rd=next('rec',r==='h'||r==='s'?1:2);
+  if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]=w;return;}
+  untrackWord(wid);trackWord(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],w);if(S.settings.modes.rec)Object.assign(S.cards[cardId(wid,'rec')],rd);
   if(r!=='l')addHard(wid);
   if(r==='h'){S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);}
 }
 function mtMark(r){
   {const T=mtGet(),wid=T.order[T.i];if(wid){const lk=dkey(new Date());MT.stack.push({wid,i:T.i,cards:JSON.parse(JSON.stringify(MODES.map(m=>S.cards[cardId(wid,m)]||null))),log:JSON.stringify(S.log[lk]||null),lk,hard:isHard(wid),pick:(S.pick||[]).includes(wid),prev:T.res[wid]||null});if(MT.stack.length>50)MT.stack.shift();}}
   const T=mtGet(),wid=T.order[T.i];if(!wid)return;
-  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,{m:3,h:1}[r]||2); T.res[wid]=r;mtApply(wid,r);haptic(r==='h'?'again':'good');
+  MT.stack[MT.stack.length-1].sd=sdAnswer('w',wid,r==='m'?3:1); mtApply(wid,r);T.res[wid]=r;haptic(r==='h'?'again':'good');
   T.i++;MT.revealed=false;save();
   mtRender();
 }
@@ -101,7 +105,7 @@ function mtRenderBase(){
 function mtRenderLookup(){
   try{if(!MT.revealed)return;const T=mtGet(),wid=T.order[T.i];const st=document.querySelector('#vDrill .stage');if(wid&&st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(byId[wid].t));}catch(e){}
 }
-/* B1 L1–L8 are owned: every word not parked yet is marked mastered (the sheet that offers it asks first) */
+/* B1 L1–L8 are owned: every word not parked yet is marked known, ★ (the sheet that offers it asks first) */
 function mtOwnEarly(){
   let n=0;
   WORDS.filter(w=>w.l<=8&&!isName(w)).forEach(w=>{if(!(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt))){markMastered(w.id);n++;}});

@@ -59,7 +59,7 @@ const visit = `(async ({ max, share, how, seed }) => {
   go('rev'); if (!TS.on) tmSitStart();
   let given = 0; const ch = new MessageChannel(), tap = () => new Promise(ok => { ch.port1.onmessage = ok; ch.port2.postMessage(0); });   /* each answer is a tap of its own: the app stores once a tap */
   while (TS.cur && given < share) {
-    const words = new Set([...__done, ...out.map(x => x.id)]); if (words.size >= max && !words.has(TS.cur)) break;
+    const words = new Set([...__done, ...out.filter(x => x.kind !== 'read').map(x => x.id)]); if (words.size >= max && (TS.kind === 'read' || !words.has(TS.cur))) break;   /* the flashcards of the past lessons (v93) come in between and count for nothing here */
     const id = TS.cur, kind = TS.kind; tmSitReveal();
     if (given === share - 1 && how === 'turned') return { out, left: 'turned over ' + id };
     const x = die(), g = kind === 'new' ? (x < .15 ? 3 : 2) : kind === 'again' ? 3 : x < .12 ? 1 : x < .2 ? 2 : 3;
@@ -73,6 +73,7 @@ const visit = `(async ({ max, share, how, seed }) => {
   return { out, left: TS.cur ? 'between' : 'done' };
 })`;
 
+const wrote = x => x.kind !== 'read';
 async function walk(srv, name) {
   const way = WAYS[name], B = await chrome(), bad = [], errors = [], rows = []; let seed = 11, answers = 0, closes = 0, kept = 0, gaveUp = 0;
   const { targetId } = await B.send('Target.createTarget', { url: 'about:blank' }), { sessionId: s } = await B.send('Target.attachToTarget', { targetId, flatten: true });
@@ -97,8 +98,8 @@ async function walk(srv, name) {
       const made = []; let left = '';
       const HOW = ['turned', 'instant', 'refused', 'between', 'refused for good']; let k = 0;
       while (left !== 'done') {
-        const how = HOW[k++ % 5], r = await js(`window.__done=${JSON.stringify([...new Set(made.map(x => x.id))])};${visit}(${JSON.stringify({ max: n === Infinity ? 1e9 : n, share: Math.max(9, Math.ceil(a.plan.left / 12)) + (k % 5), how, seed: seed += 97 })})`.replace('Infinity', '1e9'));
-        made.push(...r.out); left = r.left; const was0 = r.stored; const full = n !== Infinity && new Set(made.map(x => x.id)).size >= n;
+        const how = HOW[k++ % 5], r = await js(`window.__done=${JSON.stringify([...new Set(made.filter(wrote).map(x => x.id))])};${visit}(${JSON.stringify({ max: n === Infinity ? 1e9 : n, share: Math.max(9, Math.ceil(a.plan.left / 12)) + (k % 5), how, seed: seed += 97 })})`.replace('Infinity', '1e9'));
+        made.push(...r.out); left = r.left; const was0 = r.stored; const full = n !== Infinity && new Set(made.filter(wrote).map(x => x.id)).size >= n;
         const mem = how === 'instant' && r.left === 'instant' ? null : await js('JSON.stringify([S.cards,S.log])');
         if (r.left === 'instant') { closes++; await ready(); } else await load();
         const back = await js('JSON.stringify([S.cards,S.log])');
@@ -108,14 +109,15 @@ async function walk(srv, name) {
         if (full && left !== 'done') { left = 'done'; }
         if (k > 60) { say('the sitting does not end'); break; }
       }
-      const b = await deckNow(), last = {}; for (const x of made) last[x.id] = x; answers += made.length;
+      const b = await deckNow(), last = {}, seen = {}; for (const x of made) (wrote(x) ? last : seen)[x.id] = x; answers += made.length;
       const lost = Object.values(last).filter(x => Math.abs((b.cards[x.id + ':prod'] || {}).last - x.at) > 1000 || !b.cards[x.id + ':prod']); if (lost.length) say(`${lost.length} writes are not on their cards (${lost.slice(0, 4).map(x => x.id).join(', ')})`);
+      const lostR = Object.values(seen).filter(x => Math.abs((b.cards[x.id + ':rec'] || {}).last - x.at) > 1000); if (lostR.length) say(`${lostR.length} flashcards are not on their cards (${lostR.slice(0, 4).map(x => x.id).join(', ')})`);
       const counted = made.filter(x => x.counted).length, d = total(b.log) - total(a.log); if (d !== counted) say(`the counts went up by ${d}, ${counted} answers were counted`);
       const graded = made.filter(x => x.kind !== 'new' || x.g === 3).length; if (counted !== graded) say(`${graded} answers graded, ${counted} counted`);
-      const moved = Object.keys(b.cards).filter(id => !last[id.replace(/:prod$/, '')] && JSON.stringify(a.cards[id]) !== JSON.stringify(b.cards[id])); if (moved.length) say(`${moved.length} cards nobody touched moved (${moved.slice(0, 4).join(', ')})`);
+      const moved = Object.keys(b.cards).filter(id => !(/:rec$/.test(id) ? seen[id.slice(0, -4)] || last[id.slice(0, -4)] : last[id.replace(/:prod$/, '')]) && JSON.stringify(a.cards[id]) !== JSON.stringify(b.cards[id])); if (moved.length) say(`${moved.length} cards nobody touched moved (${moved.slice(0, 4).join(', ')})`);
       const gone = Object.keys(a.cards).filter(id => !b.cards[id]); if (gone.length) say(`${gone.length} cards are gone`);
-      const rights = {}; for (const x of made) if (x.g === 3) rights[x.id] = (rights[x.id] || 0) + 1; const twice = Object.keys(rights).filter(id => rights[id] > 1); if (twice.length) say(`written right and asked again the same day: ${twice.slice(0, 4).join(', ')}`);
-      for (const x of Object.values(last)) { const t = (b.cards[x.id + ':prod'] || {}).t; if (!t) continue; const firstG = made.find(y => y.id === x.id && y.kind !== 'new') || x; if (t.r > 0 && !(t.d > day)) say(`${x.id} written today and due ${t.d}`); if (firstG.g === 1 && t.d !== DAYS[DAYS.indexOf(day) + 1] && day !== DAYS[14]) say(`${x.id} missed today and back on ${t.d}`); }
+      const rights = {}; for (const x of made) if (x.g === 3) { const id = x.id + (wrote(x) ? '' : ' read'); rights[id] = (rights[id] || 0) + 1; } const twice = Object.keys(rights).filter(id => rights[id] > 1); if (twice.length) say(`written right and asked again the same day: ${twice.slice(0, 4).join(', ')}`);
+      for (const x of Object.values(last)) { const t = (b.cards[x.id + ':prod'] || {}).t; if (!t) continue; const firstG = made.find(y => y.id === x.id && wrote(y) && y.kind !== 'new') || x; if (t.r > 0 && !(t.d > day)) say(`${x.id} written today and due ${t.d}`); if (firstG.g === 1 && t.d !== DAYS[DAYS.indexOf(day) + 1] && day !== DAYS[14]) say(`${x.id} missed today and back on ${t.d}`); }
       if (n === Infinity && (b.plan.left || b.plan.again.length)) say(`the set is done and ${b.plan.left + b.plan.again.length} are still owed`);
       if (made.length && (!b.line || b.line.done !== b.plan.done)) say(`the term's line says ${b.line && b.line.done} done, the cards ${b.plan.done}`);
       /* what the eve pass alone asked for (a word due on a later day, pulled forward for tomorrow's 聽寫) goes back to its own day when it was not reached */

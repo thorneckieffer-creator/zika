@@ -75,7 +75,7 @@ function homeNext(T,M,today,ev){
   const p=tmNow(), waits=p.left+p.again.length>0, now=tmEvents(T,M,today).filter(e=>e.day===today&&e.ids.length), next=tmNextSet(T,M,S.cards,today);
   let h='';
   if(ev){
-    const rd=tmReady(S.cards,ev.ids), n=ev.ids.length, has=sdInSet(ev), s=k=>k===1?'':'s', name=bookOf(ev.l)===bookOf(shLesson())?'Lesson '+lnInBook(ev.l):'Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l), when=tmWhen(ev.day,today);
+    const rd=tmReady(S.cards,ev.ids,today), n=ev.ids.length, has=sdInSet(ev), s=k=>k===1?'':'s', name=bookOf(ev.l)===bookOf(shLesson())?'Lesson '+lnInBook(ev.l):'Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l), when=tmWhen(ev.day,today);
     const in_=[has.chars?`${has.chars} new character${s(has.chars)}${has.got?` (${has.got} met so far)`:''}`:'',has.old?`${has.old} word${s(has.old)} made of characters you have met`:''].filter(Boolean).join(' · '), fact=sdFact(ev);
     h=`<div class="row spread next-h"><div class="hero-line">${sdEvName(ev)} · ${name} · ${when.charAt(0).toUpperCase()+when.slice(1)}</div><span class="link small" role="button" tabindex="0" onclick="${homeRehearse(ev)}">${homeMock(ev,today)?'Mock test':'Rehearse'} ›</span></div>
       <button type="button" class="next-bar" onclick="libLessonSheet(${ev.l})" aria-label="${rd} of ${n} ready; open the lesson’s words"><span class="sbar"><i style="width:${Math.round(100*rd/n)}%"></i></span><span class="next-n">${rd} of ${n} ready</span></button>
@@ -83,8 +83,9 @@ function homeNext(T,M,today,ev){
   }else h=`<div class="hero-line">${waits?'No 聽寫 or test ahead':'Everything due today is written'}</div>`;
   /* one filled button: Start, with what he chose the last time; when nothing waits, the way to what else there is */
   const g=sdChoice(), start=sdOpen()?'Carry on':'Start · '+(g==='free'?'until I stop':sdChoiceName(g));
-  const go=waits?`<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
-    :`${ev?'<div class="small next-fact">Everything due today is written.</div>':''}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button></div>${next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:''}`;
+  const can=sdCan(waits), written=!waits&&ev?'<div class="small next-fact">Everything due today is written.</div>':'';
+  const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
+    :`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
   return `<div class="card hero today">${now.length?`<div class="next-now">${now.map(e=>homeEvRow(e,today)).join('')}</div>`:''}<div class="hero-body">${h}${go}</div></div>`;
 }
 /* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
@@ -94,7 +95,13 @@ function homeStudy(today){
   const bars=days.map(d=>{const tip=name(d.day)+' · '+(d.m?sdDur(d.m):d.on?(d.day<sdFrom()?'studied, before the clock was kept':'less than a minute'):'no study kept');
     return `<button type="button" class="${d.day===today?'now':''}" title="${tip}" aria-label="${tip}" onclick="homeDaySheet('${d.day}')">${d.m?`<i style="height:${Math.max(8,Math.round(100*d.m/top))}%"></i>`:d.on?'<i class="stub"></i>':''}</button>`;}).join('');
   return `<div class="card strip"><div class="row spread"><div class="lab" style="margin:0">My study</div><span class="link small" role="button" tabindex="0" onclick="sdPaperSheet()">+ Time on paper</span></div>
-    <div class="small mline">${sdLine()}</div><div class="mbars">${bars}</div><div class="row spread small muted mends"><span>${name(days[0].day)}</span><span>today</span></div></div>`;
+    <div class="small mline">${sdLine()}</div><div class="mbars">${bars}</div><div class="row spread small muted mends"><span>${name(days[0].day)}</span><span>today</span></div>${homeWeek()}</div>`;
+}
+/* the week in a line, from Sunday noon to Monday noon (js/know.js counts it); it opens Brain → Progress */
+function homeWeek(){
+  const today=tmToday(), mon=knMonday(today), h=new Date().getHours();
+  if(!(today===tmAdd(mon,6)&&(h>=12||h<4))&&!(today===mon&&h>=4&&h<12))return '';
+  const t=brWeekH(); return t?`<div class="br-week small" role="button" tabindex="0" onclick="brGo('progress')">${t}</div>`:'';
 }
 /* 3. what is coming after that: the next three dated things */
 function homeComing(T,M,today,next){
@@ -117,7 +124,7 @@ function homeEvRow(e,today){
   if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
   const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
   if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
-  const ready=tmReady(S.cards,e.ids), mock=homeMock(e,today);
+  const ready=tmReady(S.cards,e.ids,today), mock=homeMock(e,today);
   return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${e.ids.length} words · ${ready} ready</div>
     <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
@@ -196,19 +203,19 @@ function homeOlder(){
 }
 function homeStats(){
   const trackedWords=WORDS.filter(w=>tracked(w.id));
-  const mature=Object.values(S.cards).filter(c=>c.st==='rev'&&c.S>=21).length;
+  const held=new Set(['r','w'].flatMap(x=>brHeld(x).ids)).size;
   const charSet=new Set(), tradDiff=new Set();
   trackedWords.forEach(w=>{ if(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).st!==undefined)){ const tr=[...w.t], si=w.s?[...w.s]:null; tr.forEach((ch,i)=>{ if(/\p{Script=Han}/u.test(ch)){charSet.add(ch); if(si&&(si.length!==tr.length||si[i]!==ch))tradDiff.add(ch);} }); } });
   const a=weekCards(0), b=weekCards(1);
   const st=(k,n,l,cls)=>`<button type="button" class="stat${cls||''}" onclick="homeStatSheet('${k}')"><div class="n">${n}</div><div class="l">${l}</div></button>`;
-  HOME_STAT={deck:trackedWords.length,chars:charSet.size,trad:tradDiff.size,solid:mature,week:a,last:b};
+  HOME_STAT={deck:trackedWords.length,chars:charSet.size,trad:tradDiff.size,held,week:a,last:b};
   return `<div class="card">
     <div class="lab">Progress</div>
     <div class="stats">
       ${st('deck',trackedWords.length+'<span class="d">/'+WORDS.length+'</span>','words in deck')}
       ${st('chars',charSet.size,'characters met')}
       ${st('trad',tradDiff.size,'trad ≠ simp')}
-      ${st('solid',mature,'solid cards')}
+      ${st('held',held,'held 2 weeks')}
       ${st('week',a+'<span class="d"> / '+b+'</span>','this week / last',' wk')}
     </div>
     ${heatmapHtml()}
@@ -290,7 +297,7 @@ function homeStatSheet(k){
     deck:['Words in deck',`<p><b>${n.deck}</b> of the course’s ${WORDS.length} words are in your deck: the words of the lessons you have added.</p>`,to("go('lib')",'Open the Library')],
     chars:['Characters met',`<p><b>${n.chars}</b> different characters are in the words you have started.</p>`,to("go('brain')",'Open Brain')],
     trad:['Trad ≠ simp',`<p><b>${n.trad}</b> of the characters you have met are written differently in simplified Chinese.</p>`,''],
-    solid:['Solid cards',`<p><b>${n.solid}</b> cards of the older books and the grammar have their next review three weeks or more away.</p>`,to("go('catch')",'Open Catch-up')],
+    held:['Held 2 weeks or more',`<p><b>${n.held}</b> words you still read or wrote right after two weeks or more without them. Marks made by hand are not counted.</p>`,to("brGo('progress')",'Open Brain → Progress')],
     week:['This week / last',`<p><b>${n.week}</b> cards graded since Monday; <b>${n.last}</b> in the whole of last week.</p>`,'']}[k];
   if(X)homeSheet(X[0],'<div class="helpb">'+X[1]+'</div>'+X[2]);
 }

@@ -21,6 +21,7 @@ import tapsSpread from './taps/spread.mjs';
 import tapsDevices from './taps/devices.mjs';
 import tapsPace from './taps/pace.mjs';
 import tapsClock from './taps/clock.mjs';
+import tapsRefresh from './taps/refresh.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -437,7 +438,7 @@ export const scenarios = [
      in before it, is not added twice on the next open, and a change of stage is written to today and not to the last entry. */
   { name: 'history-out-of-order', fixture: 'deck', sizes: ['phone'], noShots: true, local: { ...unlinked, shida_b1_fsrs_v2: altered([], S => { S.hist.d.push('2026-11-21'); S.hist.s.push(S.hist.s[S.hist.s.length - 1]); }) }, steps: [
     { name: 'opened', js: `return [S.hist.d.slice(-4), S.hist.s.length === S.hist.d.length]` },
-    { name: 'a-word-moves-on', js: `const last = S.hist.s[S.hist.s.length - 1], i = S.hist.d.indexOf(dkey(new Date())), was = S.hist.s[i]; const w = WORDS.find(x => wordStage(x.id) === 0); markMastered(w.id); go('brain');
+    { name: 'a-word-moves-on', js: `const last = S.hist.s[S.hist.s.length - 1], i = S.hist.d.indexOf(dkey(new Date())), was = S.hist.s[i]; const w = WORDS.find(x => tlDigit(x.id) === 0); markMastered(w.id); go('brain');
         return [S.hist.d.slice(-4), S.hist.s[i] !== was ? 'today was rewritten' : 'TODAY WAS NOT', S.hist.s[S.hist.s.length - 1] === last ? 'the later day was left alone' : 'THE LATER DAY WAS OVERWRITTEN']` },
     { name: 'open-again', reload: true },
     { name: 'no-second-today', js: `go('brain'); const t = dkey(new Date()); return [S.hist.d.slice(-4), S.hist.d.filter(d => d === t).length]` },
@@ -632,7 +633,7 @@ export const scenarios = [
         L5.ok(p.day === '2027-01-03' && all.every(id => tmWordSt(id)), 'a word of Lesson 5 has not been started by the eve of its test');
         L5.ok(all.every(id => due.includes(id) || recent.includes(id)) && due.length > 0, 'the eve of the lesson test does not ask for every word of Lesson 5 not written right in the last two days: ' + due.length + ' asked, ' + recent.length + ' written lately, ' + all.length + ' words');
         return [p.day, p.total, due.length, recent.length, all.length]` },
-    { name: 'monday-the-test', js: `L5.day(); const p = L5.next(); L5.day(); go('home'); return [p.day, p.total, tmReady(S.cards, L5.sets(L5.l).flat()), L5.sets(L5.l).flat().length]`, noShot: true },
+    { name: 'monday-the-test', js: `L5.day(); const p = L5.next(); L5.day(); go('home'); return [p.day, p.total, tmReady(S.cards, L5.sets(L5.l).flat(), tmToday()), L5.sets(L5.l).flat().length]`, noShot: true },
     { name: 'library-lesson-5', js: `shOpenLesson(L5.l); return [...document.querySelectorAll('#shSheet .lib-wsl .rw')].slice(0, 3).map(r => r.textContent.replace(/\\s+/g, ' ').trim().slice(0, 90))` },
     { name: 'library-lesson-8', js: `shClose(); shOpenLesson(L5.l + 3); const rw = [...document.querySelectorAll('#shSheet .lib-wsl .rw')].find(r => r.textContent.includes('EMBA'));
         const g = rw && rw.previousElementSibling, id = LESSON_WORDS[L5.l + 3].find(w => w.t.startsWith('EMBA')).id;
@@ -661,14 +662,14 @@ export const scenarios = [
         LB.ok(cw && cw.cid && byId[cw.cid] && bookOf(byId[cw.cid].l) === 3, '期中考 is not a class word the course now teaches');
         LB.ok(a && a.cid && b && b.cid && a.lv <= 3 && b.lv <= 3, '它 and 其實 are not Core 1000 words the course now teaches');
         LB.before = { own: myOwnIds().length, cls: cwMeter(cwIdx().list), core: lvCoreMeter(), st: [lvState(cw.cid), lvState(a.cid), lvState(b.cid)] };
-        LB.ok(LB.before.st.every(s => s < 2), 'the fixture already reads one of the three words: ' + LB.before.st);
+        LB.ok(LB.before.st.every(s => s < 3), 'the fixture already reads one of the three words: ' + LB.before.st);
         /* the three words exactly as v78 took them in: a class word under the id the list gave it then, two Core words under ids of his own */
         cwTopic(); lvCoreTopic();
         const x = myAdd(cw.t, cw.p, cw.m, [CW_TOPIC], 'uc31-ik109s'); Object.assign(d.w[x.id], { cls: cw.l, cd: '2026-12-10', cm: cw.m, tap: 1 });
         LB.ids = [x.id];
         for (const r of [a, b]) { const m = byId[r.cid].m, y = myAdd(r.f[0], r.p, m, [LV_CORE_TOPIC]); Object.assign(d.w[y.id], { core: r.i, cd: '2026-12-10', cm: m }); LB.ids.push(y.id); }
-        LB.ids.forEach(id => myRate(id + ':rec', 4)); save();
-        LB.ok(LB.ids.every(id => lvMyState(id) === 2), 'the three words are not read in My words');
+        LB.ids.forEach(id => { myRate(id + ':rec', 4); d.c[id + ':rec'].k.p = 7; }); save();   /* read right again after a week */
+        LB.ok(LB.ids.every(id => lvState(id) === 3), 'the three words are not read in My words');
         LB.cards = JSON.stringify(d.c); LB.words = JSON.stringify(d.w); LB.rows = { cw, a, b };
         return LB.ids.join(' ');` },
     { name: 'the-lists-still-hold-them', js: `
@@ -691,7 +692,7 @@ export const scenarios = [
         const card = document.querySelector('#shSheet .modal-card'); LB.ok(card && card.scrollWidth <= card.clientWidth + 1, 'the sheet scrolls sideways');
         const seen = card.querySelector('.mw-st').innerText.replace(/\\s+/g, ' ').trim(); shClose();
         cwShow(); await LB.wait();
-        LB.ok(cwState(cw) === 2 && cwMine(cw) === LB.ids[0], 'From class does not find his word for 期中考');
+        LB.ok(cwState(cw) === 3 && cwMine(cw) === LB.ids[0], 'From class does not find his word for 期中考');
         go('my'); await LB.wait();
         LB.ok(JSON.stringify(d.c) === LB.cards && JSON.stringify(d.w) === LB.words, 'looking at the lists changed a word or a card of My words');
         LB.ok(document.documentElement.scrollWidth <= innerWidth, 'My words is wider than the window');
@@ -699,7 +700,7 @@ export const scenarios = [
     { name: 'still-studied-and-kept-after-a-reload', js: `
         const q = myQueue(); LB.ok(!LB.ids.some(id => q.fresh.includes(id + ':rec')), 'a word already read is new again');
         LB.ok(LB.ids.every(id => myDeck().c[id + ':rec'].st === 'rev'), 'a card lost its place');
-        return LB.ids.map(id => myDeck().w[id].t + ' ' + lvMyState(id)).join(' · ');` },
+        return LB.ids.map(id => myDeck().w[id].t + ' ' + lvState(id)).join(' · ');` },
     { name: 'open-again', reload: true },
     { name: 'kept-after-a-reload', js: `await cwLoad(); const d = myDeck(), w = d.w['uc31-ik109s'], core = Object.keys(d.w).filter(id => d.w[id].core !== undefined);
         if (!(w && w.t === '期中考' && w.cls && d.c['uc31-ik109s:rec'].st === 'rev')) throw new Error('learned before the course: the class word did not come back as it was');
@@ -809,10 +810,10 @@ export const scenarios = [
         L58.ok(simp.right <= box.right + 1 && simp.left >= box.left - 1, 'the simplified form runs out of the sheet');
         shClose(); dcOpenWord(w.id); await L58.wait(200); L58.fits('the entry of EMBA');
         const entry = document.getElementById('dcSheet').innerText;
-        L58.ok(/Not asked in writing/.test(entry) && !/Not started|not started/.test(entry), 'the entry of EMBA reads as if a write were waiting: ' + entry.replace(/\\s+/g, ' ').slice(0, 160));
+        L58.ok(/not asked in writing/.test(entry) && !/Not started|not started/.test(entry), 'the entry of EMBA reads as if a write were waiting: ' + entry.replace(/\\s+/g, ' ').slice(0, 160));
         L58.ok(entry.includes('高級管理人員工商管理碩士'), 'the entry of EMBA does not give its Chinese name');
-        dcClose(); const all = brBook3(), [lo, hi] = bookRange(3), asked = WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x) && !tmNoHan(x)).length;
-        L58.ok(all.n === asked && asked === WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x)).length - 1, 'Book 3’s bar counts a word that can never be written: ' + all.n + ' of ' + asked);
+        dcClose(); const [lo, hi] = bookRange(3), all = { n: 0 }; for (let l = lo; l <= hi; l++) all.n += brLessonIds(l, 'w').length; const asked = WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x) && !tmNoHan(x)).length;
+        L58.ok(all.n === asked && asked === WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x)).length - 1, 'a lesson’s writing bar counts a word that can never be written: ' + all.n + ' of ' + asked);
         lvCatOpen('pos-Ph'); await L58.wait(); const line = document.getElementById('shSheet').innerText.match(/Its (\\d+) course words/);
         drillCat = 'pos-Ph'; drillScope = 'cat'; const pool = drillWords().length; drillScope = 'lesson'; shClose();
         L58.ok(line && +line[1] === pool, 'the Phrase sheet promises ' + (line && line[1]) + ' words and its drill takes ' + pool);
@@ -913,7 +914,7 @@ export const scenarios = [
     { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
     { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); gramLessonSheet(); const pairs = !!document.querySelector('#shSheet .wp-here'); shClose(); return [gramLesson, pairs]` },   /* v77: the lesson's pairs are in its "…" sheet */
     { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
-    { name: 'library-term-lesson', js: `shOpenLesson(31); const d = document.querySelectorAll('#shSheet .lib-wsl .rw .rdots').length; O.ok(d > 0, 'the term rows show no rungs'); return [d, [...document.querySelectorAll('#shSheet .sacts .btn')].map(b => b.textContent.trim()).slice(0, 4)]` },
+    { name: 'library-term-lesson', js: `shOpenLesson(31); const d = document.querySelectorAll('#shSheet .lib-wsl .rw .kn2').length; O.ok(d > 0, 'the term rows do not say how long their words have held'); return [d, [...document.querySelectorAll('#shSheet .sacts .btn')].map(b => b.textContent.trim()).slice(0, 4)]` },
     { name: 'catch-up-tab', js: `shClose(); go('catch'); return [catchCount(), tmCrashPlan().waiting]` },
     { name: 'settings-strategy', js: `setOpen('stratCard'); return [...document.querySelectorAll('#stratCard .set-row b')].map(e => e.textContent)` },
     { name: 'older-books-cap-in-march', js: `const out = []; let over = 0; __setNow(Date.parse('2027-02-28T09:30:00+08:00')); tmDayTurn();
@@ -1074,26 +1075,26 @@ export const scenarios = [
         C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },
 
   /* v75: one look. The Brain's three bars, the time-lapse (scrub, play, save as picture, the counts it records a
-     day), the mastered shelf by lesson, the sound families (the answer side's line, the family sheet, its drill, keys),
+     day), the shelf of the words held two weeks or more by lesson, the sound families (the answer side's line, the family sheet, its drill, keys),
      Settings in five groups, the key line shown once */
   { name: 'one-look', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-11T09:30:00+08:00'), steps: [
     { name: 'brain-bars', js: `
         window.C = { ok(c, msg) { if (!c) throw new Error('one-look: ' + msg); return c; }, wait: (ms) => new Promise(r => __realSetTimeout(r, ms || 60)) };
         brainView = 'chars'; go('brain'); await C.wait();
         const bars = [...document.querySelectorAll('#vBrain .brbar .brbar-h b')].map(b => b.textContent);
-        C.ok(bars.length === 3 && bars[0] === 'Book 3' && bars[1] === 'Core 1000' && /^TOCFL level [1-5]$/.test(bars[2]), 'the three bars: ' + bars.join(', '));
-        C.ok(document.querySelector('#vBrain > .card') === document.querySelector('#vBrain .brbars'), 'the Brain does not open on the bars');
+        C.ok(bars.length === 2 && bars[0] === 'Core 1000' && /^TOCFL level [1-5]$/.test(bars[1]), 'the two bars: ' + bars.join(', '));
+        C.ok(document.querySelector('#vBrain > .card') === document.querySelector('#vBrain .br-held'), 'the Brain does not open on what has held');
         return bars` },
     { name: 'time-lapse', js: `brGo('time'); await C.wait();   /* v77: the time-lapse is a view of its own */
         const sp = tlSpan(), cv = document.getElementById('tlGrid'); C.ok(sp && cv && cv.height > 0, 'no time-lapse grid');
-        const c = S.hist.c[dkey(new Date())]; C.ok(c && c.length === 3 && c[0] >= c[1] && c[1] >= c[2], 'counts of today: ' + JSON.stringify(c));
+        const c = S.hist.c[dkey(new Date())]; C.ok(c && c.length === 4 && c[0] >= c[1] && c[1] >= c[2], 'counts of today: ' + JSON.stringify(c));
         document.getElementById('tlCard').scrollIntoView(); return { days: sp.z - sp.a, records: S.hist.d.length, counts: c, marks: tlMarks().length }` },
     { name: 'scrub-to-the-start', js: `const sp = tlSpan(); tlGo(sp.a); C.ok(TL.day === sp.a && document.getElementById('tlDate').textContent === tlDayLabel(sp.a), 'scrub'); return document.getElementById('tlDate').textContent + document.getElementById('tlNote').textContent` },
     { name: 'play', js: `const a = TL.day; tlToggle(); await C.wait(400); tlToggle(); C.ok(TL.day > a && !TL.play, 'play did not move the day'); return [a, TL.day]` },
     { name: 'save-as-picture', noShot: true, js: `window.__saved = 0; navigator.canShare = () => true; navigator.share = async o => { window.__saved = o.files[0].size; window.__savedName = o.files[0].name; };
         tlSave(); for (let i = 0; i < 40 && !window.__saved; i++) await C.wait(50); C.ok(window.__saved > 2000, 'no picture'); tlGo(tlSpan().z); return [window.__savedName, window.__saved > 2000]` },
-    { name: 'shelf', js: `brGo('fam'); const rows = [...document.querySelectorAll('#vBrain .rw')].filter(r => /^B\\d L\\d/.test(r.textContent)); C.ok(rows.length || /Nothing mastered yet/.test(document.getElementById('vBrain').textContent), 'no shelf');   /* v77: the shelf is in Families, a row a lesson, its words in the row's sheet */
-        if (rows[0]) rows[0].click(); return { lessons: rows.length, chips: document.querySelectorAll('#shSheet .shchip').length, claimed: document.querySelectorAll('#shSheet .shchip.claimed').length }` },
+    { name: 'shelf', js: `brGo('fam'); const rows = [...document.querySelectorAll('#vBrain .rw')].filter(r => /^B\\d L\\d/.test(r.textContent)); C.ok(rows.length || /has been proved for two weeks yet/.test(document.getElementById('vBrain').textContent), 'no shelf');   /* v77: the shelf is in Families, a row a lesson, its words in the row's sheet */
+        if (rows[0]) rows[0].click(); return { lessons: rows.length, chips: document.querySelectorAll('#shSheet .shchip').length, faded: document.querySelectorAll('#shSheet .shchip.faded').length }` },
     { name: 'answer-side-family', noShot: true, js: `const h = anatomyHtml('請'); C.ok(/sound part/.test(h) && h.includes("phOpen('青')"), 'no sound-part line under 請'); return h.length` },
     { name: 'family-sheet', js: `phOpen('青'); await C.wait(); const rows = document.querySelectorAll('#shSheet .phlist .lvrow'); C.ok(rows.length >= 3, 'the 青 family has ' + rows.length); return rows.length` },
     { name: 'family-drill', js: `phDrill('青'); await C.wait(); C.ok(document.querySelectorAll('#shSheet .lvq button').length >= 2 && document.querySelector('#shSheet .qline'), 'no drill');
@@ -1373,7 +1374,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock })
+  ...Object.entries({ today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

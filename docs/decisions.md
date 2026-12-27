@@ -2,6 +2,27 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-27 — v93, knowing has a length, and Refresh (prompt 13, Release 3)
+
+His words: "I can fully know a character for about a week. Two weeks later, if I haven't reviewed it, I don't remember it"; and for the past lessons "a separate refresher section that's just flashcards, testing pinyin and stuff, and then … a little bit of the spaced repetition on that".
+
+- **The level is the longest gap he came back from, not what a scheduler expects.** Until v92 six places worked out six different answers (a stage from FSRS's stability, a confidence, a ladder rung, a mastery ring, "solid", "mastered"), and marks by hand counted as knowledge in all of them. `js/know.js` is the one rule, and every screen asks it. Reading and writing are never mixed.
+- **The proof is on the card** (`k`, about 50 bytes) and not worked out from the study record, which keeps 200 days and is not on a device still on an older release. On the card it merges, undoes and travels with the answer it came from. A card without one, or answered since by an older release, is read from what it does hold (`knOf`), so there is no migration and no flag.
+- **Where the gap is not known, the lower level stands.** Of his ladder words only those with every write right and their days known get more than "just learned" (five words get 3 days). So on the first day the picture is poor on purpose: on the copy of his deck, 685 words that read "Mastered" became 462 written once in the crash course and 269 marked by hand, and none is at two weeks. Each next right answer gives a word its level at once, because the gap since its last right answer is known from now on.
+- **A ★ from the crash course is one right answer, a mark by hand is none.** The crash course asked him to write the word; the Library's buttons only take his word for it. Hence a colour of its own, plum, that no level has.
+- **"Shaky" and "wrong tone" prove nothing and take nothing away.** Only a miss starts the level again, and the best it had is kept beside it.
+- **Refresh uses the reading cards and `rate()`**, unused for the term's words since v69, with a cap: 14 days until a word has held for two weeks, 28 after. The rule in CLAUDE.md is now "only Refresh, and only on the reading card".
+- **A write and a flashcard of the same word on one day prove one thing.** A word written today is not asked in Refresh; a word read in Refresh today and written after it counts as right today and proves no gap (`seen` in `knNext`), because the answer was in front of him that morning.
+- **A word he could not read is written first**, by a group of its own in the plan, after tomorrow's 聽寫 and before every other date. If it is written right before its day it keeps its rung and its day: the early write is a repair, not a step up.
+- **In a session of both, Refresh gets a quarter by the clock**, not by the number of cards, in fives, and only between two groups of new characters. When the writes have run out it takes the rest.
+- **What his time gets him leaves Refresh its quarter** (`rfPart`). The first version still promised the whole amount to writing; the scenario `taps-clock`, which studies the days it speaks of, found it.
+- **The Library's rings, the wall, the families and the shelf follow one switch** (Read | Write, kept on the device). Two rings for each lesson were tried on paper and did not fit a phone.
+- **What is not started is a line in a lesson's bar, not a pale block:** "just learned, fading" is the palest green, and beside a grey block it could not be told from nothing.
+- **The time-lapse keeps its recorded days.** From v93 a digit means how long the writing has held (5: only marked). Which days are which is read from the length of that day's counts, four numbers instead of three, so a day recorded by a device on an older release is shown as what it is. The two lines stop and start again; joined up they would show a fall that never happened.
+- **"Ready" for a 聽寫 now also means fresh.** A word written well three weeks ago and not since no longer counts.
+- **Notion's Confidence column keeps its four names**, Mastered too, because they are his table's. What feeds them has changed: 3 days or a week is Know, two weeks or more Mastered, a mark by hand Know until it is answered.
+- **The grammar's dots keep their own rule** (the cloze card and the drills); only the words "solid" and "mastered" became "holding" and "holding well". A pattern is not a word he reads or writes.
+
 ## 2026-12-27 — v92, his day, his amount, and a record of his study (prompt 13, Release 2)
 
 His words: "it's up to me how much I get done each day of study. My amount of studying and time in the app can be tracked for data analysis later on"; a hundred words at the start "is pretty overwhelming"; "sometimes, with harder characters, it takes an hour and a half to even begin to learn 15 characters". New in the deck: `S.study` and `S.settings.goal` ([study-data.md](study-data.md)).

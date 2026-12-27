@@ -15,6 +15,9 @@
   /* things you tap. Classic (the default accent): ink buttons, tea-green links, the red mark */
   --brand:var(--ink); --brandFg:var(--bg); --brandInk:var(--acc); --brandT:var(--accT);
   --logo:var(--lant); --logoFg:var(--sealFg);
+  /* how long a word has held (js/know.js): --k1 just learned to --k5 a month, their text, the same faded (--o), and --kh marked by hand */
+  --k1:#dcebe7; --k2:#aed5cd; --k3:#7fbfb3; --k4:#2f9184; --k5:#0b5d54; --k1f:#101a18; --k2f:#101a18; --k3f:#101a18; --k4f:#101a18; --k5f:#ffffff;
+  --o1:#ecf1e9; --o2:#dce9df; --o3:#c9e1d5; --o4:#a9cec2; --o5:#9bb9af; --kh:#cbb9d6; --khf:#3b2a48;
 }
 html[data-theme="dark"]{
   /* night — night-market ink, lantern neon, warm paper text */
@@ -27,6 +30,8 @@ html[data-theme="dark"]{
   --s0bg:#272a30; --s0fg:#6c7078; --s1bg:#254139; --s1fg:#bcd9d0; --s2bg:#357c6d; --s2fg:#d9f0e9;
   --s3bg:#5cb3a0; --s3fg:#0f2b25; --s4bg:#a5e6d6; --s4fg:#113129;
   --padbg:#23262c; --ghost:rgba(233,226,209,.09);
+  --k1:#254139; --k2:#2d5e53; --k3:#357c6d; --k4:#5cb3a0; --k5:#a5e6d6; --k1f:#ffffff; --k2f:#ffffff; --k3f:#ffffff; --k4f:#101a18; --k5f:#101a18;
+  --o1:#213030; --o2:#223535; --o3:#253f3e; --o4:#32524f; --o5:#4b6362; --kh:#4a3d5c; --khf:#dccff0;
 }
 /* Clean, the optional palette (Settings → Look & feel): neutral white and grey */
 html[data-pal="clean"]{
@@ -39,6 +44,8 @@ html[data-pal="clean"]{
   --s0bg:#eceff3; --s0fg:#98a2b3; --s1bg:#d7f0e4; --s1fg:#0d1117; --s2bg:#8fd3b6; --s2fg:#0b3d2c;
   --s3bg:#2e9e77; --s3fg:#fff; --s4bg:#0b6b4b; --s4fg:#fff;
   --padbg:#ffffff; --ghost:rgba(13,17,23,.07);
+  --k1:#d7f0e4; --k2:#b3e2cd; --k3:#8fd3b6; --k4:#2e9e77; --k5:#0b6b4b; --k1f:#0d1117; --k2f:#0d1117; --k3f:#0d1117; --k4f:#0d1117; --k5f:#ffffff;
+  --o1:#ebf8f2; --o2:#e1f3eb; --o3:#d2ede2; --o4:#abd8c9; --o5:#9dc4b7; --kh:#d3c6ef; --khf:#33215e;
 }
 html[data-pal="clean"][data-theme="dark"]{
   --bg:#0b0d10; --panel:#15181d; --tint:#1e2229; --ink:#eceef2; --mut:#8b93a1; --mut2:#838c9c;
@@ -50,6 +57,8 @@ html[data-pal="clean"][data-theme="dark"]{
   --s0bg:#1c2027; --s0fg:#5d6573; --s1bg:#143526; --s1fg:#bfe8d6; --s2bg:#1f6b4f; --s2fg:#dff5ec;
   --s3bg:#3ecf9a; --s3fg:#06241a; --s4bg:#a6f0d3; --s4fg:#06241a;
   --padbg:#1a1d23; --ghost:rgba(236,238,242,.09);
+  --k1:#143526; --k2:#1a503a; --k3:#1f6b4f; --k4:#3ecf9a; --k5:#a6f0d3; --k1f:#ffffff; --k2f:#ffffff; --k3f:#ffffff; --k4f:#101a18; --k5f:#101a18;
+  --o1:#142622; --o2:#172b27; --o3:#18342e; --o4:#235648; --o5:#46615b; --kh:#45396a; --khf:#ddd2ff;
 }
 /* accent colour (Settings → Look & feel); without one the accent is Classic, above */
 html[data-accent]{--brandFg:#ffffff;--logo:var(--brand);--logoFg:#ffffff}
@@ -255,8 +264,6 @@ html[data-theme="dark"] .banner{background:#3a2f1b;border-color:#57431f;color:#d
 .wchip:hover{border-color:var(--line2)}
 .kv{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:var(--fs1);color:var(--mut)}
 .kv b{color:var(--ink);font-weight:600}
-.membar{height:4px;border-radius:var(--rs);background:var(--line);margin-top:8px;max-width:260px;overflow:hidden}
-.membar i{display:block;height:100%;background:var(--acc)}
 /* audio + strokes + timelapse */
 .spk{border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:99px;width:30px;height:30px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none}
 .spk:hover{background:var(--tint);color:var(--ink)}
@@ -696,7 +703,7 @@ body{font-family:var(--ui);font-size:var(--fs2);line-height:1.5;letter-spacing:-
 .card.hero{background:var(--panel);padding:20px}
 .card.hero::before{display:none}
 .ring .fg{stroke:var(--brandInk)}
-.ring .fg.soft{stroke:var(--brandInk);opacity:.3}
+.ring .fg.soft{stroke:var(--brandInk);opacity:.3} .ring .fg.said,.ring.r2.full .fg.said{stroke:var(--kh)}
 .ring.full .fg,.ring.r2.full .fg:not(.soft){stroke:var(--gold);filter:none}
 .hero-line{font-size:var(--fs3);font-weight:700;letter-spacing:-.015em}
 .chip{background:var(--tint);border-color:transparent;color:var(--mut)}
@@ -1081,12 +1088,11 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .lvc{display:inline-block;font-size:var(--fs1);font-weight:700;letter-spacing:.04em;border-radius:99px;padding:1px 8px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap;line-height:1.5;font-family:var(--ui);font-style:normal}
 .lvc.b1{color:var(--blue)} .lvc.b2{color:var(--plum)} .lvc.b3{color:var(--gold)} .lvc.b0{color:var(--mut)}   /* never --acc: green means learned */
 .lvst{font-size:var(--fs1);font-weight:600;white-space:nowrap;color:var(--mut2)}
-/* words, not chips: without this they took the fill of the general .s1–.s3 (the memory tiles) and could not be read at night */
-.lvst.s1,.lvst.s2,.lvst.s3{background:none}
-.lvst.s1{color:var(--mut)} .lvst.s2{color:var(--blue)} .lvst.s3{color:var(--acc)}
+/* words, not chips: sw can write · sr can read · sm met · ss you said so · sg not met */
+.lvst.sm{color:var(--mut)} .lvst.ss{color:var(--plum)} .lvst.sr{color:var(--blue)} .lvst.sw{color:var(--acc)}
 .lvbar{display:flex;height:14px;border-radius:var(--rs);overflow:hidden;gap:2px;background:var(--tint);margin:4px 0 4px}
 .lvbar i{display:block;min-width:2px;font-style:normal}
-.lvbar i.kw,.lvleg i.kw{background:var(--s4bg)} .lvbar i.kr,.lvleg i.kr{background:var(--s3bg)} .lvbar i.km,.lvleg i.km{background:var(--s1bg)}
+.lvbar i.kw,.lvleg i.kw{background:var(--s4bg)} .lvbar i.kr,.lvleg i.kr{background:var(--s3bg)} .lvbar i.km,.lvleg i.km{background:var(--s1bg)} .lvbar i.ks,.lvleg i.ks{background:var(--kh)}
 .lvbar i.ka,.lvleg i.ka{background:var(--line2)} .lvbar i.kg,.lvleg i.kg{background:var(--s0bg)}
 .lvbar.lvlev{height:18px}
 .lvbar.lvlev i{font-size:var(--fs1);font-weight:700;color:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
@@ -1260,7 +1266,6 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .shchip{display:inline-flex;flex-direction:column;align-items:center;gap:0;background:var(--tint);border-radius:var(--r);padding:8px 12px;cursor:pointer}
 .shchip b{font-size:var(--fs4);font-weight:500;line-height:1.3}
 .shchip i{font-style:normal;font-size:var(--fs1);color:var(--mut)}
-.shchip.claimed{background:none;border:1px dashed var(--line2)}
 .afam{cursor:pointer}
 .afam b.lit{color:var(--acc);font-weight:600}
 .afam i{font-style:normal;margin-left:4px}
@@ -1405,7 +1410,7 @@ html[data-theme="dark"]{color-scheme:dark}   /* the browser's own parts at night
 .brseg button::after{content:"";position:absolute;inset:-12px 0}
 .brseg button:first-child{border-top-left-radius:var(--rs);border-bottom-left-radius:var(--rs)}
 .brseg button:last-child{border-top-right-radius:var(--rs);border-bottom-right-radius:var(--rs)}
-.brseg .kw{background:var(--s4bg)} .brseg .kr{background:var(--s3bg)} .brseg .km{background:var(--s1bg)} .brseg .ka{background:var(--line2)} .brseg .kg{background:var(--s0bg)}
+.brseg .kw{background:var(--s4bg)} .brseg .kr{background:var(--s3bg)} .brseg .km{background:var(--s1bg)} .brseg .ks{background:var(--kh)} .brseg .ka{background:var(--line2)} .brseg .kg{background:var(--s0bg)}
 .brseg .b1{background:var(--blue)} .brseg .b2{background:var(--plum)} .brseg .b3{background:var(--gold)} .brseg .b0{background:var(--mut2)}
 .brseg.lvlev{height:20px}
 .brbar .brseg{margin-bottom:0}
@@ -1512,8 +1517,6 @@ button.shchip{border:0;font:inherit;color:inherit}
 .lib-g i.early{border-color:var(--acc);background:var(--acc);opacity:.42}
 .lib-g i.miss{border-color:var(--red);background:var(--red)}
 .lib-g i.mid{border-color:var(--amber);background:var(--amber)}
-.lib-g i.know{border-color:var(--blue);background:var(--blue)}
-.lib-g i.mast{border-color:var(--gold);background:var(--gold)}
 .lib-pair{display:flex;gap:8px}
 .lib-pair .btn{flex:1;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
 .lib-aq{margin-top:16px;font-size:var(--fs2);font-weight:600}
@@ -1640,6 +1643,7 @@ button.shchip{border:0;font:inherit;color:inherit}
 .my-counts{margin-bottom:4px}
 .mw-c{font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
 .mw-c.on{color:var(--brandInk)}
+@media (max-width:500px){.mw-more{display:none}}
 /* From class and the Core 1000: a lesson or a group is a row that opens; a class day is a line over its groups */
 .rw .chev{display:inline-block;width:20px;text-align:center;font-size:var(--fs3);line-height:1;color:var(--mut)}
 .cw-day{padding:12px 16px 4px;border-top:1px solid var(--tint);font-size:var(--fs1);font-weight:700;color:var(--mut)}
@@ -1765,4 +1769,51 @@ body.focus .sd-ask{top:calc(env(safe-area-inset-top) + 8px)}   /* no top bar the
 .vbars .vb{display:flex;align-items:flex-end;justify-content:center;height:72px;border-bottom:1px solid var(--line2)}
 .vbars .vb i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--brandInk)}
 
+
+/* ---------- how long a word has held (js/know.js, v93) ----------
+   One colour a level, on a tile, a square and a part of a bar alike. A faded one is paler, with its level's own colour as
+   its edge; a mark by hand is plum, a colour no level has. */
+.k0{background:var(--s0bg);color:var(--s0fg)} .kh{background:var(--kh);color:var(--khf)}
+.k1{background:var(--k1);color:var(--k1f)} .k2{background:var(--k2);color:var(--k2f)} .k3{background:var(--k3);color:var(--k3f)} .k4{background:var(--k4);color:var(--k4f)} .k5{background:var(--k5);color:var(--k5f)}
+.k1.old,.k2.old,.k3.old,.k4.old,.k5.old{color:var(--ink)}
+.k1.old{background:var(--o1);box-shadow:inset 0 0 0 1px var(--k2)} .k2.old{background:var(--o2);box-shadow:inset 0 0 0 1px var(--k2)} .k3.old{background:var(--o3);box-shadow:inset 0 0 0 1px var(--k3)} .k4.old{background:var(--o4);box-shadow:inset 0 0 0 1px var(--k4)} .k5.old{background:var(--o5);box-shadow:inset 0 0 0 1px var(--k5)}
+.kn2{display:inline-flex;gap:2px;flex:none}
+.kn2 i{width:20px;height:20px;border-radius:var(--rs);display:grid;place-items:center;font-style:normal;font-size:var(--fs1);font-weight:700;line-height:1}
+.kn-line{display:flex;align-items:baseline;gap:8px;font-size:var(--fs2);margin:4px 0}
+.kn-line b{flex:none;width:44px;font-weight:600} .kn-line small{color:var(--mut);font-size:var(--fs1)}
+.kn-sw{flex:none;width:12px;height:12px;border-radius:var(--rs);align-self:center}
+.kn-bar{display:flex;gap:2px;height:12px;border-radius:var(--rs);overflow:hidden}   /* what is not started is a thin line: a pale level still reads as something there */
+.kn-bar i{display:block;min-width:2px}
+.kn-bar i.k0{background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}
+.kn-sw.old,.legend .sw.old{box-shadow:none}
+.kn-way{max-width:240px;margin:0 0 12px}
+.kn-leg .old,.kn-leg i{box-shadow:none}
+/* Brain → Progress: the words held two weeks or more, a row a lesson, the week in a line */
+.br-bigs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.br-big{display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;border-radius:var(--r);background:var(--tint);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.br-big b{font-size:var(--fs4);font-variant-numeric:tabular-nums} .br-big span{display:flex;flex-direction:column;font-size:var(--fs2)} .br-big small{font-size:var(--fs1);color:var(--mut)}
+.br-lrow{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:var(--fs2);text-align:left;cursor:pointer}
+.br-lrow>b{flex:none;width:28px;font-weight:600} .br-lbs{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.br-lb{display:flex;align-items:center;gap:8px} .br-lb>i{flex:none;width:12px;font-style:normal;font-size:var(--fs1);color:var(--mut);line-height:1} .br-lb .kn-bar{flex:1}
+.br-week{margin-top:8px;color:var(--mut)} .br-week b{color:var(--ink);font-weight:600} .br-week[role=button]{cursor:pointer}
+.br-short{margin-top:8px}
+.br-count strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.br-big:focus-visible,.br-lrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.shchip.faded{background:none;box-shadow:inset 0 0 0 1px var(--line2)}
+.dc-kn{margin-top:8px} .lib-kn{margin:4px 0}
+.lib-g i.k1,.lib-g i.k2,.lib-g i.k3,.lib-g i.k4,.lib-g i.k5,.lib-g i.kh{border:0}
+.lib-g i.k1{background:var(--k1)} .lib-g i.k2{background:var(--k2)} .lib-g i.k3{background:var(--k3)} .lib-g i.k4{background:var(--k4)} .lib-g i.k5{background:var(--k5)} .lib-g i.kh{background:var(--kh)}
+
+/* ---------- Refresh (js/refresh.js, v93) ---------- */
+.rf-seg{max-width:360px;margin-left:auto;margin-right:auto}
+.rf-page .rf-say{font-size:var(--fs3);font-weight:600;margin:4px 0 8px}
+.rf-page .rf-ls{margin-top:8px} .rf-page .rf-ty{margin-top:12px;border-bottom:0} .rf-page .btn.big{margin-top:4px}
+.rf-about{text-align:center;margin-top:8px;min-height:1.4em}
+.rf-ear{display:flex;justify-content:center;padding:32px 0}
+.rf-type{margin:16px auto 0;max-width:320px} .rf-type input{width:100%;text-align:center;font-size:var(--fs4)}
+.rf-off{text-align:center;font-size:var(--fs2);font-weight:600;color:var(--amber);margin:8px 0} .rf-off.ok{color:var(--acc)}
+.rf-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:12px}
+.rf-alt .link{padding:8px 0}
+.sd-up{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:var(--fs2);color:var(--mut)} .sd-up .zh{color:var(--ink)}
+.sd-what{margin-top:8px}
 html{--zika-css-whole:1}

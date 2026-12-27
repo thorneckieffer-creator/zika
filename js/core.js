@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=92;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=93;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -97,7 +97,7 @@ function deckStore(){
   if(DECK_UNSTORED){DECK_UNSTORED=0;try{shSaveWarn();dvErrStore();}catch(e){}}
   return true;
 }
-const MASTER_S=45; // days of stability = "mastered"
+const MASTER_S=45; // days of stability from which a card of the older books counts as parked (mastAt, Catch-up's "already owned")
 /* Every change to S ends in save(). Many changes in one tick make one write (saveNow): the state is stored, the
    backup file and the cloud push are queued, and whatever cached a view of the deck is told it is stale. */
 let savePending=false;
@@ -160,8 +160,9 @@ function previewIv(c,cid,g){
 }
 function wordStartedBefore(wid){return MODES.some(m=>{const c=S.cards[cardId(wid,m)];return c&&c.st!==undefined;});}
 /* One answer on one card: `g` is 1 Again, 2 Hard, 3 Good, 4 Easy. Updates the card (FSRS-5), the day's counts,
-   and which daily allowance a newly started word was taken from. The term's words are not graded here: their write
-   card is on the ladder (tmGrade, js/term.js). */
+   and which daily allowance a newly started word was taken from. A word of the term is graded here by Refresh only, and only
+   its reading card (rfRate, js/refresh.js): it uses up no allowance and is never parked. Its write card is on the ladder
+   (tmGrade, js/term.js). */
 /* One answer on the day's tally. `by` keeps each device's own share, [reviews, new], so that two devices that studied the
    same day apart can be added up when they meet (js/merge.js): the larger of two totals would drop the other's work. */
 function logCount(isNew){
@@ -172,14 +173,14 @@ function rate(cid,g){
   const now=Date.now(), today=dkey(new Date()), gram=isGram(cid);
   const fresh=!S.cards[cid]||S.cards[cid].st===undefined, introBefore=S.intro[today]||0;
 
-  let c=S.cards[cid];
+  let c=S.cards[cid]; const kn=knNext(knOf(c),g,tmToday()), term=!gram&&tmHas(cid.split(':')[0]);   /* kn: how long it had held (js/know.js) */
   const schedule=(days)=>{c.due=now+fuzz(days)*DAY;c.days=(c.days||0)+1;};
   if(fresh){
     const wid=cid.split(':')[0];
-    if(!wordStartedBefore(wid)){S.intro[today]=(S.intro[today]||0)+1;if(S.pick)S.pick=S.pick.filter(x=>x!==wid);}
+    if(!term&&!wordStartedBefore(wid)){S.intro[today]=(S.intro[today]||0)+1;if(S.pick)S.pick=S.pick.filter(x=>x!==wid);}
     c={st:'learn',S:initS(g),D:initD(g),due:0,last:now,reps:1,lapses:0,days:0};
     S.cards[cid]=c;
-    logCount(true);
+    logCount(!term);
     if(g===1)c.due=now+1*MIN; else if(g===2)c.due=now+5*MIN; else if(g===3)c.due=now+10*MIN;
     else {c.st='rev'; schedule(nextIntervalDays(c.S));}
   } else if(c.st==='learn'||c.st==='relearn'){
@@ -195,9 +196,9 @@ function rate(cid,g){
     if(g===1){c.lapses++;c.S=stabForget(c.S,d0,r);c.st='relearn';c.due=now+5*MIN;}
     else {c.S=stabRecall(c.S,d0,r,g);schedule(nextIntervalDays(c.S));}
   }
-  if(g>=3)c.y=tmToday();   /* the day it was last right (v92): what "days since" is counted from */
-  c.rd=today;   /* the day it was last graded here: what the older books' daily cap counts (oldDoneToday); Undo restores the card without it */
-  /* mastery timestamps for the Brain view */
+  c.k=kn;
+  if(!term)c.rd=today;   /* the day it was last graded here: what the older books' daily cap counts (oldDoneToday); Undo restores the card without it */
+  /* the day a card came to rest for 45 days or more: Catch-up counts it as parked */
   if(c.st==='rev'&&c.S>=MASTER_S){if(!c.mastAt)c.mastAt=now;}
   else if(c.mastAt){delete c.mastAt;}
   save();
@@ -208,7 +209,7 @@ function rate(cid,g){
   if(!gram&&g===1)try{
     const wid=cid.split(':')[0];
     if(c.lapses===LEECH_TAG){addHard(wid);toast('4th miss on '+esc(byId[wid].t)+' — on the hard list and tonight’s paper');}
-    if(c.lapses>=LEECH_PARK&&!c.susp){c.susp=1;c.leech=1;save();addHard(wid);toast('Leech parked: '+esc(byId[wid].t)+' · un-park it in Settings → Card strategy',{ms:6000});
+    if(c.lapses>=LEECH_PARK&&!c.susp&&!term){c.susp=1;c.leech=1;save();addHard(wid);toast('Leech parked: '+esc(byId[wid].t)+' · un-park it in Settings → Card strategy',{ms:6000});
       if(rq){['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(x=>x!==cid);});}}
   }catch(e){}
 }
@@ -229,17 +230,17 @@ function markKnown(wid){ // "I already know this" — skip learning, verify in ~
     if(!S.settings.modes[m])return;
     const k=cardId(wid,m), c=S.cards[k];
     if(c&&c.st==='rev'&&c.S>=21)return;
-    S.cards[k]={st:'rev',S:21,D:4,due:Date.now()+fuzz(21)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1};
+    S.cards[k]={st:'rev',S:21,D:4,due:Date.now()+fuzz(21)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1,...knKeep(c,k)};   /* a mark proves nothing, and takes nothing proved away */
     if(m==='prod')tmMark(wid);
   });
   save();
 }
-function markMastered(wid){ // "I've mastered this" — straight onto the shelf, resurface in ~3 months, NO paper reps
+function markMastered(wid){ // "I know this well" (★): asked again in ~3 months, NO paper reps. A mark, not a proof (js/know.js)
   if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid);
   if(S.pick)S.pick=S.pick.filter(x=>x!==wid);
   MODES.forEach(m=>{
     if(!S.settings.modes[m])return;
-    S.cards[cardId(wid,m)]={st:'rev',S:90,D:3,due:Date.now()+fuzz(90)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1,mastAt:Date.now()};
+    const k=cardId(wid,m); S.cards[k]={st:'rev',S:90,D:3,due:Date.now()+fuzz(90)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1,mastAt:Date.now(),...knKeep(S.cards[k],k)};
     if(m==='prod')tmMark(wid);
   });
   save();
@@ -248,14 +249,14 @@ function isKnown(wid){return MODES.some(m=>(S.cards[cardId(wid,m)]||{}).known);}
 function wordStatus(wid){
   if(tmHas(wid)){                                  /* a term word stands where its write card is on the ladder */
     const t=tmWordSt(wid); if(!t)return tracked(wid)?{k:'new',t:'queued'}:null;
-    return t.d<=tmToday()?{k:'due',t:'due'}:t.r>=6?{k:'mat',t:'solid'}:{k:'ok',t:'learning'};
+    return t.d<=tmToday()?{k:'due',t:'due'}:knSolid(wid)?{k:'mat',t:'solid'}:{k:'ok',t:'learning'};
   }
   let states=MODES.map(m=>S.cards[cardId(wid,m)]).filter(Boolean);
   if(!states.length)return null;
   const real=states.filter(c=>c.st!==undefined);
   if(!real.length)return{k:'new',t:'queued'};
   if(real.some(c=>c.due<=Date.now()))return{k:'due',t:'due'};
-  if(real.length===states.length&&Math.min(...real.map(c=>c.S||0))>=21)return{k:'mat',t:'solid'};
+  if(knSolid(wid))return{k:'mat',t:'solid'};
   return{k:'ok',t:'learning'};
 }
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
