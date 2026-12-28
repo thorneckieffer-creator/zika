@@ -12,20 +12,25 @@
    - a script that is not the app's failing early: the app starts;
    - the service worker installs and serves the next open;
    - every tab and every drill opens at both sizes with no error and nothing wider than the screen (v87);
-   - a sitting closed without warning again and again, right after an answer: every answer is there (v87).
+   - a sitting closed without warning again and again, right after an answer: every answer is there (v87);
+   - the harness's own scenarios, step by step, at phone, tablet and upright size (tools/snap/scenarios.mjs): every rule a
+     step holds is held here too, nothing throws, nothing is wider than the screen (28 December 2026). `--only <text>[,<text>]` runs the scenarios whose name contains one of them and nothing else,
+     `--start` runs the start-up checks alone, `--dir <folder>` tests another copy of the app, `--shots <folder>` keeps a picture of every step.
    Written for v64 (16 November 2026); the release number is read from js/core.js. */
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from './lib/browser.mjs';
+import { SIZES as SNAP, T0, prelude, fakeCloud, CAPTURE } from './snap/page.mjs';
 
-const app = join(dirname(fileURLToPath(import.meta.url)), '..');
+const here = join(dirname(fileURLToPath(import.meta.url)), '..'), opt = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); };
+const app = resolve(opt('dir', here)), only = opt('only', ''), shots = opt('shots', '') && resolve(opt('shots', ''));
 const pw = process.argv.includes('--playwright') ? resolve(process.argv[process.argv.indexOf('--playwright') + 1]) : null;
 if (!pw) { console.error('usage: node tools/webkit.mjs --playwright <a folder where playwright is installed>'); process.exit(2); }
 const { webkit } = createRequire(join(pw, 'package.json'))('playwright');
 const V = +/const APP_VERSION=(\d+);/.exec(readFileSync(join(app, 'js/core.js'), 'utf8'))[1];
-const fx = JSON.parse(readFileSync(join(app, 'tools/snap/fixtures/deck.json'), 'utf8'));
+const fx = JSON.parse(readFileSync(join(here, 'tools/snap/fixtures/deck.json'), 'utf8'));
 const srv = await serve(app);
 const origin = `http://127.0.0.1:${srv.port}`;
 const results = []; const ok = (name, pass, detail = '') => { results.push(pass); console.log(`  ${pass ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`); };
@@ -55,6 +60,7 @@ const look = page => page.evaluate(() => ({
   foreign: window.__foreign || '' }));
 const store = page => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
 
+if (!only) {
 console.log('1. normal starts');
 for (const size of Object.keys(SIZES)) {
   const { ctx, page, errors } = await fresh(size);
@@ -139,6 +145,39 @@ await Promise.all(Object.keys(SIZES).map(async size => {
   ok(`${size}: ${given} answers, closed eight times right after one: all there, counted once`, given >= 9 && !lost && now - had === counted, `${lost} lost, ${now - had} counted`);
   await ctx.close();
 }));
+}
+
+/* 6. the harness's scenarios in this engine. A step is the same script the harness runs in Chrome; what it holds, it holds by throwing. */
+const ELSEWHERE = /lost|cut/;   /* files that do not arrive: part 2 above */
+if (!opt('start')) {
+  console.log(only ? `scenarios named "${only}"` : "6. the harness's scenarios");
+  const { scenarios } = await import('./snap/scenarios.mjs');
+  const fixture = n => n ? JSON.parse(readFileSync(join(here, 'tools/snap/fixtures', n + '.json'), 'utf8')) : {};
+  const work = scenarios.filter(sc => !sc.name.startsWith('__') && (only ? only.split(',').some(o => sc.name.includes(o)) : !ELSEWHERE.test(sc.name)) && (sc.steps || []).length).flatMap(sc => (sc.sizes || ['phone', 'tablet']).map(z => [sc, z]));
+  if (shots) mkdirSync(shots, { recursive: true });
+  async function scenario([sc, z]) {
+    const v = SNAP[z], bad = [], ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, hasTouch: true, isMobile: v.mobile, serviceWorkers: 'block', timezoneId: 'Asia/Taipei', colorScheme: sc.scheme || 'light', reducedMotion: sc.motion ? 'no-preference' : 'reduce' });
+    let steps = 0;
+    try {
+      await ctx.route(u => !String(u).startsWith(origin), r => r.abort('internetdisconnected'));
+      const cloud = sc.cloud && { ...sc.cloud, remote: sc.cloud.remote ? JSON.stringify(JSON.parse(fixture(sc.cloud.remote).shida_b1_fsrs_v2)) : null };
+      const early = sc.early ? `\n(() => { const t = window.__realSetInterval(() => { let ok = false; try { ok = !!(${sc.early.when}); } catch (e) {} if (ok) { clearInterval(t); try { ${sc.early.js}; window.__early = 'ran'; } catch (e) { window.__early = 'threw: ' + e.message; } } }, 15); })();` : '';
+      await ctx.addInitScript({ content: prelude(sc.at || T0, { ...fixture(sc.fixture), ...(sc.local || {}) }) + (cloud ? '\n' + fakeCloud(cloud) : '') + early });
+      const page = await ctx.newPage(); await page.goto(origin + '/index.html' + (sc.query || '') + (sc.hash || ''), { waitUntil: 'load' });
+      for (const [i, st] of [{ name: 'open', js: '' }, ...sc.steps].entries()) {
+        await page.evaluate(`__seed(${1000 + i})`); if (st.reload) await page.reload({ waitUntil: 'load' });
+        const ran = st.js ? await page.evaluate(`(async()=>{try{await (async()=>{${st.js}\n})();return ''}catch(e){return String(e&&e.message||e)}})()`) : '';
+        const c = JSON.parse(await page.evaluate(CAPTURE(60))); steps++;
+        if (ran) bad.push(`${st.name}: ${ran.slice(0, 260)}`);
+        if (c.extra.errors.length) bad.push(`${st.name}: page error ${c.extra.errors.join(' / ').slice(0, 200)}`);
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 1) bad.push(`${st.name}: ${over} px wider than the screen`);
+        if (shots) await page.screenshot({ path: join(shots, `${sc.name}.${z}.${String(i).padStart(2, '0')}-${st.name}.png`.replace(/[^\w.\-]+/g, '_')) });
+      }
+    } catch (e) { bad.push('stopped: ' + String(e.message).split('\n')[0].slice(0, 260)); }
+    await ctx.close(); ok(`${sc.name} · ${z}: ${steps} steps`, !bad.length, bad.slice(0, 6).join('\n      '));
+  }
+  let next = 0; await Promise.all(Array.from({ length: +opt('jobs', 10) }, async () => { while (next < work.length) await scenario(work[next++]); }));
+}
 
 await browser.close(); await srv.close();
 const failed = results.filter(r => !r).length;
