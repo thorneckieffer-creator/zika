@@ -165,14 +165,15 @@ function libLessonActs(ln){
   }
   const a=[], u=notionLesson(ln), notion=u?`<a class="btn ghost nl" href="${esc(u)}" target="_blank" rel="noopener">Notion ↗</a>`:'';
   const pair=(...x)=>{x=x.filter(Boolean);return x.length?`<div class="lib-pair">${x.join('')}</div>`:'';};   /* short ones side by side: more of the words show above them */
+  const again=laWords(ln,0).length?b(`laSheet(${ln},libAgainSet(${ln}))`,'Learn again','a set of the lesson’s words run again, as often as you like'):'';
   if(all.length&&term){
     const fresh=all.filter(w=>!tmWordSt(w.id)&&!tmSkips(w)).length;
-    a.push(b(`shClose();rhLesson(${ln},0)`,'聽寫 rehearsal','hear the lesson’s words one by one, write them all, then mark them'));
+    a.push(pair(b(`shClose();rhLesson(${ln},0)`,'聽寫 rehearsal','hear the lesson’s words one by one, write them all, then mark them'),again));
     if(fresh)a.push(b(`shClose();libTryFirst(${ln})`,`Try it first · ${fresh} not started`,'write each word not started yet before you see it: written right, it skips its first three writes'));
     a.push(pair(b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known'),notion));
   }else if(all.length){
     const todo=libCrashTodo(ln);
-    a.push(b(`shClose();drillScope='lesson';drillLesson=${ln};go('drill');startDrill('dict')`,'聽寫','a 聽寫 round of the lesson’s words'));
+    a.push(pair(b(`shClose();drillScope='lesson';drillLesson=${ln};go('drill');startDrill('dict')`,'聽寫','a 聽寫 round of the lesson’s words'),again));
     if(todo)a.push(b(`shClose();mtResume();mtJump(${ln})`,`Crash-course test · ${todo} not sorted`,'sort the lesson’s words in the writing test'));
     a.push(pair(b(`libTriage(${ln},0)`,'Triage','step through this lesson word by word and sort it'),hasDlg(ln)&&b(`libTriage(${ln},1)`,'Triage 聽寫一','only the Dialogue I words: the 聽寫一 set'),hasDlg(ln)&&b(`libTriage(${ln},2)`,'Triage 聽寫二','only the Dialogue II words: the 聽寫二 set')));
     if(nT<all.length)a.push(pair(b("libLessonDo('study')",'Add to the deck','make the cards of every word of the lesson'),b("libLessonAsk('know')",'Know it all','mark the whole lesson as already known')));
@@ -181,6 +182,8 @@ function libLessonActs(ln){
   const h=a.filter(Boolean).join('');
   return h?`<div class="sacts">${h}</div>`:'';
 }
+/* which set of the lesson "Learn again" opens on: the one its next 聽寫 is on, else the whole lesson */
+function libAgainSet(ln){const e=tmNextDated();return e&&e.l===ln&&/^d/.test(e.kind)?+e.kind[1]:0;}
 function libLessonAsk(k){if(!LIBS||LIBS.k!=='lesson')return;LIBS.ask=k;libSheetPaint();}
 function libLessonDo(k){
   if(!LIBS||LIBS.k!=='lesson')return; const ws=LESSON_WORDS[LIBS.ln]||[];

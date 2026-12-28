@@ -50,7 +50,7 @@ function mtApply(wid,r){
   S.hard=(S.hard||[]).filter(x=>x!==wid);
   /* how long the word had held goes on from here (js/know.js): ★ is a write of today that was right, any other pile one
      that was not, and a pile of a word he cannot read says as much of its reading. A word with nothing proved keeps an empty card. */
-  const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday(),way==='prod'?tmSeen(S.cards,wid,tmToday()):'')}:{};};
+  const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday(),way==='prod'?tmSeen(S.cards,wid,tmToday()):sdSeen(wid))}:{};};
   if(r==='m'){const n=next('prod',3);markMastered(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],n);return;}
   const w=next('prod',1), rd=next('rec',r==='h'||r==='s'?1:2);
   if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]=w;return;}

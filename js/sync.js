@@ -201,6 +201,7 @@ function fbMerge(r,p,why){
   if(says||!SYNC.revert)SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a merge that brought nothing leaves the Undo of the one before it */
   S=m.deck; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]};
   try{tmWallDue();}catch(e){}   /* neither copy had the older books' spread: the merged deck gets it before it is sent */
+  try{tmSettle();}catch(e){dvErr('settling a merge',e);}   /* a start over, or a teacher's mark, taken back or made on the other side (js/term.js) */
   try{new Set(R.back.filter(c=>/:prod$/.test(c)).map(c=>c.replace(/^my:|:prod$/g,''))).forEach(id=>{if(tmOnLadder(id))tmReplay(id);});}catch(e){}   /* an answer taken back leaves the word as the other writes of it have it */
   SYNC.remoteAt=Math.max(SYNC.remoteAt||0,r.synced_at||0); SYNC.remoteDev=r.device; SYNC.clash=null;
   fbLogLocal('merge',r.device+' @ '+fmtT(r.synced_at)+(says?' · '+says:'')+(why==='behind'?' · theirs was behind':''));

@@ -4,7 +4,7 @@ Since v92 the app keeps what he did, answer by answer, and how long it took, so 
 
 ## What is stored
 
-`S.study = { v: 1, days: { 'YYYY-MM-DD': { s, a, p } } }`. A day begins at 04:00, as in the term. 200 days are kept.
+`S.study = { v: 1, days: { 'YYYY-MM-DD': { s, a, p, q, o } } }`. A day begins at 04:00, as in the term. 200 days are kept.
 
 **`s`, the sessions**, one object each:
 
@@ -14,7 +14,7 @@ Since v92 the app keeps what he did, answer by answer, and how long it took, so 
 | `dv` | the device's id (its name is in `S.devs`) |
 | `ch` | what he had chosen: `m30` thirty minutes, `c10` ten new characters, `free` until he stops, empty for study begun outside Start |
 | `o` | what the session was for (v93): `w` write only, `r` Refresh only; left out for both |
-| `t` | milliseconds studied by kind: `n` new characters, `m` new words made of characters he has met, `w` writing, `r` reading (and Refresh), `l` listening, `s` sentences, `g` grammar |
+| `t` | milliseconds studied by kind: `n` new characters, `m` new words made of characters he has met, `w` writing, `p` practice (v98, Learn again), `r` reading (and Refresh), `l` listening, `s` sentences, `g` grammar |
 | `nc`, `nw` | new characters, new words |
 | `w` | words written from memory, first try of the day |
 | `a` | answers |
@@ -24,13 +24,17 @@ Since v92 the app keeps what he did, answer by answer, and how long it took, so 
 
 `0k2jw3zc.c.3` = `0k2j` seconds since 04:00 in base 36, four letters · `w` its kind · `3` its grade · `zc` the word (`w` + this number in base 36; any other name follows a `~`) · `.c` the seconds it took, base 36 · `.3` days since it was last right, base 36, left out when it never was · a `+` at the end when it was written on the screen's pad.
 
-Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memory, `w` write, `a` written again after a miss, `r` read, `l` listened, `s` sentence, `g` grammar, `t` tones, `q` a slip gone over (v96: one character of the word, so no count of the day's words reads it), `e` written in class, with the teacher's mark (v94; no session and no time, at noon on a day gone by). Grades: 1 missed, 2 shaky, 3 right, 4 easy, `x` taken back. For `n` and `c` the grade's place holds how many of the word's characters were new.
+Kinds: `n` learned (shown, copied), `c` written cold, `p` first write from memory, `w` write, `a` written again after a miss, `r` read, `l` listened, `s` sentence, `g` grammar, `t` tones, `q` a slip gone over (v96: one character of the word, so no count of the day's words reads it), `e` written in class, with the teacher's mark (v94; no session and no time, at noon on a day gone by), `o` practice (v98, below). Grades: 1 missed, 2 shaky, 3 right, 4 easy, `x` taken back. For `n` and `c` the grade's place holds how many of the word's characters were new.
+
+**Practice, `o`** (Learn again, `js/again.js`), has grades of its own: `0` the word was shown to be copied (not an answer: a session's `a` does not count it), `1` missed, `2` shaky, `3` right the first time it was asked in the round, `4` right after that. No rule about how well he knows a word reads them, but two: a word shown or asked in practice today proves no long gap today, written (`tmSeen`) or read (`sdSeen`), and Refresh leaves it out, and "The ones I missed" on the Learn again sheet. A word started in a round, or one that was today's write, is logged as what it is (`n`, `p`, `w`), not as practice.
 
 **`p`, time on paper** put in by hand: `{ at, dv, m, l, n }`, when it was put in, the device, minutes, lesson, a note; `x: 1` alone when it was taken out again. It counts in his minutes and never in his pace.
 
 **`q`, how a 聽寫 or a test went** (v94, `js/marks.js`), under the day it was written: `{ at, dv, l, k, n, … }`, `k` being `d1`, `d2` or `test`, `l` the lesson, `n` its words. One row holds `rd`, the ids that were ready that morning, kept before the day's first write; another `w`, the ids marked wrong (and, for a test, `r`, those marked right: the rest was not on it), or `skip: 1` when he does not want to be asked. `x: 1` on one taken back; the last one that is not says how it went.
 
-**Everything is only ever added to.** An answer taken back is marked, an entry taken out is marked. Of an answer whose seconds differ on two copies, 0 wins (he left a silence out of it), else the larger number. So two devices' copies are made one by keeping what either holds (`mgStudy`, js/merge.js), in any order, as often as they meet. The sittings that v90 and v91 kept in the term's day records (`S.term.days[day].sit`) become sessions (`mgSitsOut`), whenever a deck that holds any is loaded, adopted or merged: a device still on those releases may bring more, so this waits on what the deck holds and not on a flag.
+**`o`, the words started over** (v98, `tmOver` in `js/term.js`), under the day it was done: `{ at, dv, l, k, p, w }`, when and on which device, the lesson, the set (1, 2, 0 for both), the part (`all`, `a`, `b`, `miss`) and the ids; `x`, when it was taken back. The card of each word carries `o: { at, dv, w }`, `w` being the whole card as it was, for seven days; nothing he did is removed from the record, and the best the word ever held stays on the card (`k.b`).
+
+**Everything is only ever added to.** An answer taken back is marked, an entry taken out is marked, and so is a start over. Of an answer whose seconds differ on two copies, 0 wins (he left a silence out of it), else the larger number. So two devices' copies are made one by keeping what either holds (`mgStudy`, js/merge.js), in any order, as often as they meet. The sittings that v90 and v91 kept in the term's day records (`S.term.days[day].sit`) become sessions (`mgSitsOut`), whenever a deck that holds any is loaded, adopted or merged: a device still on those releases may bring more, so this waits on what the deck holds and not on a flag.
 
 **How big it gets:** 90 answers and three sessions a day over a whole term (88 days, one in ten without study) is 136 KB; 220 answers and six sessions a day is 309 KB. His deck was 450 KB on 25 December. The room and the backup carry it whole. Reset, Import and Restore close the open session with the deck it belongs to.
 
@@ -67,9 +71,9 @@ Three kinds, kept apart, each his own once enough are timed (`sdPaceOf`): a new 
 
 Settings → Backup and sync → **Export study data** (on an iPhone or iPad through the share sheet). UTF-8 with a mark at the front, so that a spreadsheet reads the characters. A note that begins with `=`, `+`, `-` or `@` gets an apostrophe in front, or the spreadsheet would work it out as a formula.
 
-`zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went; Refresh is under `reading_min`) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only) · `what` (v93: both, write or refresh).
+`zika-sessions-<day>.csv`: `day` · `start` and `end` (local time) · `device` · `chosen` (as `ch` above) · `minutes` (studied, one decimal) · `new_characters_min`, `new_words_min`, `writing_min`, `practice_min` (v98), `reading_min`, `listening_min`, `sentences_min`, `grammar_min` (where they went; Refresh is under `reading_min`) · `paper_min` (an entry on paper has a row of its own, with this alone) · `new_characters`, `new_words`, `words_written`, `answers` · `lesson`, `note` (paper only) · `what` (v93: both, write or refresh).
 
-`zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones, a slip gone over, written in class) · `grade` (1 to 4; empty for a word shown or written cold) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
+`zika-answers-<day>.csv`: `day` · `time` · `device` · `word` · `pinyin` · `book`, `lesson` · `kind` (in words: learned, written cold, first write from memory, write, written again after a miss, read, listened, sentence, grammar, tones, a slip gone over, written in class, and since v98 practice and shown in practice) · `grade` (1 to 4; empty for a word shown or written cold; for practice 3 is right the first time, 4 right after that) · `right` (1 for grade 3 or 4 and for a cold write, 0 otherwise, empty for a word only shown) · `seconds` (0: not timed, because the word was left half way, a silence was taken out of it, or it was marked with others at the end of a run: a 聽寫 rehearsal, a TOCFL set. The minutes are in the session either way) · `days_since_right` (empty when it never was) · `new_characters` (for a word shown or written cold) · `strokes` (the whole word's, Taiwan's) · `on` (paper or screen, for what is written). An answer taken back is in neither file.
 
 ## For the analysis
 

@@ -250,6 +250,7 @@ function bootListen(){
     if(!TS.cur)return;
     if(PD.fix){if((e.code==='Space'||e.key==='Enter')&&!(tg&&tg.closest&&tg.closest('button,[role=button]'))){e.preventDefault();pdFixGo();}return;}
     if(e.code==='Space'&&!TS.revealed){e.preventDefault();tmSitReveal();}
+    else if(TS.kind==='look'&&(e.code==='Space'||e.key==='Enter')){if(!(tg&&tg.closest&&tg.closest('button,[role=button]'))){e.preventDefault();laSeen();}}
     else if(TS.revealed&&(e.code==='Space'||e.key==='Enter')&&pdHere()){if(!(tg&&tg.closest&&tg.closest('button,[role=button]'))){e.preventDefault();pdTake();}}
     else if(e.key==='m'&&!TS.revealed){e.preventDefault();tmSitPeek();}
     else if(TS.revealed&&['1','2','3'].includes(e.key)){e.preventDefault();tmSitKey(+e.key);}

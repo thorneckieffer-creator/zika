@@ -98,6 +98,14 @@ class Device {
 const settle = async D => { for (let k = 0, same = 0, was = ''; k < 120 && same < 6; k++) { await sleep(60); const now = (await Promise.all(D.map(d => d.js('SYNC.dirty+"|"+SYNC.pushing+"|"+SYNC.at').catch(() => '?')))).join() + D[0].room.log.length; same = now === was && !/true/.test(now) ? same + 1 : 0; was = now; } };
 const together = async (D, ms) => { for (const d of D) await d.pass(ms); };
 const putBack = (d, snap) => d.js(`S = JSON.parse(${JSON.stringify(snap)}); DECK_EMPTY_OK = true; normalizeState(); fbReplaced(); save(); 1`);   /* what Import and a snapshot do */
+/* words started over (js/again.js) and taken back, as the sheet does it; the first three begun again; and two of the set written, as a drill writes */
+const over = d => d.js(`(() => { laSheet(${d.l}, 1); laPick('over', 1); laOver(); return 1; })()`);
+const unover = d => d.js(`(() => { const r = tmOverToday(laWords(${d.l}, 1)); if (!r) throw new Error('nothing to undo'); laUnover(r.at, r.dv); return 1; })()`);
+const begin = d => d.js(`(() => { ${JSON.stringify(d.set)}.slice(0, 3).forEach(id => { if (tmWordSt(id)) throw new Error(id + ' is started'); sdAnswer('n', id, 0); tmDoLearn(id); __skew += 20000; sdAnswer('p', id, 3); tmDoGrade(id, 3); __skew += 20000; }); return 1; })()`);
+async function write(d) {
+  const r = await d.js(`(() => { __wrote.length = 0; const w = ${JSON.stringify(d.set)}.filter(id => { const t = tmWordSt(id); return t && t.l !== tmToday(); }).slice(0, 2); w.forEach(id => { window.__now = id + ':prod'; sdAnswer('w', id, 3); tmWrite(id, 3); __skew += 20000; }); return [__wrote.slice(), __skew]; })()`);
+  d.skew = r[1]; d.ledger.push(...r[0].map(x => ({ ...x, dev: d.name, keep: 1 })));
+}
 const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 const DAYS = [
   ...orders.map(o => ({ name: 'offline and back, ' + o.map(i => ['Mac', 'iPad', 'iPhone'][i]).join(' then '), async run(D) {
@@ -143,6 +151,53 @@ const DAYS = [
     await settle(D.filter(d => d.online)); await m.pass(4 * 3600000); await m.js(`(() => { const e = ${E}; txSheet(e.day, e.kind, e.l); TX.marks = {}; txDraw(); e.ids.slice(0, 3).forEach(txTap); txSave(); return 1; })()`); await sleep(400);
     if (phone) await m.pass(5000); else { await settle([D[0], D[2]]); await m.net(false); await w.pass(4.5 * 3600000); await w.net(true); await settle([D[1], D[2]]); await m.pass(300000); }
     await m.js('txUndo(); 1'); await sleep(400); await m.net(true); } })),
+  /* one 聽寫 marked on two devices that had not met (v98): the later mark is on the cards of both once they have. Taken back on both,
+     whichever is first, together or out of reach of each other, every card, the hard list and the count are what they were */
+  ...(old ? [] : [['the later mark first', [1, 0], 0], ['the earlier mark first', [0, 1], 0], ['each while the other is out of reach', [1, 0], 1], ['the other way about, out of reach', [0, 1], 1], ['before they ever met', [1, 0], 2]]).flatMap(([how, order, apart]) => [0, -1].map(back => ({
+    name: `a 聽寫 of ${back ? 'yesterday' : 'today'} marked on two devices and undone on both: ` + how, async run(D) {
+      const on = `tmAdd(tmToday(), ${back})`, E = `tmEvents(tmGet(), tmM(), ${on}).find(e => e.kind === 'd1' && e.day === ${on})`;
+      await D[0].study(3); await settle(D);
+      await D[0].js(`(() => { const e = tmEvents(tmGet(), tmM(), tmToday()).find(e => e.kind === 'd1' && e.day > tmToday()); tmGet().lessons[e.l].d1 = ${on}; QV++; save(); return 1; })()`); await settle(D);
+      D.was = await D[0].js(`JSON.stringify([Object.fromEntries(${E}.ids.map(id => [id, txFlat(S.cards[id + ':prod'])])), (S.hard || []).slice().sort()])`);
+      for (const d of [D[1], D[2]]) await d.net(false);
+      const mark = (d, wrong) => d.js(`(() => { const e = ${E}; txSheet(e.day, e.kind, e.l); TX.marks = {}; txDraw(); e.ids.slice(${wrong}, ${wrong} + 4).forEach(txTap); txSave(); return 1; })()`);
+      await mark(D[0], 0); await D[1].pass(1800000); await mark(D[1], 2); await sleep(300);
+      if (apart < 2) { await D[1].net(true); await settle(D.slice(0, 2)); if (apart) for (const d of D.slice(0, 2)) await d.net(false); }
+      for (const i of order) { await D[i].pass(3600000); await D[i].js('txUndo(); 1'); if (!apart) await settle(D.slice(0, 2)); else await sleep(300); }
+      if (apart) for (const d of D.slice(0, 2)) { await d.net(true); await settle(D.slice(0, 2)); }
+      await D[2].net(true); },
+    after: async D => (await Promise.all(D.map(d => d.js(`(() => { const [was, hard] = ${D.was}, on = tmAdd(tmToday(), ${back}), bad = Object.keys(was).filter(id => txFlat(S.cards[id + ':prod']) !== was[id]).length;
+      return [bad ? bad + ' of ' + Object.keys(was).length + ' cards are not what they were' : '', JSON.stringify((S.hard || []).slice().sort()) === JSON.stringify(hard) ? '' : 'the hard list is not what it was', (sdDay(on).q || []).some(q => q.w && !q.x) ? 'a result stands' : ''].filter(Boolean).join(', '); })()`)))).map((v, i) => v ? D[i].name + ': ' + v : '').filter(Boolean) }))),
+  /* words started over (v98). Whatever the order, the three agree in the end; Undo puts back exactly what was, with the writes the reset had
+     not seen; and the day has lost none of its words. `extra`: writes counted whose word holds another card in the end */
+  ...(old ? [] : [
+    ['Start over on the Mac reaches the others', 'over', async D => { await over(D[0]); }],
+    ['Start over, and Undo on another device', 'was', async D => { await over(D[0]); await settle(D); await D[1].pass(600000); await unover(D[1]); }],
+    ['Start over and Undo with no connection', 'was', async D => { await D[0].net(false); await over(D[0]); await D[0].pass(600000); await unover(D[0]); await D[0].net(true); }],
+    ['Start over, the app closed and opened again, and Undo', 'was', async D => { await over(D[0]); await settle(D); await D[0].load(); await settle(D); await D[0].pass(600000); await unover(D[0]); }],
+    ['Start over, and Undo while the iPad, out of reach, has begun the words again', 'was', async D => { await over(D[0]); await settle(D); await D[1].net(false); await D[1].pass(600000); await begin(D[1]); await D[0].pass(900000); await unover(D[0]); await settle([D[0], D[2]]); await D[1].net(true); }],
+    ['Start over, and Undo on an iPad out of reach while the Mac begins the words again', 'was', async D => { await over(D[0]); await settle(D); await D[1].net(false); await D[1].pass(900000); await unover(D[1]); await D[0].pass(600000); await begin(D[0]); await settle([D[0], D[2]]); await D[1].net(true); }],
+    ['Start over on two devices apart, and Undo of both', 'was', async D => { await D[1].net(false); await over(D[0]); await D[1].pass(600000); await over(D[1]); await D[1].net(true); await settle(D); await D[2].pass(1200000); await unover(D[2]); await settle(D); await D[0].pass(1800000); await unover(D[0]); }],
+    ['Start over on two devices apart, and Undo of one: the other stands', 'over', async D => { await D[1].net(false); await over(D[0]); await D[1].pass(600000); await over(D[1]); await D[1].net(true); await settle(D); await D[2].pass(1200000); await unover(D[2]); }],
+    ['two words written on a phone before a Start over it never saw, and then Undo', 'wrote', async D => { await D[2].net(false); await write(D[2]); await D[0].pass(1200000); await over(D[0]); await settle(D.slice(0, 2)); await D[2].net(true); await settle(D); await D[0].pass(1800000); await unover(D[0]); }],
+    ['two words written on a phone after a Start over it never saw: the writes stand', 'later', async D => { await D[2].net(false); await over(D[0]); await settle(D.slice(0, 2)); await D[2].pass(1200000); await write(D[2]); await D[2].net(true); }],
+  ]).map(([name, want, go]) => ({ name, noLine: true, async run(D) {
+      await D[0].study(3); await settle(D);
+      /* twelve words of one set with a history: every rung, right, shaky and missed, one of them written today */
+      const [l, set] = await D[0].js(`(() => { const L = tmM().lessons[0], ids = L.sets[0].ids, T = tmToday(); ids.slice(0, 12).forEach((id, i) => { const r = 1 + i % 7, g = i % 5 === 3 ? 1 : i % 5 === 4 ? 2 : 3, ago = i === 11 ? 0 : TM_LADDER[r - 1], l = tmAdd(T, -ago), last = tmMs(l) + 3600000;
+        S.cards[id + ':prod'] = { st: 'rev', S: TM_LADDER[r - 1], D: 5, due: tmMs(tmAdd(l, TM_LADDER[r - 1])), last, reps: r + 2, lapses: i % 4, days: r + 1, k: { p: i, b: i + 2, y: l, l }, t: { r, d: tmAdd(l, TM_LADDER[r - 1]), l, g, n: r + 1, f: tmAdd(l, -20) } }; }); QV++; tmDayRefresh(); save(); return [L.l, ids]; })()`); await settle(D);
+      D.forEach(d => { d.l = l; d.set = set; }); D.extra = 0;
+      [D.was, D.on, D.done] = await D[0].js(`[${JSON.stringify(set)}.map(id => txFlat(S.cards[id + ':prod'])), ${JSON.stringify(set)}.map(id => tmOf(S.cards, id) ? 1 : 0), tmNow().done]`);
+      await go(D);
+      if (/beg[iu]n/.test(name)) D.extra += 3;
+      if (want === 'over' || want === 'later') D.forEach(d => { const k = d.ledger.filter(w => !set.includes(w.id.slice(0, -5)) || w.keep); D.extra += d.ledger.length - k.length; d.ledger = k; }); },
+    after: async D => { const ids = JSON.stringify(D[0].set), n = D.on.filter(Boolean).length, sum = xs => xs.filter(Boolean).length, out = n > 5 ? [] : ['nothing to start over'];
+      const S3 = await Promise.all(D.map(d => d.js(`[${ids}.map(id => txFlat(S.cards[id + ':prod'])), ${ids}.map(id => tmOf(S.cards, id) ? 1 : 0), (tmGet().days[tmToday()] || {}).done]`)));
+      if (S3.some(s => JSON.stringify(s) !== JSON.stringify(S3[0]))) out.push('the three do not hold the same');
+      S3.forEach(([flat, on, done], i) => { const who = D[i].name + ': ', x = sum(flat.map((c, j) => c !== D.was[j]));
+        if (want === 'was' && x) out.push(who + x + ' cards are not what they were'); if (want === 'over' && sum(on)) out.push(who + sum(on) + ' words are not started over');
+        if (want === 'wrote' && x !== 2) out.push(who + x + ' cards differ, two were written'); if (want === 'later' && sum(on) !== 2) out.push(who + sum(on) + ' words hold a write, two were written');
+        if (!(done >= D.done)) out.push(who + 'the day has lost words: ' + done + ' of ' + D.done); }); return out; } })),
   { name: 'a sync undone after more words: the words stay', async run(D) {
     await D[0].study(2); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D[1].ledger.splice(-3);
     await D[0].pass(600000); await D[0].study(2, { fresh: true }); await D[0].js('fbRevert(); 1'); } },
@@ -199,7 +254,7 @@ const DAYS = [
 /* a word of the term: its write is an answer in the record (the older books' cards are rated straight, by the test itself) */
 const tmDone = (k, s) => !!(s.cards[k] || {}).t;
 
-async function day(srv, { name, run, after }) {
+async function day(srv, { name, run, after, noLine }) {
   const B = await chrome(), room = new Room(), D = [0, 1, 2].map(i => new Device(B, room, i)), bad = [];
   try {
     for (const d of D) await d.open(`http://127.0.0.1:${(oldSrv && d.name === 'iPhone' ? oldSrv : srv).port}/index.html`);
@@ -209,8 +264,8 @@ async function day(srv, { name, run, after }) {
     for (const w of all) last[w.id] = Math.max(last[w.id] || 0, w.at);
     for (const [who, s] of [...D.map((d, i) => [d.name, S[i]]), ['the room', rm]]) {
       const lost = Object.keys(last).filter(id => !s.cards[id] || Math.abs((s.cards[id].last || 0) - last[id]) > 2000); if (lost.length) bad.push(`${who} lost ${lost.length} of ${Object.keys(last).length} words written (${lost.slice(0, 4).join(', ')})`);
-      const l = s.log[k0] || { rev: 0, new: 0 }, n = l.rev + l.new - had; if (!old && n !== all.length) bad.push(`${who} counts ${n} writes, ${all.length} were made`);
-      if (!old && s.line !== undefined && s.line !== s.done) bad.push(`${who}: the day's line says ${s.line} words done, the cards ${s.done}`);
+      const l = s.log[k0] || { rev: 0, new: 0 }, n = l.rev + l.new - had; if (!old && n !== all.length + (D.extra || 0)) bad.push(`${who} counts ${n} writes, ${all.length + (D.extra || 0)} were made`);
+      if (!old && !noLine && s.line !== undefined && s.line !== s.done) bad.push(`${who}: the day's line says ${s.line} words done, the cards ${s.done}`);
     }
     /* the record of his study (v92): the same everywhere, and every word written has its answer in it */
     /* a phone still on the release before drops the record from the copies it sends: the other two must have put theirs back */
@@ -218,7 +273,7 @@ async function day(srv, { name, run, after }) {
       const n = {}; s.read.forEach(id => { n[id] = 1; }); const by = {}; all.forEach(w => { by[w.id] = by[w.id] || w.dev !== 'iPhone' || !old; }); const miss = Object.keys(last).filter(k => by[k] && /^w\d+:prod$/.test(k) && !n[k.slice(0, -5)] && tmDone(k, s)); if (miss.length) bad.push(`${D[i].name}: ${miss.length} written words have no answer in the record`); });
     if (after) bad.push(...await after(D));
     if (D.some(d => d.errors.length)) bad.push('page errors: ' + D.flatMap(d => d.errors).slice(0, 2).join(' / ').slice(0, 300));
-    if (all.length < 3) bad.push('nothing was studied');
+    if (all.length + (D.extra || 0) < 3) bad.push('nothing was studied');
     return { name, bad, n: all.length, pushes: room.log.length };
   } catch (e) { return { name, bad: ['threw: ' + e.message.slice(0, 300)], n: 0, pushes: 0 }; }
   finally { await B.close(); }

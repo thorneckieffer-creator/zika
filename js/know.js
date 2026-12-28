@@ -34,7 +34,7 @@ function knSpan(t,c){
 /* A card's record, or null when the word has not been started that way. `star`: its ★ was a write in the crash course.
    {h: 1} marked by hand and never tested; no `y`: met, and not right yet. */
 function knOf(c,star){
-  if(!c||(c.st===undefined&&!c.t&&!c.k))return null;
+  if(!c||(c.st===undefined&&!c.t&&!c.k)||(c.o&&!c.t))return null;   /* `o`: started over, and not shown again yet (tmOver, js/term.js) */
   const t=c.t, k=c.k, hand=!!c.known&&(t?!t.l:(c.reps||0)<=1), at=t?t.l||'':hand||!c.last?'':tmDay(c.last);   /* at: the day the scheduler last had an answer */
   if(k&&!(at&&at>(k.l||'')))return k;
   if(!at){
@@ -86,13 +86,13 @@ const knHeld=o=>o.lv.slice(KN_HELD).reduce((a,x)=>a+x.f+x.o,0);
 
 /* ---------- the ladder's waits against his memory ---------- */
 /* How often a write was right after about 1, 3, 7, 14 and 28 days without one, from the answers themselves: each write
-   against the last time the word was written or shown. {g: the gap, n, ok}. Words whose earlier write is not in the
+   against the last time the word was written or shown (in practice too). {g: the gap, n, ok}. Words whose earlier write is not in the
    record are left out, since how long ago it was cannot be known. */
 const KN_WAITS=[[1,1,1],[3,2,4],[7,5,10],[14,11,20],[28,21,60]];
 function knWaits(days){
   const out=KN_WAITS.map(([g])=>({g,n:0,ok:0})), last={};
   Object.keys(days||{}).sort().forEach(day=>sdAnswers(days[day]).forEach(o=>{
-    if(!'npwace'.includes(o.k))return;
+    if(!'npwaceo'.includes(o.k))return;
     const d=last[o.id]; last[o.id]=day; if((o.k!=='w'&&o.k!=='e')||!d||d===day)return;
     const gap=tmNum(day)-tmNum(d), i=KN_WAITS.findIndex(x=>gap>=x[1]&&gap<=x[2]); if(i<0)return;
     out[i].n++; if(+o.g>=3)out[i].ok++;
@@ -114,7 +114,7 @@ function knGet(id,way){
   return way==='w'?knOf(c[id+':prod'],knStar(id)):knOf(c[id+':rec'])||(byId[id]?null:knOf(c[id+':lis']));
 }
 /* what a word leaves behind on a card that a mark by hand replaces: the mark takes nothing away that was proved */
-function knKeep(c,id){const k=c&&knOf(c,/:prod$/.test(id)&&knStar(id.slice(0,-5)));return k&&!k.h&&(k.y||k.b)?{k}:{};}
+function knKeep(c,id){const k=c&&(c.o&&!c.t?c.k:knOf(c,/:prod$/.test(id)&&knStar(id.slice(0,-5))));return k&&!k.h&&(k.y||k.b)?{k}:{};}
 /* which of the two Brain's wall and rings show: this device remembers it */
 function knWay(v){if(v)shUi('knWay',v);return shUi('knWay')==='r'?'r':'w';}
 const KN_WAY={r:'Read',w:'Write'};

@@ -176,7 +176,7 @@ function mgPaperKey(x){return (x&&x.dv||'')+'@'+(x&&x.at||0);}
 function mgMarkKey(x){return mgPaperKey(x)+' '+(x&&x.l)+(x&&x.k)+(x&&x.rd?' ready':'');}   /* a result, or how many were ready (js/marks.js) */
 /* Two copies of the record made one: `a` itself when `b` brings nothing it lacks, so that merging a copy in again changes
    nothing. A session both have keeps the copy that ran later; an answer both have, the one taken back, else the longer;
-   an entry on paper, or a result of a 聽寫, taken out on either side stays out. */
+   an entry on paper, a result of a 聽寫, or a start over, taken out on either side stays out. */
 function mgStudy(a,b){
   if(!b||!b.days||!Object.keys(b.days).length)return a; if(!a||!a.days)return mgClone(b);
   let out=null; const day=d=>{out=out||{v:a.v||1,days:Object.assign({},a.days)};if(out.days[d]===a.days[d])out.days[d]=Object.assign({},a.days[d]);return out.days[d];};
@@ -190,7 +190,8 @@ function mgStudy(a,b){
     const s=rows(x.s,y.s,mgSessKey,(r,o)=>((r.x||0)-(o.x||0)||(r.e||0)-(o.e||0)||(r.a||0)-(o.a||0))>0);   /* only its own device changes a session: the copy put right more often is the later one, then the one that ends later */
     const p=rows(x.p,y.p,mgPaperKey,(r,o)=>!!r.x&&!o.x);
     const q=rows(x.q,y.q,mgMarkKey,(r,o)=>!!r.x&&!o.x);
-    if(s!==x.s)day(d).s=s; if(p!==x.p)day(d).p=p; if(q!==x.q)day(d).q=q;
+    const v=rows(x.o,y.o,mgPaperKey,(r,o)=>!!r.x&&(!o.x||r.x<o.x));   /* words started over: taken back on either side, and on both, the earlier time */
+    if(s!==x.s)day(d).s=s; if(p!==x.p)day(d).p=p; if(q!==x.q)day(d).q=q; if(v!==x.o)day(d).o=v;
     for(const dv in (y.a||{})){
       const mine=(x.a||{})[dv]||'', his=y.a[dv]||''; if(!his||his===mine)continue;
       const m=new Map(mine.split(',').filter(Boolean).map(t=>[mgTokKey(t),t])); let ch=0;
@@ -233,9 +234,9 @@ function mgSince(mine,late,day,dev){
   const sl={}; for(const c in (mine.slip||{}))if(late(mine.slip[c].at||0,''))sl[c]=mine.slip[c]; if(Object.keys(sl).length)out.slip=sl;
   const st=((mine.study||{}).days)||{}, own={};
   for(const d in st){
-    const s=(st[d].s||[]).filter(x=>x.dv===dev&&late(x.e||0,'')), p=(st[d].p||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), q=(st[d].q||[]).filter(x=>x.dv===dev&&late(x.at||0,''));
+    const s=(st[d].s||[]).filter(x=>x.dv===dev&&late(x.e||0,'')), p=(st[d].p||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), q=(st[d].q||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), v=(st[d].o||[]).filter(x=>late(x.x||0,'')||x.dv===dev&&late(x.at||0,''));   /* a start over taken back here, whoever made it */
     const a=String((st[d].a||{})[dev]||'').split(',').filter(t=>t&&(t[4]==='e'&&q.length||late(tmMs(d)+parseInt(t.slice(0,4),36)*1000,''))).join(',');   /* the marks of a result go with it: their time is that day's noon */
-    if(s.length||p.length||q.length||a)own[d]=Object.assign({},s.length?{s}:{},a?{a:{[dev]:a}}:{},p.length?{p}:{},q.length?{q}:{});
+    if(s.length||p.length||q.length||v.length||a)own[d]=Object.assign({},s.length?{s}:{},a?{a:{[dev]:a}}:{},p.length?{p}:{},q.length?{q}:{},v.length?{o:v}:{});
   }
   out.study={v:1,days:own};
   for(const id in (mine.un||{}))if(late(mgUnAt(mine.un[id]),'un:'+id))un[id]=mine.un[id];

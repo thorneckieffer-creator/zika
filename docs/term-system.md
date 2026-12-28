@@ -118,6 +118,24 @@ Gone in v92, from Today, Review and the tabs (Catch-up's and My words' numbers t
 - **Ready against right:** how many of the set were ready is kept before the day's first write. My study shows both in one table, and after three results and ten ready words one line says whether "ready" is too generous.
 - **A past one** is filled in from its lesson's sheet in the Library.
 
+### Learn again, and Start over (v98)
+
+A word of the day's set gets one grade and is closed until another day. **Learn again** is for running a set again as often as he likes; it opens from the next 聽寫 on Today, a lesson's sheet and the end of a session. The code is `js/again.js` (`la*`); it runs in the sitting (`TS.src` `'again'`), so the card, the pad and the grades are Review's.
+
+- **The round.** Five words at a time, or until three of them are hard (`TM_BATCH`, `TM_HARD`, as in the day's set): shown and copied, then asked from memory. ✓ the first time is done. ✗ or ~ is shown again and must be right twice, each time with four other words in between: the next words of the round, or, when none are left, words of it that are done. In a round of fewer than five words, all the others there are.
+- **"Ask me first"** asks before it shows.
+- **It moves no card of a word he has started**: not its rung, its day, "ready" or its level. Two things are real. A word never started is started, as in the day's set. And with "Ask me first", a word due today that he has not seen or written today is today's write (the first time it is asked, once).
+- **It proves nothing by itself:** a word shown in a round today counts, in Review later today, as seen today, so its write proves no long gap (`tmSeen`), nor does reading it (`sdSeen`, in `rate`), and Refresh leaves it out that day.
+- **The older books** can be practised, and that is all: no rung, no proof, no Start over.
+- **"The ones I missed":** the words of the set that were not right the last time they were asked, in the day's set, in class or the first time in a round.
+
+**Start over** (`tmOver`, `js/term.js`), a link on the same sheet, for this term's lessons: the words chosen are taught again as new ones, from his next session on, by the schedule as it is. So how many come in a day is the schedule's own answer: with days to go before the 聽寫 they are spread, and with the 聽寫 two days off they all come at once.
+
+- **The card** keeps its place and loses its rung: `o {at, dv, w}`, where `w` is the card as it was, no `t`, due by no clock (2099). `tmSt` and `knOf` answer "not started" for it. It is not deleted, because a deleted card comes back from any copy of the deck that still has it.
+- **The day's record** has a row for it (`S.study.days[day].o`, [study-data.md](study-data.md)), and the words he wrote today before he started over still count for today.
+- **Undo until the day turns** (04:00), from the message or from the sheet, on any device: each card is exactly what it was, also when words of it have been begun again since (that is left in the record as answers and moves nothing).
+- **Sync:** `tmSettle` holds the cards against the record after every merge: a row that stands is done to a card from before it, a row taken back is undone, whichever device made it and in whatever order the copies meet. A word written on another device after the start over keeps that write.
+
 ### One word, one record (v70)
 
 Every graded write of a word is the same event, wherever it happens: the day's set, the 聽寫 drill (one word at a time), the 聽寫 rehearsal, 句子聽寫 where the word is the sentence's target, the crash-course test, the Library's "try it first". One function takes them all (`tmWrite` in `js/term.js`):
@@ -597,5 +615,6 @@ The brief's list for v69, and where each stands.
 
 - `node tools/term_sim.mjs selftest`: the rules on small made-up terms. The release check runs it.
 - `node tools/term_sim.mjs audit | migrate | forecast | oldcap | spread --deck FILE`: the tables in this note, from a backup file. They only read. `spread --day YYYY-MM-DD` fails if anything but an older-book card's due day would change, a day is over the number, a card lands in a sweep, a second run would move a card, or the day's set would differ.
+- `node tools/snap.mjs run --only taps-again` (v98): Learn again and Start over by taps, on the phone, the iPad on its side and upright, with the cards compared before and after; `node tools/devices.mjs --only "Start over"` and `--only 聽寫`: the same on three devices. The rules of a round are in `term_sim.mjs selftest`.
 - `node tools/snap.mjs run --only term-lesson-5`: Lesson 5 on the real 進度表 from 26 December to its test on 4 January, with a throw where a rule does not hold; `--only lessons-5-8` opens every place a lesson shows on Lessons 5 and 8, and `lessons-5-8-fit` holds the answer side of each of their words to 1180 × 796 (v79).
 - `node tools/snap.mjs run --only term`: the scenarios above; `--only one-record` the v70 rules (one record, the front, the rehearsal, the tabs, the cap over a simulated March). `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.

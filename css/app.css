@@ -1892,4 +1892,8 @@ body.focus .sd-ask,body.quiet .sd-ask{top:calc(env(safe-area-inset-top) + 8px)} 
 .offers-more>summary{list-style:none;cursor:pointer;padding:12px 0 4px;border-top:1px solid var(--line)}
 .offers-more>summary::-webkit-details-marker{display:none}
 .offers-more[open]>summary{display:none}
+/* Learn again (js/again.js) */
+.la-at{margin-bottom:12px} .la-g{margin-top:12px} .la-say{margin:12px 0 16px} .la-say .zh{font-size:var(--fs3);color:var(--ink)}
+.la-go{margin-top:20px} .la-over{margin-top:16px;text-align:center}
+.la-two{flex-wrap:wrap}
 html{--zika-css-whole:1}

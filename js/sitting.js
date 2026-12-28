@@ -3,7 +3,7 @@
    the past lessons, five at a time, and Refresh alone is a sitting of those (js/refresh.js: TS.kind 'read'). What comes next is worked out from the schedule and the cards
    every time (tmNow, js/term.js), so nothing about it is stored: leaving and coming back goes on with the next word.
    The same sitting runs Catch-up's ladder (the crash course's words, tmCrashPlan) when it is started with 'crash';
-   that one has no amount to reach.
+   that one has no amount to reach. And it runs a round of practice, 'again' (js/again.js), whose words, in their order, are the round's.
 
    The order is fixed (tmNext): the words of the nearest 聽寫 or test first (due, then new; the new ones first on its
    eve), then the next date's, then everything with no date, then whatever was missed, until it is written right once.
@@ -27,10 +27,10 @@ function tmSitPlan(){return TS.src==='crash'?tmCrashPlan():tmNow();}
 /* Is there a term at all? Then the Review tab is the sitting; otherwise (a deck with no term lessons) it is the FSRS
    review. */
 function tmSitWanted(){try{return tmM().lessons.length>0||tmOwn().length>0;}catch(e){return false;}}
-/* `src`: 'crash', or the section of Review he asked for by name, 'write' or 'read' (`sc`: which words); without one, a
+/* `src`: 'crash', 'again', or the section of Review he asked for by name, 'write' or 'read' (`sc`: which words); without one, a
    session begun today goes on, and otherwise one begins as Start is set */
 function tmSitStart(src,sc){
-  TS.on=true; TS.src=src==='crash'?'crash':'day'; TS.page=''; TS.rf=TS.rg=0; TS.typed=null; cur=null; rq=null; undoStack.length=0;
+  TS.on=true; TS.src=src==='crash'||src==='again'?src:'day'; if(TS.src!=='again')LA.r=null; TS.page=''; TS.rf=TS.rg=0; TS.typed=null; cur=null; rq=null; undoStack.length=0;
   TS.undo.length=0; TS.n=0; TS.right=0; TS.t0=Date.now(); PD.fix=null; if(src)PD.sheet=null; TS.force=null; TS.last=''; TS.grade=0; TS.party=0; TS.peek='';
   if(TS.src==='day')sdStart(src,sc);
   tmSitNext();
@@ -39,9 +39,10 @@ function tmSitStart(src,sc){
 function tmCrashStart(){CRASH_SIT=true;go('rev');}
 let CRASH_SIT=false;
 function tmSitNext(){
-  const p=tmSitPlan(), day=TS.src==='day'; let n=TS.force; TS.force=null; pdEnd();
-  if(!n&&!TS.revealed&&pdHere()&&pdInked(PD.sheet)&&PD.sheet.id===TS.cur&&tmStill(p,TS.cur,TS.kind))n={id:TS.cur,kind:TS.kind,same:true};   /* a word he is writing on the screen stays, whatever another tab or another device did meanwhile */
-  if(n)SD.over=0;
+  const p=tmSitPlan(), day=TS.src==='day', again=TS.src==='again'; let n=TS.force; TS.force=null; pdEnd();
+  if(!n&&!TS.revealed&&pdHere()&&pdInked(PD.sheet)&&PD.sheet.id===TS.cur&&(again?(laCard()||{}).id===TS.cur&&laCard().kind===TS.kind:tmStill(p,TS.cur,TS.kind)))n={id:TS.cur,kind:TS.kind,same:true};   /* a word he is writing on the screen stays, whatever another tab or another device did meanwhile */
+  if(n){if(!again)SD.over=0;}
+  else if(again)n=laCard();
   else if(!(day&&SD.over)){
     const goal=day?sdGoal():'';
     n=goal==='over'?null:day&&SD.live.o==='r'?rfNext(false,SD.live.sc):tmNext(p,goal==='drain');
@@ -70,7 +71,7 @@ function tmSitCapped(){return !!TS.cur&&TS.peek===TS.cur;}
 /* everything one answer can change, so that undo is exact */
 function tmSitSnap(){
   const cid=TS.cur+(TS.kind==='read'?':rec':':prod'), deck=tmDeckOf(TS.cur), T=tmGet(), day=tmToday(), copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:'',pad:PD.sheet,slip:copy(S.slip)});
+  TS.undo.push({id:TS.cur,cid,kind:TS.kind,how:TS.how,rf:TS.rf,rg:TS.rg,card:copy(deck[cid]),log:copy(S.log),hard:(S.hard||[]).slice(),day,rec:copy(T.days[day]),n:TS.n,right:TS.right,peek:TS.peek,sd:'',pad:PD.sheet,slip:copy(S.slip),la:TS.src==='again'?copy(LA.r):null});
   if(TS.undo.length>25)TS.undo.shift();
 }
 function tmSitUndo(){
@@ -81,6 +82,7 @@ function tmSitUndo(){
   if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
   sdUndo(u.sd);
   PD.fix=null; PD.sheet=u.pad;
+  if(u.la)LA.r=u.la;
   TS.n=u.n; TS.right=u.right; TS.rf=u.rf; TS.rg=u.rg; TS.peek=u.peek===u.id?u.id:''; QV++; save();
   TS.force={id:u.id,kind:u.kind,how:u.how,shown:true}; TS.grade=0; tmSitNext();
 }
@@ -89,6 +91,7 @@ function tmSitUndo(){
 function tmSitKey(g){
   if(!TS.cur||!TS.revealed||SD.paused||PD.fix)return;
   if(TS.kind==='read'){rfKey(g);return;}
+  if(TS.kind==='look'){laSeen();return;}
   const capped=tmSitCapped();
   if(TS.kind==='new'){if(g===3&&!capped)tmSitCold();else tmSitLearn();return;}
   if(capped&&g===3)g=2;
@@ -98,16 +101,17 @@ function tmSitKey(g){
 function tmSitAway(g){haptic(g===1?'again':'good');if(animOn()){const st=document.querySelector('#vRev .stage');if(st)st.classList.add(g===1?'swipe-left':'swipe-right');}}
 function tmSitGrade(g){
   if(!TS.cur)return; if(tmSitCapped()&&g===3)g=2; tmSitAway(g); tmSitSnap();
-  tmSitNote({pend:'p',again:'a'}[TS.kind]||'w',g); TS.n++; if(g===3)TS.right++; TS.grade=g; TS.last=TS.cur;
-  tmDoGrade(TS.cur,g); tmSitThen(g);
+  const prac=TS.kind==='prac', first=prac&&(LA.r.w[TS.cur]||{}).ok===undefined;
+  tmSitNote({pend:'p',again:'a',prac:'o'}[TS.kind]||'w',prac&&g===3&&!first?4:g); TS.n++; if(g===3)TS.right++; TS.grade=g; TS.last=TS.cur;
+  if(!prac)tmDoGrade(TS.cur,g); if(TS.src==='again')laAnswer(LA.r,g); tmSitThen(g);
 }
 /* after an answer: a miss on the pad, and a new word to learn there, is written again first; then the next card */
 function tmSitThen(g){const s=pdOn()?PD.sheet:null;   /* written on paper after all: what is in the boxes is no answer */
-  PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(TS.cur&&TS.kind!=='new'){slWrote(TS.cur,g,s);save();}if(g===1&&TS.cur&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
+  PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(TS.cur&&TS.kind!=='new'){slWrote(TS.cur,g,s);save();}if(g===1&&TS.cur&&!(LA.r&&LA.r.cur&&LA.r.cur.look)&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
 /* the answer into the record of his study, before the card changes; its name is kept for the undo */
-function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g,{pad:pdHere()&&pdInked(PD.sheet)});}
-function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();tmSitNote('n',0);TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);tmSitThen(1);}
-function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();tmSitNote('c',3);TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tmDoCold(TS.cur);tmSitThen(3);}
+function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g,{b:k==='o'?'p':undefined,pad:pdHere()&&pdInked(PD.sheet)});}
+function tmSitLearn(){if(!TS.cur)return;tmSitAway(3);tmSitSnap();tmSitNote('n',0);TS.grade=0;TS.last=TS.cur;tmDoLearn(TS.cur);if(TS.src==='again'){LA.r.w[TS.cur].mine=1;laAnswer(LA.r,1,1);}tmSitThen(1);}
+function tmSitCold(){if(!TS.cur||tmSitCapped())return;tmSitAway(3);tmSitSnap();tmSitNote('c',3);TS.n++;TS.right++;TS.grade=3;TS.last=TS.cur;tmDoCold(TS.cur);if(TS.src==='again')laAnswer(LA.r,3);tmSitThen(3);}
 
 /* a date said the way a person would: today, tomorrow, Wednesday, Mon 4 Jan */
 function tmWhen(day,today){
@@ -172,14 +176,14 @@ function tmSitFit(){
 /* A card's parts, for a write; rfParts (js/refresh.js) answers the same for a flashcard: tag and rec (the chip), where (the
    top line's right end), front, back, show (the button under the front) and grades (what is under the back). */
 function tmSitWrite(w){
-  const kind=TS.kind, capped=tmSitCapped(), crash=TS.src==='crash';
-  const tag=kind==='new'?'New · try it first':kind==='pend'?'New · from memory':kind==='again'?'Again · until right':crash?'Catch-up · Write':'聽寫 · Write';
+  const kind=TS.kind, capped=tmSitCapped(), crash=TS.src==='crash', again=TS.src==='again', look=kind==='look', fresh=look&&laFresh(w.id);
+  const tag=look?(fresh?'New':'Practice')+' · look and copy':kind==='prac'?'Practice · Write':again&&kind==='due'?'Today’s write':kind==='new'?'New · try it first':kind==='pend'?'New · from memory':kind==='again'?'Again · until right':crash?'Catch-up · Write':'聽寫 · Write';
   const zh=w.t.split('（')[0], where=w.mine?'My words':esc(lnLabel(w.l));
   const pad=pdHere(), sheet=pad?pdSheet():null, ask=TS.revealed?-1:pdAsk(sheet), can=pdHan(w.t).length>0;
   const hint=kind==='new'?'a new word: try to write it before you look':pad?'':'listen, write it on paper, then check', top=(hint?`<div class="hint">${hint}</div>`:'')+tmFront(w,capped,'tmSitPeek()',can?pdSwitch():'');
   const front=ask>=0?pdAskHtml(sheet,ask,'tmSitPick'):pad?`<div class="pd-head">${top}</div>${pdBoxes(sheet,'write')}${pdTools()}`:top;
   /* a hard new word: its parts first, the ones he knows from other characters plain and the new one marked, and how to learn it */
-  const parts=kind==='new'&&(w.mine||sdHard(w))?sdParts(w):'';
+  const parts=(kind==='new'||fresh)&&(w.mine||sdHard(w))?sdParts(w):'';
   const back=`${parts?`<div class="sd-learn">${parts}<div class="small">Trace it once. Cover it. Write it from memory.</div></div>`:''}<div class="rv-main">${pad&&sheet.res?pdBoxes(sheet,'back')+pdSay(sheet):''}<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
       ${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow">${strokeRoom(zh)}</div>
       <div class="stroketools"><button class="btn sm ghost" onclick="playStrokes('strokeHost')">Replay strokes ▶</button></div>`:''}
@@ -188,7 +192,10 @@ function tmSitWrite(w){
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}</div>
       <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
-  const grades=kind==='new'
+  const grades=look
+    ?`<div class="grades g1w"><button data-sw="r" onclick="laSeen()"><span class="g3">${pdHere()?'Copy it':'Copied'}</span><span class="iv">asked from memory a few words later</span></button></div>
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`
+    :kind==='new'
     ?(capped?`<div class="grades g1w"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span><span class="iv">asked from memory a few words later</span></button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> learn it</div>`
       :`<div class="grades g2"><button data-sw="l" onclick="tmSitLearn()"><span class="g2">Learn it</span> <span class="iv">asked from memory a few words later</span></button>
@@ -200,26 +207,26 @@ function tmSitWrite(w){
     :`<div class="grades ${capped?'g2':'g3'}"><button data-sw="l" onclick="tmSitGrade(1)"><span class="g1">✗ Missed</span></button><button data-sw="u" onclick="tmSitGrade(2)"><span class="g2">~ Shaky</span></button>${capped?'':`<button data-sw="r" onclick="tmSitGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${capped?'':' · <kbd>3</kbd> wrote it'} · <kbd>u</kbd> undo</div>
       <div class="small muted swh" style="text-align:center;margin-top:8px">or swipe the card: ← missed · ↑ shaky${capped?'':' · → wrote it'}</div>`;
-  return {tag,pad:pad&&!TS.revealed&&ask<0,where:where+(kind==='again'?'':' · '+(kind==='new'||kind==='pend'?'new':esc(tmWordLine(w.id)))),front,back,grades:grades+cap,
+  return {tag,pad:pad&&!TS.revealed&&ask<0,where:where+(kind==='again'||kind==='prac'||look&&!fresh?'':' · '+(kind==='new'||kind==='pend'||fresh?'new':esc(tmWordLine(w.id)))),front,back,grades:grades+cap,
     show:ask>=0?'':`<div class="pd-go" style="margin-top:16px"><button class="btn big" data-check="Show answer" onclick="tmSitReveal()">Show answer</button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> · <kbd>m</kbd> meaning</div>`};
 }
 function tmSitRender(){
   const el=document.getElementById('vRev'); if(!el)return; pdEnd();   /* a line being drawn ends here */
   if(TS.page){rfPage(el);return;}
-  const p=tmSitPlan(), crash=TS.src==='crash';
-  if(!TS.cur){(crash?tmCrashDone:tmSitDone)(el,p);return;}
+  const p=tmSitPlan(), crash=TS.src==='crash', again=TS.src==='again';
+  if(!TS.cur){(crash?tmCrashDone:again?laEnd:tmSitDone)(el,p);return;}
   const w=tmW(TS.cur), kind=TS.kind, read=kind==='read';
   if(!w){TS.cur=null;tmSitRender();return;}
-  const go=crash?{frac:0,line:p.done?p.done+' written today':''}:sdProgress();
+  const go=again?laLine():crash?{frac:0,line:p.done?p.done+' written today':''}:sdProgress();
   const head=`<div class="sbar${go.frac||kind==='new'||crash?'':' none'}"><i style="width:${Math.round(go.frac*100)}%"></i></div>
-    <div class="ts-head"><div class="srow"><span class="small muted sd-line">${go.line}</span><span class="small srow-r">${TS.undo.length&&!SD.paused?`<span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span>`:''}<span class="link" role="button" tabindex="0" onclick="sdPause(${SD.paused?0:1})">${SD.paused?'Go on':'Pause'}</span>${crash?'':`<span class="link" role="button" tabindex="0" onclick="tmSitFinish()">Finish</span>`}<span class="link focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></span></div>`;
+    <div class="ts-head"><div class="srow"><span class="small muted sd-line">${go.line}</span><span class="small srow-r">${TS.undo.length&&!SD.paused?`<span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span>`:''}<span class="link" role="button" tabindex="0" onclick="sdPause(${SD.paused?0:1})">${SD.paused?'Go on':'Pause'}</span>${crash?'':`<span class="link" role="button" tabindex="0" onclick="${again?'laFinish()':'tmSitFinish()'}">Finish</span>`}<span class="link focuslink" onclick="document.body.classList.toggle('focus')" title="hide the header and tabs (f)">${document.body.classList.contains('focus')?'exit focus':'focus'}</span></span></div>`;
   if(SD.paused){
     el.innerHTML=head+`</div><div class="stage sd-paused"><div class="zhd zh">休息</div><div class="small muted">The clock is stopped.</div><button class="btn" onclick="sdPause(0)">Go on</button></div>`;
     return;
   }
   const x=read?rfParts(w):tmSitWrite(w);
-  el.innerHTML=(!crash&&!TS.n&&!TS.undo.length?rfSeg(read&&SD.live&&SD.live.o==='r'?'r':'w'):'')+head+`
+  el.innerHTML=(!crash&&!again&&!TS.n&&!TS.undo.length?rfSeg(read&&SD.live&&SD.live.o==='r'?'r':'w'):'')+head+`
     <div class="rev-top ts-top">
       <span class="mtag ${read?'rec':'prod'}">${PD.fix?'Write it again':x.tag}</span>
       <span class="ts-where">${x.where}</span>
@@ -228,14 +235,13 @@ function tmSitRender(){
     ${TS.revealed?x.grades:x.show}`}`;
   shQuiet(); pdMount(el); pdSuggest(el);
   if(PD.fix)return;
+  const say=()=>{if(TS.spoke===w.id+kind)return;TS.spoke=w.id+kind; if(S.settings.autoplayAudio)setTimeout(()=>{if(TS.cur===w.id&&view==='rev')speakWord(w.id);},200);};
   if(read)rfSaySoon(w);
   else if(TS.revealed){
     if(S.settings.strokeAnim&&document.getElementById('strokeHost'))renderStrokes('strokeHost',w.t.split('（')[0],{});
     try{const st=el.querySelector('.stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(w.t));}catch(e){}
-    if(S.settings.strokeAnim)ensureHW().then(tmSitFit); else tmSitFit();   /* once the stroke boxes are in: renderStrokes asked first, so they are */
-  }else if(TS.spoke!==w.id+kind){
-    TS.spoke=w.id+kind; if(S.settings.autoplayAudio)setTimeout(()=>{if(TS.cur===w.id&&view==='rev')speakWord(w.id);},200);
-  }
+    if(S.settings.strokeAnim)ensureHW().then(tmSitFit); else tmSitFit(); if(kind==='look')say();   /* once the stroke boxes are in: renderStrokes asked first, so they are */
+  }else say();
   if(!TS.revealed)shWarm();
   if(animOn()){const st=el.querySelector('.stage');if(st){st.classList.add(TS.revealed?'flip-in':'slide-in');
     if(TS.grade&&!TS.revealed){st.classList.add(TS.grade===1?'from-again':TS.grade===2?'from-hard':'from-good');TS.grade=0;}
@@ -278,8 +284,8 @@ function tmSitSaid(){
 function tmSitDone(el,p){
   const today=tmToday(), ev=tmNextDated(), weak=tmWeakest(20), said=tmSitSaid(), L=SD.live, read=!!L&&L.o==='r', left=p.left+p.again.length>0, more=read?!!rfNext(false,L.sc):left, up=L?tmSitUp(L):[], did=TS.n>0||!!SD.live&&(SD.live.a>0||sdMs()>=30000);
   let old=0; try{old=dueCount();}catch(e){}
-  const slips=slN();
-  const offer=(t,d,js)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm ghost" onclick="${js}">Start</button></div>`;
+  const slips=slN(), la=laWords(laNextUp().l,0).length?laNextUp():null;
+  const offer=(t,d,js,go)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm ghost" onclick="${js}">${go||'Start'}</button></div>`;
   const evName=ev?sdEvName(ev)+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';
   const F=rfAny()&&!read?rfTally(rfIds('all'),S.cards,today):null;
   const offers=[read&&left?offer('Write','new words and the writes that are due',`tmSitStart('write')`):'',
@@ -292,6 +298,7 @@ function tmSitDone(el,p){
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
+  if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
   const soon=ev&&tmNum(ev.day)-tmNum(today)<=1?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1; if(soon>0)offers.unshift(offers.splice(soon,1)[0]);   /* the day before, its rehearsal is the first of them */
   const first=offers.slice(0,offers.length>4?3:4).join(''), rest=offers.slice(offers.length>4?3:4);
   el.innerHTML=rfSeg(read?'r':'w')+`<div class="card done sd-done">

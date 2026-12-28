@@ -35,7 +35,8 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - The tone coach's first take, for the range of the voice, waits for Stop.
 - Review's own header starts again at "0 done" after a reload, while Today's ring keeps the count.
 - A new learner, parked: the old crash-course range, "already owned", "No backup in over a week" on a new deck, "Confidence · shared with Notion".
-- One 聽寫 marked on two devices that had not met: Undo on both leaves the marks on the cards (v94, [handoff.md](handoff.md)). First in line.
+- A deck put back on one device while another, whose clock runs minutes slow, is offline with work of its own: one of its words can keep its card and lose its line in the study record (`devices.mjs`, "the iPad’s clock is three minutes slow, and a deck is put back on the Mac": comes and goes, v97 and v98 alike; whether the app or the test is at fault is not known).
+- At 1180 × 796, 世界麵包大賽 as a new word is 93 px too tall, and 居留證, 智慧型手機 and 喇叭褲 as new words show none of their phrases (`lessons-5-8-fit`, v97 and v98). To be looked at on the iPad itself.
 - A word deleted from My words comes back from a copy that still has it. (A card undone stays undone since v94.)
 - A deck put back (Import, a snapshot, Erase) on a device that was offline does not know what another device had already sent meanwhile: that work goes. And a device that missed the putting back, and comes after another device's ordinary copy, can bring the old deck's cards back. Put a deck back with every device online.
 - A device on an older release than v87 follows none of the new sync rules, and v84 itself can lose words when devices come back together on a slow connection: open the app on every device once, online, after the push. Until then do not press "Keep … version" on a joining device: v84 takes the kept deck whole and drops what it has not sent.

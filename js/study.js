@@ -1,15 +1,16 @@
 /* The record of his study (v92): how long, what was answered, and what his pace is. docs/study-data.md describes what
    is stored and the two CSV files it can be exported to. Prefix sd*.
 
-   `S.study.days[day]`, by the study day that turns at 04:00, holds four things:
+   `S.study.days[day]`, by the study day that turns at 04:00, holds five things:
      s  the sessions: { s, e, dv, ch, o, t, nc, nw, w, a }: first and last moment (ms), the device, what was chosen
         ('m30' thirty minutes, 'c10' ten new characters, 'free' until he stops, '' for study begun outside Start), what it was over ('w' writes
         only, 'r' Refresh only, left out when both), the
         time studied by kind (ms, SD_KIND), new characters, new words, words written, answers
      a  the answers, one string a device: { '<device id>': 'token,token,…' } (sdTok), so that a term of them stays small
+     o  the times words were started over, and whether that was taken back (tmOver, js/term.js)
      q  how a 聽寫 or a test went, and how many of its words were ready that morning (js/marks.js, whose head has the fields)
      p  time on paper, put in by hand: { at, dv, m (minutes), l (lesson), n (what it was), x: 1 when taken out again }
-   Everything in it is only ever added to (an answer taken back is marked, an entry taken out is marked), so two devices'
+   Everything in it is only ever added to (an answer taken back is marked, an entry taken out is marked, and so is a start over), so two devices'
    copies are made one by keeping what either holds (mgStudy, js/merge.js). 200 days are kept, as in T.days.
 
    The first half touches neither the page nor the deck (tools/term_sim.mjs runs it); the second is the clock, the
@@ -18,15 +19,15 @@
 /* ============ THE RULES ============ */
 const SD_KEEP=200;
 /* where time goes: the kinds of S.study.days[day].s[].t */
-const SD_KIND={n:'New characters',m:'New words of characters you know',w:'Writing',r:'Reading and Refresh',l:'Listening',s:'Sentences',g:'Grammar'};
+const SD_KIND={n:'New characters',m:'New words of characters you know',w:'Writing',p:'Practice',r:'Reading and Refresh',l:'Listening',s:'Sentences',g:'Grammar'};
 /* the kinds of an answer, one letter each */
-const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones',q:'a slip gone over',e:'written in class'};
+const SD_ANS={n:'learned',c:'written cold',p:'first write from memory',w:'write',a:'written again after a miss',r:'read',l:'listened',s:'sentence',g:'grammar',t:'tones',q:'a slip gone over',e:'written in class',o:'practice'};
 
 /* ---------- one answer in a few letters ---------- */
 /* time (seconds since the day began at 04:00, four letters of base 36) · kind · grade · word · '.' · seconds it took ·
    '.' · days since it was last right (left out when it never was) · '+' when it was written on the screen's pad.
    The grade is 1 missed, 2 shaky, 3 right, 4 easy, x taken back; for a word shown ('n') or written cold ('c') it is
-   the number of its characters that were new. A course word is its number in base 36, any other name follows a '~'. */
+   the number of its characters that were new, and for practice ('o', js/again.js) 0 says that the word was shown. A course word is its number in base 36, any other name follows a '~'. */
 function sdTok(o){
   const id=/^w\d+$/.test(o.id)?(+o.id.slice(1)).toString(36):'~'+String(o.id||'').replace(/[.,+~]/g,'_');
   return Math.max(0,Math.min(1679615,o.t)).toString(36).padStart(4,'0')+o.k+o.g+id+'.'+Math.max(0,Math.round(o.s||0)).toString(36)+(o.gap>=0&&o.gap!==null?'.'+o.gap.toString(36):'')+(o.pad?'+':'');
@@ -41,6 +42,19 @@ function sdAnswers(rec){
   const out=[]; for(const dv in ((rec||{}).a||{}))String(rec.a[dv]||'').split(',').forEach(x=>{const o=x&&sdUntok(x);if(o&&o.g!=='x'){o.dv=dv;out.push(o);}});
   return out.sort((a,b)=>a.t-b.t);
 }
+
+/* an answer's own name in the record of any device, and whether it has been taken back there */
+const sdName=(day,o)=>o.dv+' '+day+' '+mgTokKey(sdTok(Object.assign({},o,{gap:null})));
+function sdIsOut(name){const [dv,day,key]=String(name).split(' ');return String((sdDay(day).a||{})[dv]||'').split(',').some(x=>x[5]==='x'&&mgTokKey(x)===key);}
+/* was the word shown to him on that day, in practice or to be learned (before `at`, ms)? */
+let SD_SHOWN=null;
+function sdShown(id,day,at){
+  const A=sdDay(day).a; if(!A)return false; const key=day+Object.values(A).join('|');
+  if(!SD_SHOWN||SD_SHOWN.key!==key){const first={};sdAnswers({a:A}).forEach(o=>{if((o.k==='o'||o.k==='n')&&first[o.id]===undefined)first[o.id]=o.t;});SD_SHOWN={key,first};}
+  const t=SD_SHOWN.first[id]; return t!==undefined&&(!at||tmMs(day)+t*1000<at);
+}
+/* for knNext (js/know.js), on a card that is not written: today when the word was shown today, so that reading it proves no gap */
+const sdSeen=id=>sdShown(id,tmToday())?tmToday():'';
 
 /* ---------- a day, added up ---------- */
 const sdMsOf=x=>Object.values(x.t||{}).reduce((a,b)=>a+b,0);   /* a session's time */
@@ -195,12 +209,12 @@ const SD={live:null,last:0,at:0,to:0,re:0,k:'',pend:0,paused:false,ask:null,over
    whole (left half way, or a silence taken out of it): its answer is kept with 0 seconds, which means not timed, and
    never enters his pace. `back`: what each answer taken back in this session took, by its kind and word: the answer
    given in its place gets those seconds too (0: that one was not timed, so neither is this one) */
-const sdHand=k=>k==='n'||k==='m'||k==='w';   /* the kinds he writes on paper for */
+const sdHand=k=>k==='n'||k==='m'||k==='w'||k==='p';   /* the kinds he writes on paper for */
 /* which kind of study is on the screen now, '' when none is */
 function sdScreen(){
   if(SD.paused)return '';
   if(view==='rev'){
-    if(TS.on)return !TS.cur?'':TS.kind==='read'?'r':TS.kind==='new'||TS.kind==='pend'?sdWordKind(TS.cur):'w';
+    if(TS.on)return !TS.cur?'':TS.kind==='read'?'r':TS.src==='again'?laTime():TS.kind==='new'||TS.kind==='pend'?sdWordKind(TS.cur):'w';
     return !cur?'':isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r';
   }
   if(view==='gram')return 'g';   /* reading a grammar point is study too */
@@ -243,7 +257,7 @@ function sdFlush(quiet){
 function sdTouch(now,quiet){
   now=now||Date.now(); const k=sdScreen(), was=SD.last||now, gap=Math.max(0,now-was); SD.last=now;
   if(!k)return;
-  const most=view==='rev'&&TS.on&&TS.kind==='new'?SD_LEARN:SD_CARD, hand=sdHand(k), L=SD.live;
+  const most=view==='rev'&&TS.on&&(TS.kind==='new'||TS.kind==='look')?SD_LEARN:SD_CARD, hand=sdHand(k), L=SD.live;
   const over=(L?now-SD.at:gap)>=(hand?SD_LONG:SD_AWAY);   /* two hours in the Library are away from study too */
   if(L&&quiet&&(over||L.day!==tmToday())){SD.last=was;return;}   /* the question is answered first, in the session it is about; the next touch starts another */
   if(!L||L.day!==tmToday()||over){
@@ -309,7 +323,7 @@ function sdAnswer(k,id,g,o){
   const L=SD.live, word=k==='n'||k==='c', nc=word?sdNewChars(id).length:0;
   const b=o.b||(word?(nc?'n':'m'):k==='p'?sdWordKind(id):k==='w'||k==='a'?'w':SD.k||{r:'r',l:'l',t:'l',s:'s',g:'g'}[k]);
   const ms=SD.pend, ref=(word?'n':k)+id, was=SD.back[ref], whole=!o.run&&SD.out!==id&&was!==0; SD.pend=0; SD.k=b; SD.out='';
-  L.t[b]=(L.t[b]||0)+ms; L.a++; if(word){L.nw++;L.nc+=nc;} if(k==='p'||k==='w'||k==='c')L.w++;
+  L.t[b]=(L.t[b]||0)+ms; if(k!=='o'||+g)L.a++; if(word){L.nw++;L.nc+=nc;} if(k==='p'||k==='w'||k==='c')L.w++;
   L.e=SD.at=SD.to=now; SD.re=0; L.day=tmToday();
   const rec=sdMine(L.day), A=rec.a=rec.a||{}, keys=new Set(String(A[DEVICE.id]||'').split(',').map(mgTokKey));
   const gap=o.gap!==undefined?o.gap:word?-1:knSince(knGet(id,'w'),tmToday());
@@ -344,7 +358,7 @@ function sdUndo(name){
   if(!name)return; const o=sdEdit(name,x=>{x.g='x';}), day=String(name).split(' ')[0]; if(!o||o.g==='x')return;
   SD.back[(o.k==='c'?'n':o.k)+o.id]=SD.ask&&SD.ask.tok===name?0:o.s;
   const at=tmMs(day)+o.t*1000, L=SD.live, open=!!L&&at>=L.s-1000, x=open?L:(sdDay(day).s||[]).filter(y=>y.dv===DEVICE.id&&at>=y.s-1000).pop();
-  if(x){x.x=(x.x||0)+1; x.a--; if(o.k==='n'||o.k==='c'){x.nw--;x.nc-=+o.g||0;} if(o.k==='p'||o.k==='w'||o.k==='c')x.w--;}
+  if(x){x.x=(x.x||0)+1; if(o.k!=='o'||+o.g)x.a--; if(o.k==='n'||o.k==='c'){x.nw--;x.nc-=+o.g||0;} if(o.k==='p'||o.k==='w'||o.k==='c')x.w--;}
   if(open)sdPut(); save();
 }
 /* the session into its day's list (found by its device and start: a merge or an undo may have put the list back) */
@@ -532,14 +546,14 @@ function sdExport(){
   toast('Two files: your sessions and your answers');
 }
 function sdCsv(){
-  const D=sdDays(), ses=[['day','start','end','device','chosen','minutes','new_characters_min','new_words_min','writing_min','reading_min','listening_min','sentences_min','grammar_min','paper_min','new_characters','new_words','words_written','answers','lesson','note','what']];
+  const D=sdDays(), ses=[['day','start','end','device','chosen','minutes','new_characters_min','new_words_min','writing_min','practice_min','reading_min','listening_min','sentences_min','grammar_min','paper_min','new_characters','new_words','words_written','answers','lesson','note','what']];
   const ans=[['day','time','device','word','pinyin','book','lesson','kind','grade','right','seconds','days_since_right','new_characters','strokes','on']], m1=x=>x?(x/60000).toFixed(1):'';
   Object.keys(D).sort().forEach(day=>{
-    (D[day].s||[]).forEach(x=>{const t=x.t||{};ses.push([day,sdClock(x.s),sdClock(x.e),sdDevice(x.dv),x.ch||'',m1(sdMsOf(x)),m1(t.n),m1(t.m),m1(t.w),m1(t.r),m1(t.l),m1(t.s),m1(t.g),'',x.nc,x.nw,x.w,x.a,'','',x.ch?x.o==='r'?'refresh':x.o==='w'?'write':'both':'']);});
-    (D[day].p||[]).forEach(x=>{if(!x.x)ses.push([day,sdClock(x.at),'',sdDevice(x.dv),'','','','','','','','','',x.m,'','','','',x.l?lnLabel(x.l):'',x.n||'','']);});
+    (D[day].s||[]).forEach(x=>{const t=x.t||{};ses.push([day,sdClock(x.s),sdClock(x.e),sdDevice(x.dv),x.ch||'',m1(sdMsOf(x)),m1(t.n),m1(t.m),m1(t.w),m1(t.p),m1(t.r),m1(t.l),m1(t.s),m1(t.g),'',x.nc,x.nw,x.w,x.a,'','',x.ch?x.o==='r'?'refresh':x.o==='w'?'write':'both':'']);});
+    (D[day].p||[]).forEach(x=>{if(!x.x)ses.push([day,sdClock(x.at),'',sdDevice(x.dv),'','','','','','','','','','',x.m,'','','','',x.l?lnLabel(x.l):'',x.n||'','']);});
     sdAnswers(D[day]).forEach(o=>{
       const w=tmW(o.id), gp=/^g:/.test(o.id)&&GP[o.id.slice(2)], word=o.k==='n'||o.k==='c', l=w&&w.l||gp&&gp.l||0;
-      ans.push([day,sdClock(tmMs(day)+o.t*1000),sdDevice(o.dv),w?w.t:gp?gp.p.t:o.id,w?w.p:'',l?bookOf(l):'',l?lnInBook(l):'',SD_ANS[o.k]||o.k,word?'':o.g,o.k==='n'?'':o.k==='c'||+o.g>=3?1:0,o.s,o.gap>=0?o.gap:'',word?o.g:'',w?sdHan(w.t).reduce((a,c)=>a+sdStrokes(c),0)||'':'','ncpwa'.includes(o.k)?(o.pad?'screen':'paper'):'']);});
+      ans.push([day,sdClock(tmMs(day)+o.t*1000),sdDevice(o.dv),w?w.t:gp?gp.p.t:o.id,w?w.p:'',l?bookOf(l):'',l?lnInBook(l):'',o.k==='o'&&o.g==='0'?'shown in practice':SD_ANS[o.k]||o.k,word||o.g==='0'?'':o.g,o.k==='n'||o.g==='0'&&o.k==='o'?'':o.k==='c'||+o.g>=3?1:0,o.s,o.gap>=0?o.gap:'',word?o.g:'',w?sdHan(w.t).reduce((a,c)=>a+sdStrokes(c),0)||'':'','ncpwao'.includes(o.k)?(o.pad?'screen':'paper'):'']);});
   });
   return [ses,ans].map(rows=>'\ufeff'+rows.map(r=>r.map(sdCell).join(',')).join('\r\n')+'\r\n');   /* the mark at the front makes a spreadsheet read the characters */
 }

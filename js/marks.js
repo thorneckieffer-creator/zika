@@ -32,10 +32,10 @@ function txSnap(){
   const today=tmToday(); if(TX.snap===today)return; TX.snap=today;
   txPast(tmAdd(today,-TX_DAYS),true).forEach(e=>{if(!txReady(e)&&!txRes(e)&&txStill(e.day))txKeep(e.day,{l:e.l,k:e.kind,n:e.ids.length,rd:e.ids.filter(id=>tmReadyOne(S.cards[id+':prod'],e.day))});});
 }
-/* nothing has been written since that day began */
+/* nothing has been written, or started over, since that day began */
 function txStill(day){
   const T=tmGet(), today=tmToday();
-  for(let d=day;d<=today;d=tmAdd(d,1)){if(((T.days||{})[d]||{}).done||sdAnswers(sdDay(d)).some(o=>'cpwae'.includes(o.k)))return false;}
+  for(let d=day;d<=today;d=tmAdd(d,1)){if(((T.days||{})[d]||{}).done||(sdDay(d).o||[]).length||sdAnswers(sdDay(d)).some(o=>'cpwae'.includes(o.k)))return false;}
   return true;
 }
 /* the dated things behind him, or of today once it is noon (`early`: today's at any hour), oldest first */
@@ -118,8 +118,8 @@ function txSkip(){const e=TX.cur; txKeep(e.day,{l:e.l,k:e.kind,skip:1}); save();
 
 /* Each mark is that day's write, once: a word written right in the app the same day moves no further. On the day itself
    it goes the way of every other write (tmWrite); on a day gone by, tmMarked. Undo, until the day
-   turns and also after the app was closed (TX_BACK, this device), puts back each card that has not been answered since, takes
-   off the day's counts and the hard list what the marks put on them, and marks the answers and the result as taken back. */
+   turns and also after the app was closed (TX_BACK, this device), puts back each card that has not been answered since (one that
+   another device's undo put together out of these marks is put back too: tmSettle, js/term.js), takes off the day's counts and the hard list what the marks put on them, and marks the answers and the result as taken back. */
 const TX_BACK='zika_marks_undo', txFlat=o=>o===undefined?'':JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:1)):v);   /* the cloud gives a card's fields back in another order */
 function txBack(){
   if(!TX.back)try{TX.back=JSON.parse(store.getItem(TX_BACK)||'null');}catch(e){}
@@ -144,7 +144,16 @@ function txSave(){
 function txUndo(){
   const b=txBack(), T=tmGet(), kept=new Set(); if(!b){shClose();toast('Its day is over: the result stands');return;} TX.back=null; try{store.removeItem(TX_BACK);}catch(e){}
   b.toks.forEach(n=>sdEdit(n,x=>{x.g='x';}));
-  for(const cid in b.now){const id=cid.split(':')[0];if(txFlat(S.cards[cid])!==b.now[cid]){kept.add(id);continue;} if(txFlat(b.was[cid])===b.now[cid])continue; mgBack(S,S.cards,cid,b.was[cid]); tmReplay(id);}      /* one answered since keeps its answer */
+  const mine=new Set(b.toks.map(n=>DEVICE.id+' '+n));
+  for(const cid in b.now){
+    const id=cid.split(':')[0], c=S.cards[cid], was=txFlat(b.was[cid]), same=was===b.now[cid]; if(same&&txFlat(c)===was)continue;
+    if(txFlat(c)===b.now[cid]){mgBack(S,S.cards,cid,b.was[cid]);if(tmReplay(id))kept.add(id);continue;}
+    if(!(c&&c.rp&&c.rp.n.some(n=>mine.has(n))))kept.add(id);      /* one answered since keeps its answer */
+    if(same)continue; const at=JSON.parse(b.now[cid]).last;
+    if(at&&at!==(c||{}).last)S.un=Object.assign({},S.un,{[cid]:Object.assign({},(S.un||{})[cid],{[at]:Date.now()})});   /* a device out of reach may hold the marked card still */
+    for(let o=c&&c.o;o;o=(o.w||{}).o)if(txFlat(o.w)===b.now[cid]){o.w=b.was[cid];break;}      /* started over since: what is under it */
+  }
+  tmSettle();
   S.hard=(S.hard||[]).filter(id=>!b.hard.includes(id)||kept.has(id));
   logTake(b.k,b.rev,b.nw);
   slBack(slRows(),b.slip,Date.now(),Object.keys(b.slipNow).filter(c=>txFlat((S.slip||{})[c])===b.slipNow[c]));

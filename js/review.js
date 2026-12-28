@@ -9,9 +9,10 @@ let rq=null, cur=null, revealed=false, undoStack=[], sessionN=0, hintShown=false
    whoever starts it and used once. */
 function startReview(){
   if(SIT_END){SIT_END=false;tmSitEnd();return;}
-  if(CRASH_SIT){CRASH_SIT=false;REV_OLD=false;tmSitStart('crash');return;}
+  if(CRASH_SIT){CRASH_SIT=false;REV_OLD=false;LA.r=null;tmSitStart('crash');return;}
+  if(!REV_OLD&&LA.r&&laShow())return;            /* a round of practice is open (js/again.js) */
   if(!REV_OLD&&tmSitWanted()){if(RF.open)rfShow();else tmSitStart();return;}
-  REV_OLD=false; TS.on=false; TS.cur=null;
+  REV_OLD=false; LA.r=null; TS.on=false; TS.cur=null;
   sesReset(); undoStack.length=0; rq=buildQueue(); sessionN=0;
   nextCard();
 }

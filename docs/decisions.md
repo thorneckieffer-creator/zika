@@ -2,6 +2,22 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-28 — v98, Learn again and Start over
+
+His words: "to run a set of words again in a learning format, as often as I like. Today each word gets one ✗ ~ ✓ rating and is then closed until at least the next day." No migration; the ladder's waits, the schedule and how sync works are as they were.
+
+- **Practice is a sitting, not a drill.** It runs in `js/sitting.js` with two kinds of card of its own (`look`, `prac`), so the card, the pad, the keys, the swipes and ← back are Review's and stay so.
+- **Four other words between, always.** When no new word is left, words of the round already done are asked in between; they count for nothing, and one of them missed is shown again and stays done (sent back into the queue, a round with many misses did not end: found by the checker). Ending on the same word three times in a row would teach nothing. In a round of fewer than five words all the others there are.
+- **Practice has a kind in the record of its own** (`o`, with 3 for right the first time and 4 for right after that) and minutes of its own (`p`): it can be told from real writes later, and his pace is not worked out from it.
+- **Asked first, a due word is that day's write,** once, and only when he has not seen it that day. Otherwise he would write it from memory in practice and be asked for it again an hour later.
+- **Start over does not delete the card.** A merge keeps the card answered last and brings back one that is missing, so a deleted card returns from the first device that syncs. The card is one answered now with no rung, and it carries the whole card it was; the day's record says what was done, and `tmSettle` holds the one against the other after each merge.
+- **A write made on another device after a Start over it had not heard of stands**, as the later one always does: that word goes on from the write and is not new.
+- **Undo is exact until the day turns, also for words begun again since:** the answers given in between stay in his record and move nothing. After four in the morning there is none, as for a result of a 聽寫. The card as it was is kept seven days for devices that come late.
+- **The open session ends at a Start over**, because "from your next session on" was asked for, and because ← back over a card that no longer is what it was would put back the wrong one.
+- **A round is not kept through an app closed or a day that turns.** Each answer is in the record at once; the round itself is only the order they come in.
+- **The words come back as the schedule brings new words.** With the 聽寫 two days off or less that is all of them at once; it was asked that the schedule not change, so it does not.
+- **The Undo of a 聽寫 marked on two devices** (known since v94). The second device's undo put the first one's mark in again from the record, under another time, and the first device then took its own marked card for one "answered since". A card put together that way now names the marks it rests on and holds what it was without them (`rp`), and an undo names the mark it takes back even when its card is no longer there (`un`). Six of ten orders failed on v97; all pass.
+
 ## 2026-12-27 — v97, nothing between him and the next word (prompt 13, Release 7)
 
 [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md). His rule: "nothing between me and the next word", counted and measured, and no new look. No migration.

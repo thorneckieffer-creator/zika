@@ -1,14 +1,27 @@
-# Handoff — 27 December 2026
+# Handoff — 28 December 2026
 
 Read [master-plan.md](master-plan.md) first, above all its "Change of direction"; this file says where the work stands. Replace it at the end of each session.
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
+**Ready, not pushed: v98**, Learn again and Start over, with the Undo of a 聽寫 marked on two devices repaired (below). It waits for his yes.
+
 **Live since 27 December 2026, on his word** ("Yeah, we can release it all today."): v91 to v97, all seven releases of [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), one commit each, pushed together once the checker had passed the finished app. They were built in the cloud on the branch `build/v91-daily-loop` ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."); the branch is at the same commit as `main` and is no longer needed. **A clone on the Mac is behind until it is pulled.**
 
 **After this push:** each of his devices is opened once, online, before he studies on two of them: a device on an older release drops the study record, a result marked and his slips from the copy it sends (the others put theirs back at the next sync). Not tested by anyone: Safari's engine, a real iPhone, iPad or Pencil.
 
-**Next:** the Undo of a 聽寫 marked on two devices (v94, below). Then what is open in [roadmap.md](roadmap.md).
+**Next:** his yes to v98; then what is open in [roadmap.md](roadmap.md).
+
+## v98: Learn again, and Start over
+
+- **What it is:** a set of words, or a half of it, or the ones he missed, run again as often as he likes, with no card of a started word changed (`js/again.js`); and Start over, which has the words chosen taught again as new ones, with Undo until the day turns (`tmOver`, `tmSettle` in `js/term.js`). [term-system.md](term-system.md#learn-again-and-start-over-v98), [decisions.md](decisions.md), [study-data.md](study-data.md).
+- **Repaired:** one 聽寫 marked on two devices that had not met, and undone on both, in every order (`txUndo`, `tmReplay`; ten new days in `tools/devices.mjs`, six of which fail on v97).
+- **Open every device once, online, after this is live, and before the first Start over.** A device still on v97 knows nothing of it: it reads a word started over as a word in review that is due in 2099, and drops the row that says so from the days it also has when it makes two copies one.
+- **What he should know:** the schedule is unchanged, so with the 聽寫 two days off or less all the words started over come at once.
+- **Tests:** `devices` (58 days), `days`, `swtest --from` v97, `term_sim` and `merge_deck` selftests pass. The harness: `taps-again` (32 steps by taps at three sizes); and with its three doors (Today's link, the lesson sheet's button, the end screen's offer) taken out of a copy, every recording of v97 comes back the same in HTML and state, but for three scenarios (`drill-mtest`, `drill-tone`, `tap-before-start-linked`) that also differ between two runs of one version, or matched when run again. One day of `devices` comes and goes on v97 and v98 alike (a deck put back on the Mac while another clock runs slow: the word is kept, its line in the study record is not; [roadmap.md](roadmap.md)). The golden recording is still v83's.
+- **Not tested by anyone:** Safari's engine, a real iPhone, iPad, finger or Pencil; three real devices on the real room.
+- **The checker:** `verify-app` passed the second state (fingerprint 04287dd472bd, 28 December). The first failed on one fault: a word practised today still proved a long gap when it was read, not written, the same day (Refresh, the older books). Repaired, with a step in `taps-again`; and a round in which done words are missed again now ends.
+- **Known, small, for later:** a round is not kept when the app is closed or the day turns; `tmReplay` does not put back a sentence dictation's write (kind `s`); the first answer of a day, taken back, can return in the day's count; a word marked wrong and written again before Undo keeps the mark's miss; ← back on an older book's card can still lose another device's write, as in v93.
 
 ## v97 (prompt 13, Release 7): nothing between him and the next word
 
@@ -46,8 +59,8 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 - **Repaired in passing, live since the first sync:** an answer taken back (← back, Undo) returned from another device that had it already. It stays back now (`un` in the deck, js/merge.js); all devices need this release for it.
 - **Not tested by anyone:** Safari's engine, a real iPhone or iPad.
 - **The checker:** `verify-app` failed four states of this release on its own, each with fewer faults; the last (fingerprint f53e73f78057) held one: marks made and undone on an offline phone wiped the writes another device had made before. That is repaired (`tmReplay`, two new days in `tools/devices.mjs`), and the repaired files were **not checked again as a release of their own**: they passed as part of the finished app, v97 (81e8eb8e6da3). Go back to v97, not to this commit.
-- **Known, for the next release:** one 聽寫 marked on two devices that had not met keeps both results, and Undo on both then says "Taken back" while the cards keep the marks (`txUndo` finds each card "answered since", because `tmReplay` put the mark back with another `last`; found by the checker, script not in the repository). No answer is lost, and marking once more sets all but one new word right. Until then: mark a 聽寫 on one device.
-- **Also known:** `tmReplay` does not put back a sentence dictation's write (kind `s`); the first answer of a day, taken back, can return in the day's count; a word marked wrong and written again before Undo keeps the mark's miss; ← back on an older book's card can still lose another device's write, as in v93.
+- **Known then, repaired in v98:** one 聽寫 marked on two devices that had not met, and undone on both.
+- **Also known:** the list under v98.
 
 ## v93 (prompt 13, Release 3): knowing has a length, and Refresh
 

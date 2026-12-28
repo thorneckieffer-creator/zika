@@ -16,7 +16,7 @@ function paperList(){
   const seen=new Set(),out=[];
   for(const cid in S.cards){
     if(!cid.endsWith(':prod'))continue;
-    const c=S.cards[cid]; if(!c||c.st===undefined)continue;
+    const c=S.cards[cid]; if(!c||c.st===undefined||c.o&&!c.t)continue;   /* `o`: started over, and not shown again yet */
     const wid=cid.split(':')[0], w=byId[wid];
     if(!w||seen.has(wid))continue;
     let tag='';
@@ -86,12 +86,14 @@ function homeNext(T,M,today,ev){
   /* one filled button: Start, with what he chose the last time; when nothing waits, the way to what else there is */
   const g=sdChoice(), start=sdOpen()?'Carry on':'Start · '+(g==='free'?'until I stop':sdChoiceName(g));
   const can=sdCan(waits), written=!waits&&ev?'<div class="small next-fact">Everything due today is written.</div>':'';
-  const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
-    :`${written}<div class="row next-go"><button class="btn big" onclick="go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
+  const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
+    :`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
   const past=rfAny()?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="rfOpen()">Refresh ${rfName()} ›</span></div>`:'';   /* the flashcards of the past lessons: here and one more tap */
+  const again=ev?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="homeAgain()">Learn again ›</span></div>`:'';   /* the words of this 聽寫 as practice, or started over (js/again.js) */
   const rows=now.map(e=>txToday(e,today)).join('');   /* the morning look, or how it went (js/marks.js) */
-  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${past}</div></div>`;
+  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${again}${past}</div></div>`;
 }
+function homeAgain(){const x=laNextUp();laSheet(x.l,x.k);}
 /* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
 function homeStudy(today){
   const days=[]; for(let i=13;i>=0;i--){const day=tmAdd(today,-i), s=sdSum(sdDay(day));days.push({day,m:s.min+s.paper,on:sdStudied(day)});}

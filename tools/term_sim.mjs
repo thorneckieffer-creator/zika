@@ -26,9 +26,9 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 
 /* the course, and the app's own term rules */
 export function load() {
-  const ctx = vm.createContext({ console, DRILL_SCREENS: {} });
+  const ctx = vm.createContext({ console, DRILL_SCREENS: {}, S: {} });   /* no deck: the record of study is empty */
   for (const f of ['course', 'words']) vm.runInContext(readFileSync(join(root, 'data', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
-  for (const f of ['text', 'term', 'merge', 'study', 'know', 'refresh', 'marker', 'slips']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+  for (const f of ['text', 'term', 'merge', 'study', 'know', 'refresh', 'marker', 'slips', 'again']) vm.runInContext(readFileSync(join(root, 'js', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
   const { WORDS, BOOKS, DLGMAP } = ctx, LW = {}, DLG = {};
   for (const w of WORDS) (LW[w.l] = LW[w.l] || []).push(w);
   for (const k in DLGMAP) LW[k] && LW[k].forEach((w, i) => { const d = +DLGMAP[k][i]; if (d) DLG[w.id] = d; });
@@ -450,5 +450,34 @@ function selftest() {
     const now = { a: slWrong(many.a, { m: [0] }, add(1), 50, 'w0'), n: slWrong(null, { m: [1] }, add(1), 50, 'w9') }; slBack(now, { a: many.a }, 60); ok(now.a.m[0] === 1 && now.a.at === 60 && !slOpen(now.n) && now.n.at === 60, 'an undo gives the row back with a later time, and leaves an empty one for the row that was new');
     ok(slStroke(md('流'), md('流').length - 1).startsWith('the last ') && /^the (dot|first |second |third |vertical|horizontal)/.test(slStroke(md('太'), 0)) && slStroke(md('太'), 3) === 'the dot' && slStroke(md('心'), 3) === 'the last dot' && slStroke(md('打'), 2) === 'the rising stroke', 'a stroke is named by its shape and its place: ' + slStroke(md('流'), md('流').length - 1) + ', ' + slStroke(md('太'), 0) + ', ' + slStroke(md('太'), 3));
     const d = slDiff(md('大'), md('太')); ok(!d.a.length && d.b.join() === '3', '大 and 太 differ by the dot: ' + JSON.stringify(d)); const far = slDiff(md('我'), md('一')); ok(far.a.length && far.a.length < md('我').length || !far.a.length, 'two characters with nothing in common'); }
+  /* learn again (v98, js/again.js): the halves, the batches, four other words before a missed one comes back, and right twice */
+  { const { laNew, laNext, laLooked, laAnswer, laHalf, laMissed, laMiss, laScore, laDone, sdTok } = tm, W = n => Array.from({ length: n }, (_, i) => 'w' + (i + 1));
+    ok(laHalf(W(7), 'a').join() === 'w1,w2,w3,w4' && laHalf(W(7), 'b').join() === 'w5,w6,w7' && laHalf(W(8), 'a').length === 4 && laHalf(W(1), 'a').length === 1 && !laHalf(W(1), 'b').length && laHalf(W(7), 'all').length === 7, 'the halves of a list');
+    /* plays a round: miss(id, how many times it has been asked) → the grade; answers what came past */
+    const play = (n, ask, hard, grade) => { const r = laNew(W(n), ask, hard), log = [], asked = {}; for (let i = 0; i < 2000; i++) { const c = laNext(r); if (!c) return { r, log }; ok(laNext(r) === c, 'asked again for the next card, it is another one');
+      if (c.look) { log.push('L' + c.id); laLooked(r); } else { const g = grade(c.id, asked[c.id] = (asked[c.id] || 0) + 1); log.push('A' + c.id + g); laAnswer(r, g); } } bad.push('a round of ' + n + ' does not end'); return { r, log }; };
+    const of = x => x[0] === 'L' ? x.slice(1) : x.slice(1, -1);
+    { const { r, log } = play(12, 0, {}, () => 3), t = log.join(' '); ok(log.length === 24 && t.startsWith('Lw1 Lw2 Lw3 Lw4 Lw5 Aw13 Aw23 Aw33 Aw43 Aw53 Lw6 ') && laScore(r).ok === 12 && !laMiss(r).length, 'all right: five shown, five asked, and each once: ' + t); }
+    { const { log } = play(11, 0, {}, () => 3); ok(log.slice(10, 16).every(x => x[0] === 'L') && log.length === 22, 'one word left over does not join the others: ' + log.join(' ')); }
+    { const { log } = play(9, 0, { w1: 1, w2: 1, w3: 1 }, () => 3); ok(log.slice(0, 6).join(' ') === 'Lw1 Lw2 Lw3 Aw13 Aw23 Aw33' && log[10][0] === 'L', 'three hard words are not a batch of their own: ' + log.join(' ')); }
+    { const { r, log } = play(8, 1, {}, () => 3); ok(log.length === 8 && log.every(x => x[0] === 'A') && laDone(r) === 8, 'asked first, a word known is not shown: ' + log.join(' ')); }
+    /* every kind of round, with misses at random: the rules hold in each */
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let k = 0; k < 300; k++) {
+      const n = 1 + Math.floor(rnd() * 24), ask = k % 2, hard = {}, p = rnd() * .7; W(n).forEach(x => { if (rnd() < .3) hard[x] = 1; });
+      const { r, log } = play(n, ask, hard, (x, times) => times < 5 && rnd() < p ? 1 + Math.floor(rnd() * 2) : 3), gap = Math.min(4, n - 1), first = {};
+      log.forEach((x, i) => { if (x[0] === 'A' && first[of(x)] === undefined) first[of(x)] = +x.slice(-1) >= 3; });
+      ok(W(n).every(x => first[x] !== undefined) && laDone(r) === n, 'a word was left out of a round of ' + n); ok(laScore(r).ok === Object.values(first).filter(Boolean).length && laScore(r).n === n && laMiss(r).every(x => !first[x]), 'the score is not the words right the first time');
+      W(n).forEach(x => { const at = log.map((y, i) => [y, i]).filter(([y]) => of(y) === x); if (!ask) ok(at[0][0][0] === 'L', x + ' was asked before it was shown');
+        at.forEach(([y, i], j) => { if (y[0] === 'A' && +y.slice(-1) < 3) { ok(log[i + 1] === 'L' + x, 'missed, ' + x + ' was not shown again at once: ' + log.join(' ')); const ran = at.slice(0, j).filter(([z]) => z[0] === 'A').map(([z]) => +z.slice(-1) >= 3); if (ran[0] || ran.some((v, q) => v && ran[q - 1])) return;   /* it was done, and only put between */
+          const after = at.slice(j + 2).map(([z]) => z.slice(-1)), k3 = after.findIndex((_, q) => after[q] >= 3 && after[q + 1] >= 3); ok(k3 >= 0, x + ' was not right twice after a miss: ' + log.join(' ')); }
+          if (y[0] !== 'A' || !j) return; const prev = at[j - 1], since = at.slice(0, j).some(([z]) => z[0] === 'A'), others = new Set(log.slice(prev[1] + 1, i).map(of)).size; if (since) ok(others >= gap, 'only ' + others + ' other words before ' + x + ' came back in a round of ' + n + ': ' + log.join(' ')); }); });
+    }
+    /* half of everything missed, for ever: a round still ends, because a word that is done stays done */
+    for (let k = 0; k < 100; k++) { const n = 1 + Math.floor(rnd() * 33), { r } = play(n, k % 2, {}, () => rnd() < .5 ? 1 : 3); ok(laDone(r) === n, 'a round of ' + n + ' with every second word missed is not done'); }
+    /* the ones he missed: the last time each was asked for, a second try in the same round not counting as the first */
+    const tok = (t, k, g, x) => sdTok({ t, k, g, id: x, s: 1, gap: null }), day = (...a) => ({ a: { d: a.join(',') } });
+    const days = { [add(-3)]: day(tok(1, 'w', 1, 'w1'), tok(2, 'w', 1, 'w2'), tok(3, 'w', 3, 'w3')), [add(-1)]: day(tok(1, 'o', 0, 'w1'), tok(2, 'o', 3, 'w1'), tok(3, 'o', 0, 'w4'), tok(4, 'o', 2, 'w4'), tok(5, 'o', 0, 'w4'), tok(6, 'o', 4, 'w4'), tok(7, 'o', 4, 'w4'), tok(8, 'o', 0, 'w3')) };
+    ok(laMissed(W(6), days, x => x === 'w6').join() === 'w2,w4,w6', 'the ones he missed: ' + laMissed(W(6), days, x => x === 'w6')); }
   return bad;
 }

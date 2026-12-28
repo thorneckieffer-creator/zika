@@ -26,10 +26,10 @@ function rfPool(M,cards,today,l){
 function rfNow(k,today){const s=knNow(k,today);return s==='met'&&k.l?'shaky':s;}
 /* The order: slipped; then faded or due, the most faded first (days since it was right against the gap it has proved); then
    never tested; then what is not due yet, the soonest first. Within each the lessons are mixed. A word read or written
-   today is left out: it would prove nothing. [{id, k: its record, g: 0 to 3, by}] */
+   today, or gone over in a round of practice (js/again.js), is left out: it would prove nothing. [{id, k: its record, g: 0 to 3, by}] */
 function rfOrder(ids,cards,today){
   const out=[]; ids.forEach(id=>{
-    const c=cards[id+':rec'], k=knOf(c), t=tmOf(cards,id), s=rfNow(k,today); if(k&&k.l===today||t&&(t.l===today||t.f===today))return;
+    const c=cards[id+':rec'], k=knOf(c), t=tmOf(cards,id), s=rfNow(k,today); if(k&&k.l===today||t&&(t.l===today||t.f===today)||sdShown(id,today))return;
     const g=s==='slipped'?0:s==='new'||s==='said'||s==='met'?2:s!=='fresh'||tmDay(c.due)<=today?1:3;
     out.push({id,k,g,by:g===1?-knSince(k,today)/Math.max(1,k.p):g===3?c.due:0,h:tmHash(id)});
   });
