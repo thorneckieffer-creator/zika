@@ -4,13 +4,13 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
 
-**Ready, not pushed: v98**, Learn again and Start over, with the Undo of a 聽寫 marked on two devices repaired (below). It waits for his yes.
+**Live since 28 December 2026, on his word** ("push it"): v98, Learn again and Start over, with the Undo of a 聽寫 marked on two devices repaired (below). Confirmed byte for byte on the site.
 
 **Live since 27 December 2026, on his word** ("Yeah, we can release it all today."): v91 to v97, all seven releases of [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), one commit each, pushed together once the checker had passed the finished app. They were built in the cloud on the branch `build/v91-daily-loop` ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."); the branch is at the same commit as `main` and is no longer needed. **A clone on the Mac is behind until it is pulled.**
 
 **After this push:** each of his devices is opened once, online, before he studies on two of them: a device on an older release drops the study record, a result marked and his slips from the copy it sends (the others put theirs back at the next sync). Not tested by anyone: Safari's engine, a real iPhone, iPad or Pencil.
 
-**Next:** his yes to v98; then what is open in [roadmap.md](roadmap.md).
+**Next:** what is open in [roadmap.md](roadmap.md).
 
 ## v98: Learn again, and Start over
 
@@ -90,7 +90,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Pushed together on 26 December 2026, on his word** ("go, run the final checks and push it all"): v85, v86, v87, v88, v89 and v90 (below), one commit each, every one with the checker's PASS on its exact files. Nothing of those waits to be pushed.
 
-**What is live:** v97, since 27 December. Before it v90, from 26 December. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v98, since 28 December. Before it v97, from 27 December. Before it v90, from 26 December. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 
