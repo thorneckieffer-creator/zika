@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=101;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=102;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -116,6 +116,7 @@ function save(){
 /* store the deck on this device and queue the backup file; nothing else */
 function saveLocal(){if(deckStore())bkQueue();}
 function saveNow(){
+  if(DECK_READY)try{stNote();}catch(e){dvErr('saving',e);}
   if(DECK_READY)try{dvStamp();}catch(e){dvErr('saving',e);}   /* this device's row in the deck (js/devices.js), with today's set before the queue below is dropped */
   QV++;                                       /* the cached queue is out of date */
   try{S.conf=confSnapshot();}catch(e){dvErr('saving',e);}       /* the confidence snapshot travels with every copy of the deck */
@@ -131,6 +132,17 @@ function saveNow(){
    copy, an imported file) these keep the value the device already has. New ones are added here (CLAUDE.md, rule 4). */
 const LOCAL_SETTINGS=['voiceName','audioSrc','theme','lastBackup','bkName','autoBackup','haptics','_bkWarned'];   /* kept when this device has a value */
 const STRICT_LOCAL=['preloadedAt'];   /* facts about this device only: never inherited from another one */
+/* When each setting was last changed by hand, {name: ms} in S.setAt, so that of two copies the later change of each stands
+   (mgSettings, js/merge.js). Settings are changed in fifty places, so they are compared here, at every save, with what they were
+   at the last one. A deck put in this one's place (a sync, an import, an undo) is a new starting point and no change of his. */
+let ST_WAS=null, ST_OF=null;
+function stBase(){ST_WAS=mgSetFlat(S);ST_OF=S;}
+function stNote(){
+  if(ST_OF!==S||!ST_WAS){stBase();return;} const now=mgSetFlat(S), at=Date.now();
+  for(const k of new Set([...Object.keys(now),...Object.keys(ST_WAS)]))if(now[k]!==ST_WAS[k])(S.setAt=S.setAt||{})[k]=at; ST_WAS=now;
+}
+/* a setting the calendar changed, dated `at` (tmFollow, js/term.js) */
+function stAuto(k,at){(S.setAt=S.setAt||{})[k]=at;if(ST_OF===S&&ST_WAS)ST_WAS[k]=mgSetFlat(S)[k];}
 function strictLocalGet(){const own={};STRICT_LOCAL.forEach(k=>{if(S.settings&&k in S.settings)own[k]=S.settings[k];});return own;}
 function strictLocalPut(own){STRICT_LOCAL.forEach(k=>{if(k in own)S.settings[k]=own[k];else delete S.settings[k];});}
 

@@ -22,9 +22,11 @@
                     them, where one has, that one, for every card whose last review is the same on both sides (v88)
      devices        the union of both copies' rows (js/devices.js), keyed by device id: the row written later wins
      slips          (v96) the same for the characters he writes wrong (js/slips.js), keyed by character
-     everything else (settings, the term schedule, the exam, the up-next list) stays this side's.
-   What it cannot know: a thing deleted on the other side (a word taken out of My words, a lesson's grammar cards
-   removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
+     settings, the term schedule  (v102) each setting and each lesson's dates by itself: the one changed later wins (`setAt`,
+                    js/core.js); where neither copy knows when, this side's stays
+     taken out      (v102) a word or a topic of My words deleted on either side is out of both (`my.gone`)
+     everything else (the exam, the up-next list) stays this side's.
+   What it cannot know: a thing deleted on the other side and not named (a lesson's grammar cards removed) comes back. Merging is therefore used only where both sides hold work the other lacks (js/sync.js). */
 const MG_DAYS=['intro','gintro'];   /* (cintro was removed from the deck in v70: never brought back) */
 const MG_TALLIES=['cf','gram','listen','us','read'];
 function mgClone(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));}
@@ -45,13 +47,55 @@ function mgDayTotal(e){return !e?0:typeof e==='number'?e:(e.rev||0)+(e.new||0)+(
 /* the cards of `from` into `into`, the later review winning, an answer taken back on either side (`un`) losing to anything;
    `spare`: cards to put in only where nothing else is left (mgSince). R.back names the cards that lost such an answer on
    either side: a write that it had taken the place of is in the record of his study still (tmReplay, js/term.js) */
-function mgCards(into,from,R,tag,un,spare){
+function mgCards(into,from,R,tag,un,spare,alt){
   for(const id in (from||{})){
     const oc=from[id], lc=into[id]; if(mgVoid(un,id,oc)||mgVoid(un,id,lc))R.back.push(tag+id); if(mgVoid(un,id,oc))continue;
     if(lc===undefined){into[id]=mgClone(oc);R.cardsAdded.push(tag+id);}
-    else if(mgVoid(un,id,lc)||mgStudied(oc)&&(!mgStudied(lc)||(oc.last||0)>(lc.last||0))){into[id]=mgClone(oc);R.cardsNewer.push(tag+id);}
+    else if(mgVoid(un,id,lc)||mgStudied(oc)&&(!mgStudied(lc)||(oc.last||0)>(lc.last||0))){mgAlt(alt,tag,un,id,lc);into[id]=mgClone(oc);R.cardsNewer.push(tag+id);}
+    else if((oc.last||0)!==(lc.last||0))mgAlt(alt,tag,un,id,oc);   /* the same answer on both sides is no earlier one */
   }
   for(const id in (un||{}))if(mgVoid(un,id,into[id])){R.back.push(tag+id);if((spare||{})[id])into[id]=mgClone(spare[id]);else delete into[id];R.cardsNewer.push(tag+id);}
+}
+/* Of two copies of a card outside the ladder the later answer stands, and the earlier one is kept for a day (`alt` in the
+   deck, by card): if the later is then taken back, the earlier comes back, which he gave and nobody took back. (A word on the
+   ladder is put together again from the record of his study: tmReplay, js/term.js.) */
+const MG_ALT=864e5;
+function mgAlt(alt,tag,un,id,c){
+  if(mgStudied(c)&&!c.t&&(c.last||0)>Date.now()-MG_ALT&&!mgVoid(un,id,c)&&(c.last||0)>((alt[tag+id]||{}).last||0))alt[tag+id]=mgClone(c);
+}
+function mgAlts(deck,R){
+  const alt=deck.alt; if(!alt)return; const now=Date.now();
+  for(const k in alt){const my=/^my:/.test(k), id=k.replace(/^my:/,''), cards=my?(deck.my||{}).c||{}:deck.cards, a=alt[k], c=cards[id];
+    if((a.last||0)<now-MG_ALT||mgVoid(deck.un,id,a))delete alt[k];
+    else if((a.last||0)>((c||{}).last||0)&&Object.keys((deck.un||{})[id]||{}).some(t=>+t>a.last)){cards[id]=a;delete alt[k];R.cardsNewer.push(k);}}
+  if(!Object.keys(alt).length)delete deck.alt;
+}
+/* the settings that are the deck's, and the term's own (not its days), each as text by name. `local`: those of a device alone */
+function mgSetFlat(d){
+  const o={}, S_=d.settings||{}, T=d.term||{}, put=(k,v)=>{if(v!==undefined)o[k]=JSON.stringify(v);};
+  for(const k in S_)if(k[0]!=='_'&&!MG_LOCAL.includes(k))put(k,S_[k]);
+  for(const k in T)if(!['v','days','nj','lessons'].includes(k))put('t:'+k,T[k]); for(const l in (T.lessons||{}))put('l:'+l,T.lessons[l]);
+  return o;
+}
+const MG_LOCAL=['voiceName','audioSrc','theme','lastBackup','bkName','autoBackup','haptics','_bkWarned','preloadedAt'];   /* LOCAL_SETTINGS and STRICT_LOCAL (js/core.js, which is not there when a tool runs this file) */
+function mgSettings(live,old,R){
+  const a=live.setAt||{}, b=old.setAt||{};
+  for(const k in b){if(!((b[k]||0)>(a[k]||0)))continue;
+    const [to,from,key]=k.startsWith('t:')?[live.term,old.term,k.slice(2)]:k.startsWith('l:')?[(live.term||{}).lessons,(old.term||{}).lessons,k.slice(2)]:[live.settings=live.settings||{},old.settings,k]; if(!to||!from||MG_LOCAL.includes(key))continue;
+    if(JSON.stringify(to[key])!==JSON.stringify(from[key])){if(from[key]===undefined)delete to[key];else to[key]=mgClone(from[key]);R.settings.push(k);}
+    (live.setAt=live.setAt||{})[k]=b[k];}
+}
+/* My words taken out: {id: when}, below zero when it was put back, by Undo or by learning it again; the later of the two
+   sides says which. A class word and the topics "From class" and "Core 1000" have the same id every time, so a word put in
+   later than it was taken out, on either side (`theirs`: the other side's words), stands, and so does its topic. */
+const MG_GONE=400*864e5;
+function mgGone(my,other,theirs){
+  const g=my.gone=Object.assign({},my.gone); for(const id in (other||{}))if(Math.abs(other[id])>Math.abs(g[id]||0))g[id]=other[id];
+  const at=id=>Math.max(((my.w||{})[id]||{}).at||0,((theirs||{})[id]||{}).at||0);
+  for(const id in g){if(Math.abs(g[id])<Date.now()-MG_GONE){delete g[id];continue;} if(g[id]<0||!(my.w||{})[id]&&!Object.keys(my.c||{}).some(k=>k.split(':')[0]===id))continue;
+    if(at(id)>g[id]){g[id]=-at(id);continue;} delete my.w[id]; for(const k in (my.c||{}))if(k.split(':')[0]===id)delete my.c[k];}
+  if(Array.isArray(my.tp))my.tp=my.tp.filter(t=>{if(!(g[t.id]>0))return true;const n=Math.max(0,...Object.keys(my.w||{}).filter(id=>(my.w[id].g||[]).includes(t.id)).map(at));if(n>g[t.id]){g[t.id]=-n;return true;}return false;});
+  if(!Object.keys(g).length)delete my.gone;
 }
 /* how much a tally holds: a count, {n, ok}, or [right, missed, …] */
 function mgSize(x){return !x?0:typeof x==='number'?x:Array.isArray(x)?(+x[0]||0)+(+x[1]||0):+x.n||0;}
@@ -72,11 +116,11 @@ function mgShares(a,ab,b,bb,dev,aseen,bseen){
 /* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
    the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
 function mgDecks(liveIn,other,dev){
-  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],back:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],study:[],spread:0};
+  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],back:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],study:[],spread:0,settings:[]};
   delete live._app; delete live._savedAt;
   const un=mgUns(live.un,old.un); if(un)live.un=un;
   R.cardsKept=mgKept(live.cards,old.cards,un)+mgKept(live.my&&live.my.c,old.my&&old.my.c,un);
-  live.cards=live.cards||{}; mgCards(live.cards,old.cards,R,'',un,old.spare);
+  live.cards=live.cards||{}; live.alt=mgClone(live.alt||{}); for(const k in (old.alt||{}))if((old.alt[k].last||0)>((live.alt[k]||{}).last||0))live.alt[k]=mgClone(old.alt[k]); mgCards(live.cards,old.cards,R,'',un,old.spare,live.alt);
   if(old.log){
     live.log=live.log||{};
     for(const day in old.log){const e=old.log[day]||{}, had=live.log[day];
@@ -96,7 +140,9 @@ function mgDecks(liveIn,other,dev){
   if(theirs.term&&theirs.term.days&&live.term){
     live.term.days=live.term.days||{};
     for(const day in theirs.term.days){const e=theirs.term.days[day], had=live.term.days[day];
-      if(had===undefined||(e.un||0)>(had.un||0)||((e.un||0)===(had.un||0)&&(e.done||0)>(had.done||0))){live.term.days[day]=e;R.termDays.push(day);}}   /* un: marks were taken back from it (js/marks.js) */
+      if(had===undefined||(e.un||0)>(had.un||0)||((e.un||0)===(had.un||0)&&(e.done||0)>(had.done||0))){live.term.days[day]=e;R.termDays.push(day);}
+      /* un: something was taken back from it (js/marks.js, js/sitting.js). That line stands, and `o` keeps what the other said the day held, for the words the other wrote (tmDayRefresh, js/term.js) */
+      if(had&&(e.un||had.un)){const top=(i,k)=>Math.max(had[k]||0,e[k]||0,(had.o||[])[i]||0,(e.o||[])[i]||0);live.term.days[day]=Object.assign({},live.term.days[day],{o:[top(0,'due'),top(1,'rolled')]});}}
   }
   if(old.mtest&&old.mtest.res){
     live.mtest=live.mtest||{}; live.mtest.res=live.mtest.res||{};
@@ -139,8 +185,10 @@ function mgDecks(liveIn,other,dev){
     if(old.my.log){live.my.log=live.my.log||{};for(const d in old.my.log){
       const [n,by]=mgShares([live.my.log[d]],(live.my.by||{})[d],[old.my.log[d]],(old.my.by||{})[d],dev,liveIn.seen,old.seen);
       live.my.log[d]=n[0]; if(Object.keys(by).length){live.my.by=live.my.by||{};live.my.by[d]=by;}}}
-    if(old.my.c){live.my.c=live.my.c||{};mgCards(live.my.c,old.my.c,R,'my:',un,old.my.spare);}
+    if(old.my.c){live.my.c=live.my.c||{};mgCards(live.my.c,old.my.c,R,'my:',un,old.my.spare,live.alt);}
+    if(live.my.gone||old.my.gone)mgGone(live.my,old.my.gone,old.my.w); R.myWords=R.myWords.filter(id=>live.my.w[id]);
   }
+  mgAlts(live,R); mgSettings(live,old,R);
   if(live.devs||old.devs)live.devs=mgDevs(live.devs,old.devs);
   if(live.slip||old.slip)live.slip=mgDevs(live.slip,old.slip);   /* a row a character, the later one wins */
   return {deck:live,report:R};
@@ -206,7 +254,7 @@ function mgStudyNew(a,m){return Object.keys(m.days).filter(d=>!a||!a.days||a.day
 /* what the other copy brought, in a few words, or '' when it brought nothing this side lacked */
 function mgSays(R){
   const n=R.cardsAdded.length+R.cardsNewer.length, d=Object.keys(R.days).length+R.termDays.length+R.study.length;
-  const bits=[]; if(n)bits.push(n+' card'+(n===1?'':'s')); if(R.myWords.length)bits.push(R.myWords.length+' of My words'); if(d&&!n)bits.push('its day records');
+  const bits=[]; if(n)bits.push(n+' card'+(n===1?'':'s')); if(R.myWords.length)bits.push(R.myWords.length+' of My words'); if(d&&!n)bits.push('its day records'); if(R.settings.length&&!bits.length)bits.push('its settings');
   return bits.join(' · ');
 }
 /* was `other` made without work that is in `mine`? Each copy names, for every device, the latest of its copies that went
@@ -231,11 +279,14 @@ function mgSince(mine,late,day,dev){
   for(const d in (mine.log||{})){const s=(mine.log[d].by||{})[dev];if(d>=day&&s)out.log[d]={rev:s[0]||0,new:s[1]||0,by:{[dev]:s}};}
   for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
   for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
+  for(const id in (my.gone||{}))if(late(Math.abs(my.gone[id]),'gone:'+id))(out.my.gone=out.my.gone||{})[id]=my.gone[id];
   const sl={}; for(const c in (mine.slip||{}))if(late(mine.slip[c].at||0,''))sl[c]=mine.slip[c]; if(Object.keys(sl).length)out.slip=sl;
+  /* an answer's line holds its second, its card the millisecond: of the second in which `late` begins, the card says */
+  const at_=Object.values(out.cards).concat(Object.values(out.my.c)).map(mgDone), after=at=>late(at,'')||late(at+999,'')&&at_.some(t=>t>=at&&t<at+1100);
   const st=((mine.study||{}).days)||{}, own={};
   for(const d in st){
     const s=(st[d].s||[]).filter(x=>x.dv===dev&&late(x.e||0,'')), p=(st[d].p||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), q=(st[d].q||[]).filter(x=>x.dv===dev&&late(x.at||0,'')), v=(st[d].o||[]).filter(x=>late(x.x||0,'')||x.dv===dev&&late(x.at||0,''));   /* a start over taken back here, whoever made it */
-    const a=String((st[d].a||{})[dev]||'').split(',').filter(t=>t&&(t[4]==='e'&&q.length||late(tmMs(d)+parseInt(t.slice(0,4),36)*1000,''))).join(',');   /* the marks of a result go with it: their time is that day's noon */
+    const a=String((st[d].a||{})[dev]||'').split(',').filter(t=>t&&(t[4]==='e'&&q.length||after(tmMs(d)+parseInt(t.slice(0,4),36)*1000))).join(',');   /* the marks of a result go with it: their time is that day's noon */
     if(s.length||p.length||q.length||v.length||a)own[d]=Object.assign({},s.length?{s}:{},a?{a:{[dev]:a}}:{},p.length?{p}:{},q.length?{q}:{},v.length?{o:v}:{});
   }
   out.study={v:1,days:own};
@@ -247,7 +298,7 @@ function mgSince(mine,late,day,dev){
 function mgSame(a,b){
   const same=(x,y,f)=>{x=x||{};y=y||{};const k=Object.keys(x);return k.length===Object.keys(y).length&&k.every(i=>i in y&&f(x[i],y[i]));};
   const card=(x,y)=>x.last===y.last&&x.st===y.st&&x.reps===y.reps&&x.due===y.due, m=a.my||{}, n=b.my||{};
-  return same(a.cards,b.cards,card)&&same(m.c,n.c,card)&&same(m.w,n.w,()=>true)&&same(a.un,b.un,(x,y)=>same(x,y,()=>true))&&same(m.log,n.log,(x,y)=>x===y)&&same(a.log,b.log,(x,y)=>mgDayTotal(x)===mgDayTotal(y));
+  return same(a.cards,b.cards,card)&&same(m.c,n.c,card)&&same(m.w,n.w,()=>true)&&same(m.gone,n.gone,(x,y)=>x===y)&&same(a.un,b.un,(x,y)=>same(x,y,()=>true))&&same(m.log,n.log,(x,y)=>x===y)&&same(a.log,b.log,(x,y)=>mgDayTotal(x)===mgDayTotal(y));
 }
 /* what in a deck is dated later than `now`, this device's clock: {name: time}. Another device's clock may run ahead of
    this one, and its work must not be taken for work done here afterwards. */
@@ -255,6 +306,7 @@ function mgAhead(deck,now){
   const o={}, my=deck.my||{};
   for(const c of [deck.cards,my.c])for(const id in (c||{}))if(mgDone(c[id])>now)o[id]=mgDone(c[id]);
   for(const id in (my.w||{}))if((my.w[id].at||0)>now)o['w:'+id]=my.w[id].at;
+  for(const id in (my.gone||{}))if(Math.abs(my.gone[id])>now)o['gone:'+id]=Math.abs(my.gone[id]);
   for(const id in (deck.un||{}))if(mgUnAt(deck.un[id])>now)o['un:'+id]=mgUnAt(deck.un[id]);
   return o;
 }

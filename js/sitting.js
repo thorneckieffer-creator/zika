@@ -30,7 +30,7 @@ function tmSitWanted(){try{return tmM().lessons.length>0||tmOwn().length>0;}catc
 /* `src`: 'crash', 'again', or the section of Review he asked for by name, 'write' or 'read' (`sc`: which words); without one, a
    session begun today goes on, and otherwise one begins as Start is set */
 function tmSitStart(src,sc){
-  TS.on=true; TS.src=src==='crash'||src==='again'?src:'day'; if(TS.src!=='again')LA.r=null; TS.page=''; TS.rf=TS.rg=0; TS.typed=null; cur=null; rq=null; undoStack.length=0;
+  TS.on=true; TS.src=src==='crash'||src==='again'?src:'day'; if(TS.src!=='again'){LA.r=null;laKeep();} TS.page=''; TS.rf=TS.rg=0; TS.typed=null; cur=null; rq=null; undoStack.length=0;
   TS.undo.length=0; TS.n=0; TS.right=0; TS.t0=Date.now(); PD.fix=null; if(src)PD.sheet=null; TS.force=null; TS.last=''; TS.grade=0; TS.party=0; TS.peek='';
   if(TS.src==='day')sdStart(src,sc);
   tmSitNext();
@@ -79,10 +79,10 @@ function tmSitUndo(){
   const cid=u.cid, deck=tmDeckOf(u.id), T=tmGet();
   mgBack(S,deck,cid,u.card);
   S.log=u.log; logKeep(dkey(new Date())); S.hard=u.hard; slBack(slRows(),u.slip,Date.now());
-  if(u.rec)T.days[u.day]=u.rec; else delete T.days[u.day];
+  T.days[u.day]=u.rec||{due:0,done:0,new:0,miss:0,rolled:0,fin:0,un:Date.now()};   /* the first of the day: as after marks taken back (js/marks.js), another copy's line does not bring it back */
   sdUndo(u.sd);
   PD.fix=null; PD.sheet=u.pad;
-  if(u.la)LA.r=u.la;
+  if(u.la){LA.r=u.la;laKeep();}
   TS.n=u.n; TS.right=u.right; TS.rf=u.rf; TS.rg=u.rg; TS.peek=u.peek===u.id?u.id:''; QV++; save();
   TS.force={id:u.id,kind:u.kind,how:u.how,shown:true}; TS.grade=0; tmSitNext();
 }
@@ -106,7 +106,7 @@ function tmSitGrade(g){
   if(!prac)tmDoGrade(TS.cur,g); if(TS.src==='again')laAnswer(LA.r,g); tmSitThen(g);
 }
 /* after an answer: a miss on the pad, and a new word to learn there, is written again first; then the next card */
-function tmSitThen(g){const s=pdOn()?PD.sheet:null;   /* written on paper after all: what is in the boxes is no answer */
+function tmSitThen(g){if(TS.src==='again')laKeep();const s=pdOn()?PD.sheet:null;   /* written on paper after all: what is in the boxes is no answer */
   PD.sheet=null;if(s)pdKeepInk(s,g,TS.kind==='new'&&tmSitCapped());if(TS.cur&&TS.kind!=='new'){slWrote(TS.cur,g,s);save();}if(g===1&&TS.cur&&!(LA.r&&LA.r.cur&&LA.r.cur.look)&&pdFixStart(TS.cur,s))tmSitRender();else tmSitNext();}
 /* the answer into the record of his study, before the card changes; its name is kept for the undo */
 function tmSitNote(k,g){TS.rf=TS.rg=0;TS.undo[TS.undo.length-1].sd=sdAnswer(k,TS.cur,g,{b:k==='o'?'p':undefined,pad:pdHere()&&pdInked(PD.sheet)});}

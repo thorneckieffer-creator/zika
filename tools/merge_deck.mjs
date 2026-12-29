@@ -166,6 +166,23 @@ function selftest() {
   ok('of a device\'s own work, what came after a deck was put back is told from what came before', !sn.cards.a && !!sn.cards.b);
   p.my = Object.assign({}, p.my, { log: { [D]: 4 }, by: { [D]: { A: [4] } } }); q.my = Object.assign({}, q.my, { log: { [D]: 3 }, by: { [D]: { B: [3] } } });
   ok('the day of My words is added up the same way', mergeDecks(p, q, 'A').deck.my.log[D] === 7);
+  /* an answer in the very second a deck was put back: its card is of after it, and so is its line; one before it in that second is not */
+  const edge = clone(sa), D0 = app.tmMs(SD), sec = t => (t).toString(36).padStart(4, '0'); edge.cards['w9:prod'] = tw(D0 + 5600, 4); edge.cards['w8:prod'] = tw(D0 + 5000 - 864e5, 4); edge.study = { v: 1, days: { [SD]: { a: { ipad: sec(4) + 'w3aa.5,' + sec(5) + 'w3ab.7' } } } };
+  const gone = clone(edge); gone.cards['w9:prod'] = tw(D0 + 5600 - 864e5, 4);
+  ok('an answer given in the second a deck was put back keeps its line with its card', app.mgSince(edge, t => t > D0 + 5300, SD, 'ipad').study.days[SD].a.ipad === sec(5) + 'w3ab.7' && !app.mgSince(gone, t => t > D0 + 5300, SD, 'ipad').study.days[SD]);
+  /* v102: a setting changed on one device, a word taken out of My words, and an answer of an older book taken back over another device's */
+  const now = Date.now(), S1 = clone(live), S2 = clone(live), both = (x, y) => [mergeDecks(x, y).deck, mergeDecks(y, x).deck];
+  for (const d of [S1, S2]) { d.settings.newPerDay = 10; d.term = d.term || {}; d.term.lessons = { 35: { d1: '2027-01-08' }, 36: { d1: '2027-01-15' } }; }
+  S1.settings.newPerDay = 25; S1.setAt = { newPerDay: now - 50 }; S2.term.lessons[36] = { d1: '2027-01-18' }; S2.setAt = { 'l:36': now - 40, newPerDay: now - 900 };
+  ok('a setting changed on one device and a date on the other both stand', both(S1, S2).every(d => d.settings.newPerDay === 25 && d.term.lessons[36].d1 === '2027-01-18' && d.term.lessons[35].d1 === '2027-01-08'));
+  const S3 = clone(live); S3.settings.audioSrc = 'x'; S3.setAt = { audioSrc: now }; ok('a setting of one device alone is not taken by another', mergeDecks(live, S3).deck.settings.audioSrc === live.settings.audioSrc);
+  const w1 = clone(live), w2 = clone(live); for (const d of [w1, w2]) { d.my = d.my || {}; d.my.w = { u7: { zh: '試', py: 'shì', en: 'try' }, u8: { zh: '看', py: 'kàn', en: 'look' } }; d.my.c = { 'u7:rec': { st: 2, reps: 1, last: 5 }, 'u8:rec': { st: 2, reps: 1, last: 5 } }; d.my.tp = [{ id: 't1', nm: 'a' }, { id: 't2', nm: 'b' }]; }
+  const w0 = clone(w1); delete w1.my.w.u7; delete w1.my.c['u7:rec']; w1.my.tp = [{ id: 't2', nm: 'b' }]; w1.my.gone = { u7: now - 100, t1: now - 100 };
+  ok('a word and a topic taken out of My words stay out', both(w1, w2).every(d => !d.my.w.u7 && !d.my.c['u7:rec'] && d.my.w.u8 && d.my.c['u8:rec'] && d.my.tp.map(t => t.id).join() === 't2'));
+  const w3 = clone(w0); w3.my.gone = { u7: -(now - 50) }; ok('and one put back by Undo is back', both(mergeDecks(w1, w2).deck, w3).every(d => !!d.my.w.u7));
+  const oldId = ids.find(i => /:rec$/.test(i) && !live.cards[i].t), kd = (last, reps, un) => { const d = clone(live); d.cards[oldId] = { st: 'rev', S: 3, D: 5, due: now, last, reps, lapses: 0 }; if (un) d.un = { [oldId]: un }; return d; };
+  const base = kd(now - 9e6, 1), pad1 = kd(now - 2000, 2), ph = kd(now - 1000, 2), phB = kd(now - 9e6, 1, { [now - 1000]: now });
+  ok('an older book\'s answer taken back does not take another device\'s answer with it', both(mergeDecks(ph, pad1).deck, phB).concat(both(mergeDecks(pad1, ph).deck, phB)).every(d => d.cards[oldId].last === now - 2000) && mergeDecks(base, phB).deck.cards[oldId].last === now - 9e6);
   ok('nothing in either file went backwards', lost(live, old, m).length === 0);
   ok('merging the old file in again changes nothing', JSON.stringify(mergeDecks(m, old).deck) === JSON.stringify(m));
   ok('merging a deck with itself changes nothing', JSON.stringify(mergeDecks(live, live).deck) === JSON.stringify(live));

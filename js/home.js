@@ -89,7 +89,7 @@ function homeNext(T,M,today,ev){
   const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
     :`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
   const past=rfAny()?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="rfOpen()">Refresh ${rfName()} ›</span></div>`:'';   /* the flashcards of the past lessons: here and one more tap */
-  const again=ev?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="homeAgain()">Learn again ›</span></div>`:'';   /* the words of this 聽寫 as practice, or started over (js/again.js) */
+  const round=laOpen(), again=round?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="go('rev')">Carry on: ${round} ›</span></div>`:ev?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="homeAgain()">Learn again ›</span></div>`:'';   /* the words of this 聽寫 as practice, or started over (js/again.js) */
   const rows=now.map(e=>txToday(e,today)).join('');   /* the morning look, or how it went (js/marks.js) */
   return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${again}${past}</div></div>`;
 }

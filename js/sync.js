@@ -199,6 +199,7 @@ function fbMerge(r,p,why){
   const ev=says||why==='behind'||!SYNC.revert.ev?dvEvent('merge','Merged with '+dvTheirs(r.device)+': '+there+' card'+(there===1?'':'s')+' from there, '+R.cardsKept+' from here'+(R.myWords.length?' · '+R.myWords.length+' of My words from there':'')+(why==='behind'?' · theirs was behind':'')):0;
   if(ev&&(says||!SYNC.revert.ev))SYNC.revert.ev=ev;
   syncStep(true);
+  if(R.settings.length)try{shLook();}catch(e){}   /* a look chosen on the other device */
   const mine=SYNC.mine; save(); SYNC.mine=mine;   /* stored, marked unsent and pushed: the room gets the merged deck, under the names it has: a merge is not new work */
   rerenderAfterSync();
   const msg=why==='behind'

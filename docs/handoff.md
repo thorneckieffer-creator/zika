@@ -12,6 +12,12 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Next:** what is open in [roadmap.md](roadmap.md).
 
+## v102 (overnight build, part 4): small faults
+
+- **What it is:** small faults, listed in [decisions.md](decisions.md), each with a test that fails on v98.
+- **A device still on an older release** knows nothing of the times of settings or of the words taken out: open every device once after the release, as always.
+- **The checker** passed it on the third look (90df9ab28aaa). The first found six faults in the repairs themselves, one of them serious (a class word deleted and learned again would have been wiped at every merge); the second found one (the app closed on the tracing screen). Each has a test now.
+- **Tested:** the whole harness, 64 made-up days of three devices, two weeks day by day, storage to 26 February, the service worker, and every scenario in WebKit. **Not tested:** a real iPhone, iPad or Pencil, and the real room.
 ## v101 (overnight build, part 3): the room locked
 
 - **What it is:** new sync codes are long and random; Settings → Backup and sync → Cloud sync has **Change the sync code**; a device without a code asks Firebase for nothing; the paste-a-config box is gone; and there are database rules, written and tried but **not published**. [decisions.md](decisions.md).

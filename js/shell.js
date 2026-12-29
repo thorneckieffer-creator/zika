@@ -56,7 +56,7 @@ function shTab(v){
 /* The deck in memory was replaced by another copy (the cloud's, or the one it replaced, put back): what was kept from
    the old one is dropped, and whatever is on screen is painted again from the new one. */
 function rerenderAfterSync(){
-  QV++;   /* the deck was replaced: the kept queue is out of date */
+  QV++; stBase();   /* the deck was replaced: the kept queue is out of date, and its settings are what they are */
   try{if(!S.settings.welcome&&document.getElementById('shWelcomeCard'))shClose();}catch(e){}   /* a deck has arrived: this is no longer a first run */
   try{
     /* an answer given before the other copy came in can no longer be taken back: undo puts the whole day's tally back as it

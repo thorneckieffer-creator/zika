@@ -313,7 +313,8 @@ function sdPause(on){
 /* ---------- the record written ---------- */
 /* One answer. k: SD_ANS; id: the word (or 'g:…' for a grammar point); g: 1 to 4. o: {b: the kind of time it belongs to,
    when the screen does not say, gap: days since it was last right, when that is known, run: many are marked at once at
-   the end of a run (the rehearsal, a TOCFL set): the time is the session's, and none of them is timed, pad: written on
+   the end of a run (the rehearsal, a TOCFL set): the time is the session's, and none of them is timed; nor is a word
+   written inside a dictated sentence (b 's'), or his pace would be a sentence's, pad: written on
    the screen}. Call it before the card changes:
    what was new in a word, and how long ago it was right, are read from the card as it was. Answers the name of the
    record, for sdUndo. */
@@ -322,7 +323,7 @@ function sdAnswer(k,id,g,o){
   if(!SD.live)sdBegin('',now);
   const L=SD.live, word=k==='n'||k==='c', nc=word?sdNewChars(id).length:0;
   const b=o.b||(word?(nc?'n':'m'):k==='p'?sdWordKind(id):k==='w'||k==='a'?'w':SD.k||{r:'r',l:'l',t:'l',s:'s',g:'g'}[k]);
-  const ms=SD.pend, ref=(word?'n':k)+id, was=SD.back[ref], whole=!o.run&&SD.out!==id&&was!==0; SD.pend=0; SD.k=b; SD.out='';
+  const ms=SD.pend, ref=(word?'n':k)+id, was=SD.back[ref], whole=!o.run&&o.b!=='s'&&SD.out!==id&&was!==0; SD.pend=0; SD.k=b; SD.out='';
   L.t[b]=(L.t[b]||0)+ms; if(k!=='o'||+g)L.a++; if(word){L.nw++;L.nc+=nc;} if(k==='p'||k==='w'||k==='c')L.w++;
   L.e=SD.at=SD.to=now; SD.re=0; L.day=tmToday();
   const rec=sdMine(L.day), A=rec.a=rec.a||{}, keys=new Set(String(A[DEVICE.id]||'').split(',').map(mgTokKey));

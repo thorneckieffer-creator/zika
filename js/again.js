@@ -73,6 +73,19 @@ function laMissed(ids,days,card){
   return ids.filter(id=>bad.has(id)||left.has(id)&&card(id));
 }
 
+/* The round is kept on this device as it stands, so that closing the app does not end it (until the day turns, as before). It
+   is written before each card, and with no round open what was kept goes (laKeep). */
+const LA_KEY='zika_again';
+function laKeep(){
+  const r=LA.r; try{if(r&&!r.over&&r.day===tmToday())store.setItem(LA_KEY,JSON.stringify({r,at:LA.at,from:LA.from}));else store.removeItem(LA_KEY);}catch(e){}
+}
+function laLoad(){   /* at start-up (js/boot.js) */
+  let k=null; try{k=JSON.parse(store.getItem(LA_KEY)||'null');}catch(e){} const r=k&&k.r;
+  if(r&&r.w&&Array.isArray(r.ids)&&r.day===tmToday()&&r.ids.every(id=>r.w[id]&&tmW(id))){LA.r=r;LA.at=k.at||'';LA.from=k.from==='rev'?'home':k.from||'home';}else laKeep();
+}
+/* "聽寫 1 · 4 of 12 words", or '' when no round is open */
+const laOpen=()=>LA.r&&!LA.r.over&&LA.r.day===tmToday()&&!LA.r.fresh?`${LA.at} · ${laDone(LA.r)} of ${LA.r.ids.length} words`:'';
+
 /* ============ THE SHEET ============ */
 /* r: the round. from: the screen it was started from. at: the round's name, at its top. pick: what the sheet has chosen */
 const LA={r:null,from:'home',at:'',pick:null};
@@ -125,7 +138,7 @@ function laShow(){
 /* The card for the sitting: which kind it is depends on what the word's own card says now. What he started in this round is
    written from memory as any new word is; with "Ask me first" the first time a word is asked can be today's write. */
 function laCard(){
-  const r=LA.r, n=r&&!r.over?laNext(r):null; if(!n)return null; const id=n.id;
+  const r=LA.r, n=r&&!r.over?laNext(r):null; laKeep(); if(!n)return null; const id=n.id;
   if(n.look)return {id,kind:'look',shown:true};
   const t=tmWordSt(id), x=r.w[id]; if(!tmHas(id))return {id,kind:'prac'};
   if(!t)return {id,kind:'new'};
@@ -144,13 +157,13 @@ function laTime(){const k=TS.kind, id=TS.cur;return k==='new'||k==='pend'||k==='
 function laSeen(){
   if(!TS.cur||TS.kind!=='look'||SD.paused||PD.fix)return; const id=TS.cur, isNew=tmHas(id)&&!tmWordSt(id);
   tmSitAway(3); tmSitSnap(); tmSitNote(isNew?'n':'o',0); TS.grade=0; TS.last=id; if(isNew){tmDoLearn(id);LA.r.w[id].mine=1;}
-  laLooked(LA.r); PD.sheet=null; if(pdFixStart(id,null))tmSitRender(); else tmSitNext();
+  laLooked(LA.r); laKeep(); PD.sheet=null; if(pdFixStart(id,null))tmSitRender(); else tmSitNext();
 }
 const laLine=()=>({frac:laDone(LA.r)/LA.r.ids.length,line:`${laDone(LA.r)} of ${LA.r.ids.length} words`});
 /* he stops here: the same last screen, over the words that were asked */
 function laFinish(){pdEnd();PD.fix=null;sdTouch();sdFlush();TS.cur=null;TS.kind='';if(!laScore(LA.r).n){laLeave();return;}LA.r.cur=null;LA.r.over=1;tmSitRender();}
 function laEnd(el){
-  const r=LA.r, s=laScore(r), miss=laMiss(r).length; r.over=1;
+  const r=LA.r, s=laScore(r), miss=laMiss(r).length; r.over=1; laKeep();
   el.innerHTML=`<div class="card done sd-done">
     ${TS.undo.length?`<div class="small sd-back"><span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span></div>`:''}
     <div class="zhd zh">${miss?'再來一次':'做得好'}</div>
@@ -161,7 +174,7 @@ function laEnd(el){
 }
 function laAgain(miss){const r=LA.r;laRun(miss?laMiss(r):r.ids,r.ask);}
 /* back to where it was started: the last screen of a session, Today, the Library */
-function laLeave(){const b=LA.from;LA.r=null;PD.fix=null;TS.on=false;TS.src='day';TS.cur=null;TS.kind='';TS.undo.length=0;shBackTo(b);}
+function laLeave(){const b=LA.from;LA.r=null;laKeep();PD.fix=null;TS.on=false;TS.src='day';TS.cur=null;TS.kind='';TS.undo.length=0;shBackTo(b);}
 
 /* ============ START OVER ============ */
 /* It begins with his next session, so the one that is open ends here; and nothing answered before it can be taken back over it */
@@ -170,7 +183,7 @@ function laOver(){
   laClear(); toast(`${r.w.length} word${r.w.length===1?' starts':'s start'} over from your next session`,{action:'Undo',onAction:()=>laUnover(r.at,r.dv),ms:9000});
 }
 function laClear(){
-  sdEnd(); SD.over=0; LA.r=null; TS.on=false; TS.cur=null; TS.kind=''; TS.undo.length=0; PD.fix=null; PD.sheet=null;
+  sdEnd(); SD.over=0; LA.r=null; laKeep(); TS.on=false; TS.cur=null; TS.kind=''; TS.undo.length=0; PD.fix=null; PD.sheet=null;
   shClose(); if(view==='rev')go('home'); else shRepaint();
 }
 function laUnover(at,dv){

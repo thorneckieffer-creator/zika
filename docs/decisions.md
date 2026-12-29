@@ -6,6 +6,20 @@ Decisions with consequences, newest first, each with its reason. Thorne asked on
 
 One dated copy of the deck a day in the sync room was built and failed the checker three times, so by Thorne's rule for the night it is not a release. It is whole on the local branch `parked/v100-backup`, with what is left to repair at the top of its hand-over note. The number 100 is not used again; when it is finished it takes the next free one. Until then the copies are those of v99, on each device, and the backup file.
 
+## 2026-12-29 — v102, small faults
+
+Each has a test that fails on v98 (`taps-kept`, `tools/devices.mjs`, `tools/merge_deck.mjs selftest`).
+
+- **A round of Learn again is kept when the app closes** (`laKeep`, on the device, until the day turns). Today's line then reads "Carry on: 聽寫 1 · 4 of 12 words". It is not synced: a round is practice and changes no card.
+- **← back on an older book's card.** Of two answers to one card the later stands. Until now the earlier was dropped, so when the later was taken back neither was left. The earlier is now kept for a day in the deck (`alt`) and comes back. Words on the ladder do not need it: they are put together again from the record of answers.
+- **A sentence dictated right is written in the record as the write it is** (kind `w`), so that putting a word together again finds it. It carries no seconds: a sentence takes a minute, and his pace for one write must not.
+- **The first answer of a day, taken back,** leaves a line of zero with the time, where it deleted the line and another copy brought it back. What the other copy said the day held (due, rolled) is kept beside it (`o`), and the words the other device wrote that day are counted in from the record (`tmDayRefresh`).
+- **A word marked wrong and written again before Undo:** Undo takes away the mark and puts the write in again on the card from before it.
+- **Each setting has the time he changed it** (`setAt`), and in a merge the later change stands, setting by setting; so do the dates of each lesson. The times are found by comparing at every save, because settings are changed in some fifty places. Settings of one device alone (theme, voice) have none. When the calendar moves the lesson, the change is dated from the day that lesson began, so a lesson he chooses after that stands (`stAuto`).
+- **A word taken out of My words leaves its id behind** (`my.gone`, 400 days), and so does a topic. Undo leaves the later time with a minus, so it wins too. A class word has the same id every time, so learning it again counts as putting it back; the first build forgot that and would have wiped such a word at every merge. The checker found it.
+- **A deck put back while another device answers in that very second** lost that answer's line in the study record and kept its card: the line holds whole seconds, the card milliseconds. This was the day of `tools/devices.mjs` that came and went; the app was at fault, not the test.
+- **Two that the notes still had open were repaired in v94:** a word read and then sorted ★ the same day, and a sync on a checked pinyin card in Refresh. Each has a step in `taps-kept` now.
+
 ## 2026-12-29 — v101, the room locked
 
 The sync code is the only key to the room, and until now it could be a word somebody thought of. Whoever had it could also delete everything in one stroke.

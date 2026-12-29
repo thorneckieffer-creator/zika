@@ -148,8 +148,13 @@ function txUndo(){
   for(const cid in b.now){
     const id=cid.split(':')[0], c=S.cards[cid], was=txFlat(b.was[cid]), same=was===b.now[cid]; if(same&&txFlat(c)===was)continue;
     if(txFlat(c)===b.now[cid]){mgBack(S,S.cards,cid,b.was[cid]);if(tmReplay(id))kept.add(id);continue;}
+    const at=same?0:JSON.parse(b.now[cid]).last;
+    /* written again since, on top of the mark: the card goes back to what it was before the mark, and what he wrote since is put in again */
+    if(at&&c&&c.t&&!c.o&&!c.rp&&c.last>at&&sdAnswers(sdDay(tmDay(c.last))).some(o=>o.id===id&&'ncpwa'.includes(o.k)&&Math.abs(tmMs(tmDay(c.last))+o.t*1000-c.last)<2000)){
+      mgBack(S,S.cards,cid,b.was[cid]); S.un[cid]=Object.assign({},S.un[cid],{[at]:Date.now()}); if(tmReplay(id))kept.add(id); const n=S.cards[cid]; if(mgVoid(S.un,cid,n))n.last++; continue;   /* the write, put in again, is not the one that went with the mark: a copy that has that one takes this */
+    }
     if(!(c&&c.rp&&c.rp.n.some(n=>mine.has(n))))kept.add(id);      /* one answered since keeps its answer */
-    if(same)continue; const at=JSON.parse(b.now[cid]).last;
+    if(same)continue;
     if(at&&at!==(c||{}).last)S.un=Object.assign({},S.un,{[cid]:Object.assign({},(S.un||{})[cid],{[at]:Date.now()})});   /* a device out of reach may hold the marked card still */
     for(let o=c&&c.o;o;o=(o.w||{}).o)if(txFlat(o.w)===b.now[cid]){o.w=b.was[cid];break;}      /* started over since: what is under it */
   }

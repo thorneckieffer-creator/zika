@@ -319,7 +319,7 @@ function tmLessonSheet(l){
    the field away from under the click. */
 let TM_SET_DIRTY=false, TM_SET_T=0;
 function tmEdited(l){
-  try{tmFollow();}catch(e){} save(); tmDayRefresh(); TM_SET_DIRTY=true;
+  try{tmFollow(1);}catch(e){} save(); tmDayRefresh(); TM_SET_DIRTY=true;
   if(l&&document.getElementById('tmLsCard'))tmLessonSheet(l);     /* the split moved: its sheet shows the new counts */
   tmSetLeave();
 }

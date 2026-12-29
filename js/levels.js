@@ -109,7 +109,7 @@ function lvCoreMeter(){
 }
 function lvCoreTopic(){
   const d=myDeck(); let t=d.tp.find(x=>x.id===LV_CORE_TOPIC);
-  if(!t){t={id:LV_CORE_TOPIC,n:'Core 1000'};d.tp.push(t);}
+  if(!t){t={id:LV_CORE_TOPIC,n:'Core 1000'};d.tp.push(t);myGone(LV_CORE_TOPIC,-1);}
   return t;
 }
 /* the gap words still to come: not yet among My words by any of their forms */

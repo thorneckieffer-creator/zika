@@ -91,7 +91,7 @@ class Device {
   }
   async old(n, skip = 0) { const w = await this.js(`(() => { __wrote.length = 0; const q = buildQueue().rev.slice(${skip}, ${skip + n}); for (const c of q) { rate(c, 3); __skew += 15000; } return [__wrote.slice(), __skew]; })()`); this.skew = w[1]; this.ledger.push(...w[0].map(x => ({ ...x, dev: this.name }))); }
   async pass(ms) { this.skew = await this.js(`__skew += ${ms}`); }
-  state() { return this.js('JSON.stringify({cards:S.cards,log:S.log,done:tmNow().done,line:((tmGet().days||{})[tmToday()]||{}).done,my:S.my&&S.my.w,dirty:SYNC.dirty,study:S.study,read:typeof sdAnswers==="function"?sdAnswers(sdDay(tmToday())).map(x=>x.id):null})').then(JSON.parse); }
+  state(from) { return this.js('JSON.stringify({cards:S.cards,log:S.log,done:tmNow().done,line:((tmGet().days||{})[tmToday()]||{}).done,my:S.my&&S.my.w,dirty:SYNC.dirty,study:S.study,read:typeof sdAnswers==="function"?Object.keys(sdDays()).filter(d=>d>="' + (from || '') + '").flatMap(d=>sdAnswers(sdDay(d))).map(x=>x.id):null})').then(JSON.parse); }
 }
 
 /* ---------- the days ---------- */
@@ -204,6 +204,38 @@ const DAYS = [
   { name: 'the same with no connection, and closed before it is back', async run(D) {
     await D[0].study(2); await settle(D); await D[1].pass(60000); await D[1].study(3, { fresh: true, skip: 9 }); await settle(D); D[1].ledger.splice(-3);
     await D[0].net(false); await D[0].pass(600000); await D[0].study(2, { fresh: true }); await D[0].js('fbRevert(); 1'); D[0].online = true; await D[0].load(); } },
+  /* v102: a card of the older books answered on two devices apart, the later answer taken back with ← : the other's answer stands */
+  ...(old ? [] : [true, false]).map(met => ({ name: 'an older book’s card answered on two devices, the later taken back with ←, ' + (met ? 'after it was sent' : 'before they met'), async run(D) {
+    D.id = await D[0].js(`buildQueue().rev.find(id => /^w\\d+:/.test(id) && !(S.cards[id] || {}).t)`); if (!D.id) throw new Error('no card of the older books is due'); await D[1].net(false); await D[2].net(false);
+    const answer = (d, g) => d.js(`(() => { go('rev'); revOld(); cur = '${D.id}'; revealed = true; __wrote.length = 0; grade(${g}); __skew += 15000; return [__wrote.slice(), __skew, S.cards['${D.id}'].last]; })()`);
+    const a = await answer(D[1], 3); D[1].skew = a[1]; D.at = a[2]; D[1].ledger.push({ id: D.id, at: a[2], dev: 'iPad' }); await D[2].pass(240000); const b = await answer(D[2], 3); D[2].skew = b[1]; if (!(b[2] > a[2])) throw new Error('the iPhone’s answer is not the later one');
+    if (met) { await D[2].net(true); await settle([D[0], D[2]]); await D[2].net(false); } const both = async () => { await D[1].net(true); await settle(D.slice(0, 2)); }; if (met) await both(); await D[2].js('doUndo(); 1'); if (!met) await both(); await D[2].net(true); await settle(D); await D[0].study(3, { fresh: true }); },
+    after: async D => (await Promise.all(D.map(d => d.js(`(S.cards['${D.id}'] || {}).last || 0`)))).map((v, i) => Math.abs(v - D.at) < 2000 ? '' : D[i].name + ' has not the iPad’s answer: ' + (v - D.at)).filter(Boolean) })),
+  { name: 'a setting changed on the iPad, a date on the iPhone and a word of My words deleted on the Mac, all apart', async run(D) {
+    D.id = await D[0].js("(() => { const r = myAdd('測試刪', 'cè shì shān', 'a test'); save(); return r.id; })()"); await settle(D); for (const d of D) await d.net(false);
+    await D[0].js(`myDelete('${D.id}'); 1`); await D[1].js('S.settings.newPerDay = 23; save(); 1'); D.l = await D[2].js(`(() => { const L = tmGet().lessons, l = Object.keys(L).map(Number).sort((a, b) => a - b).pop(); L[l] = Object.assign({}, L[l], { d1: tmAdd(L[l].d1, 1) }); save(); return [l, L[l].d1]; })()`);
+    for (let i = 0; i < 3; i++) await D[i].study(2, { fresh: true, skip: i * 6 }); for (const d of [D[1], D[0], D[2]]) { await d.net(true); await sleep(300); } },
+    after: async D => (await Promise.all(D.map(d => d.js(`[S.settings.newPerDay, tmGet().lessons[${D.l[0]}].d1, !!myDeck().w['${D.id}']].join()`)))).map((v, i) => v === '23,' + D.l[1] + ',false' ? '' : D[i].name + ' lost one of the three changes: ' + v).filter(Boolean) },
+  /* v102: a class word has the same id every time: taken out, then learned again, it stands */
+  { name: 'a class word deleted, learned again and studied on the Mac, the iPad away meanwhile', async run(D) {
+    const all = (js, on = D) => Promise.all(on.map(d => d.js(js))); D.id = await D[0].js('(async () => { await cwLoad(); const r = cwWaiting()[0]; cwLearn(r.id); return r.id; })()'); await settle(D); await D[1].net(false);
+    await D[0].js(`myDelete('${D.id}'); myTopicDelete('tclass'); 1`); await settle([D[0], D[2]]); if ((await all(`!!myDeck().w['${D.id}']`, [D[0], D[2]])).some(Boolean)) throw new Error('not deleted'); await D[0].pass(600000);
+    await D[0].js(`cwLearn('${D.id}'); 1`); await D[0].pass(60000); await D[0].js(`go('my'); myStart(null); MY.cur = '${D.id}:rec'; MY.shown = false; myReveal(); myGrade(3); 1`); await settle([D[0], D[2]]);
+    await D[1].pass(1200000); await D[1].study(3, { fresh: true }); await D[0].study(2, { fresh: true, skip: 8 }); await D[1].net(true); },
+    after: async D => (await Promise.all(D.map(d => d.js(`[!!myDeck().w['${D.id}'], !!(myDeck().c['${D.id}:rec'] || {}).last, !!myTopic('tclass')].join()`)))).map((v, i) => v === 'true,true,true' ? '' : D[i].name + ' has lost the word, its card or its topic: ' + v).filter(Boolean) },
+  /* v102: the first answer of a day taken back on one device, a day's work on another, met the day after */
+  { name: 'one answer taken back on the iPad, new words on the Mac, met the next day', noLine: 1, async run(D) {
+    const day = await D[0].js('tmToday()'), line = d => d.js(`JSON.stringify((({ due, done, new: n, miss }) => [due, done, n, miss])(tmGet().days['${day}'] || {}))`); await settle(D); for (const d of D) await d.net(false); await D[1].pass(60000);
+    await D[1].js(`(() => { go('home'); go('rev'); tmSitStart(); const un = tmM().lessons.flatMap(l => l.sets.flatMap(s => s.ids)).filter(id => !tmOf(S.cards, id)); TS.force = { id: un[20], kind: 'new' }; tmSitNext(); tmSitReveal(); tmSitKey(3); __skew += 3000; tmSitUndo(); return 1; })()`);
+    if (!await D[1].js(`(tmGet().days['${day}'] || {}).un`)) throw new Error('nothing was taken back'); await D[0].study(4, { fresh: true }); await D[0].study(3, { fresh: true, skip: 10, g: 1 }); D.want = await line(D[0]); for (const d of D) await d.pass(72000000);
+    await D[1].net(true); await settle([D[1]]); await D[0].net(true); await settle(D.slice(0, 2)); await D[2].net(true); await settle(D); D.got = await Promise.all(D.map(line)); },
+    after: async D => D.got.map((v, i) => v === D.want ? '' : D[i].name + ' has another line for that day: ' + v + ', it was ' + D.want).filter(Boolean) },
+  /* v102: the calendar moves the lesson on every device; the one he chooses after that stands */
+  { name: 'a lesson chosen by hand after the calendar moved it, the devices apart', noLine: 1, async run(D) {
+    await settle(D); const mv = await D[0].js('(() => { const T = tmGet(), t = tmToday(), a = tmLive(T, t); for (let i = 1; i < 20; i++) if (tmLive(T, tmAdd(t, i)) !== a) return [i, a]; return null; })()'); for (const d of D) await d.net(false);
+    for (const d of D) { await d.pass(mv[0] * 864e5); d.online = false; await d.load(); } D.want = mv[1]; await D[0].js(`S.settings.curLesson = ${mv[1]}; save(); 1`); await D[0].study(2, { fresh: true }); await D[1].pass(3600000); await D[1].study(2, { fresh: true, skip: 8 });
+    if (await D[1].js('S.settings.curLesson') === D.want) throw new Error('the calendar did not move the lesson'); await D[1].net(true); await settle([D[1]]); await D[0].net(true); await settle(D.slice(0, 2)); await D[2].net(true); },
+    after: async D => (await Promise.all(D.map(d => d.js('S.settings.curLesson')))).map((v, i) => v === D.want ? '' : D[i].name + ' lost the lesson he chose: ' + v).filter(Boolean) },
   { name: 'the iPad’s clock is three minutes slow, and a deck is put back on the Mac', async run(D) {
     const snap = await D[0].js('JSON.stringify(S)'); await D[0].pass(180000); await D[0].study(1, { fresh: true }); await settle(D); D[0].ledger.pop(); await D[1].net(false); await D[1].study(3, { fresh: true, skip: 10 });
     await D[0].pass(600000); await putBack(D[0], snap); await settle([D[0], D[2]]); await D[1].net(true); } },
@@ -259,13 +291,13 @@ async function day(srv, { name, run, after, noLine }) {
   const B = await chrome(), room = new Room(), D = [0, 1, 2].map(i => new Device(B, room, i)), bad = [];
   try {
     for (const d of D) await d.open(`http://127.0.0.1:${(oldSrv && d.name === 'iPhone' ? oldSrv : srv).port}/index.html`);
-    await settle(D); const start = JSON.parse(deck).log || {}; const k0 = await D[0].js('dkey(new Date())'), had = start[k0] ? start[k0].rev + start[k0].new : 0;
+    await settle(D); const k0 = await D[0].js('dkey(new Date())'), since = log => Object.keys(log).filter(k => k >= k0).reduce((a, k) => a + log[k].rev + log[k].new, 0), had = since(JSON.parse(deck).log || {}), d0 = await D[0].js('tmToday()');   /* the writes of this day, and of those after it where a test goes on */
     await run(D); await settle(D);
-    const all = D.flatMap(d => d.ledger), S = await Promise.all(D.map(d => d.state())), rm = JSON.parse(room.v.json), last = {};
+    const all = D.flatMap(d => d.ledger), S = await Promise.all(D.map(d => d.state(d0))), rm = JSON.parse(room.v.json), last = {};
     for (const w of all) last[w.id] = Math.max(last[w.id] || 0, w.at);
     for (const [who, s] of [...D.map((d, i) => [d.name, S[i]]), ['the room', rm]]) {
       const lost = Object.keys(last).filter(id => !s.cards[id] || Math.abs((s.cards[id].last || 0) - last[id]) > 2000); if (lost.length) bad.push(`${who} lost ${lost.length} of ${Object.keys(last).length} words written (${lost.slice(0, 4).join(', ')})`);
-      const l = s.log[k0] || { rev: 0, new: 0 }, n = l.rev + l.new - had; if (!old && n !== all.length + (D.extra || 0)) bad.push(`${who} counts ${n} writes, ${all.length + (D.extra || 0)} were made`);
+      const n = since(s.log || {}) - had; if (!old && n !== all.length + (D.extra || 0)) bad.push(`${who} counts ${n} writes, ${all.length + (D.extra || 0)} were made`);
       if (!old && !noLine && s.line !== undefined && s.line !== s.done) bad.push(`${who}: the day's line says ${s.line} words done, the cards ${s.done}`);
     }
     /* the record of his study (v92): the same everywhere, and every word written has its answer in it */

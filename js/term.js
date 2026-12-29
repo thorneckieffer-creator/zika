@@ -631,7 +631,8 @@ function tmDigest(T,M,cards,today,sum){
 function tmDayRefresh(){
   const T=tmGet(), today=tmToday(), L=(T.days||{})[today]||{}; if(!T.days)return; if(L.done||L.un||tmNow().done)tmRecord();
   for(let d=tmAdd(today,-7);d<today;d=tmAdd(d,1)){const x=T.days[d];if(!x||!x.un)continue;
-    const n=new Set(sdAnswers(sdDay(d)).filter(o=>'cpwa'.includes(o.k)&&tmHas(o.id)).map(o=>o.id)).size;if(n>x.done){x.done=n;x.due=Math.max(x.due||0,n);}}
+    const A=sdAnswers(sdDay(d)).filter(o=>'cpwa'.includes(o.k)&&tmHas(o.id)), n=f=>new Set(A.filter(f).map(o=>o.id)).size, done=n(()=>1), o=x.o||[0,0];
+    if(done>x.done){x.done=done;x.due=Math.max(x.due||0,o[0],done);x.rolled=Math.max(x.rolled||0,o[1]);x.new=Math.max(x.new||0,n(a=>'cp'.includes(a.k)));x.miss=Math.max(x.miss||0,n(a=>a.g==='1'));if(x.done>=x.due)x.fin=1;}}
 }
 /* every graded card still counts in S.log, which the heatmap and the nightly Notion job read */
 function tmCount(isNew){logCount(isNew);}   /* js/core.js */
@@ -828,10 +829,12 @@ function tmOpenNext(){
 
 /* The live lesson follows the schedule: when the schedule moves on to a lesson, so does `curLesson`. A lesson chosen
    by hand in "Where you are" holds until the schedule next moves. Stored quietly: it is not work the learner did. */
-function tmFollow(){
+/* `hand`: he moved a date. When the calendar moved it the change is dated from the day that lesson began, the same on every
+   device: a lesson he chooses later stands, whichever device follows the calendar last (stAuto, js/core.js). */
+function tmFollow(hand){
   const T=tmGet(), live=tmLive(T,tmToday()); if(!live||T.live===live)return false;
   const was=S.settings.curLesson;
-  T.live=live; S.settings.curLesson=Math.min(MAX_LN,live); try{drillLesson=S.settings.curLesson;}catch(e){}
+  T.live=live; S.settings.curLesson=Math.min(MAX_LN,live); if(!hand)['curLesson','t:live'].forEach(k=>stAuto(k,tmMs(tmAdd(T.lessons[live].d1,-(T.lead||TM_LEAD))))); try{drillLesson=S.settings.curLesson;}catch(e){}
   try{if(gramLesson===was)gramLesson=S.settings.curLesson;}catch(e){}   /* Grammar goes along, unless he had turned to another lesson */
   return true;
 }

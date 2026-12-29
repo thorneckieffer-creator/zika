@@ -69,7 +69,7 @@ function cwWaiting(){
 }
 function cwTopic(){
   const d=myDeck(); let t=d.tp.find(x=>x.id===CW_TOPIC);
-  if(!t){t={id:CW_TOPIC,n:'From class'};d.tp.push(t);}
+  if(!t){t={id:CW_TOPIC,n:'From class'};d.tp.push(t);myGone(CW_TOPIC,-1);}
   return t;
 }
 /* one class word into My words: answers whether it came in */

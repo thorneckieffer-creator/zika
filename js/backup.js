@@ -88,7 +88,7 @@ function bkPanel(){
         <button class="btn ghost sm" onclick="exportData()">Export</button>
         <button class="btn ghost sm" onclick="document.getElementById('impFile').click()">Import</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importData(this)">
-        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();sdDrop();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();}">Reset</button>
+        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();sdDrop();LA.r=null;laKeep();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();}">Reset</button>
       </div></div>
   </div>`;
 }

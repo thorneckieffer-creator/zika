@@ -419,6 +419,7 @@ function bootStart(){
   try{store.removeItem('zika_moe_v1');}catch(e){}   /* what the 萌典 button fetched, kept until v64; the dictionary entry replaced it */
   tmDayTurn();   /* notes which day the app started on */
   sdLoad();      /* a session the app was closed in goes on (js/study.js) */
+  laLoad();      /* and so does a round of practice (js/again.js) */
   /* each tab opens where the term is: Drill on the lesson whose test is nearest, Grammar on the lesson class is on,
      the Brain, the Library and the pattern pairs on its book */
   try{drillLesson=tmNearestTest();}catch(e){drillLesson=S.settings.curLesson||drillLesson;}
@@ -450,7 +451,7 @@ function bootLost(){
 if(!window.zikaFailed){
   try{
     bootLoad();
-    DECK_READY=true;   /* from here the deck may be written: nothing a half-loaded page does can reach storage or the cloud (js/core.js, deckStore) */
+    stBase(); DECK_READY=true;   /* from here the deck may be written: nothing a half-loaded page does can reach storage or the cloud (js/core.js, deckStore) */
     bootMigrate(); bootMount(); bootListen(); bootStart();
     /* a new learner is asked two things; a device being linked to an existing deck is not */
     if(S.settings.welcome&&!SYNC.code)shWelcome();

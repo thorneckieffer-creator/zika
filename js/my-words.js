@@ -49,8 +49,14 @@ function myAdd(t,p,m,g,fixed){
   t=String(t||'').trim(); if(!t)return null;
   const d=myDeck(); for(const id in d.w)if(d.w[id].t===t)return {id,dup:true};
   if(fixed&&d.w[fixed])return {id:fixed,dup:true};
-  const id=fixed||myFreshId('u'); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
+  const id=fixed||myFreshId('u'); if(fixed)myGone(id,-1); d.w[id]={t,p:String(p||'').trim(),m:String(m||'').trim(),at:Date.now()}; myTag(d.w[id],g);
   return {id};
+}
+/* A word or a topic taken out is named, with the time, or another device's copy would bring it back (mgGone, js/merge.js).
+   way 1: taken out; 0: put back by Undo; -1: put in anew, which matters only where it was once taken out */
+function myGone(id,way){
+  const d=myDeck(); if(way<0&&!((d.gone||{})[id]>0))return; const g=d.gone=d.gone||{};
+  const n=Math.max(Date.now(),Math.abs(g[id]||0)+1,((d.w[id]||{}).at||0)+1); g[id]=way>0?n:-n;
 }
 /* ---- topics ---- */
 const myTopic=id=>myDeck().tp.find(t=>t.id===id)||null;
@@ -569,8 +575,8 @@ function mySaveMany(){
 function myDelete(id){
   const d=myDeck(), w=d.w[id]; if(!w)return;
   const cards={}; for(const k in d.c)if(k.split(':')[0]===id){cards[k]=d.c[k];delete d.c[k];}
-  delete d.w[id]; save(); shClose(); renderMy();
-  toast('Deleted '+esc(w.t),{action:'Undo',ms:7000,onAction:()=>{const dd=myDeck();dd.w[id]=w;Object.assign(dd.c,cards);save();renderMy();}});
+  myGone(id,1); delete d.w[id]; save(); shClose(); renderMy();
+  toast('Deleted '+esc(w.t),{action:'Undo',ms:7000,onAction:()=>{const dd=myDeck();dd.w[id]=w;Object.assign(dd.c,cards);myGone(id,0);save();renderMy();}});
 }
 
 /* ---- the topic editor: rename, delete, add ---- */
@@ -608,12 +614,12 @@ function myTopicNew(){
 function myTopicDelete(id){
   const d=myDeck(), at=d.tp.findIndex(t=>t.id===id); if(at<0)return;
   const t=d.tp[at], had=[];
-  d.tp.splice(at,1);
+  d.tp.splice(at,1); myGone(id,1);
   for(const k in d.w){const w=d.w[k]; if(w.g&&w.g.includes(id)){had.push(k);myTag(w,w.g.filter(x=>x!==id));}}
   if(MY.tp===id)MY.tp=null;
   save(); myTopicsRefresh();
   toast('Deleted “'+esc(t.n)+'”'+(had.length?' · its '+(had.length===1?'word stays':had.length+' words stay')+' in My words':''),{action:'Undo',ms:7000,onAction:()=>{
-    const dd=myDeck(); if(!dd.tp.some(x=>x.id===id))dd.tp.splice(Math.min(at,dd.tp.length),0,t);
+    const dd=myDeck(); if(!dd.tp.some(x=>x.id===id))dd.tp.splice(Math.min(at,dd.tp.length),0,t); myGone(id,0);
     had.forEach(k=>{const w=dd.w[k]; if(w)myTag(w,(w.g||[]).concat(id));});
     save(); myTopicsRefresh();}});
 }
