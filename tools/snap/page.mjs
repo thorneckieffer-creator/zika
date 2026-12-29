@@ -53,7 +53,8 @@ export const prelude = (t0, storage) => `(() => {
     return { x, y, move: (nx, ny) => touchAt(document.elementFromPoint(nx, ny) || el, 'touchmove', nx, ny), up: (nx, ny) => touchAt(el, 'touchend', nx === undefined ? x : nx, ny === undefined ? y : ny) }; };
   window.__key = (key, el) => { const t = el || (document.activeElement && document.activeElement !== document.body ? document.activeElement : document);
     return t.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : key, bubbles: true, cancelable: true })); };
-  /* a seeded Math.random (mulberry32) */
+  /* a seeded Math.random (mulberry32), and the browser's source of secrets drawing from it: a new sync code is the same in every run */
+  crypto.getRandomValues = a => { for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); return a; };
   let seed = 12345;
   Math.random = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.__seed = n => { seed = n; };
@@ -149,7 +150,7 @@ export const fakeCloud = cloud => `(() => {
     serverTimestamp: () => Date.now(),
     onAuthStateChanged: (auth, cb) => { authCb = cb; },
     signInAnonymously: () => new Promise(ok => later(() => { if (authCb) authCb({ uid: 'harness-uid-0001', isAnonymous: true }); ok({ user: { uid: 'harness-uid-0001' } }); })),
-    onValue: (ref, cb, onErr) => { const s = { path: ref.path, cb }; subs.push(s); later(() => { if (subs.includes(s)) cb(snap(ref.path)); }); return () => { const i = subs.indexOf(s); if (i > -1) subs.splice(i, 1); }; },
+    onValue: (ref, cb, onErr) => { const s = { path: ref.path, cb, onErr }; subs.push(s); if (C.deny && /^rooms/.test(ref.path)) { subs.pop(); later(() => onErr && onErr(new Error('permission_denied at /' + ref.path + ': Client does not have permission'))); return () => {}; } later(() => { if (subs.includes(s)) cb(snap(ref.path)); }); return () => { const i = subs.indexOf(s); if (i > -1) subs.splice(i, 1); }; },
     get: ref => C.online ? new Promise(ok => later(() => ok(snap(ref.path)))) : Promise.reject(new Error('Error: Client is offline.')),
     set: (ref, v) => { if (!C.online) return new Promise(() => {});
       const old = read(ref.path);

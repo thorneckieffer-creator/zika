@@ -29,7 +29,6 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - Opening the next lesson's set by hand does not move where-you-are.
 - A card type switched on in Settings makes no cards for the words already in the deck.
 - 117 words of the older books are queued in his deck and never served (the maintenance allowance is 0). They count nowhere.
-- A device with no sync code still loads the Firebase SDK and makes one sign-in lookup (nothing is written).
 - At 1180 × 740 some answers of Books 1 and 2 are taller than the screen and scroll.
 - The tone coach's first take, for the range of the voice, waits for Stop.
 - Review's own header starts again at "0 done" after a reload, while Today's ring keeps the count.

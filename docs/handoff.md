@@ -12,6 +12,21 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Next:** what is open in [roadmap.md](roadmap.md).
 
+## v101 (overnight build, part 3): the room locked
+
+- **What it is:** new sync codes are long and random; Settings → Backup and sync → Cloud sync has **Change the sync code**; a device without a code asks Firebase for nothing; the paste-a-config box is gone; and there are database rules, written and tried but **not published**. [decisions.md](decisions.md).
+- **The rules** are in `firebase/database.rules.json`. `tools/rules_test.mjs` tries them on Firebase's emulator, on this Mac: every rule case by case, then v98 and this release syncing under them, each with itself and with the other (88 checks). With the parked backup (`--app` a copy of that branch) two devices opened together made one copy each time, but the run has not gone through since a wait was added: WebKit stops answering there. To be looked at with the backup. What it needs (Java, `firebase-tools`) is kept outside the repository.
+- **Before he changes the code:** every device on this release, opened once online.
+- **To publish them** (his to do, after every device runs this release): the Firebase console → Realtime Database → Rules → paste the file → Publish. The old rules are in the README's history if they must come back.
+- **The checker:** `verify-app` passed the third state (fingerprint b3eb0893a71e, 30 December). The first failed on a pasted link taken for the code itself (a room of its own under a guessable name) and on a deck sent before the room had answered after a reload; the second on a refused room that said "syncing…" in place of the error. All repaired, each with a step in `taps-code`.
+- **Run beside it:** `rules_test` with v98 and v101 (88 checks), `devices` (57 of 58, the known day), `days`, `storage`, `swtest --from` v98, the harness, every scenario in WebKit on the first state and the sync ones on the last.
+- **Known, small:** a device started offline says "syncing…" after an answer, not "offline", as before.
+- **Not tested by anyone:** the real Firebase project, a real iPhone or iPad, the clipboard behind Paste.
+
+## v100 (overnight build, part 2): parked
+
+A copy of the deck a day in the sync room. `verify-app` failed it three times, so it waits on the local branch `parked/v100-backup` (not pushed), whose hand-over note says what is left: after a reconnect on a slow line, the day's copy can be written before the room's deck has arrived. The faults of the first two verdicts are repaired. `main` goes from v99 to v101, and nothing on it needs the backup.
+
 ## v99 (overnight build of 28 December, part 1): room to save
 
 - **What it is:** the copies of the deck a browser keeps for itself moved out of localStorage, which Safari holds to 5 MB, into IndexedDB (`js/copies.js`). Fourteen daily copies in place of three. When the deck does not fit, it waits the moment the move takes; only where IndexedDB does not answer does a copy make way, before the banner. The browser is asked once, after the first answer, to keep the storage. Settings → Devices shows how much is used. [decisions.md](decisions.md), [architecture.md](architecture.md).
@@ -19,7 +34,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 - **The deck itself did not move** and its key is the same. A device going back to v98 would find its deck, not the copies.
 - **Tests:** `tools/storage.mjs` (new: every day to 26 February, in Chrome with the limit imposed and in WebKit with its own); `taps-copies` (new, 12 steps at three sizes); `devices` (57 of 58 days: the one that comes and goes, below), `days`, `swtest --from` v98; every scenario in WebKit.
 - **The checker:** `verify-app` passed the second state (fingerprint 9b2356cc90b0, 29 December). The first failed: with storage nearly full, an app closed in the first 50 ms after a start lost its spare copies (the deck itself never). The deck now waits for the copies to be moved.
-- **Known, small, repaired in v100:** where storage is full and IndexedDB does not answer, an answer given in the 0.4 s before the app is closed can miss the disk; a full device with no name of its own yet does not start.
+- **Known, small, repaired in the parked v100:** where storage is full and IndexedDB does not answer, an answer given in the 0.4 s before the app is closed can miss the disk; a full device with no name of its own yet does not start.
 - **Not tested by anyone:** a real iPhone or iPad; what Safari answers there when it is asked to keep the storage.
 
 ## v98: Learn again, and Start over

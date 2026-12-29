@@ -359,6 +359,15 @@ function shHost(){let m=document.getElementById('shSheet');if(!m){m=document.cre
 function shFront(){const m=shHost();if(m.nextElementSibling)document.body.appendChild(m);return m;}
 /* however the sheet goes (✕, Esc, a tap outside, a pull down), the tone coach in it lets go of the microphone and of the keys (js/tone.js) */
 function shClose(){if(TC.host)tcLeave();const m=document.getElementById('shSheet');if(m){m.style.display='none';m.innerHTML='';}}
+/* a question with two answers, as a sheet: resolves to true or false (closed without an answer, nothing goes on). The words are the app's own, never a deck's */
+function shAsk(title,text,yes,no){
+  return new Promise(ok=>{
+    const m=shHost(), done=y=>{shClose();ok(y);};
+    m.innerHTML=`<div class="modal-card mid"><div class="sheet-h"><b>${title}</b></div><p class="small">${text}</p>
+      <div class="row sask" style="gap:8px;margin:12px 0"><button class="btn" type="button">${yes}</button><button class="btn ghost" type="button">${no}</button></div></div>`; m.style.display='flex';
+    const b=m.querySelectorAll('.sask button'); b[0].onclick=()=>done(true); b[1].onclick=()=>done(false);
+  });
+}
 function shCourse(){
   const ln=shLesson(), b=bookAt(ln), p=shLessonProgress(ln), m=shHost();
   const pct=p.total?Math.round(100*p.started/p.total):0;

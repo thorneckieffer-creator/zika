@@ -2,6 +2,26 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-29 — v100, a copy a day in the room, is parked
+
+One dated copy of the deck a day in the sync room was built and failed the checker three times, so by Thorne's rule for the night it is not a release. It is whole on the local branch `parked/v100-backup`, with what is left to repair at the top of its hand-over note. The number 100 is not used again; when it is finished it takes the next free one. Until then the copies are those of v99, on each device, and the backup file.
+
+## 2026-12-29 — v101, the room locked
+
+The sync code is the only key to the room, and until now it could be a word somebody thought of. Whoever had it could also delete everything in one stroke.
+
+- **New codes are twenty characters of 31** (no 0, 1, i, l or o), from `crypto.getRandomValues`: 99 bits. An old code goes on working; it is the learner's to change.
+- **"Change the sync code" makes a new room and sends the deck there.** The old room is left as it is: it is the last safety net, and deleting is not this app's to do. The other devices get the new code by its QR picture or link.
+- **A device that comes from the old room merges without a question.** Two decks are known to be one learner's when each has met the other's devices (`fbKin`: the rows of `seen`). Two strangers are still asked, as before.
+- **No device sends anything to a room before the room has said what it holds** (`SYNC.first`), at every start and at every change of code. It could put its older deck over the newer one: on a slow line a device opened with something unsent did, from the first versions on, and the others put it right later. A room that refuses the read (`SYNC.deaf`) is said to for as long as it does, and is listened to again at the next answer, at the half-minute retry of unsent work, when the connection returns and when the app is looked at again.
+- **A pasted link is read as the code in it** (`normCode`), wherever a code is typed. Until now the address itself, cut at forty characters, became the code: a room of its own under a name anyone could work out.
+- **Every device is updated before the code is changed.** One still on v98 or v99 is asked which deck to keep, where a v101 one merges.
+- **The code is not shown in a toast or an example**, and the report hides codes of the new length too.
+- **No Firebase on a device without a code.** It loaded the SDK and signed in for nothing.
+- **The box to paste a database of one's own is gone**, with the `Function()` that read it. Whoever forks this sets `FIREBASE_CONFIG`.
+- **The rules** (`firebase/database.rules.json`) allow no write to a room as a whole, only to its parts. The deck cannot be deleted, nor replaced by one with an older time; a day's copy is written once, with the server's time, and its line once, with the copy's time; a copy cannot be taken away for 13 days (the app takes it away after 14); a deck or a copy is at most 3 million characters, which is three times his. The rules for the copies are there for the parked backup; nothing uses them yet. **They are not published.** Publish them only once every device runs v101 or later: v98 passes them too, but it should be one change at a time.
+- **What they do not do:** anyone who has the code can still read, and can send a deck with a later time over his. The copies on each device (v99) and the backup file are the answer to that, and the daily copy in the room when it comes. And a device whose clock is far ahead sends a time that holds the others off until they have heard of it: the app already sends a time later than the last it knows of.
+
 ## 2026-12-28 — v99, room to save
 
 Measured with a copy of his deck and Safari's limit: with three daily copies and two older ones the size of the deck beside it, v98 stops storing the deck on 5 January at 90 answers a day and on 2 January at 220, in Chrome with the limit imposed and in WebKit with its own. His own older copies are smaller, so his devices last some days longer. What is studied after that day is gone when the app closes. With v99 the site uses 1.45 MB at 90 answers a day and 1.78 MB at 220 on 26 February (`tools/storage.mjs`).

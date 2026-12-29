@@ -20,3 +20,6 @@ __pycache__/
 
 # Recordings from tools/snap.mjs
 .snap/
+
+# What Firebase's emulator leaves beside its rules (tools/rules_test.mjs)
+firebase/*.log

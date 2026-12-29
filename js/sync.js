@@ -6,8 +6,7 @@
    the same offline. What other users need: docs/multi-user.md. */
 
 /* ---- 1. config ---- */
-/* Paste the web-app config from Firebase console → Project settings → Your apps here.
-   Leave null to paste it in Settings → Cloud sync instead (stored in this browser). */
+/* The web-app config from the Firebase console → Project settings → Your apps. It only names the project; the rules protect it. */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCIf0BwaqeRpraxEafWvQfGD1go06E1UKk",
   authDomain: "zika-sync.firebaseapp.com",
@@ -17,30 +16,11 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "804757392175",
   appId: "1:804757392175:web:6b37530a09b58e9317efda"
 };
-const FB_CFG_KEY='zika_fb_config', FB_ROOM_KEY='zika_sync_code', FB_META_KEY='zika_sync_meta';
+const FB_ROOM_KEY='zika_sync_code', FB_META_KEY='zika_sync_meta';
 const FB_SDK='https://www.gstatic.com/firebasejs/10.12.0/';
-function fbConfig(){
-  if(FIREBASE_CONFIG&&FIREBASE_CONFIG.databaseURL)return FIREBASE_CONFIG;
-  try{const r=store.getItem(FB_CFG_KEY);if(r){const c=JSON.parse(r);if(c&&c.databaseURL)return c;}}catch(e){}
-  return null;
-}
-function fbSaveConfig(txt){
-  txt=String(txt||'').trim();
-  if(!txt){store.removeItem(FB_CFG_KEY);toast('Firebase config cleared');return renderSet();}
-  let c=null;
-  try{c=JSON.parse(txt);}catch(e){
-    /* accept the JS-object form the console shows: keys without quotes, trailing commas, a leading "const firebaseConfig =" */
-    try{c=Function('"use strict";return ('+txt.replace(/^[^{]*/,'').replace(/;\s*$/,'')+')')();}catch(e2){}
-  }
-  if(!c||!c.databaseURL||!c.apiKey){alert('That does not look like a Firebase web config — it needs apiKey and databaseURL.');return;}
-  store.setItem(FB_CFG_KEY,JSON.stringify(c));
-  toast('Firebase config saved — connecting…');
-  fbLoad(); renderSet();
-}
-
 /* ---- 3. sync state ---- */
 const SYNC={status:'off',code:'',at:0,remoteAt:0,remoteDev:'',dirty:false,timer:null,fb:null,unsub:null,uid:null,
-  online:navigator.onLine,lastErr:'',pushing:false,again:false,revert:null,applying:false,first:true,retry:0,log:[],okTimer:null,quietTimer:null};
+  online:navigator.onLine,lastErr:'',pushing:false,again:false,revert:null,applying:false,first:true,deaf:false,retry:0,log:[],okTimer:null,quietTimer:null};
 function syncMetaSave(){try{store.setItem(FB_META_KEY,JSON.stringify({at:SYNC.at,dirty:SYNC.dirty,remoteDev:SYNC.remoteDev,had:SYNC.had,rep:SYNC.rep||0,seen:SYNC.seen,mine:SYNC.mine?1:0,clk:SYNC.clk||0,ahead:SYNC.ahead||{}}));}catch(e){}}
 /* The learner replaced this device's deck on purpose (Import, a snapshot restored, Erase all progress, Undo of a sync):
    the next push says so, and a device that receives it takes it whole, even when it is behind that device's own copy.
@@ -57,7 +37,11 @@ function syncSeen(){
 /* the moment, by this device's own clock, after which work found here was done here and has not been sent (SYNC.clk), and
    what the other devices' clocks date later than that (SYNC.ahead). Work kept through a replaced deck is still to be sent. */
 function syncStep(kept){const now=Date.now();SYNC.ahead=mgAhead(S,now);if(!kept)SYNC.clk=now;if(SYNC.revert&&!SYNC.revert.ahead){SYNC.revert.when=now;SYNC.revert.ahead=SYNC.ahead;}}
-function normCode(c){return String(c||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);}
+/* what he typed or pasted, as a code: out of a whole link (syncLink) the code alone, out of any other address nothing */
+function normCode(c){
+  c=String(c||''); const m=/sync=([a-z0-9-]+)/i.exec(c); if(m)c=m[1]; else if(/:\/\/|github\.io/i.test(c))return '';
+  return c.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
+}
 function fbPath(){return 'rooms/'+SYNC.code+'/study_state';}
 function fbLogLocal(kind,extra){SYNC.log.unshift({at:Date.now(),kind,extra:extra||''});if(SYNC.log.length>40)SYNC.log.pop();}
 
@@ -74,7 +58,7 @@ function fbPayload(at){
 /* ---- 4. SDK loading (module script injected at runtime; retried when we come back online) ---- */
 let fbLoading=false;
 function fbLoad(){
-  if(SYNC.fb||fbLoading)return; if(!fbConfig()){syncUI('off');return;}
+  if(SYNC.fb||fbLoading)return; if(!SYNC.code){syncUI('setup');return;}   /* a device with no code asks Firebase for nothing */
   if(window.__fbSDK){fbBoot();return;}
   fbLoading=true; syncUI('connecting');
   const s=document.createElement('script'); s.type='module';
@@ -91,18 +75,16 @@ window.fbBoot();`;
 
 window.fbBoot=async function(){
   fbLoading=false;
-  const sdk=window.__fbSDK, cfg=fbConfig();
-  if(!sdk||!cfg){syncUI('off');return;}
-  if(SYNC.fb)return;
+  const sdk=window.__fbSDK; if(!sdk||SYNC.fb)return;
   try{
-    const app=sdk.initializeApp(cfg), db=sdk.getDatabase(app), auth=sdk.getAuth(app);
+    const app=sdk.initializeApp(FIREBASE_CONFIG), db=sdk.getDatabase(app), auth=sdk.getAuth(app);
     SYNC.fb=Object.assign({},sdk,{app,db,auth});
     syncUI('connecting');
     sdk.onAuthStateChanged(auth,u=>{if(u&&!SYNC.uid){SYNC.uid=u.uid;fbLogLocal('auth',u.uid.slice(0,6));fbStart();}});
     sdk.onValue(sdk.ref(db,'.info/connected'),s=>{
       const on=!!s.val(); SYNC.online=on;
       if(!on){if(SYNC.status!=='off')syncUI('offline');}
-      else{ if(SYNC.status==='offline')syncUI(SYNC.dirty?'syncing':'ok'); if(SYNC.dirty&&SYNC.code)fbSchedulePush(); }
+      else{ if(SYNC.status==='offline')syncUI(!SYNC.code?'setup':SYNC.deaf?'error':SYNC.first?'connecting':SYNC.dirty?'syncing':'ok'); if(SYNC.deaf)fbListen(); else if(SYNC.dirty&&SYNC.code)fbSchedulePush(); }
     });
     await sdk.signInAnonymously(auth);
   }catch(e){SYNC.lastErr=String(e&&e.message||e);fbLogLocal('error',SYNC.lastErr);dvErr('syncing',e);syncUI('error');}
@@ -114,14 +96,22 @@ function fbStart(){
 }
 function fbListen(){
   if(SYNC.unsub){try{SYNC.unsub();}catch(e){}SYNC.unsub=null;}
-  const f=SYNC.fb; SYNC.first=true; syncUI('connecting');
+  const f=SYNC.fb; SYNC.first=true; if(!SYNC.deaf)syncUI('connecting');
   SYNC.unsub=f.onValue(f.ref(f.db,fbPath()),snap=>{
-    const r=snap.val();
+    const r=snap.val(); if(SYNC.deaf){SYNC.deaf=false;syncUI('connecting');}
     if(SYNC.first){SYNC.first=false;fbInitial(r);} else fbOnRemote(r);
-  },err=>{SYNC.lastErr=String(err&&err.message||err);fbLogLocal('error',SYNC.lastErr);dvErr('syncing',err);syncUI('error');});
+  },err=>{   /* the room refuses, and this listener is over: the error stays on screen until a later one is answered (fbPush, or the connection coming back, starts it) */
+    SYNC.lastErr=String(err&&err.message||err); if(!SYNC.deaf){fbLogLocal('error',SYNC.lastErr);dvErr('syncing',err);} SYNC.deaf=SYNC.first=true; syncUI('error');
+  });
 }
 
 /* ---- 5. reconcile ---- */
+/* a deck this one has met: this device is among those that went into it, or its last writer went into this one. Two such
+   decks are one learner's, so a device that joins a new room (the code was changed) merges and is asked nothing. */
+function fbKin(r){
+  let p=null; try{p=JSON.parse(r.json);}catch(e){} if(!p)return false; const met=(x,id)=>!!(((x.seen||{})[id])||((x.devs||{})[id]));
+  return met(p,DEVICE.id)||!!r.device_id&&met(S,r.device_id);
+}
 function fbInitial(r){
   fbLogLocal('connect',r?(r.device+' @ '+fmtT(r.synced_at)):'empty');
   if(!r||!r.json){ if(!localEmpty())fbPush(); else {syncUI('ok');} return; }
@@ -133,7 +123,7 @@ function fbInitial(r){
   /* another device wrote since we last synced */
   if(localEmpty()||(!SYNC.dirty&&SYNC.at>0)){ fbAdopt(r,'quiet'); return; }
   /* both sides hold something: this device has unsynced work (the two are merged), or it has never synced (asked) */
-  if(SYNC.at)fbAdopt(r,'merge'); else fbConflict(r);
+  if(SYNC.at||fbKin(r))fbAdopt(r,'merge'); else fbConflict(r);
 }
 function fbOnRemote(r){
   if(!r||!r.json)return;
@@ -256,10 +246,10 @@ function fbConflict(r){
 function fbSchedulePush(){
   if(SYNC.blocked)return;   /* no cloud writes while the conflict dialog is open */
   if(!SYNC.fb||!SYNC.code||!SYNC.uid)return;
-  clearTimeout(SYNC.timer); SYNC.timer=setTimeout(fbPush,700); syncUI('syncing');
+  clearTimeout(SYNC.timer); SYNC.timer=setTimeout(fbPush,700); if(!SYNC.deaf)syncUI('syncing');
 }
 async function fbPush(){
-  if(SYNC.blocked)return;
+  if(SYNC.blocked)return; if(SYNC.first){if(SYNC.deaf)fbListen();return;}   /* nor before the room has said what it holds (fbListen): then what is unsent goes, or is merged with that */
   /* a page that has not started, or whose empty deck was refused, sends nothing; nor does an empty deck from a device
      that has synced before, unless the learner erased or replaced the deck here */
   if(!DECK_READY||DECK_HELD)return;
@@ -273,10 +263,10 @@ async function fbPush(){
      this device must still know that it sent it (js/merge.js, mgLacks). What this device has seen is also kept beside the
      deck (SYNC.seen): a backup put in its place knows less, and the others would read it as a copy that missed their work */
   syncSeen(); if(SYNC.mine||!S.seen[DEVICE.id])S.seen[DEVICE.id]=SYNC.seen[DEVICE.id]=at; SYNC.mine=false; SYNC.sending=at; const clk=Date.now(); deckStore(); syncMetaSave();
-  const f=SYNC.fb, devs0=S.devs; dvSynced(at);
+  const f=SYNC.fb, code=SYNC.code, devs0=S.devs; dvSynced(at);
   const p=fbPayload(at), gen0=SYNC.gen||0; S.devs=devs0;   /* the copy sent says this device synced at `at`; the deck here says so once it has arrived (with no connection it neither arrives nor fails) */
   try{
-    await f.set(f.ref(f.db,fbPath()),p);
+    await f.set(f.ref(f.db,fbPath()),p); if(SYNC.code!==code)return;   /* the code was changed meanwhile: that room is behind us */
     SYNC.at=at; SYNC.remoteAt=at; SYNC.remoteDev=DEVICE.name; SYNC.dirty=(SYNC.gen||0)!==gen0; SYNC.retry=0; if(p.replace&&p.replace===SYNC.rep)SYNC.rep=0; SYNC.clk=clk; for(const k in (SYNC.ahead||{}))if(SYNC.ahead[k]<=clk)delete SYNC.ahead[k]; syncSaw(); syncMetaSave(); if(SYNC.dirty)SYNC.again=true;
     dvSynced(at); deckStore();   /* this device's row, synced now, kept here too (not a change to send) */
     fbLogLocal('push',Math.round(p.bytes/1024)+' KB');
@@ -285,6 +275,7 @@ async function fbPush(){
     fbPruneLog();
     syncUI('ok');
   }catch(e){
+    if(SYNC.code!==code)return;
     SYNC.lastErr=String(e&&e.message||e); fbLogLocal('error',SYNC.lastErr);
     if(/PERMISSION_DENIED|permission/i.test(SYNC.lastErr)){
       /* the rules rejected an older write — someone else is ahead; pull and ask */
@@ -316,21 +307,34 @@ function fbSetCode(c){
   c=normCode(c);
   if(!c){alert('Enter the sync code shown on your other device, or generate one.');return;}
   if(c.length<6){alert('Make the code at least 6 characters.');return;}
-  SYNC.code=c; store.setItem(FB_ROOM_KEY,c);
-  SYNC.at=0; SYNC.dirty=!localEmpty(); syncMetaSave();
+  clearTimeout(SYNC.timer); SYNC.code=c; SYNC.first=true; SYNC.deaf=false; store.setItem(FB_ROOM_KEY,c);
+  SYNC.at=0; SYNC.remoteAt=0; SYNC.remoteDev=''; SYNC.dirty=!localEmpty(); syncMetaSave();
   fbLogLocal('code',c);
   if(SYNC.fb&&SYNC.uid)fbListen(); else fbLoad();
   renderSet();
 }
-function fbNewCode(){
-  const c='zika-'+Math.random().toString(36).slice(2,8);
-  const el=document.getElementById('syncCodeInp'); if(el)el.value=c;
-  fbSetCode(c);
+/* a code is all that stands between the deck and anybody else, so nobody may guess one: twenty characters from the
+   browser's own source of secrets, out of 31 that cannot be taken for one another when typed (no 0 o, 1 i l) */
+const FB_ABC='23456789abcdefghjkmnpqrstuvwxyz';
+function fbMakeCode(){
+  let c=''; const top=256-256%FB_ABC.length;
+  while(c.length<20)for(const b of crypto.getRandomValues(new Uint8Array(32)))if(b<top&&c.length<20)c+=FB_ABC[b%FB_ABC.length];
+  return c;
+}
+const fbShow=c=>c.length===20?c.match(/.{5}/g).join(' '):c;   /* in fives, to be read off and typed; the spaces are dropped again (normCode) */
+function fbNewCode(){fbSetCode(fbMakeCode());}
+/* The deck moves to a room of a new name; the old room is left exactly as it is, and the other devices stay in it until each
+   is given the new code (they merge what they have: fbKin). */
+async function fbChangeCode(){
+  const ready=()=>SYNC.status==='ok'&&!SYNC.dirty||(toast('Wait until this device is synced, then change the code'),false);
+  if(!ready()||!await shAsk('Change the sync code?','This device moves to a new code now, with your deck. Each other device stays on the old code until you give it the new one.','Make a new code','Change nothing')||!ready())return;
+  fbNewCode(); dvEvent('code','Changed the sync code. Give each other device the new one'); toast('New code made. Now give it to your other devices',{ms:5000});
+  const q=document.getElementById('linkRow'); if(q&&q.scrollIntoView)q.scrollIntoView({block:'center'});
 }
 function fbUnlink(){
   if(!confirm('Stop syncing this device? Progress stays on the device; the cloud copy is untouched.'))return;
   if(SYNC.unsub){try{SYNC.unsub();}catch(e){}SYNC.unsub=null;}
-  SYNC.code=''; store.removeItem(FB_ROOM_KEY); SYNC.at=0; SYNC.dirty=false; syncMetaSave(); syncUI('setup'); renderSet();
+  clearTimeout(SYNC.timer); SYNC.first=true; SYNC.deaf=false; SYNC.code=''; store.removeItem(FB_ROOM_KEY); SYNC.at=0; SYNC.dirty=false; syncMetaSave(); syncUI('setup'); renderSet();
 }
 async function fbPullNow(){
   if(!SYNC.fb||!SYNC.code)return;
@@ -348,7 +352,7 @@ function syncUI(st){
   pill.title=DEVICE.name+' · '+SYNC_LABEL[st]+(SYNC.at?' · last sync '+ago(SYNC.at):'')+(SYNC.lastErr&&st==='error'?' · '+SYNC.lastErr:'');
   clearTimeout(SYNC.okTimer); clearTimeout(SYNC.quietTimer);
   if(st==='ok'){ SYNC.quietTimer=setTimeout(()=>{pill.classList.add('quiet');},3000); }
-  const el=document.getElementById('syncStatusLine'); if(el)el.innerHTML=syncStatusHtml();
+  const el=document.getElementById('syncStatusLine'); if(el)el.innerHTML=syncStatusHtml(); document.querySelectorAll('.syncst').forEach(e=>{e.textContent=SYNC_LABEL[st]||st;});
   if(st==='ok'||st==='error'||st==='offline'){const l=document.getElementById('syncLogBox');if(l)l.innerHTML=syncLogHtml();}
 }
 function syncStatusHtml(){
@@ -365,34 +369,30 @@ function syncLogHtml(){return SYNC.log.length?SYNC.log.slice(0,12).map(l=>`<div>
 
 /* ---- 9. settings card ---- */
 function syncPanel(){
-  const cfg=fbConfig(), hard=!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.databaseURL);
   const dev=DEVICE.name;
   let h=`<div class="card" id="syncCard"><div class="lab">Cloud sync</div>
     <div id="syncStatusLine" class="small" style="margin-bottom:12px">${syncStatusHtml()}</div>
-    ${!cfg?`<div class="set-row"><div><b>Firebase config</b><div class="d">Paste the web-app config from the Firebase console (Project settings → Your apps → the <code>firebaseConfig</code> object). It only names your project — the database rules do the protecting.</div></div></div>
-      <textarea id="fbCfgInp" class="gtxt" style="max-width:none;font-size:var(--fs1);min-height:80px;margin-bottom:8px" placeholder='{ apiKey: "…", authDomain: "…", databaseURL: "…", projectId: "…", appId: "…" }'></textarea>
-      <div class="row" style="margin-bottom:8px"><button class="btn sm" onclick="fbSaveConfig(document.getElementById('fbCfgInp').value)">Save config</button></div>`
-    :`<div class="set-row"><div><b>Sync code</b><div class="d">${SYNC.code?`Both devices on <b>${esc(SYNC.code)}</b> share one deck. Type the same code on the other device.`:'Generate a code here, then type it on the other device. Anyone with the code can read the deck, so keep it private.'}</div></div>
+    <div class="set-row"><div><b>Sync code</b><div class="d">${SYNC.code?`Every device on <b>${esc(fbShow(SYNC.code))}</b> shares one deck. Anyone who has the code can read it, so keep it to yourself.`:'Generate a code here, then give it to the other device. Anyone who has the code can read the deck, so keep it to yourself.'}</div></div>
         <div class="row" style="gap:4px">
-          <input id="syncCodeInp" class="search" style="margin:0;width:150px;padding:8px 8px;font-size:var(--fs1)" value="${esc(SYNC.code)}" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
-          ${SYNC.code?`<button class="btn ghost sm" onclick="fbCopyCode()">Copy</button><button class="btn ghost sm" onclick="fbSetCode(document.getElementById('syncCodeInp').value)">Change</button><button class="btn ghost sm" onclick="fbUnlink()">Unlink</button>`
+          <input id="syncCodeInp" class="search" style="margin:0;width:210px;max-width:100%;padding:8px 8px;font-size:var(--fs1)" value="${esc(SYNC.code)}" placeholder="the code" autocapitalize="off" autocorrect="off" spellcheck="false">
+          ${SYNC.code?`<button class="btn ghost sm" onclick="fbCopyCode()">Copy</button><button class="btn ghost sm" onclick="fbSetCode(document.getElementById('syncCodeInp').value)">Use this code</button><button class="btn ghost sm" onclick="fbUnlink()">Unlink</button>`
           :`<button class="btn sm" onclick="fbSetCode(document.getElementById('syncCodeInp').value)">Link</button><button class="btn ghost sm" onclick="fbNewCode()">Generate</button>`}
         </div></div>
+      ${SYNC.code?`<div class="set-row"><div><b>Change the sync code</b><div class="d">If somebody else may have seen it. This device moves to a new code with your deck, then you give the new one to each of your other devices. What is under the old code stays there.</div></div>
+        <button class="btn ghost sm" onclick="fbChangeCode()">Change the sync code</button></div>`:''}
       <div class="set-row"><div><b>This device</b><div class="d">the badge other devices see when this one saves</div></div>
         <select class="vsel" onchange="DEVICE.name=this.value;syncUI(SYNC.status);renderSet()">
           ${['Mac','iPad','iPhone','PC','Android','Web'].map(n=>`<option ${dev===n?'selected':''}>${n}</option>`).join('')}
         </select></div>
       <div class="set-row"><div><b>Now</b><div class="d">Push sends this device's state up; Pull replaces it with the cloud copy${SYNC.revert?`; Undo restores what was here before the last pull (from ${esc(SYNC.revert.dev)}, ${esc(fmtT(SYNC.revert.at))})`:''}.</div></div>
         <div class="row" style="gap:4px"><button class="btn ghost sm" onclick="SYNC.dirty=true;fbPush()" ${SYNC.code?'':'disabled'}>Push</button><button class="btn ghost sm" onclick="fbPullNow()" ${SYNC.code?'':'disabled'}>Pull</button>${SYNC.revert?`<button class="btn ghost sm" onclick="fbRevert()">Undo pull</button>`:''}</div></div>
-      ${hard?'':`<div class="set-row"><div><b>Firebase config</b><div class="d">stored in this browser · project <b>${esc(cfg.projectId||'?')}</b></div></div><button class="btn ghost sm" onclick="if(confirm('Forget the Firebase config on this device?'))fbSaveConfig('')">Forget</button></div>`}
-      <details class="guide"><summary>Sync log ›</summary><div id="syncLogBox" class="gd small" style="font-variant-numeric:tabular-nums">${syncLogHtml()}</div></details>`}
+      <details class="guide"><summary>Sync log ›</summary><div id="syncLogBox" class="gd small" style="font-variant-numeric:tabular-nums">${syncLogHtml()}</div></details>
   </div>`;
-    if(!fbConfig())return h;
   let add='';
   if(SYNC.code){
-    add=`<div class="set-row linkrow"><div><b>Link another device</b>
+    add=`<div class="set-row linkrow" id="linkRow"><div><b>Link another device</b>
         <div class="d">On an iPhone or iPad: point the Camera at this code, tap the link, and the app opens already linked.
-        Then <b>Share ↑ → Add to Home Screen</b>. The home-screen app keeps its own storage, so open it once and type <b>${esc(SYNC.code)}</b> when it asks — after that it stays linked.</div>
+        Then <b>Share ↑ → Add to Home Screen</b>. The home-screen app keeps its own storage, so open it once and type or paste <b>${esc(fbShow(SYNC.code))}</b> when it asks — after that it stays linked. A device that is linked already: Settings → Cloud sync, paste the new code there, <b>Use this code</b>.</div>
         <div class="row" style="gap:4px;margin-top:8px"><button class="btn ghost sm" onclick="fbCopyLink()">Copy link</button></div></div>
         <div class="qrbox" title="${esc(syncLink())}">${qrSvg(syncLink(),4)}</div></div>`;
   }else{
@@ -425,9 +425,8 @@ function fbCopyLink(){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Link copied — open it on the other device'),()=>prompt('Copy this link:',t));
   else prompt('Copy this link:',t);
 }
-function fbPasteCode(id){
-  const el=document.getElementById(id); if(!el)return;
-  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{const m=String(t).match(/sync=([a-z0-9-]+)/i);el.value=m?m[1]:String(t).trim();}).catch(()=>el.focus());
+function fbPasteCode(el){
+  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{el.value=normCode(t);}).catch(()=>el.focus());
   else el.focus();
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

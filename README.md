@@ -83,7 +83,7 @@ docs/                 working notes by area: architecture, content, voice, relea
 
 **State.** One JSON object in `localStorage` under the key `shida_b1_fsrs_v2`. The key name is historical and must not change, because every device's progress lives under it.
 
-**Sync.** Firebase Realtime Database with anonymous sign-in. Each save writes the whole state to `rooms/<sync code>/study_state` after a short debounce; other devices listening on that code take it within about a second. When both copies hold work the other lacks (unsent changes, or a copy that is behind), the two are merged card by card and the result is sent back, so a day of study is never lost to a sync; an Import, a restore or an Erase is marked so that the other devices take it whole. The database rejects any write older than the one it holds. Settings that belong to a device (voice, theme, backup file, offline pack) do not sync.
+**Sync.** Firebase Realtime Database with anonymous sign-in. Each save writes the whole state to `rooms/<sync code>/study_state` after a short debounce; other devices listening on that code take it within about a second. When both copies hold work the other lacks (unsent changes, or a copy that is behind), the two are merged card by card and the result is sent back, so a day of study is never lost to a sync; an Import, a restore or an Erase is marked so that the other devices take it whole. The database rejects any write older than the one it holds. A sync code is twenty random characters, made on the device; a device without one never contacts Firebase. Settings that belong to a device (voice, theme, backup file, offline pack) do not sync.
 
 **Offline.** The service worker serves the app shell network-first with a cache fallback, and keeps audio and stroke data in a separate long-lived cache so an app update never forces a second 22 MB download.
 
@@ -93,23 +93,7 @@ docs/                 working notes by area: architecture, content, voice, relea
 
 1. Create a Firebase project, add a Realtime Database, and enable **Anonymous** sign-in.
 2. Register a web app and paste its config into `FIREBASE_CONFIG` in `js/sync.js`.
-3. Publish these database rules:
-
-```json
-{
-  "rules": {
-    "rooms": {
-      "$room": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        "study_state": {
-          ".validate": "!data.exists() || newData.child('synced_at').val() > data.child('synced_at').val()"
-        }
-      }
-    }
-  }
-}
-```
+3. Publish the database rules in [firebase/database.rules.json](firebase/database.rules.json) (Realtime Database → Rules). They let a device with the code read its room and send a newer deck, and nothing more: a deck cannot be deleted or replaced by an older one, and a day's copy cannot be written twice.
 
 ## Development
 

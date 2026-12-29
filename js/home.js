@@ -313,7 +313,7 @@ function homeStatSheet(k){
 /* ---- a device that is not linked to the deck yet ---- */
 /* a learner who came in through the welcome sheet and finished it is not asked again here: sync is in Settings */
 function homeUnlinkedQuiet(){return !!S.settings.born&&!S.settings.welcome;}
-function homeUnlinked(){return !!fbConfig()&&!SYNC.code&&!homeUnlinkedQuiet();}
+function homeUnlinked(){return !SYNC.code&&!homeUnlinkedQuiet();}
 /* an empty device is asked for its sync code before anything else; one with a deck is asked in the fold */
 function homeLinkTop(){return homeUnlinked()&&localEmpty()?homeLinkHtml(true):'';}
 function homeLinkCard(){return homeUnlinked()&&!localEmpty()?homeLinkHtml(false):'';}
@@ -324,9 +324,9 @@ function homeLinkHtml(first){
       ?'Nothing has been studied on this device yet. Type the sync code from your Mac (Settings → Cloud sync on the Mac) and tap <b>Link</b> — your whole deck comes across.'
       :'Your progress lives only on this device. Already linked another device? Type its code and tap <b>Link</b>. First device? Tap <b>Generate</b> — then link the other one from Settings → Cloud sync.'}</div>
     <div class="row" style="gap:4px;flex-wrap:wrap">
-      <input id="homeCodeInp" class="search" style="margin:0;width:160px;padding:8px 8px;font-size:var(--fs1)" placeholder="zika-xxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input id="homeCodeInp" class="search" style="margin:0;width:160px;padding:8px 8px;font-size:var(--fs1)" placeholder="the code" autocapitalize="off" autocorrect="off" spellcheck="false">
       <button class="btn sm ghost" onclick="fbSetCode(document.getElementById('homeCodeInp').value);setTimeout(()=>go('home'),50)">Link</button>
-      <button class="btn ghost sm" onclick="fbPasteCode('homeCodeInp')">Paste</button>
+      <button class="btn ghost sm" onclick="fbPasteCode(document.getElementById('homeCodeInp'))">Paste</button>
       ${first?'':`<button class="btn ghost sm" onclick="fbNewCode();setOpen('syncCard')">Generate</button>`}
     </div></div>`;
 }

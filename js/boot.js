@@ -139,7 +139,7 @@ function bootMount(){
     }
     if(!document.getElementById('toastHost')){const t=document.createElement('div');t.id='toastHost';document.body.appendChild(t);}
     if(!document.getElementById('syncModal')){const m=document.createElement('div');m.id='syncModal';m.className='modal';document.body.appendChild(m);shGuard(m,null);}
-    syncUI(fbConfig()?'connecting':'off');
+    syncUI(SYNC.code?'connecting':'setup');
   })();
   /* tab + container */
   (function(){
@@ -333,7 +333,7 @@ function bootListen(){
   spInit();   /* swipes on a card whose grade buttons show, and the tap that turns a review card (js/shell.js) */
   pkInit();   /* press and hold a Chinese word for its quick entry (js/dict.js) */
   document.addEventListener('keydown',e=>{if(view!=='rev'||!cur||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='u'){e.preventDefault();doUndo();}});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkForUpdate();tmDayTurn();}});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkForUpdate();tmDayTurn();if(SYNC.deaf)fbListen();}});
   /* pull down to refresh inside the Home Screen app, which has no reload button of its own */
   (function(){
     if(!isStandalone())return;
@@ -403,10 +403,10 @@ function bootStart(){
     const c=normCode(decodeURIComponent(m[1]));
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     if(!c||c.length<6)return;
-    if(SYNC.code===c){toast('Already linked to '+esc(c));return;}
+    if(SYNC.code===c){toast('Already linked to this code');return;}
     fbSetCode(c);
     setTimeout(()=>{
-      toast('☁️ Linked to '+esc(c)+' — pulling your progress…',{ms:4500});
+      toast('☁️ Linked — pulling your progress…',{ms:4500});
       if(isIOS()&&!isStandalone())setTimeout(showInstallHint,1800);
     },300);
   })();
@@ -415,6 +415,7 @@ function bootStart(){
   setTimeout(()=>{try{loadPack();}catch(e){}},1500);
   /* the dictionary: on the device before it is wanted offline (js/dict.js) */
   setTimeout(dcWarm,9000);
+  try{store.removeItem('zika_fb_config');}catch(e){}   /* a database of one's own could be pasted in until v101 */
   try{store.removeItem('zika_moe_v1');}catch(e){}   /* what the 萌典 button fetched, kept until v64; the dictionary entry replaced it */
   tmDayTurn();   /* notes which day the app started on */
   sdLoad();      /* a session the app was closed in goes on (js/study.js) */

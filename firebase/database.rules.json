@@ -1,0 +1,87 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        "study_state": {
+          ".write": "auth != null && newData.child('json').isString() && newData.child('json').val().length > 0 && newData.child('json').val().length <= 3000000 && newData.child('synced_at').isNumber() && (!data.exists() || newData.child('synced_at').val() > data.child('synced_at').val())"
+        },
+        "sync_log": {
+          ".write": "auth != null",
+          "$id": {
+            ".validate": "newData.hasChildren(['at'])",
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "device": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "device_id": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "bytes": {
+              ".validate": "newData.isNumber()"
+            },
+            "due": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "copies": {
+          "$day": {
+            ".write": "auth != null && $day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && ((!data.exists() && newData.child('at').val() === now) || (data.exists() && !newData.exists() && data.child('at').val() < now - 1123200000 && !newData.parent().parent().child('copies_list').child($day).exists()))",
+            ".validate": "newData.hasChildren(['json', 'at'])",
+            "json": {
+              ".validate": "newData.isString() && newData.val().length >= 200 && newData.val().length <= 3000000"
+            },
+            "device_id": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "device": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "v": {
+              ".validate": "newData.isNumber()"
+            },
+            "bytes": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "copies_list": {
+          "$day": {
+            ".write": "auth != null && $day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && ((!data.exists() && newData.exists() && newData.child('at').val() === newData.parent().parent().child('copies').child($day).child('at').val()) || (data.exists() && !newData.exists() && data.child('at').val() < now - 1123200000 && !newData.parent().parent().child('copies').child($day).exists()))",
+            ".validate": "newData.hasChildren(['at'])",
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "device": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "v": {
+              ".validate": "newData.isNumber()"
+            },
+            "bytes": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

@@ -182,6 +182,6 @@ The empty-deck refusal (`deckStore`, `fbPush`) is unchanged. What a merge cannot
 
 ## External services
 
-- **Firebase** project `zika-sync` (Realtime Database, asia-southeast1, anonymous auth, Spark plan). Rules are in README.md.
+- **Firebase** project `zika-sync` (Realtime Database, asia-southeast1, anonymous auth, Spark plan). The rules are in `firebase/database.rules.json`, tried by `tools/rules_test.mjs` on Firebase's emulator; what is published today is the older set in the README of v99 ([decisions.md](decisions.md), 29 December 2026).
 - **Notion** is not connected by API. The app holds page links (`NOTION`, `NOTION_LESSON`) and exports a confidence snapshot that is applied to Notion by hand.
 - Nothing else is fetched while studying. The dictionary entry's look-up row links out to 萌典, MDBG, Pleco (on phones), Skritter and 字源; a character with no bundled stroke data (words outside the course) gets it from the Ministry of Education's data on jsDelivr (`taiwan-strokes`), and shows none when it is not there.

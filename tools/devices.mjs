@@ -233,9 +233,10 @@ const DAYS = [
   ...[8000, 180000].map(ms => ({ name: 'closed before a word is sent, with another clock ' + ms / 1000 + ' s ahead', async run(D) {
     await D[1].pass(ms); await D[1].study(1, { fresh: true }); await settle(D); await D[0].study(1, { fresh: true, skip: 4 }); await settle(D);
     await D[0].js('fbPush = async () => {}; 1'); await D[0].study(1, { fresh: true, skip: 8 }); await D[0].load(); await settle(D); await D[1].study(1, { fresh: true, skip: 12 }); } })),
+  /* a deck that has met none of the others (v101: one that has, joins without a question, js/sync.js fbKin) */
   ...[0, 300000].map(fast => ({ name: 'a device with a deck of its own joins and keeps it' + (fast ? ', the others’ clock five minutes fast' : ''), async run(D) { if (fast) await D[0].pass(fast);
     await D[1].js("localStorage.setItem('zika_sync_meta', '{}'); DECK_READY = false; 1"); await D[1].net(false); await D[0].study(3, { fresh: true }); await settle([D[0], D[2]]); D.gone = D[0].ledger.splice(0).map(x => x.id);
-    await D[1].js("const q = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); delete q.seen; localStorage.setItem('shida_b1_fsrs_v2', JSON.stringify(q)); localStorage.setItem('zika_device_id', 'devnew'); 1"); D[1].online = true; await D[1].pass(fast ? 30000 : 600000); await D[1].load(); await sleep(400);
+    await D[1].js("const q = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); delete q.seen; delete q.devs; localStorage.setItem('shida_b1_fsrs_v2', JSON.stringify(q)); localStorage.setItem('zika_device_id', 'devnew'); 1"); D[1].online = true; await D[1].pass(fast ? 30000 : 600000); await D[1].load(); await sleep(400);
     if (!await D[1].js("document.getElementById('syncModal').style.display === 'flex' && !!document.getElementById('cfKeep')")) throw new Error('the iPad was not asked'); await D[1].js("document.getElementById('cfKeep').click(); 1"); await settle(D); await D[1].study(3, { fresh: true, skip: 12 }); },
     after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' words of the deck that was not chosen' : '').filter(Boolean) })),
   /* slow connections, all three back at once: copies cross, and no device may answer a copy that brings it nothing */

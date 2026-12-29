@@ -114,7 +114,7 @@ function dvErrPaint(){
 function dvScrub(t){
   t=String(t||''); const c=typeof SYNC!=='undefined'&&SYNC.code;
   if(c)t=t.replace(new RegExp(c.replace(/[^A-Za-z0-9-]/g,'\\$&'),'gi'),'(code)');
-  return t.replace(/rooms\/[^\/\s"']+/g,'rooms/(code)').replace(/sync=[A-Za-z0-9-]+/g,'sync=(code)').replace(/\bzika-[a-z0-9]{6}\b(?!-)/gi,'(code)').split(location.origin).join('');
+  return t.replace(/rooms\/[^\/\s"']+/g,'rooms/(code)').replace(/sync=[A-Za-z0-9-]+/g,'sync=(code)').replace(/\bzika-[a-z0-9]{6}\b(?!-)/gi,'(code)').replace(/\b(?=[a-z]*[2-9])[2-9a-hjkmnp-z]{20}\b/g,'(code)').replace(/\b(?:[2-9a-hjkmnp-z]{5} ){3}[2-9a-hjkmnp-z]{5}\b/g,'(code)').split(location.origin).join('');
 }
 function dvReport(){
   const out=[], now=Date.now(), today=tmToday(), add=s=>out.push(s);
