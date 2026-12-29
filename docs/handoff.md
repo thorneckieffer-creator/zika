@@ -1,16 +1,20 @@
-# Handoff — 28 December 2026
+# Handoff — 30 December 2026
 
 Read [master-plan.md](master-plan.md) first, above all its "Change of direction"; this file says where the work stands. Replace it at the end of each session.
 
-**The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). The open work is the term system and his prompts in [prompts/](prompts/README.md), one release each. Other users, the backend and the voice rebuild are parked where they stand.
+**The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live since 28 December 2026, on his word** ("push it"): v98, Learn again and Start over, with the Undo of a 聽寫 marked on two devices repaired (below). Confirmed byte for byte on the site.
+**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101 and v102**, the overnight build. v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
 
-**Live since 27 December 2026, on his word** ("Yeah, we can release it all today."): v91 to v97, all seven releases of [prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), one commit each, pushed together once the checker had passed the finished app. They were built in the cloud on the branch `build/v91-daily-loop` ("Set it up and build it here so that I can have my computer shut and off. I feel like colored radicals are fine."); the branch is at the same commit as `main` and is no longer needed. **A clone on the Mac is behind until it is pulled.**
+1. **Thursday evening, 31 December: v99** (room to save). `git push origin be56fea:main`. He had asked for part 2 with it; that is parked. After it, every device is opened once, online.
+2. **After his test on 4 January: v101 and v102**, and the notes and housekeeping after them (`git push origin main`).
+3. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
 
-**After this push:** each of his devices is opened once, online, before he studies on two of them: a device on an older release drops the study record, a result marked and his slips from the copy it sends (the others put theirs back at the next sync). Not tested by anyone: Safari's engine, a real iPhone, iPad or Pencil.
+**v99 must be live before 5 January** at the latest: v98 can run out of room to save from the first days of January on.
 
-**Next:** what is open in [roadmap.md](roadmap.md).
+**Not tested by anyone, for all three:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
+
+**Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
 
 ## v102 (overnight build, part 4): small faults
 
@@ -52,7 +56,7 @@ A copy of the deck a day in the sync room. `verify-app` failed it three times, s
 - **Tests:** `devices` (58 days), `days`, `swtest --from` v97, `term_sim` and `merge_deck` selftests pass. The harness: `taps-again` (32 steps by taps at three sizes); and with its three doors (Today's link, the lesson sheet's button, the end screen's offer) taken out of a copy, every recording of v97 comes back the same in HTML and state, but for three scenarios (`drill-mtest`, `drill-tone`, `tap-before-start-linked`) that also differ between two runs of one version, or matched when run again. One day of `devices` comes and goes on v97 and v98 alike (a deck put back on the Mac while another clock runs slow: the word is kept, its line in the study record is not; [roadmap.md](roadmap.md)). The golden recording is still v83's.
 - **Not tested by anyone:** Safari's engine, a real iPhone, iPad, finger or Pencil; three real devices on the real room.
 - **The checker:** `verify-app` passed the second state (fingerprint 04287dd472bd, 28 December). The first failed on one fault: a word practised today still proved a long gap when it was read, not written, the same day (Refresh, the older books). Repaired, with a step in `taps-again`; and a round in which done words are missed again now ends.
-- **Known, small, for later:** a round is not kept when the app is closed or the day turns; `tmReplay` does not put back a sentence dictation's write (kind `s`); the first answer of a day, taken back, can return in the day's count; a word marked wrong and written again before Undo keeps the mark's miss; ← back on an older book's card can still lose another device's write, as in v93.
+- **Known, small, for later:** all repaired in v102 (a round still ends when the day turns).
 
 ## v97 (prompt 13, Release 7): nothing between him and the next word
 
@@ -100,7 +104,7 @@ A copy of the deck a day in the sync room. `verify-app` failed it three times, s
 - **No migration.** A card without a proof is read from what it holds. A device on v92 or older drops nothing: it leaves `k` on the card, and an answer it takes is seen by its date.
 - **Not tested by anyone:** Safari's engine, a real iPhone or iPad, the pinyin keyboard of iOS on the typed answer.
 - **The checker:** `verify-app` passed the fourth state (fingerprint b2d6eabb3ce3, 27 December). Three before it failed; after the third he was told and said to go on until it passes. What they found: Start with an amount in new characters led nowhere; a guessed day was kept as a proof; a crash-course word shown minutes ago could count as held for a week; Today's Start after a Refresh of one lesson; the wall and the dictionary apart on a character. `devices`, `days` and `swtest --from` v92 passed on the same files.
-- **Known, small, for later:** (1) a word read on an older book's flashcard and then sorted ★ in the crash course the same day gets the whole gap since its last write (0 to 5 words by the end of the term on a copy of his deck, the first in mid-January: fix before then); (2) Brain → Progress passes two screens on the phone once Lesson 8 is there (about 19 January); (3) a sync arriving on a checked pinyin card shows the three grade buttons in place of Next; (4) Refresh's page counts a word answered "wrong sound" and never yet right as not tested yet; (5) 128 characters that are also words can read differently on the wall (the best word that holds it) and in the entry (the word itself); (6) the time chosen running out on an open card: Today says "Carry on" and the tap opens the end screen (there before v93).
+- **Known, small, for later:** (1) repaired in v94; (2) Brain → Progress passes two screens on the phone once Lesson 8 is there (about 19 January); (3) repaired in v94; (4) Refresh's page counts a word answered "wrong sound" and never yet right as not tested yet; (5) 128 characters that are also words can read differently on the wall (the best word that holds it) and in the entry (the word itself); (6) the time chosen running out on an open card: Today says "Carry on" and the tap opens the end screen (there before v93).
 
 ## v92 (prompt 13, Release 2): his day, his amount, his study kept
 
@@ -360,31 +364,11 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 
 ## Next
 
-0. **v80, v81 and v82 were pushed together on 26 December 2026** on his word ("Push it"). Record the harness's golden again from v82.
-1. **Prompt 11 is finished with v83**, all but its voice clips, on hold behind prompt 12.
-2. **Book 3 Lessons 9 to 12** the same way (photos, a word file, `--words`) before Lesson 9 opens on 19 January; and the two days in February that go over the ceiling.
-3. **Prompt 09** is finished but for its clean-up (part 6): the three agents' worktrees and branches can go when he says so.
-4. **From him:** how v77 to v79 feel on the phone and the iPad; the final exam's date; the marked lists.
-
-## Prompt 09 (harden what is live), where it stopped on 12 December
-
-It was time-boxed. Parts 2–4 were built at the same time by three agents, each in its own worktree branched from v77. None of the three is merged.
-
-| Part | Where it is | State |
-|---|---|---|
-| 0 · the notes tell the truth | `main`, `25fde3b` | done |
-| 1 · parts of speech in plain English, and the guide | `main`, `ade2c1a` + `3547b77` (v78) | **live.** Passed on the checker's fifth pass, after his word. What it is: [feature-map.md](feature-map.md) "Parts of speech", [decisions.md](decisions.md) 2026-12-12. |
-| 2 · spread the older books' wall | v88 | live since 26 December |
-| 3 · the devices block and the one-tap report | v89 | live since 26 December |
-| 4 · his real pace | v90 | live since 26 December |
-| 5 · what the checkers left open | v86 | done |
-| 6 · clean-up | — | not reached |
-
-The worktrees are under `.claude/worktrees/`. Leave them there until their branches are merged or dropped.
-
-## v78 and before
-
-v77 (less on every page) and v78 (parts of speech and the guide) are live; what each page looks like is in the feature map, the rules in [design.md](design.md), the reasons in [decisions.md](decisions.md). The hand-over written for them, with the table of every control that moved, is `git show e91010d:docs/handoff.md`. 
+1. **The pushes above**, on his word.
+2. **The copy a day in the room** (`parked/v100-backup`): one repair and a fourth check.
+3. **Book 3 Lessons 9 to 12**, before Lesson 9 opens on 19 January: [lessons-9-12.md](lessons-9-12.md); and the two days in February that go over the ceiling.
+4. **From him:** the final exam's date; the marked lists; how the writing pad does with his own hand.
+5. **Clean-up, when he says so:** the old worktrees under `.claude/worktrees/` and their branches. Every local branch is in the bundle in `~/Desktop/zika-archive/` and in his iCloud Drive.
 
 ## Where the parked work stands
 
