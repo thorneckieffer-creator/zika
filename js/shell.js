@@ -315,7 +315,7 @@ function shLessonProgress(ln){
 }
 function shSetLesson(v){
   v=Math.min(MAX_LN,Math.max(1,v|0)); S.settings.curLesson=v; try{drillLesson=v;}catch(e){}
-  save(); shCourse(); if(view==='home')renderHome(); if(view==='set')renderSet();
+  ksStart(); save(); shCourse(); if(view==='home')renderHome(); if(view==='set')renderSet();
 }
 /* ---------- the first run: a device with no deck (js/boot.js, bootFresh) ---------- */
 const WELCOME={ln:1,known:false,name:''};

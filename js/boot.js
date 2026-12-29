@@ -413,6 +413,7 @@ function bootStart(){
   /* ---- 1. audio ---- */
   /* warm the pack early so the first card doesn't wait */
   setTimeout(()=>{try{loadPack();}catch(e){}},1500);
+  setTimeout(ksStart,6000);   /* the current lesson's sentences, on the device before they are wanted offline (js/say.js) */
   /* the dictionary: on the device before it is wanted offline (js/dict.js) */
   setTimeout(dcWarm,9000);
   try{store.removeItem('zika_fb_config');}catch(e){}   /* a database of one's own could be pasted in until v101 */

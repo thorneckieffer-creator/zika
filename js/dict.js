@@ -124,11 +124,11 @@ function dcOpenWord(wid){const w=byId[wid]; if(w)dcOpen(w.t);}
 function dcBack(){DCV.stack.pop(); if(DCV.stack.length)dcRender(); else dcClose();}
 function dcClose(){
   const m=document.getElementById('dcSheet'); if(m){m.style.display='none';m.innerHTML='';}
-  DCV.stack=[]; try{speechSynthesis.cancel();}catch(e){}
+  DCV.stack=[]; if(!LS.playing)ksHush();   /* a dialogue goes on under the sheet */
   const was=DCV.was; DCV.was=null; if(was&&was.isConnected&&was.focus)try{was.focus({preventScroll:true});}catch(e){}
 }
 function dcHear(){const t=dcTop(); if(t)playAudio(t,DCV.p||undefined);}
-function dcSay(i){const s=DCV.sents[i]; if(s)speakText(s.zh);}
+function dcSay(i){const s=DCV.sents[i]; if(s)ksSay(s.zh);}
 const dcGo=t=>'dcOpen(DCV.links['+(DCV.links.push(t)-1)+'])';
 function dcWordRow(x){
   return `<div class="dc-w" onclick="${dcGo(x.t)}"><b class="zh" lang="zh-Hant">${esc(x.t)}</b>${x.p?`<span class="p">${tonePinyin(esc(x.p))}</span>`:''}<span class="m">${esc(x.m||'')}</span>${x.l?`<span class="lnchip">${esc(lnLabel(x.l))}</span>`:''}</div>`;

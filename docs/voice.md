@@ -118,7 +118,8 @@ The last part of V0, built in v67. When a word sounds wrong while studying, Thor
   **Clear** empties the list (with Undo) once it has been handed over. From each device separately.
 - **What it is for:** his ear against the audit's flags. A word he marks that the audit also flags is very likely a wrong clip; one the audit did not flag is either a miss of the analysis or a reading he expects differently (the Taiwan readings); "system voice" lines say which words most need a clip. The marks go beside the listening session's, into the V2 rebuild's list of clips to check by a native ear. The tone coach's grade is a different complaint (the coach heard *him* wrong) and has no button: he notes those by hand, as the master plan asks.
 - **In the code:** `aw*` in `js/audio.js` ([architecture.md](architecture.md#audio-playback)). The harness scenario is `sounds-wrong`.
-- **A listening line (v73)** has the button too; its mark names the system voice, which says every whole line.
+- **A listening line (v73)** has the button too; its mark names the voice that says it: Kate's pack, or the system voice for speaker B.
+- **Phrases and sentences (v104).** The button beside a card's word is about the line he heard last, until the word is played or another card comes; a toast then says which line was marked. Settings has a button for the last line heard anywhere. A line is kept whole, and the voice reads `Kate (kate-s/B3-L05-…)`.
 
 ### Listening (v73)
 
@@ -224,7 +225,36 @@ The pack has a new name, `audio-kate2`, by the rule above. A device speaks from 
 
 Lessons learned: ask for about eight batches at a time (more are queued by the service and hold up the join); never transcribe a joined file (202 credits); never send a batch twice to retry it.
 
-**Still to do**: Thorne's listening check and the remakes from it; then the usage phrases, as a release of their own.
+**Still to do**: Thorne's listening check and the remakes from it.
+
+## Sentences in her voice (v104)
+
+Until v104 the device's own voice read every phrase and sentence. Kate now says them, **a lesson at a time; Book 3 Lesson 5 is made**. The app still never calls ElevenLabs.
+
+**No one has checked the tones of a sentence.** Whisper, on this Mac, checked the sounds: 838 of 847 lines came back as written. It does not hear tones. They are unchecked until a Taiwanese ear has heard them.
+
+**What there is.** `assets/kate-s/B3-L05-<hash>.pack`: 836 lines, 35 minutes, 12.8 MB, mono, 24 kHz, 48 kbps. Of the lesson's 607 phrases, grammar examples and sentences 600 are clips and two are words that have their own; five are waiting. Beside them: the other ways, his teacher's sentences and corrections, the pairs, the stories, speaker A and the passages of the listening.
+
+**What is not said by her, and why:**
+
+- Nine lines Whisper heard differently after two takes. They stay out of the pack until he marks them right on the page: 他最近迷上了一個韓國樂團。 · 漫畫展的票 · 這件衣服太流行了，很容易撞衫。 · 真倒楣，我跟老闆穿了一樣的外套。 · 她今天心情很差，不管我說什麼，她都不想聽。 (these five from the phrases and sentences) · 很多客人是看到招牌才走進那家店的。 · 要是沒有網路，你覺得日子要怎麼過？ · 褲子上的咖啡怎麼洗都洗不乾淨，只好買新的。 · 不只是服裝，連續劇主角背的包包、… (a story: that story is read by the device's voice, whole).
+- About 190 short phrases of the word pages (搭配), some 860 credits: the credits stopped at the limit he set.
+- Speaker B, always: a dialogue would otherwise be one person talking to herself.
+- Chunks with 「…」 in them, which nobody says aloud, and every other lesson, until its night comes.
+
+**One pack a lesson.** Four bytes (how long the index is), the index `{line: [where, how long]}`, the clips. The key is the exact line with only the spaces out, not `audioKey()`: 行不行 and 行不行？ are two clips. A line two lessons share is recorded once and lies in both packs. A line that is only a word with a clip of its own (歌迷) is left out and keeps it. The file's name ends in a hash of what is in it, so a remade pack is a new file and an old one is never served for it. `data/katelines.js`, loaded with the page, holds for each lesson the file, its bytes and 32 bits a line, so the app knows whether she says a line before it loads anything. How the app plays them: [architecture.md](architecture.md#audio-playback).
+
+**How a night goes** (`tools/voice_say.py`; the work files are in `~/.cache/zika-voice/kate-s/`, outside the repository; its docstring has the commands):
+
+1. Read the balance. `plan`, then `next B3-L06 <credits>`: batches of eight to twelve lines of about the same length, 你好 first, a blank line between two. A risky word goes as IPA, the rest as characters.
+2. One `creative_generate_speech` a batch, `eleven_v4`, `generations_count` 1, never twice for one batch; about eight at a time. `creative_get_generations` gives the links; `fetch` downloads, cleans and cuts. The cutter chooses the pauses by how long each line should take, because a sentence has pauses of its own: 84 of 84 batches cut right.
+3. `hear` (Whisper `small`, free, not told what to expect), `judge`, `next` again for the one retake, `report`.
+4. `pack B3-L06`, `node tools/stamp.mjs`, `node tools/kate_lines.mjs --playwright <folder>`, a release.
+5. `voice_say_page.py B3-L06` writes the page for his ears, `mark` reads what he pastes back. `mine` takes the list from Settings → "Not in Kate's voice yet"; those words become a pack of their own (`MINE`).
+
+**The order** (his): Lesson 5's remaining phrases, then Book 3 Lessons 6, 7, 8, then 1 to 4; the Core 1000; Book 2, Book 1; TOCFL and the guide. The prices are in [costs.md](costs.md).
+
+**Lessons learned:** 音樂, 樂團, 餅乾 and 倒楣 sent as IPA are now and then swallowed; the second take sends them as characters (`EASY`). The service refused one download as a moderation matter, probably for a course word (色情), when the clips were joined in its sandbox; each batch's own link worked. The pinyin printed under the grammar examples came from a mainland tool and was wrong in 149 lines ([grammar-pinyin-v104.md](grammar-pinyin-v104.md)); `tools/line_readings.py` finds and corrects it.
 
 ## Tone coach (聲調教練, beta; analysis rebuilt in v52)
 

@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """Look for mainland wording in what the app says in Chinese, before a native voice records it (Voice V2).
 
-    python3 tools/check_register.py                  # everything: usage phrases, stories, grammar examples, pairs
-    python3 tools/check_register.py --source usage   # one source: usage | stories | grammar | pairs
+    python3 tools/check_register.py                  # everything the app says in Chinese
+    python3 tools/check_register.py --source usage   # one source: usage | stories | grammar | pairs | sentences | chunks | listening
     python3 tools/check_register.py --terms          # the list it looks for, with what Taiwan says instead
 
 It only reports. Nothing is ever replaced by it: a flagged line is read by a person, who decides. A word the
@@ -68,11 +68,28 @@ def sources(which):
             for q in p['q']:
                 for text in (q['opts'] if q.get('pick') else [q['zh'].replace('⬚', '' if q['a'] == '∅' else q['a'])]):
                     yield 'pairs', p['zh'], text
+    if which in (None, 'sentences', 'chunks'):
+        S = applib.read_data('SENTENCES')
+        if which != 'chunks':
+            for x in S['s']:
+                for text in (x[0], x[6] if len(x) > 6 else ''):
+                    yield 'sentences', x[4], text.replace(' ', '')
+            for wrong, right, l, g in S['x']:               # his teacher's corrections: what is right, not what was wrong
+                for text in right:
+                    yield 'sentences', 'class', text
+        if which != 'sentences':
+            for wid, page in S['p'].items():
+                for c in page.get('c', []):
+                    yield 'chunks', wid, c
+    if which in (None, 'listening'):
+        for it in applib.read_data('LISTENING')['items']:
+            for line in it['l']:
+                yield 'listening', it['id'], line[1].replace(' ', '')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--source', choices=['usage', 'stories', 'grammar', 'pairs'])
+    ap.add_argument('--source', choices=['usage', 'stories', 'grammar', 'pairs', 'sentences', 'chunks', 'listening'])
     ap.add_argument('--terms', action='store_true')
     args = ap.parse_args()
     if args.terms:

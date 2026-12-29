@@ -211,7 +211,7 @@ function cwGroupSheet(l,day,gi){
   },true);
 }
 /* one of her sentences, said */
-function cwSaySent(i){const s=cwSent(i);if(s)speakText(s.zh);}
+function cwSaySent(i){const s=cwSent(i);if(s)ksSay(s.zh);}
 
 /* ---------- in the dictionary's entry ---------- */
 /* the class part of an entry: for a class word of its own, what she said, when, her sentences, Learn and Write it too;

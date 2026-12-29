@@ -57,7 +57,7 @@ function usHint(w){
   return `<div class="us-hint"><div class="zh" lang="zh-Hant">${usMark(l[k][0],w,true)}</div><div class="us-sub">${esc(l[k][2])}</div></div>`;
 }
 function usExpand(el){const box=el.closest('.us-box');const w=box&&byId[box.dataset.w];if(w)box.outerHTML=usBlock(w,true);}
-function usSay(wid,i){const p=usOf(wid)[i];if(p)speakText(p[0]);}
+function usSay(wid,i){const p=usOf(wid)[i];if(p)ksSay(p[0]);}
 
 /* ---------- the 用法 drill ----------
    Start screen: pick a lesson (or the hard list, or what is due), then a short quiz, the whole lesson, or
@@ -107,7 +107,7 @@ function usGrade(ok){
   UQ.i++; UQ.shown=false; usRender(); window.scrollTo(0,0);
 }
 function usAddHard(){UQ.miss.forEach(addHard);UQ.added=true;toast(UQ.miss.length+' word'+(UQ.miss.length>1?'s':'')+' → hard list');usRender();}
-function usQuiet(){try{speechSynthesis.cancel();}catch(e){}}
+function usQuiet(){ksHush();}
 function usHome(){usQuiet();UQ.scr='start';UQ.q=null;usRender();window.scrollTo(0,0);}
 function usStop(){usQuiet();UQ.q=null;UQ.scr='start';drillMode=null;renderDrill();}
 function usBrowse(){UQ.src='lesson';UQ.scr='browse';usRender();window.scrollTo(0,0);}
@@ -119,7 +119,7 @@ function usWordCard(w){
 function usRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='usage')return;
   const top=r=>`<div class="rev-top"><span class="qtype">用法 · Phrases</span><span class="qprog">${r}</span></div>`;
-  const ln=UQ.ln, title=LESSON_TITLES[ln]||'';
+  const ln=UQ.ln, title=LESSON_TITLES[ln]||''; ksOpen(ln);
   if(UQ.scr==='browse'){
     const ws=usLessonWords(ln);
     el.innerHTML=top(esc(lnLabel(ln)))+`<div class="us-bar"><div><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><div class="small muted">${esc(title)} · ${ws.length} words · tap a phrase to hear it</div></div>

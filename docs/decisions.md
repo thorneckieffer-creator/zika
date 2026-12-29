@@ -2,6 +2,19 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-30 — v104, sentences in Kate's voice
+
+- **A pack a lesson, found by the exact line** ([voice.md](voice.md#sentences-in-her-voice-v104)). Known from a small list in the page before anything is loaded; three packs in memory; a pack on the device once its lesson has been opened, and the current lesson's by itself. The pack goes from the network straight into the browser's file store and is read back from there: stored as a blob it was sometimes refused by Safari's engine (it would have played, and been gone offline), and stored as bytes or as a clone it left some 150 MB of rubbish in the page.
+- **One second, then the device's voice.** The pack goes on loading and is there for the next line. A line that is late is never played over what came after it: every sound takes a number (`KS.tok`), and one whose number has passed is dropped.
+- **A screen of a lesson fetches its pack when it opens** (grammar, phrases, a story, listening). A card in Review does not: a review mixes eight lessons and would pull a hundred megabytes. There the first tapped line does.
+- **A line Whisper doubts stays out until he has heard it.** The device's voice is no teacher either, but it does not claim to be hers.
+- **A story is said by one voice**, so one missing sentence leaves the whole story to the device's.
+- **A phrase that is only a word plays the word's clip**, where the device's voice read it before.
+- **Everything goes through one file** (`js/say.js`), and the release check fails on a speaker that asks for the device's voice by itself. There were five such places.
+- **"Sounds wrong" on a sentence uses the buttons there are**: he asked for no change to how a card looks.
+- **His own words get a pack of their own** (`MINE`) when he pastes the list, not a new edition of the eleven megabytes of words.
+- **The grammar pinyin was corrected by the course's own words**, 199 syllables in 149 lines, each listed.
+
 ## 2026-12-30 — v103, Kate's words without the noise
 
 - **Cleaned here, not made again and not sent anywhere.** DeepFilterNet runs on this Mac for nothing; the words are paid for, and the service's own Voice Isolator costs credits.

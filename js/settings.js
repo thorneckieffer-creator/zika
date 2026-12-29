@@ -112,8 +112,9 @@ function setPadCard(){
 function setAudioCard(){
   const s=S.settings, voices=Object.keys(VOICE_PACKS).filter(v=>VOICE_OK[v]), sp=Math.round((s.audioSpeed||0.9)*100);
   const a=shAbout('setAudio','Audio and strokes',`<p><b>The bundled voices</b> were recorded ahead, word by word and character by character, with full tones and Taiwan readings (垃圾 lèsè). Kate is a Taiwanese voice from ElevenLabs and has every word; 曉臻 and 雲哲 are Microsoft’s, a little slower, and lack many of Book 3’s words. They work offline once stored on the device (Offline and audio, below).</p>
-    <p><b>The system voice</b> is your device’s own zh-TW voice: Google 國語（臺灣）in Chrome, 美佳 Mei-Jia on Apple devices. It reads the sentences and anything the bundled voice has no clip for.</p>
-    <p><b>Sounds wrong</b> lists the words you marked on a card’s answer side or in a dictionary entry. It is kept on this device only. “Copy list” gives one line a word: the word, its pinyin, the voice, the date.</p>
+    <p><b>The system voice</b> is your device’s own zh-TW voice: Google 國語（臺灣）in Chrome, 美佳 Mei-Jia on Apple devices. It reads anything the bundled voice has no clip for.</p>
+    <p><b>Phrases and sentences</b> are said by Kate where they have been recorded, a lesson at a time, starting with Book 3. In a dialogue she is speaker A, and your device’s voice is B. The other lessons, and words you add yourself, are said by the system voice.</p>
+    <p><b>Sounds wrong</b> lists what you marked on a card’s answer side or in a dictionary entry: the word, or the phrase or sentence you had just tapped to hear. For a line you heard somewhere else, use the button in its row below. It is kept on this device only. “Copy list” gives one line each: the word or the line, its pinyin, the voice, the date.</p>
     <p><a class="link" href="voice.html">Record your own voice ↗</a></p>`);
   return `<div class="card" id="audioCard"><div class="lab">Audio & strokes${a.q}</div>${a.note}
     ${voices.length>1?setRow('Bundled voice','tap one to switch and hear it; it follows you to your other devices',`<div class="row setbtns">${voices.map(v=>`<button class="btn sm ${voiceId()===v?'':'ghost'}" onclick="setVoice('${v}')">${VOICE_PACKS[v].name} · ${VOICE_PACKS[v].who}</button>`).join('')}</div>`):''}
@@ -129,6 +130,7 @@ function setAudioCard(){
     ${setRow('Auto-play on reveal','hear every word when the answer shows',setTgl(s.autoplayAudio,'S.settings.autoplayAudio=!S.settings.autoplayAudio;save();renderSet()','Auto-play on reveal'))}
     ${setRow('Audio speed','both the Taiwan voice and the bundled recordings',`<div class="row"><input type="range" aria-label="Audio speed" min="60" max="120" value="${sp}" oninput="S.settings.audioSpeed=this.value/100;save();this.nextElementSibling.textContent=this.value+'%'"><b>${sp}%</b></div>`)}
     ${awRow()}
+    ${ksMissRow()}
     ${setRow('Stroke-order animations','write-card answers draw themselves stroke by stroke',setTgl(s.strokeAnim,'S.settings.strokeAnim=!S.settings.strokeAnim;save();renderSet()','Stroke-order animations'))}
     ${setRow('Pinyin under sentences','tone-coloured pinyin on grammar examples and drill answers',setTgl(s.showPy!==false,'S.settings.showPy=S.settings.showPy===false?true:false;save();renderSet()','Pinyin under sentences'))}
     ${setRow('Character stories','the parts of a character (女＋馬＝媽) on card answers',setTgl(s.showComp!==false,'S.settings.showComp=S.settings.showComp===false?true:false;save();renderSet()','Character stories'))}
@@ -229,7 +231,8 @@ function offlinePanel(){
   const at=S.settings.preloadedAt;
   return `<div class="card" id="offlineCard"><div class="lab">Offline & audio</div>
     <div class="set-row"><div><b>Store the voice pack, strokes and dictionary on this device</b><div class="d">about ${VOICE_PACKS[voiceId()].mb+11} MB once, on Wi-Fi; then everything speaks and opens with no connection · <span id="preStat">${at?'Ready offline ✓ · '+ago(at):'Not stored yet'}</span></div></div>
-      <button class="btn sm ${at?'ghost':''}" onclick="preloadOffline(this)">${at?'Refresh':'Download now'}</button></div></div>`;
+      <button class="btn sm ${at?'ghost':''}" onclick="preloadOffline(this)">${at?'Refresh':'Download now'}</button></div>
+    ${ksRows()}</div>`;
 }
 /* ---- 1. iPad card ---- */
 function ipadPanel(){

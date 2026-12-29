@@ -71,7 +71,7 @@ G = {
   P('受到（…的）影響 · to be influenced by', 'The subject is on the receiving end; the source of the influence sits between 受到 and 的影響.',
     'S + 受到 + source + 的影響', ['受到'],
     ('他受到哥哥的影響，也開始學中文。', 'tā shòu dào gē ge de yǐng xiǎng, yě kāi shǐ xué zhōng wén.', 'Influenced by his older brother, he started learning Chinese too.'),
-    ('受到天氣的影響，今天的校外教學不去了。', 'shòu dào tiān qì de yǐng xiǎng, jīn tiān de xiào wài jiào xué bú qù le.', 'Because of the weather, today’s field trip is off.')),
+    ('受到天氣的影響，今天的校外教學不去了。', 'shòu dào tiān qì de yǐng xiǎng, jīn tiān de xiào wài jiāo xué bú qù le.', 'Because of the weather, today’s field trip is off.')),
   P('幸虧… · fortunately, luckily', 'Introduces the lucky fact that prevented a bad outcome; 要不然 or 才 often follows.',
     '幸虧 + clause，(要不然 …)', ['幸虧'],
     ('幸虧你告訴我，要不然我就遲到了。', 'xìng kuī nǐ gào sù wǒ, yào bù rán wǒ jiù chí dào le.', 'Luckily you told me; otherwise I would have been late.'),

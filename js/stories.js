@@ -36,10 +36,10 @@ function rdStart(){
   RD.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]); RD.i=-1;
   drillMode='story'; dq=null; go('drill');
 }
-function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln); RD.unk=new Set(); RD.sel=-1; RD.en=false; rdRender(); window.scrollTo(0,0);}
+function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln); RD.unk=new Set(); RD.sel=-1; RD.en=false; ksOpen(RD.ln); rdRender(); window.scrollTo(0,0);}
 function rdTap(i){const s=RD.segs[i]; if(!s||s.p)return; RD.sel=i; if(s.w){if(RD.unk.has(i))RD.unk.delete(i);else RD.unk.add(i);} rdRender();}
-function rdListen(){const p=READINGS[RD.ln][RD.i]; if(p)speakText(p.zh);}
-function rdQuiet(){try{speechSynthesis.cancel();}catch(e){}}
+function rdListen(){const p=READINGS[RD.ln][RD.i]; if(p)ksRun(p.zh.match(/[^。！？]+[。！？]+[」』]?/g)||[p.zh]);}   /* sentence by sentence, as they were recorded */
+function rdQuiet(){ksHush();}
 function rdDone(){
   const R=rdState(), k=RD.ln+':'+RD.i; R[k]=(R[k]||0)+1;
   const ids=[...new Set([...RD.unk].map(i=>RD.segs[i].w&&RD.segs[i].w.id).filter(Boolean))]; ids.forEach(addHard);

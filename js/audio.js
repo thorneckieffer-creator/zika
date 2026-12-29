@@ -73,9 +73,10 @@ function audioClip(text,py){
 }
 /* `own`: only the clip of this very reading will do (audioSay) */
 function playBundled(text,onFail,py,own){
-  const base=audioKey(text), exact=py?base+'@'+pyKey(py):'';
+  const base=audioKey(text), exact=py?base+'@'+pyKey(py):'', tok=KS.tok;
   if(!base||AUDIO_MISS[own?exact:base]){onFail();return;}
   loadPack().then(ok=>{
+    if(tok!==KS.tok)return;                     /* another sound was asked for while the pack was on its way (js/say.js) */
     if(!ok||!AIDX){onFail();return;}
     const k=audioClip(text,py);
     if(!k){AUDIO_MISS[own?exact:base]=1;onFail();return;}
@@ -84,7 +85,6 @@ function playBundled(text,onFail,py,own){
         const[o,l]=AIDX[k];
         AURL[k]=URL.createObjectURL(new Blob([APACK.slice(o,o+l)],{type:'audio/mpeg'}));
       }
-      if(curAudio){try{curAudio.pause();}catch(e){}}
       const a=new Audio(AURL[k]);
       a.playbackRate=Math.min(1.3,audioSpeed()/0.9); // clips are recorded slightly slow — the speed setting scales them
       curAudio=a;
@@ -100,14 +100,18 @@ function playBundled(text,onFail,py,own){
    a pack holds one, by the device voice, which is given a character it can only read this way. Key: audioKey@pyKey. */
 const AUDIO_SAY={'種@zhòng':'眾','長@zhǎng':'掌'};
 function audioSay(text,py){return py?AUDIO_SAY[audioKey(text)+'@'+pyKey(py)]||'':'';}
-/* 'auto' and 'bundled' both play the bundled Taiwan voice first; 'system' always uses the device's speech voice */
+/* 'auto' and 'bundled' both play the bundled Taiwan voice first; 'system' always uses the device's speech voice.
+   A line Kate says as it stands (js/say.js) comes before the word's clip, and the word's clip before the device's voice. */
 function playAudio(text,py){
+  ksHush(); ksHeard(!py&&(ksFind(text)||audioKey(text)!==ksKey(awWord(text)))?text:null);
   const say=audioSay(text,py), system=()=>{AUDIO_SAID[audioKey(text)]='system';speakText(say||text);};
   if((S.settings.audioSrc||'auto')==='system'){system();return;}
-  playBundled(text,system,py,!!say);
+  const word=()=>playBundled(text,system,py,!!say);
+  if(!ksPlay(text,{fail:word}))word();
 }
 /* the voice that says `text` here: the one that last did on this page; before anything has played, the one that would */
 function audioVoice(text){
+  if(ksHas(text))return ksVoice(text);
   const k=audioKey(text); if(AUDIO_SAID[k])return AUDIO_SAID[k];
   if((S.settings.audioSrc||'auto')==='system')return 'system';
   return AIDX?(AIDX[k]&&!AUDIO_MISS[k]?APACK_ID:'system'):voiceId();
@@ -146,44 +150,58 @@ function spkBtnText(t){window.AUDS=window.AUDS||[];const i=AUDS.push(t)-1;return
    side. The list is kept on this device only, in a key of its own: it is not part of the deck, is not backed up
    with it and never syncs. One mark per word and voice, [{t, p, v, at}]: the word or character, its pinyin where
    the app has it, the voice that was saying it (a pack's key, or 'system'), and when. Pressing the button again for
-   the same word and voice takes the mark off. Settings → Audio counts the marks, copies them and clears them. */
+   the same word and voice takes the mark off. Settings → Audio counts the marks, copies them and clears them.
+   A phrase or a sentence just heard is what the button beside the word is about, until the word is played again or another
+   card comes; a listening line has a button of its own; and Settings has one for the last line heard anywhere. A line is
+   kept whole. */
 const AW_KEY='zika_sounds_wrong_v1';
 function awList(){try{const a=JSON.parse(store.getItem(AW_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
 function awPut(a){try{if(a.length)store.setItem(AW_KEY,JSON.stringify(a));else store.removeItem(AW_KEY);}catch(e){toast('Not kept: this browser’s storage is full');}}
 const awWord=t=>String(t||'').split('（')[0].trim();          /* 故宮博物院（故宮）is said, and marked, as 故宮博物院 */
 const awAttr=s=>esc(s||'').replace(/"/g,'&quot;');
-function awHas(t,v){const w=awWord(t);v=v||audioVoice(w);return awList().some(x=>x.t===w&&x.v===v);}
-function awVoiceName(v){return v==='system'?'system voice':VOICE_PACKS[v]?VOICE_PACKS[v].name+' ('+VOICE_PACKS[v].file+')':String(v);}
+const awHas=(t,v)=>awList().some(x=>x.t===t&&x.v===v);
+function awVoiceName(v){return String(v).startsWith('ks:')?'Kate (kate-s/'+v.slice(3)+')':v==='system'?'system voice':VOICE_PACKS[v]?VOICE_PACKS[v].name+' ('+VOICE_PACKS[v].file+')':String(v);}
 /* the tick has its room whether or not it shows, so marking a word never moves what is around the button */
-function awBtn(t,p,v){     /* v: the voice that said it, when it is not the word's own (a listening line: 'system') */
-  const on=awHas(t,v);
-  return '<button type="button" class="link small awb" data-t="'+awAttr(awWord(t))+'" data-p="'+awAttr(p)+'"'+(v?' data-v="'+awAttr(v)+'"':'')+' aria-pressed="'+on+'" title="'+(on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong')+'" onclick="event.stopPropagation();awToggle(this)">Sounds wrong<i aria-hidden="true">✓</i></button>';
+function awBtn(t,p,line){     /* line: a whole line of its own: 'k' Kate's where she has it, 'B' the second speaker's */
+  if(!line)KS.last=null;      /* a new card or entry: the button is about its word again */
+  const w=line?ksKey(t):awWord(t), on=awHas(w,line==='B'?'system':line?ksVoice(w):audioVoice(w));
+  return '<button type="button" class="link small awb" data-t="'+awAttr(w)+'" data-p="'+awAttr(p)+'"'+(line?' data-line="'+line+'"':'')+' aria-pressed="'+on+'" title="'+(on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong')+'" onclick="event.stopPropagation();awToggle(this)">Sounds wrong<i aria-hidden="true">✓</i></button>';
+}
+/* what a button is about now: [the word or the line, its pinyin, the voice that said it] */
+function awWho(el){
+  const d=el.dataset; if(d.line)return [d.t,d.p||'',d.line==='B'?'system':ksVoice(d.t)];
+  return KS.last?[KS.last,'',ksVoice(KS.last)]:[d.t,d.p||'',audioVoice(d.t)];
 }
 function awToggle(el){
-  const t=el.dataset.t, v=el.dataset.v||audioVoice(t), a=awList(), i=a.findIndex(x=>x.t===t&&x.v===v);
-  if(i>=0)a.splice(i,1); else a.push({t,p:el.dataset.p||'',v,at:Date.now()});
+  const [t,p,v]=awWho(el), a=awList(), i=a.findIndex(x=>x.t===t&&x.v===v);
+  if(i>=0)a.splice(i,1); else a.push({t,p,v,at:Date.now()});
   awPut(a); awPaint();
+  if(!el.dataset.line&&KS.last)toast((i>=0?'Mark taken off: ':'Marked as sounding wrong: ')+t);
 }
 /* every button on the page for a word says the same thing (a card can lie under its own dictionary entry), and so does the row in Settings */
 function awPaint(){
-  document.querySelectorAll('.awb').forEach(b=>{const on=awHas(b.dataset.t,b.dataset.v); b.setAttribute('aria-pressed',on); b.title=on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong';});
+  document.querySelectorAll('.awb').forEach(b=>{const w=awWho(b), on=awHas(w[0],w[2]); b.setAttribute('aria-pressed',on); b.title=on?'marked as sounding wrong · tap to take the mark off':'mark this recording as sounding wrong';});
   const row=document.getElementById('awRow'); if(row)row.outerHTML=awRow();
 }
 function awRow(){
-  const n=awList().length;
-  return '<div class="set-row" id="awRow"><div><b>Sounds wrong · '+n+'</b><div class="d">words you marked on a card or in a dictionary entry; kept on this device only</div></div>'
+  const n=awList().length, last=KS.last;
+  return '<div class="set-row" id="awRow"><div><b>Sounds wrong · '+n+'</b><div class="d">words and lines you marked on a card or in a dictionary entry; kept on this device only'+(last?'<br>The last line you heard: <span class="zh">'+esc(last)+'</span> '+awBtn(last,'','k'):'')+'</div></div>'
     +'<div class="row" style="gap:4px"><button class="btn ghost sm" onclick="awCopy()" '+(n?'':'disabled')+'>Copy list</button><button class="btn ghost sm" onclick="awClear()" '+(n?'':'disabled')+'>Clear</button></div></div>';
 }
 function awText(){return awList().map(x=>[x.t,x.p||'',awVoiceName(x.v),dkey(new Date(x.at))].join('\t')).join('\n');}
 function awCopy(){
-  const a=awList(), txt=awText(); if(!a.length)return;
-  const done=()=>toast('Copied '+a.length+' word'+(a.length===1?'':'s')), show=()=>awSheet(txt);
+  awHand(awText(),awList().length,'Sounds wrong');
+}
+/* a list of `n` onto the clipboard */
+function awHand(txt,n,title){
+  if(!n)return;
+  const done=()=>toast('Copied '+n+' line'+(n===1?'':'s')), show=()=>awSheet(txt,title);
   try{ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,show); else show(); }catch(e){show();}
 }
 /* where the browser will not copy for the page: the list in a box, to be selected and copied by hand */
-function awSheet(txt){
+function awSheet(txt,title){
   const m=shHost();
-  m.innerHTML='<div class="modal-card"><div class="sheet-h"><b>Sounds wrong</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>'
+  m.innerHTML='<div class="modal-card"><div class="sheet-h"><b>'+title+'</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>'
     +'<div class="small muted" style="margin:-4px 0 8px">Select all of it and copy.</div><textarea id="awBox" class="myin" readonly spellcheck="false" lang="zh-Hant"></textarea></div>';
   m.style.display='flex';
   const box=document.getElementById('awBox'); box.value=txt; try{box.focus();box.select();}catch(e){}

@@ -3,6 +3,7 @@
    Fails (exit 1) on anything that would break the live app or strand existing progress. */
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -227,6 +228,28 @@ if (WORDS && BOOKS) {
     note(`${phrases} usage phrases for ${Object.keys(USAGE).length} words in ${lessons.size} lessons (python3 tools/check_usage.py checks their vocabulary)`);
   }
 
+  /* Kate's sentences (js/say.js): every pack is there, whole, under the name that says what is in it, and holds exactly the
+     lines data/katelines.js finds in it; and nothing plays a line round it */
+  { const KL = data('KATELINES'), hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0; return h; };
+    if (!srcs.includes('data/katelines.js') || !KL) fail('data/katelines.js: KATELINES is missing or not loaded');
+    const dir = join(root, 'assets/kate-s'), files = existsSync(dir) ? readdirSync(dir).filter(f => !f.startsWith('.')) : [], own = existsSync(join(root, 'assets/audio-kate2-index.json')) ? JSON.parse(read('assets/audio-kate2-index.json')) : {};
+    let bytes = 0, lines = 0;
+    for (const f of files) if (!Object.values(KL || {}).some(k => k.f + '.pack' === f)) fail(`assets/kate-s/${f}: no lesson names it (an earlier edition is deleted)`);
+    for (const l in KL || {}) {
+      const K = KL[l], f = join(dir, K.f + '.pack'); if (!existsSync(f)) { fail(`assets/kate-s/${K.f}.pack is missing`); continue; }
+      const b = readFileSync(f), n = b.readUInt32LE(0), ix = JSON.parse(b.subarray(4, 4 + n).toString('utf8')), keys = Object.keys(ix), H = Buffer.from(K.h, 'base64'), want = new Set(); for (let i = 0; i < H.length; i += 4) want.add(H.readUInt32LE(i));
+      if (b.length !== K.b || K.f !== l + '-' + createHash('sha256').update(b).digest('hex').slice(0, 8)) fail(`assets/kate-s/${K.f}.pack is not the file data/katelines.js describes (tools/voice_say.py pack ${l})`);
+      if (keys.length !== K.n || want.size !== K.n || keys.some(k => !want.has(hash(k)))) fail(`${l}: the lines in its pack are not the lines data/katelines.js lists`);
+      const end = keys.reduce((m, k) => Math.max(m, ix[k][0] + ix[k][1]), 0); if (4 + n + end !== b.length) fail(`${l}: its index runs to byte ${4 + n + end} of ${b.length}`);
+      for (const k of keys) { if (/\s/.test(k)) fail(`${l}: the line ${k} has a space`); if (own[k]) fail(`${l}: ${k} is a word with a clip of its own`); }
+      bytes += b.length; lines += keys.length;
+    }
+    note(`Kate's sentences: ${lines} lines in ${Object.keys(KL || {}).length} lessons, ${(bytes / 1e6).toFixed(1)} MB (python tools/voice_say.py report says what is left)`);
+    /* a new speaker goes through playAudio, ksSay, ksRun or lsSay; only those may ask for the device's voice */
+    const may = { 'js/audio.js': /./, 'js/say.js': /./, 'js/listen.js': /^function lsDevice/, 'js/settings.js': /speakText\('歡迎你來臺灣'\)/ };
+    for (const f of code) { const L = read(f).split('\n'); L.forEach((x, i) => { if (!/speakText\(|SpeechSynthesisUtterance|speechSynthesis\.(speak|cancel)\(/.test(x.replace(/\/\*.*?\*\//g, ''))) return;
+      let fn = i; while (fn > 0 && !/^(async )?function |^const \w+=/.test(L[fn])) fn--; if (!may[f] || !(may[f].test(x) || may[f].test(L[fn]))) fail(`${f}:${i + 1} asks for the device's voice itself: play a line with playAudio, ksSay, ksRun or lsSay (js/say.js)`); }); }
+  }
   /* coverage: strokes, components, voice packs — gaps degrade gracefully, so they are notes, not failures */
   const strokes = existsSync(join(root, 'assets/strokes.json')) ? JSON.parse(read('assets/strokes.json')) : null;
   if (!strokes) fail('assets/strokes.json is missing');

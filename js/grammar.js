@@ -227,6 +227,7 @@ function gramJump(ln,i){
 function gramUnpark(id){const c=S.cards[gramCid(id)];if(c)delete c.susp;save();renderGram();}
 
 function gramLessonView(el){
+  ksOpen(gramLesson);
   const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]);
   const a=shAbout('gramLesson','Grammar, lesson by lesson',
     `<p>One row for each pattern of the lesson: its Chinese, a few words of English, and a dot that darkens as you hold it better (not started, shaky, getting there, holding, holding well). The dot comes from the pattern’s cloze card and from your answers in the drills and in Which pattern?.</p>

@@ -117,7 +117,7 @@ const SN_MODES=[
   ['fix','改一改','Fix it','what a student said in class: put it right, then see how the teacher put it']];
 let SN={mode:'build',hard:false,scope:'week',today:new Set(),R:null,back:''};
 function snOpen(){drillMode='sn';dq=null;SN.R=null;SN.back='';go('drill');snLoad().then(()=>{if(view==='drill'&&drillMode==='sn')renderDrill();});}
-function snExit(){recKill();try{speechSynthesis.cancel();}catch(e){}const b=SN.back;SN.R=null;drillMode=null;dq=null;shBackTo(b);}
+function snExit(){recKill();ksHush();const b=SN.back;SN.R=null;drillMode=null;dq=null;shBackTo(b);}
 /* a round: from the menu, from a grammar point (Build 5), from Today (today's words) */
 function snRun(mode,scope,n,title,back){
   snLoad().then(ok=>{
@@ -169,7 +169,7 @@ function snQ(mode,s){
   return q;
 }
 const snCur=()=>SN.R&&SN.R.qs[SN.R.k];
-function snSpeak(text,rate,cb){lsSay(text,{rate:rate||LS.rate},cb);}
+function snSpeak(text,rate,cb){ksHeard(text);lsSay(text,{rate:rate||LS.rate},cb);}
 function snHearIt(){const q=snCur();if(q)snSpeak(q.s.zh,Math.min(LS.rate,0.85));}
 /* the end of a question: right first time or not; 聽一聽 writes its word */
 function snMark(ok){
@@ -180,7 +180,7 @@ function snMark(ok){
   haptic(ok?'good':'again'); renderDrill();
   if(q.mode==='build'||q.mode==='fill')setTimeout(()=>{if(snCur()===q)snHearIt();},200);
 }
-function snNext(){recKill();recState=null;try{speechSynthesis.cancel();}catch(e){}if(!SN.R)return;SN.R.k++;renderDrill();window.scrollTo(0,0);}
+function snNext(){recKill();recState=null;ksHush();if(!SN.R)return;SN.R.k++;renderDrill();window.scrollTo(0,0);}
 /* 排一排 */
 function snTap(k){const q=snCur();if(!q||q.state!=='ask'||q.picked.includes(k))return;q.picked.push(k);renderDrill();
   /* the keyboard goes on to the next free tile, or to Check once the sentence has as many words as it needs */

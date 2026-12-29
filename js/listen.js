@@ -9,8 +9,9 @@
 
    The studio is one screen: the text hidden, Play, the last line again, three speeds; the questions first, then the
    text line by line, the line being said lit, every word a door to its entry; the words tapped and "once more without
-   the text" at the end. Two speakers have two voices where the device has two Taiwan voices, else one voice at two
-   pitches. TOCFL practice is a tile of its own: twenty questions against the clock, a score, what was missed; a missed
+   the text" at the end. Two speakers have two voices: Kate for A where her clip exists (js/say.js), and the device's; without
+   her, the device's two Taiwan voices, or one voice at two pitches. TOCFL practice is a tile of its own: twenty
+   questions against the clock, a score, what was missed; a missed
    item's words go into My words under "from TOCFL practice". Neither moves anything on the writing ladder.
    S.ls = {done: {item id: [right, questions, day]}, toc: [{s, d, ok, n, sec}]} (the last thirty runs). */
 
@@ -43,31 +44,37 @@ function lsVoices(){
   const a=pickVoice(), tw=VOICES.filter(v=>/zh[-_]TW|臺灣|台灣|Taiwan|國語/i.test(v.name+' '+v.lang)&&v!==a);
   return {a,b:tw.sort((x,y)=>rankVoice(y)-rankVoice(x))[0]||null};
 }
-/* say a text: o.rate, o.spk ('B' takes the second voice, or the first a little lower); cb when it ends or fails */
+/* say a text: o.rate, o.spk ('B' takes the second voice, or the first a little lower); cb when it ends or fails, o.cut when
+   another sound took its place */
 function lsSay(text,o,cb){
-  o=o||{};
-  if(!window.speechSynthesis||!text){if(cb)cb();return;}
+  o=o||{}; ksHush(); if(!text){if(cb)cb();return;}
+  const device=()=>lsDevice(text,o,cb);
+  if(o.spk==='B'||!ksPlay(text,{rate:o.rate||LS.rate,end:cb,fail:device,cut:o.cut}))device();      /* Kate is speaker A and the passages, never B */
+}
+function lsDevice(text,o,cb){
+  if(!window.speechSynthesis){if(cb)cb();return;}
   try{
-    speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text), V=lsVoices(), v=o.spk==='B'&&V.b?V.b:V.a;
     if(v){u.voice=v;u.lang=v.lang;}else u.lang='zh-TW';
     if(o.spk==='B'&&!V.b)u.pitch=0.7;
     u.rate=o.rate||LS.rate;
-    let done=false; const end=()=>{if(done)return;done=true;if(cb)cb();};
+    KS.cut=o.cut||null; const tok=KS.tok; let done=false; const end=()=>{if(done||tok!==KS.tok)return;done=true;KS.cut=null;if(cb)cb();};
     u.onend=end; u.onerror=end; speechSynthesis.speak(u);
   }catch(e){if(cb)cb();}
 }
-function lsStop(){LS.playing=false;LS.tok++;try{speechSynthesis.cancel();}catch(e){}}
+function lsStop(){LS.playing=false;LS.tok++;ksHush();}
 /* play from line i to the end; the text, once shown, follows the voice */
 function lsPlay(i){
   const it=lsItem(LS.id); if(!it)return;
   if(i===undefined)i=LS.i>=it.l.length-1&&!LS.playing?0:LS.i;
+  if(ksOn())ksPrime();                       /* the tap that starts a dialogue whose first line is B's also lets A speak */
   LS.playing=true; const tok=++LS.tok;
+  const cut=()=>{if(tok===LS.tok){LS.tok++;LS.playing=false;lsPaint();}};          /* a word was heard over it: Play goes on from this line */
   const step=k=>{
     if(tok!==LS.tok)return;
     if(k>=it.l.length){LS.playing=false;LS.i=0;if(LS.once){LS.once=false;LS.text=true;}lsPaint();return;}
     LS.i=k; LS.last=k; if(LS.text&&k>LS.upto)LS.upto=k; lsPaint();
-    lsSay(lsZh(it.l[k]),{spk:it.l[k][0]},()=>{if(tok!==LS.tok)return;setTimeout(()=>step(k+1),it.k==='d'?450:650);});
+    lsSay(lsZh(it.l[k]),{spk:it.l[k][0],cut},()=>{if(tok!==LS.tok)return;setTimeout(()=>step(k+1),it.k==='d'?450:650);});
   };
   step(i);
 }
@@ -76,7 +83,7 @@ function lsAgain(){const it=lsItem(LS.id);if(!it)return;lsStop();LS.i=LS.last;ls
 function lsLine(k){const it=lsItem(LS.id);if(!it)return;lsStop();LS.i=LS.last=k;lsPaint();lsSay(lsZh(it.l[k]),{spk:it.l[k][0]});}
 function lsRate(r){LS.rate=r;lsPaint();}
 /* the screen was locked or the app put away mid-item: the voice stops without saying so; take it up again at the line */
-function lsWake(){if(document.visibilityState==='visible'&&LS.playing&&view==='drill'&&drillMode==='listen'){try{if(speechSynthesis.speaking)return;}catch(e){}lsPlay(LS.i);}}
+function lsWake(){if(document.visibilityState==='visible'&&LS.playing&&view==='drill'&&drillMode==='listen'){try{if(speechSynthesis.speaking||ksBusy())return;}catch(e){}lsPlay(LS.i);}}
 
 /* ---------- the studio ---------- */
 function lsOpen(){lsStop();drillMode='listen';dq=null;LS.mode='menu';LS.id=null;go('drill');lsLoad().then(()=>{if(view==='drill'&&drillMode==='listen')renderDrill();});}
@@ -93,6 +100,7 @@ function lsOne(){
 }
 function lsStart(id){
   const it=lsItem(id); if(!it)return;
+  if(it.L)ksOpen(it.L); if(ksOn())ksPrime();
   lsStop(); Object.assign(LS,{mode:'item',id,i:0,last:0,ans:it.q.map(()=>-1),upto:-1,text:false,tapped:[],once:false});
   renderDrill(); window.scrollTo(0,0); setTimeout(()=>{if(LS.id===id&&view==='drill')lsPlay(0);},300);
 }
@@ -131,7 +139,7 @@ function lsTextHtml(it){
       ${it.k==='d'?`<span class="ls-spk">${line[0]}</span>`:''}
       <div class="ls-body"><div class="zh ls-zh">${lsWordsHtml(line,k)}</div>
         ${py?`<div class="py2">${tonePinyin(esc(line[2]))}</div>`:''}<div class="small muted">${esc(line[3])}</div>
-        <div class="ls-acts"><button class="spk" title="hear this line" onclick="lsLine(${k})">${SPK_SVG}</button>${awBtn(lsZh(line),line[2],'system')}</div></div></div>`).join('')}
+        <div class="ls-acts"><button class="spk" title="hear this line" onclick="lsLine(${k})">${SPK_SVG}</button>${awBtn(lsZh(line),line[2],line[0]==='B'?'B':'k')}</div></div></div>`).join('')}
     ${upto<it.l.length-1?`<div class="small muted ls-more">${LS.playing?'the rest appears as it is said · ':upto<0?'▶ Play brings it in line by line · ':''}<span class="link" onclick="lsShowAll()">show all the text</span></div>`:''}</div>`;
 }
 /* the order a question's choices are shown in: shuffled, the same each time the question is drawn (from the item's id and
@@ -240,7 +248,7 @@ function tcfPlay(){
   const R=T.run, it=tcfCur(); if(!it||it.s!=='l'||R.plays[R.k]>=2)return;
   R.plays[R.k]++; const tok=++LS.tok; LS.playing=true; tcfPaintPlay();
   const step=k=>{if(tok!==LS.tok)return;if(k>=it.l.length){LS.playing=false;tcfPaintPlay();return;}
-    lsSay(lsZh(it.l[k]),{spk:it.l[k][0],rate:1},()=>{if(tok===LS.tok)setTimeout(()=>step(k+1),400);});};
+    lsSay(lsZh(it.l[k]),{spk:it.l[k][0],rate:1,cut:()=>{if(tok===LS.tok){LS.tok++;LS.playing=false;tcfPaintPlay();}}},()=>{if(tok===LS.tok)setTimeout(()=>step(k+1),400);});};
   step(0);
 }
 function tcfPaintPlay(){const b=document.getElementById('tcfPlay');if(!b)return;const R=T.run,left=2-R.plays[R.k];b.disabled=LS.playing||left<=0;b.textContent=LS.playing?'playing…':left>0?(R.plays[R.k]?'▶ Once more':'▶ Play'):'heard twice';}

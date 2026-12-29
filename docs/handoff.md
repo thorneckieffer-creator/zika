@@ -4,19 +4,30 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101, v102** (the overnight build of 28 December) **and v103** (Kate's words without the noise, below). v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
+**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101, v102** (the overnight build of 28 December) **and v103 and v104** (Kate's words without the noise, and Lesson 5's sentences in her voice, below). v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
 
 1. **Thursday evening, 31 December: v99** (room to save). `git push origin be56fea:main`. He had asked for part 2 with it; that is parked. After it, every device is opened once, online.
-2. **After his test on 4 January: v101 and v102**, and the notes and housekeeping after them (`git push origin main`).
+2. **After his test on 4 January: v101 and v102**, and the notes and housekeeping after them: `git push origin 2f92bde:main`. **Not `main` itself: that would send v103 and v104 too.**
 3. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
-
-4. **v103 only after his ears**: parts 1 and 1b of `~/Desktop/kate-check-2/index.html`. If he hears the cleaned words as better it goes with the push in step 2, or after it.
+4. **v103 only after his ears**: parts 1 and 1b of `~/Desktop/kate-check-2/index.html` (`git push origin b535eaa:main`). **v104 after it** (`git push origin main`): it stands on v103. If he does not want the cleaned words, tell the next session: the old clips go into the same new file, and v104 goes out with them.
 
 **v99 must be live before 5 January** at the latest: v98 can run out of room to save from the first days of January on.
 
 **Not tested by anyone, for all three:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
 **Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
+
+## v104 (prompt 16, Release B): Lesson 5's sentences in Kate's voice
+
+- **What it is:** 836 lines of Book 3 Lesson 5, one pack of 12.8 MB, found by the exact line; every speaker goes through `js/say.js` ([voice.md](voice.md#sentences-in-her-voice-v104), [architecture.md](architecture.md#audio-playback)). Settings has two new rows. The pinyin under 149 grammar examples is corrected ([grammar-pinyin-v104.md](grammar-pinyin-v104.md)).
+- **Credits:** 7,244 used, 3,068 left. Nothing was bought. **No more until 18 January.**
+- **Not in her voice:** nine lines Whisper doubts (five of the 607 phrases, grammar examples and sentences), some 190 short phrases, speaker B.
+- **Nobody has heard:** any of it. The tones of the sentences are unchecked until a Taiwanese ear has listened; Whisper hears only the sounds.
+- **From him:** the page `~/Desktop/kate-check-2/index.html`, about five minutes for parts 1 to 3. What he pastes back goes into a file and `voice_say.py mark` (the list of his own words: `mine`); then `pack B3-L05` again, and a release.
+- **The next night, from 18 January:** Lesson 5's last phrases, then Lessons 6, 7 and 8, some 26,600 credits of the 30,037. `voice_say.py report`, then [voice.md](voice.md#sentences-in-her-voice-v104), "How a night goes".
+- **Tested:** the release check; the worker's test from v103 (and v98, by the checker); every scenario in WebKit; `tools/kate_lines.mjs` (real taps, played silently, in Chrome and WebKit at 390 × 844 and 1180 × 820, also offline after a reload; the page's memory after 48 packs is what it was after three); the harness (the scripted differences are the intended ones; the random-tap runs differ and were not traced one by one). The checker failed the first round (a Settings row that said "not stored" just after a start; one pinyin correction half made, and older wrong ones of 得, 著 and 地) and passed the second.
+- **Seen and not explained:** WebKit on this Mac froze for some 30 seconds a few times when a sound started (a page with nothing but a sound stalls 1 to 3 seconds there too), and one start of v104 in the checker's Chrome took over 20 seconds, once in some 35. Neither could be made to happen again.
+- **Not tested:** a real iPhone or iPad. The one thing to try there: open Lesson 5's grammar, tap ▶ on an example; then a dialogue in 聽力 whose first line is B's, and listen whether Kate comes in as A.
 
 ## v103 (prompt 16, Release A): Kate's words without the noise
 

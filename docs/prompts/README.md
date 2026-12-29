@@ -19,7 +19,7 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 
 12. `13-the-daily-loop.md` (26 December): his pace, his amount, what he really knows, in seven releases. **All seven built in the cloud and live since 27 December on his yes**, v91 to v97, one commit a release. Two changes since it was written: coloured radicals stay, and nothing needs the Mac.
 
-13. `16-kate-says-everything.md` (29 December): Kate's words cleaned of noise (v103), then the phrases and sentences in her voice, a lesson at a time. Several nights: each goes on from where the last one stopped.
+13. `16-kate-says-everything.md` (29 December): Kate's words cleaned of noise (v103), then the phrases and sentences in her voice, a lesson at a time (v104: Book 3 Lesson 5). Several nights: each goes on from where the last one stopped.
 
 ## Running them one after another, with Thorne away
 
