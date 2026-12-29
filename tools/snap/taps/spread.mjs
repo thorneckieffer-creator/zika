@@ -19,8 +19,8 @@ export default {
   cloud: { code: CODE },
   steps: [
     { name: 'spread-at-start', noShot: true, js: `${head}
-      await WLT.wait();
-      const pre = JSON.parse(localStorage.getItem('zika_pre_spread'));
+      await cpMove();
+      const pre = JSON.parse(await cpGet('pre:spread') || 'null');
       WLT.ok(S.settings._oldSpread === '2026-12-26', 'the spread did not run at start-up: ' + S.settings._oldSpread);
       WLT.ok(pre && !pre.settings._oldSpread, 'no copy of the deck as it was before the spread');
       window.WLT.pre = pre;
@@ -50,11 +50,11 @@ export default {
       /* two of today's fifteen keep their own time later this morning: the line counts what Review serves now */
       WLT.ok(t.includes(dueCount() + ' flashcard') && dueCount() <= 15 && !/held over|waiting|spread/.test(t), 'Review\\'s older-books line: ' + t);
       row.scrollIntoView(); return t` },
-    { name: 'run-twice', noShot: true, js: `const keep = localStorage.getItem('zika_pre_spread');
+    { name: 'run-twice', noShot: true, js: `const keep = await cpGet('pre:spread');
       delete S.settings._oldSpread; const ran = tmWallDue(); const n = tmWallRun();
       const diff = WLT.same(WLT.first, WLT.dues(S, WLT.ids));
       WLT.ok(ran && n === 0 && !diff.length, 'a second run moved cards: ' + n + ' · ' + diff.slice(0, 5).join(' '));
-      WLT.ok(localStorage.getItem('zika_pre_spread') === keep, 'a second run replaced the copy of the deck as it was');
+      await cpMove(); WLT.ok(await cpGet('pre:spread') === keep && !localStorage.getItem('zika_pre_spread'), 'a second run replaced the copy of the deck as it was');
       WLT.ok(S.settings._oldSpread === '2026-12-26', 'the mark is not back'); save(); await WLT.wait(); return [ran, n, diff.length]` },
     { name: 'another-device-the-next-day', noShot: true, js: `__setNow(Date.parse('2026-12-27T21:00:00+08:00'));
       /* the same first day gives the same days, whenever it is worked out */
@@ -93,14 +93,14 @@ export default {
       const back = mgDecks(sp, WLT.pre); WLT.ok(!WLT.same(WLT.first, WLT.dues(back.deck, WLT.ids)).length && back.deck.settings._oldSpread, 'a merge from an unspread copy undid the spread');
       return [d1.length, d2.length, d3.length, m.report.spread, SYNC.log.slice(0, 3).map(l => l.kind)]` },
     /* a number of 0 leaves the spread for the day there is a number; a snapshot from before it gets it at once; what is graded that day counts */
-    { name: 'nought-a-snapshot-and-a-day-begun', noShot: true, js: `const as = JSON.stringify(S), pre = localStorage.getItem('zika_pre_spread'), fresh = () => { S = JSON.parse(pre); normalizeState(); QV++; }; const most = () => { const per = {}; WLT.old(S).forEach(k => { const d = tmDay(S.cards[k].due); per[d] = (per[d] || 0) + 1; }); return per; };
+    { name: 'nought-a-snapshot-and-a-day-begun', noShot: true, js: `const as = JSON.stringify(S), pre = await cpGet('pre:spread'), fresh = () => { S = JSON.parse(pre); normalizeState(); QV++; }; const most = () => { const per = {}; WLT.old(S).forEach(k => { const d = tmDay(S.cards[k].due); per[d] = (per[d] || 0) + 1; }); return per; };
       fresh(); S.settings.oldCap = 0; WLT.ok(!tmWallDue() && !S.settings._oldSpread, 'a number of 0 used up the one spread'); setOpen('stratCard'); const box = document.querySelector('input[aria-label="Older books a day"]'); WLT.ok(box, 'no box for the number'); box.focus(); for (let v = 1; v <= 15; v++) { box.value = v; box.dispatchEvent(new Event('change', { bubbles: true })); } WLT.ok(!S.settings._oldSpread, 'the arrows spread the deck before the number was reached'); box.dispatchEvent(new FocusEvent('blur')); WLT.ok(S.settings._oldSpread && Math.max(...Object.values(most())) > 1, 'a number given later does not start it, or at one a day');
       fresh(); const today = tmToday(), n = 6; buildQueue().rev.slice(0, n).forEach(c => rate(c, 3)); const done = oldDoneToday(); WLT.ok(done === n, 'graded ' + done); tmWallDue(); WLT.ok((most()[today] || 0) + done <= 15, 'a day already begun was given a whole day more: ' + most()[today] + ' and ' + done);
-      const snaps = localStorage.getItem('zika_snap_v1'), c0 = window.confirm, a0 = window.alert; window.confirm = () => true; window.alert = () => {}; localStorage.setItem('zika_snap_v1', JSON.stringify({ '2026-12-20': pre })); snapRestore('2026-12-20'); window.confirm = c0; window.alert = a0; if (snaps) localStorage.setItem('zika_snap_v1', snaps);
+      const c0 = window.confirm, a0 = window.alert; window.confirm = () => true; window.alert = () => {}; await cpPut('day:2026-12-20', pre); await snapRestore('2026-12-20'); window.confirm = c0; window.alert = a0; await cpDel('day:2026-12-20');
       WLT.ok(S.settings._oldSpread && Math.max(...Object.values(most())) <= 15, 'a snapshot from before the spread came back unspread'); S = JSON.parse(as); normalizeState(); save(); await new Promise(r => __realSetTimeout(r, 30)); return [done, S.settings._oldSpread]` },
     { name: 'open-again', reload: true },
     { name: 'kept', js: `await new Promise(r => __realSetTimeout(r, 60));
-      const pre = JSON.parse(localStorage.getItem('zika_pre_spread'));
+      const pre = JSON.parse(await cpGet('pre:spread') || 'null');
       if (!pre || pre.settings._oldSpread) throw new Error('taps-spread: the copy of the deck as it was is gone after a reload');
       if (S.settings._oldSpread !== '2026-12-27') throw new Error('taps-spread: the mark is gone after a reload');
       go('catch'); return [S.settings._oldSpread, dueCount()]` },

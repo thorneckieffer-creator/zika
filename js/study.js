@@ -318,7 +318,7 @@ function sdPause(on){
    what was new in a word, and how long ago it was right, are read from the card as it was. Answers the name of the
    record, for sdUndo. */
 function sdAnswer(k,id,g,o){
-  o=o||{}; txSnap(); sdTouch(); const now=Date.now();
+  o=o||{}; txSnap(); sdTouch(); cpAsk(); const now=Date.now();
   if(!SD.live)sdBegin('',now);
   const L=SD.live, word=k==='n'||k==='c', nc=word?sdNewChars(id).length:0;
   const b=o.b||(word?(nc?'n':'m'):k==='p'?sdWordKind(id):k==='w'||k==='a'?'w':SD.k||{r:'r',l:'l',t:'l',s:'s',g:'g'}[k]);

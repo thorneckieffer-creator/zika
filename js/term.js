@@ -877,11 +877,11 @@ function tmWallRun(from){
   return Object.keys(plan).length;
 }
 /* Once per deck (js/boot.js, and when a deck that has not had it arrives by sync or by
-   Import): the deck as it was is kept on this device under its own key first (the first copy is the one kept).
+   Import): the deck as it was is kept on this device first (cpPre, js/copies.js; the first copy is the one kept).
    Answers whether it ran; the caller saves. */
 function tmWallDue(){
   if(S.settings._oldSpread||tmToday()<TM_WALL_OPEN||!(oldCap()>0))return false;   /* a number of 0 leaves it for the day there is one */
-  try{if(store.getItem('zika_pre_spread')===null)store.setItem('zika_pre_spread',JSON.stringify(S));}catch(e){}
+  try{cpPre('zika_pre_spread');}catch(e){}
   tmWallRun();
   return true;
 }

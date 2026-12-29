@@ -12,6 +12,16 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **Next:** what is open in [roadmap.md](roadmap.md).
 
+## v99 (overnight build of 28 December, part 1): room to save
+
+- **What it is:** the copies of the deck a browser keeps for itself moved out of localStorage, which Safari holds to 5 MB, into IndexedDB (`js/copies.js`). Fourteen daily copies in place of three. When the deck does not fit, it waits the moment the move takes; only where IndexedDB does not answer does a copy make way, before the banner. The browser is asked once, after the first answer, to keep the storage. Settings → Devices shows how much is used. [decisions.md](decisions.md), [architecture.md](architecture.md).
+- **Why it could not wait:** with a copy of his deck and Safari's limit, v98 stops storing on 5 January at 90 answers a day (2 January at 220); his own old copies are smaller, so some days later. v99 uses 1.45 MB on 26 February (1.78 MB).
+- **The deck itself did not move** and its key is the same. A device going back to v98 would find its deck, not the copies.
+- **Tests:** `tools/storage.mjs` (new: every day to 26 February, in Chrome with the limit imposed and in WebKit with its own); `taps-copies` (new, 12 steps at three sizes); `devices` (57 of 58 days: the one that comes and goes, below), `days`, `swtest --from` v98; every scenario in WebKit.
+- **The checker:** `verify-app` passed the second state (fingerprint 9b2356cc90b0, 29 December). The first failed: with storage nearly full, an app closed in the first 50 ms after a start lost its spare copies (the deck itself never). The deck now waits for the copies to be moved.
+- **Known, small, repaired in v100:** where storage is full and IndexedDB does not answer, an answer given in the 0.4 s before the app is closed can miss the disk; a full device with no name of its own yet does not start.
+- **Not tested by anyone:** a real iPhone or iPad; what Safari answers there when it is asked to keep the storage.
+
 ## v98: Learn again, and Start over
 
 - **What it is:** a set of words, or a half of it, or the ones he missed, run again as often as he likes, with no card of a started word changed (`js/again.js`); and Start over, which has the words chosen taught again as new ones, with Undo until the day turns (`tmOver`, `tmSettle` in `js/term.js`). [term-system.md](term-system.md#learn-again-and-start-over-v98), [decisions.md](decisions.md), [study-data.md](study-data.md).

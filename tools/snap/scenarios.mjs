@@ -27,6 +27,7 @@ import tapsPad from './taps/pad.mjs';
 import tapsSlips from './taps/slips.mjs';
 import tapsAgain from './taps/again.mjs';
 import tapsCalm from './taps/calm.mjs';
+import tapsCopies from './taps/copies.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -764,11 +765,11 @@ export const scenarios = [
         delete old.settings.voicePack; fbAdopt({ json: JSON.stringify(old), device: 'old iPad', synced_at: Date.now() }, 'manual'); out.push(voiceId()); K.ok(voiceId() === 'k', 'a deck with no voice took Kate away');
         fbAdopt({ json: JSON.stringify(mine), device: 'Mac', synced_at: Date.now() }, 'manual'); out.push(voiceId()); K.ok(voiceId() === 'm', 'a voice chosen on another device did not come across');
         S.settings.voicePack = 'k'; save(); return out`, noShot: true },
-    { name: 'an-old-snapshot-and-undo', js: `const old = JSON.parse(JSON.stringify(S)); delete old.settings._v84; delete old.settings.voicePack; const ask = window.confirm, tell = window.alert, had = store.getItem(SNAPKEY); window.confirm = () => true; window.alert = () => { };
+    { name: 'an-old-snapshot-and-undo', js: `const old = JSON.parse(JSON.stringify(S)); delete old.settings._v84; delete old.settings.voicePack; const ask = window.confirm, tell = window.alert; await cpMove(); window.confirm = () => true; window.alert = () => { };
         try { for (const how of ['snapshot', 'undo']) { S.settings.voicePack = 'k'; S.settings._v84 = 1;
-            if (how === 'snapshot') { store.setItem(SNAPKEY, JSON.stringify({ '2026-12-24': JSON.stringify(old) })); snapRestore('2026-12-24'); } else { SYNC.revert = { json: JSON.stringify(old), dev: 'old iPad', at: Date.now() }; fbRevert(); }
+            if (how === 'snapshot') { await cpPut('day:2026-12-24', JSON.stringify(old)); await snapRestore('2026-12-24'); } else { SYNC.revert = { json: JSON.stringify(old), dev: 'old iPad', at: Date.now() }; fbRevert(); }
             K.ok(voiceId() === 'k', how + ': an older deck took Kate away'); S.settings.voicePack = 'm'; bootMigrate(); K.ok(voiceId() === 'm', how + ': the next start chose Kate over his own choice'); }
-        } finally { window.confirm = ask; window.alert = tell; had === null ? store.removeItem(SNAPKEY) : store.setItem(SNAPKEY, had); S.settings.voicePack = 'k'; save(); } return voiceId()`, noShot: true },
+        } finally { window.confirm = ask; window.alert = tell; await cpDel('day:2026-12-24'); S.settings.voicePack = 'k'; save(); } return voiceId()`, noShot: true },
     { name: 'one-load-and-the-way-back', js: `const F = window.fetch, A = window.Audio, T = window.speakText, asked = [], said = []; let down = true, clips = 0;
         window.fetch = (u, ...r) => { if (/audio-/.test(u)) { asked.push(String(u)); if (down && /kate/.test(u)) return Promise.reject(new Error('no network')); } return F(u, ...r); };
         window.Audio = function () { clips++; return { play: () => Promise.resolve(), pause() { } }; }; window.speakText = t => said.push(t); APACKP = null; APACK = null; AIDX = null; APACK_ID = null;
@@ -857,7 +858,7 @@ export const scenarios = [
       ids.forEach((w, i) => { const m = i === 2 || i === 3; ['rec', 'prod'].forEach(k => { S.cards[w + ':' + k] = i === 4 ? { st: 'rev', S: 2.4, D: 5.1, due: at + 3 * DAY, last: at, reps: 3, lapses: 0, days: 2 }
         : { st: 'rev', S: m ? 90 : 21, D: m ? 3 : 4, due: at + (m ? 88 : 21) * DAY, last: at, reps: 1, lapses: 0, days: 99, known: 1, ...(m ? { mastAt: at } : {}) }; }); });
       S.cards['w1260:rec'] = {}; S.cards['w1260:prod'] = {}; S.hard.push('w1260'); }) }, steps: [
-    { name: 'moved', js: `const before = JSON.parse(localStorage.getItem('zika_pre_v69')); let changed = [], same = 0;
+    { name: 'moved', js: `await cpMove(); if (localStorage.getItem('zika_pre_v69')) throw new Error('term: the copy from before is still beside the deck'); const before = JSON.parse(await cpGet('pre:v69')); let changed = [], same = 0;
         for (const k in before.cards) { if (JSON.stringify(before.cards[k]) === JSON.stringify(S.cards[k])) same++; else changed.push(k); }
         const bad = changed.filter(k => !(k.endsWith(':prod') && tmHas(k.split(':')[0])));
         if (bad.length) throw new Error('term: the migration changed cards it must not touch: ' + bad.slice(0, 5));
@@ -866,7 +867,7 @@ export const scenarios = [
         return [changed.map(k => k + ' → rung ' + S.cards[k].t.r + ' due ' + S.cards[k].t.d), same, !!S.term, S.term.since, S.settings.curLesson, confOf('w1232'), confOf('w1238'), confOf('w1243'), confOf('w1260')]` },
     { name: 'today', js: `go('home'); const p = tmNow(); return [p.total, p.due.length, p.fresh.length, p.fresh.slice(0, 3).map(x => byId[x.id].t)]` },
     { name: 'open-again', reload: true },
-    { name: 'not-twice', js: `const again = JSON.parse(localStorage.getItem('zika_pre_v69')); return [!!again.settings._v69, S.cards['w1232:prod'].t]`, noShot: true }] },
+    { name: 'not-twice', js: `const again = JSON.parse(await cpGet('pre:v69')); return [!!again.settings._v69, S.cards['w1232:prod'].t]`, noShot: true }] },
 
   /* ---- v70: one word, one record ---- */
   /* Every graded write is the same event: a 聽寫 drill, a rehearsal, the day's set. The first of a day moves the rung
@@ -941,8 +942,8 @@ export const scenarios = [
         .map(([n, v]) => ({ name: t + '-' + n, js: `shClose(); go('${v}'); window.scrollTo(0, 0)` }))]) }] : []),
   ...(process.env.ZIKA_DECK ? [{ name: 'term-real', sizes: ['phone', 'tablet', 'upright'], at: Date.parse(process.env.ZIKA_AT || '2026-12-10T19:00:00+08:00'),
     local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
-    { name: 'today', js: `go('home'); const p = tmNow(), before = JSON.parse(localStorage.getItem('zika_pre_v69') || 'null') || { cards: {} }; let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
-        return { code: SYNC.code, untouched: bad === 0, moved: !!localStorage.getItem('zika_pre_v69'), oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount() }` },
+    { name: 'today', js: `go('home'); const p = tmNow(), kept = await cpGet('pre:v69'), before = JSON.parse(kept || 'null') || { cards: {} }; let bad = 0; for (const k in before.cards) if (JSON.stringify(before.cards[k]) !== JSON.stringify(S.cards[k]) && !(k.endsWith(':prod') && tmHas(k.split(':')[0]))) bad++;
+        return { code: SYNC.code, untouched: bad === 0, moved: !!kept, oldCap: oldCap(), oldReady: catchCount(), cards: Object.keys(S.cards).length, total: p.total, due: p.due.length, fresh: p.fresh.length, rolled: p.rolled, lesson: S.settings.curLesson, older: dueCount() }` },
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
     { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `setOpen('termCard')` },
@@ -1381,7 +1382,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ calm: tapsCalm, slips: tapsSlips, again: tapsAgain, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

@@ -116,6 +116,7 @@ try {
     const CODE = 'swtest-not-a-real-room';
     await js(`localStorage.clear(); const fx = ${JSON.stringify(fx)}; for (const k in fx) localStorage.setItem(k, fx[k]);
       localStorage.setItem('zika_sync_code', ${JSON.stringify(CODE)});
+      if (${fromV} < 99) for (const k of ['zika_pre_v69', 'zika_pre_spread']) localStorage.setItem(k, fx.shida_b1_fsrs_v2 + ' '.repeat(k.length));   /* as a device that lived through v69 and v88 holds them */
       await (await caches.open('zika-assets-v1')).put('assets/swtest-marker', new Response('kept'));
       return 1`);
     await open();
@@ -127,7 +128,7 @@ try {
     /* the history holds a stage for every word of the course, in order, a day to a string: a release that adds words
        writes today's string longer, with a 0 for each new word, so the strings are compared without the 0s they end in; and
        today's own picture is taken again by whichever release is opened (v93 counts it differently), so it is left out */
-    const before = await js(`return ${held}`);
+    const before = await js(`return ${held}`), copies = await js(`return ['zika_snap_v1', 'zika_pre_v69', 'zika_pre_spread'].map(k => localStorage.getItem(k))`);
     /* publish this release over it, as a push to the site does */
     cpSync(root, dir, { recursive: true, force: true, filter: p => !/^\/(\.git|\.claude|\.snap|voice-samples|zika-v17)(\/|$)/.test(p.slice(root.length)) && !skip(p) });
     const toV = V > fromV ? V : fromV + 1;   /* a copy not yet given its number is published as the next one */
@@ -150,8 +151,11 @@ try {
     else {
       const noDue = c => JSON.stringify({ ...c, due: 0 }), spread = !JSON.parse(before.settings)._oldSpread && JSON.parse(after.settings)._oldSpread;
       ok('every card is as it was, but for the due days of the older books, spread once', spread && after.n === before.n && moved.every(id => c0[id] && noDue(c0[id]) === noDue(c1[id])), `${after.n} cards, ${moved.length} moved`);
-      ok('no word of the term is moved, and the deck from before is kept', await js(`const a = JSON.parse(localStorage.getItem('zika_pre_spread')).cards, b = ${JSON.stringify(c0)}, ids = ${JSON.stringify(moved)}; return !ids.some(id => tmHas(id.split(':')[0])) && ids.every(id => a[id].due === b[id].due)`));
+      ok('no word of the term is moved, and the deck from before is kept', await js(`const a = JSON.parse(await cpGet('pre:spread')).cards, b = ${JSON.stringify(c0)}, ids = ${JSON.stringify(moved)}; return !ids.some(id => tmHas(id.split(':')[0])) && ids.every(id => a[id].due === b[id].due)`));
     }
+    /* v99: the copies that lay beside the deck are in IndexedDB, letter for letter, and gone from beside it */
+    if (fromV < 99) ok('the copies of the deck are brought over whole, and their old keys are gone', await until(`(async () => { const [snap, a, b] = ${JSON.stringify(copies)}, S0 = JSON.parse(snap || '{}'), today = dkey(new Date()); await CP.q;
+      return Object.keys(S0).length > 0 && (await Promise.all(Object.keys(S0).map(async d => { const c = await cpGet('day:' + d); return d === today ? !!c && Object.keys(JSON.parse(c).cards).length === ${before.n} : c === S0[d]; }))).every(Boolean) && await cpGet('pre:v69') === a && await cpGet('pre:spread') === b && !['zika_snap_v1', 'zika_pre_v69', 'zika_pre_spread'].some(k => localStorage.getItem(k)); })()`, 15000));
     ok('My words, the log, the history and the day counts are as they were', ['my', 'log', 'hist', 'intro'].every(k => after[k] === before[k]), ['my', 'log', 'hist', 'intro'].filter(k => after[k] !== before[k]).join(' '));
     ok('no part of the deck is missing and no migration runs again', before.keys.split(' ').every(k => after.keys.split(' ').includes(k)) && before.flags.split(' ').every(f => after.flags.split(' ').includes(f)), `flags: ${after.flags}`);
     ok('the sync code, the device id and the look are kept', after.code === CODE && after.device === before.device && after.look === before.look);

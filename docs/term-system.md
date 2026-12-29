@@ -250,7 +250,7 @@ The daily number (v70) stopped the older books from arriving all at once, but th
 - **Only `due` changes.** Every older-book card's `due` becomes the start of its day (04:00), the new day for a card that moves and its own for one that stays, so that a day's cards are all there in the morning and Review's count does not grow through the day; stability, difficulty, history, `last` and every other field stay. The next review grades it as FSRS would on the day it is really seen.
 - **The same days on every device.** The mark, `S.settings._oldSpread`, is the first day, and for a given first day the rest is worked out from the cards and the deck's settings alone. Two devices that spread the same deck apart, on different days, agree again when they meet: the earlier spread's days stand (`mgDecks`). A new deck is born with the mark.
 - **Again changes nothing.** A deck already spread has no day over the number, nothing in a sweep, nothing before the first day and every card at the start of its day, and a day in order keeps its cards: a second run changes no card.
-- **Kept before it runs.** The deck as it was goes to the browser's storage as `zika_pre_spread` (the first copy is kept, never overwritten), beside `zika_pre_v69`.
+- **Kept before it runs.** The deck as it was is kept on the device as `pre:spread` (the first copy is kept, never overwritten), beside `pre:v69` (`js/copies.js`, v99).
 - **Sync.** The spread is saved and sent like a change made on the device, so the room holds the spread deck. A copy taken whole that has not had the spread (from a device on an older release, or an imported file) gets it on arrival, from that day, and is sent back; `fbAdopt` never carries this mark over from the device, because it belongs to the cards that came. In a merge, the days of the spread that began earlier are taken for every read and grammar card whose last review is the same on both sides.
 - **The line** for the older books under the end of a session says how many cards there are and nothing about the rest (v92).
 
@@ -374,7 +374,7 @@ Days with nothing in any column are left out.
 
 Once per deck, behind the flag `_v69` in `S.settings`, at start-up (`js/boot.js`):
 
-1. A copy of the whole deck as it was is put in the browser's storage under `zika_pre_v69` (never overwritten once it is there), and `takeSnapshot` takes its ordinary snapshot.
+1. A copy of the whole deck as it was is kept on the device (`pre:v69` in `js/copies.js` since v99; never overwritten once it is there), and `takeSnapshot` takes its ordinary snapshot.
 2. The term is seeded with the 進度表.
 3. Every Book 3 word whose write card was already started gets the rung its history amounts to, written onto the card:
    - marked **✓ Know** by hand and never written: rung 4, due three days after the mark. The mark is a claim; the next write checks it.

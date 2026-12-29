@@ -15,7 +15,7 @@
    - a sitting closed without warning again and again, right after an answer: every answer is there (v87);
    - the harness's own scenarios, step by step, at phone, tablet and upright size (tools/snap/scenarios.mjs): every rule a
      step holds is held here too, nothing throws, nothing is wider than the screen (28 December 2026). `--only <text>[,<text>]` runs the scenarios whose name contains one of them and nothing else,
-     `--start` runs the start-up checks alone, `--dir <folder>` tests another copy of the app, `--shots <folder>` keeps a picture of every step.
+     `--start` runs the start-up checks alone, `--jobs <n>` how many scenarios at once (6), `--dir <folder>` tests another copy of the app, `--shots <folder>` keeps a picture of every step.
    Written for v64 (16 November 2026); the release number is read from js/core.js. */
 import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -35,7 +35,7 @@ const srv = await serve(app);
 const origin = `http://127.0.0.1:${srv.port}`;
 const results = []; const ok = (name, pass, detail = '') => { results.push(pass); console.log(`  ${pass ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`); };
 
-const browser = await webkit.launch();
+let browser = await webkit.launch();
 console.log(`WebKit ${browser.version()}`);
 const SIZES = { iPhone: { width: 390, height: 844 }, 'iPad on its side': { width: 1180, height: 820 } };
 
@@ -59,6 +59,7 @@ const look = page => page.evaluate(() => ({
   focus: document.activeElement ? document.activeElement.textContent.slice(0, 20) : '', shut: [...document.body.children].every(e => e.id === 'loadFail' || e.inert === true),
   foreign: window.__foreign || '' }));
 const store = page => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+const changed = (a, b) => { const x = new Map(JSON.parse(a)), y = new Map(JSON.parse(b)); return [...new Set([...x.keys(), ...y.keys()])].filter(k => x.get(k) !== y.get(k)).map(k => `${k} ${x.has(k) ? y.has(k) ? 'written' : 'gone' : 'new'}`).join(', '); };
 
 if (!only) {
 console.log('1. normal starts');
@@ -88,6 +89,7 @@ const BROKEN = [['a script missing', '?drop=js/home.js', 'did not arrive (js/hom
 for (const [what, q, says] of BROKEN) {
   const { ctx, page } = await fresh('iPhone');
   await page.goto(`${origin}/index.html?t=seed`, { waitUntil: 'load' });   /* a normal start first, so the deck is as a device holds it */
+  await page.evaluate(async () => { for (let i = 0; i < 3; i++) await CP.q; });   /* the old copies are on their way to IndexedDB at this first start; that is not the broken page's doing */
   const before = await store(page);
   await page.goto(`${origin}/index.html${q}`, { waitUntil: 'load' }); await page.waitForTimeout(300);
   for (const k of ['Tab', 'Tab', 'r', '3', '1', 'Shift+Tab', 't']) await page.keyboard.press(k);   /* not Space or Enter: on "Try again" they reload, as they should */
@@ -96,7 +98,7 @@ for (const [what, q, says] of BROKEN) {
   await page.waitForTimeout(400);
   const st = await look(page), after = await store(page);
   ok(`${what}: message, not started, deck closed, nothing stored, nothing reachable`, st.cover.includes(says) && !st.started && st.deckOpen !== true && after === before && st.shut && /Try again/.test(st.focus),
-    `${st.cover ? '"' + st.cover.replace('字卡 could not start. ', '').replace(' Your progress on this device is safe. Try again', '') + '"' : 'NO MESSAGE'}${st.started ? ', STARTED' : ''}${after === before ? '' : ', STORAGE CHANGED'}${st.shut ? '' : ', page not shut'} · focus on "${st.focus}"`);
+    `${st.cover ? '"' + st.cover.replace('字卡 could not start. ', '').replace(' Your progress on this device is safe. Try again', '') + '"' : 'NO MESSAGE'}${st.started ? ', STARTED' : ''}${after === before ? '' : ', STORAGE CHANGED: ' + changed(before, after)}${st.shut ? '' : ', page not shut'} · focus on "${st.focus}"`);
   await ctx.close();
 }
 
@@ -176,7 +178,13 @@ if (!opt('start')) {
     } catch (e) { bad.push('stopped: ' + String(e.message).split('\n')[0].slice(0, 260)); }
     await ctx.close(); ok(`${sc.name} · ${z}: ${steps} steps`, !bad.length, bad.slice(0, 6).join('\n      '));
   }
-  let next = 0; await Promise.all(Array.from({ length: +opt('jobs', 10) }, async () => { while (next < work.length) await scenario(work[next++]); }));
+  /* a new browser every forty: one that has run a couple of hundred falls over ("browser has been closed") */
+  const jobs = +opt('jobs', 6);
+  for (let from = 0; from < work.length; from += 40) {
+    const part = work.slice(from, from + 40); let next = 0;
+    if (from) { await browser.close(); browser = await webkit.launch(); }
+    await Promise.all(Array.from({ length: jobs }, async () => { while (next < part.length) await scenario(part[next++]); }));
+  }
 }
 
 await browser.close(); await srv.close();

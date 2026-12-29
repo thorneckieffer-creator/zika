@@ -55,7 +55,7 @@ How a change goes through it:
 
 1. Finish the change, bump the version, run `node tools/check.mjs` and your own smoke test.
 2. Run the `verify-app` subagent and tell it in a sentence what the change was meant to do. It writes its report and verdict to `.claude/review/` (git-ignored, one per folder). It runs in the background and takes a while; the session may stop while it works and is called back when it reports.
-3. On a FAIL, fix every item in `.claude/review/verdict.txt` and run it again. After three FAILs, stop and tell Thorne what fails; do not keep going round.
+3. On a FAIL, fix every item in `.claude/review/verdict.txt` and run it again. The number stays the same, so a browser that saw the failed files may still hold them under `?v=NN`: tell the checker to load them afresh. After three FAILs, stop and tell Thorne what fails; do not keep going round.
 4. On a PASS, make the corrections to the feature map that the report lists (the notes are not part of the fingerprint, so the PASS holds), then commit, and push when Thorne has said yes. `node tools/review.mjs status` shows where a folder stands at any time.
 
 The rules:

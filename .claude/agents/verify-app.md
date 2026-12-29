@@ -57,7 +57,7 @@ You work alone and nobody is watching: do not ask questions. Decide, and put wha
    Then start from an empty deck, so that what the feature map says about a fresh deck holds. This origin belongs to the checker; nothing of Thorne's is on it:
 
    ```js
-   localStorage.clear(); indexedDB.deleteDatabase('zika-bk'); location.reload()
+   localStorage.clear(); indexedDB.deleteDatabase('zika-bk'); indexedDB.deleteDatabase('zika-copies'); location.reload()
    ```
 
    Keep this order, because the last release must never open a deck the new version has already saved:

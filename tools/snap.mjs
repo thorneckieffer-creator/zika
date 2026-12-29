@@ -32,9 +32,11 @@ const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 
 
 /* ---------- running scenarios ---------- */
 const sha = t => createHash('sha1').update(t).digest('hex').slice(0, 16);
+let noRelease = t => t;   /* the release number stays out of the fingerprints, so that two releases can be compared; set by record() */
 async function record(dir, out, { only, size, shots = true, coverage = false, detail = null, jobs = 8 } = {}) {
   const { scenarios } = await import(join(here, 'snap', 'scenarios.mjs') + '?t=' + Date.now());
   const fixtures = name => name ? JSON.parse(readFileSync(join(here, 'snap', 'fixtures', name + '.json'), 'utf8')) : {};
+  { const v = /APP_VERSION=(\d+)/.exec(readFileSync(join(dir, 'js/core.js'), 'utf8'))?.[1]; noRelease = s => v ? s.replace(new RegExp(`\\bv${v}\\b`, 'g'), 'vN').replace(new RegExp(`"v":${v}\\b`, 'g'), '"v":N') : s; }
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const srv = await serve(dir), br = await chrome(), origin = `http://127.0.0.1:${srv.port}`;
   const sizes = Object.keys(SIZES).filter(k => !size || size === k);
@@ -110,7 +112,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
           const c = JSON.parse(cap.value);
           if (opt('verbose')) console.log(n, m.name || '', ran.value, c.extra.waited + ' ms', c.extra.waited > 400 ? 'still changing: ' + c.extra.who : '');
           if (c.extra.waited > 4000) console.log(`\n  slow capture in ${sc.name}.${sz} step ${n} (${c.extra.waited} ms): busy=${c.extra.busy} waiting for [${c.extra.pending}] changing [${c.extra.who}]`);
-          lines.push([n, m.name || k, ran.threw ? 'THREW ' + ran.threw : ran.value, 'view=' + c.extra.view, 'state=' + sha(JSON.stringify(c.state)), 'html=' + sha(c.html), c.extra.stored === 'same as in memory' ? '' : 'stored: ' + c.extra.stored, c.extra.cloud ? 'cloud=' + sha(JSON.stringify([c.extra.cloud, c.extra.sync])) : '', c.extra.errors.length ? 'errors=' + JSON.stringify(c.extra.errors) : ''].join('\t'));
+          lines.push([n, m.name || k, ran.threw ? 'THREW ' + ran.threw : ran.value, 'view=' + c.extra.view, 'state=' + sha(noRelease(JSON.stringify(c.state))), 'html=' + sha(noRelease(c.html)), c.extra.stored === 'same as in memory' ? '' : 'stored: ' + c.extra.stored, c.extra.cloud ? 'cloud=' + sha(JSON.stringify([c.extra.cloud, c.extra.sync])) : '', c.extra.errors.length ? 'errors=' + JSON.stringify(c.extra.errors) : ''].join('\t'));
           if (detail && detail.name === sc.name && detail.step === n) dump(`${sc.name}.${sz}.monkey-step-${n}`, {}, ran, c, '');
         }
         if (m.after) await evalJs(`(async()=>{${m.after}\n})()`);
@@ -168,18 +170,22 @@ const scrub = (t, loose) => {
 function diff(a, b, { loose = false, max = 12 } = {}) {
   const fa = new Set(readdirSync(a).filter(f => f.endsWith('.txt'))), fb = new Set(readdirSync(b).filter(f => f.endsWith('.txt')));
   const bad = []; let same = 0, shotsDiff = [];
+  /* two releases compared: the release number itself, where a page or the deck says it, is no difference, nor is what it does to the fingerprint of the stored deck */
+  const release = d => { for (const f of readdirSync(d)) if (/\.txt$/.test(f)) { const m = /id="appVer">v(\d+)/.exec(readFileSync(join(d, f), 'utf8')); if (m) return m[1]; } return ''; };
+  const ra = release(a), rb = release(b), told = (t, r) => ra === rb ? t : t.replace(new RegExp(`\\bv${r}\\b`, 'g'), 'vN').replace(new RegExp(`^( *"v": )${r}\\b`, 'gm'), '$1N').replace(/stored: differs from memory: \w+ \(\d+ characters\)/g, 'stored: differs from memory');
+  const line = s => Buffer.from((s || '').slice(0, 300)).toString();   /* a copy: a slice keeps the whole recording it was cut from in memory, and a few thousand of them are more than node has */
   for (const f of [...new Set([...fa, ...fb])].sort()) {
     if (!fa.has(f) || !fb.has(f)) { bad.push({ f, why: 'only in ' + (fa.has(f) ? a : b) }); continue; }
-    const ta = readFileSync(join(a, f), 'utf8'), tb = readFileSync(join(b, f), 'utf8');
+    const ta = told(readFileSync(join(a, f), 'utf8'), ra), tb = told(readFileSync(join(b, f), 'utf8'), rb);
     if (f.endsWith('.monkey.txt')) {
       const la = ta.split('\n'), lb = tb.split('\n'); let i = 0; while (i < la.length && la[i] === lb[i]) i++;
-      if (i < la.length || la.length !== lb.length) bad.push({ f, why: `first difference at step ${i} of ${la.length - 1}`, a: (la[i] || '').slice(0, 300), b: (lb[i] || '').slice(0, 300) }); else same++;
+      if (i < la.length || la.length !== lb.length) bad.push({ f, why: `first difference at step ${i} of ${la.length - 1}`, a: line(la[i]), b: line(lb[i]) }); else same++;
       continue;
     }
     if (scrub(ta, loose) !== scrub(tb, loose)) {
       const la = scrub(ta, loose).split('\n'), lb = scrub(tb, loose).split('\n'); let i = 0; while (i < la.length && la[i] === lb[i]) i++;
       let section = ''; for (let j = i; j >= 0; j--) if (/^## /.test(la[j] || '')) { section = la[j]; break; }
-      bad.push({ f, why: `${section || 'header'} line ${i + 1}`, a: (la[i] || '').slice(0, 300), b: (lb[i] || '').slice(0, 300) });
+      bad.push({ f, why: `${section || 'header'} line ${i + 1}`, a: line(la[i]), b: line(lb[i]) });
     } else {
       same++;
       const sa = /^screenshot: (.*)$/m.exec(ta), sb = /^screenshot: (.*)$/m.exec(tb);

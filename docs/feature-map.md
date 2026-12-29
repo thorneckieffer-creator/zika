@@ -419,6 +419,8 @@ Every drill has a way out in the middle of a round, "exit" in its top line (Read
 - **How to test:** on the local copy the deck is not linked. Confirm the screen says so and offers Generate and Link. Do not use them: a test must never reach a real sync room. Export a manual copy and check it is one JSON object.
 - **Good looks like:** an unlinked device says it needs a sync code (the top-bar chip "Web · set up") and how to link. Nothing in a test writes to Firebase. A manual export is named with its day and the device's name, `zika-progress-2026-12-14-iPhone.json` (since v67; the name is the one in Cloud sync → This device, with anything that is not a letter or a digit turned into a hyphen). The automatic backup file is whatever file was chosen for it, offered as `zika-progress.json`, and its name never changes.
 
+- **The copies on this device** *(v99; harness scenario `taps-copies`; `node tools/storage.mjs`)*: Settings → Backup and sync → In-browser snapshots has a button for each of the last fourteen days the app was open; one tap asks, then puts that day's deck in place of this one. Nothing of the copies is in `localStorage` (`zika_snap_v1`, `zika_pre_v69`, `zika_pre_spread` are gone once the app has been open for a moment; they are in the IndexedDB database `zika-copies`). With storage full and old copies still beside the deck, an answer is stored a moment later and no "not saved" banner shows; an app closed in the first 0.4 seconds of that loses no copy, and after that at most one, `pre:v69` first, so that the deck is stored; with nothing left to take away the banner shows as before.
+
 ## Devices and the report *(new in prompt 9 part 3; harness scenario `taps-devices`)*
 
 - **Where:** Settings → Backup and sync → Devices (the first card); "Copy a report" there and in Today's quiet line after an error.
@@ -427,6 +429,8 @@ Every drill has a way out in the middle of a round, "exit" in its top line (Read
 - **Today:** after an error caught while saving, syncing or migrating, a quiet line under the greeting: "Something went wrong while saving. Copy a report" with ✕. It stays, through reloads, until ✕.
 - **Must not:** contain the sync code or any card's word; show an Undo for an event that can no longer be undone; show the Today line without an error, or for being offline; change anything the app does when an error is caught.
 - **How to test:** two devices on a test room (never his): study on one with the other closed, open the other, check both rows and the merge event; Undo it. For the error line: in the console make `Storage.prototype.setItem` throw for `shida_b1_fsrs_v2`, grade a card, put it back.
+
+- **Storage** *(v99)*: each row says how much of Safari's 5 MB the device uses ("0.7 of 5 MB used"; a device on an older release says nothing), and the report has a line "Storage:" with the same, the number of daily copies, and whether the browser promised to keep it.
 
 ## voice.html *(walked)*
 

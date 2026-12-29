@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=98;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=99;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -25,7 +25,8 @@ function lessonPick(cur,js){
 const bookButtons=(cur,onclick)=>BOOKS.map(b=>'<button class="'+(cur===b.n?'on':'')+'" data-bk="'+b.n+'"'+(onclick?' onclick="'+onclick(b)+'"':'')+'>'+b.zh+' Book '+b.n+'</button>').join('');
 
 /* ============ SAFE STORAGE ============ */
-const store = (()=>{try{const t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage;}catch(e){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('storageBanner').style.display='block'});const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+const store = (()=>{try{const t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage;}catch(e){try{if(localStorage.length)return localStorage;}catch(e2){}   /* full to the last character is not switched off: the deck is there to be read, and room is made (js/copies.js) */
+  document.addEventListener('DOMContentLoaded',()=>{document.getElementById('storageBanner').style.display='block'});const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
 const KEY='shida_b1_fsrs_v2';
 
 /* ============ THIS DEVICE ============ */
@@ -45,6 +46,7 @@ const DEVICE={
 };
 
 /* ============ STATE ============ */
+let DECK_LEN=0;   /* the stored deck's length in characters (js/copies.js, cpUsed) */
 let S = {cards:{}, settings:{retention:0.9, modes:{rec:true,prod:true}, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
 /* The saved deck is read here, the moment S exists, and not at start-up: the page's buttons work as soon as their
    script has loaded, so a tap in the gap before js/boot.js runs must never find (and then save) an empty deck.
@@ -52,7 +54,7 @@ let S = {cards:{}, settings:{retention:0.9, modes:{rec:true,prod:true}, includeN
 function deckLoad(){
   try{
     const raw=store.getItem(KEY);
-    if(raw){const p=JSON.parse(raw); S={...S,...p, settings:{...S.settings,...(p.settings||{}), modes:{rec:true,prod:true,...((p.settings||{}).modes||{})}}};}
+    if(raw){DECK_LEN=raw.length; const p=JSON.parse(raw); S={...S,...p, settings:{...S.settings,...(p.settings||{}), modes:{rec:true,prod:true,...((p.settings||{}).modes||{})}}};}
     else{
       const old=store.getItem('shida_b1_fsrs_v1');
       if(old){ // migrate v1 (hw/mean/pin) -> v2 (rec/prod)
@@ -89,7 +91,9 @@ function deckStore(){
   if(!DECK_READY)return false;
   try{
     if(!DECK_EMPTY_OK&&!Object.keys(S.cards||{}).length){const old=store.getItem(KEY);if(old&&/"cards":\{"/.test(old)){DECK_HELD=true;return false;}}
-    store.setItem(KEY,JSON.stringify(S)); DECK_HELD=false;
+    const json=JSON.stringify(S);
+    for(;;)try{store.setItem(KEY,json);break;}catch(e){if(cpWait())return false;if(!cpRoom())throw e;}   /* no room: the copies beside the deck are on their way out, or make way one by one (js/copies.js) */
+    DECK_LEN=json.length; DECK_HELD=false; CP.wait=0;
   }catch(e){
     if(!DECK_UNSTORED){DECK_UNSTORED=Date.now();try{shSaveWarn();}catch(e2){}dvErr('saving',e);}   /* kept for the report once, not on every write that fails after it */
     return false;

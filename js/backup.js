@@ -1,8 +1,7 @@
-/* Backups: a file on disk the app keeps up to date (File System Access, where the browser has it), and a copy of
-   the deck in the browser for each of the last three days. */
+/* The backup file: a file on disk the app keeps up to date (File System Access, where the browser has it). The copies
+   the browser keeps for itself are in js/copies.js. */
 
 let bkHandle=null, bkTimer=null, bkNeedPerm=false, bkBusy=false, bkReady=false;   /* bkReady: the start has looked for the file he chose */
-const SNAPKEY='zika_snap_v1';
 
 function bkIDB(){return new Promise((res,rej)=>{
   let r;try{r=indexedDB.open('zika-bk',1);}catch(e){return rej(e);}
@@ -11,32 +10,6 @@ function bkIDB(){return new Promise((res,rej)=>{
 async function bkPut(h){try{const db=await bkIDB();return new Promise(res=>{const t=db.transaction('h','readwrite');t.objectStore('h').put(h,'file');t.oncomplete=()=>res(1);t.onerror=()=>res(0);});}catch(e){return 0;}}
 async function bkGet(){try{const db=await bkIDB();return new Promise(res=>{const t=db.transaction('h','readonly');const q=t.objectStore('h').get('file');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch(e){return null;}}
 async function bkDel(){try{const db=await bkIDB();return new Promise(res=>{const t=db.transaction('h','readwrite');t.objectStore('h').delete('file');t.oncomplete=()=>res(1);t.onerror=()=>res(0);});}catch(e){return 0;}}
-
-/* rolling in-browser snapshots — cheap insurance against a bad import or a glitch */
-/* a copy of the deck in the browser, one per day for three days, written at most every ten minutes */
-let snapLast=0;
-function snapshot(){
-  if(!DECK_READY||DECK_HELD)return;
-  const n=Date.now();if(n-snapLast<600000)return;snapLast=n;
-  try{
-    const k=dkey(new Date());
-    let snaps={}; try{snaps=JSON.parse(store.getItem(SNAPKEY)||'{}');}catch(e){}
-    snaps[k]=JSON.stringify(S);
-    const keys=Object.keys(snaps).sort();
-    while(keys.length>3){delete snaps[keys.shift()];}
-    store.setItem(SNAPKEY,JSON.stringify(snaps));
-  }catch(e){dvErr('saving',e);}
-}
-function snapList(){try{const s=JSON.parse(store.getItem(SNAPKEY)||'{}');return Object.keys(s).sort().reverse();}catch(e){return[];}}
-function snapRestore(k){
-  try{
-    const s=JSON.parse(store.getItem(SNAPKEY)||'{}');
-    if(!s[k])return;
-    if(!confirm('Restore your progress as it was on '+k+'? This replaces what is in this browser now.'))return;
-    const p=JSON.parse(s[k]); p.settings=Object.assign({},p.settings||{},voiceKeep(p));
-    const devs0=S.devs; S=p;DECK_EMPTY_OK=true;normalizeState(); dvCarry(devs0); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; sdDrop(); fbReplaced(); save(); alert('Restored '+k); renderSet(); 
-  }catch(e){alert('Could not restore that snapshot.');}
-}
 
 function bkSupported(){return typeof window!=='undefined'&&!!window.showSaveFilePicker;}
 async function bkChoose(){
@@ -106,8 +79,8 @@ function bkPanel(){
       ${on?`<button class="btn ghost sm" onclick="bkForget()">Turn off</button>`:`<button class="btn sm" onclick="bkChoose()" ${bkSupported()?'':'disabled'}>Choose file…</button>`}</div>
     ${on?`<div class="set-row"><div><b>Status</b><div class="d" id="bkStamp">${esc(bkAgo())}</div></div>
       ${bkNeedPerm?`<button class="btn sm" onclick="bkGrant()">Re-allow writing</button>`:`<button class="btn ghost sm" onclick="bkWrite().then(()=>renderSet())">Save now</button>`}</div>`:''}
-    <div class="set-row"><div><b>In-browser snapshots</b><div class="d">Automatic daily copies kept inside this browser — a safety net, not a substitute for the file above.</div></div>
-      <div class="row">${snapList().length?snapList().map(k=>`<button class="btn ghost sm" onclick="snapRestore('${k}')">${k.slice(5)}</button>`).join(''):'<span class="small muted">none yet</span>'}</div></div>
+    <div class="set-row"><div><b>In-browser snapshots</b><div class="d">A copy a day for the last fourteen days, kept inside this browser: a safety net, not a substitute for the file above.</div></div>
+      <div class="row" id="snapRow">${snapButtons()}</div></div>
     <div class="set-row"><div><b>Study data</b><div class="d">Your sessions and your answers as two tables for a spreadsheet: minutes, new characters, grades, seconds.</div></div>
       <button class="btn ghost sm" onclick="sdExport()">Export study data</button></div>
     <div class="set-row"><div><b>Manual copy</b><div class="d">A one-off file you can move to another device.</div></div>

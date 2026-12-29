@@ -2,9 +2,8 @@
    iPad for himself, so the deck says how each of them is doing, and one tap puts a plain-text summary on the clipboard.
 
      the devices   S.devs: one row per device that has saved this deck, keyed by its id (zika_device_id): its name, its
-                   kind, the release it last ran, when it last saved and synced, and what was written and studied that day as it
-                   saw it. A row is
-                   written by its own device only (dvStamp on every save, dvSynced on every sync) and travels with the
+                   kind, the release it last ran, when it last saved and synced, how much storage it uses (`kb`), and what
+                   was written and studied that day as it saw it. A row is written by its own device only (dvStamp on every save, dvSynced on every sync) and travels with the
                    deck; two copies are made one as a union, the row written later winning (mgDevs, js/merge.js), on
                    every path that replaces or merges the deck: taking the room's copy, a merge, Undo of a sync, Import,
                    a snapshot restored, Erase. A deck without the field has no rows yet: S.devs is made by the first save.
@@ -12,7 +11,7 @@
                    localStorage (zika_sync_events): never in the deck, never synced, never in a backup. Undo is offered
                    only on the one event the app can still undo (SYNC.revert, the deck before the last sync, kept for
                    this session).
-     caught errors an error caught while saving, syncing or migrating, the last five with their time, in localStorage
+     caught errors an error caught while saving, syncing, migrating or keeping a copy, the last five with their time, in localStorage
                    (zika_errors), device-local like the events; Today shows one quiet line until it is dismissed.
      the report    dvReport(): version, device, date, the day's work, the last seven days' records, the devices,
                    the sync events, the deck's flags and the errors. Never a card's contents, never the sync code. */
@@ -25,13 +24,13 @@ let DV_ERRS=null, DV_EVS=null;
 /* the rows of this deck, newest first, this device's on top; it runs what it runs, whatever its last save said */
 function dvRows(){
   const all=S.devs&&typeof S.devs==='object'?S.devs:{};
-  return Object.keys(all).filter(id=>all[id]&&typeof all[id]==='object').map(id=>Object.assign({id},all[id],id===DEVICE.id?{v:APP_VERSION}:{}))
+  return Object.keys(all).filter(id=>all[id]&&typeof all[id]==='object').map(id=>Object.assign({id},all[id],id===DEVICE.id?{v:APP_VERSION,kb:Math.round(cpUsed()/1024)}:{}))
     .sort((a,b)=>(b.id===DEVICE.id)-(a.id===DEVICE.id)||(b.at||0)-(a.at||0));
 }
 /* this device's row, written on every save (js/core.js, saveNow): what it is, what it runs, today's work as it sees it */
 function dvStamp(){
   const now=Date.now(), r=Object.assign({},(S.devs||{})[DEVICE.id]||{});
-  r.n=DEVICE.name; r.k=guessDevice(); r.v=APP_VERSION; r.at=now; r.sv=now;
+  r.n=DEVICE.name; r.k=guessDevice(); r.v=APP_VERSION; r.at=now; r.sv=now; r.kb=Math.round(cpUsed()/1024);
   try{const p=tmNow();r.day=p.day;r.done=p.done-p.again.length;r.min=sdSum(sdDay(p.day)).min;delete r.left;}catch(e){}
   S.devs=Object.assign({},S.devs||{}); S.devs[DEVICE.id]=r;
 }
@@ -49,6 +48,7 @@ function dvLine(r){
   bits.push(r.sv?'saved '+fmtT(r.sv):'not saved yet');
   bits.push(r.sy?'synced '+fmtT(r.sy):'not synced');
   if(/^\d{4}-\d\d-\d\d$/.test(r.day||''))bits.push((r.day===today?'today':tmWhen(r.day,today))+' '+(r.done||0)+' written'+(r.min?' · '+sdDur(r.min):''));
+  if(r.kb)bits.push(cpMb(r.kb*1024).replace(' MB','')+' of '+CP_LIMIT/1048576+' MB used');
   return bits.join(' · ');
 }
 function dvOlder(r){return (r.v||0)<APP_VERSION;}
@@ -147,6 +147,7 @@ function dvReport(){
   const fl=Object.keys(S.settings||{}).filter(k=>/^_/.test(k)).sort();
   add('Flags: '+(fl.length?fl.map(k=>S.settings[k]===1||S.settings[k]===true?k:k+'='+JSON.stringify(S.settings[k])).join(' '):'none'));
   let size=0; try{size=(store.getItem(KEY)||'').length;}catch(e){}
+  add('Storage: '+cpLine()+(CP.kept===null?'':CP.kept?' · the browser has promised to keep it':' · the browser may clear it when it runs short of room'));
   add('Deck: '+Object.keys(S.cards||{}).length+' cards · '+Math.round(size/1024)+' KB stored'+(DECK_UNSTORED?' · NOT SAVED since '+fmtT(DECK_UNSTORED):'')+(DECK_HELD?' · an empty deck was refused':''));
   add('');
   const er=dvErrs(); add('Errors caught (saving, syncing, migrating):'); if(!er.length)add('  none');
@@ -168,7 +169,7 @@ function dvCopyReport(){
 
 /* ---- Settings → Backup and sync → Devices ---- */
 function dvPanel(){
-  const a=shAbout('setDevices','Devices',`<p>Every device that has opened this deck has a row: the name it goes by, the release it last ran, when it last saved and synced, and what was written and studied on it on its last day. A device on an older release than this one is marked: open the app there with a connection and it updates; the mark goes with the next thing saved there.</p>
+  const a=shAbout('setDevices','Devices',`<p>Every device that has opened this deck has a row: the name it goes by, the release it last ran, when it last saved and synced, and what was written and studied on it on its last day. A device on an older release than this one is marked: open the app there with a connection and it updates; the mark goes with the next thing saved there. <b>MB used</b> is how much of the 5 MB that Safari allows a site the deck and its settings take on that device; the daily copies are kept apart and do not count.</p>
     <p><b>Sync events</b> are what sync did on this device. <b>Undo</b> shows on the last one while it can still be taken back.</p>
     <p><b>Copy a report</b> puts a short summary on the clipboard to paste to whoever is helping: versions, today’s numbers, the last week, these devices, sync, and any error caught. Never a card or the sync code.</p>`);
   const rows=dvRows().map(r=>shRow({cls:dvOlder(r)?'dvold':'',t:esc(r.n||r.k||'?')+(r.id===DEVICE.id?' <span class="dvme">this device</span>':'')+(dvOlder(r)?' <span class="dvtag">older version</span>':''),d:esc(dvLine(r)),r:''})).join('');

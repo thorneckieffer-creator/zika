@@ -63,12 +63,12 @@ function bootMigrate(){
   if(!S.settings._v31){S.settings._v31=1;}
   normalizeState();
   /* v69, the term system: the schedule is seeded and every started write card of a term word is given its rung on
-     the ladder (tmMigrate, js/term.js). Before anything is changed the whole deck is copied, as it stands, to its own
-     key on this device, and the Brain's time-lapse takes its picture. No card of another book is touched. Stored
+     the ladder (tmMigrate, js/term.js). Before anything is changed the whole deck is copied, as it stands, on this
+     device, and the Brain's time-lapse takes its picture. No card of another book is touched. Stored
      here and not pushed: this is not work the learner did (a deck taken from an older device is read the same way
      without the flag, by tmDerive). */
   if(!S.settings._v69){
-    try{if(store.getItem('zika_pre_v69')===null)store.setItem('zika_pre_v69',JSON.stringify(S));}catch(e){dvErr('migrating',e);}   /* the first copy is the one that is kept */
+    try{cpPre('zika_pre_v69');}catch(e){dvErr('migrating',e);}   /* the first copy is the one that is kept (js/copies.js) */
     try{takeSnapshot(true);}catch(e){dvErr('migrating',e);}
     S.settings._v69=1;
     try{tmMigrate();}catch(e){console.error(e);dvErr('migrating',e);}
@@ -114,7 +114,7 @@ function bootMigrate(){
   /* v88: the older books' wall, spread once per deck, from the day this first runs (tmWallDue, js/term.js):
      overdue cards and the February and March heaps get due days with no day over the older books' number, none in a
      review sweep or the fortnight before a final. Only `due` changes, and only on the older books' read and grammar
-     cards. The deck as it was is kept first under `zika_pre_spread`. Stored here only: a save would mark this device as
+     cards. The deck as it was is kept first (cpPre, js/copies.js). Stored here only: a save would mark this device as
      holding unsent work before it has heard the room, and a device that was behind would put its older settings and
      term dates over the others'. It goes with this device's next change; any other device spreads its own. */
   try{if(tmWallDue())saveLocal();}catch(e){console.error(e);dvErr('migrating',e);}
@@ -278,8 +278,8 @@ function bootListen(){
   window.addEventListener('pagehide',sdHold);
   /* flush on the way out */
   /* an answer the browser would not store (DECK_UNSTORED) is tried once more on the way out: there may be room by now */
-  ['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,()=>{if(DECK_UNSTORED)deckStore();clearTimeout(bkTimer);bkWrite();}));
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(DECK_UNSTORED)deckStore();clearTimeout(bkTimer);bkWrite();}});
+  ['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,()=>{if(DECK_UNSTORED||cpHurry())deckStore();clearTimeout(bkTimer);bkWrite();}));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(DECK_UNSTORED||cpHurry())deckStore();clearTimeout(bkTimer);bkWrite();}});
   /* first real click of the session re-arms the file permission if Chrome dropped it */
   document.addEventListener('click',function armOnce(){
     if(bkHandle&&bkNeedPerm&&S.settings.autoBackup)bkGrant();
@@ -384,7 +384,7 @@ function bootStart(){
       try{ const p=h.queryPermission?await h.queryPermission({mode:'readwrite'}):'granted';
            if(p==='granted'){bkWrite();} else {bkNeedPerm=true;} }catch(e){bkNeedPerm=true;}
     }
-    snapshot();
+    cpStart();   /* the copies of the deck this browser keeps (js/copies.js) */
     bkReady=true; if(view==='home'&&bkStale())renderHome();   /* the reminder, if no backup is a week old (homeBackup) */
   })();
   takeSnapshot(true);
