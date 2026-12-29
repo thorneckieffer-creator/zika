@@ -2,6 +2,14 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-30 — v103, Kate's words without the noise
+
+- **Cleaned here, not made again and not sent anywhere.** DeepFilterNet runs on this Mac for nothing; the words are paid for, and the service's own Voice Isolator costs credits.
+- **From the batches as they came, not from the clips.** The noise is learnt from the seconds between words, which the clips no longer have.
+- **A clip that measures worse in the clean sound keeps the old one** (eight).
+- **A pack may name the edition it had before** (`was`). It is the one piece of the old name that stays in the code: a device offline on the first morning still speaks as Kate, and the old 11 MB go once the new are stored. It is not a second way of playing; when every device has v103 the word can be deleted.
+- **It ships on his ear.** Numbers say the edges are ten decibels quieter; they do not say it is pleasanter.
+
 ## 2026-12-29 — v100, a copy a day in the room, is parked
 
 One dated copy of the deck a day in the sync room was built and failed the checker three times, so by Thorne's rule for the night it is not a release. It is whole on the local branch `parked/v100-backup`, with what is left to repair at the top of its hand-over note. The number 100 is not used again; when it is finished it takes the next free one. Until then the copies are those of v99, on each device, and the backup file.

@@ -3,6 +3,9 @@
    (docs/voice.md, "Kate"). Reads items.json and state.json under ~/.cache/zika-voice/kate/, writes chosen.json there.
 
      node tools/voice_kate_judge.mjs [-v]      -v lists every clip that is not good
+     node tools/voice_kate_judge.mjs --clean   the chosen clips after the cleaning (clean/) instead: a clip that was good
+                                               and is now flagged goes in kept.json, and keeps its old sound; so does one
+                                               that now measures the mainland way. chosen.json is not touched.
 
    A syllable passes when the coach would pass it (tcJudge 'ok'), or when it is a third tone that is measured as another
    low or falling one: a third tone that only falls low is normal Taiwan speech. Neutral tones are not graded.
@@ -16,13 +19,15 @@ import { statsOf } from './voice_audit.mjs';
 
 const HOME = join(homedir(), '.cache/zika-voice/kate'), json = f => JSON.parse(readFileSync(join(HOME, f), 'utf8'));
 const items = Object.fromEntries(json('items.json').map(i => [i.key, i])), { takes } = json('state.json');
-const cacheFile = join(HOME, 'tracks.json'), cache = existsSync(cacheFile) ? json('tracks.json') : {}, tracks = new Map();
+const CLEAN = process.argv.includes('--clean'), before = CLEAN ? json('chosen.json') : {};
+if (CLEAN) { const use = new Set(Object.values(before).map(c => c.file)); takes.splice(0, takes.length, ...takes.filter(t => use.has(t.file))); }
+const cacheFile = join(HOME, 'tracks.json'), cache = !CLEAN && existsSync(cacheFile) ? json('tracks.json') : {}, tracks = new Map();
 for (const t of takes) {
-  if (!cache[t.file]) { const w = readWav(join(HOME, 'take', t.file)), q = app.tcTrack(w.x, w.sr); cache[t.file] = { st: Array.from(q.st, v => isNaN(v) ? null : +v.toFixed(2)), rms: Array.from(q.rms, v => +v.toFixed(4)) }; }
+  if (!cache[t.file]) { const w = readWav(join(HOME, CLEAN ? 'clean' : 'take', t.file)), q = app.tcTrack(w.x, w.sr); cache[t.file] = { st: Array.from(q.st, v => isNaN(v) ? null : +v.toFixed(2)), rms: Array.from(q.rms, v => +v.toFixed(4)) }; }
   const q = cache[t.file], st = Float32Array.from(q.st, v => v === null ? NaN : v), voiced = Array.from(st).filter(v => !isNaN(v));
   tracks.set(t.file, { st, rms: q.rms, voiced, med: voiced.length ? voiced.slice().sort((a, b) => a - b)[voiced.length >> 1] : NaN });
 }
-writeFileSync(cacheFile, JSON.stringify(cache));
+if (!CLEAN) writeFileSync(cacheFile, JSON.stringify(cache));
 const sp = statsOf(tracks, [...tracks.keys()]);
 /* a Taiwan reading whose tone differs from the mainland one: unmeasured, it cannot be kept */
 const tonal = it => it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== 5 && it.ml[i] !== it.want[i]);
@@ -46,6 +51,13 @@ for (const [k, L] of Object.entries(by)) {
   L.sort((a, b) => a.n - b.n); first++; if (!L[0].bad && !L[0].tw) firstOk++;
   const b = L.slice().sort((x, y) => (x.tw - y.tw) || (x.bad - y.bad) || (y.score - x.score))[0];
   out[k] = { file: b.file, mode: b.mode, n: b.n, takes: L.length, good: !b.bad && !b.tw, status: b.status, want: items[k].want, heard: b.heard, out: b.tw, sec: b.sec, score: +b.score.toFixed(2) };
+}
+if (CLEAN) {
+  const L = Object.entries(before), kept = L.filter(([k, c]) => c.good && !out[k].good || !c.out && out[k].out).map(([k]) => k);
+  writeFileSync(join(HOME, 'kept.json'), JSON.stringify(kept));
+  console.log(`after the cleaning: ${L.filter(([, c]) => c.good).length} were good, ${L.filter(([k]) => out[k].good).length} are; ${kept.length} keep their old sound: ${kept.join(' ')}`);
+  console.log(`flagged before, good now: ${L.filter(([k, c]) => !c.good && out[k].good).length}`);
+  process.exit();
 }
 writeFileSync(join(HOME, 'chosen.json'), JSON.stringify(out, null, 0));
 const v = Object.entries(out), bad = v.filter(([, c]) => !c.good);

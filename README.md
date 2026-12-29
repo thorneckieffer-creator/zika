@@ -55,7 +55,7 @@ sw.js                 service worker: holds each release whole and serves it off
 manifest.webmanifest  install metadata
 voice.html            records a reference sentence for a cloned voice pack
 assets/
-  audio-kate.*        Taiwan voice Kate (ElevenLabs), every word + character
+  audio-kate2.*       Taiwan voice Kate (ElevenLabs), every word + character
   audio-tw.pack       zh-TW neural voice 曉臻 (female), 1,707 clips: words + characters
   audio-tw-index.json clip offsets into the pack
   audio-tw-m.*        zh-TW neural voice 雲哲 (male), same layout, offered in Settings when present

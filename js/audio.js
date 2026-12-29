@@ -20,8 +20,9 @@ function rankVoice(v){
 /* Bundled neural audio: one pack per voice (a single file of MP3 clips plus an index of offsets),
    with the system speech voice as the fallback for anything the pack does not hold. */
 /* `mb`: the size of the pack, for Settings → Offline & audio. `f` is what a device plays when it does not know a voice or cannot
-   load it, so its key never changes. A pack that is changed needs a new file name: a device keeps the copy it stored. */
-const VOICE_PACKS={k:{file:'audio-kate',name:'Kate',who:'female',mb:11},f:{file:'audio-tw',name:'曉臻',who:'female',mb:19},m:{file:'audio-tw-m',name:'雲哲',who:'male',mb:24},me:{file:'audio-me',name:'我的聲音',who:'your own voice',mb:20,unbuilt:1}};
+   load it, so its key never changes. A pack that is changed needs a new file name: a device keeps the copy it stored. `was`: the
+   name it had before; a device that stored that one speaks from it until the new one is stored, and then lets it go (packRetire). */
+const VOICE_PACKS={k:{file:'audio-kate2',was:'audio-kate',name:'Kate',who:'female',mb:12},f:{file:'audio-tw',name:'曉臻',who:'female',mb:19},m:{file:'audio-tw-m',name:'雲哲',who:'male',mb:24},me:{file:'audio-me',name:'我的聲音',who:'your own voice',mb:20,unbuilt:1}};
 function voiceId(){return VOICE_PACKS[S.settings.voicePack]?S.settings.voicePack:'f';}
 /* v84 made Kate the voice, once per deck (_v84, js/boot.js). A deck written by a release before that says nothing about
    her, so wherever one takes the place of this one (sync and its undo, an imported file, a snapshot) this device's voice
@@ -40,18 +41,27 @@ let APACK=null,APACKP=null,AIDX=null,AURL={},APACK_ID=null;
 function loadPack(){
   const want=voiceId();
   if(APACKP&&APACKP.want===want)return APACKP;
-  const get=v=>Promise.all([
-    fetch('assets/'+VOICE_PACKS[v].file+'-index.json').then(r=>{if(!r.ok)throw 0;return r.json()}),
-    fetch('assets/'+VOICE_PACKS[v].file+'.pack').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
-  ]).then(([idx,buf])=>({v,idx,buf}));
-  const pr=get(want).catch(e=>{if(want==='f')throw e;return get('f').then(got=>{pr.fell=true;return got;});})   /* a voice that cannot be loaded falls back to 曉臻, until voiceRetry */
+  const both=(v,ask,file)=>Promise.all(packFiles(file).map(ask)).then(([i,p])=>{if(!i||!i.ok||!p||!p.ok)throw 0;return Promise.all([i.json(),p.arrayBuffer()]);}).then(([idx,buf])=>({v,idx,buf}));
+  const get=v=>both(v,u=>fetch(u),VOICE_PACKS[v].file);
+  const pr=get(want).catch(e=>{const was=VOICE_PACKS[want].was;if(!was||!window.caches)throw e;return both(want,u=>caches.match(u),was).then(got=>{pr.fell=true;return got;});})   /* the edition this device stored earlier */
+    .catch(e=>{if(want==='f')throw e;return get('f').then(got=>{pr.fell=true;return got;});})   /* a voice that cannot be loaded falls back to 曉臻, until voiceRetry */
     .then(got=>{
       if(APACKP!==pr)return APACKP||false;                                /* the voice changed while this one was loading */
       for(const k in AURL)URL.revokeObjectURL(AURL[k]); AURL={}; for(const k in AUDIO_MISS)delete AUDIO_MISS[k];
-      AIDX=got.idx; APACK=got.buf; APACK_ID=got.v; return true;
+      AIDX=got.idx; APACK=got.buf; APACK_ID=got.v; if(!pr.fell)packRetire(got.v); return true;
     })
     .catch(()=>{if(APACKP===pr)APACKP=null;return false;});               /* a failed load is retried on the next play, not remembered */
   pr.want=want; APACKP=pr; return pr;
+}
+const packFiles=file=>['assets/'+file+'-index.json','assets/'+file+'.pack'];
+/* the earlier edition of a pack leaves the device once this one is stored whole. The worker stores what it fetched a moment
+   after the page has it, so on the first load this may find nothing yet: the next start does it. */
+async function packRetire(v){
+  const P=VOICE_PACKS[v]; if(!P.was||!window.caches)return;
+  try{
+    for(const u of packFiles(P.file))if(!(await caches.match(u)))return;
+    const c=await caches.open('zika-assets-v1'); for(const u of packFiles(P.was))await c.delete(u);
+  }catch(e){}
 }
 /* the chosen voice is asked for again after a fall-back: when the connection returns, and when he asks for it in Settings */
 function voiceRetry(){if(APACKP&&APACKP.fell)APACKP=null;}

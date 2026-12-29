@@ -242,7 +242,7 @@ if (WORDS && BOOKS) {
   if (COMPONENTS && strokes) { const off = [...chars].filter(c => strokes[c] && (COMPONENTS[c] || {}).n !== strokes[c].strokes.length); if (off.length) fail(`COMPONENTS: ${off.length} characters whose stroke count (n) is not strokes.json's: ${off.slice(0, 20).join('')} (run python3 tools/add_characters.py)`); }
 
   const wanted = new Set(); for (const w of WORDS) { const k = audioKey(w.t); if (k) wanted.add(k); } for (const c of chars) wanted.add(c);
-  for (const pack of ['audio-kate', 'audio-tw', 'audio-tw-m', 'audio-me']) {
+  for (const pack of ['audio-kate2', 'audio-tw', 'audio-tw-m', 'audio-me']) {
     const idxFile = `assets/${pack}-index.json`, packFile = `assets/${pack}.pack`;
     if (!existsSync(join(root, idxFile)) || !existsSync(join(root, packFile))) { note(`${pack}: not present`); continue; }
     const idx = JSON.parse(read(idxFile)), size = statSync(join(root, packFile)).size;

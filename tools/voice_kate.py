@@ -8,18 +8,20 @@
     $P tools/voice_kate.py join <file.mp3> <id>:<credits> …   split a joined download, cut every batch
     node tools/voice_kate_judge.mjs             measure every take, choose the best (chosen.json)
     $P tools/voice_kate.py report [lesson…]     where each lesson stands
-    $P tools/voice_kate.py pack                 write assets/audio-kate.pack and its index
+    $P tools/voice_kate.py clean                the noise off every recording, and every chosen take cut again (clean/)
+    node tools/voice_kate_judge.mjs --clean     measure those; a good clip that is now flagged keeps its old sound (kept.json)
+    $P tools/voice_kate.py pack                 write assets/audio-kate2.pack and its index
 
 Recording itself is done through the ElevenLabs connector, by hand: one `creative_generate_speech` a batch (one take),
 then one sandbox run that puts up to twenty finished batches in one file, three seconds of silence after each."""
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 
 import applib
+import voice_clean as vc
 
 HOME = Path.home() / '.cache/zika-voice/kate'
 SIZE, LEAD, SR = 23, '你好', 24000
@@ -88,16 +90,15 @@ def cmd_next(lessons):
     save(st)
 
 
-def decode(mp3):
-    wav = mp3.with_suffix('.wav')
-    subprocess.run(['afconvert', '-f', 'WAVE', '-d', f'LEI16@{SR}', '-c', '1', str(mp3), str(wav)], check=True)
-    b = wav.read_bytes(); wav.unlink()
-    p = b.index(b'data') + 8
-    return np.frombuffer(b[p:p + (len(b) - p) // 2 * 2], dtype='<i2').astype(np.float32) / 32768
-
-
 def cut(x, n):
     """n pieces of speech, cut at the n-1 longest silences. Returns (pieces, why not, shortest pause used, longest not used)."""
+    at, why, least, rest = spans(x, n)
+    hop = SR // 100
+    return at and [x[max(lo, s - 5) * hop:min(hi, e + 9) * hop] for s, e, lo, hi in at], why, least, rest
+
+
+def spans(x, n):
+    """Where those pieces are, in frames of 10 ms: (first, last, no earlier than, no later than) each."""
     hop = SR // 100
     m = len(x) // hop
     rms = np.sqrt((x[:m * hop].reshape(m, hop) ** 2).mean(1) + 1e-12)
@@ -125,20 +126,13 @@ def cut(x, n):
         s, e = runs[a][0], runs[k][1]
         lo = 0 if a == 0 else (runs[a - 1][1] + s) // 2
         hi = m if k == len(runs) - 1 else (e + runs[k + 1][0]) // 2
-        out.append(x[max(lo, s - 5) * hop:min(hi, e + 9) * hop]); a = k + 1
+        out.append((s, e, lo, hi)); a = k + 1
     return out, None, least, rest
-
-
-def write_wav(path, x):
-    import wave
-    with wave.open(str(path), 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
 
 
 def cmd_join(args):
     st, items = load(STATE, None), {i['key']: i for i in load(ITEMS, [])}
-    x, parts = decode(Path(args[0])), [a.split(':') for a in args[1:]]
+    x, parts = vc.decode(Path(args[0])), [a.split(':') for a in args[1:]]
     # the joined file has three seconds of nothing after each batch; no pause inside a batch is near that long
     hop = SR // 100; m = len(x) // hop
     quiet = np.sqrt((x[:m * hop].reshape(m, hop) ** 2).mean(1)) < 0.0012
@@ -160,7 +154,7 @@ def cmd_join(args):
         if cr:
             b['credits'] = float(cr[0])
         x = whole[edges[n]:edges[n + 1]]
-        write_wav(HOME / 'raw' / f'{bid}.wav', x)
+        vc.write_wav(HOME / 'raw' / f'{bid}.wav', x)
         pieces, why, least, rest = cut(x, len(b['keys']) + 1)
         if pieces is None:
             b['status'] = 'not cut'; st.setdefault('split', []).extend(b['keys'])
@@ -170,7 +164,7 @@ def cmd_join(args):
         for k, (key, mode, y) in enumerate(zip(b['keys'], b['modes'], pieces[1:])):
             n = 1 + sum(1 for t in st['takes'] if t['key'] == key)
             name = f'{bid}-{k + 1:02d}.wav'
-            write_wav(HOME / 'take' / name, y)
+            vc.write_wav(HOME / 'take' / name, y)
             sec, syl = len(y) / SR, max(1, len(items[key]['syl']))
             if not 0.14 <= sec / syl <= 0.95:
                 odd.append(f'{key} {sec:.2f}s')
@@ -194,23 +188,41 @@ def cmd_report(lessons):
               '· left out:', ' '.join(i['key'] for i, x in zip(I, c) if x and x['out']))
 
 
+def cmd_clean():
+    """Every chosen take again, out of its recording without the noise. The cut is found on the recording as it came, so
+    it is the same cut; only the ending may run longer, until she has really stopped."""
+    st, chosen = load(STATE, None), load(HOME / 'chosen.json', {})
+    print(vc.clean(sorted((HOME / 'raw').glob('k*.wav')), HOME / 'raw-clean'), 'recordings cleaned')
+    (HOME / 'clean').mkdir(exist_ok=True)
+    use = {c['file'] for c in chosen.values()}
+    for bid, b in st['batches'].items():
+        if b['status'] != 'cut' or not any(f.startswith(bid + '-') for f in use):
+            continue
+        raw, x = vc.read_wav(HOME / 'raw' / f'{bid}.wav'), vc.read_wav(HOME / 'raw-clean' / f'{bid}.wav')
+        at, why, _, _ = spans(raw, len(b['keys']) + 1)
+        if not at:
+            raise SystemExit(f'{bid} does not cut as it did: {why}')
+        rms = vc.frames(x)
+        for k, (s, e, lo, hi) in enumerate(at[1:]):
+            name = f'{bid}-{k + 1:02d}.wav'
+            if name in use:
+                loud = np.percentile(rms[s:e], 85)
+                was = max(lo, s - 5) + -(-len(vc.read_wav(HOME / 'take' / name)) // vc.HOP)      # never shorter than it was
+                end = min(hi, max(vc.ending(rms, e, hi, loud) + 5, was))
+                start = max(lo, min(vc.beginning(rms, s, lo, loud) - 2, s - 5))
+                vc.write_wav(HOME / 'clean' / name, x[start * vc.HOP:end * vc.HOP])
+    print(len(list((HOME / 'clean').glob('*.wav'))), 'clips cut again')
+
+
 def cmd_pack():
-    import lameenc
-    items, chosen = load(ITEMS, []), load(HOME / 'chosen.json', {})
+    items, chosen, kept = load(ITEMS, []), load(HOME / 'chosen.json', {}), set(load(HOME / 'kept.json', []))
     clips = {}
     for i in items:
         c = chosen.get(i['key'])
         if not c or c['out']:
             continue
-        b = (HOME / 'take' / c['file']).read_bytes()
-        x = np.frombuffer(b[b.index(b'data') + 8:], dtype='<i2').astype(np.float32) / 32768
-        hop = SR // 100; m = len(x) // hop
-        rms = np.sqrt((x[:m * hop].reshape(m, hop) ** 2).mean(1))
-        gain = 0.11 / max(1e-4, float(np.percentile(rms, 85)))                # the same loudness for every clip …
-        x = x * min(gain, 0.95 / max(1e-4, float(np.abs(x).max())))           # … without clipping
-        k = SR // 200; x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
-        e = lameenc.Encoder(); e.set_bit_rate(48); e.set_in_sample_rate(SR); e.set_channels(1); e.set_quality(2); e.silence()
-        clips[i['key']] = bytes(e.encode((x * 32767).astype('<i2').tobytes()) + e.flush())
+        x = vc.read_wav(HOME / ('take' if i['key'] in kept else 'clean') / c['file'])
+        clips[i['key']] = vc.mp3(vc.finish(x))
     index, buf = {}, bytearray()
     for k in sorted(clips):
         index[k] = [len(buf), len(clips[k])]; buf += clips[k]
@@ -221,11 +233,11 @@ def cmd_pack():
     for base, k in first.items():
         if k in index and base not in index:
             index[base] = index[k]
-    (applib.ROOT / 'assets/audio-kate.pack').write_bytes(bytes(buf))
-    (applib.ROOT / 'assets/audio-kate-index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (applib.ROOT / 'assets/audio-kate2.pack').write_bytes(bytes(buf))
+    (applib.ROOT / 'assets/audio-kate2-index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(clips), 'clips,', len(index), 'keys,', f'{len(buf) / 1e6:.1f} MB')
 
 
 if __name__ == '__main__':
     cmd, args = (sys.argv + [''])[1], sys.argv[2:]
-    {'next': lambda: cmd_next(args), 'join': lambda: cmd_join(args), 'report': lambda: cmd_report(args), 'pack': cmd_pack}.get(cmd, lambda: print(__doc__))()
+    {'next': lambda: cmd_next(args), 'join': lambda: cmd_join(args), 'report': lambda: cmd_report(args), 'clean': cmd_clean, 'pack': cmd_pack}.get(cmd, lambda: print(__doc__))()

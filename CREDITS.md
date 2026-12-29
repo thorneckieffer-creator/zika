@@ -10,7 +10,7 @@ What 字卡 is made of that is not its own, where it comes from, and on what ter
 | Word levels and frequency | `data/levels.js` | 《TBCL華語文詞表2026修訂版》 and 《通用詞頻表》, 國家教育研究院, <https://coct.naer.edu.tw/page.jsp?ID=41> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Band number of a course word | `data/levels.js` | 《華語八千詞表》, 國家華語測驗推動工作委員會 | No licence is given, so only the number per course word is kept, never the list |
 | Word lists of the course | `data/words.js`, `data/course.js` | *A Course in Contemporary Chinese* 當代中文課程, 國立臺灣師範大學國語教學中心, 聯經出版 | The publisher's. Only words, readings, parts of speech and short meanings are used. No dialogue, reading, exercise or example sentence of the book is here |
-| Voice "Kate" | `assets/audio-kate.*` | Made with [ElevenLabs](https://elevenlabs.io/) | Under the terms of the account that made it |
+| Voice "Kate" | `assets/audio-kate2.*` | Made with [ElevenLabs](https://elevenlabs.io/) | Under the terms of the account that made it |
 | Voices 曉臻 and 雲哲 | `assets/audio-tw.*`, `assets/audio-tw-m.*` | Microsoft's speech service, through `edge-tts` | Microsoft's; made for personal study |
 | Stroke animation | `assets/hanzi-writer.min.js` | [Hanzi Writer](https://hanziwriter.org/) 3.7.3 | MIT |
 | QR codes | `assets/qrcode.min.js` | qrcode-generator 1.4.4, Kazuhiko Arase | MIT |

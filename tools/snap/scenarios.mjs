@@ -780,7 +780,7 @@ export const scenarios = [
           down = false; window.dispatchEvent(new Event('online')); asked.length = 0; const l5 = LESSON_WORDS[BOOKS.find(b => b.n === 3).first + 4]; clips = 0;
           for (const w of l5) { speakWord(w.id); await K.wait(12); } await K.wait(300);
           K.ok(APACK_ID === 'k', 'Kate was not asked for again when the connection came back'); K.ok(asked.length === 2, 'the pack was asked for ' + asked.length + ' times, not once with its index: ' + asked.join(' '));
-          K.ok(clips === l5.length && !said.length, 'Lesson 5: ' + clips + ' of ' + l5.length + ' words from the pack, the device said ' + said.join(' ')); K.ok(awVoiceName(audioVoice(l5[0].t)) === 'Kate (audio-kate)', 'a mark does not name Kate');
+          K.ok(clips === l5.length && !said.length, 'Lesson 5: ' + clips + ' of ' + l5.length + ' words from the pack, the device said ' + said.join(' ')); K.ok(awVoiceName(audioVoice(l5[0].t)) === 'Kate (audio-kate2)', 'a mark does not name Kate');
           return [l5.length, clips, asked] } finally { window.fetch = F; window.Audio = A; window.speakText = T; }`, noShot: true },
     { name: 'her-pitch-and-the-reading', js: `const ns = await tcNativeStats(); K.ok(TC_NATIVE.k && ns.sd > 1 && ns.sd < 7 && ns.base > 5 && ns.base < 25, 'no pitch range of her own: ' + JSON.stringify(ns));
         const one = await tcClip({ t: '種', p: 'zhòng' }), other = await tcClip({ t: '種', p: 'zhǒng' }); K.ok(one && other && one.x.length !== other.x.length, 'both readings of 種 are drawn from one clip');

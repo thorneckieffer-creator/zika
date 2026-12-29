@@ -2,7 +2,7 @@
 
 The voice area: `assets/audio-*`, `voice.html`, `tools/build_voice_pack.py`, `tools/build_voice_pack_breezy.py`, `tools/build_voice_staged.sh`, `tools/build_readings.py`, `tools/content/readings.json`, `tools/voice_audit.mjs` and `tools/voice_listen.html` (the packs measured against the answer key, and the page a native listener marks them on), `tools/voice_v1.mjs` and `tools/content/voice_v1_words.txt` (the side-by-side test of sources), and the audio functions in `js/audio.js` (`VOICE_PACKS`, `loadPack`, `playBundled`, `playAudio`, `pyKey`, `setVoice`). How playback falls through from pack to system voice is in [architecture.md](architecture.md#audio-playback).
 
-Four slots in `VOICE_PACKS`: `k` (`audio-kate`, Kate, his voice since v84), `f` (`audio-tw`, 曉臻, what a device plays when it does not know a voice or cannot load it), `m` (`audio-tw-m`, 雲哲) and `me` (`audio-me`, Thorne's own cloned voice). Settings offers only the packs whose index file exists. A clip key is the word's Han characters; words that share characters but not sound also have `字@pinyin` keys (`pyKey()` in the app, `py_id()` in the builder), and `speakWord` passes the word's pinyin so the right one plays.
+Four slots in `VOICE_PACKS`: `k` (`audio-kate2`, Kate, his voice since v84), `f` (`audio-tw`, 曉臻, what a device plays when it does not know a voice or cannot load it), `m` (`audio-tw-m`, 雲哲) and `me` (`audio-me`, Thorne's own cloned voice). Settings offers only the packs whose index file exists. A clip key is the word's Han characters; words that share characters but not sound also have `字@pinyin` keys (`pyKey()` in the app, `py_id()` in the builder), and `speakWord` passes the word's pinyin so the right one plays.
 
 Two builders:
 
@@ -178,7 +178,7 @@ One card a word, with the reading it should have; under it the sources' clips as
 
 Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **In the app since v84, as his voice. Nobody has listened to the clips yet:** the listening page waits for a native ear. The app never calls ElevenLabs: the pack is a static file like the others.
 
-**What there is.** `assets/audio-kate.pack` and its index: 2,438 clips under 2,444 keys, 11.1 MB, mono, 24 kHz, trimmed and levelled. Every word and single character of Book 3 Lessons 1–8, Book 2 and Book 1. 種, 長, 得, 了 and 當 have a clip for each reading (`字@pinyin`). Nothing was left out.
+**What there is.** `assets/audio-kate2.pack` and its index: 2,438 clips under 2,444 keys, 11.5 MB, mono, 24 kHz, cleaned, trimmed and levelled. Every word and single character of Book 3 Lessons 1–8, Book 2 and Book 1. 種, 長, 得, 了 and 當 have a clip for each reading (`字@pinyin`). Nothing was left out.
 
 **In the app (v84).** The migration `_v84` (`js/boot.js`) sets `S.settings.voicePack` to `k` once per deck and changes nothing else. A deck from an older release (sync and its undo, an imported file, an in-browser snapshot) does not take her away (`voiceKeep`). A device on an older release does not know `k` and plays 曉臻. When her pack cannot be loaded 曉臻 plays, and Kate is asked for again when the connection returns or he presses her button (`voiceRetry`). `audioClip(text, pinyin)` names the clip for a reading, for the speaker and the tone coach alike, so 種 zhòng is drawn from its own clip; before, the coach drew zhǒng. Her pitch, as the coach measures it: middle 14.9 semitones, spread 3.9. Her clips are trimmed, about 0.8 s for a two-character word where the others hold 1.9 s with their silence; Settings → Audio speed slows all of them.
 
@@ -196,6 +196,22 @@ Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-ka
 | Taiwan readings measured the mainland way | 0 |
 
 A flag is a suspect, not a verdict: the analysis itself misses 12–15% of a new voice's correct syllables. A third tone that only falls low is counted as right. The 13 Taiwan readings still flagged measure as neither reading, so the rule that leaves a mainland reading out did not apply to them; all 104 are on the listening page. One spelling test was also transcribed: 14 of 15 words came back as the right syllables.
+
+### A clean sound (v103)
+
+He heard a hiss and a click at the edges of some words. The clips were cut out of whole batches, and what is between two words there is the model's own breath and room, lifted with the word when it was levelled. `tools/voice_clean.py` goes back to the batches as they came, takes the noise out with DeepFilterNet (free, on this Mac), looks for each word's edges again in the clean sound, fades in and out, and levels last, so the noise is never lifted. No credit was spent and no word was made again.
+
+| 2,438 clips | v84 | v103 |
+|---|---|---|
+| Noise at the edges, below the voice (median) | 49.4 dB | 59.9 dB |
+| Clips with noise less than 35 dB below the voice | 260 | 63 |
+| … less than 30 dB below | 75 | 7 |
+| Clips cut shorter | | 0 |
+| Good by the tone measurement | 2,274 | 2,268 |
+
+Eight words measured worse in the clean sound and keep the old one: 隨便, 日文, 大吉大利, 營養, 好不好, 右邊, 我就是, 傳統. **These are measurements. Whether it sounds better is for his ear:** the first part of `~/Desktop/kate-check-2/index.html` plays twenty of the noisiest words, before and after, without saying which is which. If he prefers the old ones, v103 does not ship. The checker found thirteen words where the filter also took 10 to 13 dB off a stretch of the voice, mostly the h- at the start (呼 糊 湖 忽 或 糊塗 乎 戶 括 坡 回收 回國, and the end of 合); they are on the page too, and the ones he hears as better before go into `kept.json` and the pack is made again.
+
+The pack has a new name, `audio-kate2`, by the rule above. A device speaks from the old one until the new one is stored whole and then deletes the old (`was` in `VOICE_PACKS`, `packRetire`, `js/audio.js`), so nobody is without a voice and nobody keeps both.
 
 **What it cost**: see [costs.md](costs.md). 171 batches of up to 23 words.
 

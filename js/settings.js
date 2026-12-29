@@ -221,7 +221,7 @@ async function preloadOffline(btn){
   try{
     say('Loading voice pack…'); voiceRetry(); const ok=await loadPack(); if(!ok||APACKP.fell)throw new Error('voice pack');
     say('Loading stroke data…'); await loadStrokes(); await ensureHW();
-    if('caches' in window){const c=await caches.open('zika-assets-v1'),f='assets/'+VOICE_PACKS[APACK_ID||'f'].file;await c.addAll([f+'.pack',f+'-index.json',STROKES_URL,'assets/hanzi-writer.min.js']);if(!(await c.match(DC.url)))await c.add(DC.url);}
+    if('caches' in window){const c=await caches.open('zika-assets-v1'),f='assets/'+VOICE_PACKS[APACK_ID||'f'].file;await c.addAll([f+'.pack',f+'-index.json',STROKES_URL,'assets/hanzi-writer.min.js']);if(!(await c.match(DC.url)))await c.add(DC.url);packRetire(APACK_ID);}
     S.settings.preloadedAt=Date.now(); save(); say('Ready offline ✓'); toast('Voice pack, strokes and dictionary are stored on this device');
   }catch(e){say('Could not preload — try on wifi');}
 }

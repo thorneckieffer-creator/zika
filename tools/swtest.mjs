@@ -117,7 +117,8 @@ try {
     await js(`localStorage.clear(); const fx = ${JSON.stringify(fx)}; for (const k in fx) localStorage.setItem(k, fx[k]);
       localStorage.setItem('zika_sync_code', ${JSON.stringify(CODE)});
       if (${fromV} < 99) for (const k of ['zika_pre_v69', 'zika_pre_spread']) localStorage.setItem(k, fx.shida_b1_fsrs_v2 + ' '.repeat(k.length));   /* as a device that lived through v69 and v88 holds them */
-      await (await caches.open('zika-assets-v1')).put('assets/swtest-marker', new Response('kept'));
+      const as = await caches.open('zika-assets-v1'); await as.put('assets/swtest-marker', new Response('kept'));
+      if (${fromV} < 103) { await as.put('assets/audio-kate-index.json', new Response('{"謝謝":[0,3]}')); await as.put('assets/audio-kate.pack', new Response('old')); }   /* her pack, stored by an earlier release (the packs themselves are not copied here) */
       return 1`);
     await open();
     ok('the earlier release opens the deck', await until(`typeof S !== "undefined" && Object.keys(S.cards).length === ${Object.keys(JSON.parse(fx.shida_b1_fsrs_v2).cards).length} && !!document.querySelector("#vHome .card")`));
@@ -160,6 +161,16 @@ try {
     ok('no part of the deck is missing and no migration runs again', before.keys.split(' ').every(k => after.keys.split(' ').includes(k)) && before.flags.split(' ').every(f => after.flags.split(' ').includes(f)), `flags: ${after.flags}`);
     ok('the sync code, the device id and the look are kept', after.code === CODE && after.device === before.device && after.look === before.look);
     ok('the page is linked to the same room', await js(`return typeof SYNC !== 'undefined' && SYNC.code === ${JSON.stringify(CODE)}`));
+    /* v103: her pack has a new file name. Until the new one is stored the old one speaks; then it leaves the device */
+    if (fromV < 103) {
+      const packs = `(async () => { const ok = await loadPack(), at = async u => !!(await caches.match(u)); return { ok, v: APACK_ID, text: APACK && new TextDecoder().decode(APACK), was: await at('assets/audio-kate.pack') && await at('assets/audio-kate-index.json'), now: await at('assets/audio-kate2.pack') && await at('assets/audio-kate2-index.json') }; })()`;
+      let p = await js(`return await ${packs}`);
+      ok('the new pack cannot be had: the stored one speaks, and stays', p.ok && p.v === 'k' && p.text === 'old' && p.was && !p.now, JSON.stringify(p));
+      writeFileSync(join(dir, 'assets/audio-kate2-index.json'), '{"謝謝":[0,3]}'); writeFileSync(join(dir, 'assets/audio-kate2.pack'), 'new');
+      await open(); await js(`return await ${packs}`); await sleep(500); await open(); await js(`return await ${packs}`); await sleep(500);
+      p = await js(`return await ${packs}`);
+      ok('the new pack is stored: it speaks, and the old one is gone from the device', p.ok && p.v === 'k' && p.text === 'new' && !p.was && p.now && await js(`return !(await caches.match('assets/audio-kate.pack')) && !(await caches.match('assets/audio-kate-index.json'))`), JSON.stringify(p));
+    }
     if (after.settings !== before.settings) { const a = JSON.parse(after.settings), b = JSON.parse(before.settings); console.log('    settings that differ: ' + [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => `${k}: ${JSON.stringify(b[k])} → ${JSON.stringify(a[k])}`).join(', ')); }
     if (after.stores !== before.stores) console.log(`    stored keys: ${before.stores}  →  ${after.stores}`);
     await srv.close();

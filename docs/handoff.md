@@ -4,17 +4,25 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101 and v102**, the overnight build. v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
+**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101, v102** (the overnight build of 28 December) **and v103** (Kate's words without the noise, below). v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
 
 1. **Thursday evening, 31 December: v99** (room to save). `git push origin be56fea:main`. He had asked for part 2 with it; that is parked. After it, every device is opened once, online.
 2. **After his test on 4 January: v101 and v102**, and the notes and housekeeping after them (`git push origin main`).
 3. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
+
+4. **v103 only after his ears**: parts 1 and 1b of `~/Desktop/kate-check-2/index.html`. If he hears the cleaned words as better it goes with the push in step 2, or after it.
 
 **v99 must be live before 5 January** at the latest: v98 can run out of room to save from the first days of January on.
 
 **Not tested by anyone, for all three:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
 **Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
+
+## v103 (prompt 16, Release A): Kate's words without the noise
+
+- **What it is:** the same 2,438 clips, cleaned from the batches they were cut from, as `audio-kate2` ([voice.md](voice.md#a-clean-sound-v103)). No credit spent. A device keeps the old pack until the new one is stored.
+- **Tested:** the release check, the worker's test from v98 and from v102, the harness (only the version number, "23 MB", her pitch figures and the known unsteady `area-review` runs differ), WebKit (233 checks), and the checker's PASS on its first look.
+- **Not tested:** how it sounds. The checker's thirteen softened words (呼 糊 湖 忽 或 糊塗 乎 戶 括 坡 回收 回國 合) are part 1b of the page. The ones he prefers as before: add them to `~/.cache/zika-voice/kate/kept.json`, run `voice_kate.py pack`, and because no device has `audio-kate2` before the push the name can stay.
 
 ## v102 (overnight build, part 4): small faults
 

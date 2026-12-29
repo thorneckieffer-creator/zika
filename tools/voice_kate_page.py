@@ -34,8 +34,8 @@ def main():
     if (OUT / 'clips').exists():
         shutil.rmtree(OUT / 'clips')                      # only this tool writes there
     (OUT / 'clips').mkdir(parents=True)
-    index = json.loads((vk.applib.ROOT / 'assets/audio-kate-index.json').read_text(encoding='utf-8'))
-    pack = (vk.applib.ROOT / 'assets/audio-kate.pack').read_bytes()
+    index = json.loads((vk.applib.ROOT / 'assets/audio-kate2-index.json').read_text(encoding='utf-8'))
+    pack = (vk.applib.ROOT / 'assets/audio-kate2.pack').read_bytes()
     rows, n = [], 0
     for title, note, group in (('Taiwan readings', 'Does she say it the way the pinyin has it?', tw),
                                ('Still doubtful', 'The measurement did not agree with the tones, after three takes.', flagged),
