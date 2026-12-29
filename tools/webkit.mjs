@@ -157,7 +157,7 @@ if (!opt('start')) {
   const fixture = n => n ? JSON.parse(readFileSync(join(here, 'tools/snap/fixtures', n + '.json'), 'utf8')) : {};
   const work = scenarios.filter(sc => !sc.name.startsWith('__') && (only ? only.split(',').some(o => sc.name.includes(o)) : !ELSEWHERE.test(sc.name)) && (sc.steps || []).length).flatMap(sc => (sc.sizes || ['phone', 'tablet']).map(z => [sc, z]));
   if (shots) mkdirSync(shots, { recursive: true });
-  async function scenario([sc, z]) {
+  async function scenario([sc, z], run) {
     const v = SNAP[z], bad = [], ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, hasTouch: true, isMobile: v.mobile, serviceWorkers: 'block', timezoneId: 'Asia/Taipei', colorScheme: sc.scheme || 'light', reducedMotion: sc.motion ? 'no-preference' : 'reduce' });
     let steps = 0;
     try {
@@ -176,18 +176,26 @@ if (!opt('start')) {
         if (shots) await page.screenshot({ path: join(shots, `${sc.name}.${z}.${String(i).padStart(2, '0')}-${st.name}.png`.replace(/[^\w.\-]+/g, '_')) });
       }
     } catch (e) { bad.push('stopped: ' + String(e.message).split('\n')[0].slice(0, 260)); }
-    await ctx.close(); ok(`${sc.name} · ${z}: ${steps} steps`, !bad.length, bad.slice(0, 6).join('\n      '));
+    if (run.froze) return;
+    await ctx.close(); if (!run.froze) ok(`${sc.name} · ${z}: ${steps} steps`, !bad.length, bad.slice(0, 6).join('\n      '));
   }
-  /* a new browser every forty: one that has run a couple of hundred falls over ("browser has been closed") */
-  const jobs = +opt('jobs', 6);
-  for (let from = 0; from < work.length; from += 40) {
-    const part = work.slice(from, from + 40); let next = 0;
-    if (from) { await browser.close(); browser = await webkit.launch(); }
-    await Promise.all(Array.from({ length: jobs }, async () => { while (next < part.length) await scenario(part[next++]); }));
+  /* a new browser every forty: one that has run a couple of hundred falls over ("browser has been closed"). One that freezes says
+     nothing at all, for ever (29 December 2026, three hours): a scenario has two minutes, then a new browser and once more. */
+  const jobs = +opt('jobs', 6), LIMIT = 120000, within = (p, ms) => { let t; return Promise.race([p.then(() => true), new Promise(r => { t = setTimeout(r, ms, false); })]).finally(() => clearTimeout(t)); };
+  const froze = new Map();
+  for (let left = work, first = true; left.length; first = false) {
+    const part = left.slice(0, 40), again = []; let next = 0, stuck = false;
+    if (!first) { await within(browser.close().catch(() => {}), 10000); browser = await webkit.launch(); }
+    await Promise.all(Array.from({ length: jobs }, async () => { while (next < part.length && !stuck) {
+      const w = part[next++], run = { froze: false }; if (await within(scenario(w, run), LIMIT)) continue;
+      run.froze = stuck = true; const n = (froze.get(w) || 0) + 1, name = `${w[0].name} · ${w[1]}`; froze.set(w, n);
+      if (n < 2) { again.push(w); console.log(`  · ${name}: no answer in two minutes, once more in a new browser`); } else ok(name, false, 'the browser froze twice');
+    } }));
+    left = [...again, ...part.slice(next), ...left.slice(40)];
   }
 }
 
-await browser.close(); await srv.close();
+await Promise.race([browser.close().catch(() => {}), new Promise(r => setTimeout(r, 10000))]); await srv.close();
 const failed = results.filter(r => !r).length;
 console.log(failed ? `\nFAILED — ${failed} of ${results.length}` : `\nOK — ${results.length} checks`);
 process.exit(failed ? 1 : 0);
