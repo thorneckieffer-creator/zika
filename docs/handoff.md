@@ -4,16 +4,15 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v98** (28 December 2026). **Built, checked and committed on `main`, not pushed: v99, v101, v102** (the overnight build of 28 December) **and v103 and v104** (Kate's words without the noise, and Lesson 5's sentences in her voice, below). v100 (a copy a day in the room) is parked, below. Nothing goes to GitHub before his yes. The order he gave:
+**Live: v104** (pushed 30 December 2026, on his word "push it all": v99, v101, v102, v103 and v104 together). v100 (a copy a day in the room) is parked, below. The next push waits for his yes again.
 
-1. **Thursday evening, 31 December: v99** (room to save). `git push origin be56fea:main`. He had asked for part 2 with it; that is parked. After it, every device is opened once, online.
-2. **After his test on 4 January: v101 and v102**, and the notes and housekeeping after them: `git push origin 2f92bde:main`. **Not `main` itself: that would send v103 and v104 too.**
-3. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
-4. **v103 only after his ears**: parts 1 and 1b of `~/Desktop/kate-check-2/index.html` (`git push origin b535eaa:main`). **v104 after it** (`git push origin main`): it stands on v103. If he does not want the cleaned words, tell the next session: the old clips go into the same new file, and v104 goes out with them.
+What is still his to do:
 
-**v99 must be live before 5 January** at the latest: v98 can run out of room to save from the first days of January on.
+1. **Open every device once, online**, so that each takes the release.
+2. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
+3. **His ears on Kate**: `~/Desktop/kate-check-2/index.html`. v103 and v104 went out before anyone had listened. The words he prefers as before go back in through `kept.json` (v103, below); **the pack is on devices now, so a changed pack needs a new name**.
 
-**Not tested by anyone, for all three:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
+**Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
 **Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
 
@@ -33,7 +32,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 - **What it is:** the same 2,438 clips, cleaned from the batches they were cut from, as `audio-kate2` ([voice.md](voice.md#a-clean-sound-v103)). No credit spent. A device keeps the old pack until the new one is stored.
 - **Tested:** the release check, the worker's test from v98 and from v102, the harness (only the version number, "23 MB", her pitch figures and the known unsteady `area-review` runs differ), WebKit (233 checks), and the checker's PASS on its first look.
-- **Not tested:** how it sounds. The checker's thirteen softened words (呼 糊 湖 忽 或 糊塗 乎 戶 括 坡 回收 回國 合) are part 1b of the page. The ones he prefers as before: add them to `~/.cache/zika-voice/kate/kept.json`, run `voice_kate.py pack`, and because no device has `audio-kate2` before the push the name can stay.
+- **Not tested:** how it sounds. The checker's thirteen softened words (呼 糊 湖 忽 或 糊塗 乎 戶 括 坡 回收 回國 合) are part 1b of the page. The ones he prefers as before: add them to `~/.cache/zika-voice/kate/kept.json`, run `voice_kate.py pack`, and give the pack a new name: devices have `audio-kate2` since 30 December.
 
 ## v102 (overnight build, part 4): small faults
 
