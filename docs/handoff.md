@@ -4,7 +4,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v104** (pushed 30 December 2026, on his word "push it all": v99, v101, v102, v103 and v104 together). **Built and committed, not pushed: v105**, the automatic backup (below). The next push waits for his yes again.
+**Live: v105** (pushed 30 December 2026, on his word "push 105"; the site was compared with the commit, 62 files, none differs). Before it, the same day: v99 and v101 to v104. Nothing is waiting to be pushed but this note. The next push waits for his yes again.
 
 What is still his to do:
 
@@ -25,7 +25,7 @@ What is still his to do:
 - **The branch `parked/v100-backup`** is no longer needed.
 - **Run on the finished files:** the release check, `devices` (67 days), `days`, `storage` in Chrome and WebKit, `swtest` from v104 and v98, `oldworker`, `rules_test` with v105 and v104, `webkit.mjs` (238 checks), the harness against v104 (the scripted differences are the intended ones).
 - **The checker:** `verify-app` passed the second state (b97737275de7, 30 December). The first failed: after midnight a copy on the device was called "Tomorrow". Repaired with it: a copy whose line never came is listed the next day, and a room that refuses says so.
-- **Not tested by anyone:** the real room and how it answers the conditional write (`if-match`); a real iPhone or iPad. The first morning after the push shows it: the card names today's copy, or Settings → Devices names the error.
+- **Not tested by anyone:** the real room and how it answers the conditional write (`if-match`); a real iPhone or iPad. The first sync of a study day on v105 shows it: the card names today's copy, or Settings → Devices names the error.
 
 ## v104 (prompt 16, Release B): Lesson 5's sentences in Kate's voice
 
