@@ -4,7 +4,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v104** (pushed 30 December 2026, on his word "push it all": v99, v101, v102, v103 and v104 together). v100 (a copy a day in the room) is parked, below. The next push waits for his yes again.
+**Live: v104** (pushed 30 December 2026, on his word "push it all": v99, v101, v102, v103 and v104 together). **Built and committed, not pushed: v105**, the automatic backup (below). The next push waits for his yes again.
 
 What is still his to do:
 
@@ -15,6 +15,17 @@ What is still his to do:
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
 **Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
+
+## v105: the automatic backup, a copy a day in the room
+
+- **What it is:** at the first sync of a study day, from any device, one dated copy of the deck goes to `rooms/<code>/copies/<day>` with a line in `copies_list/<day>`. Fourteen days are kept, then one a week for eight. Settings → Backup and sync → **Copies of your deck** says when the last one was made and lists them all, each with **Save as a file** and **Put this back**. [decisions.md](decisions.md), `js/copies.js`.
+- **It was v100**, parked on 29 December after three FAILs. The last fault: a device back on a slow line, first of the day, kept its old deck as the day's copy. Now the room is asked which deck it holds, and only that one is copied. Two steps in `taps-backup` and a day in `tools/devices.mjs` fail without the repair.
+- **Known until then, repaired here:** the harness did not say so when a step of a `taps-…` scenario threw; it lists them now and ends with an error.
+- **It has never run against the real room.** Two devices with the real SDK ran it on Firebase's own emulator.
+- **The branch `parked/v100-backup`** is no longer needed.
+- **Run on the finished files:** the release check, `devices` (67 days), `days`, `storage` in Chrome and WebKit, `swtest` from v104 and v98, `oldworker`, `rules_test` with v105 and v104, `webkit.mjs` (238 checks), the harness against v104 (the scripted differences are the intended ones).
+- **The checker:** `verify-app` passed the second state (b97737275de7, 30 December). The first failed: after midnight a copy on the device was called "Tomorrow". Repaired with it: a copy whose line never came is listed the next day, and a room that refuses says so.
+- **Not tested by anyone:** the real room and how it answers the conditional write (`if-match`); a real iPhone or iPad. The first morning after the push shows it: the card names today's copy, or Settings → Devices names the error.
 
 ## v104 (prompt 16, Release B): Lesson 5's sentences in Kate's voice
 
@@ -51,10 +62,6 @@ What is still his to do:
 - **Known, small:** a device started offline says "syncing…" after an answer, not "offline", as before.
 - **Not tested by anyone:** the real Firebase project, a real iPhone or iPad, the clipboard behind Paste.
 
-## v100 (overnight build, part 2): parked
-
-A copy of the deck a day in the sync room. `verify-app` failed it three times, so it waits on the local branch `parked/v100-backup` (not pushed), whose hand-over note says what is left: after a reconnect on a slow line, the day's copy can be written before the room's deck has arrived. The faults of the first two verdicts are repaired. `main` goes from v99 to v101, and nothing on it needs the backup.
-
 ## v99 (overnight build of 28 December, part 1): room to save
 
 - **What it is:** the copies of the deck a browser keeps for itself moved out of localStorage, which Safari holds to 5 MB, into IndexedDB (`js/copies.js`). Fourteen daily copies in place of three. When the deck does not fit, it waits the moment the move takes; only where IndexedDB does not answer does a copy make way, before the banner. The browser is asked once, after the first answer, to keep the storage. Settings → Devices shows how much is used. [decisions.md](decisions.md), [architecture.md](architecture.md).
@@ -62,7 +69,7 @@ A copy of the deck a day in the sync room. `verify-app` failed it three times, s
 - **The deck itself did not move** and its key is the same. A device going back to v98 would find its deck, not the copies.
 - **Tests:** `tools/storage.mjs` (new: every day to 26 February, in Chrome with the limit imposed and in WebKit with its own); `taps-copies` (new, 12 steps at three sizes); `devices` (57 of 58 days: the one that comes and goes, below), `days`, `swtest --from` v98; every scenario in WebKit.
 - **The checker:** `verify-app` passed the second state (fingerprint 9b2356cc90b0, 29 December). The first failed: with storage nearly full, an app closed in the first 50 ms after a start lost its spare copies (the deck itself never). The deck now waits for the copies to be moved.
-- **Known, small, repaired in the parked v100:** where storage is full and IndexedDB does not answer, an answer given in the 0.4 s before the app is closed can miss the disk; a full device with no name of its own yet does not start.
+- **Known, small, repaired in v105:** where storage is full and IndexedDB does not answer, an answer given in the 0.4 s before the app is closed can miss the disk; a full device with no name of its own yet does not start.
 - **Not tested by anyone:** a real iPhone or iPad; what Safari answers there when it is asked to keep the storage.
 
 ## v98: Learn again, and Start over
@@ -382,8 +389,8 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 
 ## Next
 
-1. **The pushes above**, on his word.
-2. **The copy a day in the room** (`parked/v100-backup`): one repair and a fourth check.
+1. **The push of v105**, on his word.
+2. **After it, a look at the real room**: Settings → Backup and sync → Copies of your deck names today's copy on each device.
 3. **Book 3 Lessons 9 to 12**, before Lesson 9 opens on 19 January: [lessons-9-12.md](lessons-9-12.md); and the two days in February that go over the ceiling.
 4. **From him:** the final exam's date; the marked lists; how the writing pad does with his own hand.
 5. **Clean-up, when he says so:** the old worktrees under `.claude/worktrees/` and their branches. Every local branch is in the bundle in `~/Desktop/zika-archive/` and in his iCloud Drive.

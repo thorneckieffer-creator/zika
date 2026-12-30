@@ -79,7 +79,7 @@ export const prelude = (t0, storage) => `(() => {
       done(); return r; }, e => { done(); throw e; }); };
   /* the monkey: one random tap, choice, keystroke or typed word, chosen by its own seeded generator */
   let ms = 1; const mrand = () => { ms |= 0; ms = ms + 0x6D2B79F5 | 0; let t = Math.imul(ms ^ ms >>> 15, 1 | ms); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const DANGER = /reset|erase|wipe|importData|exportData|fbUnlink|fbNewCode|fbSetCode|fbPullNow|bkForget|bkChoose|bkGrant|appRefresh|location\.|reload|print|download|preloadOffline|snapRestore|confDownload|fbCopy|fbPaste|checkForUpdate|shareDeck/i;
+  const DANGER = /reset|erase|wipe|cpPutBack|cpSave|importData|exportData|fbUnlink|fbNewCode|fbSetCode|fbPullNow|bkForget|bkChoose|bkGrant|appRefresh|location\.|reload|print|download|preloadOffline|snapRestore|confDownload|fbCopy|fbPaste|checkForUpdate|shareDeck/i;
   const KEYS = [' ', '1', '2', '3', '4', 'Enter', 'Escape', 'ArrowRight', 'ArrowLeft', 'u', 'z', 'h'];
   const WORDS_TO_TYPE = ['學', '好', 'ni', 'tea', '吃飯', 'xué', '沒差', '垃圾'];
   let tried = {};
@@ -139,19 +139,32 @@ export const fakeCloud = cloud => `(() => {
   const keep = () => { try { sessionStorage.setItem('__cloud', JSON.stringify(tree)); } catch (e) {} };
   const write = (path, v) => { const [n, k] = at(path, true); if (v === null || v === undefined) delete n[k]; else n[k] = JSON.parse(JSON.stringify(v)); keep(); tell(path); };
   let pushN = 0, authCb = null;
-  const C = window.__cloud = { online: true, writes: [], tree,
+  const C = window.__cloud = { online: true, writes: [], updates: [], tree,
     put: write, read,
     /* another device saves: its state (an object) goes up the way the app writes it */
     other: (state, device, when) => write('rooms/' + C.code + '/study_state', { v: 18, json: JSON.stringify(state), device: device || 'iPad', device_id: 'other-device', synced_at: when || Date.now(), bytes: 1 }),
     code: ${JSON.stringify(cloud.code || '')} };
+  /* The room by plain requests (cpHttp, js/copies.js): a read; one place on the condition that it is empty (if-match: null_etag, 412 when it
+     is not); several paths at once, all or none, where a null takes one away. C.refuse(path, value) can say no, as the rules do; while
+     C.hang is set nothing is answered. A write without the condition goes over what is there, as in the rules published today. */
+  const net = window.fetch; window.fetch = (url, o) => { const m = /^https:\\/\\/zika-sync[^/]*\\/([^?]*)\\.json\\?auth=harness/.exec(String(url)); if (!m) return net(url, o); o = o || {}; const base = decodeURIComponent(m[1]);
+    if (!C.online) return Promise.reject(new TypeError('Load failed'));
+    if (C.hang) return new Promise((ok, no) => { C.hang.push(base); if (o.signal) o.signal.addEventListener('abort', () => no(new Error('aborted'))); });
+    const answer = (status, v) => new Promise(ok => later(() => ok({ ok: status < 300, status, json: async () => v })));
+    if (!o.method) { const v = read(base); return answer(200, v && /shallow=true/.test(String(url)) ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v); }
+    const now = v => v && typeof v === 'object' ? (v['.sv'] === 'timestamp' ? Date.now() : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, now(x)]))) : v;
+    const put = o.method === 'PUT', all = put ? [[base, now(JSON.parse(o.body))]] : Object.entries(JSON.parse(o.body)).map(([k, v]) => [base + '/' + k, now(v)]);
+    if (put && (o.headers || {})['if-match'] === 'null_etag' && read(base) !== null) return answer(412);
+    if (C.refuse && all.some(([p, v]) => C.refuse(p, v))) return answer(401);
+    C.updates.push(all.map(([p, v]) => p.replace(/^rooms\\/[^/]+\\//, '') + (v === null ? ' gone' : ''))); all.forEach(([p, v]) => write(p, v)); return answer(204); };
   window.__fbSDK = {
-    initializeApp: cfg => ({ cfg }), getDatabase: app => ({ app }), getAuth: app => ({ app }),
+    initializeApp: cfg => ({ cfg }), getDatabase: app => ({ app }), getAuth: app => ({ app, currentUser: { getIdToken: async () => 'harness' } }),
     ref: (db, path) => ({ path }),
     serverTimestamp: () => Date.now(),
     onAuthStateChanged: (auth, cb) => { authCb = cb; },
     signInAnonymously: () => new Promise(ok => later(() => { if (authCb) authCb({ uid: 'harness-uid-0001', isAnonymous: true }); ok({ user: { uid: 'harness-uid-0001' } }); })),
     onValue: (ref, cb, onErr) => { const s = { path: ref.path, cb, onErr }; subs.push(s); if (C.deny && /^rooms/.test(ref.path)) { subs.pop(); later(() => onErr && onErr(new Error('permission_denied at /' + ref.path + ': Client does not have permission'))); return () => {}; } later(() => { if (subs.includes(s)) cb(snap(ref.path)); }); return () => { const i = subs.indexOf(s); if (i > -1) subs.splice(i, 1); }; },
-    get: ref => C.online ? new Promise(ok => later(() => ok(snap(ref.path)))) : Promise.reject(new Error('Error: Client is offline.')),
+    get: ref => new Promise(ok => { const go = () => C.online ? ok(snap(ref.path)) : __realSetTimeout(go, 50); later(go); }),   /* without a connection it waits, as the real one does */
     set: (ref, v) => { if (!C.online) return new Promise(() => {});
       const old = read(ref.path);
       if (/\\/study_state$/.test(ref.path) && old && !(v && v.synced_at > old.synced_at)) return Promise.reject(new Error('PERMISSION_DENIED: Permission denied'));

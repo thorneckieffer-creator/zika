@@ -573,6 +573,7 @@ html[data-theme="dark"] .readline .seg.unk{background:#3d2420}
 .istep{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--tint)}
 .istep:last-of-type{border-bottom:0}
 .istep .in{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:var(--fs1);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.istep.done{padding:8px 0;text-align:left}
 .istep.done .in{background:var(--acc)}
 .istep.done b{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line2)}
 .istep b{font-size:var(--fs2)}
@@ -1731,6 +1732,9 @@ button.link{font:inherit;font-weight:600;background:none;border:0;padding:0;marg
 .dvme{background:var(--tint);color:var(--mut)}
 .dvtag{border:1px solid var(--amber);color:var(--amber)}
 .dvlab{margin-top:4px}
+/* the copies of the deck (js/copies.js): a row opens a sheet with two buttons */
+.cpl{margin-bottom:12px}.cpl .rw{padding-left:0;padding-right:0}.cpl>.rw:first-child{border-top:0}.cpb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cpmore summary{cursor:pointer;color:var(--brandInk);font-weight:600;font-size:var(--fs2);padding:12px 0;border-top:1px solid var(--tint);list-style:none}.cpmore summary::-webkit-details-marker{display:none}
 .yline.dverr{display:flex;align-items:flex-start;gap:8px}
 .yline.dverr>span{flex:1}
 .yline.dverr .xbtn{flex:none;margin:-4px 0}

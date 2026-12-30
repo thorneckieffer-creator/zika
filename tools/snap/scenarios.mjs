@@ -30,6 +30,7 @@ import tapsKept from './taps/kept.mjs';
 import tapsCode from './taps/code.mjs';
 import tapsCalm from './taps/calm.mjs';
 import tapsCopies from './taps/copies.mjs';
+import tapsBackup from './taps/backup.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -769,7 +770,7 @@ export const scenarios = [
         S.settings.voicePack = 'k'; save(); return out`, noShot: true },
     { name: 'an-old-snapshot-and-undo', js: `const old = JSON.parse(JSON.stringify(S)); delete old.settings._v84; delete old.settings.voicePack; const ask = window.confirm, tell = window.alert; await cpMove(); window.confirm = () => true; window.alert = () => { };
         try { for (const how of ['snapshot', 'undo']) { S.settings.voicePack = 'k'; S.settings._v84 = 1;
-            if (how === 'snapshot') { await cpPut('day:2026-12-24', JSON.stringify(old)); await snapRestore('2026-12-24'); } else { SYNC.revert = { json: JSON.stringify(old), dev: 'old iPad', at: Date.now() }; fbRevert(); }
+            if (how === 'snapshot') { await cpPut('day:2026-12-24', JSON.stringify(old)); await cpPutBack('day:2026-12-24'); } else { SYNC.revert = { json: JSON.stringify(old), dev: 'old iPad', at: Date.now() }; fbRevert(); }
             K.ok(voiceId() === 'k', how + ': an older deck took Kate away'); S.settings.voicePack = 'm'; bootMigrate(); K.ok(voiceId() === 'm', how + ': the next start chose Kate over his own choice'); }
         } finally { window.confirm = ask; window.alert = tell; await cpDel('day:2026-12-24'); S.settings.voicePack = 'k'; save(); } return voiceId()`, noShot: true },
     { name: 'one-load-and-the-way-back', js: `const F = window.fetch, A = window.Audio, T = window.speakText, asked = [], said = []; let down = true, clips = 0;
@@ -1450,7 +1451,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

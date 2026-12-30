@@ -87,7 +87,7 @@ docs/                 working notes by area: architecture, content, voice, relea
 
 **Offline.** The service worker serves the app shell network-first with a cache fallback, and keeps audio and stroke data in a separate long-lived cache so an app update never forces a second 22 MB download.
 
-**Backup.** A copy a day for fourteen days inside the browser, an optional file that desktop Chrome rewrites after every session, and manual export/import.
+**Backup.** A dated copy a day in the cloud beside the deck (fourteen days, then one a week for eight weeks), a copy a day for fourteen days inside the browser, an optional file that desktop Chrome rewrites after every session, and manual export/import.
 
 ### Firebase setup (only if you fork this)
 

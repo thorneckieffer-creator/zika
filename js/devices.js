@@ -81,11 +81,11 @@ function dvErrs(){
   return DV_ERRS;
 }
 /* An error one of the app's own try/catch sites caught while saving, syncing or migrating (`area`). It changes nothing
-   the app does: it is kept for the report and Today says so. Not being connected is not an error. Never throws. */
+   the app does: it is kept for the report and Today says so. Not being connected is not an error (nor is it for the room's copy of the day). Never throws. */
 function dvErr(area,e){
   try{
     let msg=String((e&&(e.name&&e.message?e.name+': '+e.message:e.message))||e||'unknown');
-    if(area==='syncing'&&(!navigator.onLine||/network|offline|failed to fetch|timed? ?out|unavailable/i.test(msg)))return;
+    if((area==='syncing'||area===CP_AREA)&&(!navigator.onLine||/network|offline|failed to fetch|timed? ?out|unavailable/i.test(msg)))return;
     const st=e&&e.stack?String(e.stack).split('\n').slice(1).find(l=>/\bat\b|@/.test(l)&&!/dvErr/.test(l)):'';
     const L=dvErrs(); L.unshift({at:Date.now(),area,msg:dvScrub(msg).slice(0,200),where:dvScrub((st||'').trim()).slice(0,120)});
     if(L.length>5)L.length=5;

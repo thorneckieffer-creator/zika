@@ -96,12 +96,12 @@ function fbStart(){
 }
 function fbListen(){
   if(SYNC.unsub){try{SYNC.unsub();}catch(e){}SYNC.unsub=null;}
-  const f=SYNC.fb; SYNC.first=true; if(!SYNC.deaf)syncUI('connecting');
+  cpCloudStop(); const f=SYNC.fb; SYNC.first=true; if(!SYNC.deaf)syncUI('connecting');
   SYNC.unsub=f.onValue(f.ref(f.db,fbPath()),snap=>{
     const r=snap.val(); if(SYNC.deaf){SYNC.deaf=false;syncUI('connecting');}
-    if(SYNC.first){SYNC.first=false;fbInitial(r);} else fbOnRemote(r);
+    if(SYNC.first){SYNC.first=false;cpCloudListen();fbInitial(r);} else fbOnRemote(r);   /* the copies the room keeps (js/copies.js), once it has answered */
   },err=>{   /* the room refuses, and this listener is over: the error stays on screen until a later one is answered (fbPush, or the connection coming back, starts it) */
-    SYNC.lastErr=String(err&&err.message||err); if(!SYNC.deaf){fbLogLocal('error',SYNC.lastErr);dvErr('syncing',err);} SYNC.deaf=SYNC.first=true; syncUI('error');
+    SYNC.lastErr=String(err&&err.message||err); if(!SYNC.deaf){fbLogLocal('error',SYNC.lastErr);dvErr('syncing',err);} SYNC.deaf=SYNC.first=true; syncUI('error'); cpPaint();
   });
 }
 
@@ -215,8 +215,8 @@ function fbRevert(){
   S=p; DECK_EMPTY_OK=true; S.settings=Object.assign({},S.settings||{},keep); strictLocalPut(own); dvCarry(devs0); SYNC.revert=null; fbReplaced();
   try{tmWallDue();}catch(e){}   /* the deck that came back may be one from before the older books' spread */
   QV++; try{tmDayRefresh();}catch(e){}
-  dvEvent('undo',rv.kept?'Took that back: '+dvTheirs(rv.dev)+' is here now, and goes to the room':'Undid the last sync: this '+DEVICE.name+'’s copy from before it is back, and goes to the room');
-  save(); rerenderAfterSync(); toast('Reverted — this device\'s version is now the cloud version');
+  dvEvent('undo',rv.what?'Took that back ('+rv.what+'): the deck from before it is here again':rv.kept?'Took that back: '+dvTheirs(rv.dev)+' is here now, and goes to the room':'Undid the last sync: this '+DEVICE.name+'’s copy from before it is back, and goes to the room');
+  save(); rerenderAfterSync(); toast(rv.what?'Taken back: the deck from before is here again':'Reverted — this device\'s version is now the cloud version');
 }
 /* a device joining a room for the first time with a deck of its own: which of the two decks both use is the learner's
    choice (merging two unrelated decks could join two learners' progress) */
@@ -308,7 +308,7 @@ function fbSetCode(c){
   c=normCode(c);
   if(!c){alert('Enter the sync code shown on your other device, or generate one.');return;}
   if(c.length<6){alert('Make the code at least 6 characters.');return;}
-  clearTimeout(SYNC.timer); SYNC.code=c; SYNC.first=true; SYNC.deaf=false; store.setItem(FB_ROOM_KEY,c);
+  clearTimeout(SYNC.timer); SYNC.code=c; SYNC.first=true; SYNC.deaf=false; store.setItem(FB_ROOM_KEY,c); store.removeItem(CP_CLOUD);   /* the last copy it knew of was the other room's */
   SYNC.at=0; SYNC.remoteAt=0; SYNC.remoteDev=''; SYNC.dirty=!localEmpty(); syncMetaSave();
   fbLogLocal('code',c);
   if(SYNC.fb&&SYNC.uid)fbListen(); else fbLoad();
@@ -335,7 +335,7 @@ async function fbChangeCode(){
 function fbUnlink(){
   if(!confirm('Stop syncing this device? Progress stays on the device; the cloud copy is untouched.'))return;
   if(SYNC.unsub){try{SYNC.unsub();}catch(e){}SYNC.unsub=null;}
-  clearTimeout(SYNC.timer); SYNC.first=true; SYNC.deaf=false; SYNC.code=''; store.removeItem(FB_ROOM_KEY); SYNC.at=0; SYNC.dirty=false; syncMetaSave(); syncUI('setup'); renderSet();
+  cpCloudStop(); clearTimeout(SYNC.timer); SYNC.first=true; SYNC.deaf=false; SYNC.code=''; store.removeItem(FB_ROOM_KEY); store.removeItem(CP_CLOUD); SYNC.at=0; SYNC.dirty=false; syncMetaSave(); syncUI('setup'); renderSet();
 }
 async function fbPullNow(){
   if(!SYNC.fb||!SYNC.code)return;
@@ -352,6 +352,7 @@ function syncUI(st){
   const txt=pill.querySelector('.stxt'); if(txt)txt.textContent=DEVICE.name;
   pill.title=DEVICE.name+' · '+SYNC_LABEL[st]+(SYNC.at?' · last sync '+ago(SYNC.at):'')+(SYNC.lastErr&&st==='error'?' · '+SYNC.lastErr:'');
   clearTimeout(SYNC.okTimer); clearTimeout(SYNC.quietTimer);
+  if(st==='ok')cpCloudSoon();   /* the first sync of a day keeps a copy (js/copies.js) */
   if(st==='ok'){ SYNC.quietTimer=setTimeout(()=>{pill.classList.add('quiet');},3000); }
   const el=document.getElementById('syncStatusLine'); if(el)el.innerHTML=syncStatusHtml(); document.querySelectorAll('.syncst').forEach(e=>{e.textContent=SYNC_LABEL[st]||st;});
   if(st==='ok'||st==='error'||st==='offline'){const l=document.getElementById('syncLogBox');if(l)l.innerHTML=syncLogHtml();}
@@ -385,8 +386,8 @@ function syncPanel(){
         <select class="vsel" onchange="DEVICE.name=this.value;syncUI(SYNC.status);renderSet()">
           ${['Mac','iPad','iPhone','PC','Android','Web'].map(n=>`<option ${dev===n?'selected':''}>${n}</option>`).join('')}
         </select></div>
-      <div class="set-row"><div><b>Now</b><div class="d">Push sends this device's state up; Pull replaces it with the cloud copy${SYNC.revert?`; Undo restores what was here before the last pull (from ${esc(SYNC.revert.dev)}, ${esc(fmtT(SYNC.revert.at))})`:''}.</div></div>
-        <div class="row" style="gap:4px"><button class="btn ghost sm" onclick="SYNC.dirty=true;fbPush()" ${SYNC.code?'':'disabled'}>Push</button><button class="btn ghost sm" onclick="fbPullNow()" ${SYNC.code?'':'disabled'}>Pull</button>${SYNC.revert?`<button class="btn ghost sm" onclick="fbRevert()">Undo pull</button>`:''}</div></div>
+      <div class="set-row"><div><b>Now</b><div class="d">Push sends this device's state up; Pull replaces it with the cloud copy${SYNC.revert?(SYNC.revert.what?`; Undo takes back the last change (${esc(SYNC.revert.what)}, ${esc(fmtT(SYNC.revert.at))})`:`; Undo restores what was here before the last pull (from ${esc(SYNC.revert.dev)}, ${esc(fmtT(SYNC.revert.at))})`):''}.</div></div>
+        <div class="row" style="gap:4px"><button class="btn ghost sm" onclick="SYNC.dirty=true;fbPush()" ${SYNC.code?'':'disabled'}>Push</button><button class="btn ghost sm" onclick="fbPullNow()" ${SYNC.code?'':'disabled'}>Pull</button>${SYNC.revert?`<button class="btn ghost sm" onclick="fbRevert()">${SYNC.revert.what?'Undo':'Undo pull'}</button>`:''}</div></div>
       <details class="guide"><summary>Sync log ›</summary><div id="syncLogBox" class="gd small" style="font-variant-numeric:tabular-nums">${syncLogHtml()}</div></details>
   </div>`;
   let add='';

@@ -67,10 +67,14 @@ function bkAgo(){
 }
 function bkStale(){
   if(S.settings.autoBackup&&bkHandle&&!bkNeedPerm)return false;
-  const t=S.settings.lastBackup||0;
+  const t=Math.max(S.settings.lastBackup||0,+store.getItem(CP_CLOUD)||0);   /* the copy the room keeps counts (js/copies.js) */
   return (Date.now()-t)>7*86400000 && Object.values(S.cards).some(c=>c.st!==undefined);
 }
 
+function bkErase(){
+  if(!confirm('Really erase ALL progress?'))return;
+  cpBefore(JSON.stringify(S)); DECK_EMPTY_OK=true;fbReplaced();sdDrop();LA.r=null;laKeep();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();
+}
 function bkPanel(){
   const on=S.settings.autoBackup&&bkHandle;
   return `<div class="card" id="bkCard"><div class="lab">Backup</div>
@@ -79,8 +83,6 @@ function bkPanel(){
       ${on?`<button class="btn ghost sm" onclick="bkForget()">Turn off</button>`:`<button class="btn sm" onclick="bkChoose()" ${bkSupported()?'':'disabled'}>Choose file…</button>`}</div>
     ${on?`<div class="set-row"><div><b>Status</b><div class="d" id="bkStamp">${esc(bkAgo())}</div></div>
       ${bkNeedPerm?`<button class="btn sm" onclick="bkGrant()">Re-allow writing</button>`:`<button class="btn ghost sm" onclick="bkWrite().then(()=>renderSet())">Save now</button>`}</div>`:''}
-    <div class="set-row"><div><b>In-browser snapshots</b><div class="d">A copy a day for the last fourteen days, kept inside this browser: a safety net, not a substitute for the file above.</div></div>
-      <div class="row" id="snapRow">${snapButtons()}</div></div>
     <div class="set-row"><div><b>Study data</b><div class="d">Your sessions and your answers as two tables for a spreadsheet: minutes, new characters, grades, seconds.</div></div>
       <button class="btn ghost sm" onclick="sdExport()">Export study data</button></div>
     <div class="set-row"><div><b>Manual copy</b><div class="d">A one-off file you can move to another device.</div></div>
@@ -88,7 +90,7 @@ function bkPanel(){
         <button class="btn ghost sm" onclick="exportData()">Export</button>
         <button class="btn ghost sm" onclick="document.getElementById('impFile').click()">Import</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importData(this)">
-        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="if(confirm('Really erase ALL progress?')){DECK_EMPTY_OK=true;fbReplaced();sdDrop();LA.r=null;laKeep();S={cards:{},settings:S.settings,log:{},intro:{},hist:{d:[],s:[]},hard:[],pick:[],devs:S.devs};save();renderSet();}">Reset</button>
+        <button class="btn ghost sm" style="color:var(--red);border-color:#e8d5d2" onclick="bkErase()">Reset</button>
       </div></div>
   </div>`;
 }

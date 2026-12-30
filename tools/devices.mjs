@@ -30,7 +30,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- the room ---------- */
 class Room {
-  constructor() { this.v = null; this.devs = []; this.log = []; }
+  constructor() { this.v = null; this.devs = []; this.log = []; this.copies = {}; this.list = {}; this.made = []; }
+  /* the copy a day (v105): a write on the condition that the place is empty is refused when it is not; any other goes over what is there, as the rules published today have it */
+  put(path, v, once) { const [, what, day] = /(copies|copies_list)\/(\S+)$/.exec(path), t = what === 'copies' ? this.copies : this.list; if (once && t[day]) return 412; const at = Date.now(); t[day] = JSON.parse(JSON.stringify(v), (k, x) => x && x['.sv'] ? at : x); if (what === 'copies') this.made.push(day); this.told(); return 200; }
+  drop(v) { for (const k in v) { const [, what, day] = /(copies|copies_list)\/(\S+)$/.exec(k); delete (what === 'copies' ? this.copies : this.list)[day]; } this.told(); return 204; }
+  told() { for (const o of this.devs) if (o.online) o.tellList(); }
   write(d, v) { if (this.v && !(v.synced_at > this.v.synced_at)) return false; this.v = JSON.parse(JSON.stringify(v)); this.log.push(d.name + '@' + new Date(v.synced_at).toISOString().slice(11, 19)); for (const o of this.devs) if (o.online && o !== d) o.tell(); return true; }
 }
 
@@ -43,12 +47,15 @@ const prelude = (id, name) => `(() => {
     localStorage.setItem('zika_sync_meta', JSON.stringify({ at: 1, dirty: false, remoteDev: '', had: true })); localStorage.setItem('shida_b1_fsrs_v2', ${JSON.stringify(deck)}); }
   const N = window.__net = { on: true, room: null, waiting: {}, n: 0, cb: null, info: null, first: null };
   const later = f => st(f, 2);
-  window.__fbSDK = { initializeApp: c => c, getDatabase: a => a, getAuth: a => a, ref: (d, p) => ({ p }), serverTimestamp: () => Date.now(),
+  window.__fbSDK = { initializeApp: c => c, getDatabase: a => a, getAuth: a => ({ currentUser: { getIdToken: async () => 'x' } }), ref: (d, p) => ({ p }), serverTimestamp: () => Date.now(),
     onAuthStateChanged: (a, f) => { N.auth = f; }, signInAnonymously: async () => { later(() => N.auth({ uid: 'u-${id}' })); return {}; },
-    onValue: (r, f) => { if (r.p === '.info/connected') { N.info = f; later(() => f({ val: () => N.on })); } else if (/study_state$/.test(r.p)) { N.cb = f; __send(JSON.stringify({ k: 'listen' })); } return () => { N.cb = null; }; },
-    get: r => new Promise(ok => { const n = ++N.n; N.waiting[n] = v => ok({ val: () => v }); __send(JSON.stringify({ k: 'get', n })); }),
+    onValue: (r, f) => { if (r.p === '.info/connected') { N.info = f; later(() => f({ val: () => N.on })); } else if (/study_state$/.test(r.p)) { N.cb = f; __send(JSON.stringify({ k: 'listen' })); } else if (/copies_list$/.test(r.p)) { N.list = f; __send(JSON.stringify({ k: 'list' })); return () => { N.list = null; }; } else if (r.p === '.info/serverTimeOffset') { later(() => f({ val: () => 0 })); return () => {}; } return () => { N.cb = null; }; },
+    get: r => new Promise(ok => { const n = ++N.n; N.waiting[n] = v => ok({ val: () => v, exists: () => v != null }); __send(JSON.stringify({ k: 'get', n, p: r.p })); }),
     set: (r, v) => new Promise((ok, no) => { if (!/study_state$/.test(r.p)) return ok(); const n = ++N.n; N.waiting[n] = good => good ? ok() : no(new Error('PERMISSION_DENIED: Permission denied')); __send(JSON.stringify({ k: 'set', n, v })); }),
     push: async () => ({}) };
+  /* the room by plain requests (cpHttp, js/copies.js): over at once when there is no connection, and never sent later */
+  const net = window.fetch; window.fetch = (u, o) => { const m = /^https:\\/\\/zika-sync[^/]*\\/([^?]*)\\.json/.exec(String(u)); if (!m) return net(u, o); if (!N.on) return Promise.reject(new TypeError('Load failed'));
+    return new Promise(ok => { const n = ++N.n; N.waiting[n] = v => ok(o && o.method ? { ok: v < 300, status: v } : { ok: true, status: 200, json: async () => v }); __send(JSON.stringify(o && o.method ? { k: 'http', n, how: o.method, p: m[1], once: !!(o.headers || {})['if-match'], v: JSON.parse(o.body) } : { k: 'get', n, p: m[1] })); }); };
   window.__wrote = [];
   window.addEventListener('DOMContentLoaded', () => { const c0 = tmCount; tmCount = function (isNew) { __wrote.push({ id: window.__now, at: Date.now() }); return c0(isNew); }; const r0 = rate; rate = function (cid, g) { __wrote.push({ id: cid, at: Date.now() }); return r0(cid, g); }; });
 })();`;
@@ -65,21 +72,26 @@ class Device {
     this.room.devs.push(this); await this.load();
   }
   cmd(m, p) { return this.B.send(m, p, this.s); }
-  async load() { this.listening = false; this.queue = []; if (this.skew !== undefined) await this.cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__skew=' + this.skew }); await this.cmd('Page.navigate', { url: this.url }); for (let i = 0; i < 400; i++) { await sleep(15); if (await this.js('document.readyState==="complete"&&typeof DECK_READY!=="undefined"&&DECK_READY&&typeof tmSitStart==="function"').catch(() => 0)) break; } if (this.skew !== undefined) await this.js(`window.__skew=${this.skew}`); await this.js(`__net.on=${this.online}`); }
+  async load() { this.listening = false; this.lists = false; this.queue = []; if (this.skew !== undefined) await this.cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__skew=' + this.skew }); await this.cmd('Page.navigate', { url: this.url }); for (let i = 0; i < 400; i++) { await sleep(15); if (await this.js('document.readyState==="complete"&&typeof DECK_READY!=="undefined"&&DECK_READY&&typeof tmSitStart==="function"').catch(() => 0)) break; } if (this.skew !== undefined) await this.js(`window.__skew=${this.skew}`); await this.js(`__net.on=${this.online}`); }
   async js(e) { const r = await this.cmd('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(this.name + ': ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; }
   heard(m) {
     if (m.k === 'listen') { this.listening = true; if (this.online) this.tell(); return; }
+    if (m.k === 'list') { this.lists = true; if (this.online) this.tellList(); return; }
     if (!this.online) { this.queue.push(m); return; }
     this.serve(m);
   }
   /* `late` (ms) is how long a message takes each way; as with Firebase, a device whose own send is on its way hears of no other copy until it is answered */
   serve(m) { if (!this.late) return this.answer(m); if (m.k === 'set') this.sent = (this.sent || 0) + 1; setTimeout(() => this.answer(m), this.late); }
   answer(m) { if (this.late && m.k === 'set') { const ok = this.room.write(this, m.v); setTimeout(() => { this.sent--; this.js(`__net.waiting[${m.n}](${ok})`).catch(() => {}); if (!ok && !this.sent) this.hear(this.room.v); }, this.late); return; }
-    if (m.k === 'get') this.js(`__net.waiting[${m.n}](${JSON.stringify(this.room.v)})`).catch(() => {}); if (m.k === 'set') { const ok = this.room.write(this, m.v); this.js(`__net.waiting[${m.n}](${ok})`).catch(() => {}); } }
-  tell() { const v = this.room.v; if (!this.late) this.hear(v); else setTimeout(() => { if (this.online && !this.sent) this.hear(v); }, this.late); }
+    const of = p => /copies$/.test(p || '') ? Object.fromEntries(Object.keys(this.room.copies).map(k => [k, true])) : /copies/.test(p || '') ? (([, day, x]) => { const c = this.room.copies[day]; return (c && x ? c[x] : c) || null; })(/copies\/([^/]+)\/?(.*)$/.exec(p)) : /synced_at$/.test(p || '') ? (this.room.v || {}).synced_at || null : this.room.v;
+    if (m.k === 'http') { const st = m.how === 'PUT' ? this.room.put(m.p, m.v, m.once) : this.room.drop(m.v); this.js(`__net.waiting[${m.n}](${st})`).catch(() => {}); return; }
+    if (m.k === 'get') this.js(`__net.waiting[${m.n}](${JSON.stringify(of(m.p))})`).catch(() => {}); if (m.k === 'set') { const ok = this.room.write(this, m.v); this.js(`__net.waiting[${m.n}](${ok})`).catch(() => {}); } }
+  /* `deckLate`: the room's deck, a megabyte, takes longer on a slow line than a small answer does */
+  tell() { const v = this.room.v, ms = this.deckLate || this.late; if (!ms) this.hear(v); else setTimeout(() => { if (this.online && !this.sent) this.hear(v); }, ms); }
+  tellList() { if (this.lists) this.js(`__net.list&&__net.list({val:()=>(${JSON.stringify(this.room.list)})})`).catch(() => {}); }
   hear(v) { if (this.listening) this.js(`__net.cb&&__net.cb({val:()=>(${JSON.stringify(v)})})`).catch(() => {}); }
   /* a moment first: what was just written is sent (or queued, offline) before the network changes under it */
-  async net(on) { await sleep(250); this.online = on; await this.js(`__net.on=${on};__net.info&&__net.info({val:()=>${on}})`); if (on) { const q = this.queue; this.queue = []; q.forEach(m => this.serve(m)); this.tell(); } }
+  async net(on) { await sleep(250); this.online = on; await this.js(`__net.on=${on};__net.info&&__net.info({val:()=>${on}})`); if (on) { const q = this.queue; this.queue = []; q.forEach(m => this.serve(m)); this.tell(); this.tellList(); } }
   /* n answers in the day's sitting, the way a finger gives them; `from` turns past words so that two devices meet different ones */
   async study(n, { skip = 0, g = 3, fresh = false } = {}) {
     const w = await this.js(`(() => { __wrote.length = 0; go('home'); go('rev'); tmSitStart(); const seen = [];
@@ -271,6 +283,15 @@ const DAYS = [
     await D[1].js("const q = JSON.parse(localStorage.getItem('shida_b1_fsrs_v2')); delete q.seen; delete q.devs; localStorage.setItem('shida_b1_fsrs_v2', JSON.stringify(q)); localStorage.setItem('zika_device_id', 'devnew'); 1"); D[1].online = true; await D[1].pass(fast ? 30000 : 600000); await D[1].load(); await sleep(400);
     if (!await D[1].js("document.getElementById('syncModal').style.display === 'flex' && !!document.getElementById('cfKeep')")) throw new Error('the iPad was not asked'); await D[1].js("document.getElementById('cfKeep').click(); 1"); await settle(D); await D[1].study(3, { fresh: true, skip: 12 }); },
     after: async D => (await Promise.all(D.map(d => d.js(`${JSON.stringify(D.gone)}.filter(id => (S.cards[id] || {}).last).length`)))).map((n, i) => n ? D[i].name + ' has ' + n + ' words of the deck that was not chosen' : '').filter(Boolean) })),
+  /* no copy of the day yet, and all three opened at once, on connections of every speed: one is made (v105) */
+  ...(old ? [] : [0, 60]).map(late => ({ name: 'all three opened at once in the morning' + (late ? ', on slow connections' : ''), async run(D) {
+    const R = D[0].room; for (let i = 0; i < 3; i++) await D[i].study(1, { fresh: true, skip: i * 4 }); await settle(D); await sleep(600); R.copies = {}; R.list = {}; R.made = []; for (const d of D) d.late = late; await Promise.all(D.map(d => d.load())); await settle(D); await sleep(1200); },
+    after: async D => { const n = D[0].room.made.length; return n === 1 || !await D[0].js('typeof cpCloudWrite === "function"') ? [] : [n + ' copies of the day']; } })),
+  /* the first of the day is a phone that was out of reach while the Mac studied, and the room's deck takes longer to reach it than small answers do: the copy is the room's deck, not the phone's old one (what parked v100) */
+  ...(old ? [] : [{ name: 'back in the morning on a slow line, with an old deck: the day’s copy is the room’s', async run(D) {
+    const R = D[0].room; await settle(D); await D[2].net(false); await D[0].study(4, { fresh: true }); await settle(D.slice(0, 2)); await sleep(2600); D.want = D[0].ledger.map(w => [w.id, w.at]); await D[0].net(false); await D[1].net(false); R.copies = {}; R.list = {}; R.made = [];
+    D[2].deckLate = 2500; await D[2].net(true); for (let i = 0; i < 300 && !R.made.length; i++) await sleep(100); D.kept = Object.values(R.copies)[0]; D[2].deckLate = 0; await sleep(2600); await D[0].net(true); await D[1].net(true); await settle(D); },
+    after: async D => { if (!await D[0].js('typeof cpCloudWrite === "function"')) return []; if (!D.kept) return ['no copy was made']; const c = JSON.parse(D.kept.json).cards, n = D.want.filter(([id]) => !(c[id] || c[id + ':prod'] || {}).last).length; return !D.want.length ? ['nothing to tell the decks apart'] : D.kept.device !== D[2].name ? ['the copy is not the phone’s'] : n ? [`the day’s copy lacks ${n} of the Mac’s ${D.want.length} answers`] : []; } }]),
   /* slow connections, all three back at once: copies cross, and no device may answer a copy that brings it nothing */
   /* (not with --old: v84 itself loses words that way, 8 of 9 such days with v84 on all three) */
   ...(old ? [] : [40, 80, 120]).map(late => ({ name: 'all three back at once on slow connections, ' + late * 8 + ' ms each way', async run(D) {
@@ -305,6 +326,11 @@ async function day(srv, { name, run, after, noLine }) {
     S.forEach((s, i) => { if (!s.read) return; if (!old && JSON.stringify(s.study) !== JSON.stringify(rm.study)) bad.push(D[i].name + ' holds another study record than the room');
       const n = {}; s.read.forEach(id => { n[id] = 1; }); const by = {}; all.forEach(w => { by[w.id] = by[w.id] || w.dev !== 'iPhone' || !old; }); const miss = Object.keys(last).filter(k => by[k] && /^w\d+:prod$/.test(k) && !n[k.slice(0, -5)] && tmDone(k, s)); if (miss.length) bad.push(`${D[i].name}: ${miss.length} written words have no answer in the record`); });
     if (after) bad.push(...await after(D));
+    /* the copy a day in the room (v105): one for each day something was sent, made once, whole, and never said to be a fault */
+    if (await D[0].js('typeof cpCloudWrite === "function"')) { for (let k = 0; k < 40 && !room.made.length; k++) await sleep(50);
+      const twice = room.made.filter((x, i) => room.made.indexOf(x) !== i); if (!room.made.length) bad.push('the room has no copy of the day'); if (twice.length) bad.push('a copy was made twice: ' + twice.join(' '));
+      for (const x in room.copies) { let n = 0; try { n = Object.keys(JSON.parse(room.copies[x].json).cards).length; } catch (e) {} if (n < 1000) bad.push(`the copy of ${x} holds ${n} cards`); }
+      for (const d of D) { const e = await d.js('dvErrs().filter(x => /copy/.test(x.area)).map(x => x.msg || x.text || JSON.stringify(x))'); if (e.length) bad.push(d.name + ' says a copy failed: ' + e[0]); } }
     if (D.some(d => d.errors.length)) bad.push('page errors: ' + D.flatMap(d => d.errors).slice(0, 2).join(' / ').slice(0, 300));
     if (all.length + (D.extra || 0) < 3) bad.push('nothing was studied');
     return { name, bad, n: all.length, pushes: room.log.length };
@@ -313,7 +339,7 @@ async function day(srv, { name, run, after, noLine }) {
 }
 
 const srv = await serve(dir), oldSrv = old ? await serve(old) : null, list = DAYS.filter(d => !only || d.name.includes(only)), out = []; let i = 0;
-await Promise.all(Array.from({ length: 4 }, async () => { while (i < list.length) { const d = list[i++], r = await day(srv, d); out.push(r); console.log((r.bad.length ? '✗ ' : '✓ ') + r.name + ` · ${r.n} writes, ${r.pushes} pushes` + r.bad.map(b => '\n    ' + b).join('')); } }));
+await Promise.all(Array.from({ length: +opt('jobs', 4) }, async () => { while (i < list.length) { const d = list[i++], r = await day(srv, d); out.push(r); console.log((r.bad.length ? '✗ ' : '✓ ') + r.name + ` · ${r.n} writes, ${r.pushes} pushes` + r.bad.map(b => '\n    ' + b).join('')); } }));
 await srv.close(); if (oldSrv) await oldSrv.close();
 console.log(out.some(r => r.bad.length) ? `\n${out.filter(r => r.bad.length).length} of ${out.length} days lost or double-counted something` : `\nOK — ${out.length} days, no write lost, none counted twice`);
 process.exit(out.some(r => r.bad.length) ? 1 : 0);

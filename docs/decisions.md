@@ -2,6 +2,21 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-30 — v105, a copy a day in the room
+
+The room holds one deck, the newest. A deck gone wrong is gone wrong on every device within a second, and the copies of v99 are on one device each. So the room keeps dated copies too.
+
+- **Made at the first sync of a study day, by whichever device that is.** The day is the study day (four in the morning, Taipei), by the server's clock, so a device with a wrong clock does not date it wrong.
+- **The copy, then a small line about it** (`copies/<day>`, `copies_list/<day>`), with the server's time. The list is what the app listens to: a few hundred bytes, where a copy is about 1 MB. Thorne asked for the two in one write. That is the one point changed: a write of two places cannot be told "only if nothing is there", and never overwriting a copy matters more. The line follows within a second, and where it did not come (the app closed in between) the next sync of any device writes it, with the copy's own time; the next day's first sync does it for the days before.
+- **Only the deck the room holds.** Being connected is not being synced: a device that comes back says "synced" before the room's newer deck has reached it. As v100 this failed its third check there: such a device could keep its old deck as the day's copy, for good. So before it writes, the app asks the room for the time of the deck it holds, and copies only when its own is that one. Otherwise the newer deck is on its way, and its arrival asks again. The question is put to the room and not guessed from the order of events, because Firebase says nothing on a reconnect when nothing has changed.
+- **Written once, and the room sees to it.** An empty deck makes no copy. A copy is sent on the condition that the day has none (`if-match: null_etag`), which Firebase itself checks when the write arrives. Two builds before this one failed the checker on Firebase's emulator: the first only looked before it wrote, and two devices opened together both wrote; the second gave each device a turn of three minutes, and what was held up for longer on a bad line still arrived over the other's copy. The rules of v101 say the same a second time.
+- **By plain requests, not through the SDK.** The SDK keeps a write that found no connection and sends it later; it waits without a word for a copy asked for offline, then puts it back hours after the tap; and it has one line for everything, so a sync would wait behind a copy.
+- **Fourteen days, then one a week for eight weeks.** What falls out of that is taken away by a second request once the new one is there. At 1 MB a copy that is 22 MB, against the 1 GB the free plan allows.
+- **It waits for nothing and nothing waits for it.** It starts two seconds after a sync is done, and a failure is tried again after ten minutes. A refusal is written in the device's errors; a lost connection only at the third time in a row. No card, save or sync is held.
+- **"Put this back" goes the way Import goes** (`deckReplace`, `js/settings.js`): today's deck is kept on the device first (`before:<time>`, the last three), then the old one is put in its place, sent as a deck put back, with Undo. Where the browser cannot keep today's deck (no IndexedDB), it offers to save it as a file first, and Import does the same: the first build refused, for ever.
+- **One card in Settings for both kinds**, the room's and the device's own, so there is one place to look.
+- **It was built as v100, failed the checker three times and was parked for a day.** The number 100 is not used again.
+
 ## 2026-12-30 — v104, sentences in Kate's voice
 
 - **A pack a lesson, found by the exact line** ([voice.md](voice.md#sentences-in-her-voice-v104)). Known from a small list in the page before anything is loaded; three packs in memory; a pack on the device once its lesson has been opened, and the current lesson's by itself. The pack goes from the network straight into the browser's file store and is read back from there: stored as a blob it was sometimes refused by Safari's engine (it would have played, and been gone offline), and stored as bytes or as a clone it left some 150 MB of rubbish in the page.
@@ -22,10 +37,6 @@ Decisions with consequences, newest first, each with its reason. Thorne asked on
 - **A clip that measures worse in the clean sound keeps the old one** (eight).
 - **A pack may name the edition it had before** (`was`). It is the one piece of the old name that stays in the code: a device offline on the first morning still speaks as Kate, and the old 11 MB go once the new are stored. It is not a second way of playing; when every device has v103 the word can be deleted.
 - **It ships on his ear.** Numbers say the edges are ten decibels quieter; they do not say it is pleasanter.
-
-## 2026-12-29 — v100, a copy a day in the room, is parked
-
-One dated copy of the deck a day in the sync room was built and failed the checker three times, so by Thorne's rule for the night it is not a release. It is whole on the local branch `parked/v100-backup`, with what is left to repair at the top of its hand-over note. The number 100 is not used again; when it is finished it takes the next free one. Until then the copies are those of v99, on each device, and the backup file.
 
 ## 2026-12-29 — v102, small faults
 
@@ -54,8 +65,8 @@ The sync code is the only key to the room, and until now it could be a word some
 - **The code is not shown in a toast or an example**, and the report hides codes of the new length too.
 - **No Firebase on a device without a code.** It loaded the SDK and signed in for nothing.
 - **The box to paste a database of one's own is gone**, with the `Function()` that read it. Whoever forks this sets `FIREBASE_CONFIG`.
-- **The rules** (`firebase/database.rules.json`) allow no write to a room as a whole, only to its parts. The deck cannot be deleted, nor replaced by one with an older time; a day's copy is written once, with the server's time, and its line once, with the copy's time; a copy cannot be taken away for 13 days (the app takes it away after 14); a deck or a copy is at most 3 million characters, which is three times his. The rules for the copies are there for the parked backup; nothing uses them yet. **They are not published.** Publish them only once every device runs v101 or later: v98 passes them too, but it should be one change at a time.
-- **What they do not do:** anyone who has the code can still read, and can send a deck with a later time over his. The copies on each device (v99) and the backup file are the answer to that, and the daily copy in the room when it comes. And a device whose clock is far ahead sends a time that holds the others off until they have heard of it: the app already sends a time later than the last it knows of.
+- **The rules** (`firebase/database.rules.json`) allow no write to a room as a whole, only to its parts. The deck cannot be deleted, nor replaced by one with an older time; a day's copy is written once, with the server's time, and its line once, with the copy's time; a copy cannot be taken away for 13 days (the app takes it away after 14); a deck or a copy is at most 3 million characters, which is three times his. The rules for the copies are for the daily copy of v105. **They are not published.** Publish them only once every device runs v101 or later: v98 passes them too, but it should be one change at a time.
+- **What they do not do:** anyone who has the code can still read, and can send a deck with a later time over his. The copies on each device (v99) and the backup file are the answer to that, and since v105 the daily copy in the room. And a device whose clock is far ahead sends a time that holds the others off until they have heard of it: the app already sends a time later than the last it knows of.
 
 ## 2026-12-28 — v99, room to save
 

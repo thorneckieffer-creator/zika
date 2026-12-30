@@ -41,7 +41,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
   const srv = await serve(dir), br = await chrome(), origin = `http://127.0.0.1:${srv.port}`;
   const sizes = Object.keys(SIZES).filter(k => !size || size === k);
   const work = []; for (const sc of scenarios) { if (only ? !sc.name.includes(only) : sc.name.startsWith('__')) continue; for (const sz of sizes) if ((sc.sizes || ['phone', 'tablet']).includes(sz)) work.push([sc, sz]); }
-  let steps = 0; const t0 = Date.now(), seen = new Map();   /* seen: function name -> was it ever called */
+  let steps = 0; const threw = [], t0 = Date.now(), seen = new Map();   /* seen: function name -> was it ever called */
 
   async function one(sc, sz) {
     const { browserContextId } = await br.send('Target.createBrowserContext');
@@ -80,9 +80,9 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
       const st = all[i], id = `${sc.name}.${sz}.${String(i).padStart(2, '0')}-${st.name}`.replace(/[^\w.\-]+/g, '_');
       await evalJs(`__seed(${1000 + i})`);
       if (st.reload) { const again = new Promise(ok => { const stop = br.on(m => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { stop(); ok(); } }); }); await s('Page.reload'); await again; }
-      const ran = st.js ? await evalJs(`(async()=>{${st.js}\n})()`) : {};
+      const ran = st.js ? await evalJs(`(async()=>{${st.js}\n})()`) : {}; if (ran.threw) threw.push(`${id}: ${ran.threw.slice(0, 200)}`);
       const cap = await evalJs(CAPTURE(160)); steps++;
-      if (cap.threw) { writeFileSync(join(out, id + '.txt'), 'CAPTURE FAILED: ' + cap.threw); continue; }
+      if (cap.threw) throw new Error(`the page could not be read after ${st.name}: ${cap.threw}`);
       const c = JSON.parse(cap.value);
       if (c.extra.waited > 4000) console.log(`\n  slow capture in ${id} (${c.extra.waited} ms): busy=${c.extra.busy} waiting for [${c.extra.pending}] changing [${c.extra.who}]`);
       if (st.fixture) { writeFileSync(join(here, 'snap', 'fixtures', st.fixture + '.json'), ran.value); console.log('\n  fixture written: tools/snap/fixtures/' + st.fixture + '.json (' + ran.value.length + ' bytes)'); }
@@ -132,7 +132,8 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
   try {
     let next = 0; const errs = [];
     await Promise.all(Array.from({ length: Math.min(jobs, work.length) }, async () => { while (next < work.length) { const [sc, sz] = work[next++]; try { await one(sc, sz); } catch (e) { errs.push(`${sc.name}.${sz}: ${e.message}`); writeFileSync(join(out, `${sc.name}.${sz}.FAILED.txt`), String(e.stack || e)); } } }));
-    if (errs.length) console.log('\nscenarios that could not run:\n  ' + errs.join('\n  '));
+    if (threw.length) { process.exitCode = 1; console.log('\nsteps that threw:\n  ' + threw.sort().join('\n  ')); }   /* a rule of a taps-… scenario that failed */
+    if (errs.length) { process.exitCode = 1; console.log('\nscenarios that could not run:\n  ' + errs.join('\n  ')); }
   } finally { if (!opt('keep-open')) await br.close(); srv.close(); }
   console.log(`\n${steps} steps of ${work.length} runs recorded in ${out} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   if (coverage) { const never = [...seen].filter(([, hit]) => !hit).map(([n]) => n).sort(), n = seen.size;
@@ -206,10 +207,10 @@ const snapDir = process.env.ZIKA_SNAP || join(homedir(), '.cache', 'zika-snap', 
 const detailOpt = opt('detail');   /* --detail <scenario>:<step> writes the whole page and state for one monkey step */
 const common = { only: opt('only'), size: opt('size'), shots: !opt('no-shots'), coverage: !!opt('coverage'), jobs: +opt('jobs', 8),
   detail: typeof detailOpt === 'string' ? { name: detailOpt.split(':')[0], step: +detailOpt.split(':')[1] } : null };
-if (cmd === 'record') { await record(opt('dir', root), join(snapDir, 'golden'), common); process.exit(0); }
+if (cmd === 'record') { await record(opt('dir', root), join(snapDir, 'golden'), common); process.exit(); }
 else if (cmd === 'check') { if (!existsSync(join(snapDir, 'golden'))) { console.error(`No golden recording in ${join(snapDir, 'golden')} yet. Record the app as it was before the change: node tools/snap.mjs record (in a copy of the last good commit: --dir <folder>).`); process.exit(1); }
   await record(opt('dir', root), join(snapDir, 'now'), common); process.exit(diff(join(snapDir, 'golden'), join(snapDir, 'now'), { loose: !!opt('loose') }) ? 1 : 0); }
-else if (cmd === 'run') { await record(opt('dir', root), resolve(opt('out', join(snapDir, 'run'))), common); process.exit(0); }
+else if (cmd === 'run') { await record(opt('dir', root), resolve(opt('out', join(snapDir, 'run'))), common); process.exit(); }
 else if (cmd === 'diff') process.exit(diff(resolve(argv[1]), resolve(argv[2]), { loose: !!opt('loose'), max: +opt('max', 12) }) ? 1 : 0);
 else if (cmd === 'fixture') { await record(opt('dir', root), join(snapDir, 'fixture-run'), { only: '__fixture', size: 'phone', shots: false, jobs: 1 }); process.exit(0); }
 else { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\s?/, '')); process.exit(cmd ? 1 : 0); }

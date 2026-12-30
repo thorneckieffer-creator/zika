@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=104;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=105;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -40,7 +40,7 @@ function guessDevice(){
   if(/Android/.test(ua))return 'Android'; if(/Windows/.test(ua))return 'PC'; return 'Web';
 }
 const DEVICE={
-  id:(()=>{let id=store.getItem(DEVICE_KEY+'_id');if(!id){id=Math.random().toString(36).slice(2,10);store.setItem(DEVICE_KEY+'_id',id);}return id;})(),
+  id:(()=>{let id=store.getItem(DEVICE_KEY+'_id');if(!id){id=Math.random().toString(36).slice(2,10);try{store.setItem(DEVICE_KEY+'_id',id);}catch(e){}}return id;})(),
   get name(){return store.getItem(DEVICE_KEY)||guessDevice();},
   set name(v){if(v)store.setItem(DEVICE_KEY,v);else store.removeItem(DEVICE_KEY);}
 };
@@ -92,7 +92,7 @@ function deckStore(){
   try{
     if(!DECK_EMPTY_OK&&!Object.keys(S.cards||{}).length){const old=store.getItem(KEY);if(old&&/"cards":\{"/.test(old)){DECK_HELD=true;return false;}}
     const json=JSON.stringify(S);
-    for(;;)try{store.setItem(KEY,json);break;}catch(e){if(cpWait())return false;if(!cpRoom())throw e;}   /* no room: the copies beside the deck are on their way out, or make way one by one (js/copies.js) */
+    for(;;)try{store.setItem(KEY,json);break;}catch(e){if(cpWait())return false;if(!cpFree())throw e;}   /* no room: the copies beside the deck are on their way out, or make way one by one (js/copies.js) */
     DECK_LEN=json.length; DECK_HELD=false; CP.wait=0;
   }catch(e){
     if(!DECK_UNSTORED){DECK_UNSTORED=Date.now();try{shSaveWarn();}catch(e2){}dvErr('saving',e);}   /* kept for the report once, not on every write that fails after it */

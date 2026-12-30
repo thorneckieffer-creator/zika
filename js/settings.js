@@ -8,7 +8,7 @@ const SET_GROUPS=[
   {t:'You and the term',d:'Your name and lesson · the term schedule · look and feel',cards:['setYouCard','termPanel','polishPanel']},
   {t:'Study',d:'The ladder and its numbers · card types · My words · grammar · paper and screen',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','setPadCard','confPanel']},
   {t:'Sound',d:'Voice, speed and strokes · the offline pack',cards:['setAudioCard','offlinePanel']},
-  {t:'Backup and sync',d:'Your devices and a report · cloud sync · the backup file',cards:['dvPanel','ipadPanel','syncPanel','bkPanel']},
+  {t:'Backup and sync',d:'Your devices and a report · copies of your deck · cloud sync · the backup file',cards:['dvPanel','cpPanel','ipadPanel','syncPanel','bkPanel']},
   {t:'About',d:'Sources and licences',cards:['setAboutCard']}];
 function setCards(g){return SET_GROUPS[g].cards.map(f=>{try{return typeof window[f]==='function'?window[f]():'';}catch(e){console.error(e);return '';}}).join('');}
 /* the same cards built only to be read (the search, the gear): an explanation they would show for the first time has
@@ -155,27 +155,45 @@ function exportName(){
   const dev=String(DEVICE.name||'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,30)||'device';
   return 'zika-progress-'+dkey(new Date())+'-'+dev+'.json';
 }
-function exportData(){
-  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+function exportDeck(deck,name){
+  const blob=new Blob([JSON.stringify(deck,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=exportName();a.click();
+  a.download=name;a.click();
+}
+function exportData(){exportDeck(S,exportName());}
+/* Another deck in place of this one, on purpose: a file, or a copy that was kept (js/copies.js). The deck of now is kept first,
+   and Undo brings it back (SYNC.revert, js/sync.js). `what` says it in words. Answers whether it was done. */
+async function deckReplace(p,what){
+  const slow=setTimeout(()=>toast('Keeping the deck of now first…'),600), kept=await Promise.race([cpBefore(JSON.stringify(S)),new Promise(ok=>setTimeout(()=>ok(false),6000))]); clearTimeout(slow);
+  if(!kept&&!await deckAsFile())return false;
+  const before=JSON.stringify(S), now=Date.now(), devs0=S.devs, own=strictLocalGet(), keep=voiceKeep(p); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
+  const spread=!!(p.settings||{})._oldSpread;
+  p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the deck lacks keeps this device's value */
+  if(!spread)delete p.settings._oldSpread;                         /* but not the older books' spread: it belongs to the cards, and a deck without it gets it here */
+  delete p._app; delete p._savedAt; p.devs=mgDevs(p.devs,devs0);   /* the devices either copy knows (js/devices.js) */
+  S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
+  DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; sdDrop(); fbReplaced();
+  SYNC.revert={json:before,what,at:now,when:now,ahead:mgAhead(S,now)}; SYNC.revert.ev=dvEvent('put',what);
+  save(); if(view==='set')renderSet(); else go(view); toast(esc(what),{action:'Undo',onAction:fbRevert,ms:8000}); return true;
+}
+/* this browser cannot keep the deck of now (js/copies.js needs IndexedDB): it goes into a file first, or nothing changes */
+function deckAsFile(){
+  return new Promise(ok=>{
+    const m=shHost(), done=y=>{shClose();if(y)exportData();ok(y);};
+    m.innerHTML=`<div class="modal-card mid"><div class="sheet-h"><b>Save the deck of now first?</b></div><p class="small">This browser could not keep a copy of it. Save it as a file, and then the other deck takes its place.</p>
+      <div class="cpb"><button class="btn" type="button">Save it and go on</button><button class="btn ghost" type="button">Change nothing</button></div></div>`; m.style.display='flex';
+    const b=m.querySelectorAll('.cpb button'); b[0].onclick=()=>done(true); b[1].onclick=()=>done(false);
+  });
 }
 function importData(inp){
   const f=inp.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=()=>{
+  r.onload=async()=>{
     let p=null; try{p=JSON.parse(r.result);}catch(e){}
     if(!p||!p.cards||typeof p.cards!=='object'){alert('That file does not look like a progress export.');return;}
     const linked=typeof SYNC!=='undefined'&&SYNC.code;
     if(!confirm('Replace the progress on this device with this file?'+(linked?' Cloud sync is on, so every linked device will receive it too.':'')))return;
-    const own=strictLocalGet(), keep=voiceKeep(p); LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});
-    const spread=!!(p.settings||{})._oldSpread;
-    p.settings=Object.assign({},S.settings,p.settings||{},keep);   /* anything the file lacks keeps this device's value */
-    if(!spread)delete p.settings._oldSpread;                         /* but not the older books' spread: it belongs to the cards, and a file without it gets it here */
-    delete p._app; delete p._savedAt; p.devs=mgDevs(p.devs,S.devs);   /* the devices either copy knows (js/devices.js) */
-    S=p; strictLocalPut(own);   /* "stored on this device" is never the file's to say */
-    DECK_EMPTY_OK=true; normalizeState(); try{tmWallDue();}catch(e){} undoStack.length=0; rq=null; cur=null; sdDrop(); fbReplaced();
-    save(); alert('Imported ✓'); renderSet(); 
+    await deckReplace(p,'Imported a file');
   };
   r.readAsText(f);
 }
