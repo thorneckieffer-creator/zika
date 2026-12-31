@@ -178,7 +178,11 @@ function snQ(mode,s){
     const t=snTarget(s); q.t=t;
     const k=s.zh.indexOf(t); q.pre=s.zh.slice(0,k); q.post=s.zh.slice(k+t.length);
     const pool=s.key.startsWith('c:')?lvCoreGaps().map(r=>r.f[0]):WORDS.filter(w=>w.l===s.L&&!isName(w)).map(w=>dcHead(w.t));
-    const others=shuf([...new Set(pool)].filter(x=>x&&x!==t&&!s.zh.includes(x)&&Math.abs(x.length-t.length)<=1)).slice(0,3);
+    const can=l=>shuf([...new Set(l)].filter(x=>x&&x!==t&&!s.zh.includes(x))), far=x=>Math.abs(x.length-t.length);
+    const others=can(pool).filter(x=>far(x)<=1).slice(0,3);
+    /* four choices always: a phrase of seven characters (貨比三家不吃虧) has no word near its length in its lesson, so the
+       nearest in length of the words met so far fill up */
+    if(others.length<3)others.push(...can(pool.concat(WORDS.filter(w=>w.l<=s.L&&!isName(w)).map(w=>dcHead(w.t)))).filter(x=>!others.includes(x)&&/^[㐀-鿿]+$/.test(x)).sort((a,b)=>far(a)-far(b)).slice(0,3-others.length));
     q.opts=shuf([t,...others]);
   }
   return q;
@@ -349,7 +353,8 @@ function snPagesOf(cws){
   const live=shLesson(), has=cws.filter(w=>SENTENCES.p[w.id]||SENTENCES.w[w.id]), met=has.filter(w=>w.l<=live);
   return (met.length?met:has.slice(-1)).map(w=>({w,p:SENTENCES.p[w.id]||{},ss:(SENTENCES.w[w.id]||[]).map(i=>snIdx().list[i]).filter(s=>s.L<=live).sort((a,b)=>!!b.src-!!a.src)}));
 }
-/* which is true of more than one page: each says whose it is, by its part of speech and its meaning */
+/* which: the course has the word more than once (方便 the state, 方便 the verb), so the page says whose it is, by its part
+   of speech and its meaning, even when the other one has no page */
 function snPageHtml(P,which){
   const head=dcHead(P.w.t), out=[];
   if(which)out.push(`<div class="dc-sec sn-whose">${P.w.pos?`<span class="tag">${lvPosHtml(P.w.pos)}</span> `:''}${esc(P.w.m)}</div>`);
@@ -361,7 +366,7 @@ function snPageHtml(P,which){
 function snPageFill(M){
   const host=document.getElementById('dcPage'); if(!host||!M.cws.length)return;
   if(!snReady()){snLoad().then(ok=>{if(ok&&dcTop()===M.t)snPageFill(M);});return;}
-  const Ps=snPagesOf(M.cws); host.innerHTML=Ps.map(P=>snPageHtml(P,Ps.length>1)).join('');
+  const Ps=snPagesOf(M.cws); host.innerHTML=Ps.map(P=>snPageHtml(P,M.cws.length>1)).join('');
 }
 /* the answer side of a card: the 搭配 line only, the rest one tap away */
 function snCollo(w){

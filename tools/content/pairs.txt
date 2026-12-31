@@ -843,3 +843,67 @@ side: 但是 | 大家都到了，但是他還沒來。 | Everyone is here, but h
 他沒有大學學歷，___老闆還是決定錄取他。 | 但是 | He has no university degree, but the boss decided to hire him all the same. | In front of the subject 老闆 → 但是.
 我以為面試一定不會通過，可是公司___錄取了我。 | 卻 | I was sure I wouldn't get through the interview, but the company took me on all the same. | After the subject 公司 → 卻; it can share a sentence with 可是.
 房東答應要修冷氣，___他到現在都還沒來。 | 但是 | The landlord promised to fix the air conditioner, but he still hasn't come. | In front of the subject 他 → 但是.
+
+# Book 3 Lesson 9 (31 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). In 結果／所以 a past mishap that simply
+# follows from its cause (我起得太晚，結果／所以遲到了) takes both words and is not asked: every 結果 goes against what was
+# done, said or expected, and every 所以 leads to a plan, a request, a suggestion or advice; habits and states are left out
+# (工作太多，結果每天都很晚才睡 is said as well). In 以內／不到 the place of the
+# blank decides, but 三天不到 is said too, so every 以內 is a limit set by 要在… or 請在…, where 不到 cannot stand.
+# 靠／用 leaves out the things both words take (手機, 錢, 能力, 方法).
+== jieguo | 結果／所以 | 1.10 → 3.9
+choices: 結果 / 所以
+test: Something past turned out this way, often against what was done or expected ("in the end", "ended up") → 結果. A reason, then a plan, a request or advice, not done yet ("so") → 所以. When something past simply follows from its cause, both are said.
+points: 結果=g39-7 所以=n10-5
+side: 結果 | 我們很早就出門了，結果還是遲到了。 | We left home early, but in the end we were late all the same.
+side: 所以 | 我們很早就出門了，所以慢慢走吧。 | We left home early, so let's take our time: a reason, then a suggestion.
+我比了三天的價，___買到的還是比室友買的貴。 | 結果 | I compared prices for three days, and in the end what I bought still cost more than my roommate's. | It went against all that comparing, with 還是 → 結果.
+這家店假日人太多，___我們星期一再去吧。 | 所以 | This shop is too crowded on days off, so let's go on Monday instead. | A reason, then a suggestion → 所以. Nothing has "turned out" yet.
+賣家說三天以內會到，___我等了兩個星期才收到。 | 結果 | The seller said it would come within three days, but in the end I waited two weeks for it. | It went against what the seller said → 結果.
+明天早上有口試，___今天晚上我不跟你們出去了。 | 所以 | I have an oral test tomorrow morning, so I won't be going out with you tonight. | A reason, then a plan for tonight that has not happened yet → 所以.
+妹妹說她一點也不餓，___把我的便當吃光了。 | 結果 | My little sister said she wasn't hungry in the least, and then ended up eating my whole lunchbox. | It went against what she said → 結果.
+這張桌子很重，___請你找個人來幫忙搬。 | 所以 | This desk is heavy, so please find someone to help carry it. | A reason, then a request → 所以.
+我們跑得那麼快，___還是沒趕上末班捷運。 | 結果 | We ran as fast as that, but in the end we still missed the last MRT train. | It went against the running, with 還是 → 結果.
+在網路上買鞋子不能先試穿，___你最好去店面買。 | 所以 | You can't try shoes on first when you buy them online, so you'd better get them in a shop. | A reason, then advice → 所以.
+她本來只想買一件外套，___買了兩條褲子，外套卻沒買。 | 結果 | She only meant to buy a coat, but she ended up buying two pairs of trousers and no coat. | It went against what she meant to do → 結果.
+你下個月就要搬家了，___先別買冰箱。 | 所以 | You're moving next month, so don't buy a refrigerator yet. | A reason, then advice: 別 tells someone not to → 所以.
+我以為那家店星期一也開，___沒開，我白跑了一趟。 | 結果 | I thought that shop was open on Mondays too, but it turned out to be closed, and I had gone all that way for nothing. | It went against what I thought → 結果.
+房東不住在台北，___有問題的時候，請打電話找他。 | 所以 | The landlord doesn't live in Taipei, so when there's a problem, please phone him. | A reason, then a request → 所以.
+
+== yinei | 以內／不到 | 3.1 → 3.9
+choices: 以內 / 不到
+test: Look at where the number is. The blank comes after it and closes a limit ("within", "no more than": 在三天以內) → 以內. The blank comes before it ("less than", "fewer than": 不到三天) → 不到. People also say 三天不到 for "less than three days", but it does not set a limit.
+points: 以內=g39-3 不到=g31-2
+side: 以內 | 這份報告要在三天以內寫完。 | This report has to be finished within three days: three days is the limit.
+side: 不到 | 這份報告我不到三天就寫完了。 | I finished this report in less than three days: that is how little it took.
+客服中心說，要換的話，得在七天___把東西寄回去。 | 以內 | Customer service says that to exchange it you have to send it back within seven days. | After the number, closing the limit 在七天… → 以內.
+我的房間離捷運站很近，走路___五分鐘。 | 不到 | My room is close to the MRT station: less than five minutes on foot. | Before the number → 不到.
+這塊蛋糕沒放冰箱，請在兩個小時___吃完。 | 以內 | This cake hasn't been in the refrigerator; please finish it within two hours. | After the number, a limit set with 請在… → 以內.
+那張二手書桌___八百塊，我馬上就下了訂單。 | 不到 | That second-hand desk was less than NT$800, so I put in an order at once. | Before the number → 不到.
+老師規定，口頭報告要在五分鐘___說完，太長會扣分。 | 以內 | The teacher's rule is that an oral report has to be finished within five minutes; you lose marks if it's too long. | After the number, a limit set with 要在… → 以內.
+今天下大雨，來上課的同學___一半。 | 不到 | It's pouring today, and fewer than half the class have come. | Before the amount → 不到.
+訂單成立以後，請在三天___付錢。 | 以內 | Once the order is confirmed, please pay within three days. | After the number, a limit set with 請在… → 以內.
+便當送來___十分鐘，他就吃光了。 | 不到 | The lunchboxes had been here less than ten minutes, and he had already eaten his up. | Before the number → 不到.
+我想換手機，可是價格要在一萬五千塊___。 | 以內 | I want to change my phone, but the price has to be within NT$15,000. | After the number, at the very end → 以內.
+我昨天下午才下訂單，___一天就寄到便利商店了。 | 不到 | I only placed the order yesterday afternoon, and in less than a day it had reached the convenience store. | Before the number → 不到.
+這次報告，每一組都要在五個人___。 | 以內 | For this report, every group has to be no more than five people. | After the number, a limit set with 要在… → 以內.
+她來台灣___半年，已經聽得懂一點閩南語了。 | 不到 | She has been in Taiwan less than half a year, and she can already understand a little Taiwanese. | Before the amount of time → 不到.
+
+== kao | 靠／用 | 1.5 → 3.9
+choices: 靠 / 用
+test: The person, effort or luck it all depends on ("thanks to") → 靠. The tool, material or language a thing is done with or made from ("with", "in", "out of") → 用. A tool you can't manage without takes both (靠手機找路, 用手機找路).
+points: 靠=g39-1
+side: 靠 | 我們靠朋友幫忙包了一百個餃子。 | We got a hundred dumplings made thanks to our friends' help.
+side: 用 | 我們用豬肉包了一百個餃子。 | We made a hundred dumplings with pork: that is what went into them.
+我不想什麼事都___父母，所以自己找了一份工作。 | 靠 | I don't want to rely on my parents for everything, so I found a job for myself. | People you depend on → 靠. 用父母 would make tools of them.
+這個袋子是我同學___舊衣服做的。 | 用 | My classmate made this bag out of old clothes. | The material it is made from → 用.
+我現在住的套房是___一個老同學才租到的。 | 靠 | It was only thanks to an old classmate that I got the studio I live in now. | Without the classmate, no studio → 靠.
+填表的時候，請___黑色的筆寫，別的顏色不行。 | 用 | Please fill in the form with a black pen; no other colour will do. | The tool in your hand → 用.
+我搬家那天沒有車，都是___朋友幫忙，才把東西搬上樓的。 | 靠 | I had no car the day I moved; it was only thanks to my friends' help that everything got upstairs. | It depended on their help → 靠.
+阿嬤包餃子，內餡都是___豬肉跟高麗菜做的。 | 用 | When Grandma makes dumplings, the filling is always made with pork and cabbage. | What it is made from → 用.
+這次考試我根本沒準備，能通過全___運氣。 | 靠 | I hadn't prepared for this test at all; that I passed was down to luck alone. | Luck is what it depended on → 靠.
+老師要我們___中文介紹一個台灣的節日。 | 用 | The teacher wants us to introduce a Taiwanese festival in Chinese. | The language it is done in → 用.
+一個人住在國外，生病的時候只能___自己。 | 靠 | When you live alone abroad and fall ill, you have only yourself to rely on. | Who you depend on → 靠.
+你___舊報紙把杯子包起來，寄的時候就不會破了。 | 用 | Wrap the cups in old newspaper, and they won't break in the post. | The material in your hand → 用.
+那家麵店能開三十年，___的是味道，不是廣告。 | 靠 | What has kept that noodle shop open for thirty years is its flavour, not advertising. | What its success depended on → 靠的是….
+這件外套請___冷水洗，水太熱會洗壞。 | 用 | Please wash this coat in cold water; water that's too hot will ruin it. | What you wash it with → 用.

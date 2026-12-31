@@ -154,9 +154,9 @@ function tmFront(w,peek,onPeek,on){
 
 
 /* The answer in two columns (an iPad on its side) is on screen whole, with its grades, before any scrolling. Where
-   showing fewer usage phrases makes it so, it shows two, or one, and "N more" opens the rest. Where it does not (the
-   left column is the tall one, or one phrase is still too many) nothing is cut and the card scrolls under the held
-   grades as before. It measures the layout (offsetTop, offsetHeight), not what is drawn: it runs when the stroke boxes
+   showing fewer usage phrases makes it so, it shows two, or one, and "N more" opens the rest; where one is still too many
+   (貨比三家不吃虧: its phrases are whole sentences), none, and one line opens them all. Where even that does not help (the
+   left column is the tall one) nothing is cut and the card scrolls under the held grades as before. It measures the layout (offsetTop, offsetHeight), not what is drawn: it runs when the stroke boxes
    arrive, in the middle of the card's flip, and a turning card is drawn shorter than it is. */
 function tmSitFit(){
   if(view!=='rev'||!matchMedia('(min-width:900px) and (max-height:900px)').matches)return;
@@ -165,7 +165,7 @@ function tmSitFit(){
   let top=0; for(let e=st;e;e=e.offsetParent)top+=e.offsetTop;
   const room=innerHeight-top-parseFloat(getComputedStyle(g).marginTop)-g.offsetHeight-1, all=box.outerHTML;   /* 1: the sizes are whole pixels */
   if(st.offsetHeight<=room)return;
-  for(let n=box.querySelectorAll('.us-row').length-1;n>=1;n--){
+  for(let n=box.querySelectorAll('.us-row').length-1;n>=0;n--){
     st.querySelector('.us-box').outerHTML=usBlock(w,false,n);
     if(st.offsetHeight<=room)return;
   }

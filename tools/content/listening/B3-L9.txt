@@ -1,0 +1,103 @@
+# lesson: B3 L9
+# Book 3 Lesson 9: buying and selling online, and gifts, groups and prices. Original listening items, written for 字卡.
+# 得 "must" is forced to děi, 教 "to teach" to jiāo wherever it stands alone, and 重 to chóng in 重新.
+
+== d1 | dialogue | The wrong desk
+A: 你好，我上個星期在你們的網站上訂了一張白色的書桌。今天宅配送來了，可是我打開一看，居然是黑色的。 | Hello. Last week I ordered a white desk on your website. It was delivered today, but when I opened it up, it turned out to be black.
+B: 真不好意思！請問您是哪一天下訂單的？我馬上幫您查。 | I'm so sorry! What day did you place your order, please? I'll look it up for you right away.
+A: 上個星期三。你們寄來的信我還留著，上面寫得很清楚：白色，兩千四百塊。 | Last Wednesday. I still have the message you sent me, and it says so quite clearly: white, NT$2,400.
+B: 查到了，是我們寄錯了。您可以選擇換一張，我們會請宅配把黑色的收回來，再送白色的過去，您不必另外付錢。 | I've found it; we sent the wrong one. You can choose to exchange it: we'll have the delivery company collect the black one and then bring you a white one, and you won't have to pay anything extra.
+A: 那要等多久？ | How long would that take?
+B: 最近訂單很多，大概要兩個星期。要是您願意把黑色的留下來，我們就退您兩成的錢。 | We've had a lot of orders lately, so about two weeks. If you are willing to keep the black one, we'll refund you twenty percent of the price.
+A: 兩個星期？我下星期就要期末考了，現在連寫字的地方都沒有。算了，黑色也不難看，就留下來吧。 | Two weeks? My finals are next week, and right now I haven't even got a place to write. Never mind, black doesn't look bad either; I'll just keep it.
+B: 謝謝您！錢三天以內就會退給您。給您帶來麻煩，真的很對不起。 | Thank you! You'll have the refund within three days. We really are sorry for the trouble we've caused you.
+q: A為什麼打電話給賣家？ | Why does A call the seller? | 書桌太晚送到了 | 書桌的價格寫錯了 | *賣家寄來的書桌顏色不對 | 書桌送來的時候已經壞了
+q: A為什麼不換一張書桌？ | Why doesn't A exchange the desk? | *他下星期就要用，等不了那麼久 | 換一張還要再付運費 | 他本來就比較喜歡黑色的 | 白色的書桌都賣完了
+q: 賣家最後會怎麼做？ | What will the seller do in the end? | 兩個星期以後送白色的來 | 把黑色的書桌收回去 | 把兩千四百塊全退給A | *退給A兩成的錢
+
+== d2 | dialogue | Grandma and the market
+A: 阿嬤，外面雨那麼大，妳還要去菜市場？我幫妳在網路上訂，明天宅配就送到家了。 | Grandma, it's raining that hard and you're still going to the market? I'll order for you online, and it'll be delivered to the door tomorrow.
+B: 不要。網路上的魚，看也看不到，摸也摸不到，我怎麼知道新鮮不新鮮？ | No. A fish on the internet I can neither see nor touch, so how would I know whether it's fresh?
+A: 賣家都會放照片啊。再說，價格也寫得很清楚，隨時可以比價，不會吃虧。 | The sellers all put up photos. Besides, the prices are shown clearly and you can compare them any time, so you won't get a bad deal.
+B: 照片誰不會拍？市場賣魚的老闆，我認識三十年了。哪一條魚不好，他會叫我別買。這才叫信用。 | Who can't take a photo? I've known the man who sells fish at the market for thirty years. If a fish isn't good, he tells me not to buy it. That's what I call being trustworthy.
+A: 可是妳上次提了三大袋東西回來，手痛了一個星期，妳忘了嗎？ | But last time you carried three big bags home and your hand hurt for a week. Have you forgotten?
+B: 那次是因為你們要來，我多買了一箱汽水跟兩包衛生紙，重死了。 | That was because you were all coming, and I'd bought a case of soda and two packs of toilet paper on top of the rest. It weighed a ton.
+A: 那這樣吧：魚跟菜妳自己去選，汽水跟衛生紙在哪裡買都一樣，我在網路上幫妳訂。 | How about this, then: you go and choose the fish and vegetables yourself, and since soda and toilet paper are the same wherever you buy them, I'll order those online for you.
+B: 這個可以。不過你得(děi)教(jiāo)我怎麼查訂單，我才知道東西哪一天會到。 | That I can accept. But you have to teach me how to check the order, so that I know which day the things will come.
+q: 阿嬤為什麼不想在網路上買魚？ | Why doesn't Grandma want to buy fish online? | 網路上的魚比市場的貴 | *她沒辦法知道魚新鮮不新鮮 | 宅配要等好幾天才會到 | 她不知道怎麼查訂單
+q: 阿嬤為什麼相信賣魚的老闆？ | Why does Grandma trust the man who sells fish? | 他賣得比別人便宜 | 他會幫她把東西送到家 | 他會先給她看魚的照片 | *他不會把不好的魚賣給她
+q: 他們最後決定怎麼做？ | What do they decide in the end? | *重的東西上網買，魚跟菜去市場買 | 所有的東西都在網路上買 | 等雨停了，再一起去市場買東西 | 請市場的老闆把東西送到家裡
+
+== d3 | dialogue | A phone at half price
+A: 你看，這支手機店裡賣兩萬多，這個賣家只賣一萬塊，我正要下訂單呢！ | Look, this phone is over NT$20,000 in the shops, and this seller only wants NT$10,000. I was just about to place an order!
+B: 等一下，怎麼可能便宜那麼多？這個賣家的信用怎麼樣？ | Hang on, how can it be that much cheaper? What's this seller's reputation like?
+A: 他上個月才開始賣東西，還沒有人跟他買過。他說手機是公司送的，他自己用不到，才賣得這麼便宜。 | He only started selling last month, and nobody has bought from him yet. He says his company gave him the phone and he has no use for it himself, and that's why he's selling it so cheap.
+B: 這種話你也信？他要你怎麼付錢？ | And you believe that? How does he want you to pay?
+A: 他要我今天先把錢轉給他，三天以內手機就會寄到便利商店。 | He wants me to transfer the money to him today, and within three days the phone will be sent to the convenience store.
+B: 這樣風險太大了。我表姐曾經這樣買過一個包包，錢付了，結果等了一個月，包包沒來，賣家也找不到了。 | That's far too risky. My cousin once bought a bag that way: she paid, and then after a month's wait the bag hadn't come and the seller was nowhere to be found.
+A: 那怎麼辦？我的手機快壞了，新的我又買不起。 | What should I do, then? My phone is about to die, and I can't afford a new one.
+B: 你問他能不能約在捷運站見面，讓你先試試手機，沒問題再付錢。萬一他不答應，你就別買了，二手的手機到處都有。 | Ask him whether you can meet at an MRT station and he can let you try the phone first, and pay only if there's nothing wrong with it. If he won't agree, don't buy it; there are second-hand phones everywhere.
+q: 賣家說手機為什麼賣得這麼便宜？ | Why does the seller say the phone is so cheap? | 他想換一支新的手機 | *他說手機是公司給的，他不需要 | 手機已經用了很久 | 他急著要用錢
+q: B為什麼說到他的表姐？ | Why does B bring up his cousin? | 她也想買一支便宜的手機 | 她認識這個賣家 | *她先付了錢，東西卻一直沒收到 | 她買的二手包包是壞的
+q: B建議A怎麼做？ | What does B suggest A do? | 請表姐幫忙找便宜的手機 | 先付一半的錢 | 到店裡買一支新的 | *跟賣家見面，看過手機再付錢
+
+== d4 | dialogue | Two cakes short
+A: 我們班要團購蛋糕，你要不要一起訂？現在已經有八個了。 | Our class is putting in a group order for cakes. Do you want to order with us? We've already got eight.
+B: 什麼蛋糕？一個多少錢？ | What kind of cake? How much is one?
+A: 是台南一家很知名的店，他們在台北沒有店面，只能網購。一個六百塊，訂十個以上打八折，也不必付運費。 | It's from a very well-known shop in Tainan. They have no shop in Taipei, so you can only order online. One is NT$600; if you order ten or more it's twenty percent off, and there's no delivery charge either.
+B: 打八折是便宜很多，可是我不愛吃甜的，再說，我一個人也吃不完。 | Twenty percent off does make it a lot cheaper, but I don't like sweet things, and besides, I couldn't finish one by myself.
+A: 幫個忙啦，就差兩個了。不到十個的話，大家都得(děi)付原價。 | Help us out, we're only two short. If it's fewer than ten, everybody has to pay full price.
+B: 嗯……我房東下個星期過生日。冷氣壞了，燈不亮了，他都馬上來修，我早就想謝謝他了。好，我訂一個送他。 | Hmm... It's my landlord's birthday next week. When the air conditioner broke or a light went out, he always came to fix it straight away; I've been meaning to thank him for ages. All right, I'll order one for him.
+A: 太好了！那還差一個。 | Great! That leaves one more.
+B: 你妹妹這個週末不是要來台北嗎？你多訂一個，當做給她的禮物，不就好了？ | Isn't your sister coming to Taipei this weekend? Order one more as a present for her, and there you are.
+q: 他們為什麼想訂到十個？ | Why do they want to get up to ten? | 那家店規定最少要訂十個 | *訂十個，每一個都會比較便宜 | 班上有十個同學要過生日 | 訂十個，店裡會多送一個
+q: B為什麼決定訂蛋糕？ | Why does B decide to order a cake? | *他想謝謝常幫他忙的房東 | 他聽說這家店很有名，想吃吃看 | 他妹妹這個週末要來台北 | 他想請全班同學吃
+q: B最後給了A什麼建議？ | What does B suggest to A in the end? | 請房東也訂一個 | 等妹妹來了以後再訂 | *自己再訂一個送給妹妹 | 到台南的店面去買
+
+== d5 | dialogue | Fifteen bags of cookies
+A: 你在網路上賣餅乾賣了兩個月了，生意怎麼樣？ | You've been selling cookies online for two months now. How's business?
+B: 別提了。我以為東西好吃就會有人買，結果上個月只賣了十五包，連成本都沒賺回來。 | Don't ask. I thought that if they tasted good people would buy them, but last month I sold only fifteen bags and didn't even make back my costs.
+A: 才十五包？我吃過你做的餅乾，口味很特別啊。是不是賣得太貴了？ | Only fifteen? I've had your cookies, and the flavour is really special. Are you charging too much, maybe?
+B: 價格上，我跟別家差不多。我用的都是最好的牛奶跟雞蛋，再便宜就白做了。 | On price I'm about the same as the others. I use nothing but the best milk and eggs; any cheaper and I'd be working for nothing.
+A: 那讓我看看你的網站。……難怪！照片這麼黑，根本看不出來是什麼東西，誰敢買？ | Then let me look at your website. ... No wonder! The photos are so dark you can't tell what it is at all. Who would dare to buy it?
+B: 我白天要上班，照片都是半夜在廚房裡隨便拍的。 | I work during the day, so I took all the photos in the kitchen in the middle of the night without giving it much thought.
+A: 網購的客人吃不到，只能靠照片選擇。這個星期六早上我帶照相機過去，我們在窗戶旁邊重(chóng)新拍。 | Customers online can't taste anything; they can only choose by the photos. I'll bring my camera over on Saturday morning and we'll take them again by the window.
+B: 太好了！那我多做幾包，拍完你帶回家吃。 | Wonderful! I'll make a few extra bags, then, and you can take them home when we've finished.
+q: B上個月的生意怎麼樣？ | How was B's business last month? | *賣得太少，沒賺到錢 | 比第一個月好一點 | 客人很多，他忙不過來 | 客人都說餅乾不好吃
+q: B為什麼不賣得便宜一點？ | Why doesn't B charge less? | 他怕客人覺得品質不好 | *他用的東西好，再便宜就賺不到錢了 | 別家賣的比他的貴得多 | A叫他不要打折
+q: A覺得餅乾為什麼賣得不好？ | Why does A think the cookies aren't selling? | 餅乾的口味太特別 | 網路上的競爭太大 | *客人從照片上看不出來是什麼 | B白天要上班，沒時間做餅乾
+
+== d6 | dialogue | What to take home
+A: 我下個星期就要回國了，還沒想好要帶什麼禮物給家人。 | I'm flying home next week, and I still haven't worked out what presents to take my family.
+B: 當然是鳳梨酥啊！鳳梨的閩南語聽起來像「旺來」，代表好運，而且鳳梨酥很受外國人歡迎。 | Pineapple cakes, of course! In Taiwanese, pineapple sounds like "prosperity comes", so it stands for good luck; and the cakes are very popular with foreigners, too.
+A: 我也想過，可是我爸不能吃太甜的，我弟弟又對牛奶過敏。 | I thought of that too, but my dad can't eat anything too sweet, and my little brother is allergic to milk.
+B: 那大部分的鳳梨酥他都不能吃。茶葉呢？既輕，又不占地方。 | Then he can't eat most pineapple cakes. What about tea? It's light, and it doesn't take up any room either.
+A: 好主意，我爸最愛喝茶了。不過我弟弟才十五歲，平常只喝可樂。 | Good idea, my dad loves tea more than anything. But my brother is only fifteen; all he ever drinks is cola.
+B: 送他一張悠遊卡吧。現在有很多可愛的款式，下次他來台灣玩，還可以拿來坐捷運。 | Give him an EasyCard. There are a lot of cute designs now, and next time he comes to Taiwan he can use it to ride the MRT.
+A: 這個好！鳳梨酥我還是要買一點，送給以前教(jiāo)我中文的老師。她在台灣住過，一定很想念這個味道。 | That's a good one! I'll still buy a few pineapple cakes, for the teacher who used to teach me Chinese. She has lived in Taiwan, and she must really miss the taste.
+B: 那別買太多，你上次行李太重，在機場多付了兩千塊，忘了嗎？ | Don't buy too many, then. Last time your luggage was too heavy and you paid an extra NT$2,000 at the airport, remember?
+q: A為什麼不送鳳梨酥給爸爸和弟弟？ | Why won't A give his father and brother pineapple cakes? | 鳳梨酥太重了 | 他們上次已經吃過了 | 他們比較喜歡喝茶 | *他們兩個都不適合吃
+q: A打算送弟弟什麼？ | What does A plan to give his brother? | *悠遊卡 | 台灣的茶葉 | 鳳梨酥 | 一箱可樂
+q: A上次回國的時候，在機場怎麼了？ | What happened to A at the airport the last time he went home? | 他的悠遊卡不見了 | *他帶的東西太重，得(děi)另外付錢 | 他買了兩千塊的鳳梨酥 | 他忘了帶禮物
+
+== p1 | passage | The fruit fair on campus
+T: 各位同學，大家好。這個星期六跟星期天，台北市政府要在我們學校舉辦水果節，歡迎大家帶朋友來參加。 | Hello, everyone. This Saturday and Sunday the Taipei City Government is holding a fruit fair at our school, and you are all welcome to come and bring your friends.
+T: 現場販賣的鳳梨跟芒果，都是農夫自己從南部送來的，沒有經過中間商，所以價格比超市便宜兩成。 | The pineapples and mangoes on sale there are brought up from the south by the farmers themselves without going through any middleman, so the prices are twenty percent lower than in the supermarket.
+T: 因為想買的人很多，每個人最多只能買五斤。現場沒有塑膠袋，請自己帶袋子來。 | Because so many people want to buy, each person can buy five catties at most. There will be no plastic bags, so please bring your own.
+T: 除了買水果，你也可以到二樓的教室學做鳳梨酥。這個活動不必付錢，可是一次只能有二十個人參加，想學的同學，請在星期五下午五點以前到學生中心報名。 | Besides buying fruit, you can also learn to make pineapple cakes in the classroom on the second floor. This activity is free, but only twenty people can take part at a time; if you would like to learn, please sign up at the student centre before five on Friday afternoon.
+T: 萬一下雨，水果節會改在體育館裡舉辦，時間不變，還是早上九點到下午四點。 | In case of rain, the fair will be held in the gym instead. The times stay the same: nine in the morning to four in the afternoon.
+q: 水果節賣的水果為什麼比較便宜？ | Why is the fruit at the fair cheaper? | 因為賣的是超市賣不完的水果 | *因為農夫直接賣給客人 | 因為政府幫大家付兩成的錢 | 因為每個人都得(děi)買五斤以上
+q: 想學做鳳梨酥的人應該怎麼做？ | What should people who want to learn to make pineapple cakes do? | 星期六早上直接到二樓的教室去 | 自己帶兩個鳳梨來 | 先付二十塊錢 | *星期五下午五點以前去報名
+q: 要是下雨，水果節會怎麼樣？ | What happens to the fair if it rains? | 改到下個星期六舉辦 | 中午就結束 | *換一個地方，時間還是一樣 | 只賣水果，不教(jiāo)做鳳梨酥了
+
+== p2 | passage | The first time I sold something
+T: 下個月我要搬到學校旁邊，以後走路五分鐘以內就能到教室，所以我想把腳踏車賣掉。 | Next month I'm moving to a place beside the school, and from then on I'll be within five minutes' walk of my classroom, so I wanted to sell my bicycle.
+T: 我在二手網站上放了一張照片，寫了一句話，價格是一千五百塊。結果等了兩個星期，沒有一個人來問。 | I put a photo on a second-hand website with one sentence and a price of NT$1,500. But I waited two weeks, and not one person asked about it.
+T: 室友看了說：「你什麼都沒寫清楚，誰敢買？」 | My roommate had a look and said, "You haven't explained anything properly. Who would dare to buy it?"
+T: 我就重(chóng)新拍了五張照片，把車子騎了幾年、哪裡有一點舊，全寫上去，價格卻一點也沒改。 | So I took five new photos and put in everything, how many years the bike had been ridden and where it was a little worn, but I didn't change the price at all.
+T: 沒想到一天以內就有四個人寫信給我。我選了第一個人，因為他說不必寄，他可以自己來騎走。 | To my surprise, within a day four people had written to me. I chose the first, because he said there was no need to send it; he could come and ride it away himself.
+T: 星期六早上，我打開門一看，居然是樓上的鄰居！我們在同一棟公寓住了一年多，見了面卻從來沒說過話。 | On Saturday morning I opened the door, and who should it be but my upstairs neighbour! We had lived in the same building for over a year, yet whenever we met we had never said a word to each other.
+T: 那天他請我去喝咖啡，我們聊了一個下午。我少了一輛腳踏車，卻多了一個朋友。 | That day he took me out for coffee, and we talked the whole afternoon. I was one bicycle poorer, but one friend richer.
+q: 「我」為什麼要賣腳踏車？ | Why does "I" want to sell the bicycle? | *搬家以後，走路上課就可以了 | 腳踏車太舊，快壞了 | 他想買一輛新的 | 新的公寓不能放腳踏車
+q: 腳踏車一開始為什麼賣不出去？ | Why didn't the bicycle sell at first? | 他賣得太貴了 | 沒有人想買二手的腳踏車 | *他寫得太少，別人看不明白 | 他不願意幫客人寄
+q: 買腳踏車的是誰？ | Who bought the bicycle? | 「我」以前的同學 | 「我」的室友 | 咖啡店的老闆 | *跟「我」住在同一棟公寓的人

@@ -14,7 +14,15 @@ What is still his to do:
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the rest of Lessons 9 to 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+**Next:** the rest of Lessons 10 to 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+
+## v107 (prompt 18, Release B): Lesson 9 in full
+
+- **What it is:** 346 usage phrases for 70 words, 266 sentences, 70 word pages, three pairs (結果／所以, 以內／不到, 靠／用), two stories (先等三天, 一桌子的鳳梨), eight listening items. Scenarios `lesson-9-practice` and `pair-fit`. On the iPad on its side "Next" is now held at the bottom edge in the drills, as on the phone and as the grades are.
+- **Three faults the checker found on its first look, mended as rules, not for the one word:** 填一填 always offers four choices (貨比三家不吃虧 had one; `snQ`, scenario `fill-choices`); an answer still too tall with one usage phrase shows none and one line that opens them (`tmSitFit`; `book-3-fit` now excuses no word, however long; seven stroke boxes are a little smaller on the iPad on its side, because WebKit was 8 px over); words of the stories 先等三天 and 一桌子的鳳梨 that a tap glossed in another sense were written differently (搜尋一下, 省下來, 全是, 比不過), and fifteen everyday words the course does not list (別人, 只好, 只不過, 護士, 整理 …) are kept whole in every story and in the tiles of Build the sentence (`EVERYDAY`, js/text.js). And the page of a word the course has twice says whose it is, even when it is the only one.
+- **Read twice, some of it three times** by readers who had not written it ([writers-briefs.md](writers-briefs.md)); what they were still unsure of is at the end of the two lists on the Desktop, `zika-sentences-to-check-L9.txt` and `zika-pairs-to-check-L9.txt`.
+- **Nobody has checked:** the Chinese by a native speaker; the sound (no clip was made; the device's voice reads all of it); a real iPhone or iPad.
+- **Tested:** the release check; the whole harness (6,246 steps of 244 runs, none threw) compared with v106; in WebKit 69 runs, the lesson, drill, story, listening and fit scenarios; the checker: FAIL, then PASS twice (the second for the final files). Not run for v107: the service worker's test and the rest of WebKit, which are run for v110, the version the devices get.
 
 ## v106 (prompt 18, Release A): Lessons 9 to 12, the words and the grammar
 

@@ -41,13 +41,14 @@ function usRow(w,i){
   return `<div class="us-row${usIsSent(p[0])?' sent':''}" onclick="event.stopPropagation();usSay('${w.id}',${i})" title="tap to hear it"><div class="us-zh zh" lang="zh-Hant">${usMark(p[0],w)}</div><div class="us-sub">${S.settings.showPy!==false?`<span class="us-py">${tonePinyin(esc(p[1]))}</span>`:''}<span>${esc(p[2])}</span></div></div>`;
 }
 /* the list for a card's answer side: a sentence and two phrases, the rest one tap away */
-/* all: every phrase; max: how many to show before "N more" (three, or fewer where the answer has to fit: tmSitFit) */
+/* all: every phrase; max: how many to show before "N more" (three, or fewer where the answer has to fit: tmSitFit; none
+   leaves one line that opens them) */
 function usBlock(w,all,max){
   if(!w||S.settings.usageCards===false)return '';
   if(!usReady())return usWait(w,'back');
   const ks=usOrder(w); if(!ks.length)return '';
-  const n=all?ks.length:Math.min(max||3,ks.length);
-  return `<div class="us-box" data-w="${w.id}"><div class="us-h">用法 · how it is used</div>${ks.slice(0,n).map(k=>usRow(w,k)).join('')}${n<ks.length?`<div class="us-more"><span class="link" onclick="event.stopPropagation();usExpand(this)">${ks.length-n} more</span></div>`:''}</div>`;
+  const n=all?ks.length:Math.min(max===undefined?3:max,ks.length);
+  return `<div class="us-box" data-w="${w.id}">${n?'<div class="us-h">用法 · how it is used</div>':''}${ks.slice(0,n).map(k=>usRow(w,k)).join('')}${n<ks.length?`<div class="us-more"><span class="link" onclick="event.stopPropagation();usExpand(this)">${n?`${ks.length-n} more`:`用法 · ${ks.length} phrase${ks.length===1?'':'s'}`}</span></div>`:''}</div>`;
 }
 /* optional, on the question side of a write card: the word's sentence with the word left blank */
 function usHint(w){

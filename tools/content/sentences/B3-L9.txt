@@ -1,0 +1,431 @@
+# lesson: B3 L9
+# Book 3 Lesson 9, the words of 生詞一 and the first four grammar points: ordering a chair, a desk or a cake online, a parcel
+# in the wrong colour, picking up at the convenience store, comparing prices, sellers one can and cannot trust, a roommate
+# who cannot stop ordering, a grandmother who prefers the market, clients who keep changing their minds, friends who open a
+# small shop; with class, rented rooms, food and the MRT.
+# Original sentences, written for 字卡.
+#
+# Book 3 Lesson 9, the 生詞二 half: fruit and vegetables at the market, a small shop and what it costs, the drinks place across
+# the road, cakes and tea, gifts to take home, group-buying at the office, a rented room and its landlady, the class, an
+# uncle, the government, prices, exports; with the grammar points （在）…上, 給…帶來 and 結果.
+# Original sentences, written for 字卡.
+
+# 訂單
+我們收到您的訂單了。 | Wǒmen shōudào nín de dìngdān le. | We've received your order. | 訂單
+中秋節以前，餅店的訂單多得做不完。 | Zhōngqiū jié yǐqián, bǐng diàn de dìngdān duō de zuò bù wán. | Before the Mid-Autumn Festival, the pastry shop has more orders than it can fill. | 訂單 |  | 中秋節以前，買月餅的人太多，餅店做都做不完。
+賣家說沒看到我的訂單，可是我早就付錢了，真奇怪。 | Màijiā shuō méi kàndào wǒ de dìngdān, kěshì wǒ zǎo jiù fù qián le, zhēn qíguài. | The seller says he can't see my order, but I paid ages ago; how strange. | 訂單 | g38-4
+
+# 客戶
+客戶明天要來開會。 | Kèhù míngtiān yào lái kāihuì. | The client is coming for a meeting tomorrow. | 客戶
+我下午得(děi)去見一個很重要的客戶。 | Wǒ xiàwǔ děi qù jiàn yí ge hěn zhòngyào de kèhù. | I have to go and see a very important client this afternoon. | 客戶 |  | 我下午要跟一個很重要的客戶見面。
+客戶對我們的設計不滿意，我們只好熬夜重(chóng)做一次。 | Kèhù duì wǒmen de shèjì bù mǎnyì, wǒmen zhǐhǎo áoyè chóng zuò yí cì. | The client wasn't happy with our design, so we had no choice but to stay up late and redo it. | 客戶 | g32-7
+
+# 方便
+這是為了方便大家。 | Zhè shì wèile fāngbiàn dàjiā. | This is to make things easier for everyone. | 方便
+為了方便客人，這家店可以刷卡。 | Wèile fāngbiàn kèrén, zhè jiā diàn kěyǐ shuākǎ. | To make things easier for its customers, this shop takes cards. | 方便 |  | 這家店可以刷卡，這樣客人買東西比較方便。
+捷運站旁邊的早餐店五點就開門，方便趕著上班的人。 | Jiéyùn zhàn pángbiān de zǎocān diàn wǔ diǎn jiù kāi mén, fāngbiàn gǎn zhe shàngbān de rén. | The breakfast shop next to the MRT station opens at five, to make things easier for people rushing to work. | 方便
+
+# 訂購
+請問這個要怎麼訂購？ | Qǐngwèn zhège yào zěnme dìnggòu? | Excuse me, how do I order this? | 訂購
+我在網路上訂購的椅子昨天送到了。 | Wǒ zài wǎnglù shàng dìnggòu de yǐzi zuótiān sòng dào le. | The chair I ordered online arrived yesterday. | 訂購 |  | 我上網買的椅子昨天到了。
+如果要訂購三十個以上的便當，請提前一天打電話來。 | Rúguǒ yào dìnggòu sānshí ge yǐshàng de biàndāng, qǐng tí qián yì tiān dǎ diànhuà lái. | If you want to order thirty lunch boxes or more, please call a day ahead. | 訂購
+
+# 成立
+這家公司剛成立不久。 | Zhè jiā gōngsī gāng chénglì bù jiǔ. | This company was set up only recently. | 成立
+我們想在學校成立一個電影社。 | Wǒmen xiǎng zài xuéxiào chénglì yí ge diànyǐng shè. | We'd like to start a film club at school. | 成立
+這個樂團成立不到一年，就已經開了好幾場演唱會。 | Zhège yuètuán chénglì bú dào yì nián, jiù yǐjīng kāi le hǎo jǐ chǎng yǎnchànghuì. | This band was formed less than a year ago and has already given several concerts. | 成立 | g31-2
+
+# 假日
+假日這裡很難停車。 | Jiàrì zhèlǐ hěn nán tíngchē. | It's hard to park here on weekends and holidays. | 假日
+這家餐廳假日要等一個小時才有位子。 | Zhè jiā cāntīng jiàrì yào děng yí ge xiǎoshí cái yǒu wèizi. | At this restaurant you have to wait an hour for a table on weekends and holidays. | 假日 |  | 放假的時候去這家餐廳，要等一個小時才有位子。
+就算是假日，他也一早就起床，帶著狗去公園跑步。 | Jiù suàn shì jiàrì, tā yě yì zǎo jiù qǐchuáng, dài zhe gǒu qù gōngyuán pǎobù. | Even on his days off he gets up first thing and takes the dog running in the park. | 假日 | g37-3
+
+# 販賣
+他們販賣二手衣服。 | Tāmen fànmài èr shǒu yīfú. | They sell second-hand clothes. | 販賣
+這家店只販賣台灣茶葉，沒有別的。 | Zhè jiā diàn zhǐ fànmài Táiwān cháyè, méiyǒu biéde. | This shop sells only Taiwanese tea, nothing else. | 販賣 |  | 這家店除了台灣茶葉以外，什麼都不賣。
+學校規定，學生不能在宿舍裡販賣東西，連蛋糕也不行。 | Xuéxiào guīdìng, xuéshēng bù néng zài sùshè lǐ fànmài dōngxi, lián dàngāo yě bù xíng. | The school has a rule that students can't sell things in the dorm, not even cakes. | 販賣
+
+# 阿嬤
+阿嬤叫我多吃一點。 | Āmà jiào wǒ duō chī yìdiǎn. | Grandma told me to eat more. | 阿嬤
+我阿嬤喜歡去市場買菜，不喜歡網購。 | Wǒ āmà xǐhuān qù shìchǎng mǎi cài, bù xǐhuān wǎng gòu. | My grandma likes buying her food at the market; she doesn't like shopping online. | 阿嬤
+阿嬤不會用手機，可是家裡每個人的電話她都記得。 | Āmà búhuì yòng shǒujī, kěshì jiā lǐ měi ge rén de diànhuà tā dōu jìde. | Grandma can't use a mobile phone, but she knows everyone in the family's number by heart. | 阿嬤 |  | 阿嬤不會用手機，卻記得家裡每個人的電話。
+
+# 中間商
+中間商賺得最多。 | Zhōngjiān shāng zhuàn de zuì duō. | It's the middleman who makes the most. | 中間商
+這家店不透過中間商，咖啡都自己進口。 | Zhè jiā diàn bú tòuguò zhōngjiān shāng, kāfēi dōu zìjǐ jìn kǒu. | This shop doesn't go through a middleman; it imports all its coffee itself. | 中間商 |  | 這家店的咖啡都是自己進口的，沒有經過中間商。
+同一件衣服，經過兩三個中間商，價錢就貴了不少。 | Tóng yí jiàn yīfú, jīngguò liǎngsān ge zhōngjiān shāng, jiàqián jiù guì le bù shǎo. | The same piece of clothing goes through two or three middlemen and ends up costing quite a bit more. | 中間商
+
+# 經營
+他經營一家小書店。 | Tā jīngyíng yì jiā xiǎo shūdiàn. | He runs a small bookshop. | 經營
+這家民宿是我阿姨跟她先生經營的。 | Zhè jiā mínsù shì wǒ āyí gēn tā xiānshēng jīngyíng de. | This guesthouse is run by my aunt and her husband. | 經營
+一個人經營一家店很辛苦，連生病都不敢休息。 | Yí ge rén jīngyíng yì jiā diàn hěn xīnkǔ, lián shēngbìng dōu bù gǎn xiūxí. | Running a shop on your own is hard; you don't dare take a day off even when you're ill. | 經營 |  | 自己一個人開店很累，生病了也不敢休息。
+
+# 宅配
+請問你們可以宅配嗎？ | Qǐngwèn nǐmen kěyǐ zháipèi ma? | Excuse me, do you do home delivery? | 宅配
+我買了一箱芒果，用宅配寄給朋友。 | Wǒ mǎi le yì xiāng mángguǒ, yòng zháipèi jì gěi péngyǒu. | I bought a box of mangoes and sent it to a friend by home delivery. | 宅配 |  | 我買了一箱芒果，請宅配送到朋友家。
+桌子太大了，沒辦法帶上捷運，只好請老闆宅配到家。 | Zhuōzi tài dà le, méi bànfǎ dài shàng jiéyùn, zhǐhǎo qǐng lǎobǎn zháipèi dào jiā. | The desk was too big to take on the MRT, so I had to ask the shop to deliver it to my door. | 宅配 | g32-7
+
+# 下
+你下訂單了沒有？ | Nǐ xià dìngdān le méiyǒu? | Have you placed the order yet? | 下
+今天中午以前下單，明天就會到。 | Jīntiān zhōngwǔ yǐqián xià dān, míngtiān jiù huì dào. | Order before noon today and it'll be there tomorrow. | 下 |  | 今天中午以前訂的話，明天就收得(de)到。
+我才剛下訂單，就看到別的賣家賣得比較便宜。 | Wǒ cái gāng xià dìngdān, jiù kàndào biéde màijiā mài de bǐjiào piányí. | I had only just placed my order when I saw another seller had it cheaper. | 下
+
+# 既
+他做的菜既好看又好吃。 | Tā zuò de cài jì hǎokàn yòu hǎochī. | The food he makes both looks good and tastes good. | 既 | g39-2
+騎腳踏車去上課既省錢，又能運動。 | Qí jiǎotàchē qù shàngkè jì shěng qián, yòu néng yùndòng. | Cycling to class saves money and gives you some exercise as well. | 既 | g39-2 | 騎腳踏車去上課不但省錢，還可以運動。
+那份工作既辛苦又沒有彈性，難怪大家都做不久。 | Nà fèn gōngzuò jì xīnkǔ yòu méiyǒu tánxìng, nánguài dàjiā dōu zuò bù jiǔ. | That job is hard work and has no flexibility either; no wonder nobody stays long. | 既 | g39-2
+
+# 隨時
+有問題隨時可以問我。 | Yǒu wèntí suíshí kěyǐ wèn wǒ. | If you have a question, you can ask me any time. | 隨時
+便利商店整夜都開著，隨時都能去取貨。 | Biànlì shāngdiàn zhěngyè dōu kāi zhe, suíshí dōu néng qù qǔ huò. | The convenience store stays open all night, so you can go and pick up your parcel any time. | 隨時 |  | 便利商店晚上不關門，什麼時候去取貨都可以。
+這台電腦太舊了，隨時都可能壞掉，我得(děi)趕快買新的。 | Zhè tái diànnǎo tài jiù le, suíshí dōu kěnéng huài diào, wǒ děi gǎnkuài mǎi xīn de. | This computer is too old and could break down at any moment; I have to buy a new one soon. | 隨時 | g35-5
+
+# 搜尋
+你在網路上搜尋看看。 | Nǐ zài wǎnglù shàng sōuxún kànkan. | Try searching for it online. | 搜尋 |  | 你上網找找看。
+我搜尋了半天，還是找不到那家店。 | Wǒ sōuxún le bàn tiān, háishì zhǎo bú dào nà jiā diàn. | I searched for ages and still couldn't find that shop. | 搜尋
+只要搜尋書名，就能知道哪家網路書店賣得最便宜。 | Zhǐyào sōuxún shū míng, jiù néng zhīdào nǎ jiā wǎnglù shūdiàn mài de zuì piányí. | Just search for the title and you can see which online bookshop has it cheapest. | 搜尋
+
+# 冰箱
+冰箱裡什麼都沒有。 | Bīngxiāng lǐ shénme dōu méiyǒu. | There's nothing at all in the refrigerator. | 冰箱
+冰箱裡的牛奶早就過期了，別喝。 | Bīngxiāng lǐ de niúnǎi zǎo jiù guò qí le, bié hē. | The milk in the refrigerator went out of date ages ago; don't drink it. | 冰箱 | g38-4
+冰箱塞滿了室友的飲料，連我的便當都放不進去。 | Bīngxiāng sāi mǎn le shìyǒu de yǐnliào, lián wǒ de biàndāng dōu fàng bú jìn qù. | The refrigerator is crammed with my roommate's drinks; I can't even fit my lunch box in. | 冰箱 | g35-1
+
+# 吃虧
+你這樣太吃虧了。 | Nǐ zhèyàng tài chīkuī le. | You're getting a raw deal that way. | 吃虧
+我吃過一次虧，再也不敢跟他買東西了。 | Wǒ chī guò yí cì kuī, zài yě bù gǎn gēn tā mǎi dōngxi le. | I got burned once, and I wouldn't dare buy anything from him again. | 吃虧
+房租一人一半，他的房間卻比你的大，你不覺得吃虧嗎？ | Fángzū yì rén yíbàn, tā de fángjiān què bǐ nǐ de dà, nǐ bù juéde chīkuī ma? | You each pay half the rent, yet his room is bigger than yours; don't you feel you're losing out? | 吃虧 | g38-6
+
+# 比價
+買機票一定要比價。 | Mǎi jī piào yídìng yào bǐjià. | You should always compare prices when you buy a plane ticket. | 比價
+我比價比了三天，最後還是買貴了。 | Wǒ bǐjià bǐ le sān tiān, zuìhòu háishì mǎi guì le. | I spent three days comparing prices and still ended up paying too much. | 比價 |  | 我花了三天看哪家便宜，最後還是買貴了。
+我室友買什麼都要先比價，連衛生紙都得(děi)看三家。 | Wǒ shìyǒu mǎi shénme dōu yào xiān bǐjià, lián wèishēngzhǐ dōu děi kàn sān jiā. | My roommate compares prices on everything he buys; even for toilet paper he has to check three shops. | 比價
+
+# 風險
+這樣做風險太大了。 | Zhèyàng zuò fēngxiǎn tài dà le. | Doing it that way is too risky. | 風險
+跟不認識的人買手機有風險。 | Gēn bú rènshì de rén mǎi shǒujī yǒu fēngxiǎn. | There's a risk in buying a phone from someone you don't know. | 風險
+開店的風險不小，我表哥考慮了半年才決定要開。 | Kāi diàn de fēngxiǎn bù xiǎo, wǒ biǎogē kǎolǜ le bàn nián cái juédìng yào kāi. | Opening a shop is no small risk; my cousin thought about it for half a year before he decided to go ahead. | 風險 |  | 開店不一定會賺錢，我表哥想了半年才決定要開。
+
+# 賣家
+賣家說後天就會寄出。 | Màijiā shuō hòutiān jiù huì jì chū. | The seller says it'll be sent out the day after tomorrow. | 賣家
+賣家寄錯顏色了，我要他換一個。 | Màijiā jì cuò yánsè le, wǒ yào tā huàn yí ge. | The seller sent the wrong colour, and I asked him to exchange it. | 賣家 |  | 我收到的顏色不對，就請賣家換一個給我。
+這個賣家不但回信很快，還會先拍影片給客人看。 | Zhège màijiā búdàn huíxìn hěn kuài, hái huì xiān pāi yǐngpiàn gěi kèrén kàn. | This seller not only replies quickly but will also film a video for the customer first. | 賣家 | g34-1
+
+# 必須
+我必須先問老闆。 | Wǒ bìxū xiān wèn lǎobǎn. | I have to ask my boss first. | 必須
+這份報告必須在星期五以前交。 | Zhè fèn bàogào bìxū zài xīngqí wǔ yǐqián jiāo. | This report has to be handed in by Friday. | 必須 |  | 這份報告最晚星期五要交。
+想退貨的話，必須在七天以內把東西寄回去。 | Xiǎng tuì huò de huà, bìxū zài qī tiān yǐnèi bǎ dōngxi jì huíqù. | If you want to return something, you have to send it back within seven days. | 必須 | g39-3 | 想退貨的話，七天以內一定要把東西寄回去。
+
+# 信用
+那個賣家信用很好。 | Nàge màijiā xìnyòng hěn hǎo. | That seller has a good name for being reliable. | 信用
+做生意最重要的就是信用。 | Zuò shēngyì zuì zhòngyào de jiù shì xìnyòng. | The most important thing in business is that people can trust you. | 信用 |  | 做生意最重要的，就是讓客人能相信你。
+他跟朋友借了錢都不還(huán)，早就沒有信用了，沒人敢再借他。 | Tā gēn péngyǒu jiè le qián dōu bù huán, zǎo jiù méiyǒu xìnyòng le, méi rén gǎn zài jiè tā. | He borrows money from friends and never pays it back; nobody has trusted him for a long time, and no one dares lend to him again. | 信用 | g38-4
+
+# 萬一
+萬一下雨怎麼辦？ | Wànyī xiàyǔ zěnmebàn? | What if it rains? | 萬一
+多帶一點錢，萬一不夠就麻煩了。 | Duō dài yìdiǎn qián, wànyī bú gòu jiù máfán le. | Bring a little extra money; it'll be a nuisance if there isn't enough. | 萬一 |  | 多帶一點錢，要是不夠就麻煩了。
+護照最好先拍一張照片，萬一弄丟了，辦新的比較快。 | Hùzhào zuìhǎo xiān pāi yì zhāng zhàopiàn, wànyī nòng diū le, bàn xīn de bǐjiào kuài. | It's best to take a photo of your passport; if you should lose it, getting a new one will be quicker. | 萬一 | g32-2
+
+# 滿意
+你對成績滿意嗎？ | Nǐ duì chéngjī mǎnyì ma? | Are you happy with your grade? | 滿意
+這間套房又新又乾淨，我很滿意。 | Zhè jiān tàofáng yòu xīn yòu gānjìng, wǒ hěn mǎnyì. | This studio is new and clean, and I'm very happy with it. | 滿意
+客戶要我改了五次，最後滿意的卻是第一次的設計。 | Kèhù yào wǒ gǎi le wǔ cì, zuìhòu mǎnyì de què shì dìyī cì de shèjì. | The client had me change it five times, and yet in the end the one they were happy with was the very first design. | 滿意 | g38-6
+
+# 以內
+三天以內會寄到。 | Sān tiān yǐnèi huì jì dào. | It'll arrive within three days. | 以內 | g39-3
+買一千塊以內的就好，別買太貴的。 | Mǎi yìqiān kuài yǐnèi de jiù hǎo, bié mǎi tài guì de. | Just get one for a thousand or less; don't buy anything too expensive. | 以內 | g39-3 | 別買太貴的，不要超過一千塊就好。
+我不一定要住學校附近，搭捷運三十分鐘以內就可以。 | Wǒ bù yídìng yào zhù xuéxiào fùjìn, dā jiéyùn sānshí fēnzhōng yǐnèi jiù kěyǐ. | I don't have to live near the school; anywhere within thirty minutes on the MRT will do. | 以內 | g39-3
+
+# 普遍
+這種情形很普遍。 | Zhè zhǒng qíngxíng hěn pǔbiàn. | This kind of thing is very common. | 普遍
+在台灣，騎機車上班非常普遍。 | Zài Táiwān, qí jīchē shàngbān fēicháng pǔbiàn. | In Taiwan, riding a scooter to work is very common. | 普遍 |  | 在台灣，很多人都騎機車上班。
+現在年輕人普遍晚婚，三十歲還沒結婚的人多得很。 | Xiànzài niánqīngrén pǔbiàn wǎn hūn, sānshí suì hái méi jiéhūn de rén duō de hěn. | Young people generally marry late these days; plenty of people still aren't married at thirty. | 普遍
+
+# 選擇
+我最後選擇了紅色的。 | Wǒ zuìhòu xuǎnzé le hóngsè de. | In the end I chose the red one. | 選擇
+她選擇放棄高薪，回到家鄉教(jiāo)書。 | Tā xuǎnzé fàngqì gāo xīn, huí dào jiāxiāng jiāo shū. | She chose to give up a high salary and go back to her home town to teach. | 選擇
+付錢的方式可以自己選擇，刷卡或是到便利商店付都行(xíng)。 | Fù qián de fāngshì kěyǐ zìjǐ xuǎnzé, shuākǎ huòshì dào biànlì shāngdiàn fù dōu xíng. | You can choose how to pay: by card or at a convenience store, either is fine. | 選擇 |  | 你可以自己決定怎麼付錢，刷卡或是去便利商店付都可以。
+
+# 網購
+我媽最近迷上了網購。 | Wǒ mā zuìjìn mí shàng le wǎng gòu. | My mom has got hooked on online shopping lately. | 網購
+網購最怕的就是東西跟照片不一樣。 | Wǎng gòu zuì pà de jiù shì dōngxi gēn zhàopiàn bù yíyàng. | The worst thing about online shopping is getting something that doesn't look like the photo. | 網購
+我室友天天網購，家裡到處都是還沒打開的紙箱。 | Wǒ shìyǒu tiāntiān wǎng gòu, jiā lǐ dàochù dōu shì hái méi dǎkāi de zhǐ xiāng. | My roommate shops online every day; there are unopened boxes all over the flat. | 網購 |  | 我室友每天都上網買東西，家裡到處都是還沒打開的箱子。
+
+# 貨比三家不吃虧
+別忘了，貨比三家不吃虧。 | Bié wàngle, huò bǐ sān jiā bù chīkuī. | Don't forget: it pays to shop around. | 貨比三家不吃虧
+我媽常說貨比三家不吃虧，別急著買。 | Wǒ mā cháng shuō huò bǐ sān jiā bù chīkuī, bié jí zhe mǎi. | My mom always says it pays to shop around, so don't be in a hurry to buy. | 貨比三家不吃虧
+俗話說貨比三家不吃虧，你怎麼看到第一家就買了？ | Súhuà shuō huò bǐ sān jiā bù chīkuī, nǐ zěnme kàndào dìyī jiā jiù mǎi le? | As the saying goes, it pays to shop around; how come you bought it at the very first shop you saw? | 貨比三家不吃虧 |  | 買東西應該多看幾家，你怎麼看到第一家就買了？
+
+# 兩成
+這支手機便宜了兩成。 | Zhè zhī shǒujī piányí le liǎng chéng. | This phone is twenty percent cheaper now. | 兩成 |  | 這支手機現在打八折。
+我們班只有兩成的人每天吃早餐。 | Wǒmen bān zhǐyǒu liǎng chéng de rén měitiān chī zǎocān. | Only twenty percent of our class eat breakfast every day. | 兩成 |  | 我們班十個人裡面，只有兩個每天都吃早餐。
+下雨天客人會少兩成，所以老闆都準備得比較少。 | Xiàyǔ tiān kèrén huì shǎo liǎng chéng, suǒyǐ lǎobǎn dōu zhǔnbèi de bǐjiào shǎo. | On rainy days there are twenty percent fewer customers, so the owner always prepares less. | 兩成
+
+# 鳳梨
+今天的鳳梨特別甜。 | Jīntiān de fènglí tèbié tián. | The pineapple is especially sweet today. | 鳳梨 |  | 今天的鳳梨比平常甜。
+我阿嬤習慣在鳳梨上面加一點鹽。 | Wǒ āmà xíguàn zài fènglí shàng miàn jiā yìdiǎn yán. | My grandma likes to put a little salt on her pineapple. | 鳳梨 |  | 我阿嬤吃鳳梨的時候，都會加一點鹽。
+我們國家的鳳梨都是從國外來的，沒有台灣的這麼新鮮。 | Wǒmen guójiā de fènglí dōu shì cóng guówài lái de, méiyǒu Táiwān de zhème xīnxiān. | The pineapples in my country all come from abroad; they aren't as fresh as the ones in Taiwan. | 鳳梨
+
+# 農產品
+這裡只賣當地的農產品。 | Zhèlǐ zhǐ mài dāngdì de nóngchǎnpǐn. | They only sell local farm produce here. | 農產品
+每到星期六，這裡就有小農來賣農產品。 | Měi dào xīngqí liù, zhèlǐ jiù yǒu xiǎonóng lái mài nóngchǎnpǐn. | Every Saturday, small farmers come here to sell their produce. | 農產品
+颱風過後，農產品變得很貴，一把青菜就要八十塊。 | Táifēng guò hòu, nóngchǎnpǐn biàn de hěn guì, yì bǎ qīngcài jiù yào bāshí kuài. | After the typhoon, farm produce got very expensive; a single bunch of greens cost eighty dollars. | 農產品
+
+# 出口
+台灣出口很多電子產品。 | Táiwān chūkǒu hěn duō diànzǐ chǎnpǐn. | Taiwan exports a lot of electronics. | 出口
+這家公司的茶大部分都出口到日本。 | Zhè jiā gōngsī de chá dà bùfèn dōu chūkǒu dào Rìběn. | Most of this company's tea is exported to Japan. | 出口 |  | 這家公司的茶大部分都賣到日本去。
+那家公司做的腳踏車全都出口到歐洲，在台灣卻買不到。 | Nà jiā gōngsī zuò de jiǎotàchē quán dōu chūkǒu dào Ōuzhōu, zài Táiwān què mǎi bú dào. | The bikes that company makes are all exported to Europe, yet you can't buy them in Taiwan. | 出口 | g38-6
+
+# 曾經
+我曾經在日本住過。 | Wǒ céngjīng zài Rìběn zhù guò. | I once lived in Japan. | 曾經 |  | 我以前在日本住過。
+他曾經想休學，後來還是念完了。 | Tā céngjīng xiǎng xiūxué, hòulái háishì niànwán le. | At one point he wanted to take time off from school, but in the end he finished his degree. | 曾經
+我跟室友曾經為了誰要洗碗吵過好幾次，現在卻是好朋友。 | Wǒ gēn shìyǒu céngjīng wèile shéi yào xǐ wǎn chǎo guò hǎo jǐ cì, xiànzài què shì hǎo péngyǒu. | My roommate and I once had several fights over who should do the dishes, but now we're good friends. | 曾經 | g38-6
+
+# 占
+女生占全班的六成。 | Nǚshēng zhàn quánbān de liù chéng. | Girls make up sixty percent of the class. | 占 | g39-4 | 我們班有六成是女生。
+我室友的東西太多了，占了客廳的一半。 | Wǒ shìyǒu de dōngxi tài duō le, zhàn le kètīng de yíbàn. | My roommate has too much stuff; it takes up half the living room. | 占 | g39-4
+這門課口頭報告占四成，所以你一定要好好準備。 | Zhè mén kè kǒutóu bàogào zhàn sì chéng, suǒyǐ nǐ yídìng yào hǎohǎo zhǔnbèi. | The oral report counts for forty percent in this course, so you really must prepare well. | 占 | g39-4
+
+# 成本
+這樣做成本太高了。 | Zhèyàng zuò chéngběn tài gāo le. | Doing it this way costs too much. | 成本 |  | 這樣做要花太多錢。
+自己在家做蛋糕，成本其實不低。 | Zìjǐ zài jiā zuò dàngāo, chéngběn qíshí bù dī. | Making a cake at home actually isn't cheap. | 成本 |  | 自己在家做蛋糕，其實要花不少錢。
+那家便當店為了減少成本，把雞腿換成了比較小的。 | Nà jiā biàndāng diàn wèile jiǎnshǎo chéngběn, bǎ jī tuǐ huàn chéng le bǐjiào xiǎo de. | To cut costs, that lunchbox shop switched to smaller chicken legs. | 成本 | g32-4
+
+# 價格
+價格可以再談嗎？ | Jiàgé kěyǐ zài tán ma? | Is the price negotiable? | 價格 |  | 可以再算便宜一點嗎？
+同一支手機，每家店的價格都不一樣。 | Tóng yì zhī shǒujī, měi jiā diàn de jiàgé dōu bù yíyàng. | It's the same phone, but the price is different in every shop. | 價格
+機票的價格每天都在變，我看了一個星期還是不敢買。 | Jī piào de jiàgé měitiān dōu zài biàn, wǒ kàn le yí ge xīngqí háishì bù gǎn mǎi. | The price of the flight changes every day; I've been watching it for a week and still don't dare to buy. | 價格
+
+# 競爭
+我不喜歡跟別人競爭。 | Wǒ bù xǐhuān gēn biérén jìngzhēng. | I don't like competing with other people. | 競爭
+小店很難跟便利商店競爭。 | Xiǎo diàn hěn nán gēn biànlì shāngdiàn jìngzhēng. | It's hard for a small shop to compete with convenience stores. | 競爭
+為了跟對面的飲料店競爭，老闆決定星期三買一送一。 | Wèile gēn duìmiàn de yǐnliào diàn jìngzhēng, lǎobǎn juédìng xīngqí sān mǎi yí sòng yī. | To compete with the drinks shop across the street, the boss decided to do buy one, get one free on Wednesdays. | 競爭
+
+# 好運
+希望好運快點來找我。 | Xīwàng hǎoyùn kuài diǎn lái zhǎo wǒ. | I hope some good luck comes my way soon. | 好運 |  | 希望我的運氣快點變好。
+阿嬤說過年穿紅色的衣服會有好運。 | Āmà shuō guò nián chuān hóngsè de yīfú huì yǒu hǎoyùn. | Grandma says wearing red at Lunar New Year brings good luck. | 好運
+我的好運大概用完了，昨天丟了手機，今天又碰到大雨。 | Wǒ de hǎoyùn dàgài yòng wán le, zuótiān diū le shǒujī, jīntiān yòu pèngdào dà yǔ. | I must have used up my good luck: yesterday I lost my phone, and today I got caught in heavy rain. | 好運 |  | 我最近真倒楣，昨天丟了手機，今天又碰到大雨。
+
+# 內餡
+我喜歡內餡多一點的。 | Wǒ xǐhuān nèixiàn duō yìdiǎn de. | I like the ones with more filling. | 內餡
+這家包子的內餡是高麗菜和豬肉。 | Zhè jiā bāozi de nèixiàn shì gāo lì cài hàn zhūròu. | The buns here are filled with cabbage and pork. | 內餡 |  | 這家的包子裡面包的是高麗菜和豬肉。
+這個麵包看起來沒什麼特別，內餡卻又香又多，難怪賣得好。 | Zhège miànbāo kàn qǐlái méi shénme tèbié, nèixiàn què yòu xiāng yòu duō, nánguài mài de hǎo. | This bun doesn't look like anything special, but the filling is fragrant and there's plenty of it; no wonder it sells well. | 內餡 | g38-6
+
+# 當做
+別把我的話當做玩笑。 | Bié bǎ wǒ de huà dāngzuò wán xiào. | Don't take what I'm saying as a joke. | 當做 |  | 我說的是真的，別以為我在開玩笑。
+剛搬進來的時候，我把紙箱當做桌子。 | Gāng bān jìn lái de shíhòu, wǒ bǎ zhǐ xiāng dāngzuò zhuōzi. | When I first moved in, I used a cardboard box as a table. | 當做 |  | 剛搬進來的時候，我用紙箱當桌子。
+房東太太對我很好，一直把我當做自己的孩子照顧。 | Fángdōng tàitai duì wǒ hěn hǎo, yìzhí bǎ wǒ dāngzuò zìjǐ de háizi zhàogù. | My landlady is very good to me; she has always looked after me as if I were her own child. | 當做 |  | 房東太太對我很好，照顧我就像照顧自己的孩子一樣。
+
+# 喜餅
+你們的喜餅真好吃。 | Nǐmen de xǐbǐng zhēn hǎochī. | Your wedding pastries are really good. | 喜餅
+我同事要結婚了，今天請大家吃喜餅。 | Wǒ tóngshì yào jiéhūn le, jīntiān qǐng dàjiā chī xǐbǐng. | My coworker is getting married and treated everyone to wedding pastries today. | 喜餅
+表姐試吃了五家的喜餅，最後選了老人家也愛吃的那一種。 | Biǎo jiě shì chī le wǔ jiā de xǐbǐng, zuìhòu xuǎn le lǎorén jiā yě ài chī de nà yì zhǒng. | My cousin tried wedding pastries from five shops and in the end chose the kind that older people like too. | 喜餅
+
+# 喜愛
+她從小就喜愛音樂。 | Tā cóng xiǎo jiù xǐ'ài yīnyuè. | She has loved music since she was little. | 喜愛
+這種飲料很受年輕人喜愛。 | Zhè zhǒng yǐnliào hěn shòu niánqīngrén xǐ'ài. | This drink is very popular with young people. | 喜愛 |  | 很多年輕人都喜歡喝這種飲料。
+他喜愛大自然，一放假就去爬山，很少待在家裡。 | Tā xǐ'ài dà zìrán, yí fàngjià jiù qù páshān, hěn shǎo dāi zài jiā lǐ. | He loves nature; as soon as he has time off he goes hiking, and he seldom stays at home. | 喜愛
+
+# 茶點
+休息時間有免費的茶點。 | Xiūxí shíjiān yǒu miǎn fèi de chádiǎn. | There are free refreshments during the break. | 茶點
+客人來了，媽媽馬上準備了茶點。 | Kèrén lái le, māma mǎshàng zhǔnbèi le chádiǎn. | When the guests arrived, Mom got tea and snacks ready right away. | 茶點
+那家飯店的下午茶很有名，茶點一共有八種，每種都很漂亮。 | Nà jiā fàndiàn de xiàwǔ chá hěn yǒumíng, chádiǎn yígòng yǒu bā zhǒng, měi zhǒng dōu hěn piàoliàng. | That hotel's afternoon tea is famous; there are eight kinds of snacks in all, and every one of them is beautiful. | 茶點
+
+# 商機
+老闆看到了新的商機。 | Lǎobǎn kàndào le xīn de shāngjī. | The boss saw a new business opportunity. | 商機
+很多老人一個人住，送餐的商機很大。 | Hěn duō lǎorén yí ge rén zhù, sòng cān de shāngjī hěn dà. | Many elderly people live alone, so there's a big business opportunity in meal delivery. | 商機
+他發現這附近沒有早餐店，覺得這是個商機，就開了一家。 | Tā fāxiàn zhè fùjìn méiyǒu zǎocān diàn, juéde zhè shì ge shāngjī, jiù kāi le yì jiā. | He noticed there was no breakfast shop around here, saw a business opportunity in it, and opened one. | 商機 |  | 他發現這附近沒有早餐店，覺得能賺錢，就開了一家。
+
+# 代表
+這個顏色代表什麼？ | Zhège yánsè dàibiǎo shénme? | What does this colour stand for? | 代表 |  | 這個顏色是什麼意思？
+她代表我們班參加歌唱比賽。 | Tā dàibiǎo wǒmen bān cānjiā gē chàng bǐsài. | She's representing our class in the singing competition. | 代表
+他沒回你的訊息，不代表他在生氣，可能只是太忙了。 | Tā méi huí nǐ de xùn xí, bú dàibiǎo tā zài shēngqì, kěnéng zhǐ shì tài máng le. | Just because he hasn't answered your message doesn't mean he's angry; maybe he's just too busy. | 代表 |  | 他沒回你的訊息，不一定是在生氣，可能只是太忙了。
+
+# 政府
+這是政府的規定。 | Zhè shì zhèngfǔ de guīdìng. | This is a government regulation. | 政府
+政府鼓勵大家多坐捷運和公車。 | Zhèngfǔ gǔlì dàjiā duō zuò jiéyùn hàn gōngchē. | The government encourages everyone to take the MRT and the bus more. | 政府
+政府在我家附近蓋了運動中心，運動一個小時只要五十塊。 | Zhèngfǔ zài wǒ jiā fùjìn gài le yùndòng zhōngxīn, yùndòng yí ge xiǎoshí zhǐyào wǔshí kuài. | The government built a sports center near my place; an hour of exercise there costs only fifty dollars. | 政府
+
+# 舉辦
+學校每年舉辦演講比賽。 | Xuéxiào měi nián jǔbàn yǎnjiǎng bǐsài. | The school holds a speech contest every year. | 舉辦
+我們班打算舉辦一場包水餃比賽。 | Wǒmen bān dǎsuàn jǔbàn yì chǎng bāo shuǐjiǎo bǐsài. | Our class is planning to hold a dumpling-making contest. | 舉辦
+去年的跨年活動是在河邊舉辦的，來了好幾萬人。 | Qùnián de kuànián huódòng shì zài hé biān jǔbàn de, lái le hǎo jǐ wàn rén. | Last year's New Year's Eve event was held by the river, and tens of thousands of people came. | 舉辦 |  | 去年的跨年活動在河邊辦，有好幾萬人參加。
+
+# 產值
+台灣電子業的產值很高。 | Táiwān diànzǐ yè de chǎnzhí hěn gāo. | Taiwan's electronics industry has a very high output value. | 產值
+颱風一來，水果的產值就受到影響。 | Táifēng yì lái, shuǐguǒ de chǎnzhí jiù shòu dào yǐngxiǎng. | Whenever a typhoon comes, the value of the fruit harvest is affected. | 產值 | g33-1
+養寵物的人越來越多，寵物用品的產值也跟著提高了。 | Yǎng chǒngwù de rén yuèláiyuè duō, chǒngwù yòng pǐn de chǎnzhí yě gēn zhe tígāo le. | More and more people keep pets, and the output value of pet products has gone up along with that. | 產值
+
+# 提高
+老闆終於答應提高薪水。 | Lǎobǎn zhōngyú dāyìng tígāo xīnshuǐ. | The boss finally agreed to raise our pay. | 提高 |  | 老闆終於答應加薪了。
+換了店長以後，服務品質提高了很多。 | Huàn le diànzhǎng yǐhòu, fúwù pǐnzhí tígāo le hěn duō. | Since the store manager was replaced, the quality of service has gone up a lot. | 提高 |  | 換了店長以後，服務比以前好多了。
+醫生說常常熬夜會提高生病的風險，他卻一點也不擔心。 | Yīshēng shuō chángcháng áoyè huì tígāo shēngbìng de fēngxiǎn, tā què yìdiǎn yě bù dānxīn. | The doctor says staying up late all the time raises the risk of getting sick, yet he isn't worried at all. | 提高 | g38-6
+
+# 知名
+他媽媽是知名作家。 | Tā māma shì zhīmíng zuò jiā. | His mother is a well-known writer. | 知名 |  | 他媽媽是很有名的作家。
+那位知名設計師也住在這條巷子裡。 | Nà wèi zhīmíng shèjìshī yě zhù zài zhè tiáo xiàngzi lǐ. | That well-known designer lives in this lane too. | 知名
+這家公司在國外非常知名，在自己的國家卻沒什麼人知道。 | Zhè jiā gōngsī zài guówài fēicháng zhīmíng, zài zìjǐ de guójiā què méi shénme rén zhīdào. | This company is very well known abroad, yet hardly anyone in its own country has heard of it. | 知名 | g38-6 | 這家公司在國外非常有名，可是在自己的國家很少人聽過。
+
+# 出現
+同樣的問題又出現了。 | Tóngyàng de wèntí yòu chūxiàn le. | The same problem has come up again. | 出現
+最近網路上出現了很多騙人的賣家。 | Zuìjìn wǎnglù shàng chūxiàn le hěn duō piàn rén de màijiā. | A lot of dishonest sellers have appeared online lately. | 出現 |  | 最近網路上多了很多騙人的賣家。
+我等了他一個小時，正想回家的時候，他終於出現了。 | Wǒ děng le tā yí ge xiǎoshí, zhèng xiǎng huí jiā de shíhòu, tā zhōngyú chūxiàn le. | I waited an hour for him, and just as I was about to go home, he finally showed up. | 出現 |  | 我等了他一個小時，正想回家的時候，他終於來了。
+
+# 科技
+科技改變了我們的生活。 | Kējì gǎibiàn le wǒmen de shēnghuó. | Technology has changed our lives. | 科技
+他在科技公司上班，每天都很晚下班。 | Tā zài kējì gōngsī shàngbān, měitiān dōu hěn wǎn xiàbān. | He works at a tech company and gets off work late every day. | 科技
+科技越來越進步，阿嬤現在也會用手機傳照片給我們了。 | Kējì yuèláiyuè jìnbù, āmà xiànzài yě huì yòng shǒujī chuán zhàopiàn gěi wǒmen le. | Technology keeps advancing; even Grandma can send us photos from her phone now. | 科技
+
+# 斤（台斤）
+請給我兩斤橘子。 | Qǐng gěi wǒ liǎng jīn júzi. | Two catties of tangerines, please. | 斤 |  | 橘子我要買兩斤。
+這種茶葉一斤要兩千多塊，我買不起。 | Zhè zhǒng cháyè yì jīn yào liǎngqiān duō kuài, wǒ mǎi bù qǐ. | This tea costs over two thousand dollars a catty; I can't afford it. | 斤
+這條魚有三台斤重，五個人吃都夠了，不必再買肉了。 | Zhè tiáo yú yǒu sān tái jīn zhòng, wǔ ge rén chī dōu gòu le, búbì zài mǎi ròu le. | This fish weighs three catties; that's enough even for five people, so there's no need to buy meat as well. | 斤
+
+# 叔叔
+叔叔教我騎腳踏車。 | Shúshu jiāo wǒ qí jiǎotàchē. | My uncle taught me to ride a bike. | 叔叔
+叔叔一家人每年除夕都回來吃飯。 | Shúshu yì jiārén měi nián chúxì dōu huílái chīfàn. | My uncle and his family come back for dinner every Lunar New Year's Eve. | 叔叔 |  | 每年除夕，叔叔他們一家都會回來吃飯。
+小時候爸媽工作很忙，都是叔叔來學校接我回家的。 | Xiǎo shíhòu bàmā gōngzuò hěn máng, dōu shì shúshu lái xuéxiào jiē wǒ huí jiā de. | When I was little my parents were busy with work, and it was always my uncle who picked me up from school. | 叔叔
+
+# 口味
+你喜歡什麼口味？ | Nǐ xǐhuān shénme kǒuwèi? | What flavour do you like? | 口味
+這家冰店有三十幾種口味，好難選。 | Zhè jiā bīng diàn yǒu sānshí jǐ zhǒng kǒuwèi, hǎo nán xuǎn. | This ice cream shop has over thirty flavours; it's so hard to choose. | 口味
+台南菜對我來說太甜了，我還是習慣台北的口味。 | Táinán cài duì wǒ lái shuō tài tián le, wǒ háishì xíguàn Táiběi de kǒuwèi. | Tainan food is too sweet for me; I'm still more used to the way food tastes in Taipei. | 口味 | g34-7 | 我覺得台南菜太甜了，還是比較習慣吃台北的菜。
+
+# 結果
+等了半天，結果他沒來。 | Děng le bàn tiān, jiéguǒ tā méi lái. | I waited for ages, and in the end he didn't come. | 結果 | g39-7
+昨天咖啡喝太多，結果整夜睡不著(zháo)。 | Zuótiān kāfēi hē tài duō, jiéguǒ zhěngyè shuì bù zháo. | I had too much coffee yesterday and ended up lying awake all night. | 結果 | g39-7 | 昨天咖啡喝太多，所以整夜睡不著(zháo)。
+我以為今天要考試，念到半夜三點，結果是下個星期才考。 | Wǒ yǐwéi jīntiān yào kǎoshì, niàn dào bànyè sān diǎn, jiéguǒ shì xià ge xīngqí cái kǎo. | I thought the test was today and studied until three in the morning, but it turned out it isn't until next week. | 結果 | g39-7
+
+# 購買
+請到一樓購買門票。 | Qǐng dào yī lóu gòumǎi ménpiào. | Please buy your tickets on the first floor. | 購買
+這場演唱會的票只能在網路上購買。 | Zhè chǎng yǎnchànghuì de piào zhǐ néng zài wǎnglù shàng gòumǎi. | Tickets for this concert can only be purchased online. | 購買 |  | 這場演唱會的票只有網路上買得(de)到。
+您購買的商品如果有問題，七天以內都可以拿來退換。 | Nín gòumǎi de shāngpǐn rúguǒ yǒu wèntí, qī tiān yǐnèi dōu kěyǐ ná lái tuì huàn. | If there is a problem with the item you purchased, you can bring it back for a refund or exchange within seven days. | 購買 | g39-3 | 您買的東西要是有問題，七天以內都可以拿回來退換。
+
+# 改善
+我們的服務還要再改善。 | Wǒmen de fúwù hái yào zài gǎishàn. | Our service still needs to improve. | 改善
+政府想改善這一區的停車問題。 | Zhèngfǔ xiǎng gǎishàn zhè yì qū de tíngchē wèntí. | The government wants to improve the parking situation in this area. | 改善
+房東買了除濕機以後，房間發霉的問題改善了不少。 | Fángdōng mǎi le chúshījī yǐhòu, fángjiān fāméi de wèntí gǎishàn le bù shǎo. | Since the landlord bought a dehumidifier, the mold problem in my room has improved quite a bit. | 改善 |  | 房東買了除濕機以後，房間比較不會發霉了。
+
+# 並且
+請填好申請表，並且簽名。 | Qǐng tián hǎo shēnqǐng biǎo, bìngqiě qiānmíng. | Please fill in the application form and sign it. | 並且 |  | 請把申請表填好，再簽名。
+賣家說是他們的錯，並且馬上退錢給我。 | Màijiā shuō shì tāmen de cuò, bìngqiě mǎshàng tuì qián gěi wǒ. | The seller said it was their mistake and gave me my money back right away. | 並且 |  | 賣家說是他們的錯，馬上就把錢退給我了。
+申請的人必須會說中文，並且有兩年以上的工作經驗。 | Shēnqǐng de rén bìxū huì shuō Zhōngwén, bìngqiě yǒu liǎng nián yǐshàng de gōngzuò jīngyàn. | Applicants must be able to speak Chinese and have at least two years of work experience. | 並且
+
+# 行銷
+這個產品要怎麼行銷？ | Zhège chǎnpǐn yào zěnme xíngxiāo? | How should we market this product? | 行銷
+他們請年輕人在網路上行銷產品。 | Tāmen qǐng niánqīngrén zài wǎnglù shàng xíngxiāo chǎnpǐn. | They hire young people to market their products online. | 行銷 |  | 他們請年輕人在網路上推銷產品。
+東西好還不夠，不懂得行銷，客人根本不會知道你的店。 | Dōngxi hǎo hái bú gòu, bù dǒng de xíngxiāo, kèrén gēn běn búhuì zhīdào nǐ de diàn. | Having good products isn't enough; if you don't know how to market them, customers won't even know your shop exists. | 行銷
+
+# 團購
+要不要一起團購咖啡？ | Yào búyào yìqǐ tuángòu kāfēi? | Do you want to go in on a group order of coffee? | 團購
+同事團購蛋糕，我也跟著訂了一個。 | Tóngshì tuángòu dàngāo, wǒ yě gēn zhe dìng le yí ge. | My coworkers were group-buying cakes, so I ordered one too. | 團購
+一個人買要付運費，十個人一起團購的話，就不用付了。 | Yí ge rén mǎi yào fù yùn fèi, shí ge rén yìqǐ tuángòu de huà, jiù búyòng fù le. | If you buy alone you have to pay for shipping, but if ten people buy as a group you don't. | 團購 | g31-1 | 自己買要付運費，找十個人一起訂就不用付了。
+
+# 店面
+這個店面一個月多少錢？ | Zhège diànmiàn yí ge yuè duōshǎo qián? | How much is this shop space a month? | 店面
+她先在網路上賣衣服，後來才有店面。 | Tā xiān zài wǎnglù shàng mài yīfú, hòulái cái yǒu diànmiàn. | She sold clothes online first and only got a physical shop later. | 店面 |  | 她先在網路上賣衣服，後來才開店。
+我們沒有店面，您下訂單以後，可以約在捷運站取貨。 | Wǒmen méiyǒu diànmiàn, nín xià dìngdān yǐhòu, kěyǐ yuē zài jiéyùn zhàn qǔ huò. | We don't have a physical shop; once you've placed your order, we can arrange for you to pick it up at an MRT station. | 店面
+
+# 全
+全班只有我沒去。 | Quánbān zhǐyǒu wǒ méi qù. | I was the only one in the whole class who didn't go. | 全 |  | 我們班每個人都去了，只有我沒去。
+這件事全公司的人早就知道了。 | Zhè jiàn shì quán gōngsī de rén zǎo jiù zhīdào le. | Everyone in the whole company has known about this for ages. | 全 | g38-4 | 公司裡每個人早就都知道這件事了。
+全台灣都在下雨，我們本來要去海邊，現在只好待在家裡。 | Quán Táiwān dōu zài xiàyǔ, wǒmen běnlái yào qù hǎibiān, xiànzài zhǐhǎo dāi zài jiā lǐ. | It's raining all over Taiwan; we were going to go to the beach, but now we'll just have to stay home. | 全 | g32-7
+
+# 閩南語
+我聽不懂閩南語。 | Wǒ tīng bù dǒng Mǐnnányǔ. | I can't understand Taiwanese. | 閩南語
+樓下的阿嬤習慣用閩南語跟我打招呼。 | Lóuxià de āmà xíguàn yòng Mǐnnányǔ gēn wǒ dǎ zhāohū. | The old lady downstairs usually says hello to me in Taiwanese. | 閩南語
+我正在學閩南語，這樣一來，就能跟市場的老闆聊天了。 | Wǒ zhèngzài xué Mǐnnányǔ, zhèyàng yì lái, jiù néng gēn shìchǎng de lǎobǎn liáotiān le. | I'm learning Taiwanese; that way I'll be able to chat with the stall owners at the market. | 閩南語 | g38-3 | 我正在學閩南語，學會了就能跟市場的老闆聊天。
+
+# 旺來
+鳳梨的閩南語是旺來。 | Fènglí de Mǐnnányǔ shì wànglái. | The Taiwanese word for pineapple is "ong-lai". | 旺來 |  | 鳳梨用閩南語說就是旺來。
+老闆在門口掛了一個紙做的旺來。 | Lǎobǎn zài ménkǒu guà le yí ge zhǐ zuò de wànglái. | The shop owner hung a paper "ong-lai" pineapple by the door. | 旺來
+旺來聽起來很吉祥，可是護士怕病人變多，上班時不吃鳳梨。 | Wànglái tīng qǐlái hěn jíxiáng, kěshì hùshì pà bìngrén biàn duō, shàngbān shí bù chī fènglí. | "Ong-lai" sounds lucky, but nurses are afraid of getting more patients, so they don't eat pineapple at work. | 旺來
+
+# 東京
+東京的東西不便宜。 | Dōngjīng de dōngxi bù piányí. | Things aren't cheap in Tokyo. | 東京 |  | 在東京買東西很貴。
+從台北坐飛機到東京大概三個小時。 | Cóng Táiběi zuò fēijī dào Dōngjīng dàgài sān ge xiǎoshí. | It's about three hours by plane from Taipei to Tokyo. | 東京
+去東京玩了一個星期，我最喜歡的還是小巷子裡的麵店。 | Qù Dōngjīng wán le yí ge xīngqí, wǒ zuì xǐhuān de háishì xiǎo xiàngzi lǐ de miàn diàn. | I spent a week in Tokyo, and what I liked best was still the noodle shops in the little lanes. | 東京
+
+# 鳳梨酥
+我帶了鳳梨酥給你。 | Wǒ dài le fènglí sū gěi nǐ. | I brought you some pineapple cakes. | 鳳梨酥
+這家的鳳梨酥不太甜，我很喜歡。 | Zhè jiā de fènglí sū bútài tián, wǒ hěn xǐhuān. | The pineapple cakes from this shop aren't too sweet; I really like them. | 鳳梨酥
+每次回國，我都帶很多鳳梨酥回去，我媽的同事都愛吃。 | Měi cì huíguó, wǒ dōu dài hěn duō fènglí sū huíqù, wǒ mā de tóngshì dōu ài chī. | Every time I go home I take a lot of pineapple cakes back with me; my mom's coworkers all love them. | 鳳梨酥
+
+# 第二位
+他現在排在第二位。 | Tā xiànzài pái zài dì èr wèi. | He's in second place at the moment. | 第二位
+店裡紅茶賣得最好，排第二位的是咖啡。 | Diàn lǐ hóngchá mài de zuìhǎo, pái dì èr wèi de shì kāfēi. | Black tea sells best in the shop, and coffee comes second. | 第二位 |  | 店裡賣得最好的是紅茶，再來是咖啡。
+對他來說，家人是第一位，工作再重要也只能排第二位。 | Duì tā lái shuō, jiārén shì dìyī wèi, gōngzuò zài zhòngyào yě zhǐ néng pái dì èr wèi. | For him, family comes first; however important work is, it can only come second. | 第二位 | g33-9 | 對他來說，工作再怎麼重要，也沒有家人重要。
+
+# 鳳梨農
+他爸爸是鳳梨農。 | Tā bàba shì fènglí nóng. | His father is a pineapple farmer. | 鳳梨農 |  | 他爸爸是種(zhòng)鳳梨的。
+鳳梨農最怕颱風，一颳風就睡不著(zháo)。 | Fènglí nóng zuì pà táifēng, yì guā fēng jiù shuì bù zháo. | Pineapple farmers fear typhoons most; as soon as the wind picks up, they can't sleep. | 鳳梨農
+那位鳳梨農說，今年雨下得太多，鳳梨沒有去年甜。 | Nà wèi fènglí nóng shuō, jīnnián yǔ xià de tài duō, fènglí méiyǒu qùnián tián. | That pineapple farmer says there's been too much rain this year, so the pineapples aren't as sweet as last year's. | 鳳梨農
+
+# g39-1 靠
+他上大學以後就不靠父母了，學費都自己付。 | Tā shàng dàxué yǐhòu jiù bú kào fùmǔ le, xuéfèi dōu zìjǐ fù. | He stopped relying on his parents once he started university; he pays all his own tuition. | 靠… | g39-1 | 他上大學以後就自己付學費，不再跟父母拿錢了。
+我剛搬來，在這裡誰都不認識，什麼事都得(děi)靠自己。 | Wǒ gāng bān lái, zài zhèlǐ shéi dōu bú rènshì, shénme shì dōu děi kào zìjǐ. | I've just moved here and don't know anyone; I have to rely on myself for everything. | 靠… | g39-1
+昨天只睡了三個小時，今天得(děi)靠咖啡才能專心上課。 | Zuótiān zhǐ shuì le sān ge xiǎoshí, jīntiān děi kào kāfēi cái néng zhuānxīn shàngkè. | I only slept three hours last night; today it takes coffee for me to concentrate in class. | 靠… | g39-1
+她靠教(jiāo)英文付房租。 | Tā kào jiāo Yīngwén fù fángzū. | She pays her rent by teaching English. | 靠… | g39-1 | 她的房租是教(jiāo)英文賺來的。
+這次搬家全靠朋友幫忙，要不然搬到半夜也搬不完。 | Zhè cì bān jiā quán kào péngyǒu bāngmáng, yàobùrán bān dào bànyè yě bān bù wán. | I only managed this move thanks to my friends' help; otherwise I'd still have been at it in the middle of the night. | 靠… | g39-1 | 這次搬家要是沒有朋友幫忙，搬到半夜也搬不完。
+考公職靠的是努力，不是運氣。 | Kǎo gōngzhí kào de shì nǔlì, búshì yùnqì. | What gets you through the civil-service exam is hard work, not luck. | 靠… | g39-1
+想把漢字寫好沒有別的辦法，只能靠每天練習。 | Xiǎng bǎ hànzì xiě hǎo méiyǒu biéde bànfǎ, zhǐ néng kào měitiān liànxí. | There's no other way to learn to write characters well; you can only do it by practising every day. | 靠… | g39-1 | 想把漢字寫好，除了每天練習，沒有別的辦法。
+開店不能只靠興趣，也得(děi)會算錢。 | Kāi diàn bù néng zhǐ kào xìngqù, yě děi huì suàn qián. | You can't run a shop on enthusiasm alone; you have to be good with money too. | 靠… | g39-1
+
+# g39-2 既…又…
+她既會設計又會拍影片，找工作比我容易多了。 | Tā jì huì shèjì yòu huì pāi yǐngpiàn, zhǎo gōngzuò bǐ wǒ róngyì duō le. | She can do design and shoot videos as well; finding a job is far easier for her than for me. | 既…又 | g39-2 | 她不但會設計，還會拍影片，找工作比我容易多了。
+這件外套既不好看又不暖和，我想退貨。 | Zhè jiàn wàitào jì bù hǎokàn yòu bù nuǎnhuo, wǒ xiǎng tuì huò. | This jacket isn't nice to look at and it isn't warm either; I want to return it. | 既…又 | g39-2
+搭捷運既省錢又不怕塞車，所以我很少坐計程車。 | Dā jiéyùn jì shěng qián yòu bú pà sāichē, suǒyǐ wǒ hěn shǎo zuò jìchéngchē. | The MRT saves money and there's no traffic to worry about either, so I seldom take a taxi. | 既…又 | g39-2 | 搭捷運一來省錢，二來不怕塞車，所以我很少坐計程車。
+他白天既要上課又要打工，晚上才有時間寫功課。 | Tā báitiān jì yào shàngkè yòu yào dǎgōng, wǎnshàng cái yǒu shíjiān xiě gōngkè. | During the day he has both classes and a part-time job; he only has time for homework at night. | 既…又 | g39-2
+他既是我的房東，又是我的鄰居，我們每天都會碰到。 | Tā jì shì wǒ de fángdōng, yòu shì wǒ de línjū, wǒmen měitiān dōu huì pèngdào. | He's both my landlord and my neighbour; we run into each other every day. | 既…又 | g39-2 | 他是我的房東，也是我的鄰居，我們天天見面。
+當公務員既穩定，又有時間陪家人，難怪那麼多人想考。 | Dāng gōngwùyuán jì wěndìng, yòu yǒu shíjiān péi jiārén, nánguài nàme duō rén xiǎng kǎo. | Being a civil servant is stable and leaves you time for your family as well; no wonder so many people want to take the exam. | 既…又 | g39-2
+半夜既沒有捷運又沒有公車，我們只好走路回家。 | Bànyè jì méiyǒu jiéyùn yòu méiyǒu gōngchē, wǒmen zhǐhǎo zǒulù huí jiā. | In the middle of the night there was neither MRT nor bus, so we had to walk home. | 既…又 | g39-2 | 半夜捷運跟公車都沒有了，我們只好走路回家。
+我既搬不動這張桌子，又不想麻煩朋友，只好花錢請人搬。 | Wǒ jì bān bú dòng zhè zhāng zhuōzi, yòu bù xiǎng máfán péngyǒu, zhǐhǎo huā qián qǐng rén bān. | I couldn't move this desk by myself, and I didn't want to bother my friends either, so I had to pay someone to move it. | 既…又 | g39-2
+
+# g39-3 …以內
+那個賣家說，二十四小時以內一定會回答客人的問題。 | Nàge màijiā shuō, èrshísì xiǎoshí yǐnèi yídìng huì huídá kèrén de wèntí. | That seller says he always answers customers' questions within twenty-four hours. | …以內 | g39-3
+發票別丟掉，一個月以內壞了可以免費修理。 | Fāpiào bié diū diào, yí ge yuè yǐnèi huài le kěyǐ miǎn fèi xiūlǐ. | Don't throw the receipt away; if it breaks within a month, they'll repair it for free. | …以內 | g39-3 | 發票別丟掉，一個月以內壞了的話，修理不用錢。
+我只付得起一萬五以內的房租，再貴就不考慮了。 | Wǒ zhǐ fù de qǐ yíwàn wǔ yǐnèi de fángzū, zài guì jiù bù kǎolǜ le. | I can only afford rent of up to fifteen thousand; anything more than that I won't consider. | …以內 | g39-3
+公車站十公尺以內不能停車，你快把車開走吧。 | Gōngchē zhàn shí gōngchǐ yǐnèi bù néng tíngchē, nǐ kuài bǎ chē kāi zǒu ba. | You can't park within ten metres of a bus stop; hurry up and move your car. | …以內 | g39-3
+老師要我們在三分鐘以內介紹完自己的家鄉。 | Lǎoshī yào wǒmen zài sān fēnzhōng yǐnèi jièshào wán zìjǐ de jiāxiāng. | The teacher wants us to introduce our home town in three minutes or less. | …以內 | g39-3
+帶上飛機的行李要在七公斤以內，我的太重了。 | Dài shàng fēijī de xínglǐ yào zài qī gōng jīn yǐnèi, wǒ de tài zhòng le. | Luggage you take on board has to be within seven kilos; mine is too heavy. | …以內 | g39-3 | 帶上飛機的行李不能超過七公斤，我的太重了。
+他在半年以內換了三個工作，爸媽很擔心。 | Tā zài bàn nián yǐnèi huàn le sān ge gōngzuò, bàmā hěn dānxīn. | He has changed jobs three times within half a year, and his parents are worried. | …以內 | g39-3 | 他不到半年就換了三個工作，爸媽很擔心。
+天氣這麼熱，便當最好在兩個小時以內吃完。 | Tiānqì zhème rè, biàndāng zuìhǎo zài liǎng ge xiǎoshí yǐnèi chī wán. | In heat like this, it's best to finish a lunch box within two hours. | …以內 | g39-3
+
+# g39-4 占
+吃的東西占我生活費的四成，我想開始自己做飯。 | Chī de dōngxi zhàn wǒ shēnghuófèi de sì chéng, wǒ xiǎng kāishǐ zìjǐ zuòfàn. | Food takes up forty percent of what I live on; I want to start cooking for myself. | 占… | g39-4
+這張床太大了，占了半個房間。 | Zhè zhāng chuáng tài dà le, zhàn le bàn ge fángjiān. | This bed is too big; it takes up half the room. | 占… | g39-4
+這門課期中考占三成，期末考占四成，都很重要。 | Zhè mén kè qízhōng kǎo zhàn sān chéng, qímò kǎo zhàn sì chéng, dōu hěn zhòngyào. | In this course the mid-term counts for thirty percent and the final for forty; both matter a lot. | 占… | g39-4
+網路上的訂單占那家蛋糕店生意的一半。 | Wǎnglù shàng de dìngdān zhàn nà jiā dàngāo diàn shēngyì de yíbàn. | Online orders make up half of that cake shop's business. | 占… | g39-4 | 那家蛋糕店的生意，有一半是網路上的訂單。
+在我爸心裡，工作一直占第一位。 | Zài wǒ bà xīn lǐ, gōngzuò yìzhí zhàn dìyī wèi. | For my dad, work has always come first. | 占… | g39-4 | 我爸一直覺得工作比什麼都重要。
+我們店的客人，學生占八成，一放假生意就差了。 | Wǒmen diàn de kèrén, xuéshēng zhàn bā chéng, yí fàngjià shēngyì jiù chā le. | Eighty percent of our shop's customers are students, so business drops off as soon as the holidays start. | 占… | g39-4 | 我們店的客人，十個有八個是學生，一放假生意就差了。
+我們密集班日本人占了一大半，下課以後大家都說日文。 | Wǒmen mìjí bān Rìběn rén zhàn le yí dà bàn, xiàkè yǐhòu dàjiā dōu shuō Rìwén. | Japanese students make up well over half of our intensive class; after class everyone speaks Japanese. | 占… | g39-4 | 我們密集班大部分是日本人，下課以後大家都說日文。
+睡覺占了人生的三分之一，床一定要買好一點的。 | Shuìjiào zhàn le rén shēng de sān fēn zhī yī, chuáng yídìng yào mǎi hǎo yìdiǎn de. | Sleep takes up a third of your life, so you really should buy a decent bed. | 占… | g39-4
+
+# g39-5 （在）…上
+這兩個房間在價格上差不多，但是這間離捷運站近多了。 | Zhè liǎng ge fángjiān zài jiàgé shàng chābùduō, dànshì zhè jiān lí jiéyùn zhàn jìn duō le. | These two rooms are about the same in price, but this one is much closer to the MRT station. | 在…上 | g39-5 | 這兩個房間的房租差不多，但是這間離捷運站近多了。
+他在工作上非常認真，回到家卻什麼都不做。 | Tā zài gōngzuò shàng fēicháng rènzhēn, huí dào jiā què shénme dōu bú zuò. | He's very conscientious at work, yet when he gets home he does nothing at all. | 在…上 | g39-5
+我跟室友個性上很不一樣，卻相處得很好。 | Wǒ gēn shìyǒu gèxìng shàng hěn bù yíyàng, què xiāngchǔ de hěn hǎo. | My roommate and I are very different in personality, yet we get along well. | …上 | g39-5 | 我跟室友的個性很不一樣，可是我們相處得很好。
+習慣上，台灣人進別人家以前會先脫鞋子。 | Xíguàn shàng, Táiwān rén jìn biérén jiā yǐqián huì xiān tuō xiézi. | By custom, people in Taiwan take off their shoes before going into someone's home. | …上 | g39-5
+大學畢業以後，她在經濟上完全靠自己。 | Dàxué bìyè yǐhòu, tā zài jīngjì shàng wánquán kào zìjǐ. | Since graduating from university, she has been completely self-reliant financially. | 在…上 | g39-5 | 大學畢業以後，她的生活費都是自己賺的。
+法律上，房東不可以隨便進你的房間。 | Fǎlǜ shàng, fángdōng bù kěyǐ suíbiàn jìn nǐ de fángjiān. | Legally, the landlord can't just walk into your room. | …上 | g39-5 | 根據法律，房東不可以隨便進你的房間。
+時間上沒問題，可是我的錢不夠，今年不能出國。 | Shíjiān shàng méi wèntí, kěshì wǒ de qián bú gòu, jīnnián bù néng chūguó. | Time isn't a problem, but I don't have enough money, so I can't go abroad this year. | …上 | g39-5 | 我有時間，可是錢不夠，今年不能出國。
+如果你在學習上有問題，隨時可以來找我。 | Rúguǒ nǐ zài xuéxí shàng yǒu wèntí, suíshí kěyǐ lái zhǎo wǒ. | If you have any problems with your studies, you can come to me anytime. | 在…上 | g39-5
+
+# g39-6 給…帶來
+這隻貓給我們家帶來很多快樂。 | Zhè zhī māo gěi wǒmen jiā dàilái hěn duō kuàilè. | This cat has brought our family a lot of happiness. | 給…帶來 | g39-6 | 有了這隻貓以後，我們家快樂多了。
+希望新的一年給大家帶來好運。 | Xīwàng xīn de yì nián gěi dàjiā dàilái hǎoyùn. | I hope the new year brings everyone good luck. | 給…帶來 | g39-6
+新的捷運站給住在這裡的人帶來很大的方便。 | Xīn de jiéyùn zhàn gěi zhù zài zhèlǐ de rén dàilái hěn dà de fāngbiàn. | The new MRT station has made life much easier for the people who live here. | 給…帶來 | g39-6 | 有了新的捷運站，住在這裡的人方便多了。
+父母的期望給他帶來很大的壓力。 | Fùmǔ de qíwàng gěi tā dàilái hěn dà de yālì. | His parents' expectations put a lot of pressure on him. | 給…帶來 | g39-6 | 父母的期望讓他覺得壓力很大。
+週末來了很多觀光客，給附近的小店帶來不少生意。 | Zhōumò lái le hěn duō guānguāngkè, gěi fùjìn de xiǎo diàn dàilái bù shǎo shēngyì. | A lot of tourists came at the weekend and brought the small shops nearby quite a bit of business. | 給…帶來 | g39-6
+冷氣正在修理，給大家帶來不便，真不好意思。 | Lěngqì zhèngzài xiūlǐ, gěi dàjiā dàilái bú biàn, zhēn bùhǎo yìsi. | The air conditioning is being repaired; we're sorry for the inconvenience. | 給…帶來 | g39-6
+每天走路上班給他帶來不少好處，他已經瘦了三公斤。 | Měitiān zǒulù shàngbān gěi tā dàilái bù shǎo hǎochù, tā yǐjīng shòu le sān gōng jīn. | Walking to work every day has done him a lot of good; he's already lost three kilos. | 給…帶來 | g39-6
+他沒想到，學中文會給他帶來這麼好的工作機會。 | Tā méi xiǎngdào, xué Zhōngwén huì gěi tā dàilái zhème hǎo de gōngzuò jīhuì. | He never expected that learning Chinese would bring him such a good job opportunity. | 給…帶來 | g39-6
+
+# g39-7 結果
+我太晚訂高鐵票，結果一路站到台中。 | Wǒ tài wǎn dìng gāotiě piào, jiéguǒ yí lù zhàn dào Táizhōng. | I booked my high-speed rail ticket too late and ended up standing all the way to Taichung. | 結果… | g39-7 | 我太晚訂高鐵票，沒有位子，只好一路站到台中。
+我找房子找了整個週末，結果一間合適的也沒有。 | Wǒ zhǎo fángzi zhǎo le zhěng ge zhōumò, jiéguǒ yì jiān héshì de yě méiyǒu. | I spent the whole weekend looking for a place, and in the end there wasn't a single suitable one. | 結果… | g39-7 | 我整個週末都在找房子，可是沒有一間合適的。
+我買了一支很便宜的二手手機，結果用了三天就壞了。 | Wǒ mǎi le yì zhī hěn piányí de èr shǒu shǒujī, jiéguǒ yòng le sān tiān jiù huài le. | I bought a very cheap second-hand phone, and it broke after three days. | 結果… | g39-7 | 我買了一支很便宜的二手手機，沒想到用了三天就壞了。
+大家都說今天會下雨，結果一整天都出大太陽。 | Dàjiā dōu shuō jīntiān huì xiàyǔ, jiéguǒ yì zhěngtiān dōu chū dà tàiyáng. | Everyone said it would rain today, and then it was bright and sunny all day. | 結果… | g39-7
+我們約好一起運動，結果他第一天就沒來。 | Wǒmen yuē hǎo yìqǐ yùndòng, jiéguǒ tā dìyī tiān jiù méi lái. | We agreed to work out together, and he didn't show up on the very first day. | 結果… | g39-7
+她本來只想試一試，結果得(dé)了(le)冠軍。 | Tā běnlái zhǐ xiǎng shì yí shì, jiéguǒ dé le guànjūn. | She only meant to give it a try, and she ended up winning first place. | 結果… | g39-7
+我看錯時間，結果早到了一個小時。 | Wǒ kàn cuò shíjiān, jiéguǒ zǎo dào le yí ge xiǎoshí. | I misread the time and ended up arriving an hour early. | 結果… | g39-7 | 因為我看錯時間，所以早到了一個小時。
+賣家弄錯了，結果把我的東西送到別人家去了。 | Màijiā nòng cuò le, jiéguǒ bǎ wǒ de dōngxi sòng dào biérén jiā qù le. | The seller mixed things up, and my order was delivered to somebody else's home. | 結果… | g39-7

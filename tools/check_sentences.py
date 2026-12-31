@@ -326,7 +326,8 @@ def main():
             if field == '搭配':
                 chunks = [c.strip() for c in re.split(r'[·・]', rest) if c.strip()]
                 for c in chunks:
-                    if not (head[0] in c or (frame_of(head[0]) or '\0') in c or re.search('.*?'.join(map(re.escape, head[0])), c)):
+                    # a saying of six characters or more is also used by its first four (買東西要貨比三家), and whole it is too long for the card's line
+                    if not (head[0] in c or (len(head[0]) >= 6 and head[0][:4] in c) or (frame_of(head[0]) or '\0') in c or re.search('.*?'.join(map(re.escape, head[0])), c)):
                         problems.append(f'{at}: 搭配 {c} does not hold {head[0]}')
                     un = sorted({x for x in HAN.findall(c) if x not in allchars})
                     if un:

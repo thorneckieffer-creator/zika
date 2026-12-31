@@ -8,4 +8,5 @@
 # their id (## 分 | w1246)
 #
 # 搭配: four to six chunks the word really turns up in, each holding the word, only in characters the course teaches.
+# A saying of six characters or more may stand in a chunk by its first four (買東西要貨比三家): whole, it is too long for the card.
 # 比一比: the nearest word it is confused with, then | and the one-line test that decides. Left out when there is none.

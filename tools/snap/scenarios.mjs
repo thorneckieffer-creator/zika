@@ -739,6 +739,31 @@ export const scenarios = [
   lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
   lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
   lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi que zaojiu', '學徒', '夢想'),
+  lessonPractice(9, '2027-01-19T09:30:00+08:00', 7, 'jieguo kao yinei', '訂購', '貨比三家不吃虧'),
+  /* v107: after an answer, "Next" is in sight at his iPad's size without scrolling, for every sentence of every pair: it is held at the
+     bottom edge, and what it would hide of the explanation is less than a line (WebKit's lines are a little taller than Chrome's). */
+  { name: 'pair-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
+    { name: 'next-is-in-sight', js: `const out = [], bad = [], under = []; go('drill');
+        for (const p of PAIRS) { wpGo(p.k); WP.qs = p.q.map(q => ({ p, q, opts: q.pick ? q.opts : (q.opts || p.opts) })); let worst = 0;
+          for (let i = 0; i < WP.qs.length; i++) for (const pick of [0, 1]) { WP.i = i; WP.state = 'ask'; WP.chosen = null; wpRender(); scrollTo(0, 0); wpPick(pick);
+            { const f = document.querySelector('.wp-foot'), held = [...f.querySelectorAll('button')].find(x => /Next/.test(x.textContent)).getBoundingClientRect(); if (held.bottom > innerHeight || held.top < 0) bad.push(p.k + ' ' + Math.round(held.bottom));
+              const ends = f.previousElementSibling.getBoundingClientRect().bottom; worst = Math.max(worst, Math.round(ends - f.getBoundingClientRect().top)); } }
+          out.push(p.k + ' ' + worst); if (worst > 24) under.push(p.k + ' ' + worst); }
+        if (under.length) throw new Error('pair fit: more than a line of the explanation is under Next: ' + under.join(' · '));
+        if (bad.length) throw new Error('pair fit: Next is under the edge at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.join(' · '));
+        return out;` }] },
+  /* v107: 填一填 on Easy always has four choices, the word among them and none twice, for every sentence there is (貨比三家不吃虧
+     had one: no word of its lesson was near its length) */
+  { name: 'fill-choices', fixture: 'deck', local: unlinked, sizes: ['phone'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
+    { name: 'four-each', js: `await snLoad(); const bad = [], far = []; let n = 0;
+        for (const s of snIdx().list) { if (!snTarget(s) || !s.zh.includes(snTarget(s))) continue; const q = snQ('fill', s); n++;
+          if (q.opts.length !== 4 || new Set(q.opts).size !== 4 || !q.opts.includes(q.t) || q.opts.some(o => o !== q.t && s.zh.includes(o))) bad.push(q.t + ': ' + q.opts.join('/'));
+          if (q.opts.some(o => Math.abs(o.length - q.t.length) > 1)) far.push(q.t); }
+        if (bad.length) throw new Error('fill: ' + bad.length + ' questions without four choices: ' + bad.slice(0, 12).join(' · ')); if (n < 3000) throw new Error('fill: only ' + n + ' sentences were tried');
+        return [n, [...new Set(far)].join(' ')]`, noShot: true },
+    { name: 'the-longest', js: `go('drill'); startDrill('sn'); SN.mode = 'fill'; SN.hard = false; const w = WORDS.find(x => x.t === '貨比三家不吃虧'), s = snIdx().list.find(x => x.L === w.l && snTarget(x) === w.t);
+        SN.R = { ...(SN.R || {}), qs: [snQ('fill', s)], k: 0 }; renderDrill(); await new Promise(r => __realSetTimeout(r, 120)); const b = [...document.querySelectorAll('#vDrill .opts button')];
+        if (b.length !== 4 || b.some(x => x.scrollWidth > x.clientWidth + 1) || document.documentElement.scrollWidth > innerWidth) throw new Error('fill: the four choices of the longest word do not fit'); return b.length` }] },
   { name: 'book-3-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
     { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [...Array(12).keys()].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], away = [], low = innerHeight < 780;
         window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),
@@ -748,14 +773,14 @@ export const scenarios = [
             return { down: Math.round(st.bottom + parseFloat(getComputedStyle(ge).marginTop) + g.height - innerHeight), wide: d.scrollWidth - innerWidth, lines: Math.round(z.height / 70), n: document.querySelectorAll('#vRev .grades button').length }; } };
         go('home'); if (!/No backup in over a week/.test(document.getElementById('vHome').textContent)) throw new Error('fit: Today does not say that no backup was made'); go('rev'); if (/No backup in over a week/.test(document.body.innerText)) throw new Error('fit: the backup line is on another tab than Today');
         for (const w of ws) for (const kind of ['due', 'new']) { FIT.show(w.id, kind); await FIT.wait(); const a = FIT.at();
-          /* at his iPad's size (796) every answer fits but one of six characters met for the first time (the buttons are held; the card runs under them). At the shorter size the promise is tmSitFit's (v81): an answer shows fewer usage
-             phrases where that makes it fit, still one, with how many more there are; one that cannot fit that way is not cut at all */
+          /* at his iPad's size (796) every answer fits, however long the word (v107; before, words of six characters and more were excused). At the shorter size the promise is tmSitFit's (v81): an answer shows fewer usage
+             phrases where that makes it fit, with how many more there are, or since v107 none and one line that opens them; one that cannot fit that way is not cut at all */
           const rows = document.querySelectorAll('#vRev .us-box .us-row').length, all = usOrder(w).length, more = document.querySelector('#vRev .us-more'), cut = all && rows < Math.min(3, all);
           /* a hard new word shows its parts first (v92): there the phrases go whole when there is no room, and nothing more is promised */
-          const parts = !!document.querySelector('#vRev .sd-learn'); if (parts && !rows) { away.push(w.t); if (a.wide > 0 || a.lines > 1 || a.n !== 2) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a)); continue; }
-          if (a.wide > 0 || a.lines > 1 || a.n !== (kind === 'new' ? 2 : 3) || (a.down > 0 && ((!low && w.t.length < 6) || cut))) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a) + (cut ? ' cut to ' + rows : ''));
+          const parts = !!document.querySelector('#vRev .sd-learn'); if (parts && !rows && !more) { away.push(w.t); if (a.wide > 0 || a.lines > 1 || a.n !== 2) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a)); continue; }
+          if (a.wide > 0 || a.lines > 1 || a.n !== (kind === 'new' ? 2 : 3) || (a.down > 0 && (!low || cut))) bad.push(w.t + ' ' + kind + ' ' + JSON.stringify(a) + (cut ? ' cut to ' + rows : ''));
           if (a.down > 0) over.push(w.t + ' ' + a.down); tall.push([a.down, w.t]);
-          if (cut) { fewer.push(w.t + ' ' + rows); if (rows < 1 || !more || !more.textContent.includes((all - rows) + ' more')) bad.push(w.t + ' ' + kind + ' shows ' + rows + ' of ' + all + ' phrases and no right "more"'); } }
+          if (cut) { fewer.push(w.t + ' ' + rows); if (!more || !more.textContent.includes(rows ? (all - rows) + ' more' : all + ' phrase')) bad.push(w.t + ' ' + kind + ' shows ' + rows + ' of ' + all + ' phrases and no right "more"'); } }
         if (bad.length) throw new Error('fit: ' + bad.length + ' answers do not fit at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.slice(0, 12).join(' · '));
         if (low && !fewer.length) throw new Error('fit: at ' + innerHeight + ' px no answer showed fewer phrases, so tmSitFit was not tried');
         tall.sort((a, b) => b[0] - a[0]); return [ws.length, innerWidth + ' × ' + innerHeight, 'least room to spare: ' + tall.slice(0, 4).map(x => x[1] + ' ' + x[0]).join(', '), 'fewer phrases shown: ' + (fewer.join(', ') || 'none'), 'too tall whatever is cut, so left whole: ' + (over.join(', ') || 'none'), 'parts shown and no phrases: ' + (away.join(', ') || 'none')]`, noShot: true },

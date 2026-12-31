@@ -83,5 +83,5 @@ const TONEMARK=['·','ˉ','ˊ','ˇ','ˋ'];
 function toneLabel(seq){return seq.map(t=>TONEMARK[t]).join(' ')+'   ('+seq.join('-')+')';}
 /* Everyday words the course uses without listing them. A story and the tiles of "Build the sentence" keep each whole,
    where the word list alone would cut it into single characters (星 期, 博 物 館). */
-const EVERYDAY=['台灣','臺灣','台北','臺北','台中','臺中','台南','臺南','台東','臺東','高雄','花蓮','星期','女朋友','男朋友','年輕人','博物館','安同','月美','不用','不是','不會','不要'];
+const EVERYDAY=['台灣','臺灣','台北','臺北','台中','臺中','台南','臺南','台東','臺東','高雄','花蓮','星期','女朋友','男朋友','年輕人','博物館','安同','月美','不用','不是','不會','不要','別人','只好','只不過','護士','整理','日期','表姐','報名','社長','診所','客家','打開','箱子','路邊','各自'];
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

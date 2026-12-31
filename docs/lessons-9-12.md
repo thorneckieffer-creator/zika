@@ -4,7 +4,7 @@
 
 | Lesson | Title | Words | 生詞一 + 生詞二 to write | Grammar | Its sentences, word pages, pairs, stories, listening, usage phrases |
 |---|---|---|---|---|---|
-| 9 | 網購時代 · The Age of Online Shopping | 70 (w1773–w1842) | 30 + 40 | 7 | to come, one release a lesson |
+| 9 | 網購時代 · The Age of Online Shopping | 70 (w1773–w1842) | 30 + 40 | 7 | in since v107: 346 phrases, 266 sentences, 70 pages, three pairs, 2 stories, 8 listening items |
 | 10 | 我住院了 · I'm Staying in the Hospital | 68 (w1843–w1910) | 33 + 34 | 6 | to come |
 | 11 | 台灣故事 · The Story of Taiwan | 85 (w1911–w1995) | 41 + 42 | 6 | to come |
 | 12 | 我要去投票 · I'm Going to Cast My Vote | 84 (w1996–w2079) | 42 + 42 | 6 | to come |
