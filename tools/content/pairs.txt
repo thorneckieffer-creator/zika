@@ -973,3 +973,64 @@ side: 對 | 對小王來說，有三份工作很平常。 | To Xiao Wang, having
 我知道這點傷___你來說不算什麼，可是你還是得去給醫生看看。 | 對 | I know a little injury like this is nothing to you, but you still have to let a doctor take a look. | Nothing to whom? To you, the way you see it → 對.
 我同學在急診室上班，忙得要命。___昨天來說，她從早上七點工作到半夜，連吃飯的時間都沒有。 | 拿 | My classmate works in an emergency room and is terribly busy. Take yesterday: she worked from seven in the morning until midnight without even time to eat. | One day as the example → 拿.
 薪水少一點沒關係，我只想做___我來說有意思的工作。 | 對 | I don't mind if the pay is a bit lower; I just want to do work that is interesting to me. | Interesting to whom? To me → 對. It is part of the description of 工作, where an example cannot stand.
+
+# Book 3 Lesson 11 (31 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). 不得不／只好 is decided by what stands
+# beside the blank and nothing else: in a plain "had to" sentence (只好／不得不坐計程車) both are said, so none is asked.
+# In 這麼說／這樣一來 every 這麼說 answers what the other person said and works out what must already be so; every 這樣一來
+# follows the speaker's own fact and tells what came or will come of it. 以及／和 was written and taken out: 和 is also said
+# between two questions (問清楚一個小時多少錢和哪一天發薪水), so there is no sentence where 以及 is right and 和 is wrong.
+== budebu | 不得不／只好 | 3.2 → 3.11
+choices: 不得不 / 只好
+test: A 不, or the person who will do it, comes right after → 只好. After 是因為 or 不是因為, in front of 的 + a thing or a time (不得不做的事), or 不得不說 ("I have to admit") → 不得不. In a plain "had to" sentence both are said (只好坐計程車, 不得不坐計程車), so that is not asked here.
+points: 不得不=g41-5 只好=g32-7
+side: 不得不 | 我去不是因為想去，是因為不得不去。 | I'm going not because I want to but because I have to: it comes after 是因為.
+side: 只好 | 大家都沒空，只好我去。 | Nobody else was free, so it had to be me: 我 comes right after it.
+星期六忽然下起大雨來，我們___不去淡水了。 | 只好 | It suddenly started pouring on Saturday, so we had to give up on going to Tamsui. | 不 comes right after → 只好不去. ✗ 不得不不去.
+___說，阿嬤做的蘿蔔糕比外面賣的好吃多了。 | 不得不 | I have to admit, Grandma's daikon cake is far better than anything you can buy. | "I have to admit" is a set phrase → 不得不說. 只好說 would be "had no choice but to say".
+室友都說沒空，___我一個人去看房子了。 | 只好 | My roommates all said they were busy, so I just had to go and look at the place on my own. | The person who does it, 我, comes right after → 只好. ✗ 不得不我.
+我學中文是因為有興趣，不是因為___學。 | 不得不 | I'm learning Chinese because I'm interested, not because I have to. | After 不是因為 → 不得不. 只好 tells what you do in the end, never the reason.
+他打球的時候腳受傷了，下個星期的比賽___不參加了。 | 只好 | He hurt his foot playing ball, so he has had to drop out of next week's game. | 不 comes right after → 只好不參加. ✗ 不得不不參加.
+我弟弟每次都等到___寫的時候，才開始寫功課。 | 不得不 | My little brother always waits until he absolutely has to before he starts his homework. | In front of 寫的時候, saying which time → 不得不寫的時候. ✗ 只好寫的時候.
+爸爸媽媽都要加班，今天___阿嬤去學校接孫子。 | 只好 | Mum and Dad both have to work late, so today it has to be Grandma who picks her grandson up from school. | The person who does it, 阿嬤, comes right after → 只好.
+開始上班以後，每個人都會有一些___做的事。 | 不得不 | Once you start working, there are always some things you simply have to do. | In front of 做的事, describing a noun → 不得不做的事. ✗ 只好做的事.
+那件大衣很好看，可是太貴了，我___不買了。 | 只好 | That coat is lovely, but it's too expensive, so I'll just have to do without it. | 不 comes right after → 只好不買. ✗ 不得不不買.
+他們一家人常常搬家，不是因為喜歡，是因為___搬。 | 不得不 | That family moves house a lot, not because they like it but because they have to. | After 是因為, the reason itself → 不得不.
+沒有人願意洗碗，___我來洗。 | 只好 | Nobody is willing to wash the dishes, so I'm the one who has to do it. | The person who does it, 我, comes right after → 只好.
+那時候到處都在打仗，離開家鄉是他們___做的決定。 | 不得不 | There was fighting everywhere at the time; leaving home was a decision they had no choice but to make. | In front of 做的決定, describing a noun → 不得不做的決定.
+
+== shenzhi | 甚至／至於 | 3.10 → 3.11
+choices: 甚至 / 至於
+test: Still the same topic, and one step further than anyone would expect ("even") → 甚至. A new topic, and then what there is to say about it ("as for") → 至於.
+points: 甚至=g41-2 至於=g40-1
+side: 甚至 | 他什麼菜都會做，甚至會做蘿蔔糕。 | He can cook anything; he can even make daikon cake: the same topic, one step further.
+side: 至於 | 他什麼菜都會做，至於好不好吃，我就不知道了。 | He can cook anything; as for whether it's any good, I couldn't say: a new question.
+假日的淡水到處都是人，有時候___連站的地方都沒有。 | 甚至 | Tamsui is packed at weekends; sometimes there isn't even room to stand. | Packed, and then packed further than you'd think, with 連…都 → 甚至.
+房租一個月八千塊，___水電費，要看你用多少。 | 至於 | The rent is eight thousand a month; as for water and electricity, that depends on how much you use. | From the rent to another cost, with a comment on it → 至於.
+我室友非常節儉，晚上___連燈都捨不得開。 | 甚至 | My roommate is extremely frugal; at night he can't even bring himself to turn on a light. | The furthest his thrift goes, with 連…都 → 甚至.
+他們已經決定要結婚了，___什麼時候請客，還得再討論。 | 至於 | They've already decided to get married; as for when to hold the banquet, that still has to be discussed. | A new question, then what is said about it → 至於.
+那個攤子的蛋餅很有名，週末___有人從高雄坐高鐵來吃。 | 甚至 | That stand's egg wraps are famous; at weekends people even take the high-speed rail up from Kaohsiung to eat them. | How famous? Further than you'd expect → 甚至.
+燒餅跟油條我來買，___豆漿，就麻煩你了。 | 至於 | I'll buy the sesame flatbread and the fried dough sticks; as for the soy milk, I'll leave that to you. | On to the next thing, with a comment on it → 至於.
+為了準備考試，他每天只睡四個小時，昨天___整夜沒睡。 | 甚至 | To get ready for the exam he sleeps only four hours a night; last night he didn't even go to bed. | One step further than four hours → 甚至.
+這次考試只考明朝，___清朝，老師說下個月才會考。 | 至於 | This test is only on the Ming dynasty; as for the Qing, the teacher says we won't be tested on it until next month. | From the Ming to the Qing, with something to say about it → 至於.
+那部電影太精彩了，我弟弟___看了五次。 | 甚至 | That film is so good that my little brother has even seen it five times. | How good? Further than you'd expect → 甚至.
+味噌湯我會煮，___蘿蔔糕，我從來沒做過。 | 至於 | I can make miso soup; as for daikon cake, I've never made it. | From one dish to another, with a comment on it → 至於.
+她忙得沒時間休息，昨天___忘了自己的生日。 | 甚至 | She is so busy that she has no time to rest; yesterday she even forgot her own birthday. | How busy? One step further → 甚至.
+我只知道這棟房子是一百年前建的，___是誰建的，你就得問我爺爺了。 | 至於 | All I know is that this house was built a hundred years ago; as for who built it, you'd have to ask my grandfather. | A new question, then what is said about it → 至於.
+
+== zhemeshuo | 這麼說／這樣一來 | 3.8 → 3.11
+choices: 這麼說 / 這樣一來
+test: You work out from what the other person just told you what must already be so ("so … then?") → 這麼說. You tell a fact or something that was done, then what comes of it ("that way") → 這樣一來.
+points: 這麼說=g41-3 這樣一來=g38-3
+side: 這麼說 | 你下個月要搬到學校附近？這麼說，你找到房子了？ | You're moving near the school next month? So you've found a place, then?
+side: 這樣一來 | 我下個月要搬到學校附近，這樣一來，上課就不會遲到了。 | I'm moving near the school next month; that way I won't be late for class.
+你在家都說客家話？___，你是客家人嘍？ | 這麼說 | You speak Hakka at home? So you're Hakka, then? | Worked out from what you told me; speaking it is not what made you Hakka → 這麼說.
+我把鬧鐘放在離床很遠的地方，___，早上就不得不起床了。 | 這樣一來 | I put my alarm clock a long way from the bed; that way I have no choice but to get up in the morning. | What I did, and what comes of it → 這樣一來.
+你昨天也去了淡水？___，我在捷運站看到的人真的是你！ | 這麼說 | You went to Tamsui yesterday too? So the person I saw at the MRT station really was you! | Worked out about yesterday; nothing new comes of it → 這麼說.
+阿嬤把吃不完的蘿蔔曬乾，___，放很久也不會壞。 | 這樣一來 | Grandma sun-dries the daikon we can't finish; that way it keeps for a long time without going bad. | What she does, and what comes of it → 這樣一來.
+你連他姓什麼都不知道？___，你們根本不認識嘍？ | 這麼說 | You don't even know his surname? So you two don't actually know each other, then? | Worked out from your answer; it is already so → 這麼說.
+我把課都選在星期一到星期四，___，星期五就可以去打工了。 | 這樣一來 | I've put all my classes from Monday to Thursday; that way I can go to my part-time job on Fridays. | What I did, and what comes of it → 這樣一來.
+這部電影你已經看過三次了？___，真的拍得很精彩嘍？ | 這麼說 | You've already seen this film three times? So it really is that good, then? | Your three times tell me what the film is like → 這麼說.
+捷運通到淡水以後，從台北去只要四十分鐘，___，週末去玩的人就越來越多了。 | 這樣一來 | Once the MRT reached Tamsui, it took only forty minutes from Taipei; as a result, more and more people went there at weekends. | A fact, and what came of it → 這樣一來.
+你說你在這條街上住了三十年，___，你小時候就住在這裡嘍？ | 這麼說 | You say you've lived on this street for thirty years; so you were already living here as a child, then? | Worked out about the past from what you told me; nothing new comes of it → 這麼說.
+去年我們又找了一個室友，___，每個人的房租就少了兩千塊。 | 這樣一來 | Last year we found one more roommate; that way each person's rent came down by two thousand. | What we did, and what comes of it → 這樣一來.

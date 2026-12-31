@@ -14,7 +14,14 @@ What is still his to do:
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the rest of Lessons 11 and 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+**Next:** the rest of Lesson 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+
+## v109 (prompt 18, Release D): Lesson 11 in full
+
+- **What it is:** 410 usage phrases for 83 words, 297 sentences, 83 word pages, three pairs (不得不／只好, 甚至／至於, 這麼說／這樣一來), two stories (房東太太的蘿蔔糕, 打給爺爺的電話), eight listening items. Nothing in `js/` changed; one scenario, `lesson-11-practice`. The reader behind the pinyin and the tiles (`tools/check_usage.py`) now takes 不得不, 只不過 and 客家 as words (不得不 before a fourth tone is bùdébú) and writes a name like 小王 Xiǎo Wáng; in Lessons 1 to 10 that changed four lines, by that capital alone.
+- **Read twice, some of it three times** by readers who had not written it ([writers-briefs.md](writers-briefs.md)); what they were still unsure of is at the end of the two lists on the Desktop, `zika-sentences-to-check-L11.txt` and `zika-pairs-to-check-L11.txt`.
+- **Nobody has checked:** the Chinese by a native speaker; the sound (no clip was made; the device's voice reads all of it); a real iPhone or iPad.
+- **Tested:** the release check; the whole harness (6,354 steps of 252 runs, none threw) compared with v108: the differences are Lesson 11 arriving and the clocks that differ from run to run; in WebKit 74 runs, the lesson, drill, story, listening and fit scenarios; the service worker's test from v108 (23 checks, by the checker); the checker: an early look at Lessons 11 and 12 on a copy (fifteen points, eleven of them put right before either release), then PASS on the first official look. The rest of WebKit is run for v110, the version the devices get.
 
 ## v108 (prompt 18, Release C): Lesson 10 in full
 

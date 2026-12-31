@@ -44,7 +44,7 @@ DEFAULT = {'了': 'le', '得': 'de', '著': 'zhe', '地': 'dì', '的': 'de', '�
            '擔': 'dān', '幾': 'jǐ', '一': 'yī', '不': 'bù'}
 # Everyday words the course uses without listing them (or lists only as a pattern), so they are written as one word.
 EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一下': 'yíxià', '一樣': 'yíyàng', '一些': 'yìxiē',
-         '大家': 'dàjiā', '這裡': 'zhèlǐ', '那裡': 'nàlǐ', '這些': 'zhèxiē', '那些': 'nàxiē', '一共': 'yígòng',
+         '大家': 'dàjiā', '不得不': 'bùdébù', '只不過': 'zhǐbúguò', '客家': 'Kèjiā', '這裡': 'zhèlǐ', '那裡': 'nàlǐ', '這些': 'zhèxiē', '那些': 'nàxiē', '一共': 'yígòng',
          '不用': 'búyòng', '不要': 'búyào', '不會': 'búhuì', '不是': 'búshì', '不太': 'bútài', '不對': 'búduì',
          '沒有': 'méiyǒu', '還有': 'háiyǒu', '只有': 'zhǐyǒu', '這個': 'zhège', '那個': 'nàge',
          '哪個': 'nǎge', '每天': 'měitiān', '每個': 'měi ge', '一個': 'yí ge', '兩個': 'liǎng ge', '幾個': 'jǐ ge',
@@ -330,6 +330,8 @@ class Reader:
                 return None
             return toks[k][1][0][0] if toks[k][0] == 'w' else toks[k][1]
         for k, t in enumerate(toks):
+            if t[0] == 'w' and t[3] == '不得不' and tone(first_syl(k + 1) or '') == 4:      # bùdébú qù, bùdébù zǒu
+                t[1][-1][-1] = 'bú'
             if t[0] != 'c' or t[2] in forced:
                 continue
             prev = clean[t[2] - 1] if t[2] else ''
@@ -344,6 +346,8 @@ class Reader:
                     t[1] = 'yì'
             elif t[3] == '不' and nxt and tone(nxt) == 4:
                 t[1] = 'bú'
+            elif t[3] == '小' and nxt in PROPER.values() and toks[k + 1][0] == 'c':      # 小王 Xiǎo Wáng, a name
+                t[1] = 'Xiǎo'
         self.toks = toks      # the words as read, for a caller that wants them (check_sentences.py cuts tiles from them)
         # lay the tokens out
         out = []

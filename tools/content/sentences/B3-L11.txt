@@ -1,0 +1,484 @@
+# lesson: B3 L11
+# Book 3 Lesson 11, 生詞一 and the first three grammar points: a day in 淡水, old houses and city walls, a grandmother and
+# her grandson, a history test, a museum, a classmate from Central America; with class, rented rooms, food and the MRT.
+# History stays with plain facts (when a dynasty ended, who came when). Original sentences, written for 字卡.
+#
+# Book 3 Lesson 11, second half (生詞二 and grammar points 4 to 6): breakfast at a stand, a cooking class, a grandmother's
+# daikon cakes, a stall that has to move, an old Japanese-style house that is now a café, a day in Tamsui, a museum, a
+# classmate whose family came from Central America, war and the people in plain words; with class, a rented room, the doctor
+# and the MRT. Original sentences, written for 字卡.
+
+# 建
+這座橋是去年建的。 | Zhè zuò qiáo shì qùnián jiàn de. | This bridge was built last year. | 建 |  | 這座橋是去年蓋的。
+市政府打算在這裡建一座體育館。 | Shì zhèngfǔ dǎsuàn zài zhèlǐ jiàn yí zuò tǐyùguǎn. | The city government plans to build a sports centre here. | 建
+為了讓孩子有地方念書，村子裡的人一起建了這所學校。 | Wèile ràng háizi yǒu dìfāng niànshū, cūn zi lǐ de rén yìqǐ jiàn le zhè suǒ xuéxiào. | So that the children would have somewhere to study, the people of the village built this school together. | 建
+
+# 重建
+這棟老房子要重建了。 | Zhè dòng lǎo fángzi yào chóngjiàn le. | This old building is going to be rebuilt. | 重建
+地震以後，他們花了三年重建學校。 | Dì zhèn yǐhòu, tāmen huā le sān nián chóngjiàn xuéxiào. | After the earthquake, they spent three years rebuilding the school. | 重建 |  | 地震以後，學校花了三年才重建好。
+那間老房子被火燒掉以後，房東把它重建成一家咖啡店。 | Nà jiān lǎo fángzi bèi huǒ shāo diào yǐhòu, fángdōng bǎ tā chóngjiàn chéng yì jiā kāfēidiàn. | After that old house burned down, the landlord rebuilt it as a coffee shop. | 重建 | g32-4
+
+# 到底
+你到底想吃什麼？ | Nǐ dàodǐ xiǎng chī shénme? | What is it you actually want to eat? | 到底 | g41-1
+你到底有沒有把房租付給房東？ | Nǐ dàodǐ yǒu méiyǒu bǎ fángzū fù gěi fángdōng? | Have you paid the landlord the rent or not? | 到底 | g41-1
+大家都說那家店的牛肉麵好吃，到底好吃在哪裡？ | Dàjiā dōu shuō nà jiā diàn de niúròumiàn hǎochī, dàodǐ hǎochī zài nǎlǐ? | Everyone says the beef noodles at that place are good; what exactly is so good about them? | 到底 | g41-1
+
+# 世紀
+現在是二十一世紀了！ | Xiànzài shì èrshíyī shìjì le! | It's the twenty-first century now! | 世紀
+這張照片是上個世紀初拍的。 | Zhè zhāng zhàopiàn shì shàng ge shìjì chū pāi de. | This photo was taken at the beginning of the last century. | 世紀
+不到半個世紀，這個小鎮就變成了一個大城市。 | Bú dào bàn ge shìjì, zhège xiǎo zhèn jiù biànchéng le yí ge dà chéngshì. | In less than half a century, this small town turned into a big city. | 世紀 | g31-2 | 不到五十年，這個小鎮就變成大城市了。
+
+# 貿易
+他做的是國際貿易。 | Tā zuò de shì guójì màoyì. | He's in international trade. | 貿易
+我表哥在一家貿易公司上班。 | Wǒ biǎogē zài yì jiā màoyì gōngsī shàngbān. | My cousin works at a trading company. | 貿易
+以前跟外國的貿易都靠船，一趟常常要花好幾個月。 | Yǐqián gēn wàiguó de màoyì dōu kào chuán, yí tàng chángcháng yào huā hǎo jǐ ge yuè. | In the old days, trade with foreign countries all depended on ships, and one trip often took several months. | 貿易 | g39-1 | 以前跟外國做生意只能靠船，常常一趟就要好幾個月。
+
+# 商業
+這裡是台北的商業區。 | Zhèlǐ shì Táiběi de shāngyè qū. | This is Taipei's business district. | 商業
+我姐姐在大學念的是商業管理。 | Wǒ jiějie zài dàxué niàn de shì shāngyè guǎnlǐ. | My older sister studied business management at university. | 商業
+自從捷運通車以後，這一帶的商業發展得很快。 | Zì cóng jiéyùn tōng chē yǐhòu, zhè yí dài de shāngyè fāzhǎn de hěn kuài. | Since the MRT line opened, business in this area has grown quickly. | 商業 |  | 有了捷運以後，這附近的商業很快就發展起來了。
+
+# 利益
+他只想到自己的利益。 | Tā zhǐ xiǎng dào zìjǐ de lìyì. | He only thinks of his own interests. | 利益 |  | 他只會替自己想。
+好的合約應該保護房東跟房客的利益。 | Hǎo de héyuē yīnggāi bǎohù fángdōng gēn fáng kè de lìyì. | A good contract should protect the interests of both landlord and tenant. | 利益
+他們本來一起做生意，後來因為利益的問題，不再來往了。 | Tāmen běnlái yìqǐ zuò shēngyì, hòulái yīnwèi lìyì de wèntí, bú zài lái wǎng le. | They used to do business together; later, because of a clash of interests, they stopped having anything to do with each other. | 利益 | g37-7
+
+# 派
+公司派我去日本開會。 | Gōngsī pài wǒ qù Rìběn kāihuì. | The company is sending me to Japan for a meeting. | 派 |  | 公司要我去日本開會。
+房東派人來修理我們的熱水器。 | Fángdōng pài rén lái xiūlǐ wǒmen de rèshuǐqì. | The landlord sent someone to fix our water heater. | 派
+老闆每次派他出國談生意，他都能帶回不少訂單。 | Lǎobǎn měi cì pài tā chūguó tán shēngyì, tā dōu néng dài huí bù shǎo dìngdān. | Every time the boss sends him abroad to talk business, he manages to bring back quite a few orders. | 派
+
+# 軍隊
+他在軍隊待了十年。 | Tā zài jūnduì dāi le shí nián. | He spent ten years in the army. | 軍隊 |  | 他當了十年的兵。
+軍隊的生活很辛苦，每天六點就得(děi)起床。 | Jūnduì de shēnghuó hěn xīnkǔ, měitiān liù diǎn jiù děi qǐchuáng. | Life in the army is hard; you have to be up at six every day. | 軍隊
+颱風過後到處都是垃圾，幸虧有軍隊來幫忙打掃。 | Táifēng guò hòu dàochù dōu shì lèsè, xìngkuī yǒu jūnduì lái bāngmáng dǎsǎo. | After the typhoon there was garbage everywhere; luckily the army came to help clean up. | 軍隊 | g33-2
+
+# 燒
+那些信我都燒掉了。 | Nàxiē xìn wǒ dōu shāo diào le. | I burned all those letters. | 燒 | g35-5 | 我把那些信都燒了。
+拜拜的時候，我幫阿嬤燒紙錢。 | Bàibài de shíhòu, wǒ bāng āmà shāo zhǐ qián. | When we make offerings, I help Grandma burn the paper money. | 燒
+昨天夜裡那棟大樓燒了三個小時，還好沒有人受傷。 | Zuótiān yè lǐ nà dòng dàlóu shāo le sān ge xiǎoshí, háihǎo méiyǒu rén shòushāng. | That building burned for three hours last night; luckily no one was hurt. | 燒
+
+# 城牆
+我們到城牆上走走吧。 | Wǒmen dào chéngqiáng shàng zǒuzou ba. | Let's take a walk on the city wall. | 城牆
+這座城市的城牆有六百年的歷史。 | Zhè zuò chéngshì de chéngqiáng yǒu liùbǎi nián de lìshǐ. | This city's walls are six hundred years old. | 城牆 |  | 這座城市的城牆是六百年前蓋的。
+台北以前也有城牆，現在只看得(de)到幾個城門了。 | Táiběi yǐqián yě yǒu chéngqiáng, xiànzài zhǐ kàn de dào jǐ ge chéng mén le. | Taipei used to have city walls too; now all you can see is a few of the gates. | 城牆
+
+# 頭髮
+你的頭髮還是濕的。 | Nǐ de tóufǎ háishì shī de. | Your hair is still wet. | 頭髮
+我妹妹想把頭髮染成紅色的。 | Wǒ mèimei xiǎng bǎ tóufǎ rǎn chéng hóngsè de. | My little sister wants to dye her hair red. | 頭髮 | g32-4
+她洗完頭髮沒弄乾就去睡覺，難怪第二天頭痛。 | Tā xǐ wán tóufǎ méi nòng gān jiù qù shuìjiào, nánguài dì èr tiān tóutòng. | She washed her hair and went to bed without drying it; no wonder she had a headache the next day. | 頭髮 | g33-5 | 她頭髮洗完還沒乾就去睡覺了，第二天當然會頭痛。
+
+# 甚至
+他甚至不知道我姓什麼。 | Tā shènzhì bù zhīdào wǒ xìng shénme. | He doesn't even know my last name. | 甚至 | g41-2 | 他連我姓什麼都不知道。
+這家店的生意很好，甚至半夜都要排隊。 | Zhè jiā diàn de shēngyì hěn hǎo, shènzhì bànyè dōu yào páiduì. | Business is so good at this place that you have to line up even in the middle of the night. | 甚至 | g41-2 | 這家店的生意好得連半夜都要排隊。
+奶奶很會做菜，甚至有鄰居專門來跟她學做蘿蔔糕。 | Nǎinai hěn huì zuòcài, shènzhì yǒu línjū zhuān mén lái gēn tā xué zuò luóbo gāo. | Grandma is a very good cook; there are even neighbours who come specially to learn how to make daikon cake from her. | 甚至 | g41-2
+
+# 打仗
+沒有人喜歡打仗。 | Méiyǒu rén xǐhuān dǎzhàng. | Nobody likes fighting wars. | 打仗
+爺爺很少談他年輕時打仗的事。 | Yéye hěn shǎo tán tā niánqīng shí dǎzhàng de shì. | Grandpa seldom talks about the fighting he did when he was young. | 打仗 |  | 爺爺不常說起他年輕的時候打仗的事。
+那個地方打了三年仗，很多人只好離開自己的家鄉。 | Nàge dìfāng dǎ le sān nián zhàng, hěn duō rén zhǐhǎo líkāi zìjǐ de jiāxiāng. | There was fighting there for three years, and many people had no choice but to leave their hometowns. | 打仗 | g32-7
+
+# 少數
+只有少數人知道這件事。 | Zhǐyǒu shǎoshù rén zhīdào zhè jiàn shì. | Only a few people know about this. | 少數 |  | 這件事沒有幾個人知道。
+班上只有少數同學沒去過淡水。 | Bān shàng zhǐyǒu shǎoshù tóngxué méi qù guò Dànshuǐ. | Only a few people in the class haven't been to Tamsui. | 少數
+這裡的年輕人多半搬到城市去了，只有少數留下來種(zhòng)田。 | Zhèlǐ de niánqīngrén duōbàn bān dào chéngshì qù le, zhǐyǒu shǎoshù liú xià lái zhòng tián. | Most of the young people here have moved to the city; only a few have stayed to farm. | 少數 |  | 這裡的年輕人大部分都搬到城市去了，留下來種(zhòng)田的沒有幾個。
+
+# 開墾
+這塊地還沒有人開墾。 | Zhè kuài dì hái méiyǒu rén kāikěn. | No one has cleared this piece of land for farming yet. | 開墾
+他們一家人在山上開墾了一大塊地。 | Tāmen yì jiārén zài shānshàng kāikěn le yí dà kuài dì. | Their family cleared a big piece of land for farming up in the mountains. | 開墾
+要開墾這塊地並不容易，光是搬石頭(tou)就花了他們半年。 | Yào kāikěn zhè kuài dì bìng bù róngyì, guāng shì bān shí tou jiù huā le tāmen bàn nián. | Clearing this land for farming was no easy job; just moving the rocks took them half a year. | 開墾 | g32-5 | 這塊地很難開墾，他們光是搬石頭(tou)就搬了半年。
+
+# 將軍
+那位將軍的故事很有名。 | Nà wèi jiāngjūn de gùshì hěn yǒumíng. | That general's story is well known. | 將軍
+他在電影裡演一個年輕的將軍。 | Tā zài diànyǐng lǐ yǎn yí ge niánqīng de jiāngjūn. | He plays a young general in the movie. | 將軍
+雖然他已經是將軍了，放假回家還是要幫太太洗碗。 | Suīrán tā yǐjīng shì jiāngjūn le, fàngjià huí jiā háishì yào bāng tàitai xǐ wǎn. | Although he's a general now, when he comes home on leave he still has to help his wife wash the dishes. | 將軍
+
+# 軍人
+我哥哥想當軍人。 | Wǒ gēge xiǎng dāng jūnrén. | My older brother wants to be a soldier. | 軍人
+軍人的工作很穩定，可是不自由。 | Jūnrén de gōngzuò hěn wěndìng, kěshì bú zìyóu. | A soldier's job is stable, but you aren't free. | 軍人 |  | 軍人的工作雖然穩定，卻不自由。
+我爺爺當過軍人，一向早睡早起，連過年都一樣。 | Wǒ yéye dāng guò jūnrén, yíxiàng zǎo shuì zǎo qǐ, lián guò nián dōu yíyàng. | My grandfather was once a soldier; he has always gone to bed early and got up early, even at New Year. | 軍人 | g40-3
+
+# 平原
+火車開過一大片平原。 | Huǒchē kāi guò yí dà piàn píngyuán. | The train crossed a wide plain. | 平原
+台南在平原上，騎腳踏車很輕鬆。 | Táinán zài píngyuán shàng, qí jiǎotàchē hěn qīngsōng. | Tainan is on a plain, so getting around by bike is easy. | 平原 |  | 台南的地很平，騎腳踏車一點也不累。
+平原適合種(zhòng)田，交通又方便，所以大部分的人都住在那裡。 | Píngyuán shìhé zhòng tián, jiāotōng yòu fāngbiàn, suǒyǐ dà bùfèn de rén dōu zhù zài nàlǐ. | The plains are good for farming and easy to get around, so most people live there. | 平原
+
+# 人口
+這個小鎮的人口很少。 | Zhège xiǎo zhèn de rénkǒu hěn shǎo. | This small town has a very small population. | 人口 |  | 住在這個小鎮的人很少。
+台灣的人口有兩千三百多萬。 | Táiwān de rénkǒu yǒu liǎngqiānsānbǎi duō wàn. | Taiwan has a population of more than twenty-three million. | 人口
+鄉下的人口越來越少，有的小學一班只有三、四個學生。 | Xiāngxià de rénkǒu yuèláiyuè shǎo, yǒude xiǎoxué yì bān zhǐyǒu sān, sì ge xuéshēng. | There are fewer and fewer people in the countryside; some primary schools have only three or four students to a class. | 人口
+
+# 血統
+她有一半日本血統。 | Tā yǒu yíbàn Rìběn xiětǒng. | She's half Japanese. | 血統 |  | 她爸媽有一個是日本人。
+我同學的媽媽有西班牙血統。 | Wǒ tóngxué de māma yǒu Xībānyá xiětǒng. | My classmate's mother has Spanish blood. | 血統
+他看起來完全是東方人，其實有四分之一荷蘭血統。 | Tā kàn qǐlái wánquán shì Dōngfāng rén, qíshí yǒu sì fēn zhī yī Hélán xiětǒng. | He looks completely Asian, but actually he's a quarter Dutch. | 血統
+
+# 嘍
+那你今天不用上班嘍？ | Nà nǐ jīntiān búyòng shàngbān lou? | So you don't have to work today, then? | 嘍 |  | 這麼說，你今天不用上班？
+你已經吃飽了？那這塊蛋糕是我的嘍。 | Nǐ yǐjīng chī bǎo le? Nà zhè kuài dàngāo shì wǒ de lou. | You're full already? Then this piece of cake is mine. | 嘍
+既然大家都想去淡水，那我們星期六就不去爬山嘍。 | Jìrán dàjiā dōu xiǎng qù Dànshuǐ, nà wǒmen xīngqí liù jiù bú qù páshān lou. | Since everyone wants to go to Tamsui, we won't be going hiking on Saturday, then. | 嘍 | g35-7
+
+# 孫子
+她的孫子今年三歲。 | Tā de sūnzi jīnnián sān suì. | Her grandson is three this year. | 孫子
+爺爺每天下午去學校接孫子。 | Yéye měitiān xiàwǔ qù xuéxiào jiē sūnzi. | Every afternoon Grandpa goes to the school to pick up his grandson. | 孫子 |  | 孫子每天下午放學，都是爺爺去接的。
+阿嬤一邊教孫子做蘿蔔糕，一邊告訴他家裡以前的事。 | Āmà yìbiān jiāo sūnzi zuò luóbo gāo, yìbiān gàosù tā jiā lǐ yǐqián de shì. | While Grandma teaches her grandson to make daikon cake, she tells him about the family's past. | 孫子
+
+# 領土
+那個國家的領土很大。 | Nàge guójiā de lǐngtǔ hěn dà. | That country has a very large territory. | 領土
+新加坡的領土很小，人口卻不少。 | Xīnjiāpō de lǐngtǔ hěn xiǎo, rénkǒu què bù shǎo. | Singapore's territory is small, but it has quite a large population. | 領土 | g38-6 | 新加坡地方不大，住的人卻很多。
+十六世紀的時候，西班牙在中南美洲有很多領土。 | Shíliù shìjì de shíhòu, Xībānyá zài Zhōngnán Měizhōu yǒu hěn duō lǐngtǔ. | In the sixteenth century, Spain had a great deal of territory in Central and South America. | 領土
+
+# 男性
+這家公司男性比較多。 | Zhè jiā gōngsī nánxìng bǐjiào duō. | There are more men than women at this company. | 男性 |  | 這家公司男的比女的多。
+這款皮包是為(wèi)男性設計的。 | Zhè kuǎn píbāo shì wèi nánxìng shèjì de. | This bag is designed for men. | 男性 |  | 這款皮包是設計給男人用的。
+以前護士多半是女性，現在也有不少男性選擇這個工作。 | Yǐqián hùshì duōbàn shì nǚ xìng, xiànzài yě yǒu bù shǎo nánxìng xuǎnzé zhège gōngzuò. | Nurses used to be mostly women; now quite a few men choose this job too. | 男性
+
+# 禁止
+捷運上禁止吃東西。 | Jiéyùn shàng jìnzhǐ chī dōngxi. | Eating is not allowed on the MRT. | 禁止 |  | 捷運上不可以吃東西。
+宿舍禁止學生在房間裡煮東西。 | Sùshè jìnzhǐ xuéshēng zài fángjiān lǐ zhǔ dōngxi. | The dorm forbids students to cook in their rooms. | 禁止 |  | 宿舍規定學生不能在房間裡煮東西。
+博物館裡禁止拍照，你想要照片的話，可以去樓下買。 | Bówùguǎn lǐ jìnzhǐ pāizhào, nǐ xiǎng yào zhàopiàn de huà, kěyǐ qù lóuxià mǎi. | Taking pictures is not allowed in the museum; if you want photos, you can buy some downstairs. | 禁止 | g31-1
+
+# 娶
+他娶了一個韓國太太。 | Tā qǔ le yí ge Hánguó tàitai. | He married a Korean woman. | 娶 |  | 他太太是韓國人。
+他終於娶到喜歡了十年的女生。 | Tā zhōngyú qǔ dào xǐhuān le shí nián de nǚshēng. | He has finally married the girl he had loved for ten years. | 娶
+我表哥說他買不起房子，所以還不敢娶太太。 | Wǒ biǎogē shuō tā mǎi bù qǐ fángzi, suǒyǐ hái bù gǎn qǔ tàitai. | My cousin says he can't afford to buy a home, so he doesn't dare get married yet. | 娶 |  | 我表哥說他沒錢買房子，所以還不敢結婚。
+
+# 相信
+我相信你一定考得(de)上。 | Wǒ xiāngxìn nǐ yídìng kǎo de shàng. | I believe you'll definitely get in. | 相信
+你怎麼能相信他說的話呢？ | Nǐ zěnme néng xiāngxìn tā shuō de huà ne? | How can you believe what he says? | 相信 |  | 他說的話怎麼能信呢？
+直到那天吃了他做的蘿蔔糕，大家才相信他會做飯。 | Zhí dào nà tiān chī le tā zuò de luóbo gāo, dàjiā cái xiāngxìn tā huì zuòfàn. | No one believed he could cook until they ate the daikon cake he made that day. | 相信 |  | 大家本來都不相信他會做飯，那天吃了他做的蘿蔔糕才相信。
+
+# 精彩
+昨天的比賽真精彩。 | Zuótiān de bǐsài zhēn jīngcǎi. | Yesterday's game was really exciting. | 精彩 |  | 昨天的比賽太好看了。
+她把老家的故事說得很精彩。 | Tā bǎ lǎojiā de gùshì shuō de hěn jīngcǎi. | She tells the stories of her hometown brilliantly. | 精彩
+這本小說前面有點無聊，可是越到後面越精彩。 | Zhè běn xiǎo shuō qiánmiàn yǒu diǎn wúliáo, kěshì yuè dào hòumiàn yuè jīngcǎi. | The first part of this novel is a bit dull, but the further you get, the better it is. | 精彩 | g27-4
+
+# 紅毛城
+我們兩點在紅毛城見。 | Wǒmen liǎng diǎn zài Hóngmáo chéng jiàn. | Let's meet at Fort Santo Domingo at two. | 紅毛城
+從紅毛城可以看到淡水河。 | Cóng Hóngmáo chéng kěyǐ kàndào Dànshuǐ hé. | You can see the Tamsui River from Fort Santo Domingo. | 紅毛城 |  | 站在紅毛城那裡就看得(de)到淡水河。
+紅毛城是紅色的，我本來以為名字就是這樣來的。 | Hóngmáo chéng shì hóngsè de, wǒ běnlái yǐwéi míngzi jiù shì zhèyàng lái de. | The “Red-Hair Fort” is red, and I used to think that was where its name came from. | 紅毛城
+
+# 東方
+他對東方文化很有興趣。 | Tā duì Dōngfāng wénhuà hěn yǒu xìngqù. | He's very interested in the culture of the East. | 東方 |  | 東方文化很吸引他。
+東方的畫常常留下很多空(kòng)白。 | Dōngfāng de huà chángcháng liúxià hěn duō kòng bái. | Eastern paintings often leave a lot of blank space. | 東方
+以前歐洲人坐船到東方買茶，一趟就要一兩年。 | Yǐqián Ōuzhōu rén zuò chuán dào Dōngfāng mǎi chá, yí tàng jiù yào yìliǎng nián. | In the old days, when Europeans went to the East by ship to buy tea, a single trip took a year or two. | 東方
+
+# 淡水
+我們坐捷運去淡水吧。 | Wǒmen zuò jiéyùn qù Dànshuǐ ba. | Let's take the MRT to Tamsui. | 淡水
+淡水的魚酥很有名，我買了兩包。 | Dànshuǐ de yú sū hěn yǒumíng, wǒ mǎi le liǎng bāo. | Tamsui's fish crisps are famous; I bought two bags. | 淡水
+上個週末我們到淡水騎腳踏車，在河邊待到天黑才回家。 | Shàng ge zhōumò wǒmen dào Dànshuǐ qí jiǎotàchē, zài hé biān dāi dào tiān hēi cái huí jiā. | Last weekend we went cycling in Tamsui and stayed by the river until dark before going home. | 淡水
+
+# 漢人
+台灣人多半是漢人。 | Táiwān rén duōbàn shì Hàn rén. | Most people in Taiwan are Han Chinese. | 漢人 |  | 台灣大部分的人都是漢人。
+春節是漢人最重要的節日。 | Chūnjié shì Hàn rén zuì zhòngyào de jiérì. | Lunar New Year is the most important holiday for Han Chinese people. | 漢人
+很久以前，漢人坐船過海來到台灣，在這裡開墾土地。 | Hěn jiǔ yǐqián, Hàn rén zuò chuán guò hǎi lái dào Táiwān, zài zhèlǐ kāikěn tǔdì. | Long ago, Han Chinese people crossed the sea to Taiwan by boat and opened up land for farming here. | 漢人
+
+# 明朝
+這個碗是明朝做的。 | Zhège wǎn shì Míng cháo zuò de. | This bowl was made in the Ming Dynasty. | 明朝
+明朝是在一六四四年結束的。 | Míng cháo shì zài yīliùsìsì nián jiéshù de. | The Ming Dynasty ended in 1644. | 明朝
+明天要考明朝的歷史，我看了一個晚上還是記不住。 | Míngtiān yào kǎo Míng cháo de lìshǐ, wǒ kàn le yí ge wǎnshàng háishì jì bú zhù. | Tomorrow there's a test on Ming history; I read all evening and still can't remember it. | 明朝
+
+# 中南美洲
+我想去中南美洲旅行。 | Wǒ xiǎng qù Zhōngnán Měizhōu lǚxíng. | I want to travel in Central and South America. | 中南美洲
+中南美洲很多國家說西班牙文。 | Zhōngnán Měizhōu hěn duō guójiā shuō Xībānyá wén. | Many countries in Central and South America speak Spanish. | 中南美洲 |  | 在中南美洲，說西班牙文的國家很多。
+我同學是從中南美洲來的，他常問大家祖先是從哪裡來的。 | Wǒ tóngxué shì cóng Zhōngnán Měizhōu lái de, tā cháng wèn dàjiā zǔxiān shì cóng nǎlǐ lái de. | My classmate is from Latin America; he often asks people where their ancestors came from. | 中南美洲
+
+# 清朝
+這張床是清朝的東西。 | Zhè zhāng chuáng shì Qīng cháo de dōngxi. | This bed dates from the Qing Dynasty. | 清朝
+這條老街在清朝的時候很熱鬧。 | Zhè tiáo lǎo jiē zài Qīng cháo de shíhòu hěn rènào. | This old street was very lively in the Qing Dynasty. | 清朝
+看了清朝的照片，我才知道那時候的男人也留長頭髮。 | Kàn le Qīng cháo de zhàopiàn, wǒ cái zhīdào nà shíhòu de nán rén yě liú cháng tóufǎ. | It was only when I saw photos from the Qing Dynasty that I learned that men in those days wore their hair long too. | 清朝
+
+# 大清帝國
+這是大清帝國的地圖。 | Zhè shì Dàqīng dìguó de dìtú. | This is a map of the Qing Empire. | 大清帝國
+這部電影說的是大清帝國的故事。 | Zhè bù diànyǐng shuō de shì Dàqīng dìguó de gùshì. | This movie tells the story of the Qing Empire. | 大清帝國 |  | 這部電影演的是清朝的事。
+大清帝國有兩百多年的歷史，連續劇怎麼拍都拍不完。 | Dàqīng dìguó yǒu liǎngbǎi duō nián de lìshǐ, liánxùjù zěnme pāi dōu pāi bù wán. | The Qing Empire lasted more than two hundred years; however many TV dramas they make about it, they never run out. | 大清帝國
+
+# 輪到
+今天輪到你倒垃圾了。 | Jīntiān lúndào nǐ dào lèsè le. | It's your turn to take out the garbage today. | 輪到 |  | 今天該你倒垃圾了。
+我等了一個小時，終於輪到我了。 | Wǒ děng le yí ge xiǎoshí, zhōngyú lúndào wǒ le. | I waited an hour, and at last it was my turn. | 輪到
+輪到我報告的時候，我緊張得把要說的話都忘光了。 | Lúndào wǒ bàogào de shíhòu, wǒ jǐnzhāng de bǎ yào shuō de huà dōu wàng guāng le. | When it was my turn to present, I was so nervous that I forgot everything I was going to say. | 輪到 | g25-3 | 輪到我報告的時候，我太緊張了，要說什麼都想不起來。
+
+# 打敗
+他打敗了去年的冠軍。 | Tā dǎ bài le qùnián de guànjūn. | He beat last year's champion. | 打敗
+我們班打敗了高級班，拿到了第一名。 | Wǒmen bān dǎ bài le gāojí bān, nádào le dìyīmíng. | Our class beat the advanced class and came first. | 打敗
+一六六二年，荷蘭人被鄭成功打敗，就坐船離開了台灣。 | Yīliùliù'èr nián, Hélán rén bèi Zhèng Chénggōng dǎ bài, jiù zuò chuán líkāi le Táiwān. | In 1662 the Dutch were defeated by Zheng Chenggong and left Taiwan by ship. | 打敗 | g26-1 | 一六六二年，鄭成功打敗了荷蘭人，荷蘭人就坐船離開了台灣。
+
+# 十七世紀初
+這是十七世紀初的畫。 | Zhè shì shíqī shìjì chū de huà. | This is a painting from the early seventeenth century. | 十七世紀初
+十七世紀初，荷蘭人坐船來到台灣。 | Shíqī shìjì chū, Hélán rén zuò chuán lái dào Táiwān. | In the early seventeenth century, the Dutch came to Taiwan by ship. | 十七世紀初
+茶是十七世紀初才傳到歐洲的，那時候只有有錢人喝得(de)起。 | Chá shì shíqī shìjì chū cái chuán dào Ōuzhōu de, nà shíhòu zhǐyǒu yǒuqián rén hē de qǐ. | Tea didn't reach Europe until the early seventeenth century, and back then only rich people could afford to drink it. | 十七世紀初 | g24-7
+
+# 十七世紀末
+那是十七世紀末的事。 | Nà shì shíqī shìjì mò de shì. | That was in the late seventeenth century. | 十七世紀末
+這座廟是十七世紀末建的。 | Zhè zuò miào shì shíqī shìjì mò jiàn de. | This temple was built in the late seventeenth century. | 十七世紀末
+到了十七世紀末，歐洲的大城市裡已經有不少咖啡館了。 | Dào le shíqī shìjì mò, Ōuzhōu de dà chéngshì lǐ yǐjīng yǒu bù shǎo kāfēi guǎn le. | By the late seventeenth century, there were already quite a few coffee houses in Europe's big cities. | 十七世紀末
+
+# 餐桌
+別在餐桌上寫功課。 | Bié zài cānzhuō shàng xiě gōngkè. | Don't do your homework at the dining table. | 餐桌
+我家的規定是在餐桌上不能看手機。 | Wǒ jiā de guīdìng shì zài cānzhuō shàng bù néng kàn shǒujī. | The rule in our house is no phones at the dining table. | 餐桌 |  | 我們家吃飯的時候不可以看手機。
+房東送了我一張舊餐桌，我吃飯、寫功課都用它。 | Fángdōng sòng le wǒ yì zhāng jiù cānzhuō, wǒ chīfàn, xiě gōngkè dōu yòng tā. | My landlord gave me an old dining table; I use it for eating and for doing my homework. | 餐桌
+
+# 中式
+我爸媽早餐只吃中式的。 | Wǒ bàmā zǎocān zhǐ chī Zhōngshì de. | For breakfast my parents only eat Chinese-style food. | 中式
+這家飯店的早餐有中式的，也有西式的。 | Zhè jiā fàndiàn de zǎocān yǒu Zhōngshì de, yě yǒu xīshì de. | This hotel has both Chinese-style and Western-style breakfasts. | 中式
+他們的婚禮是西式的，晚上的喜宴吃的卻是中式料理。 | Tāmen de hūnlǐ shì xīshì de, wǎnshàng de xǐyàn chī de què shì Zhōngshì liào lǐ. | Their wedding ceremony was Western-style, but the food at the banquet in the evening was Chinese. | 中式 | g38-6
+
+# 套
+我想買一套新西裝。 | Wǒ xiǎng mǎi yí tào xīn xīzhuāng. | I want to buy a new suit. | 套
+這套漫畫一共有二十本，我都看完了。 | Zhè tào mànhuà yígòng yǒu èrshí běn, wǒ dōu kàn wán le. | There are twenty books in this manga series, and I've read them all. | 套
+我搬進新家的時候，同事們一起送了我一套漂亮的餐具。 | Wǒ bān jìn xīn jiā de shíhòu, tóngshìmen yìqǐ sòng le wǒ yí tào piàoliàng de cān jù. | When I moved into my new place, my colleagues got together and gave me a beautiful set of tableware. | 套 |  | 我搬新家，同事們合買了一套漂亮的餐具送我。
+
+# 燒餅
+剛烤好的燒餅最香。 | Gāng kǎo hǎo de shāobǐng zuì xiāng. | Sesame flatbread smells best fresh out of the oven. | 燒餅
+我多買了一個燒餅，你要不要吃？ | Wǒ duō mǎi le yí ge shāobǐng, nǐ yào búyào chī? | I bought an extra sesame flatbread; do you want it? | 燒餅
+那家店的燒餅很有名，週末得(děi)等半個小時才買得(de)到。 | Nà jiā diàn de shāobǐng hěn yǒumíng, zhōumò děi děng bàn ge xiǎoshí cái mǎi de dào. | That shop's sesame flatbread is famous; on weekends you have to wait half an hour to get one. | 燒餅 |  | 那家店的燒餅很有名，週末想吃的話，要等三十分鐘。
+
+# 油條
+油條要趁熱吃。 | Yóutiáo yào chèn rè chī. | Fried dough sticks should be eaten while they're hot. | 油條
+我喜歡把油條放在粥裡一起吃。 | Wǒ xǐhuān bǎ yóutiáo fàng zài zhōu lǐ yìqǐ chī. | I like to put fried dough sticks in my rice porridge. | 油條
+這家的油條是早上現炸的，九點以後去就買不到了。 | Zhè jiā de yóutiáo shì zǎoshàng xiàn zhá de, jiǔ diǎn yǐhòu qù jiù mǎi bú dào le. | This place fries its dough sticks fresh in the morning; go after nine and there won't be any left. | 油條
+
+# 飯糰
+我早餐常常買飯糰吃。 | Wǒ zǎocān chángcháng mǎi fàntuán chī. | I often buy a rice roll for breakfast. | 飯糰 |  | 我的早餐常常是一個飯糰。
+這個飯糰裡面有蛋、油條跟蘿蔔乾。 | Zhège fàntuán lǐmiàn yǒu dàn, yóutiáo gēn luóbo gān. | This rice roll has egg, fried dough stick and dried daikon in it. | 飯糰
+捷運上不能吃東西，我只好先在外面把飯糰吃完。 | Jiéyùn shàng bù néng chī dōngxi, wǒ zhǐhǎo xiān zài wàimiàn bǎ fàntuán chī wán. | You can't eat on the MRT, so I had to finish my rice roll outside first. | 飯糰 | g32-7
+
+# 豆漿
+這家的豆漿不太甜。 | Zhè jiā de dòujiāng bútài tián. | The soy milk at this place isn't very sweet. | 豆漿
+你的豆漿要冰的，還是要熱的？ | Nǐ de dòujiāng yào bīng de, háishì yào rè de? | Do you want your soy milk iced or hot? | 豆漿
+我一喝牛奶肚子就不舒服，所以早上都改喝豆漿。 | Wǒ yì hē niúnǎi dùzi jiù bù shūfú, suǒyǐ zǎoshàng dōu gǎi hē dòujiāng. | Milk upsets my stomach, so in the morning I have soy milk instead. | 豆漿 |  | 我喝了牛奶肚子就會痛，所以現在早上都喝豆漿，不喝牛奶。
+
+# 內戰
+美國的內戰打了四年。 | Měiguó de nèizhàn dǎ le sì nián. | The American Civil War lasted four years. | 內戰
+這部電影的故事發生在內戰的時候。 | Zhè bù diànyǐng de gùshì fāshēng zài nèizhàn de shíhòu. | The story of this film takes place during a civil war. | 內戰 |  | 這部電影說的是內戰時候的故事。
+他爺爺年輕的時候，國家發生內戰，全家不得不搬到國外。 | Tā yéye niánqīng de shíhòu, guójiā fāshēng nèizhàn, quánjiā bùdébù bān dào guówài. | When his grandfather was young, civil war broke out in their country, and the whole family had no choice but to move abroad. | 內戰 | g41-5
+
+# 人民
+那時候人民的生活很苦。 | Nà shíhòu rénmín de shēnghuó hěn kǔ. | In those days life was hard for the people. | 人民
+有了健康保險，人民看病就便宜多了。 | Yǒu le jiànkāng bǎoxiǎn, rénmín kànbìng jiù piányí duō le. | Once there was health insurance, it became much cheaper for people to see a doctor. | 人民
+那個地方蓋了鐵路以後，人民的生活比以前方便多了。 | Nàge dìfāng gài le tiě lù yǐhòu, rénmín de shēnghuó bǐ yǐqián fāngbiàn duō le. | After a railway was built there, life became much more convenient for the people than before. | 人民 |  | 有了鐵路以後，那個地方的人生活就方便多了。
+
+# 攤子
+巷口那個攤子很有名。 | Xiàng kǒu nàge tānzi hěn yǒumíng. | The food stand at the corner of the lane is well known. | 攤子
+那個賣臭豆腐的攤子晚上才做生意。 | Nàge mài chòu dòufǔ de tānzi wǎnshàng cái zuò shēngyì. | That stinky tofu stand is only open in the evening. | 攤子
+市場要重建了，那些攤子下個月都得(děi)搬到別的地方。 | Shìchǎng yào chóngjiàn le, nàxiē tānzi xià ge yuè dōu děi bān dào biéde dìfāng. | The market is going to be rebuilt, so next month those stalls will all have to move somewhere else. | 攤子 |  | 下個月市場就要重建，那裡的攤子都不得不搬走。
+
+# 菜單
+請給我們看一下菜單。 | Qǐng gěi wǒmen kàn yíxià càidān. | Could we have a look at the menu, please? | 菜單 |  | 麻煩給我們一份菜單。
+這家餐廳的菜單上沒有價錢。 | Zhè jiā cāntīng de càidān shàng méiyǒu jiàqián. | There are no prices on this restaurant's menu. | 菜單
+菜單上都是中文，我看不懂，只好請店員介紹幾道菜。 | Càidān shàng dōu shì Zhōngwén, wǒ kàn bù dǒng, zhǐhǎo qǐng diànyuán jièshào jǐ dào cài. | The menu was all in Chinese and I couldn't read it, so I had to ask the staff to recommend a few dishes. | 菜單 | g32-7
+
+# 蘿蔔
+冬天的蘿蔔特別甜。 | Dōngtiān de luóbo tèbié tián. | Daikon is especially sweet in winter. | 蘿蔔
+蘿蔔要先去皮，再放進鍋子裡煮。 | Luóbo yào xiān qù pí, zài fàng jìn guōzi lǐ zhǔ. | Peel the daikon first, then put it in the pot to cook. | 蘿蔔
+我表哥在山上種(zhòng)蘿蔔，今年天氣好，收成比去年多。 | Wǒ biǎogē zài shānshàng zhòng luóbo, jīnnián tiānqì hǎo, shōuchéng bǐ qùnián duō. | My cousin grows daikon up in the mountains; the weather was good this year, so the harvest was bigger than last year's. | 蘿蔔
+
+# 接著
+你接著說，我在聽。 | Nǐ jiēzhe shuō, wǒ zài tīng. | Go on, I'm listening. | 接著 |  | 你繼續說，我在聽。
+先把水煮開，接著把麵放進去。 | Xiān bǎ shuǐ zhǔ kāi, jiēzhe bǎ miàn fàng jìn qù. | First bring the water to the boil, then put the noodles in. | 接著 |  | 水開了以後，再把麵放進去。
+我們先參觀了一棟老房子，接著到河邊去吃海鮮。 | Wǒmen xiān cānguān le yí dòng lǎo fángzi, jiēzhe dào hé biān qù chī hǎixiān. | First we looked around an old house, and then we went to the riverside for seafood. | 接著 |  | 我們參觀完一棟老房子以後，就到河邊去吃海鮮了。
+
+# 戰爭
+戰爭已經結束了。 | Zhànzhēng yǐjīng jiéshù le. | The war is over. | 戰爭
+戰爭發生以後，很多人離開了家鄉。 | Zhànzhēng fāshēng yǐhòu, hěn duō rén líkāi le jiāxiāng. | After the war broke out, many people left their hometowns. | 戰爭 |  | 開始打仗以後，很多人都離開了自己的老家。
+爺爺很少談到戰爭，他只說那時候每天都吃不飽。 | Yéye hěn shǎo tán dào zhànzhēng, tā zhǐ shuō nà shíhòu měitiān dōu chī bù bǎo. | Grandpa rarely talks about the war; he only says that in those days they never had enough to eat. | 戰爭
+
+# 不斷
+他的中文不斷進步。 | Tā de Zhōngwén búduàn jìnbù. | His Chinese keeps getting better. | 不斷 |  | 他的中文一直在進步。
+最近不斷有人來問這間房子。 | Zuìjìn búduàn yǒu rén lái wèn zhè jiān fángzi. | Lately people keep coming to ask about this apartment. | 不斷
+師傅說只有不斷地(de)練習，才能做出好吃的麵包。 | Shīfù shuō zhǐyǒu búduàn de liànxí, cái néng zuò chū hǎochī de miànbāo. | The master says that only by practising constantly can you make good bread. | 不斷 |  | 師傅說，要做出好吃的麵包，就得(děi)一直練習。
+
+# 遷移
+這些人為什麼要遷移？ | Zhèxiē rén wèishénme yào qiānyí? | Why did these people migrate? | 遷移
+有些民族一年要遷移好幾次。 | Yǒu xiē mínzú yì nián yào qiānyí hǎo jǐ cì. | Some peoples move from place to place several times a year. | 遷移 |  | 有些民族一年要搬好幾次家。
+農村的工作機會越來越少，許多人就遷移到城市去了。 | Nóngcūn de gōngzuò jīhuì yuèláiyuè shǎo, xǔduō rén jiù qiānyí dào chéngshì qù le. | There were fewer and fewer jobs in the farming villages, so many people moved to the cities. | 遷移 |  | 因為在農村越來越難找到工作，所以許多人都搬到城市去了。
+
+# 多半
+我週末多半在家休息。 | Wǒ zhōumò duōbàn zài jiā xiūxí. | On weekends I mostly rest at home. | 多半 |  | 我週末大部分的時間都在家休息。
+這裡的客人多半是附近的學生。 | Zhèlǐ de kèrén duōbàn shì fùjìn de xuéshēng. | The customers here are mostly students from nearby. | 多半
+來上這門課的多半是外國人，所以老師說話說得比較慢。 | Lái shàng zhè mén kè de duōbàn shì wàiguó rén, suǒyǐ lǎoshī shuōhuà shuō de bǐjiào màn. | Most of the people who take this class are foreigners, so the teacher speaks fairly slowly. | 多半
+
+# 困難
+這件事做起來很困難。 | Zhè jiàn shì zuò qǐlái hěn kùnnán. | This is hard to do. | 困難 |  | 這件事很不容易做。
+對我來說，在台北找房子很困難。 | Duì wǒ lái shuō, zài Táiběi zhǎo fángzi hěn kùnnán. | For me, finding a place to live in Taipei is difficult. | 困難 | g34-7 | 我覺得要在台北找到房子很不容易。
+剛來台灣的時候，連買菜都很困難，現在我什麼都敢問。 | Gāng lái Táiwān de shíhòu, lián mǎi cài dōu hěn kùnnán, xiànzài wǒ shénme dōu gǎn wèn. | When I first came to Taiwan, even buying groceries was difficult; now I'm not afraid to ask about anything. | 困難
+
+# 節儉
+我爸爸一向很節儉。 | Wǒ bàba yíxiàng hěn jiéjiǎn. | My dad has always been frugal. | 節儉 | g40-3
+她很節儉，一個便當分成兩餐吃。 | Tā hěn jiéjiǎn, yí ge biàndāng fēn chéng liǎng cān chī. | She's very frugal; she makes one lunchbox do for two meals. | 節儉 | g32-4
+他雖然賺得不少，生活卻很節儉，連計程車都捨不得坐。 | Tā suīrán zhuàn de bù shǎo, shēnghuó què hěn jiéjiǎn, lián jìchéngchē dōu shěbùde zuò. | He earns quite a lot, but he lives frugally; he can't even bring himself to spend money on a taxi. | 節儉 | g38-6 | 他賺的錢不少，可是過得很省，連計程車都捨不得坐。
+
+# 主婦
+我阿姨是家庭主婦。 | Wǒ āyí shì jiātíng zhǔfù. | My aunt is a housewife. | 主婦
+那些主婦一大早就到市場去買菜。 | Nàxiē zhǔfù yí dà zǎo jiù dào shìchǎng qù mǎi cài. | Those housewives go to the market first thing in the morning to buy food. | 主婦
+她結婚以後當了十年主婦，最近才開始出去工作。 | Tā jiéhūn yǐhòu dāng le shí nián zhǔfù, zuìjìn cái kāishǐ chūqù gōngzuò. | After getting married she was a housewife for ten years; she has only recently started going out to work. | 主婦
+
+# 煎
+我早上煎了兩個蛋。 | Wǒ zǎoshàng jiān le liǎng ge dàn. | I fried two eggs this morning. | 煎
+魚要用小火慢慢煎，皮才不會破。 | Yú yào yòng xiǎo huǒ mànmàn jiān, pí cái búhuì pò. | Fry the fish slowly over a low heat so that the skin doesn't break. | 煎 |  | 煎魚的時候火要小一點，要不然皮會破掉。
+我室友連蛋都不會煎，居然想自己做菜請我們吃。 | Wǒ shìyǒu lián dàn dōu búhuì jiān, jūrán xiǎng zìjǐ zuòcài qǐng wǒmen chī. | My roommate can't even fry an egg, and yet he wants to cook us a meal himself. | 煎 | g35-6
+
+# 菜色
+這家餐廳的菜色很多。 | Zhè jiā cāntīng de càisè hěn duō. | This restaurant has a wide choice of dishes. | 菜色 |  | 這家餐廳有很多不同的菜。
+學校餐廳的菜色每天都不一樣。 | Xuéxiào cāntīng de càisè měitiān dōu bù yíyàng. | The dishes at the school cafeteria are different every day. | 菜色
+那家自助餐的菜色不多，不過每一道都很新鮮，也不油。 | Nà jiā zì zhù cān de càisè bù duō, búguò měi yí dào dōu hěn xīnxiān, yě bù yóu. | That self-service cafeteria doesn't have many dishes, but every one of them is fresh, and not greasy either. | 菜色
+
+# 以及
+請寫下姓名以及電話。 | Qǐng xiě xià xìngmíng yǐjí diànhuà. | Please write down your name and phone number. | 以及 | g41-6 | 請把你的名字跟電話寫下來。
+房租包括水費、網路費以及管理費。 | Fángzū bāokuò shuǐ fèi, wǎnglù fèi yǐjí guǎnlǐ fèi. | The rent includes water, internet and the building management fee. | 以及 | g41-6 | 水費、網路費跟管理費都已經算在房租裡了。
+報告裡要寫清楚你去了哪裡，以及你為什麼選擇那個地方。 | Bàogào lǐ yào xiě qīngchǔ nǐ qù le nǎlǐ, yǐjí nǐ wèishénme xuǎnzé nàge dìfāng. | In your report, make it clear where you went and why you chose that place. | 以及 | g41-6
+
+# 美味
+奶奶做的菜都很美味。 | Nǎinai zuò de cài dōu hěn měiwèi. | Everything Grandma cooks is delicious. | 美味 |  | 奶奶做的菜都很好吃。
+這道菜看起來很普通，吃起來卻很美味。 | Zhè dào cài kàn qǐlái hěn pǔtōng, chī qǐlái què hěn měiwèi. | This dish looks ordinary, but it tastes delicious. | 美味 | g38-6
+美味的菜不一定貴，夜市裡就有很多便宜又好吃的東西。 | Měiwèi de cài bù yídìng guì, yèshì lǐ jiù yǒu hěn duō piányí yòu hǎochī de dōngxi. | Delicious food isn't necessarily expensive; the night market has plenty that is cheap and good. | 美味
+
+# 點心
+這些點心是誰做的？ | Zhèxiē diǎnxīn shì shéi zuò de? | Who made these snacks? | 點心
+你先別吃點心，要不然晚飯會吃不下。 | Nǐ xiān bié chī diǎnxīn, yàobùrán wǎnfàn huì chī bú xià. | Don't have any snacks yet, or you won't have room for dinner. | 點心 |  | 現在吃點心的話，等一下會吃不下晚飯。
+爺爺每個星期天都帶我們去飲茶，吃各種各樣的點心。 | Yéye měi ge xīngqítiān dōu dài wǒmen qù yǐn chá, chī gèzhǒng gèyàng de diǎnxīn. | Every Sunday Grandpa takes us out for tea and all kinds of dim sum. | 點心
+
+# 日式
+我們去吃日式火鍋吧。 | Wǒmen qù chī Rìshì huǒguō ba. | Let's go for Japanese-style hot pot. | 日式
+這棟日式的老房子現在是一家咖啡店。 | Zhè dòng Rìshì de lǎo fángzi xiànzài shì yì jiā kāfēidiàn. | This old Japanese-style house is now a café. | 日式 |  | 這棟日本式的老房子已經改成咖啡店了。
+這家民宿的房間是日式的，進門以前要先把鞋子脫掉。 | Zhè jiā mínsù de fángjiān shì Rìshì de, jìn mén yǐqián yào xiān bǎ xiézi tuōdiào. | The rooms at this guesthouse are Japanese-style; you have to take your shoes off before you go in. | 日式 | g35-5 | 這家民宿的房間是日式的，不能穿著(zhe)鞋子進去。
+
+# 飲食
+飲食習慣很難改變。 | Yǐnshí xíguàn hěn nán gǎibiàn. | Eating habits are hard to change. | 飲食 |  | 要改變吃東西的習慣不容易。
+醫生說我的飲食太油、太鹹了。 | Yīshēng shuō wǒ de yǐnshí tài yóu, tài xián le. | The doctor says my diet is too oily and too salty. | 飲食 |  | 醫生說我平常吃的東西太油，也太鹹。
+這本書介紹台灣各地的飲食，以及每一道菜背(bèi)後的故事。 | Zhè běn shū jièshào Táiwān gèdì de yǐnshí, yǐjí měi yí dào cài bèi hòu de gùshì. | This book introduces the food of every part of Taiwan and the story behind each dish. | 飲食 | g41-6
+
+# 深
+這裡的水很深，小心！ | Zhèlǐ de shuǐ hěn shēn, xiǎoxīn! | The water is deep here; be careful! | 深
+那位老師對我的影響很深。 | Nà wèi lǎoshī duì wǒ de yǐngxiǎng hěn shēn. | That teacher has had a deep influence on me. | 深 |  | 我受到那位老師很大的影響。
+我對那個展覽的印象很深，到現在還記得那張老地圖。 | Wǒ duì nàge zhǎn lǎn de yìnxiàng hěn shēn, dào xiànzài hái jìde nà zhāng lǎo dìtú. | That exhibition left a deep impression on me; I still remember that old map. | 深
+
+# 國共內戰
+他在研究國共內戰。 | Tā zài yánjiù Guó Gòng nèizhàn. | He is researching the Chinese Civil War. | 國共內戰
+明天的歷史課要談國共內戰。 | Míngtiān de lìshǐ kè yào tán Guó Gòng nèizhàn. | Tomorrow's history class is about the Chinese Civil War. | 國共內戰
+這本書我看了兩遍，總算弄清楚國共內戰是怎麼開始的。 | Zhè běn shū wǒ kàn le liǎng biàn, zǒngsuàn nòng qīngchǔ Guó Gòng nèizhàn shì zěnme kāishǐ de. | I've read this book twice, and I've finally got it clear how the Chinese Civil War began. | 國共內戰 | g32-2
+
+# 客家人
+我外公是客家人。 | Wǒ wàigōng shì Kèjiā rén. | My mother's father is Hakka. | 客家人
+我同學是客家人，常做客家菜請我們吃。 | Wǒ tóngxué shì Kèjiā rén, cháng zuò Kèjiā cài qǐng wǒmen chī. | My classmate is Hakka and often cooks Hakka food for us. | 客家人
+這個小鎮住了不少客家人，街上到處聽得(de)到客家話。 | Zhège xiǎo zhèn zhù le bù shǎo Kèjiā rén, jiē shàng dàochù tīng de dào Kèjiā huà. | Quite a few Hakka people live in this small town, and you can hear Hakka spoken everywhere on the streets. | 客家人
+
+# 閩南人
+他的祖先是閩南人。 | Tā de zǔxiān shì Mǐnnán rén. | His ancestors were Hokkien. | 閩南人
+這條街上住的多半是閩南人。 | Zhè tiáo jiē shàng zhù de duōbàn shì Mǐnnán rén. | The people who live on this street are mostly Hokkien. | 閩南人 |  | 這條街上的人大部分是閩南人。
+我爸爸是閩南人，媽媽是客家人，所以我兩種話都會說。 | Wǒ bàba shì Mǐnnán rén, māma shì Kèjiā rén, suǒyǐ wǒ liǎng zhǒng huà dōu huì shuō. | My dad is Hokkien and my mom is Hakka, so I can speak both languages. | 閩南人
+
+# 蛋餅
+老闆，一份蛋餅外帶。 | Lǎobǎn, yí fèn dàn bǐng wàidài. | One egg wrap to go, please. | 蛋餅 |  | 老闆，我要外帶一份蛋餅。
+我的蛋餅不要加辣，謝謝。 | Wǒ de dàn bǐng búyào jiā là, xièxie. | No chilli on my egg wrap, thanks. | 蛋餅
+我每天早上都吃蛋餅，吃了三個月居然還沒吃膩。 | Wǒ měitiān zǎoshàng dōu chī dàn bǐng, chī le sān ge yuè jūrán hái méi chī nì. | I've had an egg wrap every morning for three months, and amazingly I'm still not sick of them. | 蛋餅 | g35-6
+
+# 打輸
+我們昨天又打輸了。 | Wǒmen zuótiān yòu dǎ shū le. | We lost again yesterday. | 打輸
+雖然打輸了，大家還是打得很開心。 | Suīrán dǎ shū le, dàjiā háishì dǎ de hěn kāixīn. | Even though we lost, everyone still had fun playing. | 打輸
+這場仗打輸了，將軍不得不帶著軍隊離開那座城。 | Zhè chǎng zhàng dǎ shū le, jiāngjūn bùdébú dài zhe jūnduì líkāi nà zuò chéng. | The battle was lost, and the general had no choice but to lead his army out of the city. | 打輸 | g41-5 | 將軍的軍隊被打敗了，只好離開那座城。
+
+# 擺攤子
+她晚上在夜市擺攤子。 | Tā wǎnshàng zài yèshì bǎi tānzi. | In the evening she runs a stall at the night market. | 擺攤子
+這裡不能擺攤子，警察會來趕人。 | Zhèlǐ bù néng bǎi tānzi, jǐngchá huì lái gǎn rén. | You can't set up a stall here; the police will come and move you on. | 擺攤子 |  | 在這裡擺攤子的話，警察會要你離開。
+我表哥白天上班，晚上擺攤子賣衣服，賺的錢不比薪水少。 | Wǒ biǎogē báitiān shàngbān, wǎnshàng bǎi tānzi mài yīfú, zhuàn de qián bù bǐ xīnshuǐ shǎo. | My cousin has a job by day and sells clothes at a stall by night, and he makes no less from it than from his salary. | 擺攤子
+
+# 蘿蔔糕
+奶奶教我做蘿蔔糕。 | Nǎinai jiāo wǒ zuò luóbo gāo. | Grandma is teaching me to make daikon cake. | 蘿蔔糕
+蘿蔔糕要煎久一點才香。 | Luóbo gāo yào jiān jiǔ yìdiǎn cái xiāng. | You have to fry daikon cake a little longer for it to smell really good. | 蘿蔔糕
+過年前，奶奶總是做很多蘿蔔糕，送給親戚和鄰居。 | Guò nián qián, nǎinai zǒngshì zuò hěn duō luóbo gāo, sòng gěi qīnqī hàn línjū. | Before New Year, Grandma always makes a lot of daikon cakes to give to relatives and neighbours. | 蘿蔔糕
+
+# 烹飪課
+我週末去上烹飪課。 | Wǒ zhōumò qù shàng pēngrèn kè. | I go to a cooking class on weekends. | 烹飪課
+這門烹飪課每次都教三道菜。 | Zhè mén pēngrèn kè měi cì dōu jiāo sān dào cài. | This cooking class teaches three dishes each time. | 烹飪課
+上了三個月的烹飪課，他總算學會做幾道簡單的菜了。 | Shàng le sān ge yuè de pēngrèn kè, tā zǒngsuàn xué huì zuò jǐ dào jiǎndān de cài le. | After three months of cooking classes, he has finally learned to make a few simple dishes. | 烹飪課
+
+# 曬乾
+衣服已經曬乾了。 | Yīfú yǐjīng shài gān le. | The clothes have dried in the sun. | 曬乾
+把蘿蔔曬乾以後，可以放很久。 | Bǎ luóbo shài gān yǐhòu, kěyǐ fàng hěn jiǔ. | Once daikon has been dried in the sun, it keeps for a long time. | 曬乾 |  | 曬乾的蘿蔔放很久也不會壞。
+這幾天一直下雨，被子沒辦法曬乾，只好用除濕機。 | Zhè jǐ tiān yìzhí xiàyǔ, bèi zi méi bànfǎ shài gān, zhǐhǎo yòng chúshījī. | It's been raining for days and the quilt can't be dried in the sun, so I have to use the dehumidifier. | 曬乾 | g32-7
+
+# 各種各樣
+店裡有各種各樣的茶。 | Diàn lǐ yǒu gèzhǒng gèyàng de chá. | The shop has all kinds of tea. | 各種各樣 |  | 店裡的茶有很多種。
+來上課的人有各種各樣的理由。 | Lái shàngkè de rén yǒu gèzhǒng gèyàng de lǐ yóu. | People come to the class for all sorts of reasons. | 各種各樣 |  | 大家來上課的理由都不一樣。
+他年輕的時候做過各種各樣的工作，所以跟誰都能聊天。 | Tā niánqīng de shíhòu zuò guò gèzhǒng gèyàng de gōngzuò, suǒyǐ gēn shéi dōu néng liáotiān. | He did all sorts of jobs when he was young, so he can chat with anyone. | 各種各樣
+
+# 殖民統治
+那是殖民統治的時代。 | Nà shì zhímín tǒngzhì de shídài. | That was the era of colonial rule. | 殖民統治
+這個國家受過一百多年的殖民統治。 | Zhège guójiā shòu guò yìbǎi duō nián de zhímín tǒngzhì. | This country was under colonial rule for more than a hundred years. | 殖民統治 |  | 這個國家被別的國家統治了一百多年。
+受到殖民統治的影響，中南美洲的國家多半說西班牙文。 | Shòu dào zhímín tǒngzhì de yǐngxiǎng, Zhōngnán Měizhōu de guójiā duōbàn shuō Xībānyá wén. | As a result of colonial rule, most countries in Central and South America speak Spanish. | 殖民統治 | g33-1 | 中南美洲大部分的國家都說西班牙文，這跟以前的殖民統治有關。
+
+# 味噌湯
+我想喝一碗味噌湯。 | Wǒ xiǎng hē yì wǎn wèizēng tāng. | I'd like a bowl of miso soup. | 味噌湯
+這家店的味噌湯可以喝到飽。 | Zhè jiā diàn de wèizēng tāng kěyǐ hē dào bǎo. | You can have as much miso soup as you like at this place. | 味噌湯 |  | 在這家店，味噌湯想喝幾碗都可以。
+味噌湯很容易做，水開了以後，放豆腐和味噌就好了。 | Wèizēng tāng hěn róngyì zuò, shuǐ kāi le yǐhòu, fàng dòufǔ hàn wèi zēng jiù hǎo le. | Miso soup is easy to make: once the water boils, just put in the tofu and the miso. | 味噌湯
+
+# 蘿蔔乾
+蘿蔔乾吃起來鹹鹹的。 | Luóbo gān chī qǐlái xián xián de. | Dried daikon tastes salty. | 蘿蔔乾
+我把蘿蔔乾放進蛋裡一起煎。 | Wǒ bǎ luóbo gān fàng jìn dàn lǐ yìqǐ jiān. | I put dried daikon in the egg and fry them together. | 蘿蔔乾
+出國以前，媽媽給我一大包蘿蔔乾，怕我在外面吃不習慣。 | Chūguó yǐqián, māma gěi wǒ yí dà bāo luóbo gān, pà wǒ zài wàimiàn chī bù xíguàn. | Before I went abroad, my mom gave me a big bag of dried daikon, worried that I wouldn't get used to the food there. | 蘿蔔乾
+
+# 進一步
+我們可以進一步討論。 | Wǒmen kěyǐ jìn yí bù tǎolùn. | We can discuss it further. | 進一步
+想進一步了解的人，可以來問我。 | Xiǎng jìn yí bù liǎojiě de rén, kěyǐ lái wèn wǒ. | Anyone who would like to know more can come and ask me. | 進一步 |  | 你們要是想知道更多，可以來問我。
+醫生說情況不嚴重，不過還是要做進一步的檢查。 | Yīshēng shuō qíngkuàng bù yánzhòng, búguò háishì yào zuò jìn yí bù de jiǎnchá. | The doctor said it isn't serious, but further tests are still needed. | 進一步 |  | 醫生說問題不大，不過還得(děi)再多做一些檢查。
+
+# grammar g41-1 到底: a choice, a question word, 還是; after the subject and before it; the question word itself as the subject
+已經十一點了，你到底要不要睡覺？ | Yǐjīng shíyī diǎn le, nǐ dàodǐ yào búyào shuìjiào? | It's eleven already; are you going to bed or not? | 到底… | g41-1
+到底誰把我的牛奶喝掉了？ | Dàodǐ shéi bǎ wǒ de niúnǎi hē diào le? | So who drank my milk? | 到底… | g41-1 | 我的牛奶到底是誰喝掉的？
+你們兩個說的不一樣，到底是星期五還是星期六考試？ | Nǐmen liǎng ge shuō de bù yíyàng, dàodǐ shì xīngqí wǔ háishì xīngqí liù kǎoshì? | You two are telling me different things; is the test on Friday or on Saturday? | 到底… | g41-1
+這個字到底怎麼念？我問了三個人，三個人說的都不一樣。 | Zhège zì dàodǐ zěnme niàn? Wǒ wèn le sān ge rén, sān ge rén shuō de dōu bù yíyàng. | How on earth is this character read? I asked three people, and all three told me something different. | 到底… | g41-1
+房東到底什麼時候才會派人來修冷氣？ | Fángdōng dàodǐ shénme shíhòu cái huì pài rén lái xiū lěngqì? | When on earth is the landlord going to send someone to fix the air conditioning? | 到底… | g41-1 | 到底要等到什麼時候，房東才會派人來修冷氣？
+到底是我聽錯了，還是你說錯了？ | Dàodǐ shì wǒ tīng cuò le, háishì nǐ shuō cuò le? | Did I hear it wrong, or did you say it wrong? | 到底… | g41-1
+你到底為什麼生氣？你不說，我怎麼會知道？ | Nǐ dàodǐ wèishénme shēngqì? Nǐ bù shuō, wǒ zěnme huì zhīdào? | Why on earth are you angry? If you don't tell me, how would I know? | 到底… | g41-1
+淡水到底有多遠？我們已經坐了四十分鐘了。 | Dànshuǐ dàodǐ yǒu duō yuǎn? Wǒmen yǐjīng zuò le sìshí fēnzhōng le. | How far is Tamsui, anyway? We've been on the train for forty minutes already. | 到底… | g41-1
+
+# grammar g41-2 甚至: the case that goes further; alone before the verb, with 連…都, with 有人, before the last of a list, with 也
+他感冒很嚴重，甚至連話都說不出來。 | Tā gǎnmào hěn yánzhòng, shènzhì lián huà dōu shuō bù chūlái. | He has such a bad cold that he can't even speak. | 甚至… | g41-2 | 他感冒嚴重得說不出話來。
+台北的房租很貴，有的小套房一個月甚至要三萬塊。 | Táiběi de fángzū hěn guì, yǒude xiǎo tàofáng yí ge yuè shènzhì yào sānwàn kuài. | Rent in Taipei is high; some small studios even cost thirty thousand a month. | 甚至… | g41-2
+那條街太窄了，甚至連機車都過不去。 | Nà tiáo jiē tài zhǎi le, shènzhì lián jīchē dōu guò bú qù. | That street is so narrow that not even a scooter can get through. | 甚至… | g41-2 | 那條街窄得連機車都過不去。
+她很愛她的狗，甚至每年都幫牠過生日。 | Tā hěn ài tā de gǒu, shènzhì měi nián dōu bāng tā guò shēngrì. | She loves her dog; she even celebrates its birthday every year. | 甚至… | g41-2
+東京、上海，甚至巴黎都有他們的分店。 | Dōngjīng, Shànghǎi, shènzhì Bālí dōu yǒu tāmen de fēndiàn. | They have branches in Tokyo, in Shanghai, and even in Paris. | 甚至… | g41-2
+這道菜很容易做，甚至連我十歲的孫子都會。 | Zhè dào cài hěn róngyì zuò, shènzhì lián wǒ shí suì de sūnzi dōu huì. | This dish is easy to make; even my ten-year-old grandson can do it. | 甚至… | g41-2 | 這道菜非常簡單，連我十歲的孫子都會做。
+他的中文好極了，甚至有人以為他是台灣人。 | Tā de Zhōngwén hǎo jí le, shènzhì yǒu rén yǐwéi tā shì Táiwān rén. | His Chinese is excellent; some people even think he's Taiwanese. | 甚至… | g41-2
+這座城牆很多人都沒聽過，甚至住在附近的人也不知道。 | Zhè zuò chéngqiáng hěn duō rén dōu méi tīng guò, shènzhì zhù zài fùjìn de rén yě bù zhīdào. | A lot of people have never heard of this city wall; even the people who live nearby don't know about it. | 甚至… | g41-2
+
+# grammar g41-3 這麼說: what you now understand from what the other person said; with 嘍, with 是不是, as a question
+你也住在這條巷子裡？這麼說，我們是鄰居嘍。 | Nǐ yě zhù zài zhè tiáo xiàngzi lǐ? Zhème shuō, wǒmen shì línjū lou. | You live in this lane too? So we're neighbours, then. | 這麼說 | g41-3 | 你也住在這條巷子裡？原來我們是鄰居。
+你不吃肉，也不吃魚？這麼說，你吃素，是不是？ | Nǐ bù chī ròu, yě bù chī yú? Zhème shuō, nǐ chīsù, shì búshì? | You don't eat meat or fish? So you're a vegetarian, right? | 這麼說 | g41-3
+你說小王明天要考試，這麼說，他今天晚上不會來嘍。 | Nǐ shuō Xiǎo Wáng míngtiān yào kǎoshì, zhème shuō, tā jīntiān wǎnshàng búhuì lái lou. | You say Xiao Wang has a test tomorrow, so he won't be coming tonight, then. | 這麼說 | g41-3
+你媽媽是日本人？這麼說，你也會說日文嘍？ | Nǐ māma shì Rìběn rén? Zhème shuō, nǐ yě huì shuō Rìwén lou? | Your mom is Japanese? So you speak Japanese too, then? | 這麼說 | g41-3 | 你媽媽是日本人？那你應該也會說日文吧？
+你的票是七點的？這麼說，我們看的不是同一場嘍。 | Nǐ de piào shì qī diǎn de? Zhème shuō, wǒmen kàn de búshì tóng yì chǎng lou. | Your ticket is for seven o'clock? So we're not seeing the same showing, then. | 這麼說 | g41-3 | 你的票是七點的？那我們看的不是同一場。
+老闆下個星期不在？這麼說，我們不用開會嘍。 | Lǎobǎn xià ge xīngqí bú zài? Zhème shuō, wǒmen búyòng kāihuì lou. | The boss is away next week? So we don't need to have the meeting, then. | 這麼說 | g41-3
+這些水果都是你自己種(zhòng)的？這麼說，一定沒有農藥嘍。 | Zhèxiē shuǐguǒ dōu shì nǐ zìjǐ zhòng de? Zhème shuō, yídìng méiyǒu nóngyào lou. | You grew all this fruit yourself? Then there can't be any pesticide on it. | 這麼說 | g41-3
+你是說這棟樓要重建？這麼說，我們得(děi)搬家了，是不是？ | Nǐ shì shuō zhè dòng lóu yào chóngjiàn? Zhème shuō, wǒmen děi bān jiā le, shì búshì? | You mean this building is going to be rebuilt? So we'll have to move out, won't we? | 這麼說 | g41-3
+
+# grammar: 跟…有關
+他最近睡不好，可能跟工作壓力有關。 | Tā zuìjìn shuì bù hǎo, kěnéng gēn gōngzuò yālì yǒuguān. | He hasn't been sleeping well lately; it may have to do with pressure at work. | 跟…有關 | g41-4 | 他最近睡不好，可能是因為工作壓力太大。
+這條街的名字跟一座老廟有關。 | Zhè tiáo jiē de míngzi gēn yí zuò lǎo miào yǒuguān. | The name of this street has to do with an old temple. | 跟…有關 | g41-4
+你胃痛會不會跟昨天吃的海鮮有關？ | Nǐ wèi tòng huì búhuì gēn zuótiān chī de hǎixiān yǒuguān? | Could your stomach ache have something to do with the seafood you ate yesterday? | 跟…有關 | g41-4 | 你胃痛會不會是因為昨天吃了海鮮？
+房東今天臉色很難看，應該跟我們昨天太吵有關。 | Fángdōng jīntiān liǎnsè hěn nánkàn, yīnggāi gēn wǒmen zuótiān tài chǎo yǒuguān. | The landlord looks annoyed today; it's probably to do with us being too noisy yesterday. | 跟…有關 | g41-4
+跟考試有關的問題，請直接問老師。 | Gēn kǎoshì yǒuguān de wèntí, qǐng zhíjiē wèn lǎoshī. | If you have any questions about the exam, please ask the teacher directly. | 跟…有關 | g41-4 | 你們對考試有什麼問題，就直接問老師吧。
+她家裡有很多跟貓有關的東西。 | Tā jiā lǐ yǒu hěn duō gēn māo yǒuguān de dōngxi. | She has a lot of cat-related things at home. | 跟…有關 | g41-4
+我想找一個跟語言有關的工作，薪水少一點也沒關係。 | Wǒ xiǎng zhǎo yí ge gēn yǔyán yǒuguān de gōngzuò, xīnshuǐ shǎo yìdiǎn yě méi guānxi. | I'd like to find a job that has to do with languages; I don't mind if the pay is a bit lower. | 跟…有關 | g41-4
+下個星期的口頭報告，內容必須跟環境保護有關。 | Xià ge xīngqí de kǒutóu bàogào, nèiróng bìxū gēn huánjìng bǎohù yǒuguān. | The content of next week's oral report must be related to protecting the environment. | 跟…有關 | g41-4
+
+# grammar: 不得不
+末班車已經走了，我們不得不走路回家。 | Mò bān chē yǐjīng zǒu le, wǒmen bùdébù zǒulù huí jiā. | The last train had already gone, so we had no choice but to walk home. | 不得不 | g41-5 | 因為沒趕上最後一班車，我們只好走路回家。
+為了付學費，他不得不打兩份工。 | Wèile fù xuéfèi, tā bùdébù dǎ liǎng fèn gōng. | To pay his tuition, he has no choice but to work two jobs. | 不得不 | g41-5 | 他得(děi)打兩份工，要不然付不起學費。
+手機沒電了，我不得不跟路人借電話。 | Shǒujī méi diàn le, wǒ bùdébù gēn lùrén jiè diànhuà. | My phone was dead, so I had no choice but to ask a passer-by to lend me theirs. | 不得不 | g41-5
+醫生說再不開刀就危險了，爺爺不得不住院。 | Yīshēng shuō zài bù kāidāo jiù wéixiǎn le, yéye bùdébú zhùyuàn. | The doctor said it would be dangerous not to operate soon, so Grandpa had no choice but to go into hospital. | 不得不 | g41-5
+颱風要來了，學校不得不把校外教學改到下個月。 | Táifēng yào lái le, xuéxiào bùdébù bǎ xiàowài jiāoxué gǎi dào xià ge yuè. | A typhoon is coming, so the school has had to move the field trip to next month. | 不得不 | g41-5
+那家老店的生意越來越差，老闆不得不把店關掉。 | Nà jiā lǎo diàn de shēngyì yuèláiyuè chā, lǎobǎn bùdébù bǎ diàn guān diào. | Business at that old shop kept getting worse, and the owner had no choice but to close it. | 不得不 | g41-5 | 那家老店的生意越來越差，老闆沒辦法，只好不做了。
+他其實不愛喝酒，但是為了工作，有時候不得不喝一點。 | Tā qíshí bú ài hē jiǔ, dànshì wèile gōngzuò, yǒu shíhòu bùdébù hē yìdiǎn. | He doesn't actually like drinking, but for his work he sometimes has no choice but to have a little. | 不得不 | g41-5
+高鐵的票都賣完了，他們不得不坐五個小時的客運去高雄。 | Gāotiě de piào dōu mài wán le, tāmen bùdébú zuò wǔ ge xiǎoshí de kè yùn qù Gāoxióng. | The high-speed rail tickets were sold out, so they had no choice but to take a five-hour bus to Kaohsiung. | 不得不 | g41-5
+
+# grammar: 以及
+報名的時候，請帶居留證、照片以及報名費。 | Bào míng de shíhòu, qǐng dài jūliúzhèng, zhàopiàn yǐjí bào míng fèi. | When you sign up, please bring your residence permit, a photo and the registration fee. | 以及… | g41-6 | 報名的時候，別忘了帶居留證、照片跟報名費。
+這棟老房子的木門、窗戶以及家具，都是一百年前留下來的。 | Zhè dòng lǎo fángzi de mù mén, chuānghù yǐjí jiājù, dōu shì yìbǎi nián qián liú xià lái de. | The wooden doors, the windows and the furniture in this old house all date from a hundred years ago. | 以及… | g41-6
+老師說明了考試的時間、地點以及範(fàn)圍。 | Lǎoshī shuōmíng le kǎoshì de shíjiān, dìdiǎn yǐjí fàn wéi. | The teacher explained when and where the exam would be and what it would cover. | 以及… | g41-6
+淡水的老街、河邊的風景以及小吃，都很受觀光客歡迎。 | Dànshuǐ de lǎo jiē, hé biān de fēngjǐng yǐjí xiǎochī, dōu hěn shòu guānguāngkè huānyíng. | Tamsui's old street, its riverside views and its snacks are all very popular with tourists. | 以及… | g41-6 | 觀光客都很喜歡淡水的老街、河邊的風景，還有小吃。
+這家超市賣台灣、日本以及韓國的食品。 | Zhè jiā chāoshì mài Táiwān, Rìběn yǐjí Hánguó de shípǐn. | This supermarket sells food from Taiwan, Japan and Korea. | 以及… | g41-6
+我想知道房租多少，以及什麼時候可以搬進去。 | Wǒ xiǎng zhīdào fángzū duōshǎo, yǐjí shénme shíhòu kěyǐ bān jìn qù. | I'd like to know how much the rent is and when I can move in. | 以及… | g41-6 | 我想問一下，房租要多少錢？還有，哪天可以搬進去？
+醫生問他哪裡不舒服，以及最近吃了什麼藥。 | Yīshēng wèn tā nǎlǐ bù shūfú, yǐjí zuìjìn chī le shénme yào. | The doctor asked him where he felt unwell and what medicine he had taken recently. | 以及… | g41-6
+網站上寫了博物館幾點開門，以及怎麼坐車去。 | Wǎngzhàn shàng xiě le bówùguǎn jǐ diǎn kāi mén, yǐjí zěnme zuò chē qù. | The website says what time the museum opens and how to get there. | 以及… | g41-6 | 在網站上可以查到博物館開門的時間跟坐車的方法。
