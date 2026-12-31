@@ -183,6 +183,23 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
         x.click(); if (gq || !document.querySelector('#vGram .btn.big')) throw new Error('lesson ${n} practice: exit did not go back to the patterns of the lesson');
         return document.querySelector('#vGram .btn.big').textContent` }] });
 
+/* The screens of a Book 3 lesson whose words have just come in, each opened once: the Library's sheet, its characters,
+   its words by level, an entry, its grammar, the rehearsal of its written words, "try it first". window.LSN is set by the
+   scenario's first step: ok, wait, fits. */
+const lessonScreens = list => list.flatMap(([n, l, word]) => [
+      { name: 'library-' + n, js: `shClose(); shOpenLesson(${l}); await LSN.wait(); const rows = document.querySelectorAll('#shSheet .lib-wsl .rw').length; LSN.ok(rows >= 60, 'the lesson\\'s sheet lists ' + rows + ' words'); return [LSN.fits('the Library sheet'), rows, document.querySelector('#shSheet .lib-sum').textContent]` },
+      { name: 'brain-characters-' + n, js: `shClose(); go('brain'); brCharsOpen(${l}); await LSN.wait(); return LSN.fits('the characters of the lesson')` },
+      { name: 'brain-tocfl-' + n, js: `shClose(); brainView = 'tocfl'; go('brain'); lvLessonOpen(${l}); await LSN.wait(); brainView = 'progress'; return LSN.fits('the lesson by level')` },
+      { name: 'dictionary-' + n, js: `shClose(); go('lib'); dcOpen('${word}'); await LSN.wait(200); const t = document.getElementById('dcSheet').textContent; LSN.ok(t.includes('B3 L${n}'), 'the entry of ${word} does not name Book 3 Lesson ${n}'); return LSN.fits('the entry')` },
+      { name: 'grammar-' + n, js: `dcClose(); await snLoad(); go('gram'); gramGo(${l}); gramOpen = { 0: true }; renderGram(); await LSN.wait(200); const cards = document.querySelectorAll('#vGram .gr-row, #vGram .gcard, #vGram .card').length;
+          const txt = document.getElementById('vGram').textContent; /* a point with sentences of the app's own (Lesson 5 since v80) shows three of them as models and keeps its card's examples behind "N more" */
+          /* only sentences he has met: Lesson 8's wait for its week */ const models = (SENTENCES.g[GRAMMAR[${l}][0].id] || []).some(i => snOk(snIdx().list[i]));
+          LSN.ok((models ? txt.includes('Three models') && /[0-9] more/.test(txt) : txt.includes(GRAMMAR[${l}][0].s[0].zh)) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [LSN.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
+      { name: 'rehearsal-' + n, js: `go('lib'); rhLesson(${l}, 0); await LSN.wait(); const want = tmM().lessons.find(x => x.l === ${l}).sets.flatMap(s => s.ids);
+          LSN.ok(view === 'drill' && RH.ids.length === want.length && RH.ids.every(id => want.includes(id) && /[\\u3400-\\u9fff]/.test(byId[id].t.split('（')[0])), 'the rehearsal is not the lesson\\'s written words: ' + RH.ids.length + ' of ' + want.length); return [LSN.fits('the rehearsal'), RH.title, RH.ids.length]` },
+      { name: 'try-it-first-' + n, js: `rhExit(); libTryFirst(${l}); await LSN.wait(); const want = LESSON_WORDS[${l}].filter(w => !tmSkips(w)).length;
+          LSN.ok(view === 'drill' && drillMode === 'dict' && dq.qs.length === want && dq.qs.every(q => !tmSkips(q.w)), '"try it first" is not every written word of the lesson: ' + (dq && dq.qs.length) + ' of ' + want);
+          const st = document.getElementById('vDrill').textContent; LSN.ok(!st.includes(dq.qs[0].w.t.split('（')[0]), '"try it first" shows the word before it is written'); return [LSN.fits('try it first'), dq.title, dq.qs.length]` }]);
 export const scenarios = [
   /* Builds tools/snap/fixtures/deck.json: a deck with a month of history, made by using the app the way a learner
      does. Run with `node tools/snap.mjs fixture --dir <a known-good copy>`; the other scenarios start from what it
@@ -722,8 +739,8 @@ export const scenarios = [
   lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
   lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
   lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi que zaojiu', '學徒', '夢想'),
-  { name: 'lessons-5-8-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
-    { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], away = [], low = innerHeight < 780;
+  { name: 'book-3-fit', fixture: 'deck', local: unlinked, sizes: ['side', 'short'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
+    { name: 'every-answer', js: `await snLoad(); const first = BOOKS.find(b => b.n === 3).first, ws = [...Array(12).keys()].flatMap(i => LESSON_WORDS[first + i] || []).filter(w => !tmSkips(w)), bad = [], tall = [], fewer = [], over = [], away = [], low = innerHeight < 780;
         window.FIT = { show(id, kind) { TS.force = { id, kind }; tmSitNext(); tmSitReveal(); }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 25)),
           /* down: where the grades would end if they were not held at the bottom of the screen, against that bottom
              (0 or less: the card and the grades are on screen with that many pixels to spare; more: the card runs under them) */
@@ -851,9 +868,9 @@ export const scenarios = [
         ksSay(line); await K.wait(); b().click(); const one = awList(); K.ok(one.length === 1 && one[0].t === line && one[0].v === 'ks:' + KATELINES['B3-L05'].f, 'the mark is not about the whole line: ' + JSON.stringify(one)); K.ok(b().getAttribute('aria-pressed') === 'true' && /Kate \\(kate-s\\/B3-L05-/.test(awText()), 'the list does not name her: ' + awText());
         playAudio(word, 'x'); await K.wait(); K.ok(b().getAttribute('aria-pressed') === 'false', 'after the word is played the button is still about the line'); b().click(); K.ok(awList()[1].t === word, 'the word cannot be marked'); ksSay(line); await K.wait(); setOpen('awRow'); const r = document.getElementById('awRow'); K.ok(r.textContent.includes(line) && r.querySelector('.awb').getAttribute('aria-pressed') === 'true', 'Settings does not name the last line'); return awText().replace(/\\t[^\\t]*$/gm, '').split('\\n').map(x => x.split('\\t').length)` },
     { name: 'settings', js: `const m = myDeck(); m.w.uzz1 = { t: '貓頭鷹', p: 'māotóuyīng', m: 'owl' }; setOpen('ksMiss'); await K.wait(); const r = document.getElementById('ksMiss'); K.ok(ksMissing().some(w => w.t === '貓頭鷹') && r.textContent.includes('· ' + ksMissing().length), 'the word is not counted: ' + r.textContent);
-        let got = ''; navigator.clipboard.writeText = t => { got = t; return Promise.resolve(); }; r.querySelector('button').click(); K.ok(got.includes('貓頭鷹\\tmāotóuyīng'), 'the list: ' + got); delete m.w.uzz1; await ksLook(); renderSet(); setOpen('offlineCard'); const o = document.getElementById('ksBook3'); K.ok(/1 of 8 lessons on this device/.test(o.textContent) && o.querySelector('button').disabled, 'the row of Book 3: ' + o.textContent);
-        KS.stored = new Set(); KS.looked = false; renderSet(); setOpen('offlineCard'); await K.wait(300); K.ok(/1 of 8/.test(document.getElementById('ksBook3').textContent), 'opened right after a start, Settings says a stored pack is not there'); const C0 = await caches.open('zika-assets-v1'); await C0.delete(ksUrl('B3-L05')); await ksLook(); K.ok(/0 of 8/.test(document.getElementById('ksBook3').textContent), 'the row does not follow'); await ksFetch('B3-L05'); K.ok(/1 of 8/.test(document.getElementById('ksBook3').textContent), 'a pack that came by itself does not show in the row'); await C0.put(ksUrl('B3-L05'), new Response('broken')); { const was = S.settings.curLesson; S.settings.curLesson = K.l5; await ksStart(); S.settings.curLesson = was; } K.ok((await (await C0.match(ksUrl('B3-L05'))).blob()).size === KATELINES['B3-L05'].b, 'a broken copy is not replaced at the start');
-        await C0.delete(ksUrl('B3-L05')); await ksLook(); renderSet(); setOpen('offlineCard'); const d = document.querySelector('#ksBook3 button'); K.ok(/0 of 8/.test(document.getElementById('ksBook3').textContent) && !d.disabled, 'a pack that is gone is still counted'); d.click(); await K.wait(600); K.ok(/1 of 8/.test(document.getElementById('ksBook3').textContent), 'Download did not store it');
+        let got = ''; navigator.clipboard.writeText = t => { got = t; return Promise.resolve(); }; r.querySelector('button').click(); K.ok(got.includes('貓頭鷹\\tmāotóuyīng'), 'the list: ' + got); delete m.w.uzz1; await ksLook(); renderSet(); setOpen('offlineCard'); const o = document.getElementById('ksBook3'); K.ok(/1 of 12 lessons on this device/.test(o.textContent) && o.querySelector('button').disabled, 'the row of Book 3: ' + o.textContent);
+        KS.stored = new Set(); KS.looked = false; renderSet(); setOpen('offlineCard'); await K.wait(300); K.ok(/1 of 12/.test(document.getElementById('ksBook3').textContent), 'opened right after a start, Settings says a stored pack is not there'); const C0 = await caches.open('zika-assets-v1'); await C0.delete(ksUrl('B3-L05')); await ksLook(); K.ok(/0 of 12/.test(document.getElementById('ksBook3').textContent), 'the row does not follow'); await ksFetch('B3-L05'); K.ok(/1 of 12/.test(document.getElementById('ksBook3').textContent), 'a pack that came by itself does not show in the row'); await C0.put(ksUrl('B3-L05'), new Response('broken')); { const was = S.settings.curLesson; S.settings.curLesson = K.l5; await ksStart(); S.settings.curLesson = was; } K.ok((await (await C0.match(ksUrl('B3-L05'))).blob()).size === KATELINES['B3-L05'].b, 'a broken copy is not replaced at the start');
+        await C0.delete(ksUrl('B3-L05')); await ksLook(); renderSet(); setOpen('offlineCard'); const d = document.querySelector('#ksBook3 button'); K.ok(/0 of 12/.test(document.getElementById('ksBook3').textContent) && !d.disabled, 'a pack that is gone is still counted'); d.click(); await K.wait(600); K.ok(/1 of 12/.test(document.getElementById('ksBook3').textContent), 'Download did not store it');
         const at = S.settings.curLesson, C = await caches.open('zika-assets-v1'); await C.delete(ksUrl('B3-L05')); S.settings.curLesson = K.l5 - 1; await ksStart(); K.ok(!KS.stored.size, 'a lesson that is not the current one was fetched by itself'); S.settings.curLesson = K.l5; await ksStart(); K.ok(await C.match(ksUrl('B3-L05')), 'the current lesson is not stored by itself'); S.settings.curLesson = at;
         K.ok(document.documentElement.scrollWidth <= innerWidth, 'Settings is wider than the window'); setOpen('offlineCard'); return document.getElementById('ksBook3').textContent.replace(/\\s+/g, ' ')` },
     { name: 'settings-sound', js: `setOpen('awRow')` }] },
@@ -865,60 +882,134 @@ export const scenarios = [
      clip, which is the other reading; nothing is wider than its window. */
   { name: 'lessons-5-8', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-12-26T09:30:00+08:00'), steps: [
     { name: 'the-words', js: `const first = BOOKS.find(b => b.n === 3).first;
-        window.L58 = { a: first + 4, b: first + 7, ok(c, m) { if (!c) throw new Error('lessons 5-8: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
-          fits(what) { const w = document.documentElement.scrollWidth; L58.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
-            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card, .lib-wsl, .lvlist')) L58.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; } };
-        const ws = [0, 1, 2, 3].flatMap(i => LESSON_WORDS[L58.a + i]), names = ws.filter(isName).map(w => w.t), by = t => ws.find(w => w.t === t);
-        L58.ok(ws.length === 294 && WORDS.length === 1772, 'not 294 words in Lessons 5 to 8 and 1,772 in all: ' + ws.length + ', ' + WORDS.length);
-        L58.ok(names.join(' ') === '李文彥 美真 家華 吳寶春', 'the names of Lessons 5 to 8 are not the four people: ' + names.join(' '));
-        L58.ok(['五月天', '新加坡', '日文'].every(t => by(t) && !tmSkips(by(t))), '五月天, 新加坡 or 日文 is not asked in writing');
-        const sets = [0, 1, 2, 3].map(i => tmM().lessons.find(x => x.l === L58.a + i).sets.map(s => s.ids.length));
-        L58.ok(JSON.stringify(sets) === '[[33,35],[31,34],[40,33],[36,47]]', 'the 聽寫 sets are not the book\\'s lists less the names and EMBA: ' + JSON.stringify(sets));
-        const gr = [0, 1, 2, 3].map(i => GRAMMAR[L58.a + i].length); L58.ok(gr.join(' ') === '8 8 7 8', 'not 31 grammar points: ' + gr.join(' '));
-        L58.ok(ws.every(w => [...w.t.split('（')[0]].every(ch => !/[\\u3400-\\u9fff]/.test(ch) || COMPONENTS[ch])), 'a character of these lessons has no entry');
+        window.LSN = { a: first + 4, b: first + 7, ok(c, m) { if (!c) throw new Error('lessons 5-8: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
+          fits(what) { const w = document.documentElement.scrollWidth; LSN.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
+            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card, .lib-wsl, .lvlist')) LSN.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; } };
+        const ws = [0, 1, 2, 3].flatMap(i => LESSON_WORDS[LSN.a + i]), names = ws.filter(isName).map(w => w.t), by = t => ws.find(w => w.t === t);
+        LSN.ok(ws.length === 294, 'not 294 words in Lessons 5 to 8: ' + ws.length);
+        LSN.ok(names.join(' ') === '李文彥 美真 家華 吳寶春', 'the names of Lessons 5 to 8 are not the four people: ' + names.join(' '));
+        LSN.ok(['五月天', '新加坡', '日文'].every(t => by(t) && !tmSkips(by(t))), '五月天, 新加坡 or 日文 is not asked in writing');
+        const sets = [0, 1, 2, 3].map(i => tmM().lessons.find(x => x.l === LSN.a + i).sets.map(s => s.ids.length));
+        LSN.ok(JSON.stringify(sets) === '[[33,35],[31,34],[40,33],[36,47]]', 'the 聽寫 sets are not the book\\'s lists less the names and EMBA: ' + JSON.stringify(sets));
+        const gr = [0, 1, 2, 3].map(i => GRAMMAR[LSN.a + i].length); LSN.ok(gr.join(' ') === '8 8 7 8', 'not 31 grammar points: ' + gr.join(' '));
+        LSN.ok(ws.every(w => [...w.t.split('（')[0]].every(ch => !/[\\u3400-\\u9fff]/.test(ch) || COMPONENTS[ch])), 'a character of these lessons has no entry');
         return [ws.length, names, sets, gr]`, noShot: true },
     /* the one word of the term with no character to write: its sheets say so, fold its long simplified form, offer nothing that would line it up, and no count waits for it */
-    { name: 'the-word-never-written', js: `const w = WORDS.find(x => x.t.startsWith('EMBA')); L58.ok(w && tmHas(w.id) && tmSkips(w) && tmNoHan(w), 'EMBA is not a term word the term skips');
-        go('lib'); libWordSheet(w.id); await L58.wait(); L58.fits('the word sheet of EMBA');
+    { name: 'the-word-never-written', js: `const w = WORDS.find(x => x.t.startsWith('EMBA')); LSN.ok(w && tmHas(w.id) && tmSkips(w) && tmNoHan(w), 'EMBA is not a term word the term skips');
+        go('lib'); libWordSheet(w.id); await LSN.wait(); LSN.fits('the word sheet of EMBA');
         const sheet = document.querySelector('#shSheet .lib-ws'), btns = [...sheet.querySelectorAll('.sacts .btn')].map(b => b.textContent.trim());
-        L58.ok(btns.join('|') === 'Dictionary entry', 'the sheet of a word that is never asked offers: ' + btns.join(' | '));
-        L58.ok(/not asked in writing/.test(sheet.innerText), 'its sheet does not say it is not asked in writing');
+        LSN.ok(btns.join('|') === 'Dictionary entry', 'the sheet of a word that is never asked offers: ' + btns.join(' | '));
+        LSN.ok(/not asked in writing/.test(sheet.innerText), 'its sheet does not say it is not asked in writing');
         const simp = sheet.querySelector('.tag.simp').getBoundingClientRect(), box = sheet.getBoundingClientRect();
-        L58.ok(simp.right <= box.right + 1 && simp.left >= box.left - 1, 'the simplified form runs out of the sheet');
-        shClose(); dcOpenWord(w.id); await L58.wait(200); L58.fits('the entry of EMBA');
+        LSN.ok(simp.right <= box.right + 1 && simp.left >= box.left - 1, 'the simplified form runs out of the sheet');
+        shClose(); dcOpenWord(w.id); await LSN.wait(200); LSN.fits('the entry of EMBA');
         const entry = document.getElementById('dcSheet').innerText;
-        L58.ok(/not asked in writing/.test(entry) && !/Not started|not started/.test(entry), 'the entry of EMBA reads as if a write were waiting: ' + entry.replace(/\\s+/g, ' ').slice(0, 160));
-        L58.ok(entry.includes('高級管理人員工商管理碩士'), 'the entry of EMBA does not give its Chinese name');
+        LSN.ok(/not asked in writing/.test(entry) && !/Not started|not started/.test(entry), 'the entry of EMBA reads as if a write were waiting: ' + entry.replace(/\\s+/g, ' ').slice(0, 160));
+        LSN.ok(entry.includes('高級管理人員工商管理碩士'), 'the entry of EMBA does not give its Chinese name');
         dcClose(); const [lo, hi] = bookRange(3), all = { n: 0 }; for (let l = lo; l <= hi; l++) all.n += brLessonIds(l, 'w').length; const asked = WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x) && !tmNoHan(x)).length;
-        L58.ok(all.n === asked && asked === WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x)).length - 1, 'a lesson’s writing bar counts a word that can never be written: ' + all.n + ' of ' + asked);
-        lvCatOpen('pos-Ph'); await L58.wait(); const line = document.getElementById('shSheet').innerText.match(/Its (\\d+) course words/);
+        LSN.ok(all.n === asked && asked === WORDS.filter(x => x.l >= lo && x.l <= hi && !isName(x)).length - 1, 'a lesson’s writing bar counts a word that can never be written: ' + all.n + ' of ' + asked);
+        lvCatOpen('pos-Ph'); await LSN.wait(); const line = document.getElementById('shSheet').innerText.match(/Its (\\d+) course words/);
         drillCat = 'pos-Ph'; drillScope = 'cat'; const pool = drillWords().length; drillScope = 'lesson'; shClose();
-        L58.ok(line && +line[1] === pool, 'the Phrase sheet promises ' + (line && line[1]) + ' words and its drill takes ' + pool);
+        LSN.ok(line && +line[1] === pool, 'the Phrase sheet promises ' + (line && line[1]) + ' words and its drill takes ' + pool);
         return btns.join(' | ') + ' · ' + all.n + ' · ' + pool;` },
     { name: 'the-two-readings', js: `const said = []; const real = window.speakText; window.speakText = t => said.push(t); const A = window.Audio; let clips = 0; window.Audio = function (u) { clips++; return { play: () => Promise.resolve(), pause() { } }; };
         const zhong = WORDS.find(w => w.t === '種' && /zhòng/.test(w.p)), zhang = WORDS.find(w => w.t === '長' && /zhǎng/.test(w.p)), plain = WORDS.find(w => w.t === '種' && /zhǒng/.test(w.p)), out = [];
-        L58.ok(zhong && zhang && plain, 'the course does not hold 種 zhòng, 長 zhǎng and 種 zhǒng');
-        for (const v of ['f', 'k']) { S.settings.voicePack = v; await loadPack(); L58.ok(APACK_ID === v, 'the pack of ' + v + ' did not load'); clips = 0; said.length = 0;
-          speakWord(zhong.id); await L58.wait(); speakWord(zhang.id); await L58.wait(); const own = clips, voice = said.join(' ');
-          if (v === 'f') L58.ok(own === 0 && voice === '眾 掌', '種 zhòng or 長 zhǎng is said by the clip of the other reading, or not by the device voice as 眾 and 掌: ' + own + ' clips, said ' + voice);
-          else L58.ok(own === 2 && !voice && audioClip(zhong.t, zhong.p) === '種@zhòng' && audioClip(zhang.t, zhang.p) === '長@zhǎng', 'Kate does not say 種 zhòng and 長 zhǎng with clips of their own: ' + own + ' clips, said ' + voice);
-          speakWord(plain.id); await L58.wait(); L58.ok(clips === own + 1 || said.length === (v === 'f' ? 3 : 1), '種 zhǒng is no longer said at all'); out.push([v, own, voice, clips]); }
+        LSN.ok(zhong && zhang && plain, 'the course does not hold 種 zhòng, 長 zhǎng and 種 zhǒng');
+        for (const v of ['f', 'k']) { S.settings.voicePack = v; await loadPack(); LSN.ok(APACK_ID === v, 'the pack of ' + v + ' did not load'); clips = 0; said.length = 0;
+          speakWord(zhong.id); await LSN.wait(); speakWord(zhang.id); await LSN.wait(); const own = clips, voice = said.join(' ');
+          if (v === 'f') LSN.ok(own === 0 && voice === '眾 掌', '種 zhòng or 長 zhǎng is said by the clip of the other reading, or not by the device voice as 眾 and 掌: ' + own + ' clips, said ' + voice);
+          else LSN.ok(own === 2 && !voice && audioClip(zhong.t, zhong.p) === '種@zhòng' && audioClip(zhang.t, zhang.p) === '長@zhǎng', 'Kate does not say 種 zhòng and 長 zhǎng with clips of their own: ' + own + ' clips, said ' + voice);
+          speakWord(plain.id); await LSN.wait(); LSN.ok(clips === own + 1 || said.length === (v === 'f' ? 3 : 1), '種 zhǒng is no longer said at all'); out.push([v, own, voice, clips]); }
         window.speakText = real; window.Audio = A; return out`, noShot: true },
-    ...[['5', 'L58.a', '流行'], ['8', 'L58.b', '行行出狀元']].flatMap(([n, l, word]) => [
-      { name: 'library-' + n, js: `shClose(); shOpenLesson(${l}); await L58.wait(); const rows = document.querySelectorAll('#shSheet .lib-wsl .rw').length; L58.ok(rows >= 60, 'the lesson\\'s sheet lists ' + rows + ' words'); return [L58.fits('the Library sheet'), rows, document.querySelector('#shSheet .lib-sum').textContent]` },
-      { name: 'brain-characters-' + n, js: `shClose(); go('brain'); brCharsOpen(${l}); await L58.wait(); return L58.fits('the characters of the lesson')` },
-      { name: 'brain-tocfl-' + n, js: `shClose(); brainView = 'tocfl'; go('brain'); lvLessonOpen(${l}); await L58.wait(); brainView = 'progress'; return L58.fits('the lesson by level')` },
-      { name: 'dictionary-' + n, js: `shClose(); go('lib'); dcOpen('${word}'); await L58.wait(200); const t = document.getElementById('dcSheet').textContent; L58.ok(t.includes('B3 L${n}'), 'the entry of ${word} does not name Book 3 Lesson ${n}'); return L58.fits('the entry')` },
-      { name: 'grammar-' + n, js: `dcClose(); await snLoad(); go('gram'); gramGo(${l}); gramOpen = { 0: true }; renderGram(); await L58.wait(200); const cards = document.querySelectorAll('#vGram .gr-row, #vGram .gcard, #vGram .card').length;
-          const txt = document.getElementById('vGram').textContent; /* a point with sentences of the app's own (Lesson 5 since v80) shows three of them as models and keeps its card's examples behind "N more" */
-          /* only sentences he has met: Lesson 8's wait for its week */ const models = (SENTENCES.g[GRAMMAR[${l}][0].id] || []).some(i => snOk(snIdx().list[i]));
-          L58.ok((models ? txt.includes('Three models') && /[0-9] more/.test(txt) : txt.includes(GRAMMAR[${l}][0].s[0].zh)) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [L58.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
-      { name: 'rehearsal-' + n, js: `go('lib'); rhLesson(${l}, 0); await L58.wait(); const want = tmM().lessons.find(x => x.l === ${l}).sets.flatMap(s => s.ids);
-          L58.ok(view === 'drill' && RH.ids.length === want.length && RH.ids.every(id => want.includes(id) && /[\\u3400-\\u9fff]/.test(byId[id].t.split('（')[0])), 'the rehearsal is not the lesson\\'s written words: ' + RH.ids.length + ' of ' + want.length); return [L58.fits('the rehearsal'), RH.title, RH.ids.length]` },
-      { name: 'try-it-first-' + n, js: `rhExit(); libTryFirst(${l}); await L58.wait(); const want = LESSON_WORDS[${l}].filter(w => !tmSkips(w)).length;
-          L58.ok(view === 'drill' && drillMode === 'dict' && dq.qs.length === want && dq.qs.every(q => !tmSkips(q.w)), '"try it first" is not every written word of the lesson: ' + (dq && dq.qs.length) + ' of ' + want);
-          const st = document.getElementById('vDrill').textContent; L58.ok(!st.includes(dq.qs[0].w.t.split('（')[0]), '"try it first" shows the word before it is written'); return [L58.fits('try it first'), dq.title, dq.qs.length]` }]),
-    { name: 'today', js: `drillMode = null; dq = null; go('home'); return L58.fits('Today')` }] },
+    ...lessonScreens([['5', 'LSN.a', '流行'], ['8', 'LSN.b', '行行出狀元']]),
+    { name: 'today', js: `drillMode = null; dq = null; go('home'); return LSN.fits('Today')` }] },
+
+  /* Lessons 9 to 12, from the publisher's volume: the words and what stands on them, that Lesson 9's first set opens by
+     itself on 19 January and nothing of it before, and that no screen still says a lesson of the term is not in the app. */
+  { name: 'lessons-9-12', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2027-01-18T09:30:00+08:00'), steps: [
+    { name: 'the-words', js: `const first = BOOKS.find(b => b.n === 3).first;
+        window.LSN = { a: first + 8, b: first + 11, ok(c, m) { if (!c) throw new Error('lessons 9-12: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)),
+          fits(what) { const w = document.documentElement.scrollWidth; LSN.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth);
+            for (const e of document.querySelectorAll('#shSheet .modal-card, #dcSheet .modal-card, .lib-wsl, .lvlist')) LSN.ok(e.scrollWidth <= e.clientWidth + 1, what + ' scrolls sideways inside ' + e.className); return what; } };
+        const ws = [0, 1, 2, 3].flatMap(i => LESSON_WORDS[LSN.a + i]), names = ws.filter(isName).map(w => w.t), by = t => ws.find(w => w.t === t);
+        LSN.ok(ws.length === 307 && WORDS.length === 2079 && BOOKS.find(b => b.n === 3).count === 12, 'not 307 words in Lessons 9 to 12, 2,079 in all and twelve lessons: ' + ws.length + ', ' + WORDS.length);
+        LSN.ok(names.join(' ') === '愛林 鄭成功 蔣介石', 'the names of Lessons 9 to 12 are not the three people: ' + names.join(' '));
+        LSN.ok(['東京', '淡水', '明朝', '客家人', '斤（台斤）'].every(t => by(t) && !tmSkips(by(t))), 'a place, a dynasty, a people or 斤 is not asked in writing');
+        const sets = [0, 1, 2, 3].map(i => tmM().lessons.find(x => x.l === LSN.a + i).sets.map(s => s.ids.length));
+        LSN.ok(JSON.stringify(sets) === '[[30,40],[33,34],[41,42],[42,42]]', 'the 聽寫 sets are not the book\\'s lists less the names: ' + JSON.stringify(sets));
+        const gr = [0, 1, 2, 3].map(i => GRAMMAR[LSN.a + i].length); LSN.ok(gr.join(' ') === '7 6 6 6', 'not 25 grammar points: ' + gr.join(' '));
+        LSN.ok(ws.every(w => [...w.t.split('（')[0]].every(ch => !/[\\u3400-\\u9fff]/.test(ch) || COMPONENTS[ch])), 'a character of these lessons has no entry');
+        const st = await (await fetch(STROKES_URL)).json(), none = [...new Set(ws.flatMap(w => [...w.t.split('（')[0]]))].filter(ch => /[\\u3400-\\u9fff]/.test(ch) && !(st[ch] && st[ch].strokes.length === COMPONENTS[ch].n));
+        LSN.ok(!none.length, 'characters with no strokes, or another number of them than the entry says: ' + none.join(' '));
+        return [ws.length, names, sets, gr]`, noShot: true },
+    { name: 'nothing-before-its-day', js: `go('home'); const p = tmNow(), it = p.fresh.concat(p.due, p.pend).filter(x => x.l >= LSN.a); LSN.ok(p.day === '2027-01-18' && !it.length, 'a word of Lesson 9 or later is asked for on ' + p.day);
+        LSN.ok(!Object.keys(S.cards).some(k => { const w = byId[k.split(':')[0]]; return w && w.l >= LSN.a; }), 'a card of Lessons 9 to 12 exists before the first set has opened'); return p.day`, noShot: true },
+    { name: 'the-nineteenth', js: `${nextMorning} tmDayTurn(); go('home'); const p = tmNow(), f = p.fresh.filter(x => x.l === LSN.a), s1 = tmM().lessons.find(x => x.l === LSN.a).sets[0].ids;
+        LSN.ok(p.day === '2027-01-19' && f.length === Math.ceil(s1.length / 2) && f.every(x => s1.includes(x.id)), 'three days before 聽寫 1, half of Lesson 9\\'s 生詞一 is not what is new on ' + p.day + ': ' + f.length);
+        LSN.ok(!p.fresh.concat(p.due).some(x => x.l > LSN.a), 'a word of Lesson 10 or later is asked for'); LSN.fits('Today'); return [p.day, p.total, f.length]` },
+    { name: 'brain-is-two-screens', js: `const was = S.settings.curLesson, out = [], short = window.knShort; window.knShort = () => ({ g: 7, n: 40, ok: 28, add: 5, from: 3 }); /* the page at its longest: My study with its line about a step in between */ for (let i = 5; i <= 12; i++) { S.settings.curLesson = LSN.a - 9 + i; go('brain'); await LSN.wait(120); const rows = [...document.querySelectorAll('#vBrain .br-lrow')], shown = rows.filter(r => !r.closest('details:not([open])')), h = document.documentElement.scrollHeight;
+          LSN.ok(rows.length === i && shown.length === (i > 5 ? 4 : i), i + ' lessons: ' + rows.length + ' rows, ' + shown.length + ' in sight'); LSN.ok(innerWidth > 600 || h <= 1688, 'Brain is over two screens on the phone at Lesson ' + i + ': ' + h); out.push(h); }
+        const f = document.querySelector('#vBrain .br-older summary'), r = f.getBoundingClientRect(); LSN.ok(/^Lessons 1 to 8 ›$/.test(f.textContent.trim()), 'the line does not say which lessons are under it: ' + f.textContent); LSN.ok(r.height >= 40, 'the line is too low to tap: ' + r.height);
+        f.click(); await LSN.wait(); LSN.ok(document.querySelector('#vBrain .br-older').open && brOlder, 'the earlier lessons did not unfold'); renderBrain(); LSN.ok(document.querySelector('#vBrain .br-older').open, 'they fold again by themselves'); document.querySelector('#vBrain .br-older summary').click(); await LSN.wait(); LSN.fits('Brain'); LSN.ok(document.querySelector('#vBrain .br-short'), 'the line about a step in between is not on the page'); window.knShort = short; S.settings.curLesson = was; return out` },
+    { name: 'the-term-is-whole', js: `for (const [v, id] of [['home', 'vHome'], ['lib', 'vLib'], ['set', 'vSet']]) { go(v); if (v === 'set') setOpen('termCard'); await LSN.wait(); LSN.ok(!/not in the app yet/.test(document.getElementById(id).textContent), v + ' still says a lesson is not in the app yet'); }
+        document.getElementById('termCard').scrollIntoView(); return LSN.fits('the term schedule in Settings')` },
+    { name: 'no-recording-no-grey-line', js: `await loadPack(); LSN.ok(APACK_ID === 'k', 'Kate\\'s pack did not load'); const sr = 16000, x = new Float32Array(sr * 1.3), out = [];   /* a made-up take: two level syllables */
+        for (const t0 of [.15, .7]) for (let i = 0; i < sr * .4; i++) { let v = 0; for (let h = 1; h < 9; h++) v += Math.sin(2 * Math.PI * 180 * h * i / sr) / h; x[Math.floor(t0 * sr) + i] = v * .3 * Math.min(1, i / 600, (sr * .4 - i) / 600); }
+        for (const t of ['訂單', '流行']) { const w = WORDS.find(y => y.t === t), clip = !!audioClip(w.t, w.p); TC.host = null; TC.items = {}; TC.list = [w.id]; TC.i = 0; TC.kind = null; TC.state = 'ask'; drillMode = 'tcoach'; dq = null; go('drill'); await tcGrade({ x, sr }); await LSN.wait();
+          const el = document.getElementById('vDrill'), key = el.querySelector('.tc-key'); LSN.ok(key, 'the take was not graded: ' + TC.err); const line = !!el.querySelector('.tc-ref'), txt = el.textContent;
+          LSN.ok(line === clip, t + ': a grey line and no recording, or the other way round'); LSN.ok(/grey = the native speaker/.test(txt) === line && /no native curve for this one/.test(txt) === !clip && /▶ Native/.test(txt) === clip, t + ': the words under the chart are not true: ' + key.textContent); LSN.fits('the tone coach'); out.push([t, clip, key.textContent.slice(0, 70)]); }
+        LSN.ok(!out[0][1] && out[1][1], 'the test wants a word without a recording and one with');
+        /* a phrase has no curve of its own to draw, but Kate may say it: her sentence packs, Lesson 5 so far */
+        drillScope = 'lesson'; for (const l of [35, 31]) { drillLesson = l; await usLoad(); tcStart('phr'); await LSN.wait(); const id = TC.list.find(i => ksHas(TC.items[i].t) === (l === 35)); LSN.ok(id, 'no phrase of the kind the test wants in ' + lnLabel(l)); TC.list = [id]; TC.state = 'ask'; tcRender(); const el = document.getElementById('vDrill'), ask = /the system voice reads this one/.test(el.textContent); await tcGrade({ x, sr }); await LSN.wait();
+          LSN.ok(ask === (l !== 35), 'before the take it says the wrong voice for ' + TC.items[id].t); if (TC.state === 'done') { const t = el.textContent; LSN.ok(!/grey = /.test(t) && /no native curve for this one/.test(t) && /▶ Native/.test(t) === (l === 35), 'a phrase’s chart or button is not true: ' + t.slice(0, 200)); } out.push([TC.items[id].t, ask, TC.state]); }
+        tcExit(); return out` },
+    { name: 'a-link-says-where-it-goes', js: `const N = NOTIONLINKS, had = N.L[LSN.a]; delete N.L[LSN.a]; const none = notionSay(LSN.a, 'g39-1'); N.L[LSN.a] = { p: 'https://example.org/page' }; const page = notionSay(LSN.a, 'none'); if (had) N.L[LSN.a] = had; else delete N.L[LSN.a];
+        LSN.ok(none === 'Notion ↗ Book 3' && page === 'Notion ↗ this lesson’s page' || N.g['g39-1'], 'a link to the notes says it opens another page than it does: ' + [none, page]); for (const id of Object.keys(N.g)) { const l = GP[id].l, own = N.g[id] !== N.L[l].p; LSN.ok(notionSay(l, id) === (own ? 'Notion ↗ this point' : 'Notion ↗ this lesson’s page'), 'the link of ' + id + ' does not say what it opens'); } return [none, page]`, noShot: true },
+    ...lessonScreens([['9', 'LSN.a', '訂單'], ['12', 'LSN.b', '候選人']]),
+    { name: 'today', js: `drillMode = null; dq = null; go('home'); return LSN.fits('Today')` }] },
+
+  /* A lesson's words come into the app before its sentences, listening, pairs and phrases do (v106: Lessons 9 to 12). The
+     lesson the class is on is emptied of all four here, so that this holds whatever is written later: nothing on a screen
+     may promise what the lesson does not have, and what falls back must say to which lesson. */
+  { name: 'a-lesson-before-its-material', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2027-01-26T09:30:00+08:00'), steps: [
+    { name: 'emptied', js: `window.BM = { ok(c, m) { if (!c) throw new Error('a lesson before its material: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 80)), txt: e => e.textContent.replace(/\\s+/g, ' ').trim(),
+          fits(what) { const w = document.documentElement.scrollWidth; BM.ok(w <= innerWidth, what + ' is wider than the window: ' + w + ' in ' + innerWidth); return what; },
+          sit() { S.settings.goal = 'free'; go('rev'); let n = 0; while (TS.on && TS.cur && TS.kind !== 'read' && n < 500) { const k = TS.kind; tmSitReveal(); tmSitKey(k === 'new' ? 1 : 3); __tick(8000); n++; } if (TS.cur) tmSitFinish(); return n; },
+          async end() { go('rev'); if (TS.cur) tmSitFinish(); await BM.wait(); },
+          offer: t => [...document.querySelectorAll('#vRev .offers .orow')].find(x => x.textContent.includes(t)),
+          empty(l) { SENTENCES.s = SENTENCES.s.filter(r => r[3] !== l || String(r[4]).startsWith('c:')); SNX = null; LISTENING.items = LISTENING.items.filter(x => x.L !== l); PAIRS.forEach(p => { p.q = p.q.filter(q => q.l !== l); });
+            WORDS.filter(w => w.l === l).forEach(w => { delete USAGE[w.id]; }); } };
+        await snLoad(); await lsLoad(); await usLoad(); go('home'); BM.l = shLesson(); BM.ok(bookOf(BM.l) === 3 && lnInBook(BM.l) >= 9, 'the class is not on a late lesson of Book 3: ' + lnLabel(BM.l));
+        for (let l = BM.l; l <= MAX_LN; l++) BM.empty(l); BM.last = snLive(); BM.ok(BM.last > 0 && BM.last < BM.l, 'the latest lesson with sentences is not an earlier one'); return [lnLabel(BM.l), lnLabel(BM.last)]`, noShot: true },
+    { name: 'the-sentences-menu', js: `go('drill'); startDrill('sn'); await BM.wait(); const out = [];
+        for (const mode of ['build', 'fill', 'hear', 'say', 'tran']) { SN.mode = mode; SN.scope = 'week'; renderDrill(); const t = BM.txt(document.getElementById('vDrill')), b = document.querySelector('#vDrill .btn.big');
+          BM.ok(t.includes('the rest of ' + lnLabel(BM.last) + '.') && !t.includes('the rest of ' + lnLabel(BM.l) + '.'), mode + ' does not say which lesson the rest comes from: ' + t.slice(-260)); BM.ok(!b.disabled && b.textContent === 'Start · 10 sentences', mode + ' has no round of ten: ' + b.textContent);
+          BM.ok(![...document.querySelectorAll('#vDrill .sn-scope button')].some(x => x.textContent.includes(lnLabel(BM.l))), 'a lesson with no sentences can be chosen'); out.push(b.textContent); }
+        SN.mode = 'build'; renderDrill(); BM.fits('Sentences'); return out` },
+    { name: 'the-phrases-menu', js: `go('drill'); startDrill('usage'); await BM.wait(); const o = [...document.querySelectorAll('#vDrill .lpick select')[1].options].map(x => +x.value);
+        BM.ok(o.length && !o.includes(BM.l) && o.every(l => usLessonWords(l).length), 'Phrases lists a lesson that has none: ' + o.map(lnLabel)); BM.ok(o.includes(UQ.ln) && UQ.ln < BM.l, 'Phrases did not open on the latest lesson that has some: ' + lnLabel(UQ.ln)); BM.fits('Phrases'); return o.map(lnLabel)` },
+    { name: 'the-end-of-the-day', js: `BM.sit(); await BM.wait(); const two = BM.offer('Two sentences'), one = BM.offer('One listening'); BM.ok(document.querySelector('#vRev .offers'), 'the day did not end on its offers');
+        BM.ok(one && !/Lesson/.test(one.textContent), 'One listening names a lesson it does not play: ' + (one && BM.txt(one)));
+        const pick = snTwoPick(); BM.ok(!!two === pick.length > 0, 'Two sentences is offered with none to give, or not offered with some'); if (two) BM.ok(BM.txt(two).includes('with ' + snTwoOf(pick)), 'Two sentences says other words than it gives: ' + BM.txt(two));
+        two && two.scrollIntoView(); BM.fits('the end of the day'); return [two && BM.txt(two), BM.txt(one), snTodayIds().length, snTodayIds().slice(0,8).map(id=>byId[id].t+byId[id].l), pick.length]` },
+    { name: 'a-file-that-comes-late', js: `const ready = window.snReady, load = window.snLoad; let asked = []; const hold = () => { asked = []; window.snReady = () => false; window.snLoad = () => new Promise(r => asked.push(r)); }, come = () => { BM.ok(asked.length, 'nobody asked for the file'); window.snReady = ready; window.snLoad = load; asked.forEach(r => r(true)); };
+        await BM.end(); hold(); tmSitRender(); BM.ok(!BM.offer('Two sentences'), 'offered before the file is here'); const more = document.querySelector('#vRev .offers-more'); if (more) more.open = true; come(); await BM.wait(); BM.ok(!more || document.querySelector('#vRev .offers-more').open, 'the rest of the offers closed by itself when the file came');
+        hold(); tmSitRender(); revOld(); await BM.wait(); const card = document.getElementById('vRev').innerHTML; BM.ok(dueCount() > 0 && !TS.on && !document.querySelector('#vRev .offers'), 'the older books did not open'); come(); await BM.wait(); BM.ok(document.getElementById('vRev').innerHTML === card, 'the end of the day was drawn over a card of the older books');
+        go('home'); await BM.end(); BM.ok(document.querySelector('#vRev .offers'), 'the end of the day did not come back'); return !!more`, noShot: true },
+    { name: 'the-short-phrases', js: `drillScope = 'lesson'; drillLesson = BM.l; const l = usNear(BM.l); BM.ok(l < BM.l && usLessonWords(l).length, 'no earlier lesson with phrases'); tcStart('phr'); await BM.wait();
+        BM.ok(view === 'drill' && drillMode === 'tcoach' && TC.kind === 'phr' && TC.list.length === 10, 'Ten short phrases does not start on a lesson without phrases'); BM.ok(TC.list.every(id => byId[id.split(':')[1]].l === l), 'a phrase of another lesson than the latest with phrases');
+        const said = BM.txt(document.getElementById('toastHost')); BM.ok(said.includes('Phrases from ' + lnLabel(l)), 'it does not say whose phrases they are: ' + said); tcExit(); return said`, noShot: true },
+    { name: 'none-to-give', js: `const all = SENTENCES.s; SENTENCES.s = []; SNX = null; tmSitRender(); BM.ok(document.querySelector('#vRev .offers') && !BM.offer('Two sentences'), 'Two sentences is offered with no sentence in the app');
+        go('drill'); startDrill('sn'); SN.scope = 'week'; renderDrill(); const b = document.querySelector('#vDrill .btn.big'), t = BM.txt(document.getElementById('vDrill')); BM.ok(b.disabled && !/the rest of/.test(t), 'Sentences promises the rest of a lesson with none in the app'); SENTENCES.s = all; SNX = null; renderDrill(); return b.textContent`, noShot: true },
+    { name: 'two-that-are-given', js: `SENTENCES.s.push(...Array.from(snTodayIds()).slice(0, 2).map(id => ['我 喜歡 ' + dcHead(byId[id].t) + ' 。', 'wǒ', 'a sentence made for this test', BM.l, id, '', '', '', 0])); SNX = null; await BM.end(); const two = BM.offer('Two sentences'); BM.ok(two && /with today’s words · 1 minute/.test(two.textContent), 'today’s words have sentences and are not offered: ' + (two && BM.txt(two)));
+        two.querySelector('button').click(); await snLoad(); await BM.wait(); BM.ok(view === 'drill' && SN.R && SN.R.qs.length === 2 && SN.R.qs.some(q => SN.today.has(q.s.key)), 'the offer did not start two sentences with today’s words'); const r = SN.R.qs.map(q => q.mode); snExit(); return r`, noShot: true },
+    { name: 'the-mock-test', js: `const e = tmGet().lessons[BM.l]; while (tmNum(e.test) - tmNum(tmToday()) > 1) { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); BM.sit(); }
+        await BM.end(); let m = BM.offer('Mock test'); BM.ok(m && !/patterns/.test(m.textContent), 'the mock test promises patterns the lesson does not have: ' + (m && BM.txt(m))); const without = BM.txt(m);
+        /* the next thing ahead is Today's first card, which says no more than "Mock test"; a test behind a 聽寫 is a row, which says what comes in it */
+        const ev = { day: e.test, kind: 'test', l: BM.l, ids: tmM().lessons.find(x => x.l === BM.l).sets.flatMap(x => x.ids) }, row = () => homeEvRow(ev, tmToday()).match(/title="([^"]*)"/)[1];
+        BM.ok(row() === 'a mock test: the lesson’s weakest words', 'Today promises the patterns: ' + row());
+        const p = PAIRS.find(x => x.q.length), q = p.q[0], was = q.l; q.l = BM.l; BM.ok(/then its patterns$/.test(row()), 'a lesson with a pair does not say its patterns come too: ' + row());
+        await BM.end(); m = BM.offer('Mock test'); BM.ok(/then the lesson’s patterns/.test(m.textContent), 'the end of the day does not say the patterns come too'); q.l = was; tmSitRender(); m = BM.offer('Mock test'); m.scrollIntoView(); BM.fits('the end of the day before the test'); return without` }] },
 
   /* The move to the ladder. A deck from before v69 with Book 3 words marked ✓ and ★ and one graded by FSRS: each gets its
      rung, the copy of the deck taken first is whole, and not one card of another book, nor any read card, has changed. */
@@ -998,6 +1089,29 @@ export const scenarios = [
         for (let d = 0; d < 31; d++) { O.next(); revOld(); const seen = new Set(); let n = 0; while (cur && n < 400) { seen.add(cur); reveal(); grade(3); __tick(20000); n++; }
           if (seen.size > oldCap()) over++; out.push(tmToday().slice(5) + ' ' + seen.size); go('home'); }
         O.ok(!over, 'the older books served more than ' + oldCap() + ' cards on ' + over + ' days'); return out.join(' · ')`, noShot: true }] },
+
+  /* The same copy when lessons come in: what start-up does to it, and that Lesson 9's first set opens on 19 January by
+     itself, with no card, rung or count from before touched on the way (ZIKA_DECK, ZIKA_AT as below). Two ways to get
+     there: the app only opened each morning, and every day's set done. */
+  ...(process.env.ZIKA_DECK ? ['opened-only', 'every-day-done'].map(way => ({ name: 'real-lesson-9-' + way, sizes: ['tablet'], at: Date.parse(process.env.ZIKA_AT || '2026-12-31T16:00:00+08:00'),
+    local: { ...unlinked, shida_b1_fsrs_v2: JSON.stringify((d => { delete d._app; delete d._savedAt; return d; })(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))) }, steps: [
+    { name: 'started', js: `const raw = ${JSON.stringify(JSON.stringify((d => ({ cards: d.cards, my: d.my, log: d.log, hist: d.hist, hard: d.hard, us: d.us, slip: d.slip, sweeps: d.term.sweeps }))(JSON.parse(readFileSync(process.env.ZIKA_DECK, 'utf8')))))};
+        window.R9 = { was: JSON.parse(raw), ok(c, m) { if (!c) throw new Error('real deck: ' + m); return c; },
+          same(k, only) { const a = R9.was[k], b = S[k], bad = Object.keys(a).filter(i => JSON.stringify(a[i]) !== JSON.stringify(b[i])), more = Object.keys(b).filter(i => !(i in a)); return { bad: only ? bad.filter(only) : bad, more }; },
+          /* the history: a string a day, a digit a word by position (more words, more noughts at its end), and the day's counts; today's is taken again when the app opens */
+          past() { const h = R9.was.hist, n = S.hist, t = x => String(x).replace(/0+$/, ''); return h.d.filter((d, i) => { if (d === '2026-12-31') return false; const at = n.d.indexOf(d); return at < 0 || t(n.s[at]) !== t(h.s[i]) || JSON.stringify((h.c || {})[d]) !== JSON.stringify((n.c || {})[d]); }); } };
+        R9.ok(!R9.past().length, 'start-up changed the history of ' + R9.past().slice(0, 5).join(' ')); const r = ['cards', 'my', 'log', 'hard', 'us', 'slip'].map(k => [k, R9.same(k)]); for (const [k, x] of r) R9.ok(!x.bad.length && !x.more.length, 'start-up changed ' + k + ': ' + x.bad.concat(x.more).slice(0, 8).join(' '));
+        return [Object.keys(R9.was.cards).length, JSON.stringify(R9.was.sweeps), JSON.stringify(S.term.sweeps), WORDS.length]`, noShot: true },
+    { name: 'to-the-eighteenth', js: `const rows = []; let early = 0; while (tmToday() < '2027-01-18') { const T = tmGet(), M = tmM(), day = tmToday(), now = Date.now();
+          if (${way === 'every-day-done'}) { const p = tmPlan(T, M, S.cards, S.hard, day); p.due.forEach(x => tmGrade(T, M, S.cards, x.id, 3, day, now)); p.fresh.forEach(x => { tmLearn(S.cards, x.id, day, now); tmGrade(T, M, S.cards, x.id, 3, day, now); }); p.pend.forEach(x => tmGrade(T, M, S.cards, x.id, 3, day, now)); QV++; tmRecord(); save(); }
+          ${nextMorning} tmDayTurn(); go('home'); const q = tmNow(); early += q.fresh.concat(q.due).filter(x => x.l >= 39).length; rows.push(q.day.slice(5) + ' ' + q.total); }
+        R9.ok(!early, early + ' words of Lesson 9 or later were asked for before the 19th'); return rows.join(' · ')`, noShot: true },
+    { name: 'the-nineteenth', js: `${nextMorning} tmDayTurn(); go('home'); const p = tmNow(), f = p.fresh.filter(x => x.l === 39), late = p.fresh.concat(p.due).filter(x => x.l > 39).length;
+        R9.ok(p.day === '2027-01-19' && f.length > 0 && !late, 'Lesson 9\\'s first set does not open on ' + p.day + ': ' + f.length + ' new, ' + late + ' of later lessons');
+        const c = R9.same('cards', ${way === 'every-day-done'} ? k => !(k.endsWith(':prod') && tmHas(k.split(':')[0])) : null), m = R9.same('my'); R9.ok(!c.bad.length && !m.bad.length, 'a card from before has moved: ' + c.bad.concat(m.bad).slice(0, 8).join(' '));
+        R9.ok(!c.more.some(k => byId[k.split(':')[0]].l >= 39), 'a card of Lesson 9 exists before he has started it');
+        R9.ok(!R9.past().length, 'the history of ' + R9.past().slice(0, 5).join(' ') + ' has changed'); for (const k of ['hard', 'us', 'slip']) { const x = R9.same(k); R9.ok(!x.bad.length, k + ' has changed: ' + x.bad.slice(0, 5).join(' ')); }
+        return [p.day, p.total, p.rolled, f.map(x => byId[x.id].t).join(' '), Object.keys(R9.was.cards).length + ' cards from before, ' + c.more.length + ' new', JSON.stringify(S.my.w['ucqku6u7l-3'] || null)]` }] })) : []),
 
   /* A copy of a real deck, when one is named: ZIKA_DECK=/path/to/zika-progress.json node tools/snap.mjs run --only term-real …
      The file is only read; the scenario shows what that learner's Today, sitting and schedule look like on this release. */
@@ -1350,7 +1464,7 @@ export const scenarios = [
 
   /* ---- v76, lesson tests, the review sweep, not losing a day to sync ---- */
   /* The whole term on the teacher's 進度表, day by day, every day's set done: the mock test three days before Lesson 1's
-     test, then the 春假 sweep (3 to 14 February, Lessons 1–10): every word started by then written in it, the words
+     test, then the 春假 sweep (3 to 12 February, Lessons 1–10): every word started by then written in it, the words
      missed three times twice and five days apart, the ceiling raised only for it, and the block for the Notion job. */
   { name: 'term-sweep', fixture: 'deck', local: unlinked, sizes: ['phone', 'tablet', 'upright'], at: Date.parse('2026-11-29T09:30:00+08:00'), steps: [
     { name: 'seeded', js: `
@@ -1364,7 +1478,7 @@ export const scenarios = [
             QV++; tmRecord(); return p; },
           next() { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); return tmToday(); },
           to(last, grade) { const rows = []; while (tmToday() < last) { SW.next(); const p = SW.day(grade); rows.push([p.day, p.total, p.sweep ? p.sweep.extra : '-']); } save(); return rows; } };
-        go('home'); const T = tmGet(); SW.ok(T.sweeps && T.sweeps.length === 1 && T.sweeps[0].from === '2027-02-03' && T.sweeps[0].to === '2027-02-14' && T.sweeps[0].lo === 31 && T.sweeps[0].hi === 40, 'the 春假 sweep is not in the schedule: ' + JSON.stringify(T.sweeps));
+        go('home'); const T = tmGet(); SW.ok(T.sweeps && T.sweeps.length === 1 && T.sweeps[0].from === '2027-02-03' && T.sweeps[0].to === '2027-02-12' && T.sweeps[0].lo === 31 && T.sweeps[0].hi === 40, 'the 春假 sweep is not in the schedule: ' + JSON.stringify(T.sweeps));
         return [T.sweeps, tmSweeps(T).length]`, noShot: true },
     { name: 'to-the-mock-test', js: `go('lib'); const rows = SW.to('2026-12-05'); go('home');
         const row = document.querySelector('#vHome .hero');
@@ -1374,7 +1488,7 @@ export const scenarios = [
         const el = document.getElementById('vDrill'); SW.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
         for (const key of ['m', 'p', ' ']) document.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : 'Key' + key.toUpperCase(), bubbles: true, cancelable: true }));
         SW.ok(view === 'drill' && RH.phase === 'play' && RH.i === 0, 'a key took the mock test somewhere else: ' + view);
-        SW.ok(!rhMockOn('2026-12-08', '2026-12-05', 39) && rhMockDue('2026-12-08', '2026-12-05'), 'a lesson whose words are not in the app yet is offered a mock test');
+        SW.ok(!rhMockOn('2026-12-08', '2026-12-05', 99) && rhMockDue('2026-12-08', '2026-12-05'), 'a lesson whose words are not in the app yet is offered a mock test');
         return [RH.ids.length, RH.title]` },
     { name: 'mock-marked', js: `for (let i = 0; i < 40 && RH.phase === 'play'; i++) rhStep(1); SW.ok(RH.phase === 'mark', 'the end of the words did not lead to marking'); rhRest(); window.SW.miss = RH.ids[0]; rhMark(RH.ids[0], 1); rhMark(RH.ids[1], 2);
         const t0 = tmWordSt(SW.miss); rhSave(); const t = tmWordSt(SW.miss); SW.ok(t.r === 1 && t.g === 1, 'a miss in the mock test did not drop the word to the first rung');
@@ -1393,7 +1507,7 @@ export const scenarios = [
         document.querySelector('#vHome .term').scrollIntoView(); return [p.sweep, line.textContent.trim()]` },
     { name: 'sweep-raises-the-ceiling', js: `const p = tmPlan(tmGet(), tmM(), S.cards, S.hard, tmToday(), 5); go('home');
         SW.ok(p.sweep.cap > 5 && p.total === p.sweep.cap, 'a ceiling below the sweep\\'s share was not raised for it'); return [p.sweep.cap, p.total]`, noShot: true },
-    { name: 'sweep-done', js: `SW.to('2027-02-14'); const miss = SW.started.filter(id => !(SW.on[id] || []).length);
+    { name: 'sweep-done', js: `SW.to('2027-02-12'); const miss = SW.started.filter(id => !(SW.on[id] || []).length);
         SW.ok(!miss.length, miss.length + ' words started before the sweep were not written in it: ' + miss.slice(0, 5).map(id => byId[id].t).join(' '));
         const apart = id => { const d = SW.on[id] || []; return d.length >= 2 && tmNum(d[d.length - 1]) - tmNum(d[0]) >= 5; };
         SW.ok(SW.hard.every(apart), 'a word missed three times was not written twice, five days apart: ' + SW.hard.filter(id => !apart(id)).map(id => JSON.stringify(SW.on[id])).join(' '));
@@ -1411,6 +1525,10 @@ export const scenarios = [
     { name: 'settings-sweep', js: `setOpen('termCard'); const c = document.getElementById('termCard'); const r = [...c.querySelectorAll('.set-row')].find(x => /Review sweep/.test(x.textContent));
         SW.ok(r && r.querySelectorAll('input[type=date]').length === 2 && r.querySelector('input').value === '2027-02-03', 'Settings does not show the sweep\\'s days'); r.scrollIntoView(); return r.textContent.replace(/ +/g, ' ').trim()` },
     { name: 'sweep-emptied', js: `tmSetSweep('from', ''); tmSetSweep('to', ''); const a = JSON.stringify(tmGet().sweeps); tmSetSweep('from', '2027-02-03'); tmSetSweep('to', '2027-02-14'); return [a, tmGet().sweeps]`, noShot: true },
+    /* the sweep v76 put in ran to the 14th: start-up ends it on the 12th, once; days he set himself, as just now, stay */
+    { name: 'sweep-shortened', js: `const T = tmGet(), before = JSON.stringify(S.cards), own = JSON.stringify(T.sweeps); SW.ok(!tmSeedSweeps() && JSON.stringify(T.sweeps) === own, 'start-up changed a sweep whose days he set himself: ' + JSON.stringify(T.sweeps));
+        T.sweeps = [{ from: '2027-02-03', to: '2027-02-14', lo: 31, hi: 40 }]; SW.ok(tmSeedSweeps() && T.sweeps[0].to === '2027-02-12' && !tmSeedSweeps(), 'the sweep of v76 does not end on 12 February');
+        T.sweeps = []; SW.ok(!tmSeedSweeps() && !T.sweeps.length, 'an emptied sweep came back'); T.sweeps = JSON.parse(own); SW.ok(JSON.stringify(S.cards) === before, 'the change of the sweep touched a card'); return own`, noShot: true },
     { name: 'open-again', reload: true },
     { name: 'kept', js: `return [tmGet().sweeps, tmGet().nj.at]`, noShot: true }] },
 

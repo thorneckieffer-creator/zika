@@ -67,11 +67,11 @@ function snFits(s,mode){
   return true;
 }
 /* the round's sentences: by tiers, one sentence a word before any word has two. Scope: 'week' (this week's words,
-   then the ones missed lately, then the rest of the current lesson), a lesson number, 'core' (Core 1000 words of My
+   then the ones missed lately, then the rest of the latest lesson that has sentences), a lesson number, 'core' (Core 1000 words of My
    words), 'today' (the words written today), 'g:<id>' (one grammar point). */
 function snChoose(mode,scope,n){
   const X=snIdx(); if(!X)return [];
-  const live=shLesson(), tiers=[[],[],[],[]];
+  const live=scope==='week'&&mode!=='fix'?snLive():shLesson(), tiers=[[],[],[],[]];
   const long=[];   /* a pattern of two clauses (就算…也, 這樣一來) has few sentences of twelve tiles or less: its round is filled with its shortest longer ones */
   for(const s of mode==='fix'?X.fix:X.list){
     if(!snOk(s))continue;
@@ -97,6 +97,8 @@ function snChoose(mode,scope,n){
 }
 /* the lessons with sentences, up to the current one */
 function snLessons(){const X=snIdx();if(!X)return [];const live=shLesson();return [...new Set(X.list.filter(s=>!s.key.startsWith('c:')&&s.L<=live).map(s=>s.L))].sort((a,b)=>a-b);}
+/* the latest of them (0: none): a lesson's words can be in the app before its sentences are, and "the rest of the lesson" is then the one before's */
+function snLive(){return snLessons().pop()||0;}
 
 /* ---------- the day's log ---------- */
 function snLogOf(day){const L=S.sn&&S.sn.log;return (L&&L[day])||{n:0,ok:0};}
@@ -139,12 +141,25 @@ function snTodayIds(){
   return out;
 }
 /* two sentences with today's words, one filled in and one heard and written, each around another word */
-function snTwo(){
+function snTwoPick(){
   SN.today=new Set(snTodayIds());
+  const a=snChoose('fill','today',1)[0], b=snChoose('hear','today',2).find(s=>!a||s.key!==a.key);
+  return [a&&['fill',a],b&&['hear',b]].filter(Boolean);
+}
+/* whose words they are around: today's, or this week's when none of today's has a sentence yet */
+const snTwoOf=two=>two.some(x=>SN.today.has(x[1].key))?'today’s words':'this week’s words';
+/* what the end of a session says of them, '' when there is none to offer. Only the file can tell: while it is on its way
+   nothing is offered, and the screen is drawn again when it is here */
+function snTwoLine(){
+  if(!snTodayIds().length)return '';
+  if(!snReady()){snLoad().then(ok=>{if(ok)tmSitAgain();});return '';}
+  const two=snTwoPick(); return two.length?snTwoOf(two):'';
+}
+function snTwo(){
   snLoad().then(ok=>{
     if(!ok){toast('The sentences did not load: check the connection and try again');return;}
-    const a=snChoose('fill','today',1)[0], b=snChoose('hear','today',2).find(s=>!a||s.key!==a.key);
-    snBegin('two',[a&&snQ('fill',a),b&&snQ('hear',b)].filter(Boolean),'today','Today’s words','rev');
+    const two=snTwoPick(), of=snTwoOf(two);
+    snBegin('two',two.map(([m,s])=>snQ(m,s)),'today',of[0].toUpperCase()+of.slice(1),'rev');
   });
 }
 
@@ -301,7 +316,7 @@ function snMenu(el){
       ${SN.mode==='fill'?`<div class="seg" style="margin:8px 0 0"><button class="${SN.hard?'':'on'}" onclick="SN.hard=false;renderDrill()">Easy · four choices</button><button class="${SN.hard?'on':''}" onclick="SN.hard=true;renderDrill()">Hard · type it</button></div>`:''}
       <div class="lab" style="margin-top:12px">Sentences from</div>
       <div class="filters sn-scope">${scopes.map(([k,t])=>`<button class="${String(SN.scope)===k?'on':''}" onclick="SN.scope='${k}';renderDrill()">${esc(t)}</button>`).join('')}</div>
-      <div class="small muted" style="margin:8px 0 12px">${SN.mode==='fix'?'Her corrections from class: '+(SN.scope==='week'?'this lesson’s first, then the earlier ones.':'this lesson’s.'):SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately, then the rest of '+esc(lnLabel(shLesson()))+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
+      <div class="small muted" style="margin:8px 0 12px">${SN.mode==='fix'?'Her corrections from class: '+(SN.scope==='week'?'this lesson’s first, then the earlier ones.':'this lesson’s.'):SN.scope==='week'?'This week’s words first (on the ladder, rungs 1 to 3), then the ones you missed lately'+(snLive()?', then the rest of '+esc(lnLabel(snLive())):'')+'.':SN.scope==='core'?'The Core 1000 words in My words.':'This week’s words of the lesson first, then the ones you missed, then the rest.'} A sentence never comes before its lesson.</div>
       <button class="btn big" ${n?'':'disabled'} onclick="snStart()">${n?'Start · '+n+' sentence'+(n===1?'':'s'):'No sentences here yet'}</button>
       <div class="small muted" style="text-align:center;margin-top:8px">Today: ${today.n} sentence${today.n===1?'':'s'}${today.n?' · '+today.ok+' right first time':''}</div>
     </div>`;

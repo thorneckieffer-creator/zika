@@ -17,7 +17,7 @@ Adds, for each lesson in the source that the app does not have yet:
     already in the app keeps its id (the file's order is the ids' order, and points are only ever added at the end).
 
 Before anything is written the rows are checked: the numbers of each word set run from 1 without a gap, every word has
-a reading, a part of speech or the gloss of a name, and one syllable for every character.
+a reading, a part of speech or a place in the source's own list of names, and one syllable for every character.
 
 Only word metadata is taken from the app or the book. Dialogue, essay and example-sentence text is never copied:
 grammar explanations and examples come from tools/content/, which is original writing.
@@ -32,7 +32,17 @@ from check_usage import word_groups
 ROOT = Path(__file__).resolve().parent.parent
 ZH = '一二三四五六'
 HAN = re.compile(r'[㐀-鿿]')
-TYPOS = {'discouont': 'discount'}     # slips in the publisher's glosses
+TYPOS = {'discouont': 'discount', 'brilliant as (of': 'brilliant (of', '20％': '20%', 'lit.“': 'lit. “'}     # slips in the publisher's glosses
+# Rows the app writes its own way, by the word as the source has it. A person's gloss reads "name of a man …", because
+# that is how isName() (js/core.js) knows the people who are never asked in writing; and a word with a part that can be
+# left out has its short form first and the other in brackets, as 師大（師範大學）: the app takes what stands before the
+# bracket for the word, so "(台)斤" would be a word with no character at all.
+REWORD = {
+    '愛林': dict(p='Àilín', m='name of a woman'),
+    '鄭成功': dict(m='name of a man, Koxinga (國姓爺), 1624–1662, who ruled Taiwan against the Manchu sovereignty'),
+    '蔣介石': dict(m='name of a man, Chiang Kai-shek, 1887–1975'),
+    '(台)斤': dict(t='斤（台斤）', p='jīn (táijīn)'),
+}
 
 
 def row_word(entry, simp, py, pos, gloss, cat):
@@ -46,9 +56,12 @@ def row_word(entry, simp, py, pos, gloss, cat):
     pos = re.sub(r'[()（）]', '', (pos or '').strip())
     if not pos and (cat or '').lower().startswith('phrase'):
         pos = 'Ph'                         # the app's tag for phrases, as in Books 1–2
-    w = dict(t=entry.strip(), p=re.sub(r'\s+', ' ', (py or '').strip()), pos=pos, m=gloss)
+    w = dict(t=entry.strip(), p=re.sub(r'\s+', ' ', (py or '').strip()).replace('’', "'"), pos=pos, m=gloss)
     if simp and simp.strip() != w['t']:
         w['s'] = simp.strip()
+    w.update(REWORD.get(w['t'], {}))
+    if (cat or '').lower().startswith(('name', 'people')):
+        w['name'] = True                   # for check_rows only: the source itself lists it as a name
     return w
 
 
@@ -122,8 +135,8 @@ def check_rows(book, titles, lessons):
             at = f'Lesson {u} {k}.{num:02d} {w["t"]}'
             if not w['t'] or not w['p'] or not w['m']:
                 bad.append(f'{at}: the word, its pinyin or its meaning is empty')
-            if not w['pos'] and not re.search(r'name of|^[A-Z]', w['m']):
-                bad.append(f'{at}: no part of speech, and its meaning does not read as a name')
+            if not w['pos'] and not w.get('name'):
+                bad.append(f'{at}: no part of speech, and the source does not list it as a name')
             # one syllable a character: letters and figures that are not Chinese (KTV, X…Y, EMBA) stand for themselves
             han = ''.join(HAN.findall(w['t']))
             said = ' '.join(x for x in re.sub(r'[()（）]', ' ', w['p']).split() if not re.fullmatch(r'[A-Z0-9]+', x))
@@ -224,7 +237,7 @@ def main():
         ln = book['first'] + u - 1
         marks = ''
         for d, _, _, w in lessons[u]:
-            WORDS.append(dict(id=f'w{next_id}', l=ln, **w)); next_id += 1; marks += str(d)
+            WORDS.append(dict(id=f'w{next_id}', l=ln, **{k: v for k, v in w.items() if k != 'name'})); next_id += 1; marks += str(d)
         titles_line = re.sub(r'\};\s*$', f',{ln}:{json.dumps(titles.get(u, ""), ensure_ascii=False)}' + '};', titles_line)
         dlg_line = re.sub(r'\};\s*$', f",{ln}:'{marks}'" + '};', dlg_line)
         book['count'] = u

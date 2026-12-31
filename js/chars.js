@@ -56,7 +56,7 @@ function ensureHW(){
 }
 /* The strokes are Taiwan's: the Ministry of Education's own data, kept unchanged as its licence asks. Which of them are
    the radical is a file of our own (tools/radicals.py), put beside them here, in memory only, for the colour. */
-const STROKES_URL='assets/strokes.json?v=4', RADICALS_URL='assets/radicals.json?v=2';   /* bump ?v= whenever a file changes, here and in sw.js */
+const STROKES_URL='assets/strokes.json?v=5', RADICALS_URL='assets/radicals.json?v=3';   /* bump ?v= whenever a file changes, here and in sw.js */
 let STROKES=null,STROKESP=null;
 function loadStrokes(){
   if(STROKES)return Promise.resolve(STROKES);

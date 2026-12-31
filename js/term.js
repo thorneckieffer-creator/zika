@@ -51,14 +51,18 @@ function tmWinter(first){
   return {v:1,name:'Winter term · Book 3',start:'2026-12-01',end:'2027-02-26',final:'',lead:TM_LEAD,
     off:[['2026-12-25','2026-12-25',''],['2027-01-01','2027-01-01',''],['2027-02-04','2027-02-10','春假']],lessons,days:{},sweeps:tmWinterSweeps(first)};
 }
-/* 春假 and the days around it (3 to 14 February), when no lesson opens until Lesson 11's 聽寫 on the 15th: every word of
-   Lessons 1–10 written once more (the review sweep, below) */
-function tmWinterSweeps(first){return [{from:'2027-02-03',to:'2027-02-14',lo:first,hi:first+9}];}
-/* the sweep put into Thorne's term when it has none yet (js/boot.js); answers whether it did */
+/* 春假 and the days around it (3 to 12 February), before Lesson 11's sets open: every word of Lessons 1–10 written once
+   more (the review sweep, below) */
+function tmWinterSweeps(first){return [{from:'2027-02-03',to:'2027-02-12',lo:first,hi:first+9}];}
+/* the sweep put into Thorne's term when it has none yet, and ended on the 12th where it is still the one v76 put there,
+   which ran to the 14th, on top of the days Lesson 11's words come in (js/boot.js); answers whether it changed anything.
+   A sweep with `own` is one whose days he set himself (tmSetSweep) and stays as he left it. */
 function tmSeedSweeps(){
   const T=tmGet(), b=BOOKS.find(x=>x.n===3);
-  if(!b||T.sweeps!==undefined||(T.lessons[b.first]||{}).d1!==TM_WINTER[0][0])return false;
-  T.sweeps=tmWinterSweeps(b.first); return true;
+  if(!b||(T.lessons[b.first]||{}).d1!==TM_WINTER[0][0])return false;
+  const now=tmWinterSweeps(b.first), s=(T.sweeps||[])[0];
+  if(T.sweeps!==undefined&&!(s&&T.sweeps.length===1&&!s.own&&s.from===now[0].from&&s.to==='2027-02-14'&&s.lo===now[0].lo&&s.hi===now[0].hi))return false;
+  T.sweeps=now; return true;
 }
 /* a term with no dates, for a learner whose class is not Thorne's: the lessons from `from` to `to`, each set opened by hand */
 function tmBlank(from,to){const lessons={};for(let l=from;l<=to;l++)lessons[l]={};return {v:1,name:'',start:'',end:'',final:'',lead:TM_LEAD,off:[],lessons,days:{}};}

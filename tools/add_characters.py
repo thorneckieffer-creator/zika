@@ -31,7 +31,13 @@ DICT_URL = 'https://raw.githubusercontent.com/skishore/makemeahanzi/master/dicti
 # Taiwan's forms that the dictionary does not list, taken apart by hand
 BY_HAND = {'嚐': {'p': 'cháng', 'g': 'to taste, to try the flavour of', 'd': ['口', '嘗'], 't': 'pictophonetic', 'h': 'mouth', 's': '口', 'ph': '嘗'},
            '汙': {'p': 'wū', 'g': 'dirty, to stain', 'd': ['氵', '于'], 't': 'pictophonetic', 'h': 'water', 's': '氵', 'ph': '于'},
-           '崁': {'p': 'kǎn', 'g': 'cliff, a step in the ground (in place names)', 'd': ['山', '坎'], 't': 'pictophonetic', 'h': 'mountain', 's': '山', 'ph': '坎'}}
+           '崁': {'p': 'kǎn', 'g': 'cliff, a step in the ground (in place names)', 'd': ['山', '坎'], 't': 'pictophonetic', 'h': 'mountain', 's': '山', 'ph': '坎'},
+           '嬤': {'p': 'mà', 'g': 'grandmother; old woman (in 阿嬤, Taiwanese)', 'd': ['女', '麼'], 't': 'pictophonetic', 'h': 'woman', 's': '女', 'ph': '麼'}}
+# one field of an entry put right: the publisher's table prints 隊 as "uì", and Make Me a Hanzi gives 髮 the meanings of 發 (one character, 发, on the mainland)
+RIGHT = {'隊': {'p': 'duì'}, '髮': {'g': 'hair of the head'}, '仗': {'g': 'to rely upon; to fight; war, weaponry'},
+         # it names as the meaning a part the character does not have (黨: 兄) or has in another form (贝 for 貝), and the card then marks none
+         '黨': {'s': '黑'}, '貿': {'s': '貝'}, '賞': {'s': '貝'}, '廚': {'s': '广', 'ph': '尌'}, '憂': {'s': '心'}, '塗': {'s': '土', 'h': 'earth', 'ph': '涂'},
+         '鬆': {'g': 'loose, slack; to loosen, to relax', 's': '髟', 'h': 'hair', 'ph': '松'}}
 CACHE = Path.home() / '.cache' / 'zika-chars'
 
 
@@ -118,6 +124,7 @@ def main():
         if ety.get('hint'): e['h'] = ety['hint']
         if ety.get('semantic'): e['s'] = ety['semantic']
         if ety.get('phonetic'): e['ph'] = ety['phonetic']
+        e.update(RIGHT.get(c, {}))
         return e
     added, nodata, new = 0, [], []
     for c in chars:
@@ -132,7 +139,10 @@ def main():
     for c in chars:
         n = len(strokes[c]['strokes']) if c in strokes else 0
         if c in COMP and n and COMP[c].get('n') != n: COMP[c]['n'] = n; counted += 1
-    if added or counted:
+    righted = 0                                      # an entry made before its correction was written down here
+    for c, r in RIGHT.items():
+        if c in COMP and any(COMP[c].get(k) != v for k, v in r.items()): COMP[c].update(r); righted += 1
+    if added or counted or righted:
         applib.write_data('COMPONENTS', COMP)
     print(f'stroke counts: {counted} written or changed')
     print(f'components: {added} added, {len(nodata)} without dictionary data' + (': ' + ''.join(nodata) if nodata else ''))

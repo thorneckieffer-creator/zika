@@ -146,6 +146,7 @@ function brLessons(){
   if(T.length)return T.sort((a,b)=>a-b);
   for(let l=lo;l<=cur;l++)out.push(l); return out;
 }
+let brOlder=false;   /* the earlier lessons of the card, unfolded */
 const brLessonIds=(l,way)=>(LESSON_WORDS[l]||[]).filter(w=>(!isName(w)||S.settings.includeNames)&&!(way==='w'&&tmNoHan(w))).map(w=>w.id);
 /* while nothing has been proved for two weeks: how far the longest have come */
 function brSoFar(way){
@@ -160,10 +161,10 @@ function brHeldCard(){
   const big=way=>`<button type="button" class="br-big" onclick="brShelfOpen('','${way}')"><b>${H[way].ids.length}</b><span>${KN_WAY[way]}${H[way].ids.length?H[way].old?`<small>${H[way].old} of them faded</small>`:'':brSoFar(way)}</span></button>`;
   const row=l=>{const bar=way=>{const o=knCount(brLessonIds(l,way).map(id=>knGet(id,way)),d);return `<span class="br-lb"><i>${way==='r'?'R':'W'}</i>${knBar(o)}</span>`;}, n=lnInBook(l);
     return `<button type="button" class="br-lrow" onclick="brLessonOpen(${l})" aria-label="${esc(lnLabel(l))}: its words, the weakest first"><b>L${n}</b><span class="br-lbs">${bar('r')}${bar('w')}</span><span class="rw-r">›</span></button>`;};
-  const ls=brLessons();
+  const ls=brLessons(), old=ls.length>5?ls.slice(0,-4):[];   /* more than five rows and the page can be over two screens on the phone: the last four, the earlier ones under a line */
   return `<div class="card br-held"><div class="lab">Held two weeks or more${a.q}</div>${a.note}
     <div class="br-bigs">${big('r')}${big('w')}</div>
-    ${ls.length?`<div class="br-lrows"><div class="small muted">Book ${[...new Set(ls.map(bookOf))].join(' and ')}, lesson by lesson: <b>R</b> reading, <b>W</b> writing</div>${ls.map(row).join('')}</div>${knLegend()}`:''}
+    ${ls.length?`<div class="br-lrows"><div class="small muted">Book ${[...new Set(ls.map(bookOf))].join(' and ')}, lesson by lesson: <b>R</b> reading, <b>W</b> writing</div>${old.length?`<details class="br-older"${brOlder?' open':''} ontoggle="brOlder=this.open"><summary class="link small">Lessons ${lnInBook(old[0])} to ${lnInBook(old[old.length-1])} ›</summary>${old.map(row).join('')}</details>`:''}${ls.slice(old.length).map(row).join('')}</div>${knLegend()}`:''}
     ${brWeekH()?`<div class="br-week small">${brWeekH()}</div>`:''}</div>`;
 }
 /* a lesson's words, the weakest first, by writing and by reading */

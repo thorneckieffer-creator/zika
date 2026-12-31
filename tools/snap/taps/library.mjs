@@ -25,7 +25,7 @@ export default { steps: [
       return [h, n, LB.text(document.querySelector('#libLessons .rw'))]` },
   { name: 'book-3', js: `document.querySelector('#libBar .seg button[data-bk="3"]').click(); const rs = [...document.querySelectorAll('#libLessons .rw')];
       LB.ok(libBook === 3 && rs.length === Object.keys(tmGet().lessons).length, 'Book 3 does not list the lessons of the term'); LB.fits('Book 3');
-      LB.ok(rs.some(r => /not in the app yet/.test(r.textContent)), 'a lesson without words does not say so');
+      LB.ok(!rs.some(r => /not in the app yet/.test(r.textContent)), 'a lesson of Book 3 says it has no words');
       LB.ok(!/\\b3[1-9]\\b|\\b4[0-2]\\b/.test(rs.map(r => r.querySelector('.rw-b b').textContent).join(' ')), 'an internal lesson number is on the page');
       return rs.map(r => LB.text(r.querySelector('.rw-b')))` },
   { name: 'lesson-sheet', js: `const before = LB.deck(), y = scrollY; document.querySelector('#libLessons .rw').click(); const c = LB.sheet(); LB.ok(c && c.classList.contains('lib-ls'), 'a tap on a lesson did not open its sheet');
@@ -51,9 +51,11 @@ export default { steps: [
       LB.ok(!LB.sheet().querySelector('.lib-ask') && before === LB.deck(), 'No changed the deck or left the question up'); return q` },
   { name: 'sheet-pulled-down', js: `const c = LB.sheet(); if (shSheetLow()) __swipe(c.querySelector('.sheet-h'), 0, 220); else document.getElementById('shSheet').click();
       LB.ok(!LB.sheet(), 'the sheet did not close on a pull down (a tap outside, where it is a side panel)'); return shSheetLow() ? 'pulled down' : 'tapped outside'` },
-  { name: 'a-lesson-not-in-the-app', js: `const row = [...document.querySelectorAll('#libLessons .rw')].find(r => /not in the app yet/.test(r.textContent)); row.focus(); __key('Enter', row); const c = LB.sheet();
+  /* every lesson of Book 3 has its words since v106: one is emptied for this step, as a new book's lessons will be, and filled again */
+  { name: 'a-lesson-not-in-the-app', js: `const whole = LESSON_WORDS[42]; LESSON_WORDS[42] = []; renderLib(); const row = [...document.querySelectorAll('#libLessons .rw')].find(r => /not in the app yet/.test(r.textContent)); row.focus(); __key('Enter', row); const c = LB.sheet();
       LB.ok(c && /Its words are not in the app yet\\./.test(c.textContent) && !c.querySelector('.lib-wsl') && c.querySelector('.lib-dates'), 'a lesson without words has no sheet that says so, with its dates');
-      const t = LB.text(c); __key('Escape'); LB.ok(!LB.sheet(), 'Escape did not close the sheet'); return t` },
+      const t = LB.text(c); __key('Escape'); LB.ok(!LB.sheet(), 'Escape did not close the sheet');
+      LESSON_WORDS[42] = whole; renderLib(); LB.ok(!/not in the app yet/.test(document.getElementById('libLessons').textContent), 'the lesson did not come back'); return t` },
   { name: 'from-elsewhere', js: `go('home'); shOpenLesson(32); const c = LB.sheet();
       LB.ok(view === 'lib' && libBook === 3 && c && /^Book 3 · Lesson 2/.test(LB.text(c)), 'a lesson named from another tab did not open as its sheet over its book'); shClose(); return LB.text(c.querySelector('.sheet-h'))` },
   { name: 'older-lesson-sheet', js: `document.querySelector('#libBar .seg button[data-bk="1"]').click(); const row = document.querySelectorAll('#libLessons .rw')[9]; row.click(); const c = LB.sheet(), a = LB.text(c.querySelector('.sacts'));

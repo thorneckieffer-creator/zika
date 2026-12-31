@@ -281,26 +281,30 @@ function tmSitSaid(){
 /* The end of a session, however it ended: what was done, go on or done, and under it what else there is. None of it
    comes by itself: the 聽寫 rehearsal for the next dated set, extra writes for the weakest twenty words, the older
    books' cards, and new words from outside the lessons (his class words, the Core 1000, the crash course's). */
+/* the end of a session once more, when a file one of its offers asked for is here: only while it is that screen that is up
+   (the older books' cards are in the Review tab too, with no session on) */
+function tmSitAgain(){if(view==='rev'&&TS.on&&!TS.cur&&!TS.page)tmSitRender();}
 function tmSitDone(el,p){
   const today=tmToday(), ev=tmNextDated(), weak=tmWeakest(20), said=tmSitSaid(), L=SD.live, read=!!L&&L.o==='r', left=p.left+p.again.length>0, more=read?!!rfNext(false,L.sc):left, up=L?tmSitUp(L):[], did=TS.n>0||!!SD.live&&(SD.live.a>0||sdMs()>=30000);
   let old=0; try{old=dueCount();}catch(e){}
-  const slips=slN(), la=laWords(laNextUp().l,0).length?laNextUp():null;
+  const slips=slN(), two=snTwoLine(), la=laWords(laNextUp().l,0).length?laNextUp():null;
   const offer=(t,d,js,go)=>`<div class="orow"><div><b>${t}</b><div class="small muted">${d}</div></div><button class="btn sm ghost" onclick="${js}">${go||'Start'}</button></div>`;
   const evName=ev?sdEvName(ev)+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';
   const F=rfAny()&&!read?rfTally(rfIds('all'),S.cards,today):null;
   const offers=[read&&left?offer('Write','new words and the writes that are due',`tmSitStart('write')`):'',
     F&&rfNext(true)?offer('Refresh',`flashcards of the past lessons, ${F.fade+F.slip?F.fade+F.slip+' of '+F.n+' words fading':F.n+' words'}`,'rfOpen()'):'',
     slips?offer('Your slips',`${slips} character${slips===1?'':'s'} you write wrong · ${slMin(slips)}`,'slStart()'):'',
-    snTodayIds().length?offer('Two sentences','with today’s words · 1 minute','snTwo()'):'',
-    lsDue()?offer('One listening',`from Lesson ${lnInBook(shLesson())} · 1 minute`,'lsOne()'):'',
+    two?offer('Two sentences',`with ${two} · 1 minute`,'snTwo()'):'',
+    lsDue()?offer('One listening','a short dialogue or passage · 1 minute','lsOne()'):'',
     ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
-      ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}, then the lesson’s patterns`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
+      ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}${wpLessonCount(ev.l)?', then the lesson’s patterns':''}`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
   if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
   const soon=ev&&tmNum(ev.day)-tmNum(today)<=1?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1; if(soon>0)offers.unshift(offers.splice(soon,1)[0]);   /* the day before, its rehearsal is the first of them */
   const first=offers.slice(0,offers.length>4?3:4).join(''), rest=offers.slice(offers.length>4?3:4);
+  const unfolded=!!el.querySelector('.offers-more[open]');   /* drawn again (a file came, words were taken): "N more" stays as he left it */
   el.innerHTML=rfSeg(read?'r':'w')+`<div class="card done sd-done">
     ${TS.undo.length?`<div class="small sd-back"><span class="link" role="button" tabindex="0" onclick="tmSitUndo()" title="take back the last answer (u)">← back</span></div>`:''}
     <div class="zhd zh">${did?'做得好':'今天'}</div>
@@ -309,7 +313,7 @@ function tmSitDone(el,p){
     ${did&&!more&&read?'<div class="small muted">You have been through all of these today.</div>':did&&!more?'<div class="small muted">Everything due today is written.</div>':''}
     <div class="row sd-two">${more?'<button class="btn" onclick="tmSitMore()">Keep going</button><button class="btn ghost" onclick="tmSitLeave()">Done</button>':'<button class="btn" onclick="tmSitLeave()">Done</button>'}</div>
     </div>
-    ${first?`<div class="card offers"><div class="lab">More, if you like</div>${first}${rest.length?`<details class="offers-more"><summary class="link small">${rest.length} more</summary>${rest.join('')}</details>`:''}</div>`:''}`;
+    ${first?`<div class="card offers"><div class="lab">More, if you like</div>${first}${rest.length?`<details class="offers-more"${unfolded?' open':''}><summary class="link small">${rest.length} more</summary>${rest.join('')}</details>`:''}</div>`:''}`;
   if(TS.n>0&&!TS.party){TS.party=1;haptic('done');}
 }
 /* new words from outside the lessons, a few at a tap: class words and the Core 1000's go to My words, the crash course's

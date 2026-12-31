@@ -23,11 +23,11 @@ const DMODES=[
   ['dict','聽寫 Dictation','one word at a time · pinyin → write it'],
   ['tone','聲調 Tones','hear the pattern'],
   ['mtest','寫字測驗 Crash course','English + pinyin → write it · sort into six piles'],
-  ['listen','聽力 Listening','dialogues and passages for each Book 3 lesson · questions first, then the text'],
+  ['listen','聽力 Listening','dialogues and passages, lesson by lesson · questions first, then the text'],
   ['tocfl','TOCFL practice','listening and reading · timed sets of twenty · what you missed'],
   ['read','閱讀 Reading sprint','ten sentences, tap what you don’t know'],
   ['speak','口說 Speaking','say it · record it'],
-  ['tcoach','聲調教練 Tone coach','record yourself · see your tones against a native speaker'],
+  ['tcoach','聲調教練 Tone coach','record yourself · see your tones drawn and judged'],
   ['story','短文 Stories','short readings from the words you know · tap for meanings'],
   ['usage','用法 Phrases','pick a lesson · say the phrase each word lives in']];
 let drillMode=null, drillScope='lesson', drillLesson=21, dq=null, recState=null;

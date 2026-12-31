@@ -10,6 +10,8 @@ Changed on 26 December 2026 as v91 ([prompts/13-the-daily-loop.md](prompts/13-th
 
 Changed on 27 December 2026 as v93 (the same prompt, Release 3): a word he could not read in Refresh is written first; "ready" also means fresh; the read cards are back, for Refresh alone.
 
+Changed on 31 December 2026 as v106 ([prompts/18-book3-lessons-9-12.md](prompts/18-book3-lessons-9-12.md)): Lessons 9 to 12 are in with their real words, the 春假 sweep ends on 12 February instead of the 14th, and the forecast is run on the whole book.
+
 This note holds the rules the term system runs by, the audit of his deck taken before it was built, the before-and-after table for every Book 3 word, the writes it expects of him day by day until 26 February, and what "done" means for the release. The code is `js/term.js` (the rules, and the same rules applied to the deck) and `js/sitting.js` (the sitting). `tools/term_sim.mjs` runs the app's own rules outside the app.
 
 ## What was wrong
@@ -233,11 +235,11 @@ From three days before a lesson's test, its line on Today says **Mock test ›**
 
 ### The review sweep (v76)
 
-A sweep is a window of days in which every term word of its lessons that has been started by then is written at least once; a word with three or more misses in its history (`lapses`) twice, at least five days apart. The schedule keeps them in `S.term.sweeps`, `[{from, to, lo, hi}]` (lo and hi are lessons as `S.term.lessons` numbers them). Seeded once on his deck (`tmSeedSweeps`, run at start-up on what the deck holds, not behind a flag, so a deck taken from an older device gets it too): **Wednesday 3 February to Sunday 14 February 2027, Book 3 Lessons 1–10**, 春假 and the days around it. Settings → Term schedule → Review sweep shows its two days; emptying both leaves an empty list, which is never seeded again.
+A sweep is a window of days in which every term word of its lessons that has been started by then is written at least once; a word with three or more misses in its history (`lapses`) twice, at least five days apart. The schedule keeps them in `S.term.sweeps`, `[{from, to, lo, hi}]` (lo and hi are lessons as `S.term.lessons` numbers them). Seeded once on his deck (`tmSeedSweeps`, run at start-up on what the deck holds, not behind a flag, so a deck taken from an older device gets it too): **Wednesday 3 February to Friday 12 February 2027, Book 3 Lessons 1–10**, 春假 and the days before it. It ended on the 14th until v106; a deck that still holds that one exactly as it was seeded is given the new last day at start-up, and one whose days he has set himself (`own`, written by the two date fields) or emptied is left alone. Settings → Term schedule → Review sweep shows its two days; emptying both leaves an empty list, which is never seeded again.
 
 With a **final exam** date a second sweep is made, never stored: the 14 days that end two days before the exam, over every lesson. After the final no term word is scheduled. With no final there is no second sweep.
 
-How it works in `tmPlan`: on a sweep day each started word of its lessons owes it 0 (written since it began, and not hard or already twice five days apart), 1 (its write) or 2 (a hard word's second write, five days after its first in the sweep, which the card's `t.s` keeps). The words owing a write are shared evenly over the window: on day j of n, enough to bring the words written since it began to ⌈N·(j+1)/n⌉, less what today's set already writes for it (a write that was due anyway counts). They are taken hard words first, then lesson by lesson from the first, and come **on top of** the normal set, which is worked out as before; if that takes the day over the ceiling, the ceiling rises for it (`plan.sweep.cap`) and Today says so with the number. A miss in a sweep goes back to the first rungs as always. Today's hero adds a line ("Review sweep · Book 3 Lessons 1–10 · Wed 3 Feb to Sun 14 Feb: 62 of 245 written since it began"), and each bar of the sweep's lessons carries a tick at how far up its started words the sweep has reached, with a key under the bars.
+How it works in `tmPlan`: on a sweep day each started word of its lessons owes it 0 (written since it began, and not hard or already twice five days apart), 1 (its write) or 2 (a hard word's second write, five days after its first in the sweep, which the card's `t.s` keeps). The words owing a write are shared evenly over the window: on day j of n, enough to bring the words written since it began to ⌈N·(j+1)/n⌉, less what today's set already writes for it (a write that was due anyway counts). They are taken hard words first, then lesson by lesson from the first, and come **on top of** the normal set, which is worked out as before; if that takes the day over the ceiling, the ceiling rises for it (`plan.sweep.cap`) and Today says so with the number. A miss in a sweep goes back to the first rungs as always. Today's hero adds a line ("Review sweep · Book 3 Lessons 1–10 · Wed 3 Feb to Fri 12 Feb: 62 of 245 written since it began"), and each bar of the sweep's lessons carries a tick at how far up its started words the sweep has reached, with a key under the bars.
 
 What the run of the real term gives (harness scenario `term-sweep`, the harness's deck, every day's set done): 245 started words of Lessons 1–4 (the only Book 3 lessons in the app), all written in the window, three hard words each written on the 3rd and the 8th; the normal set alone covers the even share there, about 20 writes a day, so the sweep adds nothing on most days. With the ceiling set to 5 on a sweep day it rises to 21 for it.
 
@@ -478,18 +480,80 @@ Not started, before and after (64): 生詞一 愛 人情味 放 天燈 願望 �
 
 ## What to expect each day
 
-The term played forward from 25 December by the app's own rules, on a copy of his backup of that day, for a learner who does every day's whole set and writes every word right (`node tools/term_sim.mjs forecast --deck FILE`). Two runs: with the eight lessons the app holds, whose counts are the book's; and with Lessons 9 to 12 given 68 made-up words each (the mean of Lessons 1 to 8), which is the nearer picture of the rest of the term (`--assume 68`). "Moved on" is what went over the ceiling of 100 and rolled to the next day.
+The term played forward from 31 December by the app's own rules, on a copy of his backup of that day, for a learner who does every day's whole set and writes every word right (`node tools/term_sim.mjs forecast --deck FILE`). All twelve lessons with their real words since v106: 70, 67, 83 and 84 to write in Lessons 9 to 12, where the forecast before this one had guessed 68 each. "Moved on" is what went over the ceiling of 100 and rolled to the next day.
 
-| | Lessons 1 to 8, real counts | With Lessons 9 to 12 at 68 words |
+| | As it is: the sweep ends on 12 February | If it still ended on the 14th |
 |---|---|---|
-| Writes in 64 days | 3480 | 5053 |
-| New words | 377 | 649 |
-| Most in a day | 100 | 145 on 14 February and 109 on the 13th: the last two days of the 春假 sweep, which raises the ceiling for its own words, are the days Lesson 11's sets open |
-| Days at 90 or more | 14 | 26 |
-| Days with something moved on | 10 | 17 |
-| A middle day | 53 | 83 |
+| Writes in 58 days | 5037 | 5040 |
+| Most in a day | 107 on 12 February, 105 on the 7th | 140 on 14 February, 122 on the 13th |
+| Days at 90 or more | 36 | 33 |
+| Days with something moved on | 24 | 26 |
+| A middle day | 97 | 96 |
 
-**The days at the ceiling.** He starts behind: on 25 December 57 writes are over the ceiling and on the 26th ten, and by the 27th the backlog is inside it. Then, in January: **9, 10 and 11** (Lesson 7's two sets open on top of Lesson 6's first week), **15, 16, 17, 18 and 19** (Lesson 8 is the longest lesson of the book, 83 words to write, and its sets open the day of Lesson 7's test; up to 64 writes move on a day), and with Lessons 9 and 10 at their likely size also **22 to 25, 28 and 29**, and 13 and 14 February go over a hundred (see the table). That last pair is worth a look when Lesson 11's words are in: the sweep could end two days sooner. On every one of those days the words with a 聽寫 the next morning are in the set first and are never what moves on; what moves is the older lessons' spaced writes, by a day or two. A real term has misses and skipped days, which add writes; the ceiling holds whatever happens.
+**Why the 春假 sweep ends two days sooner (v106).** Lesson 11's two sets open on 12 and 13 February, 83 new words by the 14th, and the sweep raises the ceiling for its own words. With it over on the 12th, the 13th holds 66 writes and the 14th 87. **What moves:** the words the sweep would have written on the last two days are spread over the ten before, 3 to 20 more a day from 3 to 12 February. Every started word of Lessons 1 to 10 is still written once, and a hard one twice.
+
+**The days at the ceiling:** 31 December to 4 January and the 6th (he starts 67 writes behind), 13 January, **16 to 30 January without a break** (Lessons 8, 9 and 10 open one on top of the other; up to 94 writes move on a day), and 22 and 23 February. On every one of those days the words with a 聽寫 the next morning are in the set first and are never what moves on; what moves is the older lessons' spaced writes, by a day or two. A real term has misses and skipped days, which add writes; the ceiling holds whatever happens.
+
+| Day | Writes | of them new | Moved on | Writes with the sweep to 14 February | In class |
+|---|---|---|---|---|---|
+| Thu 12-31 | 100 |  | 67 |  | workbook L5 |
+| Fri 01-01 | 100 |  | 73 |  |  |
+| Sat 01-02 | 100 | 16 | 43 |  |  |
+| Sun 01-03 | 100 | 32 | 39 |  |  |
+| Mon 01-04 | 100 | 17 | 14 |  | test L5 |
+| Tue 01-05 | 90 |  |  |  | 聽寫 1 L6 |
+| Wed 01-06 | 100 |  | 6 |  | 聽寫 2 L6 |
+| Thu 01-07 | 70 | 8 |  |  | workbook L6 |
+| Fri 01-08 | 71 | 6 |  |  | test L6 |
+| Sat 01-09 | 77 | 20 |  |  |  |
+| Sun 01-10 | 88 | 37 |  |  |  |
+| Mon 01-11 | 81 | 16 |  |  |  |
+| Tue 01-12 | 96 |  |  |  | 聽寫 1 L7 |
+| Wed 01-13 | 100 |  | 8 |  | 聽寫 2 L7 |
+| Thu 01-14 | 34 |  |  |  | workbook L7 |
+| Fri 01-15 | 59 | 18 |  |  | test L7 |
+| Sat 01-16 | 100 | 42 | 38 |  |  |
+| Sun 01-17 | 100 | 23 | 54 |  |  |
+| Mon 01-18 | 100 |  | 66 |  | 聽寫 1 L8 |
+| Tue 01-19 | 100 | 15 | 65 |  | 聽寫 2 L8 |
+| Wed 01-20 | 100 | 15 | 18 |  | workbook L8 |
+| Thu 01-21 | 100 |  | 13 |  | test L8 |
+| Fri 01-22 | 100 | 20 | 68 |  | 聽寫 1 L9 |
+| Sat 01-23 | 100 | 20 | 94 |  |  |
+| Sun 01-24 | 100 |  | 50 |  |  |
+| Mon 01-25 | 100 | 17 | 44 |  | 聽寫 2 L9 |
+| Tue 01-26 | 100 | 33 | 29 |  | workbook L9 |
+| Wed 01-27 | 100 | 17 | 29 |  | test L9 |
+| Thu 01-28 | 100 |  | 49 |  | 聽寫 1 L10 |
+| Fri 01-29 | 100 |  | 88 |  | 聽寫 2 L10 |
+| Sat 01-30 | 100 |  | 28 |  |  |
+| Sun 01-31 | 45 |  |  |  |  |
+| Mon 02-01 | 70 | 15 |  |  | workbook L10 |
+| Tue 02-02 | 78 | 11 |  |  | test L10 |
+| Wed 02-03 | 75 | 12 |  | 65 |  |
+| Thu 02-04 | 99 | 8 |  | 88 |  |
+| Fri 02-05 | 98 | 9 |  | 87 |  |
+| Sat 02-06 | 94 | 6 |  | 83 |  |
+| Sun 02-07 | 105 | 4 |  | 93 |  |
+| Mon 02-08 | 97 | 3 |  | 94 |  |
+| Tue 02-09 | 94 | 3 |  | 74 |  |
+| Wed 02-10 | 84 |  |  | 73 |  |
+| Thu 02-11 | 82 |  |  | 71 |  |
+| Fri 02-12 | 107 | 21 |  | 99 |  |
+| Sat 02-13 | 66 | 41 |  | 122 |  |
+| Sun 02-14 | 87 | 21 |  | 140 |  |
+| Mon 02-15 | 97 |  |  | 99 | 聽寫 1 L11 |
+| Tue 02-16 | 78 |  |  | 75 | 聽寫 2 L11 |
+| Wed 02-17 | 29 |  |  |  | workbook L11 |
+| Thu 02-18 | 50 |  |  |  | test L11 |
+| Fri 02-19 | 88 | 21 |  |  |  |
+| Sat 02-20 | 88 | 42 |  |  |  |
+| Sun 02-21 | 91 | 21 |  | 89 |  |
+| Mon 02-22 | 100 |  | 20 |  | 聽寫 1 L12 |
+| Tue 02-23 | 100 |  | 13 |  | 聽寫 2 L12 |
+| Wed 02-24 | 34 |  |  | 36 | workbook L12 |
+| Thu 02-25 | 42 |  |  |  | test L12 |
+| Fri 02-26 | 93 |  |  | 96 |  |
 
 **Lesson 5's first days, on the same copy** (opened in the app itself, the sitting done through its own buttons, each card compared with the backup file before and after):
 
@@ -502,72 +566,7 @@ The term played forward from 25 December by the app's own rules, on a copy of hi
 
 These rows are with nothing written on the 25th after his midday backup, which is why more moves on than in the forecast below, where the 25th's hundred are done. Opened for the first time on the 27th instead, the set holds all 33 words of 生詞一 and 18 of 生詞二 as new, and by the 29th all 68 have been started. Nothing of Lessons 6 to 8 is asked for before 2 January, when Lesson 6's first set opens.
 
-| Day | Writes | of them new | Moved on | With Lessons 9–12 at 68 words: writes | new | moved on | In class |
-|---|---|---|---|---|---|---|---|
-| Fri 12-25 | 100 |  | 57 | 100 |  | 57 |  |
-| Sat 12-26 | 100 | 17 | 10 | 100 | 17 | 10 |  |
-| Sun 12-27 | 90 | 34 |  | 90 | 34 |  |  |
-| Mon 12-28 | 92 | 17 |  | 92 | 17 |  |  |
-| Tue 12-29 | 82 | 7 |  | 82 | 7 |  | 聽寫 1 L5 |
-| Wed 12-30 | 69 | 5 |  | 69 | 5 |  | 聽寫 2 L5 |
-| Thu 12-31 | 52 |  |  | 52 |  |  | workbook L5 |
-| Fri 01-01 | 89 |  |  | 89 |  |  |  |
-| Sat 01-02 | 60 | 16 |  | 60 | 16 |  |  |
-| Sun 01-03 | 65 | 32 |  | 65 | 32 |  |  |
-| Mon 01-04 | 73 | 17 |  | 73 | 17 |  | test L5 |
-| Tue 01-05 | 77 |  |  | 77 |  |  | 聽寫 1 L6 |
-| Wed 01-06 | 55 |  |  | 55 |  |  | 聽寫 2 L6 |
-| Thu 01-07 | 40 |  |  | 40 |  |  | workbook L6 |
-| Fri 01-08 | 33 |  |  | 33 |  |  | test L6 |
-| Sat 01-09 | 100 | 20 | 32 | 100 | 20 | 32 |  |
-| Sun 01-10 | 100 | 37 | 29 | 100 | 37 | 29 |  |
-| Mon 01-11 | 100 | 16 | 9 | 100 | 16 | 9 |  |
-| Tue 01-12 | 87 |  |  | 87 |  |  | 聽寫 1 L7 |
-| Wed 01-13 | 53 |  |  | 53 |  |  | 聽寫 2 L7 |
-| Thu 01-14 | 16 |  |  | 16 |  |  | workbook L7 |
-| Fri 01-15 | 100 | 18 | 14 | 100 | 18 | 14 | test L7 |
-| Sat 01-16 | 100 | 42 | 48 | 100 | 42 | 48 |  |
-| Sun 01-17 | 100 | 23 | 64 | 100 | 23 | 64 |  |
-| Mon 01-18 | 100 |  | 48 | 100 |  | 48 | 聽寫 1 L8 |
-| Tue 01-19 | 100 |  | 20 | 100 | 17 | 38 | 聽寫 2 L8 |
-| Wed 01-20 | 55 | 6 |  | 95 | 17 |  | workbook L8 |
-| Thu 01-21 | 51 | 4 |  | 75 |  |  | test L8 |
-| Fri 01-22 | 94 | 2 |  | 100 | 17 | 38 | 聽寫 1 L9 |
-| Sat 01-23 | 82 | 8 |  | 100 | 17 | 51 |  |
-| Sun 01-24 | 64 | 18 |  | 100 |  | 17 |  |
-| Mon 01-25 | 66 | 17 |  | 100 | 17 | 11 | 聽寫 2 L9 |
-| Tue 01-26 | 75 | 12 |  | 96 | 34 |  | workbook L9 |
-| Wed 01-27 | 70 | 9 |  | 78 | 17 |  | test L9 |
-| Thu 01-28 | 58 |  |  | 100 |  | 12 | 聽寫 1 L10 |
-| Fri 01-29 | 73 |  |  | 100 |  | 24 | 聽寫 2 L10 |
-| Sat 01-30 | 53 |  |  | 67 |  |  |  |
-| Sun 01-31 | 28 |  |  | 28 |  |  |  |
-| Mon 02-01 | 24 |  |  | 75 | 12 |  | workbook L10 |
-| Tue 02-02 | 50 |  |  | 76 | 12 |  | test L10 |
-| Wed 02-03 | 45 |  |  | 67 | 15 |  |  |
-| Thu 02-04 | 44 |  |  | 85 | 7 |  |  |
-| Fri 02-05 | 45 |  |  | 86 | 5 |  |  |
-| Sat 02-06 | 92 |  |  | 80 | 3 |  |  |
-| Sun 02-07 | 23 |  |  | 95 | 2 |  |  |
-| Mon 02-08 | 18 |  |  | 78 | 10 |  |  |
-| Tue 02-09 | 45 |  |  | 83 | 10 |  |  |
-| Wed 02-10 | 44 |  |  | 81 |  |  |  |
-| Thu 02-11 | 45 |  |  | 81 |  |  |  |
-| Fri 02-12 | 44 |  |  | 86 | 17 |  |  |
-| Sat 02-13 | 45 |  |  | 109 | 34 |  |  |
-| Sun 02-14 | 44 |  |  | 145 | 17 |  |  |
-| Mon 02-15 | 0 |  |  | 90 |  |  | 聽寫 1 L11 |
-| Tue 02-16 | 0 |  |  | 66 |  |  | 聽寫 2 L11 |
-| Wed 02-17 | 4 |  |  | 24 |  |  | workbook L11 |
-| Thu 02-18 | 7 |  |  | 39 |  |  | test L11 |
-| Fri 02-19 | 4 |  |  | 71 | 17 |  |  |
-| Sat 02-20 | 17 |  |  | 70 | 34 |  |  |
-| Sun 02-21 | 17 |  |  | 93 | 17 |  |  |
-| Mon 02-22 | 12 |  |  | 100 |  | 12 | 聽寫 1 L12 |
-| Tue 02-23 | 9 |  |  | 82 |  |  | 聽寫 2 L12 |
-| Wed 02-24 | 0 |  |  | 17 |  |  | workbook L12 |
-| Thu 02-25 | 0 |  |  | 34 |  |  | test L12 |
-| Fri 02-26 | 0 |  |  | 68 |  |  |  |
+(Those rows are from v79, on his backup of 25 December.)
 
 ## Done when
 
@@ -606,7 +605,7 @@ The brief's list for v69, and where each stands.
 - **A day with a stub for a bar** was studied before the clock was kept (the day's tally knows it, not how long).
 - **The forecast** assumes every word is written right. It shows the shape of the load, not his real count.
 - **The split number** in Settings → Term schedule counts every word of the lesson in the book's order, names of people included, while the set sizes beside it ("32 + 21 words") leave the names out, as his settings do. Lesson 1 reads 35 and 32 for that reason.
-- **The lessons the app does not hold** (9 to 12 since v79) have dates and no words. Their rows say "not in the app yet"; the moment they are imported their sets fill, with nothing to change here.
+- **Every lesson of the 進度表 has its words since v106.** The rule for one that has none (dates and no words, "not in the app yet") is still in the code: it is what a new book will need.
 - **A device still on v68** that takes a deck v69 has saved will run FSRS on a Book 3 card and leave the ladder's record on it stale. Every device takes the release the next time it is opened online; open all three once after the push before studying on any of them.
 - **A device still on v78** that takes a deck v79 has saved keeps every card of Lessons 5 to 8 as it is and sends it back unchanged (tested both ways in the harness, on a copy of his backup). It does not know those words, so it does not count them in the day's hundred and offers more of the older lessons' writes that day. It mends itself the next time that device is opened online.
 - **Not tested**: real Safari, an iPhone, an iPad, touch (the swipe in the sitting is wired and was not tried by hand), sound by ear, the room sync between two devices on v69 with a term in the deck.
@@ -616,5 +615,5 @@ The brief's list for v69, and where each stands.
 - `node tools/term_sim.mjs selftest`: the rules on small made-up terms. The release check runs it.
 - `node tools/term_sim.mjs audit | migrate | forecast | oldcap | spread --deck FILE`: the tables in this note, from a backup file. They only read. `spread --day YYYY-MM-DD` fails if anything but an older-book card's due day would change, a day is over the number, a card lands in a sweep, a second run would move a card, or the day's set would differ.
 - `node tools/snap.mjs run --only taps-again` (v98): Learn again and Start over by taps, on the phone, the iPad on its side and upright, with the cards compared before and after; `node tools/devices.mjs --only "Start over"` and `--only 聽寫`: the same on three devices. The rules of a round are in `term_sim.mjs selftest`.
-- `node tools/snap.mjs run --only term-lesson-5`: Lesson 5 on the real 進度表 from 26 December to its test on 4 January, with a throw where a rule does not hold; `--only lessons-5-8` opens every place a lesson shows on Lessons 5 and 8, and `lessons-5-8-fit` holds the answer side of each of their words to 1180 × 796 (v79).
+- `node tools/snap.mjs run --only term-lesson-5`: Lesson 5 on the real 進度表 from 26 December to its test on 4 January, with a throw where a rule does not hold; `--only lessons-5-8` opens every place a lesson shows on Lessons 5 and 8, and `book-3-fit` holds the answer side of each word of Book 3 to 1180 × 796 (v79).
 - `node tools/snap.mjs run --only term`: the scenarios above; `--only one-record` the v70 rules (one record, the front, the rehearsal, the tabs, the cap over a simulated March). `ZIKA_DECK=/path/to/zika-progress.json` adds `term-real`, which shows a real deck's Today, sitting, Library and schedule on this release without touching the file.

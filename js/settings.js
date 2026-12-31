@@ -111,9 +111,9 @@ function setPadCard(){
 }
 function setAudioCard(){
   const s=S.settings, voices=Object.keys(VOICE_PACKS).filter(v=>VOICE_OK[v]), sp=Math.round((s.audioSpeed||0.9)*100);
-  const a=shAbout('setAudio','Audio and strokes',`<p><b>The bundled voices</b> were recorded ahead, word by word and character by character, with full tones and Taiwan readings (垃圾 lèsè). Kate is a Taiwanese voice from ElevenLabs and has every word; 曉臻 and 雲哲 are Microsoft’s, a little slower, and lack many of Book 3’s words. They work offline once stored on the device (Offline and audio, below).</p>
+  const a=shAbout('setAudio','Audio and strokes',`<p><b>The bundled voices</b> were recorded ahead, word by word and character by character, with full tones and Taiwan readings (垃圾 lèsè). Kate is a Taiwanese voice from ElevenLabs and has nearly every word; the newest lessons wait for her next recording. 曉臻 and 雲哲 are Microsoft’s, a little slower, and lack many of Book 3’s words. They work offline once stored on the device (Offline and audio, below).</p>
     <p><b>The system voice</b> is your device’s own zh-TW voice: Google 國語（臺灣）in Chrome, 美佳 Mei-Jia on Apple devices. It reads anything the bundled voice has no clip for.</p>
-    <p><b>Phrases and sentences</b> are said by Kate where they have been recorded, a lesson at a time, starting with Book 3. In a dialogue she is speaker A, and your device’s voice is B. The other lessons, and words you add yourself, are said by the system voice.</p>
+    <p><b>Phrases and sentences</b> are said by Kate where they have been recorded, a lesson at a time, starting with Book 3. In a dialogue she is speaker A, and your device’s voice is B. The other lessons, and any word she has not recorded, are said by the system voice.</p>
     <p><b>Sounds wrong</b> lists what you marked on a card’s answer side or in a dictionary entry: the word, or the phrase or sentence you had just tapped to hear. For a line you heard somewhere else, use the button in its row below. It is kept on this device only. “Copy list” gives one line each: the word or the line, its pinyin, the voice, the date.</p>
     <p><a class="link" href="voice.html">Record your own voice ↗</a></p>`);
   return `<div class="card" id="audioCard"><div class="lab">Audio & strokes${a.q}</div>${a.note}
@@ -374,7 +374,7 @@ function tmSetField(k,x){
 function tmSetSweep(k,x){
   const T=tmGet(), v=tmFieldDay(x); if(v===null){TM_SET_DIRTY=true;tmSetLeave();return;}
   const sw=(T.sweeps||[])[0]||{from:'',to:''}; if((sw[k]||'')===v)return;
-  sw[k]=v;
+  sw[k]=v; sw.own=1;                     /* his own days now: start-up leaves them alone (tmSeedSweeps) */
   const ls=Object.keys(T.lessons||{}).map(Number).sort((a,b)=>a-b);
   if(sw.lo==null&&ls.length){const before=ls.filter(l=>tmIsDay(T.lessons[l].test)&&sw.from&&T.lessons[l].test<sw.from);sw.lo=ls[0];sw.hi=before.length?before[before.length-1]:ls[ls.length-1];}
   T.sweeps=sw.from||sw.to?[sw]:[];

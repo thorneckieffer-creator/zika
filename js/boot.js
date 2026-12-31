@@ -106,10 +106,10 @@ function bootMigrate(){
     S.settings._v84=1; S.settings.voicePack='k';
     saveLocal();
   }
-  /* v76: Thorne's winter term gets its review sweep over 春假 (3 to 14 February, Lessons 1–10), as a new deck's
-     winter term already has. Not behind a flag but on what the deck holds, so that a deck taken from a device still on
-     an older release gets it too: a term with `sweeps` (an emptied list included) or that is not his teacher's is
-     left alone. No card is touched. */
+  /* v76: Thorne's winter term gets its review sweep over 春假 (Lessons 1–10), as a new deck's winter term already has;
+     and since Lessons 9 to 12 came in it ends on 12 February, not on the 14th. Not behind a flag but on what the deck
+     holds, so that a deck taken from a device still on an older release gets it too: a sweep whose days he set
+     himself, an emptied list, and a term that is not his teacher's are left alone. No card is touched. */
   try{if(tmSeedSweeps())saveLocal();}catch(e){dvErr('migrating',e);}
   /* v88: the older books' wall, spread once per deck, from the day this first runs (tmWallDue, js/term.js):
      overdue cards and the February and March heaps get due days with no day over the older books' number, none in a

@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=105;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=106;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -15,12 +15,12 @@ const lnLabel=ln=>'B'+bookOf(ln)+' L'+lnInBook(ln);
 const lnShort=ln=>(bookOf(ln)===1?'':bookAt(ln).zh)+lnInBook(ln);
 /* Lessons are always chosen book by book: pick the book, then the lesson inside it.
    `js` runs with `v` = the chosen lesson (the internal lesson index never reaches the screen). */
-function lessonPick(cur,js){
+function lessonPick(cur,js,has){
   const b=bookAt(cur);
   return '<span class="lpick"><select class="vsel" aria-label="Book" onchange="{const v=bookRange(+this.value)[0];'+js+'}">'
     +BOOKS.map(x=>'<option value="'+x.n+'"'+(x.n===b.n?' selected':'')+'>Book '+x.n+'</option>').join('')+'</select>'
     +'<select class="vsel" aria-label="Lesson" onchange="{const v=+this.value;'+js+'}">'
-    +lessonsOf(b.n).map(l=>'<option value="'+l+'"'+(l===cur?' selected':'')+'>Lesson '+lnInBook(l)+'</option>').join('')+'</select></span>';
+    +lessonsOf(b.n).filter(l=>!has||l===cur||has(l)).map(l=>'<option value="'+l+'"'+(l===cur?' selected':'')+'>Lesson '+lnInBook(l)+'</option>').join('')+'</select></span>';
 }
 const bookButtons=(cur,onclick)=>BOOKS.map(b=>'<button class="'+(cur===b.n?'on':'')+'" data-bk="'+b.n+'"'+(onclick?' onclick="'+onclick(b)+'"':'')+'>'+b.zh+' Book '+b.n+'</button>').join('');
 

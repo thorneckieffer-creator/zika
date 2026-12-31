@@ -176,7 +176,7 @@ function ksMissRow(){
   if(voiceId()!=='k')return '';
   const L=ksMissing(); if(!L)loadPack().then(ok=>{const r=document.getElementById('ksMiss');if(ok&&r&&ksMissing())r.outerHTML=ksMissRow();});
   const n=L?L.length:0;
-  return setRow('Not in Kate’s voice yet · '+(L?n:'…'),'words you added yourself; your device’s voice says them until the next recording',`<button class="btn ghost sm" onclick="ksCopy()" ${n?'':'disabled'}>Copy list</button>`,'ksMiss');
+  return setRow('Your own words not in Kate’s voice · '+(L?n:'…'),'words you added yourself; your device’s voice says them until the next recording',`<button class="btn ghost sm" onclick="ksCopy()" ${n?'':'disabled'}>Copy list</button>`,'ksMiss');
 }
-function ksCopy(){const L=ksMissing()||[];awHand(L.map(w=>[w.t,w.p||''].join('\t')).join('\n'),L.length,'Not in Kate’s voice yet');}
+function ksCopy(){const L=ksMissing()||[];awHand(L.map(w=>[w.t,w.p||''].join('\t')).join('\n'),L.length,'Your own words not in Kate’s voice');}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

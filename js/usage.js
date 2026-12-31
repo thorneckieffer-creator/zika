@@ -77,11 +77,12 @@ function usSrcWords(src){
 function usSrcName(){return UQ.src==='hard'?'hard list':UQ.src==='due'?'due now':lnLabel(UQ.ln);}
 function usProg(ws){const st=usState();let ok=0,seen=0;ws.forEach(w=>{const x=st[w.id];if(x){seen++;if(x[2])ok++;}});return {n:ws.length,ok,seen};}
 function usSetLn(ln){UQ.ln=ln;UQ.src='lesson';drillScope='lesson';drillLesson=ln;usRender();}
+/* the lesson itself when it has phrases, else the latest one before it that has */
+function usNear(l){const have=usLessons();return have.includes(l)?l:(have.filter(x=>x<=l).pop()||have[0]||l);}
 function usStart(){
   if(!usReady()){usLater(usStart);return;}
   drillMode='usage'; dq=null; UQ.scr='start'; UQ.q=null; UQ.src='lesson';
-  const have=usLessons(), want=drillScope==='lesson'?drillLesson:(S.settings.curLesson||have[0]);
-  if(!UQ.ln||drillScope==='lesson')UQ.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]||want);
+  if(!UQ.ln||drillScope==='lesson')UQ.ln=usNear(drillScope==='lesson'?drillLesson:S.settings.curLesson||1);
   go('drill');
 }
 /* the phrases on their way: go on when they are here, unless he has gone on himself */
@@ -132,7 +133,7 @@ function usRender(){
     const ws=usSrcWords('lesson'), all=usLessonWords(ln), nP=all.reduce((n,w)=>n+usOf(w.id).length,0), pr=usProg(ws);
     const hard=usSrcWords('hard').length, due=usSrcWords('due').length;
     el.innerHTML=top('')+`<div class="card us-start">
-        <div class="us-pickrow"><span class="us-lab">Lesson</span>${lessonPick(ln,'usSetLn(v)')}</div>
+        <div class="us-pickrow"><span class="us-lab">Lesson</span>${lessonPick(ln,'usSetLn(v)',l=>usLessonWords(l).length)}</div>
         <div class="us-ltitle">Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}${title?` <span>${esc(title)}</span>`:''}</div>
         ${ws.length?`<div class="small muted">${all.length} words · ${nP} phrases and sentences</div>
           <div class="us-prog"><div class="sbar"><i style="width:${Math.round(pr.ok/pr.n*100)}%"></i></div><span class="small muted">${pr.seen?`${pr.ok} of ${pr.n} words right the last time you met them`:'not practised yet'}</span></div>

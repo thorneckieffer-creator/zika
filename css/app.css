@@ -1442,7 +1442,7 @@ html[data-theme="dark"]{color-scheme:dark}   /* the browser's own parts at night
 .br-pace .rw-r,.br-count .rw-r,.tl-day .rw-r{margin-left:auto}
 .br-count{margin-bottom:8px}
 .br-count b{color:var(--ink);font-size:var(--fs4);font-variant-numeric:tabular-nums}
-.br-rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.br-rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px}   /* six in a row at 390: a book of twelve lessons in two rows */
 .br-ring{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0;border:0;border-radius:var(--r);background:none;color:var(--ink);font:inherit;cursor:pointer}
 .br-ring.cur{background:var(--accT)}
 .br-ring.none .ring .bg{stroke:var(--tint)}
@@ -1820,7 +1820,8 @@ body.focus .sd-ask,body.quiet .sd-ask{top:calc(env(safe-area-inset-top) + 8px)} 
 .br-week{margin-top:8px;color:var(--mut)} .br-week b{color:var(--ink);font-weight:600} .br-week[role=button]{cursor:pointer}
 .br-short{margin-top:8px}
 .br-count strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.br-big:focus-visible,.br-lrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.br-older>summary{list-style:none;cursor:pointer;padding:12px 0} .br-older>summary::-webkit-details-marker{display:none}
+.br-big:focus-visible,.br-lrow:focus-visible,.br-older>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .shchip.faded{background:none;box-shadow:inset 0 0 0 1px var(--line2)}
 .dc-kn{margin-top:8px} .lib-kn{margin:4px 0}
 .lib-g i.k1,.lib-g i.k2,.lib-g i.k3,.lib-g i.k4,.lib-g i.k5,.lib-g i.kh{border:0}

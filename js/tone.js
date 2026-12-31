@@ -103,21 +103,26 @@ function tcRound(){return !TC.host&&TC.list.length>0&&TC.i<TC.list.length;}
 /* what is on the card: a course word, or a short phrase made for this round (TC.items, ids "p:w12:0") */
 function tcItem(id){return byId[id]||TC.items[id];}
 /* short phrases from the usage lines of the words in scope: two to four characters, nothing but characters, more
-   than the headword alone. They have no clip of their own, so there is no native curve and the system voice reads them. */
+   than the headword alone. A lesson that has no usage lines yet gives those of the latest before it that has. They have no
+   clip of their own, so there is no native curve and the system voice reads them. */
+const tcPhrLesson=()=>drillScope==='lesson'?usNear(drillLesson):0;
 function tcPhrases(){
-  const seen=new Set(), out=[];
-  for(const w of drillWords())usOf(w.id).forEach((x,i)=>{
+  const seen=new Set(), out=[], l=tcPhrLesson();
+  for(const w of l&&l!==drillLesson?usLessonWords(l).filter(drAsks):drillWords())usOf(w.id).forEach((x,i)=>{
     const it={id:'p:'+w.id+':'+i,t:x[0],p:x[1],m:x[2],phr:true};
     if(x[0]===audioKey(x[0])&&x[0]!==audioKey(w.t)&&[...x[0]].length>=2&&!seen.has(x[0])&&tcCan(it)){seen.add(x[0]);out.push(it);}
   });
   return out;
 }
+/* is it a person he hears when he taps it (a word's clip, or a line of Kate's sentences), or the device's voice? */
+const tcNative=w=>(S.settings.audioSrc||'auto')!=='system'&&(ksHas(w.t)||!!(AIDX&&audioClip(w.t,w.p)));
 function tcSay(){const w=tcItem(TC.list[TC.i]); if(!w)return; if(w.phr)playAudio(w.t,w.p); else speakWord(w.id);}
 function tcStart(pair){
   tcRelease(); TC.items={}; TC.kind=null;
   if(pair==='phr'){
     if(!usReady()){usLater(()=>tcStart('phr'));return;}
     const ph=shuf(tcPhrases()).slice(0,10); if(ph.length<2){toast('No short phrases for that scope yet');return;}
+    if(tcPhrLesson()&&tcPhrLesson()!==drillLesson)toast('Phrases from '+lnLabel(tcPhrLesson())+': '+lnLabel(drillLesson)+' has none yet');
     ph.forEach(x=>{TC.items[x.id]=x;}); TC.kind='phr'; TC.focus=null;
     TC.list=ph.map(x=>x.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0;
     tcState(); TC.state=S.vp.n<300?'cal':'ask'; drillMode='tcoach'; dq=null; go('drill'); return;
@@ -209,6 +214,7 @@ function tcNext(){ TC.i++; TC.state='ask'; TC.res=null; TC.err=''; TC.done++; tc
 function tcAgain(){ TC.state='ask'; TC.res=null; TC.err=''; tcRender(); }
 function tcPlayMine(){ if(TC.url)new Audio(TC.url).play().catch(()=>{}); }
 /* two pitch curves per syllable: the native speaker's in grey, yours in colour, each drawn against its own voice's range */
+const tcRefDrawn=res=>!!res.ref&&res.ref.syl.some(Boolean);   /* a phrase, or a word with no clip: no grey line, and nothing may name one */
 function tcChart(res,chars){
   const n=res.syl.length, W=118, H=104, y=z=>Math.max(8,Math.min(H-8,H/2-z*(H/2-10)/2.6));
   const line=(pts,x0)=>pts.map((z,i)=>(i?'L':'M')+(x0+14+i*(W-28)/15).toFixed(1)+','+y(z).toFixed(1)).join('');
@@ -220,7 +226,7 @@ function tcChart(res,chars){
       +(r?`<path d="${line(r.z,x0)}" class="tc-ref"/>`:'')
       +`<path d="${line(s.s.z,x0)}" class="tc-me ${s.ok===null?'na':s.ok?'ok':s.close?'close':'no'}"/>`;
   }
-  return `<svg class="tc-chart" viewBox="0 0 ${n*W} ${H}" style="max-width:${n*132}px" role="img" aria-label="pitch curves, yours against the native speaker">${g}</svg>`;
+  return `<svg class="tc-chart" viewBox="0 0 ${n*W} ${H}" style="max-width:${n*132}px" role="img" aria-label="${tcRefDrawn(res)?'pitch curves, yours against the native speaker':'your pitch curve'}">${g}</svg>`;
 }
 /* out of a round before its last word: the microphone is let go and the round forgotten; the recordings made so far count */
 function tcExit(){tcRelease();TC.list=[];drillMode=null;renderDrill();}
@@ -256,11 +262,11 @@ function tcRender(){
     body=`${tcChart(res,chars)}
       <div class="tc-chips">${res.syl.map((s,i)=>`<span class="tc-chip ${cls(s)}"><b class="zh">${esc(chars[i])}</b><i>${s.e?'tone '+s.e+(s.wr&&s.wr!==s.e?' (written '+s.wr+')':''):'neutral'}</i>${s.ok===null?'':s.ok?'✓':s.close?'≈':'✗'}</span>`).join('')}</div>
       <div class="tc-say">${res.right===res.graded?'Every tone on target.':lines}</div>
-      <div class="tc-key">grey = the native speaker · colour = you${res.learning?' · still learning your voice range, so these first grades are rough':''}</div>
-      <div class="tc-acts">${TC.url?`<button class="btn ghost sm" onclick="tcPlayMine()">▶ Mine</button>`:''}<button class="btn ghost sm" onclick="tcSay()">▶ Native</button><button class="btn ghost sm" onclick="tcAgain()">Again</button><button class="btn sm" onclick="tcNext()">${TC.host?'Done':'Next →'}</button></div>
+      <div class="tc-key">${tcRefDrawn(res)?'grey = the native speaker · colour = you':'colour = you · no native curve for this one'}${res.learning?' · still learning your voice range, so these first grades are rough':''}</div>
+      <div class="tc-acts">${TC.url?`<button class="btn ghost sm" onclick="tcPlayMine()">▶ Mine</button>`:''}<button class="btn ghost sm" onclick="tcSay()">▶ ${tcNative(w)?'Native':'Listen'}</button><button class="btn ghost sm" onclick="tcAgain()">Again</button><button class="btn sm" onclick="tcNext()">${TC.host?'Done':'Next →'}</button></div>
       <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>enter</kbd> ${TC.host?'done':'next'} · <kbd>A</kbd> again · <kbd>L</kbd> listen</div>`;
   }else{
-    body=`<div class="hint" style="margin-top:8px">listen · then record yourself saying it${w.phr?' · the system voice reads phrases':''}</div>
+    body=`<div class="hint" style="margin-top:8px">listen · then record yourself saying it${w.phr&&!tcNative(w)?' · the system voice reads this one':''}</div>
       ${TC.focus&&TC.i===0?`<div class="small muted" style="text-align:center;margin-top:4px">${TC.focus.manual?`This round: ten words of ${tcFocusName(TC.focus)}.`:`This round leans on ${tcFocusName(TC.focus)} — your hardest so far.`}</div>`:''}
       ${TC.err?`<div class="tc-err">${esc(TC.err)}</div>`:''}
       <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost" onclick="tcSay()">▶ Listen</button>

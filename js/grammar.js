@@ -265,7 +265,7 @@ function gramCard(p,i,x){
     ${rest>0&&!gramMore?`<button class="link gr-morel" type="button" onclick="gramShowMore(${i})">${first?rest+' more':rest+' more example'+(rest>1?'s':'')} ›</button>`:''}
     ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
     ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
-    <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),'Notion ↗ this point')}</span>`:''}</div>
+    <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),notionSay(ln,p.id))}</span>`:''}</div>
     ${akGram(p.id)}
   </div>`;
 }
@@ -305,7 +305,7 @@ function gramLessonSheet(ask){
     ?`<div class="wp-here">${ps.map(p=>shRow({on:`shClose();wpFrom('${p.k}')`,cls:'wrap',t:`<span class="zh" lang="zh-Hant">${esc(p.zh)}</span>`,d:esc(p.test)})).join('')}
       ${ps.length>1?`<div class="sacts"><button class="btn ghost" onclick="shClose();WP.mode='mine';wpBegin([${ps.map(p=>"'"+p.k+"'").join(',')}])">Practise all ${ps.length}</button></div>`:''}${wait}</div>`
     :wait||`<div class="small muted">No “Which pattern?” pair is written for ${esc(lnLabel(ln))} yet.</div>`;
-  const nl=bookOf(ln)===3?notionLink(ln,'Notion ↗ this lesson’s page'):'';
+  const nl=bookOf(ln)===3?notionLink(ln,notionSay(ln)):'';
   gramSheet('gr-less',`<div class="sheet-h"><b>Book ${bookOf(ln)} · Lesson ${lnInBook(ln)}</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>
     <div class="small muted gr-sub">${esc(LESSON_TITLES[ln]||'')} · ${pts.length} pattern${s(pts.length)}</div>
     <div class="lab gr-sec">Cloze cards<button class="gearb" type="button" onclick="shClose();setOpen('gramSetCard')" title="settings for grammar cards" aria-label="settings for grammar cards">${SVG(ICON.set)}</button></div>

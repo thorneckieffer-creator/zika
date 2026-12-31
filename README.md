@@ -1,6 +1,6 @@
 # 字卡 Zìkǎ
 
-A spaced-repetition study app for *A Course in Contemporary Chinese* (當代中文課程), the textbook series used at NTNU's Mandarin Training Center in Taipei. It covers Books 1 and 2 in full and Book 3 through Lesson 8 so far: 1,772 words, 1,150 characters and 230 grammar points across 38 lessons, in Traditional characters with Taiwan readings.
+A spaced-repetition study app for *A Course in Contemporary Chinese* (當代中文課程), the textbook series used at NTNU's Mandarin Training Center in Taipei. It covers Books 1, 2 and 3 in full: 2,079 words, 1,268 characters and 255 grammar points across 42 lessons, in Traditional characters with Taiwan readings.
 
 **Live app:** https://thorneckieffer-creator.github.io/zika/
 
@@ -18,10 +18,10 @@ It is a single-page progressive web app with no build step and no server of its 
 | **Crash course (寫字測驗)** | Every word of a range of lessons, English and pinyin first, written on paper and then sorted into six piles from "don’t know it" to "wrote it". Every pile but the last feeds the Catch-up tab. |
 | **Drills** | 認字 recognition, 聲調 tones, 聽寫 dictation, sentence dictation, "Which one?" confusables, reading sprint, sentence building, speaking. |
 | **Tone coach (聲調教練, beta)** | Say a word into the microphone and see your pitch curve against the native speaker's, each tone graded, with a line on what to change. A map of the sixteen tone pairs shows which ones to practise, rounds can be words or short phrases, and every review card has a microphone to check that word on the spot. It is all computed on the device: no audio leaves it. |
-| **Usage phrases (用法)** | Every word comes with a sentence and short phrases that use it (搬東西, 搬到台北, 我下個月要搬到學校附近。), written only with characters already learned: about 6,800 across every lesson. They show on the answer side of a card; a drill lets you pick a lesson, browse its phrases, or be given the English and asked for the phrase. |
+| **Usage phrases (用法)** | Words come with a sentence and short phrases that use it (搬東西, 搬到台北, 我下個月要搬到學校附近。), written only with characters already learned: over 8,000 so far; a new lesson gets its own soon after its words. They show on the answer side of a card; a drill lets you pick a lesson, browse its phrases, or be given the English and asked for the phrase. |
 | **Dictionary** | Tap any character or word, on a card, in the Library or in the Brain, for its entry: reading, meanings, stroke order, how the character is built, example sentences from the course's own phrases, and the words that use it. The Library's search also looks through a bundled dictionary of 122,000 words (CC-CEDICT), and a word found there goes into My words with one tap. |
 | **Characters** | Stroke-order animation, component breakdown (meaning part and sound part), phonetic series. |
-| **Audio** | Bundled Taiwan voices: Kate (ElevenLabs) for every word and every character, and 曉臻 (female) and 雲哲 (male) for most of them, with the system voice as fallback. |
+| **Audio** | Bundled Taiwan voices: Kate (ElevenLabs) for nearly every word and character (the newest lessons wait for the next recording), and 曉臻 (female) and 雲哲 (male) for most of them, with the system voice as fallback. |
 | **Brain** | A map of every character you know, by lesson and by word type, with a time-lapse; and the TOCFL map: where your words fall in Taiwan's official levels, the Core 1000 meter, each Book 3 lesson by level, and kinds of word. |
 | **Yours** | Set your name, book and lesson in one place; day, night or automatic; the warm Paper palette or a neutral Clean one; six accent colours; study characters in sans, 明體 or 楷體. |
 | **Notion** | Deep links to the lesson pages, and a confidence export (Hard / Learning / Know / Mastered) for the Characters table. |
@@ -55,11 +55,11 @@ sw.js                 service worker: holds each release whole and serves it off
 manifest.webmanifest  install metadata
 voice.html            records a reference sentence for a cloned voice pack
 assets/
-  audio-kate2.*       Taiwan voice Kate (ElevenLabs), every word + character
+  audio-kate2.*       Taiwan voice Kate (ElevenLabs), words + characters
   audio-tw.pack       zh-TW neural voice 曉臻 (female), 1,707 clips: words + characters
   audio-tw-index.json clip offsets into the pack
   audio-tw-m.*        zh-TW neural voice 雲哲 (male), same layout, offered in Settings when present
-  strokes.json        Taiwan's stroke order for 1,151 characters (Ministry of Education)
+  strokes.json        Taiwan's stroke order for 1,269 characters (Ministry of Education)
   radicals.json       which of those strokes are the radical
   hanzi-writer.min.js stroke animation engine
   icon-*.png
@@ -123,7 +123,7 @@ A release is a commit on `main`; GitHub Pages deploys it within a couple of minu
 
 ## Roadmap
 
-- **Books 3 and 4.** Book 3 is being added a few lessons at a time: its word lists from the publisher's 當代中文 app or from the printed book (`tools/import_dangdai.py`, `tools/add_characters.py`). Lessons 1–8 are in; Lessons 9–12 and Book 4 follow. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
+- **Books 3 and 4.** The words and grammar of all twelve lessons of Book 3 are in, from the publisher's 當代中文 app and the printed book (`tools/import_dangdai.py`, `tools/add_characters.py`); the sentences, stories and listening of Lessons 9–12 follow a lesson at a time, then Book 4. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
 - **Your own voice.** A voice pack cloned from a short recording of the learner, built with the open-source BreezyVoice model.
 - **Other learners.** A clean first run, accounts, a deck per person, and sync that sends changes rather than the whole deck.
 

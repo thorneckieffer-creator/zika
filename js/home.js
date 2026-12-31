@@ -132,7 +132,7 @@ function homeEvRow(e,today){
   const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
   if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
   const ready=tmReady(S.cards,e.ids,today), mock=homeMock(e,today);
-  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words, then its patterns':'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
+  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words'+(wpLessonCount(e.l)?', then its patterns':''):'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
     <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */

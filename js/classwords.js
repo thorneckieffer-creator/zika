@@ -61,7 +61,7 @@ const CW_SEG=[['w','can write'],['r','can read'],['m','met'],['s','you said so']
    class day first, then her order */
 function cwWaiting(){
   if(!cwReady()){
-    cwLoad().then(ok=>{if(ok&&view==='rev'&&TS.on&&!TS.cur)tmSitRender();});   /* the offer at the end of a session, once the list is here */
+    cwLoad().then(ok=>{if(ok)tmSitAgain();});   /* the offer at the end of a session, once the list is here */
     return [];
   }
   const mine=lvMine();

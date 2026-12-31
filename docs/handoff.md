@@ -14,7 +14,24 @@ What is still his to do:
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** Lessons 9 to 12 ([lessons-9-12.md](lessons-9-12.md): what he photographs, by when), then what is open in [roadmap.md](roadmap.md).
+**Next:** the rest of Lessons 9 to 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+
+## v106 (prompt 18, Release A): Lessons 9 to 12, the words and the grammar
+
+- **What it is:** 307 words (w1773 to w2079; 2,079 in all), 118 new characters with their strokes and parts, 25 grammar points with a trap and two sentences each, the 聽寫 sets, titles, levels and kinds. All twelve lessons of Book 3 are in the app. [lessons-9-12.md](lessons-9-12.md), [decisions.md](decisions.md).
+- **Built in `.claude/worktrees/book3-new`**, beside prompt 19 in `book3-check`, by the rules in both prompts.
+- **On a copy of his deck of 31 December:** Lesson 9's first set opens on 19 January by itself with 15 words, both when the app was only opened until then and when every day was done; every one of the 2,177 cards, My words, the log and the history are as they were at start-up; the only change is the sweep's last day (14 → 12 February).
+- **Read:** 90 of the volume's 95 items; the other five are the recordings of the listening exercises (sound only) and the pictures of single characters' strokes.
+- **Tested:** the release check; `swtest --from` v105 (23 checks, a v105 deck and a sync code carried across); `storage` on the copy of his deck, every day to 26 February at 90 and 220 answers a day (1.94 MB at most); every scenario in WebKit (244 checks); the harness against v105 (6,190 steps of 239 runs), every kind of difference looked at: the word total, the twelve lessons, the history string longer by one place a word, the sweep's last day, the class words that joined the course, and the five wordings and seven character entries below. The clocks in `taps-backup` and `taps-kept` differ by a minute from run to run, in v105 as well.
+- **On a deck that has never had the older books' spread** (v88, once per deck; the made-up deck of the harness) 396 older cards land up to two weeks earlier than in v105, because 13 and 14 February are open now. His deck had the spread on 26 December, so nothing of his moves.
+- **Three steps of the harness expected the course without these lessons** and were put right: `kate-lines` (eight lessons in Settings' row of Book 3, now twelve) and two steps of `taps-library` (a lesson of Book 3 without words: one is emptied for the test now, since a new book will have such lessons).
+- **The checker's first look found five screens that promised what Lessons 9 to 12 do not have yet** (One listening "from Lesson 9", Two sentences with none to give, the mock test's patterns, "the rest of B3 L10" in Sentences, and the lesson list of Phrases). The rules were put right, not the wording for these four lessons, so Book 4 will not meet them again; `a-lesson-before-its-material` in the harness empties a lesson and holds them to it.
+- **Its second look found three more:** the end of a session, drawn again when the sentences arrive, could wipe a card of the older books (one function draws it again now, `tmSitAgain`, for the class words too, and it looks whether that screen is still up); Ten short phrases did nothing on these lessons; and Brain → Progress was over two screens on the phone from 12 January (the rings are six in a row now, and past five lessons the earlier rows are under a line: at most 1,629 px on the made-up deck at every lesson of Book 3, with My study's line about a step in between showing).
+- **Its third look found three sentences that these lessons made untrue:** the tone coach named a grey line of the native speaker for words Kate has not recorded, Settings said she "has every word", and the Drill menu promised listening for each lesson of Book 3. Put right (the coach's sentence twice: the first one was untrue for phrases Kate says, which the fourth look found), with the labels of the Notion links, which said "this lesson's page" where the notes have none.
+- **Seven character entries named a meaning part the character does not have** (黨 and 貿 of these lessons; 賞, 廚, 憂, 塗, 鬆 from before, 鬆 with the meaning of 松): corrected in `RIGHT` of `tools/add_characters.py`.
+- **The checker passed it on its fifth look** (20:04, 31 December). The four FAILs before were about words on screens, one redraw and Brain's length; none about his deck.
+- **Nobody has checked:** the new sentences and traps by a native speaker; sound (289 of these words have no clip of Kate's); a real iPhone or iPad.
+- **Then:** Releases B to E, one lesson each. The writers' briefs, drafts and doubts are in `~/.cache/zika-book3/`.
 
 ## v105: the automatic backup, a copy a day in the room
 
@@ -99,7 +116,7 @@ What is still his to do:
 - **A device still on v95 knows nothing of `S.slip`** and can leave it out of the deck it sends. Open every device once after a release.
 - **Not tested:** whether the Claude app on his iPhone and iPad opens the link with the question filled in; **Copy the question** is there for that.
 - **The checker:** `verify-app` passed this release (3a6e22581f20) before the last repairs of v94 and v95 were carried into it; with them it was checked as part of v97 (81e8eb8e6da3).
-- **Known, small, for later:** a learner on Book 1 is offered "Two sentences".
+- **Known, small:** a learner on Book 1 was offered "Two sentences" (put right in v106).
 
 ## v95 (prompt 13, Release 5): the writing pad
 
@@ -129,7 +146,7 @@ What is still his to do:
 - **No migration.** A card without a proof is read from what it holds. A device on v92 or older drops nothing: it leaves `k` on the card, and an answer it takes is seen by its date.
 - **Not tested by anyone:** Safari's engine, a real iPhone or iPad, the pinyin keyboard of iOS on the typed answer.
 - **The checker:** `verify-app` passed the fourth state (fingerprint b2d6eabb3ce3, 27 December). Three before it failed; after the third he was told and said to go on until it passes. What they found: Start with an amount in new characters led nowhere; a guessed day was kept as a proof; a crash-course word shown minutes ago could count as held for a week; Today's Start after a Refresh of one lesson; the wall and the dictionary apart on a character. `devices`, `days` and `swtest --from` v92 passed on the same files.
-- **Known, small, for later:** (1) repaired in v94; (2) Brain → Progress passes two screens on the phone once Lesson 8 is there (about 19 January); (3) repaired in v94; (4) Refresh's page counts a word answered "wrong sound" and never yet right as not tested yet; (5) 128 characters that are also words can read differently on the wall (the best word that holds it) and in the entry (the word itself); (6) the time chosen running out on an open card: Today says "Carry on" and the tap opens the end screen (there before v93).
+- **Known, small, for later:** (1) repaired in v94; (2) repaired in v106; (3) repaired in v94; (4) Refresh's page counts a word answered "wrong sound" and never yet right as not tested yet; (5) 128 characters that are also words can read differently on the wall (the best word that holds it) and in the entry (the word itself); (6) the time chosen running out on an open card: Today says "Carry on" and the tap opens the end screen (there before v93).
 
 ## v92 (prompt 13, Release 2): his day, his amount, his study kept
 
@@ -406,7 +423,6 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md) under App
 
 ## What to know
 
-- **Book 3 Lessons 9 to 12 are not in the app.** Their rows in the Library and on Today open a sheet with their dates that says so.
 - **A lesson from the printed book:** photos stay in his iCloud folder untouched; work on copies under `~/.cache/zika-book3/`. Only word metadata goes in the repository: no page, dialogue, reading or example sentence, not even reworded line by line.
 - **The room-code sync still sends whole decks, and since v76 merges them card by card when both hold work.** If a deck is ever imported:
   1. Sync and close the iPad and iPhone first.

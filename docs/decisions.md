@@ -2,6 +2,18 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-31 — v106, Book 3 Lessons 9 to 12: the words and the grammar
+
+- **From the volume, not from photos.** `MBLCECC010` was downloaded that day. Its text was read from a copy; nothing in the publisher's folder was changed.
+- **A name is what the source calls a name.** The volume gives people no part of speech. The importer used to refuse such a row; it now takes the volume's own category, "Names", and refuses everything else as before. Two of the three people in the word lists are real (鄭成功, 蔣介石): their gloss says who they were and when, and nothing more.
+- **斤（台斤）, not (台)斤.** The app takes what stands before a bracket as the word. As printed, the word would have begun with its bracket and counted as having no character to write.
+- **Six words are written like one he already has, and each is a new entry with its own card:** 方便 (V; w220 is the state verb), 下 (V, as in 下訂單; w574, w640, w968), 選擇 (V; w1293 the noun), 全 (determiner; w1659 the adverb), 一般 (attribute; w1287 the adverb), and 代表 twice among the new ones (V in Lesson 9, N in Lesson 12). No older card, id or count is touched.
+- **危險 stays in his My words** where he put it on 13 December, and is a course word of Lesson 10 as well (w1864): the rule of v79. None of the other seventeen class words that joined the course is in his deck.
+- **The 春假 sweep ends on 12 February, not the 14th.** With the real counts the last two days had 122 and 140 writes; now the 13th has 66 and the 14th 87, and the most on any day is 107. The ten days before carry what those two did. A sweep whose days he has set himself is never moved: the two date fields now write `own` on it.
+- **A lesson may be in the app before its material is.** What a screen says of a lesson is asked of the material itself, not of the lesson the class is on: `snLive()` is the latest lesson with sentences, the end of a session offers two sentences only when there are two or one to give, the mock test promises patterns only when the lesson has a pair, `usNear()` is the latest lesson with phrases, and the tone coach names a native line only where it draws one, and says Native only of a person's voice (`tcNative`).
+- **Where the sources differ.** 危險: his class word list writes wēixiǎn, the mainland reading; the book, the Ministry's dictionary, the app and the pinyin of two of his class's own sentences have wéixiǎn, and that is kept. His list is left as he wrote it; one question to his teacher settles it. 頭髮 tóufǎ, 味噌湯 wèizēng tāng, 微整型 wéi zhěngxíng and the spelling 整型 as the book has them. Four slips of the volume are corrected ([content.md](content.md#where-the-content-comes-from)).
+- **The grammar notes of the prompt were written without the pages, and the page won in these places:** 既…又 takes no degree adverb inside; 結果 is only for what has happened, and is as often a plain consequence as a disappointment; 甚至 stands with 連 as often as without; 以及 joins clauses as well as nouns; 由 needs 來 before a verb of one syllable; 方面 and 上 are the same when sides are compared, and part company at law and custom (上) and after a verb phrase (方面).
+
 ## 2026-12-30 — v105, a copy a day in the room
 
 The room holds one deck, the newest. A deck gone wrong is gone wrong on every device within a second, and the copies of v99 are on one device each. So the room keeps dated copies too.

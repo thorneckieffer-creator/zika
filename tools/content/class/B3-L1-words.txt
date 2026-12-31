@@ -52,7 +52,7 @@
 炒蛋 | chǎodàn | scrambled eggs | 說 V 就 V | 12/3 |  |  | ~N
 泡麵 | pàomiàn | instant noodles (mainland 方便面) | 說 V 就 V | 12/3 | 🇹🇼 |  | ~N
 外食 | wàishí | eat out | 說 V 就 V | 12/3 | 🇹🇼 |  | ~Vi
-冰箱 | bīngxiāng | fridge | 說 V 就 V | 12/3 |  |  | ~N
+冰箱 | bīngxiāng | fridge | 說 V 就 V | 12/3 |  | B3 L9 | ~N
 廟 | miào | temple | 說 V 就 V | 12/3 |  | B2 L9 | N
 放鞭炮 | fàng biānpào | set off firecrackers | 說 V 就 V | 12/3 |  | B2 L15 | Ph
 吵 | chǎo | noisy | 說 V 就 V | 12/3 |  | B2 L6 | Vs
@@ -95,7 +95,7 @@
 國籍 | guójí | nationality | 不管 | 12/3 |  |  | ~N
 永久居留 | yǒngjiǔ jūliú | permanent residence | 不管 | 12/3 |  |  | ~N
 就業金卡 | jiùyè jīnkǎ | Taiwan Employment Gold Card | 不管 | 12/3 |  |  | ~N
-競爭 | jìngzhēng | competition | 不管 | 12/3 |  |  | ~N
+競爭 | jìngzhēng | competition | 不管 | 12/3 |  | B3 L9 | ~N
 好處 | hǎochù | benefit ↔ 壞處 huàichù — downside | 不管 | 12/3 |  | B2 L8 | N
 垃圾食物 | lèsè shíwù | junk food (垃圾 lèsè; mainland lājī) | 不管 | 12/3 | 🇹🇼 |  | ~N
 馬拉松 | mǎlāsōng | marathon | 不管 | 12/3 |  |  | ~N
@@ -113,7 +113,7 @@
 省立 | shěnglì | provincial | Schools | 12/3 |  |  | ~Vs-attr
 市立 | shìlì | municipal | Schools | 12/3 |  |  | ~Vs-attr
 國立 | guólì | national | Schools | 12/3 |  |  | ~Vs-attr
-公立 | gōnglì | public ↔ 私立 | Schools | 12/3 |  |  | ~Vs-attr
+公立 | gōnglì | public ↔ 私立 | Schools | 12/3 |  | B3 L10 | ~Vs-attr
 國中 | guózhōng | junior high, ages 13–15 (mainland 初中) | Schools | 12/3 | 🇹🇼 | B3 L8 | ~N
 學習情形 | xuéxí qíngxíng | how a student is getting on | Schools | 12/3 |  |  | ~N
 專業 | zhuānyè | professional, specialised | Schools | 12/3 |  | B2 L14 | N
@@ -174,7 +174,7 @@
 口試 | kǒushì | oral test | Class, tests and rules | 12/2 |  | B3 L1 | N
 隨機 | suíjī | at random, unplanned (≠ 隨便) | Class, tests and rules | 12/2 |  |  | ~Adv
 缺課時間 | quē kè shíjiān | hours of class missed | Class, tests and rules | 12/2 |  |  | ~N
-政府 | zhèngfǔ | government | Class, tests and rules | 12/2 |  |  | ~N
+政府 | zhèngfǔ | government | Class, tests and rules | 12/2 |  | B3 L9 | ~N
 羨慕 | xiànmù | envy (what you can't do yourself) | Class, tests and rules | 12/2 |  | B3 L1 | Vst
 用功 | yònggōng | hard-working | Class, tests and rules | 12/2 |  | B3 L1 | Vs
 被當 | bèi dàng | fail a course | Class, tests and rules | 12/2 | 🇹🇼 |  | ~Ph
@@ -182,7 +182,7 @@
 國際關係 | guójì guānxì | international relations | Class, tests and rules | 12/2 |  | B2 L14 | Ph
 計程車 | jìchéngchē | taxi (mainland 出租车) | If things go wrong | 12/2 | 🇹🇼 | B1 L8 | Ph
 司機 | sījī | driver | If things go wrong | 12/2 |  |  | ~N
-告 | gào | sue | If things go wrong | 12/2 |  |  | ~V
+告 | gào | sue | If things go wrong | 12/2 |  | B3 L10 | ~V
 找得回來 | zhǎo de huílái | can get it back | If things go wrong | 12/2 |  |  | ~Ph
 發生 | fāshēng | happen | If things go wrong | 12/2 |  | B2 L13 | Vp
 車禍 | chēhuò | car accident | If things go wrong | 12/2 |  |  | ~N
@@ -213,7 +213,7 @@
 擔心 | dānxīn | worry | Worry and fear | 12/2 |  | B3 L1 | Vst
 蟑螂 | zhāngláng | cockroach | Worry and fear | 12/2 |  |  | ~N
 答應 | dāyìng | agree to, say yes (mainland dāying) | Worry and fear | 12/2 | 🇹🇼 | B2 L4 | V
-危險 | wēixiǎn | dangerous | Worry and fear | 12/2 |  |  | ~Vs
+危險 | wēixiǎn | dangerous | Worry and fear | 12/2 |  | B3 L10 | ~Vs
 經濟 | jīngjì | economy | Jobs, money, family | 12/2 |  | B2 L14 | N
 學費 | xuéfèi | tuition | Jobs, money, family | 12/2 |  | B1 L12 | N
 租房子 | zū fángzi | rent a place | Jobs, money, family | 12/2 |  |  | ~Ph
@@ -225,7 +225,7 @@
 能力 | nénglì | ability | Jobs, money, family | 12/2 |  | B2 L14 | N
 語言能力 | yǔyán nénglì | language ability | Jobs, money, family | 12/2 |  |  | ~N
 習慣 | xíguàn | get used to | Jobs, money, family | 12/2 |  | B3 L4 | N
-飲食 | yǐnshí | diet, food | Food | 12/2 |  |  | ~N
+飲食 | yǐnshí | diet, food | Food | 12/2 |  | B3 L11 | ~N
 鹹 | xián | salty | Food | 12/2 |  | B2 L12 | Vs
 蔬菜 | shūcài | vegetables | Food | 12/2 |  | B3 L6 | ~N
 豐富 | fēngfù | rich, plentiful | Food | 12/2 |  |  | ~Vs
@@ -266,7 +266,7 @@
 離校手續 | líxiào shǒuxù | leaving-school formalities | 換班 and the forms | 12/1 |  |  | ~N
 蓋章 | gài zhāng | stamp (a document) | 換班 and the forms | 12/1 |  |  | ~V-sep
 複雜 | fùzá | complicated (opp. 簡單) | 換班 and the forms | 12/1 |  | B2 L2 | Vs
-合理 | hélǐ | reasonable | 換班 and the forms | 12/1 |  |  | ~Vs
+合理 | hélǐ | reasonable | 換班 and the forms | 12/1 |  | B3 L10 | ~Vs
 主任 | zhǔrèn | director | 換班 and the forms | 12/1 |  | B2 L4 | N
 程度 | chéngdù | level | 換班 and the forms | 12/1 |  |  | ~N
 跳級 | tiàojí | skip a level | 換班 and the forms | 12/1 |  |  | ~V-sep
@@ -292,7 +292,7 @@
 獎學金 | jiǎngxuéjīn | scholarship | School rules and the visa | 12/1 |  | B1 L12 | N
 不到 | búdào | under, less than (＋ number) | Numbers: under, nearly, over | 12/1 |  |  | ~Ph
 將近 | jiāngjìn | nearly (＋ number, feels big) | Numbers: under, nearly, over | 12/1 |  |  | ~Adv
-超過 | chāoguò | exceed, more than | Numbers: under, nearly, over | 12/1 |  |  | ~V
+超過 | chāoguò | exceed, more than | Numbers: under, nearly, over | 12/1 |  | B3 L10 | ~V
 定期票 | dìngqípiào | monthly transit pass (期 read qí in Taiwan) | Getting around | 12/1 | 🇹🇼 |  | ~N
 免費 | miǎnfèi | free (of charge) | Getting around | 12/1 |  |  | ~Vs
 便宜沒好貨 | piányí méi hǎo huò | cheap things are never good, you get what you pay for | Not grouped |  |  |  | ~Ph

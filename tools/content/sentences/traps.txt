@@ -66,3 +66,28 @@ g38-5 | 起 closes the time phrase and 從 opens it: 從明天起, not ✗ 從�
 g38-6 | 卻 never goes before the subject: ✗ 卻他沒來 → 他卻沒來; 可是 and 但是 can stand in front of the subject, 卻 cannot.
 g38-7 | 而 takes the place of 所以 and sits right before the second verb, with one subject for both halves: 他因為生病而沒來, ✗ 他因為生病而所以沒來.
 g38-8 | This 經過 takes a process and a result must follow: 經過多年的努力，他成功了; with a place after it, it is only the verb “to pass”: 經過學校.
+g39-1 | 靠 is leaning on something for a result; for simply using a thing say 用: 請用黑色的筆寫, not ✗ 請靠黑色的筆寫.
+g39-2 | No 很 in front of the quality: 既便宜又好吃, not ✗ 既很便宜又很好吃. A good point against a bad one takes 可是: 很好吃，可是很貴.
+g39-3 | The number goes before 以內: 三天以內, not ✗ 以內三天. 不到 usually goes in front: 不到三天.
+g39-4 | The part comes before 占 and its share after it: 女同學占七成, not ✗ 七成占女同學. The other way round it is 是: 七成是女同學.
+g39-5 | After 在 the noun cannot stand alone: 在價格上差不多, not ✗ 在價格差不多. Without 在, 價格上差不多 and plain 價格差不多 are both right.
+g39-6 | The person needs 給: 給我帶來很多麻煩 or 帶給我很多麻煩, not ✗ 帶來我很多麻煩.
+g39-7 | 結果 tells what has already come of something, so it never leads into advice or a request: 下雨了，所以別出去了, not ✗ 下雨了，結果別出去了.
+g40-1 | 至於 changes the topic; it is not “about”: 我想跟你談談房租的事, not ✗ 我想跟你談談至於房租.
+g40-2 | An undecided action goes in as a question: 他會不會來要看他忙不忙, not ✗ 他會來要看他忙不忙. A noun can stand as it is: 價格要看大小.
+g40-3 | Not for one stretch of time: 他昨天一直在睡覺, not ✗ 他昨天一向在睡覺. And not for the future: 我會一直等你, not ✗ 我會一向等你.
+g40-4 | For whose view it is, say 對…來說: 這件事對你來說重要嗎？, not ✗ 這件事拿你來說重要嗎？
+g40-5 | An action done to someone takes 被: 他被車撞了, not ✗ 他受車撞了. And 很 goes before 受, not after it: 他很受歡迎, not ✗ 他受很歡迎.
+g40-6 | It sounds like a complaint, so do not thank or praise with it: 他常常幫我的忙 is thanks; 他動不動就幫我的忙 sounds as if you wished he would stop.
+g41-1 | No 嗎 with it: 你到底去不去？, not ✗ 你到底去嗎？ And not ✗ 誰到底要去？, but 到底誰要去？
+g41-2 | 甚至 goes one step further (他累得甚至站不起來); 至於 changes the topic (至於明天，再說吧). They look alike and are never exchanged.
+g41-3 | For the result of a fact you state yourself use 所以: 下雨了，所以我們不去了, not ✗ 下雨了，這麼說我們不去了. Inside a sentence 這麼說 is plain “say so”: 你不能這麼說.
+g41-4 | 跟歷史有關的書, not ✗ 有關跟歷史的書. Without 跟, 有關歷史的書 is right too.
+g41-5 | Both 不 stay: 不得不去 is “have to go”. Without the second 不 it turns into “must not go”.
+g41-6 | It is for writing and for lists. Talking to a friend, say 我跟他去看電影, not ✗ 我以及他去看電影.
+g42-1 | 而已 comes at the very end: 我只不過問問而已, not ✗ 我只不過而已問問. In talk you will mostly hear 我只是問問而已.
+g42-2 | 由 hands out a job; what was done to something takes 被: 蛋糕被弟弟吃掉了, not ✗ 蛋糕由弟弟吃掉了.
+g42-3 | It is a yes-or-no question already, so 為什麼 and 去不去 do not go with it: 難道你不想來嗎？, not ✗ 難道你為什麼不來？
+g42-4 | “About” goes in front of 滿, not after it: 差不多滿一年了, not ✗ 滿差不多一年了.
+g42-5 | When you do something for people as a service it is 為: 請你為大家介紹一下, not ✗ 請你為了大家介紹一下. With a person 為了 is “for the sake of”: 我這麼做都是為了你.
+g42-6 | After 這, 各 and 哪 only 方面 fits: 他在這方面很有經驗, not ✗ 他在這上很有經驗.

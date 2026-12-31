@@ -154,6 +154,8 @@ function notionSec(ln,k){const N=notion3(), r=N&&N.L[ln];return (r&&r.s&&r.s[k])
 function notionGram(id,ln){const N=notion3();return (N&&N.g&&N.g[id])||notionLesson(ln);}
 function notionA(url,txt){return url?`<a class="nlink" href="${esc(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${txt||'Notion ↗'}</a>`:'';}
 function notionLink(ln,txt){return notionA(notionLesson(ln),txt);}
+/* what a link of Book 3 opens, as he is told it: the point's own heading, the lesson's page, or the book's index when his notes have no page for it yet */
+function notionSay(ln,id){const N=notion3();const p=N&&N.L[ln]&&N.L[ln].p, g=id&&N&&N.g&&N.g[id];return 'Notion ↗ '+(g&&g!==p?'this point':p||g?'this lesson’s page':'Book 3');}
 function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function isStandalone(){return !!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
 
