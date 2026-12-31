@@ -740,6 +740,7 @@ export const scenarios = [
   lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
   lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi que zaojiu', '學徒', '夢想'),
   lessonPractice(9, '2027-01-19T09:30:00+08:00', 7, 'jieguo kao yinei', '訂購', '貨比三家不吃虧'),
+  lessonPractice(10, '2027-01-25T09:30:00+08:00', 6, 'naduilai shoubei yixiang', '危險', '整型'),
   /* v107: after an answer, "Next" is in sight at his iPad's size without scrolling, for every sentence of every pair: it is held at the
      bottom edge, and what it would hide of the explanation is less than a line (WebKit's lines are a little taller than Chrome's). */
   { name: 'pair-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
@@ -752,6 +753,26 @@ export const scenarios = [
         if (under.length) throw new Error('pair fit: more than a line of the explanation is under Next: ' + under.join(' · '));
         if (bad.length) throw new Error('pair fit: Next is under the edge at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.join(' · '));
         return out;` }] },
+  /* v108: an everyday word of a story (EVERYDAY, js/text.js) is one piece in every story, and its tap opens the entry of the word */
+  { name: 'story-everyday', fixture: 'deck', local: unlinked, at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
+    { name: 'every-one-has-an-entry', js: `const seen = new Map(), bad = []; startDrill('story');
+        for (const l of rdLessons()) READINGS[l].forEach((p, i) => { for (const s of rdSegment(p.zh, l, p.own)) if (!s.p && !s.w && !s.o && s.t.length > 1) seen.set(s.t, [l, i]); });
+        for (const [t, [l, i]] of seen) { RD.ln = l; rdOpen(i); const k = RD.segs.findIndex(s => s.t === t); rdTap(k); const g = document.querySelector('.rd-gloss'); g.querySelector('.link').click(); await new Promise(r => __realSetTimeout(r, 60));
+          if (dcTop() !== t || !dcIsOpen()) bad.push(t + ' opens ' + dcTop()); dcClose(); }
+        if (bad.length) throw new Error('everyday words: ' + bad.join(' · ')); if (seen.size < 5) throw new Error('everyday words: only ' + [...seen.keys()]); return [...seen.keys()].join(' ')` },
+    /* tools/content/story-words.txt: every place it names is a piece of its own, a tap says what it means there, and only the lesson's own words go to the hard list */
+    { name: 'said-as-it-is-meant', js: `const bad = [], out = []; let n = 0, links = 0; go('drill'); startDrill('story');
+        /* the card's three targets (the word, its speaker, its entry) lie apart, whole and in the card: at first the entry's lay over the speaker's lower third */
+        const apart = t => { const g = document.querySelector('.rd-gloss'), G = g.getBoundingClientRect(), hit = [...g.querySelectorAll('.spk,.rd-entry,b')].map(e => [e, e.getBoundingClientRect()]);
+          for (const [e, r] of hit) { if (r.left < G.left || r.right > G.right || r.top < G.top || r.bottom > G.bottom + 1) bad.push(t + ': ' + e.className + ' leaves the card');
+            for (const [f, q] of hit) if (e !== f && r.left < q.right - 0.5 && q.left < r.right - 0.5 && r.top < q.bottom - 0.5 && q.top < r.bottom - 0.5) bad.push(t + ': ' + e.className + ' lies on ' + f.className);
+            if (e.matches('.rd-entry')) { links++; if (r.height < 40 || r.height > 60) bad.push(t + ': its entry is ' + Math.round(r.height) + ' px high'); } } };
+        for (const l of rdLessons()) READINGS[l].forEach((p, i) => { RD.ln = l; rdOpen(i); RD.segs.forEach((s, k) => { if (!s.p && !s.w && !s.o && s.t.length > 1) { rdTap(k); apart(s.t); } }); });
+        for (const l of rdLessons()) READINGS[l].forEach((p, i) => { const own = p.own || []; if (!own.length) return; RD.ln = l; rdOpen(i); const at = RD.segs.map((s, k) => k).filter(k => RD.segs[k].o);
+          if (at.length !== own.length) bad.push(p.t + ': ' + at.length + ' of ' + own.length + ' stand'); out.push(p.t + ' ' + at.length);
+          for (const k of at) { n++; const s = RD.segs[k]; rdTap(k); const g = document.querySelector('.rd-gloss').innerText; if (!g.includes(s.o.m) || !g.includes(s.t)) bad.push(s.t + ' says ' + g); apart(s.t); if (s.o.q && document.querySelector('.rd-gloss .spk')) bad.push(s.t + ' has a speaker'); if (!s.o.e && document.querySelector('.rd-gloss .rd-entry')) bad.push(s.t + ' has a link'); if (s.o.e) { document.querySelector('.rd-gloss b.dcc').click(); if (dcTop() !== s.t) bad.push(s.t + ' opens ' + dcTop()); dcClose(); } if (RD.unk.has(k) !== !!s.w || (s.w && s.w.l !== l)) bad.push(s.t + ' and the hard list'); }
+          if (document.documentElement.scrollWidth > innerWidth) bad.push(p.t + ' is wider than the window'); });
+        if (bad.length) throw new Error('story words: ' + bad.slice(0, 8).join(' · ')); if (n < 60 || links < 20) throw new Error('story words: only ' + n + ', ' + links + ' links'); return [out, links]` }] },
   /* v107: 填一填 on Easy always has four choices, the word among them and none twice, for every sentence there is (貨比三家不吃虧
      had one: no word of its lesson was near its length) */
   { name: 'fill-choices', fixture: 'deck', local: unlinked, sizes: ['phone'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [

@@ -907,3 +907,69 @@ side: 用 | 我們用豬肉包了一百個餃子。 | We made a hundred dumpling
 你___舊報紙把杯子包起來，寄的時候就不會破了。 | 用 | Wrap the cups in old newspaper, and they won't break in the post. | The material in your hand → 用.
 那家麵店能開三十年，___的是味道，不是廣告。 | 靠 | What has kept that noodle shop open for thirty years is its flavour, not advertising. | What its success depended on → 靠的是….
 這件外套請___冷水洗，水太熱會洗壞。 | 用 | Please wash this coat in cold water; water that's too hot will ruin it. | What you wash it with → 用.
+
+# Book 3 Lesson 10 (31 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). 一向／一直／從來 has three choices, but
+# 一直 is not offered where 一向 is the answer, since people say 一直 of a habit too; nor beside a 從來 where 一直沒…過 can be
+# said (what one has been waiting for). 一直 stands against 從來 only in 沒這麼…過, about something that has just happened.
+# 從來不 is not asked, since 一向不 says it as well. 受／被: 很被重視, 被人尊敬, 被他影響 are said, so every 受 has something
+# that 被 cannot have: 的 before the noun (學生的歡迎), 了 or 到 after it, 大 before it. 拿…來說／對…來說: every 拿 has the
+# general statement before it and facts after it; a 對 is where no example can stand: 每個人, inside a description
+# (一個對醫生來說很普通的手術), in the middle of a question, at the very end after 尤其是.
+== yixiang | 一向／一直／從來 | 1.15 → 3.10
+choices: 一向 / 一直 / 從來
+test: A habit up to now → 一向. One stretch without a break, or still to come → 一直. Not once, ever → 從來.
+points: 一向=g40-3 從來=g34-4
+side: 一向 | 我室友一向十點就睡覺。 | My roommate always goes to bed at ten.
+side: 一直 | 我室友從昨天晚上一直睡到現在。 | My roommate has been asleep since last night.
+side: 從來 | 我室友從來沒熬過夜。 | My roommate has never stayed up all night.
+我爸爸___六點就起床，放假也一樣。 | 一向 | My father always gets up at six, even on days off; that's just how he is. | A habit up to now → 一向. 從來 wants 沒 or 不 after it. | 一向/從來
+昨天晚上外面___有救護車的聲音，吵得我睡不著。 | 一直 | There were ambulance sirens outside all last night without a break, and the noise kept me awake. | One night, without a break → 一直. 一向 is a habit.
+我___沒坐過救護車，昨天是第一次。 | 從來 | I had never been in an ambulance in my life; yesterday was the first time. | 沒…過, not once ever → 從來. | 一向/從來
+房東___五號才來收房租，這個月卻一號就來了。 | 一向 | Our landlord always waits until the fifth to come for the rent, yet this month he turned up on the first. | The way he has always done it, broken this month with 卻 → 一向. | 一向/從來
+昨天跟同學去爬山，走了十個小時，我___沒這麼累過。 | 從來 | Yesterday I went hiking with my classmates and we walked for ten hours; I've never been so tired in my life. | 沒這麼…過, not once ever until then → 從來.
+你放心去動手術，我會___在外面等你。 | 一直 | Don't worry, go and have your operation; I'll be waiting outside the whole time. | Still to come, after 會 → 一直. 一向 only looks back.
+我同學這個星期___熬夜，今天上課的時候睡著了。 | 一直 | My classmate has been staying up late all this week, and today she fell asleep in class. | Only this week → 一直. 一向 is how someone always lives.
+從這裡___走，走到底就是急診室。 | 一直 | Keep going straight on from here; the emergency room is at the very end. | On and on in one direction, without stopping → 一直走.
+他個性很好，我___沒看過他罵人。 | 從來 | He's very good-natured; I've never once seen him yell at anyone. | 沒…過, not once ever → 從來. | 一向/從來
+她從昨天晚上到現在___沒吃東西，你去買一點粥給她吧。 | 一直 | She has gone without food ever since last night; go and buy her some congee. | From last night until now → 一直. 從來沒 is never in her life.
+我___沒這麼生氣過，他撞了人，卻連一句對不起都沒說。 | 從來 | I've never been so angry in my life: he ran into someone and didn't even say sorry. | 沒這麼…過, not once ever until then → 從來.
+我買東西___先比價再決定，所以很少吃虧。 | 一向 | I always compare prices before I decide what to buy, so I seldom lose out. | The way I have always shopped → 一向. | 一向/從來
+
+== shoubei | 受／被 | 2.11 → 3.10
+choices: 受 / 被
+test: Is it something you get: how well people take to you, or an influence (學生的歡迎, 病人的尊敬, 他的影響)? → 受. It is a verb of its own: 很 and 大 can stand before it, 了 and 到 after it. Or an action done to someone or something (撞倒, 罵了一頓, 拿走, 錄取)? → 被.
+points: 受=g40-5 被=g26-1
+side: 受 | 他在學校很受歡迎。 | He is very popular at school: it is how people feel about him.
+side: 被 | 他在學校被人打了。 | He got hit at school: somebody did it to him.
+這位老師很___學生的歡迎，她的課每次都坐滿了人。 | 受 | This teacher is very popular with the students; her class is full every time. | 學生的歡迎, with 的, is something she gets → 受. After 被 there would have to be an action.
+我表哥過馬路的時候___機車撞倒了，幸虧沒有骨折。 | 被 | My cousin was knocked down by a scooter while crossing the road; luckily nothing was broken. | 撞倒 is something done to him → 被.
+我從小就喜歡看棒球，是___了父親的影響。 | 受 | I've loved watching baseball since I was small; that's my father's influence. | 父親的影響 is something I got from him → 受了. 被 never has 了 right after it.
+小王上課又玩手機，___老師罵了一頓。 | 被 | Xiao Wang was playing with his phone in class again and got a telling-off from the teacher. | 罵 is something done to him → 被.
+林醫生在這家醫院工作了三十年，非常___病人的尊敬。 | 受 | Dr. Lin has worked at this hospital for thirty years and is deeply respected by the patients. | 病人的尊敬, with 的, is something the doctor gets → 受. After 被 there would have to be an action.
+外面下著大雨，我放在門口的雨傘卻___人拿走了。 | 被 | It was pouring outside, and somebody had taken the umbrella I'd left by the door. | 拿走 lands on the umbrella → 被.
+___到颱風的影響，今天下午的高鐵都停開了。 | 受 | Because of the typhoon, all the high-speed trains this afternoon were cancelled. | 颱風的影響 is what reaches the trains → 受到. 被 never has 到 right after it.
+我姐姐面試了三次，終於___那家公司錄取了。 | 被 | My sister had three interviews, and in the end that company took her on. | 錄取 is something the company does to her. It is good news, and still an action → 被.
+這個樂團在日本也大___歡迎，票一下子就賣完了。 | 受 | This band is a big hit in Japan too; the tickets sold out in no time. | How people take to them → 大受歡迎. 大 cannot stand before 被.
+我放在冰箱裡的蛋糕___室友吃掉了。 | 被 | The cake I put in the fridge got eaten by my roommate. | 吃掉 lands on the cake → 被.
+室友每天去健身房，我___了他的影響，也開始運動了。 | 受 | My roommate goes to the gym every day, and under his influence I've started exercising too. | 他的影響 is something I get → 受了. 被 never has 了 right after it.
+昨天半夜，樓上的鄰居___救護車送到醫院去了。 | 被 | In the middle of last night, our upstairs neighbour was taken to the hospital by ambulance. | 送到醫院 is something done to the neighbour → 被.
+
+== naduilai | 拿…來說／對…來說 | 3.4 → 3.10
+choices: 拿 / 對
+test: One case that shows what was just said ("take …") → 拿. The people whose view or feeling it is ("to me", "for a beginner") → 對.
+points: 拿=g40-4 對=g34-7
+side: 拿 | 我們班的人都很忙。拿小王來說，他有三份工作。 | Everyone in our class is busy. Take Xiao Wang: he has three jobs.
+side: 對 | 對小王來說，有三份工作很平常。 | To Xiao Wang, having three jobs is nothing special.
+台北的房租真的很貴。___我住的小套房來說，一個月就要一萬五。 | 拿 | Rents in Taipei are really high. Take the little studio I live in: it's fifteen thousand a month. | One case that shows the rents are high → 拿. A studio has no point of view.
+誰都想找一份好工作。可是___每個人來說，「好」的意思都不一樣。 | 對 | Everyone wants to find a good job. But "good" means something different to each person. | It is how each person sees it → 對. 每個人 is everybody, so it cannot be one example.
+我們班的同學都很用功。___小林來說吧，他每天晚上都在圖書館讀到十點。 | 拿 | Everyone in our class studies hard. Take Xiao Lin: he's in the library studying until ten every night. | A person can be the example too: he shows what was just said → 拿. 拿…來說吧 often brings in an example.
+這只是一個___醫生來說很普通的手術，可是我還是緊張得睡不著。 | 對 | It's only an operation that is routine for doctors, but I'm still too nervous to sleep. | Routine for whom? For doctors → 對. It is part of the description of 手術, where an example cannot stand.
+有的工作待遇很好，可是沒有自己的時間。___我表哥來說吧，他一個月賺十萬，卻已經三個月沒休假了。 | 拿 | Some jobs pay well but leave you no time of your own. Take my cousin: he makes a hundred thousand a month, yet he hasn't had a day off in three months. | The cousin is the case that shows it → 拿.
+爬這座山___你來說會不會太累？你的腳才剛好。 | 對 | Won't climbing this mountain be too much for you? Your foot has only just healed. | Too much for whom? For you → 對.
+宿舍有些規則很不合理。___洗衣服來說，晚上八點以後就不能洗了。 | 拿 | Some of the dorm rules are quite unreasonable. Take laundry: you can't do any after eight in the evening. | One rule as the example → 拿.
+在台灣看病不算貴，尤其是___有健保的學生來說。 | 對 | Seeing a doctor in Taiwan isn't expensive, especially for students with health insurance. | Not expensive for whom? For them → 對. After 拿…來說 the facts of the example would have to follow.
+運動的時候很容易受傷。___打籃球來說，我這個月就已經跌倒三次了。 | 拿 | It's easy to get hurt playing sports. Take basketball: I've already fallen three times this month. | One sport as the example → 拿.
+我知道這點傷___你來說不算什麼，可是你還是得去給醫生看看。 | 對 | I know a little injury like this is nothing to you, but you still have to let a doctor take a look. | Nothing to whom? To you, the way you see it → 對.
+我同學在急診室上班，忙得要命。___昨天來說，她從早上七點工作到半夜，連吃飯的時間都沒有。 | 拿 | My classmate works in an emergency room and is terribly busy. Take yesterday: she worked from seven in the morning until midnight without even time to eat. | One day as the example → 拿.
+薪水少一點沒關係，我只想做___我來說有意思的工作。 | 對 | I don't mind if the pay is a bit lower; I just want to do work that is interesting to me. | Interesting to whom? To me → 對. It is part of the description of 工作, where an example cannot stand.

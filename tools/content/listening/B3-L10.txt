@@ -1,0 +1,109 @@
+# lesson: B3 L10
+# Book 3 Lesson 10: injuries and hospitals, work and pay, looks and confidence. Original listening items, written for 字卡.
+# 得 "must" is forced to děi, 長 to zhǎng in 長好, 長得帥 and 學長, 悶 "bored" to mèn (the course's 悶 mēn is "stuffy").
+# 樓梯 (stairs) is the new word of d2 and 鑰匙 (key) of d6: they have characters not met yet.
+
+== d1 | dialogue | Can I play on Saturday?
+A: 你的腳現在怎麼樣了？走路還會痛嗎？ | How is your foot now? Does it still hurt to walk?
+B: 走路不會痛了，可是走得太久，受傷的部位還是不太舒服。醫生，這個星期六我們班有一場籃球比賽，我可以參加嗎？ | Walking doesn't hurt any more, but if I walk for too long the injured part is still a bit uncomfortable. Doctor, my class has a basketball game this Saturday. Can I play?
+A: 你看這張片子，骨折的地方還沒完全長(zhǎng)好。現在就去打球，萬一再撞到，可能就得(děi)開刀了。 | Look at this film: the fracture hasn't completely healed yet. If you play now and happen to knock it again, you might need surgery.
+B: 開刀？那我不敢打了。什麼時候才可以打呢？ | Surgery? Then I wouldn't dare. So when can I play?
+A: 要看恢復的情況。一般人平均要八個星期，你才過了五個星期。下個月你再來照一次X光，沒有問題就可以打了。 | It depends on how it heals. For most people it takes eight weeks on average, and you're only five weeks in. Come back next month for another X-ray, and if there's no problem you can play.
+B: 還要等那麼久啊？這幾個星期什麼運動都不能做，我都快悶(mèn)死了。游泳可以嗎？ | I still have to wait that long? I haven't been able to do any sport these past few weeks, and I'm going out of my mind with boredom. Is swimming all right?
+A: 游泳可以，在水裡，腳的負擔比較輕。不過，一次最好不要超過半個小時。 | Swimming is fine; there's less load on your foot in the water. But it's best not to go over half an hour at a time.
+B: 太好了！至於星期六的比賽，我就坐在旁邊幫同學加油吧。 | Great! As for Saturday's game, I'll just sit on the side and cheer my classmates on.
+q: 醫生為什麼不讓B參加星期六的比賽？ | Why won't the doctor let B play in Saturday's game? | 他那天得(děi)去照X光 | 他打球的時候又撞到了腳 | *他骨折的地方還沒好 | 他下個月要開刀
+q: B什麼時候可以再打籃球？ | When can B play basketball again? | *下個月照了X光，沒有問題以後 | 受傷五個星期以後 | 開完刀以後 | 等他走路不會痛了
+q: 這個星期六B會做什麼？ | What will B do this Saturday? | 去游半個小時的泳 | 在家裡休息 | 去醫院看片子 | *去看同學比賽
+
+== d2 | dialogue | Knocked down on the stairs
+A: 你的臉色比前天好多了。手還痛嗎？ | You look a lot better than you did the day before yesterday. Does your hand still hurt?
+B: 還有一點，不過已經不用打止痛針了。醫生說手術很順利，後天就可以出院。 | A little, but I don't need painkilling injections any more. The doctor says the operation went smoothly, and I can leave hospital the day after tomorrow.
+A: 那就好。那天是怎麼回事？我只聽說你在樓梯上被人撞倒了。 | That's good. What happened that day? All I heard was that someone knocked you down on the stairs.
+B: 是小林。他怕期中考遲到，一邊看手機，一邊往樓下跑，沒看到我，就把我撞倒了。 | It was Xiao Lin. He was afraid of being late for the mid-term and was running downstairs looking at his phone; he didn't see me and knocked me over.
+A: 這也太誇張了吧！要是我的話，一定氣得不想再看到他。 | That's really too much! If it were me, I'd be so angry I wouldn't want to see him again.
+B: 我本來也很生氣，手痛得要命，連筆都不能拿。可是他馬上叫了救護車，還陪我在急診室等到晚上，自己的考試也沒去考。這幾天他每天都帶筆記來給我看。 | I was angry too at first; my hand hurt terribly, and I couldn't even hold a pen. But he called an ambulance at once, and he waited with me in the emergency room until evening and missed his own exam. These past few days he has brought me his notes every day.
+A: 這樣的話，也不能都怪他。那你們兩個的期中考怎麼辦？ | In that case you can't put all the blame on him. So what's going to happen about your mid-terms, the two of you?
+B: 我已經打電話跟老師說明了那天的情況。老師說，下個星期小林考筆試；我的手還不能寫字，就改成口試。 | I've already phoned the teacher and explained what happened that day. She says Xiao Lin will do the written test next week; my hand can't write yet, so mine will be an oral instead.
+new: 樓梯 | lóutī | stairs
+q: B是怎麼受傷的？ | How did B get hurt? | 他怕考試遲到，跑得太快跌倒了 | *小林往樓下跑的時候把他撞倒了 | 他一邊看手機一邊下樓，沒看到小林 | 他在急診室的樓梯上跌倒了
+q: B後來為什麼不生小林的氣了？ | Why did B stop being angry with Xiao Lin? | 小林幫他打電話給老師 | 他的手已經完全不痛了 | *小林陪他去急診室，還天天帶筆記來 | 小林答應下個星期跟他一起考口試
+q: 下個星期B為什麼考口試？ | Why is B having an oral test next week? | *他的手還不能寫字 | 他那天考試遲到了 | 他還沒看完小林的筆記 | 那個時候他還沒出院
+
+== d3 | dialogue | Dinner is off again
+A: 喂，你到了沒有？我已經在餐廳門口了。 | Hello? Are you here yet? I'm already outside the restaurant.
+B: 對不起，我今天又不能去了。剛剛附近出了大車禍，救護車一次送來六個病人，我們都不能下班。 | I'm sorry, I can't come today either. There has just been a big car accident nearby; the ambulances brought in six patients at once, and none of us can go home.
+A: 又來了！這個月你動不動就說不能來，上次是同事生病，這次是車禍。你們不是一天只工作八個小時嗎？ | Not again! This month you've been cancelling at the drop of a hat: last time a colleague was ill, and this time it's an accident. Aren't you only supposed to work eight hours a day?
+B: 規定是這樣，可是急診室的情況，誰也說不準。我早上七點上班，到現在已經超過十二個小時了，中午只吃了一個麵包。 | Those are the rules, but nobody can say what will happen in an emergency room. I started at seven this morning, so it's been over twelve hours already, and all I had for lunch was a bun.
+A: 什麼？只吃了一個麵包？太不合理了吧！這樣下去，你自己也要住院了。 | What? Only a bun? That's just not reasonable! If this goes on, you'll end up in hospital yourself.
+B: 沒辦法，等這幾個病人沒有危險了，我才走得開。你別等我，自己先吃吧。 | It can't be helped. I can't get away until these patients are out of danger. Don't wait for me; go ahead and eat.
+A: 我一個人吃有什麼意思？這樣吧，我去買兩個便當，八點送到醫院門口。你出來吃十分鐘，總可以吧？ | What fun is it eating by myself? How about this: I'll buy two lunchboxes and bring them to the hospital entrance at eight. You can come out and eat for ten minutes, surely?
+B: 十分鐘應該可以。你真好！下個星期我休假，一定請你吃大餐。 | Ten minutes should be all right. You're so kind! I have time off next week, and I'll definitely treat you to a big meal.
+q: B今天為什麼不能去餐廳？ | Why can't B go to the restaurant today? | *醫院一下子來了很多受傷的人 | 他得(děi)幫生病的同事上班 | 他去餐廳的路上出了車禍 | 他忘了今天要跟A吃飯
+q: B今天工作多久了？ | How long has B been working today? | 不到八個小時 | *十二個多小時 | 七個小時 | 十個小時
+q: A最後決定怎麼做？ | What does A decide to do in the end? | 在餐廳等B下班 | 自己一個人先吃 | 下個星期再請B吃大餐 | *買便當去醫院跟B一起吃
+
+== d4 | dialogue | Good money, no weekends
+A: 有一家公司想請我去打工，一個小時三百五，過年過節還有兩倍的薪水！ | A company wants me to come and work for them part-time: three hundred and fifty an hour, and double pay on public holidays!
+B: 待遇這麼好？是做什麼的？ | Pay that good? What's the work?
+A: 幫別的公司辦活動，像週年慶、漫畫展什麼的。待遇好是好，可是每個週末都得(děi)上班，還常常忙到半夜。 | Putting on events for other companies: anniversary sales, comics fairs, that sort of thing. The pay is good, yes, but I'd have to work every weekend, and it often goes on till midnight.
+B: 那你就不能跟我們去爬山了。再說，你一向十點就睡覺，受得了嗎？ | Then you couldn't come hiking with us any more. Besides, you've always been in bed by ten. Could you take it?
+A: 我也在擔心這個。可是我暑假想去日本，還差三萬塊。在咖啡店打工，要存半年才夠；去那家公司，兩個月就夠了。 | That's what I'm worried about too. But I want to go to Japan this summer, and I'm still thirty thousand short. Working at the café it would take me half a year to save that; at that company two months would do it.
+B: 那你就先去做兩個月，錢存夠了再回咖啡店。你在店裡那麼受客人歡迎，好好跟老闆說，他應該會答應。 | Then go and do it for two months, and come back to the café once you've saved enough. You're so popular with the customers there; if you explain it properly to your boss, he ought to say yes.
+A: 好主意。可是下個月你們去南部爬山，我就沒辦法參加了。 | Good idea. But then I won't be able to join you when you go hiking in the south next month.
+B: 山又不會跑掉！等你從日本回來，我們再去一次。 | The mountain isn't going to run away! When you're back from Japan, we'll go again.
+q: 那家公司的工作有什麼不好？ | What is the drawback of the job at that company? | 過年過節沒有薪水 | 待遇沒有咖啡店好 | *週末都不能休息 | 只能做兩個月
+q: A為什麼想去那家公司打工？ | Why does A want to work for that company? | *他想快一點存夠去日本的錢 | 他對辦漫畫展很有興趣 | 他在咖啡店不太受歡迎 | 他晚上十點以後才有空
+q: B覺得A應該怎麼做？ | What does B think A should do? | 繼續在咖啡店打工，存半年的錢 | 週末去那家公司，別的時間在咖啡店 | 先跟大家去爬山，再換工作 | *先做兩個月，錢夠了再回咖啡店
+
+== d5 | dialogue | Is my face too big?
+A: 你看，我的臉是不是太大了？我想趁放假去做微整型。 | Look, is my face too big, do you think? I'm thinking of having a bit of cosmetic work done over the holidays.
+B: 你現在這樣就很好看啊，怎麼會想去整型？ | You look good just as you are. What put cosmetic surgery into your head?
+A: 下個月就要開始找工作了。大家都說，在職場上，外表也是一種競爭力。我上次面試，緊張得一句話都說不出來，一點自信也沒有。 | I start looking for a job next month. Everyone says looks give you an edge at work too. At my last interview I was so nervous I couldn't get a single sentence out; I had no confidence at all.
+B: 那是因為你準備得不夠，跟你的臉沒有關係。拿我來說，第一次面試的時候，我連自己的名字都說錯了。後來學長(zhǎng)幫我練習了五次，第二家公司就錄取我了。 | That's because you hadn't prepared enough; it has nothing to do with your face. Take me: at my first interview I even got my own name wrong. Then an older student practised with me five times, and the second company took me on.
+A: 可是你長(zhǎng)得帥，當然比較容易。 | But you're good-looking, so of course it was easier.
+B: 我哪裡帥？再說，微整型一次就要一萬多，過幾個月又得(děi)再做。你不如用這些錢買一套合身的衣服。 | Me, good-looking? Besides, it's over ten thousand a time, and a few months later you have to have it done again. You'd do better to spend the money on some clothes that fit you well.
+A: 好吧。那你也幫我練習面試，好不好？ | All right. Then will you help me practise for interviews too?
+B: 沒問題。星期六下午你來我家，我當老闆，你來面試。不過，緊張的時候不可以一直摸臉喔！ | No problem. Come to my place on Saturday afternoon; I'll be the boss and you come for the interview. But no touching your face all the time when you're nervous!
+q: A為什麼想做微整型？ | Why does A want cosmetic work done? | 他放假的時候沒有別的事做 | *他覺得這樣對找工作有幫助 | 上次面試的公司說他的臉太大 | 學長(zhǎng)整型以後變得很有自信
+q: B覺得A上次為什麼面試得不好？ | Why does B think A's last interview went badly? | 他說錯了自己的名字 | 他穿的衣服不合身 | *他準備得不夠 | 他的臉太大
+q: 星期六下午他們要做什麼？ | What are they going to do on Saturday afternoon? | *練習面試 | 去買一套合身的衣服 | 去問微整型的價錢 | 一起去一家公司面試
+
+== d6 | dialogue | The scooter key
+A: 警察先生，不好意思，我的機車鑰匙不見了，請問有人送過來嗎？ | Excuse me, officer. My scooter key has gone missing; has anyone handed one in?
+B: 你是什麼時候弄丟的？ | When did you lose it?
+A: 應該是昨天晚上。我趕時間，在捷運站旁邊停好車，就跑去坐捷運了，後來是朋友開車送我回家的。今天早上要出門，才發現鑰匙不見了。 | It must have been last night. I was in a hurry; I parked beside the MRT station and ran for the train, and afterwards a friend drove me home. It was only when I was going out this morning that I found the key was gone.
+B: 你的機車是什麼顏色的？停在捷運站的哪裡？ | What colour is your scooter? Whereabouts at the station did you park it?
+A: 藍色的，停在二號出口，一家早餐店的門口。 | It's blue. I parked at Exit 2, outside a breakfast shop.
+B: 那你的運氣真好。早餐店老闆今天早上來開門，看到一輛藍色的機車，鑰匙還在車上，旁邊卻沒有人。他怕車子被偷，就把鑰匙送到我們這裡來了。 | Then you're very lucky. When the owner of the breakfast shop came to open up this morning, he saw a blue scooter with the key still in it and nobody around. He was afraid it would be stolen, so he brought the key here to us.
+A: 哎呀，原來我根本沒把鑰匙拿下來！我還在家裡找了兩個小時。 | Oh no, so I never took the key out at all! And I spent two hours looking for it at home.
+B: 下次小心一點。請先填這張表，再讓我看一下你的居留證，鑰匙就可以拿回去了。 | Be more careful next time. Please fill in this form first and let me see your residence permit, and then you can take the key back.
+new: 鑰匙 | yàoshi | key
+q: 鑰匙為什麼會不見？ | How did the key come to be missing? | 掉在捷運上了 | 忘在朋友的車上了 | *他停車以後忘了拿下來 | 有人把它偷走了
+q: 早餐店老闆為什麼把鑰匙送到警察那裡？ | Why did the breakfast shop owner take the key to the police? | 那輛機車停在門口，他不能開門 | *他擔心有人會把機車騎走 | 他知道機車是誰的 | 他找了兩個小時，都找不到機車的主人
+q: A得(děi)先做什麼，才能拿回鑰匙？ | What does A have to do before he can get the key back? | 去早餐店謝謝老闆 | 把機車騎過來給警察看 | 請朋友來說明昨天的情況 | *填表，再給警察看居留證
+
+== p1 | passage | A voicemail from the hospital
+T: 林先生您好，這裡是市立醫院外科。 | Hello, this is the surgical department of the City Hospital calling for Mr Lin.
+T: 您的手術本來安排在下個星期三早上九點，因為醫生那天要去台中開會，所以改到星期四下午兩點。 | Your operation was originally arranged for nine o'clock next Wednesday morning. Because the doctor has to go to a meeting in Taichung that day, it has been moved to two o'clock on Thursday afternoon.
+T: 請您星期三下午五點以前到醫院一樓辦住院手續。 | Please come to the first floor of the hospital before five on Wednesday afternoon to be admitted.
+T: 來的時候，請帶健保卡，還有您平常吃的藥。 | When you come, please bring your health insurance card and any medicine you normally take.
+T: 手術那天，早上六點以後就不可以吃東西，也不可以喝水。 | On the day of the operation, you must not eat or drink anything after six in the morning.
+T: 至於要住院幾天，得(děi)看恢復的情況，一般病人平均是三天。 | As for how many days you will stay, that depends on your recovery; for most patients it is three days on average.
+T: 要是這個時間您不方便，請在今天下午五點以前打電話給我們。謝謝。 | If this time does not suit you, please telephone us before five this afternoon. Thank you.
+q: 手術為什麼要改時間？ | Why has the time of the operation been changed? | *醫生那天有別的事 | 林先生那天不方便 | 林先生還沒辦好住院手續 | 林先生的情況變得很緊急
+q: 林先生應該什麼時候到醫院？ | When should Mr Lin come to the hospital? | 今天下午五點以前 | 星期三早上九點以前 | 星期四下午兩點以前 | *星期三下午五點以前
+q: 林先生要住院幾天？ | How many days will Mr Lin be in hospital? | 手術那天就可以回家 | *還不一定，要看他恢復得怎麼樣 | 每個病人都要住三天 | 他可以自己決定
+
+== p2 | passage | Waiting for the green light
+T: 我以前過馬路，一向不等綠燈，只要沒有車，就走過去。 | When I crossed the road I never used to wait for the green light; as long as there were no cars, I just walked across.
+T: 朋友常常說我不遵守規則，太危險了，我總是回答：「我趕時間。」 | My friends often said I didn't obey the rules and that it was too dangerous, and I always answered, "I'm in a hurry."
+T: 上個星期二早上，我起得太晚，看到路口沒有車，又跑了過去。 | Last Tuesday morning I got up too late, saw that there were no cars at the crossing, and ran across again.
+T: 沒想到一輛機車從右邊轉過來。騎車的年輕人為了不撞到我，自己跌倒了，手上都是傷。 | I didn't expect a scooter to come round from the right. To avoid hitting me, the young man riding it fell off himself, and his hands were all cut and scraped.
+T: 我馬上叫了救護車，陪他到急診室去，幸虧他沒有骨折。 | I called an ambulance at once and went with him to the emergency room. Luckily he hadn't broken anything.
+T: 我以為他會怪我，他卻說：「遲到五分鐘有什麼關係？到了急診室，要等的可不只五分鐘。」 | I thought he would blame me, but he said, "What does it matter if you're five minutes late? Once you're in an emergency room, you wait a lot longer than five minutes."
+T: 那天，我們等了三個小時。 | That day we waited three hours.
+T: 從那天起，不管多急，我都會等綠燈。現在朋友都笑我走得比老人還慢。 | Ever since that day, however much of a hurry I'm in, I wait for the green light. Now my friends laugh at me for walking more slowly than an old man.
+q: 騎車的年輕人為什麼會跌倒？ | Why did the young man on the scooter fall? | 他趕時間，騎得太快了 | *他不想撞到「我」 | 路口有一輛車撞到他 | 他一邊騎車，一邊跟朋友說話
+q: 年輕人對「我」說的話是什麼意思？ | What did the young man mean by what he said to "me"? | 他怪「我」讓他遲到了 | 急診室的醫生動作太慢 | *晚一點到沒關係，安全比較重要 | 「我」應該再陪他等五分鐘
+q: 「我」現在跟以前有什麼不一樣？ | How is "I" different now from before? | 每天都很早起床 | 不再跟朋友一起走路 | 過馬路走得比以前快 | *再急也會等綠燈

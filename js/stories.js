@@ -8,16 +8,20 @@ function rdState(){S.read=S.read||{};return S.read;}
    means, so a tap shows one word for each reading. */
 let RD_ALIKE=null;
 function rdWords(t,ln){
-  if(!RD_ALIKE){RD_ALIKE={};WORDS.forEach(w=>{const k=w.t.split('（')[0];(RD_ALIKE[k]=RD_ALIKE[k]||[]).push(w);});}
+  if(!RD_ALIKE){RD_ALIKE={};WORDS.forEach(w=>{const k=w.t.split(/（| \+ /)[0];(RD_ALIKE[k]=RD_ALIKE[k]||[]).push(w);});}
   return (RD_ALIKE[t]||[]).filter(w=>w.l<=ln).sort((a,b)=>a.l-b.l);
 }
 /* A passage cut into the longest words met by the story's lesson; a character that is no word by then is a piece of
    its own with no word ("a character you know from other words"), whatever a later lesson calls it. A piece's word (w)
    is the one the story's own lesson teaches when there is one, or else the earliest; ws holds w and then every word
-   that brings a reading not shown yet (那 nà / nèi and 那 nà are one), when there is more than one. */
-function rdSegment(text,ln){
-  const out=[]; let i=0;
+   that brings a reading not shown yet (那 nà / nèi and 那 nà are one), when there is more than one.
+   own (v108): the places where the word list would say the wrong thing (開 "to drive" in 開店, 早 "Good morning" in 早就),
+   each [start, length, pinyin, meaning, 1 if it has an entry + 2 if no voice may say it] as tools/content/story-words.txt gives it: the piece has o
+   there, and it keeps its word (w) only when that is one of the lesson's own. */
+function rdSegment(text,ln,own){
+  const out=[], at=new Map((own||[]).map(o=>[o[0],o])); let i=0;
   while(i<text.length){
+    const o=at.get(i); if(o){const t=text.substr(i,o[1]); out.push({t,w:rdWords(t,ln).find(x=>x.l===ln)||null,o:{p:o[2],m:o[3],e:!!(o[4]&1),q:!!(o[4]&2)}});i+=o[1];continue;}
     let hit=null;
     for(let L=Math.min(5,text.length-i);L>=1;L--){const s=text.substr(i,L); if(rdWords(s,ln).length){hit=s;break;}}
     const every=EVERYDAY.find(x=>x.length>(hit||'').length&&x[0]!=='不'&&text.startsWith(x,i)); if(every)hit=null;   /* 女朋友, not 女 and 朋友 */
@@ -36,7 +40,7 @@ function rdStart(){
   RD.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]); RD.i=-1;
   drillMode='story'; dq=null; go('drill');
 }
-function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln); RD.unk=new Set(); RD.sel=-1; RD.en=false; ksOpen(RD.ln); rdRender(); window.scrollTo(0,0);}
+function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln,p.own); RD.unk=new Set(); RD.sel=-1; RD.en=false; ksOpen(RD.ln); rdRender(); window.scrollTo(0,0);}
 function rdTap(i){const s=RD.segs[i]; if(!s||s.p)return; RD.sel=i; if(s.w){if(RD.unk.has(i))RD.unk.delete(i);else RD.unk.add(i);} rdRender();}
 function rdListen(){const p=READINGS[RD.ln][RD.i]; if(p)ksRun(p.zh.match(/[^。！？]+[。！？]+[」』]?/g)||[p.zh]);}   /* sentence by sentence, as they were recorded */
 function rdQuiet(){ksHush();}
@@ -61,8 +65,13 @@ function rdRender(){
   }
   const p=list[RD.i], sel=RD.sel>=0?RD.segs[RD.sel]:null;
   const one=w=>`<span class="pyline">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div>${esc(w.m)} <span class="small muted">· ${esc(lnLabel(w.l))}</span></div>`;
-  const gloss=sel?(sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> `+(sel.ws||[sel.w]).map(one).join('')
-      :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">${sel.t.length>1?'an everyday word the course does not list · tap it for its entry':'a character you know from other words'}</span>`)
+  const whole=t=>`<b class="zh dcc" style="font-size:var(--fs4)" onclick="dcOpen('${t}')">${esc(t)}</b>`, entry=t=>`<span class="link small rd-entry" onclick="dcOpen('${t}')">its entry ›</span>`;
+  /* a piece that means something else here than in the word list. Its speaker: the word's own clip when that is the reading; a lone character with another reading has none, nor has a piece marked so (得看 děi kàn): a voice would guess */
+  const here=o=>{const w=rdWords(sel.t,RD.ln).find(x=>x.p===o.p); return `${o.e?entry(sel.t)+whole(sel.t):`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b>`} <span class="pyline">${tonePinyin(esc(o.p))}</span> ${w?spkBtn(w.id):sel.t.length>1&&!o.q?spkBtnText(sel.t):''}<div>${esc(o.m)} <span class="small muted">· here</span></div>`;};
+  const gloss=sel?(sel.o?here(sel.o)
+      :sel.w?`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> `+(sel.ws||[sel.w]).map(one).join('')
+      :sel.t.length>1?`${entry(sel.t)}${whole(sel.t)} <span class="small muted">an everyday word, not in the course's word lists</span>`
+      :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
     :'<span class="small muted">tap any word for its reading and meaning · tapped words are marked to review</span>';
   el.innerHTML=head+`<div class="stage rd-stage">
       <div class="rd-title zh">${esc(p.t)}</div><div class="small muted" style="margin-bottom:12px">${esc(p.en)}</div>

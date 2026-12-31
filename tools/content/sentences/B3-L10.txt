@@ -1,0 +1,403 @@
+# lesson: B3 L10
+# Book 3 Lesson 10, first half (生詞一): a foot hurt at basketball, a clinic and an emergency room, an X-ray, an operation and
+# getting over it, a cold that took the voice away; traffic rules, a stolen scooter and the police; with rented rooms, class,
+# food, part-time work and the MRT. Original sentences, written for 字卡.
+#
+# Book 3 Lesson 10, 生詞二 (醫美 … 找回) and grammar g40-4 to g40-6: clinics and hospitals, pay and days off, how people look
+# and how sure of themselves they are, values, respect, rules in a dormitory; with class, rented rooms, food and the MRT.
+# Original sentences, written for 字卡.
+
+# 住院
+我同學昨天住院了。 | Wǒ tóngxué zuótiān zhùyuàn le. | My classmate was admitted to hospital yesterday. | 住院
+住院的時候，每天都有朋友來看她。 | Zhùyuàn de shíhòu, měitiān dōu yǒu péngyǒu lái kàn tā. | While she was in hospital, friends came to see her every day. | 住院
+她住了三天院就回家了，可是還得(děi)在家休息一個星期。 | Tā zhù le sān tiān yuàn jiù huí jiā le, kěshì hái děi zài jiā xiūxí yí ge xīngqí. | She went home after three days in hospital, but she still has to rest at home for a week. | 住院 |  | 她住院住了三天，現在回家了，不過還要再休息一個星期。
+
+# 臉
+你的臉怎麼這麼紅？ | Nǐ de liǎn zěnme zhème hóng? | Why is your face so red? | 臉
+我太累了，沒洗臉就睡著了。 | Wǒ tài lèi le, méi xǐ liǎn jiù shuìzháo le. | I was so tired that I fell asleep without washing my face. | 臉
+那個人的臉我記得，可是名字怎麼想都想不起來。 | Nàge rén de liǎn wǒ jìde, kěshì míngzi zěnme xiǎng dōu xiǎng bù qǐlái. | I remember that man's face, but however hard I think, I can't recall his name. | 臉 |  | 我記得那個人的樣子，可是他叫什麼名字，我再怎麼想也想不起來。
+
+# 受傷
+他打籃球受傷了。 | Tā dǎ lánqiú shòushāng le. | He got hurt playing basketball. | 受傷
+還好只是車壞了，沒有人受傷。 | Háihǎo zhǐ shì chē huài le, méiyǒu rén shòushāng. | Luckily it was only the car that was damaged; nobody was hurt. | 受傷 |  | 幸虧大家都沒事，只有車壞了。
+我上個月腳受了傷，現在走路沒問題，但是還不能跑步。 | Wǒ shàng ge yuè jiǎo shòu le shāng, xiànzài zǒulù méi wèntí, dànshì hái bù néng pǎobù. | I hurt my foot last month; walking is no problem now, but I still can't run. | 受傷
+
+# 撞
+小心，別撞到頭！ | Xiǎoxīn, bié zhuàng dào tóu! | Careful, don't bang your head! | 撞
+我走路的時候看手機，結果撞到玻璃門。 | Wǒ zǒulù de shíhòu kàn shǒujī, jiéguǒ zhuàng dào bōlí mén. | I was looking at my phone while I walked, and I ended up walking into a glass door. | 撞 | g39-7 | 我一邊走路一邊看手機，沒注意前面，就撞上玻璃門了。
+那輛車為了躲一隻狗，差一點就撞上路邊的機車。 | Nà liàng chē wèile duǒ yì zhī gǒu, chà yì diǎn jiù zhuàng shàng lù biān de jīchē. | That car swerved to avoid a dog and very nearly hit the scooters at the side of the road. | 撞 | g31-3
+
+# 遵守
+請大家遵守規定。 | Qǐng dàjiā zūnshǒu guīdìng. | Would everyone please follow the rules. | 遵守 |  | 請大家按照規定做。
+騎機車也得(děi)遵守交通規則。 | Qí jīchē yě děi zūnshǒu jiāotōng guīzé. | You have to obey the traffic rules on a scooter too. | 遵守
+既然簽了合約，就應該遵守，不能說搬走就搬走。 | Jìrán qiān le héyuē, jiù yīnggāi zūnshǒu, bù néng shuō bān zǒu jiù bān zǒu. | Since you signed the contract, you ought to stick to it; you can't just move out whenever you feel like it. | 遵守 | g35-7
+
+# 規則
+這個遊戲的規則很簡單。 | Zhège yóuxì de guīzé hěn jiǎndān. | The rules of this game are very simple. | 規則 |  | 這個遊戲很簡單，一聽就知道怎麼玩。
+比賽規則改了，今年可以兩個人一組。 | Bǐsài guīzé gǎi le, jīnnián kěyǐ liǎng ge rén yì zǔ. | The competition rules have changed; this year you can enter in teams of two. | 規則
+他不懂棒球的規則，所以看了三個小時還是覺得很無聊。 | Tā bù dǒng bàngqiú de guīzé, suǒyǐ kàn le sān ge xiǎoshí háishì juéde hěn wúliáo. | He doesn't understand the rules of baseball, so after watching for three hours he still found it boring. | 規則 |  | 他看不懂棒球，看了三個小時，還是覺得很沒意思。
+
+# 報警
+機車被偷了，快報警！ | Jīchē bèi tōu le, kuài bàojǐng! | The scooter's been stolen; call the police, quick! | 報警 |  | 機車被人偷走了，快打電話給警察！
+樓上又吵到半夜，鄰居只好報警。 | Lóushàng yòu chǎo dào bànyè, línjū zhǐhǎo bàojǐng. | The people upstairs were noisy into the middle of the night again, so the neighbours had no choice but to call the police. | 報警 | g32-7
+我在網路上買東西被騙了，報了警，錢還是拿不回來。 | Wǒ zài wǎnglù shàng mǎi dōngxi bèi piàn le, bào le jǐng, qián háishì ná bù huílái. | I got cheated buying something online; I reported it to the police, but I still can't get my money back. | 報警
+
+# 急診室
+急診室在一樓右邊。 | Jízhěnshì zài yī lóu yòubiān. | The emergency room is on the first floor, on the right. | 急診室
+半夜診所都關了，我們只好去急診室。 | Bànyè zhěn suǒ dōu guān le, wǒmen zhǐhǎo qù jízhěnshì. | It was the middle of the night and the clinics were all closed, so we had to go to the emergency room. | 急診室 | g32-7 | 半夜診所都沒開，除了急診室，我們沒有別的地方可以去。
+我表哥在急診室當護理師，常常忙得連水都沒時間喝。 | Wǒ biǎogē zài jízhěnshì dāng hù lǐ shī, chángcháng máng de lián shuǐ dōu méi shíjiān hē. | My cousin is a nurse in an emergency room, and he's often so busy he doesn't even have time to drink water. | 急診室
+
+# 傷
+你的傷好一點了嗎？ | Nǐ de shāng hǎo yìdiǎn le ma? | Is your injury any better? | 傷
+他腿上的傷是打球的時候弄的。 | Tā tuǐ shàng de shāng shì dǎ qiú de shíhòu nòng de. | He got that injury on his leg playing ball. | 傷 | g32-2 | 他打球的時候把腿弄傷了。
+這次的傷雖然不嚴重，但是醫生要他休息一個月再打球。 | Zhè cì de shāng suīrán bù yánzhòng, dànshì yīshēng yào tā xiūxí yí ge yuè zài dǎ qiú. | The injury isn't serious this time, but the doctor wants him to rest for a month before he plays again. | 傷
+
+# 骨折
+她的手骨折了。 | Tā de shǒu gǔzhé le. | She has broken her hand. | 骨折
+爺爺在浴室滑倒(dǎo)，腿骨折了。 | Yéye zài yùshì huá dǎo, tuǐ gǔzhé le. | Grandpa slipped in the bathroom and broke his leg. | 骨折
+我以為休息兩天就會好，去醫院檢查以後才發現是骨折。 | Wǒ yǐwéi xiūxí liǎng tiān jiù huì hǎo, qù yīyuàn jiǎnchá yǐhòu cái fāxiàn shì gǔzhé. | I thought it would get better after a couple of days' rest; only when I had it checked at the hospital did I find out it was broken. | 骨折 |  | 我本來覺得休息兩天就沒事了，沒想到去了醫院，醫生說是骨折。
+
+# 片子
+醫生正在看你的片子。 | Yīshēng zhèngzài kàn nǐ de piànzi. | The doctor is looking at your X-ray. | 片子
+從片子看起來，你的腿沒有骨折。 | Cóng piànzi kàn qǐlái, nǐ de tuǐ méiyǒu gǔzhé. | From the X-ray, it looks as if your leg isn't broken. | 片子
+你把上次照的片子帶來，醫生比較一下就知道好了沒有。 | Nǐ bǎ shàng cì zhào de piànzi dàilái, yīshēng bǐjiào yíxià jiù zhīdào hǎo le méiyǒu. | Bring the X-ray you had taken last time; the doctor only has to compare them to know whether it has healed. | 片子
+
+# 開刀
+我爸爸下個月要開刀。 | Wǒ bàba xià ge yuè yào kāidāo. | My dad is having an operation next month. | 開刀 |  | 我爸爸下個月要動手術。
+他的腿開過兩次刀，現在都好了。 | Tā de tuǐ kāi guò liǎng cì dāo, xiànzài dōu hǎo le. | He has had two operations on his leg, and it's fine now. | 開刀
+醫生說先吃藥看看，要是一個月以後還會痛，再考慮開刀。 | Yīshēng shuō xiān chī yào kànkan, yàoshì yí ge yuè yǐhòu hái huì tòng, zài kǎolǜ kāidāo. | The doctor said to try medicine first, and to think about surgery if it still hurts after a month. | 開刀
+
+# 病人
+病人需要多休息。 | Bìngrén xūyào duō xiūxí. | The patient needs plenty of rest. | 病人
+這家診所的病人很多，得(děi)先上網掛號。 | Zhè jiā zhěn suǒ de bìngrén hěn duō, děi xiān shàngwǎng guà hào. | This clinic has a lot of patients; you have to register online first. | 病人
+這位醫生很有耐心，不管病人問什麼，他都會慢慢解釋。 | Zhè wèi yīshēng hěn yǒu nàixīn, bùguǎn bìngrén wèn shénme, tā dōu huì mànmàn jiěshì. | This doctor is very patient; whatever his patients ask, he takes his time explaining. | 病人 | g31-7 | 這位醫生非常有耐心，病人的問題再多，他也會一個一個說清楚。
+
+# 情況
+現在是什麼情況？ | Xiànzài shì shénme qíngkuàng? | What's going on here? | 情況 |  | 現在是怎麼回事？
+每個學生的情況都不一樣，不能這樣比。 | Měi ge xuéshēng de qíngkuàng dōu bù yíyàng, bù néng zhèyàng bǐ. | Every student's situation is different; you can't compare them like that. | 情況
+我打電話問了醫生，他說奶奶的情況很穩定，要我別擔心。 | Wǒ dǎ diànhuà wèn le yīshēng, tā shuō nǎinai de qíngkuàng hěn wěndìng, yào wǒ bié dānxīn. | I called the doctor, who said Grandma's condition was stable and told me not to worry. | 情況
+
+# 緊急
+有緊急的事再打給我。 | Yǒu jǐnjí de shì zài dǎ gěi wǒ. | Only call me if it's something urgent. | 緊急 |  | 沒有急事的話，別打電話給我。
+緊急的時候，請打這個電話。 | Jǐnjí de shíhòu, qǐng dǎ zhège diànhuà. | In an emergency, please call this number. | 緊急
+這件事不算緊急，你先把手上的工作做完，明天再處(chǔ)理。 | Zhè jiàn shì bú suàn jǐnjí, nǐ xiān bǎ shǒu shàng de gōngzuò zuò wán, míngtiān zài chǔ lǐ. | This isn't really urgent; finish what you're working on first and deal with it tomorrow. | 緊急 |  | 這件事不急，你先做完現在的工作，明天再做就可以了。
+
+# 病床
+病床可以調(tiáo)高一點嗎？ | Bìngchuáng kěyǐ tiáo gāo yìdiǎn ma? | Could the hospital bed be raised a little? | 病床
+他躺在病床上，無聊得一直看手機。 | Tā tǎng zài bìngchuáng shàng, wúliáo de yìzhí kàn shǒujī. | Lying in his hospital bed, he was so bored that he kept looking at his phone. | 病床
+病床不夠，有些病人在急診室等了一整天還不能住院。 | Bìngchuáng bú gòu, yǒu xiē bìngrén zài jízhěnshì děng le yì zhěngtiān hái bù néng zhùyuàn. | There aren't enough beds; some patients have been waiting in the emergency room all day and still can't be admitted. | 病床
+
+# 要命
+今天熱得要命。 | Jīntiān rè de yàomìng. | It's terribly hot today. | 要命 |  | 今天熱死了。
+我昨天去爬山，今天兩條腿痛得要命。 | Wǒ zuótiān qù páshān, jīntiān liǎng tiáo tuǐ tòng de yàomìng. | I went hiking yesterday, and today both my legs are killing me. | 要命
+昨天停電，我從一樓走到十二樓，累得要命，連話都說不出來。 | Zuótiān tíng diàn, wǒ cóng yī lóu zǒu dào shí'èr lóu, lèi de yàomìng, lián huà dōu shuō bù chūlái. | The power was out yesterday and I walked up from the first floor to the twelfth; I was so exhausted I couldn't even speak. | 要命
+
+# 打針
+我從小就怕打針。 | Wǒ cóng xiǎo jiù pà dǎzhēn. | I've been afraid of injections since I was little. | 打針
+發燒不一定要打針，多休息就好。 | Fāshāo bù yídìng yào dǎzhēn, duō xiūxí jiù hǎo. | You don't necessarily need an injection for a fever; just get plenty of rest. | 打針
+打完針以後手會有點痛，這是正常的，過一兩天就好了。 | Dǎ wán zhēn yǐhòu shǒu huì yǒu diǎn tòng, zhè shì zhèngcháng de, guò yìliǎng tiān jiù hǎo le. | Your arm will be a little sore after the shot; that's normal, and it'll be fine in a day or two. | 打針 |  | 打完針，手多少會痛，不用擔心，過一兩天就沒事了。
+
+# 止痛
+這種藥只能止痛。 | Zhè zhǒng yào zhǐ néng zhǐtòng. | All this medicine does is stop the pain. | 止痛
+醫生開了三天的止痛藥給我。 | Yīshēng kāi le sān tiān de zhǐtòng yào gěi wǒ. | The doctor prescribed me three days' worth of painkillers. | 止痛
+止痛藥不能天天吃，還是得(děi)找出頭痛的原因才行。 | Zhǐtòng yào bù néng tiāntiān chī, háishì děi zhǎo chū tóutòng de yuányīn cái xíng. | You can't take painkillers every day; you still have to find out what's causing the headaches. | 止痛 |  | 你不能每天都靠止痛藥，應該先弄清楚為什麼會頭痛。
+
+# 手術
+手術大概要兩個小時。 | Shǒushù dàgài yào liǎng ge xiǎoshí. | The operation will take about two hours. | 手術
+這個手術不大，做完就可以回家了。 | Zhège shǒushù bú dà, zuò wán jiù kěyǐ huí jiā le. | It's only a minor operation; you can go home as soon as it's done. | 手術 |  | 這只是個小手術，做完不必住院。
+這位醫生做過很多次這種手術，我們都很信任他。 | Zhè wèi yīshēng zuò guò hěn duō cì zhè zhǒng shǒushù, wǒmen dōu hěn xìnrèn tā. | This doctor has done this operation many times; we all trust him. | 手術
+
+# 警察
+前面有警察，騎慢一點。 | Qiánmiàn yǒu jǐngchá, qí màn yìdiǎn. | There are police up ahead; slow down. | 警察
+我不認識路，就去問路口的警察。 | Wǒ bú rènshì lù, jiù qù wèn lùkǒu de jǐngchá. | I didn't know the way, so I went and asked the policeman at the intersection. | 警察 |  | 我不知道怎麼走，就請路口的警察告訴我。
+警察問我機車是什麼時候不見的，我說昨天晚上還在樓下。 | Jǐngchá wèn wǒ jīchē shì shénme shíhòu bújiàn de, wǒ shuō zuótiān wǎnshàng hái zài lóuxià. | The police asked me when my scooter had gone missing; I said it was still downstairs last night. | 警察
+
+# 危險
+放心，這裡沒有危險。 | Fàngxīn, zhèlǐ méiyǒu wéixiǎn. | Don't worry, there's no danger here. | 危險 |  | 放心，這裡很安全。
+他不怕危險，跳進河裡救了一個小孩。 | Tā bú pà wéixiǎn, tiào jìn hé lǐ jiù le yí ge xiǎohái. | He wasn't afraid of the danger; he jumped into the river and saved a child. | 危險
+颱風天去海邊看海很危險，就算你很會游泳也不應該去。 | Táifēng tiān qù hǎibiān kàn hǎi hěn wéixiǎn, jiù suàn nǐ hěn huì yóuyǒng yě bù yīnggāi qù. | Going to the shore to watch the sea in a typhoon is dangerous; even if you're a good swimmer, you shouldn't go. | 危險 | g37-3 | 颱風來的時候別去海邊看海，再會游泳的人也可能出事。
+
+# 至於
+我會去，至於他，我不知道。 | Wǒ huì qù, zhìyú tā, wǒ bù zhīdào. | I'll be going; as for him, I don't know. | 至於 | g40-1 | 我會去，他去不去，我就不知道了。
+時間決定了，至於地點，還要再討論。 | Shíjiān juédìng le, zhìyú dìdiǎn, hái yào zài tǎolùn. | The time is settled; as for the place, we still need to talk about it. | 至於 | g40-1
+我先住朋友家，至於什麼時候找得(de)到房子，我自己也不知道。 | Wǒ xiān zhù péngyǒu jiā, zhìyú shénme shíhòu zhǎo de dào fángzi, wǒ zìjǐ yě bù zhīdào. | I'm staying at a friend's place for now; as for when I'll be able to find a place of my own, even I don't know. | 至於 | g40-1
+
+# 部位
+哪個部位最痛？ | Nǎge bùwèi zuì tòng? | Which part hurts the most? | 部位 |  | 你哪裡最痛？
+先用冰塊冰一下受傷的部位。 | Xiān yòng bīngkuài bīng yíxià shòushāng de bùwèi. | First put some ice on the injured part for a bit. | 部位
+同樣是牛肉，不同的部位吃起來差很多，價錢也不一樣。 | Tóngyàng shì niúròu, bùtóng de bùwèi chī qǐlái chā hěn duō, jiàqián yě bù yíyàng. | It's all beef, but different cuts taste very different, and the prices aren't the same either. | 部位 |  | 雖然都是牛肉，但是部位不同，味道跟價錢也都不一樣。
+
+# 恢復
+他恢復得很快。 | Tā huīfù de hěn kuài. | He's recovering quickly. | 恢復
+捷運停了一個小時才恢復正常。 | Jiéyùn tíng le yí ge xiǎoshí cái huīfù zhèngcháng. | The MRT was stopped for an hour before service got back to normal. | 恢復
+感冒好了以後，我的聲音過了兩個星期才恢復。 | Gǎnmào hǎo le yǐhòu, wǒ de shēngyīn guò le liǎng ge xīngqí cái huīfù. | After I got over my cold, it took two weeks for my voice to come back. | 恢復 |  | 感冒雖然早就好了，但是我的聲音兩個星期以後才恢復正常。
+
+# 傷口
+傷口還會痛嗎？ | Shāngkǒu hái huì tòng ma? | Does the wound still hurt? | 傷口
+醫生說傷口這幾天不能碰水。 | Yīshēng shuō shāngkǒu zhè jǐ tiān bù néng pèng shuǐ. | The doctor said the wound mustn't get wet for the next few days. | 傷口 |  | 醫生要我這幾天別讓傷口碰到水。
+腳上的傷口看起來很小，可是一穿鞋就痛得不得了。 | Jiǎo shàng de shāngkǒu kàn qǐlái hěn xiǎo, kěshì yì chuān xié jiù tòng de bùdéliǎo. | The cut on my foot looks tiny, but it hurts like anything as soon as I put on a shoe. | 傷口 |  | 我腳上的傷口雖然不大，可是穿鞋的時候痛得要命。
+
+# 哎呀
+哎呀，我忘了帶傘！ | Āiya, wǒ wàngle dài sǎn! | Oh no, I forgot to bring an umbrella! | 哎呀
+哎呀，今天是我媽的生日，我差一點忘了。 | Āiya, jīntiān shì wǒ mā de shēngrì, wǒ chà yì diǎn wàngle. | Oh my, it's my mom's birthday today; I nearly forgot. | 哎呀 | g31-3
+哎呀，這麼晚了！再不走就趕不上最後一班捷運了。 | Āiya, zhème wǎn le! Zài bù zǒu jiù gǎn bú shàng zuìhòu yì bān jiéyùn le. | Oh no, it's this late already! If we don't leave now, we'll miss the last MRT train. | 哎呀 | g35-4 | 哎呀，都這麼晚了！得(děi)馬上走，要不然就坐不到最後一班捷運了。
+
+# 出車禍
+那個路口常出車禍。 | Nàge lùkǒu cháng chū chēhuò. | There are often accidents at that intersection. | 出車禍
+他上個月出車禍，車子都撞壞了。 | Tā shàng ge yuè chū chēhuò, chēzi dōu zhuàng huài le. | He was in an accident last month, and his car was wrecked. | 出車禍
+下雨天路很滑，騎車的時候要慢一點，才不會出車禍。 | Xiàyǔ tiān lù hěn huá, qí chē de shíhòu yào màn yìdiǎn, cái búhuì chū chēhuò. | The roads are slippery on rainy days; ride more slowly so you don't have an accident. | 出車禍 |  | 下雨的時候路很滑，騎慢一點，要不然很容易出車禍。
+
+# 趕時間
+我趕時間，先走了。 | Wǒ gǎn shíjiān, xiān zǒu le. | I'm in a hurry; I've got to go. | 趕時間
+不趕時間的話，吃完飯再走吧。 | Bù gǎn shíjiān de huà, chī wán fàn zài zǒu ba. | If you're not in a hurry, stay and eat before you go. | 趕時間 | g31-1 | 要是不急，就吃完飯再走吧。
+他因為趕時間，沒吃早餐就出門了，到了公司才覺得餓。 | Tā yīnwèi gǎn shíjiān, méi chī zǎocān jiù chūmén le, dào le gōngsī cái juéde è. | He was in a hurry, so he left without breakfast, and only felt hungry once he got to the office. | 趕時間
+
+# 撞倒
+誰把椅子撞倒了？ | Shéi bǎ yǐzi zhuàng dǎo le? | Who knocked the chair over? | 撞倒
+那隻大狗太高興了，把我撞倒在地上。 | Nà zhī dà gǒu tài gāoxìng le, bǎ wǒ zhuàng dǎo zài dì shàng. | That big dog was so happy that it knocked me to the ground. | 撞倒
+我停車的時候沒注意，把鄰居的機車撞倒了，真不好意思。 | Wǒ tíngchē de shíhòu méi zhùyì, bǎ línjū de jīchē zhuàng dǎo le, zhēn bùhǎo yìsi. | I wasn't paying attention when I parked and I knocked over my neighbour's scooter; I feel really bad about it. | 撞倒 |  | 停車的時候，鄰居的機車不小心被我撞倒了，我覺得很不好意思。
+
+# 救護車
+快打電話叫救護車！ | Kuài dǎ diànhuà jiào jiùhù chē! | Quick, call an ambulance! | 救護車
+聽到救護車的聲音，大家都讓到路邊。 | Tīngdào jiùhù chē de shēngyīn, dàjiā dōu ràng dào lù biān. | When they heard the ambulance, everyone pulled over to the side of the road. | 救護車
+救護車不到十分鐘就來了，幸虧路上沒塞車。 | Jiùhù chē bú dào shí fēnzhōng jiù lái le, xìngkuī lùshàng méi sāichē. | The ambulance came in under ten minutes; luckily there was no traffic jam. | 救護車 | g31-2 | 還好路上沒塞車，救護車幾分鐘就到了。
+
+# 照X光
+請你先去照X光。 | Qǐng nǐ xiān qù zhào X guāng. | Please go and have an X-ray taken first. | 照X光
+照X光以前，要先把外套脫掉。 | Zhào X guāng yǐqián, yào xiān bǎ wàitào tuōdiào. | Before the X-ray, you have to take your jacket off. | 照X光 | g35-5
+醫生摸了摸我的腳，說應該沒骨折，不過還是要照X光。 | Yīshēng mō le mō wǒ de jiǎo, shuō yīnggāi méi gǔzhé, búguò háishì yào zhào X guāng. | The doctor felt my foot and said it probably wasn't broken, but that I should have an X-ray all the same. | 照X光
+
+# 動手術
+他下午要動手術。 | Tā xiàwǔ yào dòng shǒushù. | He's having surgery this afternoon. | 動手術 |  | 他下午要開刀。
+動手術前八個小時不能吃東西。 | Dòng shǒushù qián bā ge xiǎoshí bù néng chī dōngxi. | You can't eat anything for eight hours before surgery. | 動手術
+既然吃藥就會好，為什麼要動手術？我想再問問別的醫生。 | Jìrán chī yào jiù huì hǎo, wèishénme yào dòng shǒushù? Wǒ xiǎng zài wèn wèn biéde yīshēng. | If medicine will cure it, why have surgery? I want to ask another doctor as well. | 動手術 | g35-7
+
+# 醫美
+附近開了一家醫美診所。 | Fùjìn kāi le yì jiā yīměi zhěn suǒ. | A cosmetic clinic has opened nearby. | 醫美
+現在做醫美的男生也越來越多了。 | Xiànzài zuò yīměi de nánshēng yě yuèláiyuè duō le. | These days more and more men are having cosmetic treatments too. | 醫美 |  | 現在不只女生，去做醫美的男生也變多了。
+她本來想去做醫美，聽說要花好幾萬塊，就決定算了。 | Tā běnlái xiǎng qù zuò yīměi, tīngshuō yào huā hǎo jǐ wàn kuài, jiù juédìng suàn le. | She was going to have some cosmetic work done, but when she heard it would cost tens of thousands of dollars, she decided to forget it. | 醫美 | g38-2
+
+# 合理
+這個價錢很合理。 | Zhège jiàqián hěn hélǐ. | This price is very reasonable. | 合理
+宿舍規定十點以後不能洗澡，合理嗎？ | Sùshè guīdìng shí diǎn yǐhòu bù néng xǐzǎo, hélǐ ma? | The dorm says no showers after ten; is that reasonable? | 合理 |  | 宿舍不讓我們十點以後洗澡，你覺得有道理嗎？
+老闆要我們假日來上班，卻不多給薪水，實在很不合理。 | Lǎobǎn yào wǒmen jiàrì lái shàngbān, què bù duō gěi xīnshuǐ, shízài hěn bù hélǐ. | The boss wants us to come in on our days off but won't pay us any extra; it's really unreasonable. | 合理 | g38-6
+
+# 休假
+你這個星期哪天休假？ | Nǐ zhège xīngqí nǎ tiān xiūjià? | Which day do you have off this week? | 休假 |  | 你這個星期哪天不用上班？
+我表哥在餐廳工作，一個月休八天假。 | Wǒ biǎogē zài cāntīng gōngzuò, yí ge yuè xiū bā tiān jià. | My cousin works in a restaurant and gets eight days off a month. | 休假
+她在急診室上班，過年不能休假，只好過完年再回家看父母。 | Tā zài jízhěnshì shàngbān, guò nián bù néng xiūjià, zhǐhǎo guò wán nián zài huí jiā kàn fùmǔ. | She works in an emergency room and can't take New Year off, so she'll just have to go home to see her parents once the holiday is over. | 休假 | g32-7
+
+# 迷人
+她笑起來很迷人。 | Tā xiào qǐlái hěn mírén. | She has a charming smile. | 迷人 |  | 她笑的時候特別好看。
+陽明山的夜景實在太迷人了。 | Yángmíng Shān de yèjǐng shízài tài mírén le. | The night view from Yangmingshan is just enchanting. | 迷人
+他長(zhǎng)得不算帥，可是說話很有意思，大家都覺得他很迷人。 | Tā zhǎng de bú suàn shuài, kěshì shuōhuà hěn yǒu yìsi, dàjiā dōu juéde tā hěn mírén. | He isn't exactly handsome, but he's so interesting to talk to that everyone finds him charming. | 迷人
+
+# 職場
+她剛進入職場不久。 | Tā gāng jìn rù zhíchǎng bù jiǔ. | She hasn't been in the working world long. | 職場 |  | 她開始上班還沒多久。
+在職場上，會說話也是一種能力。 | Zài zhíchǎng shàng, huì shuōhuà yě shì yì zhǒng nénglì. | In the workplace, knowing how to talk to people is a skill too. | 職場
+職場跟學校不一樣，遇到不懂的事，不一定有人會教(jiāo)你。 | Zhíchǎng gēn xuéxiào bù yíyàng, yù dào bù dǒng de shì, bù yídìng yǒu rén huì jiāo nǐ. | The workplace isn't like school: when there's something you don't understand, there may be no one to teach you. | 職場
+
+# 競爭力
+會說中文很有競爭力。 | Huì shuō Zhōngwén hěn yǒu jìngzhēng lì. | Being able to speak Chinese gives you a real edge. | 競爭力
+為了讓自己更有競爭力，他開始學日文。 | Wèile ràng zìjǐ gèng yǒu jìngzhēng lì, tā kāishǐ xué Rìwén. | To make himself more competitive, he has started learning Japanese. | 競爭力
+這家麵店便宜又好吃，跟大餐廳比起來，還是很有競爭力。 | Zhè jiā miàn diàn piányí yòu hǎochī, gēn dà cāntīng bǐ qǐlái, háishì hěn yǒu jìngzhēng lì. | This noodle shop is cheap and good; even next to the big restaurants, it holds its own. | 競爭力
+
+# 調查
+這個調查是誰做的？ | Zhège diàochá shì shéi zuò de? | Who did this survey? | 調查
+調查的結果要下個月才會出來。 | Diàochá de jiéguǒ yào xià ge yuè cái huì chūlái. | The results of the survey won't be out until next month. | 調查 |  | 我們下個月才會知道調查的結果。
+經過警察的調查，我們才知道機車是被鄰居騎走的。 | Jīngguò jǐngchá de diàochá, wǒmen cái zhīdào jīchē shì bèi línjū qí zǒu de. | Only after the police investigated did we find out that a neighbour had ridden the scooter off. | 調查 | g38-8
+
+# 整型
+聽說那個歌手整過型。 | Tīngshuō nàge gē shǒu zhěng guò xíng. | I hear that singer has had plastic surgery. | 整型 |  | 有人說那個歌手做過整型手術。
+我覺得她現在就很美，不必整型。 | Wǒ juéde tā xiànzài jiù hěn měi, búbì zhěngxíng. | I think she's beautiful as she is; she doesn't need plastic surgery. | 整型 |  | 我覺得她本來就很漂亮，不需要去整型。
+我妹妹說賺了錢就要去整型，我媽氣得一句話都不說。 | Wǒ mèimei shuō zhuàn le qián jiù yào qù zhěngxíng, wǒ mā qì de yí jù huà dōu bù shuō. | My little sister said that once she'd earned some money she was going to have plastic surgery; Mom was so angry she wouldn't say a word. | 整型
+
+# 增加
+我最近體重增加了。 | Wǒ zuìjìn tǐ zhòng zēngjiā le. | I've put on weight lately. | 增加 |  | 我最近變胖了。
+這門課的學生增加到四十個了。 | Zhè mén kè de xuéshēng zēngjiā dào sìshí ge le. | The number of students in this course has gone up to forty. | 增加
+開學以後作業一直增加，我每天都得(děi)熬夜才寫得(de)完。 | Kāixué yǐhòu zuòyè yìzhí zēngjiā, wǒ měitiān dōu děi áoyè cái xiě de wán. | Since term started the homework has kept increasing, and I have to stay up late every night to get it all done. | 增加
+
+# 自信
+她對自己很有自信。 | Tā duì zìjǐ hěn yǒu zìxìn. | She's very sure of herself. | 自信
+每次考試考不好，我就沒有自信了。 | Měi cì kǎoshì kǎo bù hǎo, wǒ jiù méiyǒu zìxìn le. | Every time I do badly on a test, I lose my confidence. | 自信
+跟台灣朋友聊了一個學期以後，我說中文越來越有自信了。 | Gēn Táiwān péngyǒu liáo le yí ge xuéqí yǐhòu, wǒ shuō Zhōngwén yuèláiyuè yǒu zìxìn le. | After a term of chatting with Taiwanese friends, I feel more and more confident speaking Chinese. | 自信
+
+# 外表
+你別只看一個人的外表。 | Nǐ bié zhǐ kàn yí ge rén de wàibiǎo. | Don't judge a person by looks alone. | 外表
+這家店外表很舊，裡面卻很乾淨。 | Zhè jiā diàn wàibiǎo hěn jiù, lǐmiàn què hěn gānjìng. | This place looks old from the outside, but inside it's very clean. | 外表 | g38-6 | 這家店從外面看很舊，沒想到裡面很乾淨。
+我室友很在乎外表，每天出門前都要花半小時選衣服。 | Wǒ shìyǒu hěn zàihū wàibiǎo, měitiān chūmén qián dōu yào huā bàn xiǎoshí xuǎn yīfú. | My roommate cares a lot about looks and spends half an hour choosing clothes every day before going out. | 外表
+
+# 普通
+我只是個普通的學生。 | Wǒ zhǐ shì ge pǔtōng de xuéshēng. | I'm just an ordinary student. | 普通
+這家餐廳很有名，味道卻很普通。 | Zhè jiā cāntīng hěn yǒumíng, wèidào què hěn pǔtōng. | This restaurant is famous, but the food is nothing special. | 普通 | g38-6 | 這家餐廳很有名，可是吃起來沒什麼特別的。
+你這只是普通的感冒，多喝水，多休息，過幾天就好了。 | Nǐ zhè zhǐ shì pǔtōng de gǎnmào, duō hē shuǐ, duō xiūxí, guò jǐ tiān jiù hǎo le. | It's just an ordinary cold: drink plenty of water, get plenty of rest, and you'll be fine in a few days. | 普通
+
+# 從事
+你從事什麼工作？ | Nǐ cóngshì shénme gōngzuò? | What line of work are you in? | 從事 |  | 你是做什麼的？
+我表姐從事語言教(jiào)學工作十幾年了。 | Wǒ biǎo jiě cóngshì yǔyán jiào xué gōngzuò shí jǐ nián le. | My cousin has been in language teaching for more than ten years. | 從事
+他大學念法律，沒想到畢業以後卻從事服裝設計的工作。 | Tā dàxué niàn fǎlǜ, méi xiǎngdào bìyè yǐhòu què cóngshì fúzhuāng shèjì de gōngzuò. | He studied law at university; who'd have thought he'd go into fashion design after graduating. | 從事 | g38-6
+
+# 醫治
+這種病很難醫治。 | Zhè zhǒng bìng hěn nán yīzhì. | This illness is hard to cure. | 醫治 |  | 這種病不容易治好。
+受傷的小狗已經送到動物醫院醫治了。 | Shòushāng de xiǎo gǒu yǐjīng sòng dào dòngwù yīyuàn yīzhì le. | The injured puppy has already been taken to the animal hospital for treatment. | 醫治
+幸虧發現得早，醫生說他的病還來得及醫治。 | Xìngkuī fāxiàn de zǎo, yīshēng shuō tā de bìng hái lái de jí yīzhì. | Luckily it was found early; the doctor says there's still time to treat his illness. | 醫治 | g33-2
+
+# 一向
+她一向不吃早餐。 | Tā yíxiàng bù chī zǎocān. | She has never been one to eat breakfast. | 一向 | g40-3 | 她一直都沒有吃早餐的習慣。
+我們老闆對人一向很客氣。 | Wǒmen lǎobǎn duì rén yíxiàng hěn kèqì. | Our boss has always been polite to people. | 一向 | g40-3
+他一向很怕打針，每次感冒都問醫生能不能只吃藥。 | Tā yíxiàng hěn pà dǎzhēn, měi cì gǎnmào dōu wèn yīshēng néng bù néng zhǐ chī yào. | He has always been afraid of injections; every time he has a cold he asks the doctor if he can just take medicine. | 一向 | g40-3
+
+# 一般
+一般人不知道這件事。 | Yìbān rén bù zhīdào zhè jiàn shì. | Most people don't know about this. | 一般 |  | 大部分的人都不知道這件事。
+一般的診所星期天都休息。 | Yìbān de zhěn suǒ xīngqítiān dōu xiūxí. | Most clinics are closed on Sundays. | 一般
+這間套房比一般學生宿舍大，走路到捷運站只要三分鐘。 | Zhè jiān tàofáng bǐ yìbān xuéshēng sùshè dà, zǒulù dào jiéyùn zhàn zhǐyào sān fēnzhōng. | This studio is bigger than the usual student dorm, and it's only a three-minute walk to the MRT. | 一般
+
+# 主要
+這是我主要的收入。 | Zhè shì wǒ zhǔyào de shōurù. | This is my main source of income. | 主要 |  | 我主要靠這個賺錢。
+你來台灣的主要目的是什麼？ | Nǐ lái Táiwān de zhǔyào mùdì shì shénme? | What is your main purpose in coming to Taiwan? | 主要 |  | 你來台灣主要是為了什麼？
+他換工作，主要的原因不是薪水太低，而是沒有自己的時間。 | Tā huàn gōngzuò, zhǔyào de yuányīn búshì xīnshuǐ tài dī, ér shì méiyǒu zìjǐ de shíjiān. | The main reason he changed jobs wasn't that the pay was too low, but that he had no time to himself. | 主要 | g34-3
+
+# 待遇
+這份工作的待遇不錯。 | Zhè fèn gōngzuò de dàiyù búcuò. | This job pays well. | 待遇 |  | 這份工作的薪水還滿高的。
+為了更好的待遇，他搬到新加坡去了。 | Wèile gèng hǎo de dàiyù, tā bān dào Xīnjiāpō qù le. | He moved to Singapore for better pay. | 待遇 |  | 他搬到新加坡去，是因為那裡的薪水比較高。
+在醫院工作待遇雖然好，可是常常要上夜班，你受得了嗎？ | Zài yīyuàn gōngzuò dàiyù suīrán hǎo, kěshì chángcháng yào shàng yè bān, nǐ shòu de liǎo ma? | Hospital work pays well, but you'd often have to work nights; could you take it? | 待遇
+
+# 公立
+他念的是公立大學。 | Tā niàn de shì gōnglì dàxué. | He goes to a public university. | 公立
+公立學校的學費比私立的便宜多了。 | Gōnglì xuéxiào de xuéfèi bǐ sīlì de piányí duō le. | Tuition at public schools is far cheaper than at private ones. | 公立 |  | 念私立學校要花的學費比公立學校多得多。
+公立醫院的病人多，有時候要等一個上午才看得(de)到醫生。 | Gōnglì yīyuàn de bìngrén duō, yǒu shíhòu yào děng yí ge shàngwǔ cái kàn de dào yīshēng. | Public hospitals have a lot of patients; sometimes you have to wait a whole morning before you get to see the doctor. | 公立
+
+# 外科
+請問外科在幾樓？ | Qǐngwèn wàikē zài jǐ lóu? | Excuse me, which floor is the surgery department on? | 外科
+這個傷口不小，你最好去看外科。 | Zhège shāngkǒu bù xiǎo, nǐ zuìhǎo qù kàn wàikē. | That's not a small wound; you'd better go and have a surgeon look at it. | 外科
+外科醫生常常一站就是好幾個小時，體力不好是做不來的。 | Wàikē yīshēng chángcháng yí zhàn jiù shì hǎo jǐ ge xiǎoshí, tǐlì bù hǎo shì zuò bù lái de. | Surgeons are often on their feet for hours at a stretch; you can't do the job without stamina. | 外科
+
+# 超過
+已經超過十點了。 | Yǐjīng chāoguò shí diǎn le. | It's already past ten. | 超過 |  | 現在已經十點多了。
+這份報告不能超過三千字。 | Zhè fèn bàogào bù néng chāoguò sānqiān zì. | This report can't be longer than three thousand characters. | 超過 |  | 這份報告要寫在三千字以內。
+這個月我花的錢超過打工的收入，下個月得(děi)省一點了。 | Zhège yuè wǒ huā de qián chāoguò dǎgōng de shōurù, xià ge yuè děi shěng yìdiǎn le. | This month I spent more than I made at my part-time job; next month I'll have to economize a bit. | 超過
+
+# 倍
+新房子的房租貴了一倍。 | Xīn fángzi de fángzū guì le yí bèi. | The rent on the new place is twice as much. | 倍
+他當醫生，薪水是我的三倍。 | Tā dāng yīshēng, xīnshuǐ shì wǒ de sān bèi. | He's a doctor; his pay is three times mine. | 倍 |  | 他當醫生，我的薪水只有他的三分之一。
+我們學校今年的學生比去年多一倍，連教室都不夠用了。 | Wǒmen xuéxiào jīnnián de xuéshēng bǐ qùnián duō yí bèi, lián jiàoshì dōu bú gòu yòng le. | Our school has twice as many students this year as last year; there aren't even enough classrooms. | 倍
+
+# 另
+另一家比較便宜。 | Lìng yì jiā bǐjiào piányí. | The other shop is cheaper. | 另
+兩個包子，一個給你，另一個給我。 | Liǎng ge bāozi, yí ge gěi nǐ, lìng yí ge gěi wǒ. | Two buns: one for you and the other for me. | 另
+這裡的醫生說要開刀，我想去另一家醫院再檢查一次。 | Zhèlǐ de yīshēng shuō yào kāidāo, wǒ xiǎng qù lìng yì jiā yīyuàn zài jiǎnchá yí cì. | The doctor here says I need surgery; I want to go to another hospital and be examined again. | 另 |  | 這裡的醫生說要動手術，我想換一家醫院再檢查一次。
+
+# 價值觀
+我們的價值觀很像。 | Wǒmen de jiàzhíguān hěn xiàng. | We have very similar values. | 價值觀 |  | 我們覺得重要的事都差不多。
+父母的價值觀會影響孩子的一生。 | Fùmǔ de jiàzhíguān huì yǐngxiǎng háizi de yì shēng. | Parents' values affect their children for life. | 價值觀
+他們會分手，不是因為誰做錯了什麼，而是價值觀差太多。 | Tāmen huì fēnshǒu, búshì yīnwèi shéi zuò cuò le shénme, ér shì jiàzhíguān chā tài duō. | They broke up not because anyone did anything wrong, but because their values were too far apart. | 價值觀 | g34-3
+
+# 尊敬
+學生都很尊敬那位教授。 | Xuéshēng dōu hěn zūnjìng nà wèi jiàoshòu. | The students all have great respect for that professor. | 尊敬 |  | 那位教授很受學生尊敬。
+他救過很多人，大家都非常尊敬他。 | Tā jiù guò hěn duō rén, dàjiā dōu fēicháng zūnjìng tā. | He has saved many lives, and everyone respects him enormously. | 尊敬
+我最尊敬的是我奶奶，她一個人把五個孩子養大。 | Wǒ zuì zūnjìng de shì wǒ nǎinai, tā yí ge rén bǎ wǔ ge háizi yǎng dà. | The person I respect most is my grandmother; she raised five children on her own. | 尊敬
+
+# 告
+有人要告我們房東。 | Yǒu rén yào gào wǒmen fángdōng. | Someone is going to sue our landlord. | 告
+在網路上亂罵人，小心被告。 | Zài wǎnglù shàng luàn mà rén, xiǎoxīn bèi gào. | Insult people online and you may well get sued. | 告 | g37-1
+那家公司一直不給薪水，他說再不給，他就要告公司了。 | Nà jiā gōngsī yìzhí bù gěi xīnshuǐ, tā shuō zài bù gěi, tā jiù yào gào gōngsī le. | That company still hasn't paid him; he says if they don't pay soon, he's going to sue. | 告 | g35-4
+
+# 平均
+我平均一天睡六小時。 | Wǒ píngjūn yì tiān shuì liù xiǎoshí. | I sleep six hours a day on average. | 平均 |  | 我每天大概睡六個小時。
+我們班平均每個星期考兩次試。 | Wǒmen bān píngjūn měi ge xīngqí kǎo liǎng cì shì. | Our class has two tests a week on average. | 平均
+房租加水電費，我們平均一個人一個月付八千塊。 | Fángzū jiā shuǐdiànfèi, wǒmen píngjūn yí ge rén yí ge yuè fù bāqiān kuài. | With rent, water and electricity, we each pay eight thousand dollars a month on average. | 平均
+
+# 醫療
+台灣的醫療很方便。 | Táiwān de yīliáo hěn fāngbiàn. | Health care in Taiwan is very convenient. | 醫療 |  | 在台灣看病很方便。
+有些鄉下地方的醫療資源不夠。 | Yǒu xiē xiāngxià dìfāng de yīliáo zīyuán bú gòu. | Some places in the countryside don't have enough medical resources. | 醫療
+在國外生病，醫療費可能很貴，所以出國前最好買保險。 | Zài guówài shēngbìng, yīliáo fèi kěnéng hěn guì, suǒyǐ chūguó qián zuìhǎo mǎi bǎoxiǎn. | If you get sick abroad, the medical bills can be very high, so it's best to buy insurance before you go. | 醫療
+
+# 怪
+這件事不能怪你。 | Zhè jiàn shì bù néng guài nǐ. | You can't be blamed for this. | 怪 |  | 這件事不是你的錯。
+他自己不帶傘，還怪天氣不好。 | Tā zìjǐ bú dài sǎn, hái guài tiānqì bù hǎo. | He was the one who didn't bring an umbrella, and he blames the weather. | 怪
+都怪我不好，昨天忘了關窗戶，你的書才會濕掉。 | Dōu guài wǒ bù hǎo, zuótiān wàngle guān chuānghù, nǐ de shū cái huì shī diào. | It's all my fault: I forgot to close the window yesterday, and that's why your books got wet. | 怪 | g35-5
+
+# 微整型
+微整型也有風險。 | Wéi zhěngxíng yě yǒu fēngxiǎn. | Even micro-cosmetic work has its risks. | 微整型 |  | 就算只是微整型，也不是完全沒有危險。
+她去做了微整型，看起來更年輕了。 | Tā qù zuò le wéi zhěngxíng, kàn qǐlái gèng niánqīng le. | She had some micro-cosmetic work done and looks even younger. | 微整型
+微整型不用開刀，有人中午去做，下午就回公司上班了。 | Wéi zhěngxíng búyòng kāidāo, yǒu rén zhōngwǔ qù zuò, xiàwǔ jiù huí gōngsī shàngbān le. | Micro-cosmetic work doesn't involve surgery; some people have it done at noon and are back at the office in the afternoon. | 微整型
+
+# 數一數二
+他的成績數一數二。 | Tā de chéngjī shǔyī shǔ'èr. | His grades are among the very best. | 數一數二 |  | 沒有幾個人的成績比他好。
+這家的牛肉麵在台北是數一數二的。 | Zhè jiā de niúròumiàn zài Táiběi shì shǔyī shǔ'èr de. | The beef noodles here are among the best in Taipei. | 數一數二
+那家醫院的外科數一數二，很多病人都從南部來。 | Nà jiā yīyuàn de wàikē shǔyī shǔ'èr, hěn duō bìngrén dōu cóng nánbù lái. | That hospital's surgery department is one of the best there is; many patients come up from the south. | 數一數二
+
+# 人際關係
+她的人際關係很好。 | Tā de rénjì guānxì hěn hǎo. | She gets on well with people. | 人際關係 |  | 她跟誰都相處得很好。
+在公司上班，人際關係也很重要。 | Zài gōngsī shàngbān, rénjì guānxì yě hěn zhòngyào. | When you work in a company, your relationships with people matter too. | 人際關係
+他能力很強，可是不會跟人相處，人際關係一直不太好。 | Tā nénglì hěn qiáng, kěshì búhuì gēn rén xiāngchǔ, rénjì guānxì yìzhí bútài hǎo. | He's very capable, but he doesn't know how to get along with people, and his relationships have never been very good. | 人際關係
+
+# 動不動就
+他動不動就請假。 | Tā dòng bú dòng jiù qǐngjià. | He takes time off at the drop of a hat. | 動不動就 | g40-6
+我們老闆動不動就要我們加班。 | Wǒmen lǎobǎn dòng bú dòng jiù yào wǒmen jiābān. | Our boss makes us work overtime at the drop of a hat. | 動不動就 | g40-6 | 我們老闆常常沒什麼理由就要我們加班。
+她動不動就說要分手，她男朋友終於受不了了。 | Tā dòng bú dòng jiù shuō yào fēnshǒu, tā nánpéngyǒu zhōngyú shòu bù liǎo le. | She talked about breaking up at every little thing, and in the end her boyfriend couldn't take it any more. | 動不動就 | g40-6
+
+# 找回
+她終於找回了自信。 | Tā zhōngyú zhǎo huí le zìxìn. | She has finally got her confidence back. | 找回 |  | 她終於又有自信了。
+警察幫他找回了被偷的機車。 | Jǐngchá bāng tā zhǎo huí le bèi tōu de jīchē. | The police got his stolen scooter back for him. | 找回 |  | 他被偷的機車，警察幫他找到了。
+受傷以後她半年不能游泳，現在正在慢慢找回以前的感覺。 | Shòushāng yǐhòu tā bàn nián bù néng yóuyǒng, xiànzài zhèngzài mànmàn zhǎo huí yǐqián de gǎnjué. | After her injury she couldn't swim for half a year; now she's slowly getting her old feel for it back. | 找回
+
+# g40-1 至於
+這家店的牛肉麵很好吃，至於價錢，也不算貴。 | Zhè jiā diàn de niúròumiàn hěn hǎochī, zhìyú jiàqián, yě bú suàn guì. | The beef noodles at this place are delicious, and as for the price, it isn't too bad either. | 至於… | g40-1
+我決定要換工作了，至於換什麼樣的，我還在考慮。 | Wǒ juédìng yào huàn gōngzuò le, zhìyú huàn shénmeyàng de, wǒ hái zài kǎolǜ. | I've decided to change jobs; as for what kind of job, I'm still thinking about it. | 至於… | g40-1
+筆試我不擔心，至於口試，就要靠運氣了。 | Bǐshì wǒ bù dānxīn, zhìyú kǒushì, jiù yào kào yùnqì le. | I'm not worried about the written test; as for the oral, that will come down to luck. | 至於… | g40-1
+醫生說我的腳沒有骨折，至於多久才能打球，他沒說。 | Yīshēng shuō wǒ de jiǎo méiyǒu gǔzhé, zhìyú duō jiǔ cái néng dǎ qiú, tā méi shuō. | The doctor said my foot isn't broken; as for how long before I can play ball, he didn't say. | 至於… | g40-1
+房間我很喜歡，至於房租，得(děi)再跟房東談談。 | Fángjiān wǒ hěn xǐhuān, zhìyú fángzū, děi zài gēn fángdōng tán tán. | I really like the room; as for the rent, I'll have to talk it over with the landlord. | 至於… | g40-1 | 房間我很滿意，不過房租的事，還要再跟房東談。
+他們分手了，至於為什麼，我也不清楚。 | Tāmen fēnshǒu le, zhìyú wèishénme, wǒ yě bù qīngchǔ. | They've broken up; as for why, I don't really know either. | 至於… | g40-1 | 我只知道他們分手了，不知道是為了什麼事。
+作業我早就寫完了，至於明天的聽寫，我還沒開始準備。 | Zuòyè wǒ zǎo jiù xiě wán le, zhìyú míngtiān de tīngxiě, wǒ hái méi kāishǐ zhǔnbèi. | I finished the homework ages ago; as for tomorrow's dictation, I haven't started preparing yet. | 至於… | g40-1
+這件外套的款式我很喜歡，至於顏色，要是有藍色的就更好了。 | Zhè jiàn wàitào de kuǎnshì wǒ hěn xǐhuān, zhìyú yánsè, yàoshì yǒu lánsè de jiù gèng hǎo le. | I really like the style of this jacket; as for the colour, it would be even better if it came in blue. | 至於… | g40-1
+
+# g40-2 看 · to depend on
+要不要接受這個工作，得(děi)看一個星期要上幾天班。 | Yào búyào jiēshòu zhège gōngzuò, děi kàn yí ge xīngqí yào shàng jǐ tiān bān. | Whether I take this job depends on how many days a week I'd have to work. | 得看… | g40-2
+什麼時候能出院，要看手術以後恢復得怎麼樣。 | Shénme shíhòu néng chū yuàn, yào kàn shǒushù yǐhòu huīfù de zěnmeyàng. | When you can leave hospital depends on how well you recover after the operation. | 要看… | g40-2
+報告今天寫不寫得完，要看我室友吵不吵。 | Bàogào jīntiān xiě bù xiě de wán, yào kàn wǒ shìyǒu chǎo bù chǎo. | Whether I can finish the report today depends on whether my roommate is noisy. | 要看… | g40-2
+吃什麼都可以，看你。 | Chī shénme dōu kěyǐ, kàn nǐ. | We can eat anything; it's up to you. | 看… | g40-2 | 吃什麼都可以，你決定就好。
+你想去就去，不必看別人去不去。 | Nǐ xiǎng qù jiù qù, búbì kàn biérén qù bú qù. | If you want to go, go; it doesn't have to depend on whether anyone else is going. | 不必看… | g40-2 | 你想去就去，別人去不去都沒關係。
+房租多少，主要看房子離捷運站多遠。 | Fángzū duōshǎo, zhǔyào kàn fángzi lí jiéyùn zhàn duō yuǎn. | How much the rent is depends mainly on how far the place is from the MRT station. | 看… | g40-2 | 房子離捷運站多遠，對房租的影響最大。
+一道菜好不好吃，得(děi)看是誰做的。 | Yí dào cài hǎo bù hǎo chī, děi kàn shì shéi zuò de. | Whether a dish tastes good depends on who made it. | 得看… | g40-2
+我們班能不能拿到冠軍，就看最後這一場了。 | Wǒmen bān néng bù néng nádào guànjūn, jiù kàn zuìhòu zhè yì chǎng le. | Whether our class can win the championship all comes down to this last game. | 看… | g40-2
+
+# g40-3 一向
+我媽一向很早睡，晚上十點以後別打電話給她。 | Wǒ mā yíxiàng hěn zǎo shuì, wǎnshàng shí diǎn yǐhòu bié dǎ diànhuà gěi tā. | My mom has always gone to bed early; don't call her after ten at night. | 一向… | g40-3
+他一向不吃早餐，難怪上午常常沒精神。 | Tā yíxiàng bù chī zǎocān, nánguài shàngwǔ chángcháng méi jīngshén. | He has never been one for breakfast; no wonder he often has no energy in the morning. | 一向… | g40-3 | 他從來不吃早餐，所以上午常常沒精神。
+小王一向很準時，今天卻遲到了半個小時。 | Xiǎo Wáng yíxiàng hěn zhǔn shí, jīntiān què chídào le bàn ge xiǎoshí. | Xiao Wang is always on time, yet today he was half an hour late. | 一向… | g40-3 | 小王從來不遲到，沒想到今天晚了半個小時才來。
+房東對我們一向很好，過年的時候還送我們水果。 | Fángdōng duì wǒmen yíxiàng hěn hǎo, guò nián de shíhòu hái sòng wǒmen shuǐguǒ. | The landlord has always been good to us; at New Year he even gives us fruit. | 一向… | g40-3
+我身體一向很好，這次感冒卻過了三個星期還沒好。 | Wǒ shēntǐ yíxiàng hěn hǎo, zhè cì gǎnmào què guò le sān ge xīngqí hái méi hǎo. | I've always been healthy, yet three weeks on I still haven't got over this cold. | 一向… | g40-3 | 我平常很少生病，沒想到這次感冒三個星期了還沒好。
+這家餐廳的生意一向很好，週末最好先訂位。 | Zhè jiā cāntīng de shēngyì yíxiàng hěn hǎo, zhōumò zuìhǎo xiān dìngwèi. | This restaurant has always done good business; at weekends you'd better book ahead. | 一向… | g40-3
+台北的冬天一向又濕又冷，出門別忘了帶傘。 | Táiběi de dōngtiān yíxiàng yòu shī yòu lěng, chūmén bié wàngle dài sǎn. | Winters in Taipei have always been damp and cold; don't forget your umbrella when you go out. | 一向… | g40-3
+我妹妹一向很有自信，不管別人怎麼說，她都不在乎。 | Wǒ mèimei yíxiàng hěn yǒu zìxìn, bùguǎn biérén zěnme shuō, tā dōu bú zàihū. | My little sister has always been sure of herself; whatever other people say, she doesn't care. | 一向… | g40-3 | 我妹妹從小就很有自信，別人說什麼，她一點也不在乎。
+
+# g40-4 拿…來說
+台北的交通真的很方便，拿我來說，我來了兩年都沒買機車。 | Táiběi de jiāotōng zhēnde hěn fāngbiàn, ná wǒ lái shuō, wǒ lái le liǎng nián dōu méi mǎi jīchē. | Getting around Taipei is really easy. Take me: I've been here two years and never bought a scooter. | 拿…來說 | g40-4
+台灣的便利商店能做的事很多，拿我家樓下那家來說，寄東西、繳電話費、買車票都可以。 | Táiwān de biànlì shāngdiàn néng zuò de shì hěn duō, ná wǒ jiā lóuxià nà jiā lái shuō, jì dōngxi, jiǎo diànhuà fèi, mǎi chēpiào dōu kěyǐ. | There's a lot you can do at a convenience store in Taiwan. Take the one downstairs from my place: you can send parcels, pay your phone bill and buy train tickets there. | 拿…來說 | g40-4
+打籃球很容易受傷，拿我弟弟來說，他去年腳就受了三次傷。 | Dǎ lánqiú hěn róngyì shòushāng, ná wǒ dìdi lái shuō, tā qùnián jiǎo jiù shòu le sān cì shāng. | It's easy to get hurt playing basketball. Take my little brother: he hurt his foot three times last year. | 拿…來說 | g40-4
+每個城市的規定都不一樣，拿坐捷運來說，在台北連喝水都不行。 | Měi ge chéngshì de guīdìng dōu bù yíyàng, ná zuò jiéyùn lái shuō, zài Táiběi lián hē shuǐ dōu bù xíng. | Every city has its own rules. Take riding the metro: in Taipei you can't even drink water. | 拿…來說 | g40-4 | 每個城市的規定都不一樣，比方說，在台北坐捷運連水都不能喝。
+薪水高的工作不一定好，拿我表姐來說，她賺得多，卻連吃飯的時間都沒有。 | Xīnshuǐ gāo de gōngzuò bù yídìng hǎo, ná wǒ biǎo jiě lái shuō, tā zhuàn de duō, què lián chīfàn de shíjiān dōu méiyǒu. | A well-paid job isn't necessarily a good one. Take my cousin: she earns a lot, yet she doesn't even have time to eat. | 拿…來說 | g40-4
+學中文，有些東西比漢字還難，拿聲調來說，我練了一年還常常說錯。 | Xué Zhōngwén, yǒu xiē dōngxi bǐ hànzì hái nán, ná shēngdiào lái shuō, wǒ liàn le yì nián hái chángcháng shuō cuò. | Some things about Chinese are even harder than the characters. Take the tones: I've practised for a year and still often get them wrong. | 拿…來說 | g40-4 | 學中文，有些東西比漢字還難，像聲調，我練了一年還是常常說錯。
+一樣的東西，價格可能差很多，拿這個背包來說，網路上比百貨公司便宜一半。 | Yíyàng de dōngxi, jiàgé kěnéng chā hěn duō, ná zhège bēibāo lái shuō, wǎnglù shàng bǐ bǎihuò gōngsī piányí yíbàn. | The same thing can sell at very different prices. Take this backpack: online it's half what it costs in a department store. | 拿…來說 | g40-4
+我室友很不愛乾淨，就拿昨天來說，他吃完麵，碗放到今天還沒洗。 | Wǒ shìyǒu hěn bú ài gānjìng, jiù ná zuótiān lái shuō, tā chī wán miàn, wǎn fàng dào jīntiān hái méi xǐ. | My roommate is really messy. Just take yesterday: he had noodles, and the bowl still hasn't been washed. | 拿…來說 | g40-4
+
+# g40-5 受
+那位老醫生很受病人尊敬，有人還特別從台南坐車來找他看病。 | Nà wèi lǎo yīshēng hěn shòu bìngrén zūnjìng, yǒu rén hái tèbié cóng Táinán zuò chē lái zhǎo tā kànbìng. | That old doctor is greatly respected by his patients; some even come all the way from Tainan to see him. | 受 | g40-5 | 病人都很尊敬那位老醫生，有人還特別從台南坐車來找他看病。
+這家店的小籠包非常受觀光客的歡迎，週末常常要等一個多小時。 | Zhè jiā diàn de xiǎolóngbāo fēicháng shòu guānguāngkè de huānyíng, zhōumò chángcháng yào děng yí ge duō xiǎoshí. | This shop's soup dumplings are hugely popular with tourists; on weekends you often have to wait more than an hour. | 受 | g40-5
+這種芒果又香又甜，一向很受日本人喜愛。 | Zhè zhǒng mángguǒ yòu xiāng yòu tián, yíxiàng hěn shòu Rìběn rén xǐ'ài. | This kind of mango is fragrant and sweet, and it has always been a favourite with the Japanese. | 受 | g40-5
+在我們公司，年輕人的意見也很受重視。 | Zài wǒmen gōngsī, niánqīngrén de yìjiàn yě hěn shòu zhòngshì. | In our company, young people's opinions are taken seriously too. | 受 | g40-5 | 在我們公司，大家也很重視年輕人的意見。
+昨天颱風來了，還好捷運沒受影響。 | Zuótiān táifēng lái le, háihǎo jiéyùn méi shòu yǐngxiǎng. | A typhoon came yesterday; luckily the MRT wasn't affected. | 受 | g40-5 | 昨天有颱風，幸虧捷運還是跟平常一樣。
+他的心情很容易受天氣的影響，只要下雨就不想出門。 | Tā de xīnqíng hěn róngyì shòu tiānqì de yǐngxiǎng, zhǐyào xiàyǔ jiù bù xiǎng chūmén. | His mood is easily affected by the weather; whenever it rains, he doesn't want to go out. | 受 | g40-5
+小林在班上為什麼那麼受歡迎？ | Xiǎo Lín zài bān shàng wèishénme nàme shòu huānyíng? | Why is Xiao Lin so popular in class? | 受 | g40-5 | 為什麼班上的人都那麼喜歡小林？
+他做事認真，又從來不遲到，很受老闆信任。 | Tā zuò shì rènzhēn, yòu cónglái bù chídào, hěn shòu lǎobǎn xìnrèn. | He's conscientious and never late, and his boss trusts him a great deal. | 受 | g40-5
+
+# g40-6 動不動就
+我弟弟動不動就跟我借錢，我快受不了了。 | Wǒ dìdi dòng bú dòng jiù gēn wǒ jiè qián, wǒ kuài shòu bù liǎo le. | My little brother borrows money from me at the drop of a hat; I can't take much more. | 動不動就 | g40-6 | 我弟弟老是跟我借錢，我快受不了了。
+這個孩子身體不好，動不動就感冒發燒。 | Zhège háizi shēntǐ bù hǎo, dòng bú dòng jiù gǎnmào fāshāo. | This child isn't strong; he comes down with a cold and a fever at the slightest thing. | 動不動就 | g40-6 | 這個孩子身體不好，很容易感冒發燒。
+樓上的鄰居動不動就大喊大叫，吵得我睡不著(zháo)。 | Lóushàng de línjū dòng bú dòng jiù dàhǎn dàjiào, chǎo de wǒ shuì bù zháo. | The people upstairs start yelling and shouting at the slightest thing, so loud that I can't sleep. | 動不動就 | g40-6
+你怎麼動不動就熬夜？這樣對身體很不好。 | Nǐ zěnme dòng bú dòng jiù áoyè? Zhèyàng duì shēntǐ hěn bù hǎo. | Why do you stay up all night at the slightest excuse? It's really bad for you. | 動不動就 | g40-6
+這裡一到夏天，動不動就下大雨，出門一定要帶傘。 | Zhèlǐ yí dào xiàtiān, dòng bú dòng jiù xià dà yǔ, chūmén yídìng yào dài sǎn. | Once summer comes, it pours here at the drop of a hat; always take an umbrella when you go out. | 動不動就 | g40-6
+我們房東動不動就跑來看房間，我覺得一點自由都沒有。 | Wǒmen fángdōng dòng bú dòng jiù pǎo lái kàn fángjiān, wǒ juéde yìdiǎn zìyóu dōu méiyǒu. | Our landlord comes round to look at the rooms at the drop of a hat; I feel I have no freedom at all. | 動不動就 | g40-6 | 我們房東常常沒事就跑來看房間，我覺得一點自由都沒有。
+別動不動就上網買東西，你的房間都快放不下了。 | Bié dòng bú dòng jiù shàngwǎng mǎi dōngxi, nǐ de fángjiān dōu kuài fàng bú xià le. | Don't go buying things online on every little whim; your room can hardly hold any more. | 動不動就 | g40-6
+這家店動不動就休息，我來了三次都沒吃到。 | Zhè jiā diàn dòng bú dòng jiù xiūxí, wǒ lái le sān cì dōu méi chī dào. | This place closes at the drop of a hat; I've come three times and still haven't managed to eat here. | 動不動就 | g40-6

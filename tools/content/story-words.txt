@@ -1,0 +1,113 @@
+# What a tap in a story says, where the word list would say the wrong thing (v108). Checked and installed with the
+# stories by tools/check_reading.py (--write).
+#
+# A story is cut into the words of the word lists, and a tap shows the word's meaning there: its first one, which is
+# often not the one meant (早 "Good morning" in 早就, 開 "to drive" in 開店, 差 "poor" in 只差一票), or a word is cut in
+# two (加班, 小朋友). A line here gives the piece as it is meant in its place.
+#
+# ## B3 L9 先等三天                       the story
+# 迷上了 | mí shàng le | got hooked on    the piece, its reading here, what it means here: everywhere it stands in the story
+# 宅配[又]送來 | yòu | again              or only the part in brackets, where it stands in these words
+#
+# A piece that is one of the lesson's own words stays one: underlined, and on the hard list with Done.
+#
+# 一家 | yì jiā | a (…) | no entry        the dictionary's word written so is another one ("the whole family"): no link to it
+# 得看 | děi kàn | one has to … | no voice   the device's voice reads it another way: no speaker
+
+## B3 L9 先等三天
+迷上了 | mí shàng le | got hooked on
+睡前 | shuì qián | before going to sleep
+看到 | kàndào | to see, to come across
+[沒有什麼]風險 | méiyǒu shénme | hardly any | no entry
+信用[好]的 | hǎo | good
+[只好]跟我 | zhǐhǎo | to have no choice but to
+[跟]我借 | gēn | from (the person you borrow from)
+[才]發現 | cái | only then
+宅配[又] | yòu | again
+送來 | sòng lái | to deliver
+箱子 | xiāngzi | box
+她[又]忍不住 | yòu | again
+上面 | shàngmiàn | on it, on top
+[原來]她用 | yuánlái | it turned out that
+[少花]的錢 | shǎo huā | to spend less; that was not spent
+早就 | zǎojiù | for a long time already
+睡前都[要] | yào | to have to; every time without fail
+占[了]她 | le | after a verb: it has happened
+試[了]一 | le | after a verb: it has happened
+買[了]一 | le | after a verb: it has happened
+[結果]上面 | jiéguǒ | but then, to my surprise
+
+## B3 L9 一桌子的鳳梨
+小林 | Xiǎo Lín | Xiao Lin: 小 before a family name, for someone young you know well
+[一家]知名 | yì jiā | a (家 counts shops and companies) | no entry
+咖啡店 | kāfēidiàn | coffee shop
+打過工 | dǎ guò gōng | worked part-time (once)
+[開]了自己 | kāi | to open (a shop)
+價格[又] | yòu | on top of that
+[沒有]別人 | méiyǒu | not as … as
+別人 | biérén | other people
+[開店]那天 | kāidiàn | to open a shop
+[該]送 | gāi | should
+[會]給她 | huì | will
+會[給]她 | gěi | to, for (the person who gets it)
+帶來 | dàilái | to bring
+[快]三斤 | kuài | nearly
+[一進門] | yí jìn mén | as soon as I came in at the door
+桌上 | zhuō shàng | on the table
+一個人 | yí ge rén | alone, by oneself
+吃不完 | chī bù wán | cannot eat it all
+做成 | zuò chéng | to make into
+[還]有公司 | hái | even; as well
+這家 | zhè jiā | this (家 counts shops and companies)
+旺起來 | wàng qǐlái | to start doing well, to take off
+曾經[在] | zài | at, in
+開[了]自己 | le | after a verb: it has happened
+選[了]一 | le | after a verb: it has happened
+附近[競爭] | jìngzhēng | competition
+三斤[重] | zhòng | in weight
+[結果]一進 | jiéguǒ | but then, to my surprise
+
+## B3 L10 打球打到急診室
+撞[在一起] | zài yìqǐ | into each other
+護士 | hùshì | nurse
+進去 | jìnqù | to go in
+要看 | yào kàn | it depends on
+[才]照X光 | cái | only then, not until then
+[打]個 | dǎ | to give or get (an injection)
+止痛[針] | zhēn | injection
+[再]打球 | zài | again
+打球 | dǎqiú | to play ball
+得看 | děi kàn | one has to see; it depends on | no voice
+看到[針] | zhēn | needle
+看到 | kàndào | to see, to catch sight of
+臉[都] | dōu | even (my face went white)
+小朋友 | xiǎopéngyǒu | child, kid
+頭上 | tóushàng | on the head | no entry
+[沒有]骨折 | méiyǒu | not (no bone was broken)
+笑著[對]我 | duì | to (the person spoken to)
+一下 | yíxià | for a moment, quickly
+好了 | hǎo le | over and done with | no entry
+得[要命] | yàomìng | terribly (…得要命)
+病床[都] | dōu | even (the beds)
+等[了]兩 | le | after a verb: it has happened
+看[了]片子 | le | after a verb: it has happened
+[可以]了 | kěyǐ | that will do, that is enough
+
+## B3 L10 表姐的選擇
+表姐 | biǎojiě | older female cousin
+護士 | hùshì | nurse
+加班 | jiābān | to work overtime
+很[少] | shǎo | seldom
+[一家]數 | yì jiā | a (家 counts shops, companies and clinics) | no entry
+診所 | zhěnsuǒ | clinic
+[請]她去 | qǐng | to ask, to invite
+[會]更迷人 | huì | will
+別人 | biérén | other people
+[受]病人 | shòu | to be … by (受人尊敬: to be respected)
+第二天 | dì èr tiān | the next day
+再不 | zài bù | if (they) still do not | no entry
+[要]走了 | yào | to be about to
+要[走]了 | zǒu | to leave
+[在]公立 | zài | at, in
+[動不動就] | dòng bú dòng jiù | all the time, at the drop of a hat
+動不動就[要] | yào | to have to

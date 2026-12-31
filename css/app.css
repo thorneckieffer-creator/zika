@@ -859,6 +859,7 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .rd-w.unk{background:var(--tint);color:var(--red)}
 .rd-w.sel{outline:2px solid var(--brandInk,var(--acc));outline-offset:1px}
 .rd-gloss{margin-top:12px;padding:12px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:var(--fs2);min-height:54px}
+.rd-gloss .rd-entry{float:right;padding:12px 6px;margin:-8px -6px 0 10px;white-space:nowrap}   /* in the corner, a finger high, with room of its own: over the line it lay on the speaker */
 .rd-en{margin-top:12px;font-size:var(--fs2);line-height:1.65;color:var(--mut)}
 @media(max-width:560px){.rd-text{font-size:var(--fs4);line-height:1.95}}
 

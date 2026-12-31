@@ -14,7 +14,14 @@ What is still his to do:
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the rest of Lessons 10 to 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+**Next:** the rest of Lessons 11 and 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+
+## v108 (prompt 18, Release C): Lesson 10 in full
+
+- **What it is:** 334 usage phrases for 67 words, 249 sentences, 67 word pages, three pairs (一向／一直／從來 (three to choose from), 受／被, 拿…來說／對…來說), two stories (打球打到急診室, 表姐的選擇), eight listening items. Scenario `lesson-10-practice`. **In the stories** a tap now says what the word means in its place (`tools/content/story-words.txt`, from Lesson 9 on: 早就, 開店, 加班, 對我說 …; before, the word list's first meaning, which stopped v108 at the checker's first look), and an everyday word (只好, 別人) opens its own entry and not one character's (js/stories.js, scenario `story-everyday`).
+- **Read twice, some of it three times** by readers who had not written it ([writers-briefs.md](writers-briefs.md)); what they were still unsure of is at the end of the two lists on the Desktop, `zika-sentences-to-check-L10.txt` and `zika-pairs-to-check-L10.txt`.
+- **Nobody has checked:** the Chinese by a native speaker; the sound (no clip was made; the device's voice reads all of it); a real iPhone or iPad.
+- **Tested:** the release check; the whole harness (6,303 steps of 249 runs, none threw) compared with v107: the differences are Lesson 10 arriving, the story taps, and the clocks that differ from run to run; in WebKit 71 runs, the lesson, drill, story, listening and fit scenarios; the checker: FAIL three times (all over the taps in the stories; the third time the link to an entry lay over the speaker), then PASS. The service worker's test and the rest of WebKit are run for v110, the version the devices get.
 
 ## v107 (prompt 18, Release B): Lesson 9 in full
 
