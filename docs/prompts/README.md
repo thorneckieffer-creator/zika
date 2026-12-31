@@ -21,6 +21,12 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 
 13. `16-kate-says-everything.md` (29 December): Kate's words cleaned of noise (v103), then the phrases and sentences in her voice, a lesson at a time (v104: Book 3 Lesson 5). Several nights: each goes on from where the last one stopped.
 
+14. `18-book3-lessons-9-12.md` (31 December): Book 3 Lessons 9 to 12 from the publisher's own volume, every page of it, in five releases: the words and grammar of all four first, then the rest of each lesson. Runs at the same time as `19`, in a worktree of its own (`book3-new`); only this one adds words.
+
+15. `19-book3-lessons-1-8-check.md` (31 December): Lessons 1 to 8 checked against every page of volumes 3-1 and 3-2, and what is thin filled in, in four releases. Runs beside `18`, in `book3-check`. The rules for the two are in both files ("Two sessions at once").
+
+16. `17-grammar-that-sticks.md` (31 December): grammar asked and remembered the way words are. **Only after both `18` and `19` have landed on `main`.**
+
 ## Running them one after another, with Thorne away
 
 - **One release per file**, each with the next free version number: build it, release check, harness, the checker's PASS, a local commit, the handoff replaced. Then start the next file without waiting.
