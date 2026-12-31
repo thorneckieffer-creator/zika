@@ -18,7 +18,7 @@ It is a single-page progressive web app with no build step and no server of its 
 | **Crash course (寫字測驗)** | Every word of a range of lessons, English and pinyin first, written on paper and then sorted into six piles from "don’t know it" to "wrote it". Every pile but the last feeds the Catch-up tab. |
 | **Drills** | 認字 recognition, 聲調 tones, 聽寫 dictation, sentence dictation, "Which one?" confusables, reading sprint, sentence building, speaking. |
 | **Tone coach (聲調教練, beta)** | Say a word into the microphone and see your pitch curve against the native speaker's, each tone graded, with a line on what to change. A map of the sixteen tone pairs shows which ones to practise, rounds can be words or short phrases, and every review card has a microphone to check that word on the spot. It is all computed on the device: no audio leaves it. |
-| **Usage phrases (用法)** | Words come with a sentence and short phrases that use it (搬東西, 搬到台北, 我下個月要搬到學校附近。), written only with characters already learned: over 8,000 so far; a new lesson gets its own soon after its words. They show on the answer side of a card; a drill lets you pick a lesson, browse its phrases, or be given the English and asked for the phrase. |
+| **Usage phrases (用法)** | Nearly every word comes with a sentence and short phrases that use it (搬東西, 搬到台北, 我下個月要搬到學校附近。), written only with characters already learned: about 9,700 across every lesson. They show on the answer side of a card; a drill lets you pick a lesson, browse its phrases, or be given the English and asked for the phrase. |
 | **Dictionary** | Tap any character or word, on a card, in the Library or in the Brain, for its entry: reading, meanings, stroke order, how the character is built, example sentences from the course's own phrases, and the words that use it. The Library's search also looks through a bundled dictionary of 122,000 words (CC-CEDICT), and a word found there goes into My words with one tap. |
 | **Characters** | Stroke-order animation, component breakdown (meaning part and sound part), phonetic series. |
 | **Audio** | Bundled Taiwan voices: Kate (ElevenLabs) for nearly every word and character (the newest lessons wait for the next recording), and 曉臻 (female) and 雲哲 (male) for most of them, with the system voice as fallback. |
@@ -123,7 +123,7 @@ A release is a commit on `main`; GitHub Pages deploys it within a couple of minu
 
 ## Roadmap
 
-- **Books 3 and 4.** The words and grammar of all twelve lessons of Book 3 are in, from the publisher's 當代中文 app and the printed book (`tools/import_dangdai.py`, `tools/add_characters.py`); the sentences, stories and listening of Lessons 9–12 follow a lesson at a time, then Book 4. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
+- **Books 3 and 4.** The words and grammar of all twelve lessons of Book 3 are in, from the publisher's 當代中文 app and the printed book (`tools/import_dangdai.py`, `tools/add_characters.py`), with their sentences, stories and listening; Book 4 comes next. Grammar explanations, example sentences and reading passages for the new lessons are written for this app rather than copied from the textbook.
 - **Your own voice.** A voice pack cloned from a short recording of the learner, built with the open-source BreezyVoice model.
 - **Other learners.** A clean first run, accounts, a deck per person, and sync that sends changes rather than the whole deck.
 

@@ -742,6 +742,7 @@ export const scenarios = [
   lessonPractice(9, '2027-01-19T09:30:00+08:00', 7, 'jieguo kao yinei', '訂購', '貨比三家不吃虧'),
   lessonPractice(10, '2027-01-25T09:30:00+08:00', 6, 'naduilai shoubei yixiang', '危險', '整型'),
   lessonPractice(11, '2027-02-12T09:30:00+08:00', 6, 'budebu shenzhi zhemeshuo', '貿易', '各種各樣'),
+  lessonPractice(12, '2027-02-19T09:30:00+08:00', 6, 'daodi fangmian weiweile youbei zhibuguo', '投票', '中間選民'),
   /* v107: after an answer, "Next" is in sight at his iPad's size without scrolling, for every sentence of every pair: it is held at the
      bottom edge, and what it would hide of the explanation is less than a line (WebKit's lines are a little taller than Chrome's). */
   { name: 'pair-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [

@@ -1,0 +1,108 @@
+# lesson: B3 L12
+# Book 3 Lesson 12: small everyday votes, a job, an exam, books to give away. Original listening items, written for 字卡.
+# 得 "must" is forced to děi, 為 "for" to wèi, 教 "to teach" to jiāo, 長 in 班長 to zhǎng, 空 "free" and in 空地 to kòng, 數 "number" to shù.
+# No real party, vote or policy: in d5 nuclear power is only the subject of an article, both views are named
+# and no side is taken.
+
+== d1 | dialogue | The vote about the class trip
+A: 早上的課你怎麼沒來？班遊要去哪裡，大家已經投票決定了。 | Why weren't you in class this morning? We've already voted on where the class trip is going.
+B: 抱歉，我睡過頭了。結果怎麼樣？是花蓮還是台南？ | Sorry, I overslept. How did it turn out? Hualien or Tainan?
+A: 台南，十二票比十票。本來想去花蓮的人比較多，可是班長(zhǎng)說，假日的火車票很難買，有幾個人就改投台南了。 | Tainan, twelve votes to ten. At first more people wanted Hualien, but the head of the class said train tickets are hard to get on holidays, so a few people switched to Tainan.
+B: 難道不能等我來了再投嗎？我想去花蓮看海想了很久了！ | Couldn't you have waited till I was there? I've been wanting to go to Hualien and see the sea for ages!
+A: 就算你來了，也只不過多一票而已。而且今天要投票，老師上個星期就說過了。 | Even if you had come, it would only have been one more vote. Besides, the teacher told us last week that we'd be voting today.
+B: 好吧，全班投票決定，這樣很民主，我不反對。再說，台南好吃的東西也多。那我能幫什麼忙？ | All right: the whole class voted on it, that's democratic, and I'm not against it. Besides, there's a lot of good food in Tainan. What can I do to help, then?
+A: 車票由班長(zhǎng)來訂，活動由我安排，只有旅館還沒有人找。 | The head of the class is booking the tickets and I'm arranging the activities. Only the hotel still has nobody looking for it.
+B: 那就由我來找吧。我盡可能找一家離夜市近一點的。 | Then I'll look for one. I'll do my best to find a place close to a night market.
+q: B早上為什麼沒投票？ | Why didn't B vote this morning? | 他去訂車票了 | 他反對去台南 | *他睡過頭，沒去上課 | 他早上要打工
+q: 有幾個人為什麼後來改投台南？ | Why did a few people switch to Tainan? | *他們擔心買不到去花蓮的車票 | 他們覺得花蓮的海不好看 | 台南的旅館離夜市比較近 | 老師勸大家去台南
+q: 要是B早上來投票了，結果會怎麼樣？ | If B had come and voted this morning, what would the result have been? | 會改去花蓮 | *還是去台南 | 兩個地方的票一樣多 | 大家得(děi)再投一次
+
+== d2 | dialogue | Where the bicycles go
+A: 我今天加班，沒趕上大樓的會議。大家談了什麼？還是腳踏車的事嗎？ | I worked late today and missed the building meeting. What did everyone talk about? The bicycles again?
+B: 對。上個星期六門口停滿了腳踏車，一樓的老太太想出門買菜都出不去。她很生氣，要大家商量出一個辦法來。 | Yes. Last Saturday the doorway was packed with bicycles, and the old lady on the first floor couldn't even get out to buy groceries. She was angry and wanted everyone to come up with a solution.
+A: 難道以後不能停腳踏車了嗎？我每天都騎車去捷運站呢。 | Don't tell me we can't park bicycles any more? I ride to the MRT station every day.
+B: 不是不能停，而是要改停在後門。後門旁邊的空(kòng)地很大，每一家都有一個位子。 | It isn't that you can't park; it's that you have to park at the back door instead. There's a lot of empty space beside the back door, and each household gets a place.
+A: 可是後門晚上那麼黑，車子被偷了怎麼辦？ | But it's so dark at the back door at night. What if the bicycle gets stolen?
+B: 這方面大家也討論過了。燈由房東來裝，錢由大家出，一家兩百塊。 | We discussed that too. The landlord will put in a light and we'll all pay for it, two hundred a household.
+A: 還好，不算貴。那我明天早上就得(děi)停到後門去嗎？ | That's all right, it isn't expensive. So do I have to park at the back door from tomorrow morning?
+B: 不必，等燈裝好了再說。這個星期暫時還可以停門口，不過要留一條路給人走。 | No need, wait until the light is in. For this week you can still park by the front door for the time being, but you have to leave room for people to get through.
+q: 大家為什麼要開會討論腳踏車的事？ | Why did everyone meet to discuss the bicycles? | 有人的腳踏車在後門被偷了 | 後門的位子不夠停 | 房東說大樓裡不能停腳踏車 | *門口停滿了車，有人出不了門
+q: 裝燈的事，最後怎麼決定？ | What was decided about putting in the light? | 房東出錢，大家一起裝 | *房東來裝，每一家出兩百塊 | 有腳踏車的人才要出錢 | 下次開會再投票決定
+q: A明天可以把腳踏車停在哪裡？ | Where can A park his bicycle tomorrow? | *門口，可是要留一條路 | 大樓的停車場 | 捷運站的旁邊 | 哪裡都不能停
+
+== d3 | dialogue | Two more months
+A: 我想辭掉現在的工作，可是還不敢跟家裡商量，你先幫我想想吧。 | I want to quit my job, but I don't dare talk it over with my family yet. Help me think it through first.
+B: 怎麼了？你去年才跟我說，這家公司的待遇比別家好，也很有前途。 | What's happened? Only last year you told me this company pays better than others and has a good future too.
+A: 待遇是不錯，可是當推銷員每天要打一百多通電話，客人動不動就罵人。我現在一聽到電話的聲音，頭就開始痛。 | The pay is good, but as a salesperson I have to make more than a hundred calls a day, and customers lose their temper at the drop of a hat. Now my head starts to ache the moment I hear a phone.
+B: 那下一步呢？你想從事哪方面的工作？ | So what's the next step? What kind of work do you want to do?
+A: 有一家出版社正在找人，是做外語書的。薪水少五千塊，可是我大學念的就是日文，一定做得比現在開心。 | There's a publishing company looking for people; they do foreign-language books. The pay is five thousand less, but Japanese is what I studied at university, so I'm sure I'd be happier than I am now.
+B: 聽起來很適合你。不過，你們公司不是做滿一年才有獎金嗎？你還差多久？ | It sounds right for you. But doesn't your company only give the bonus once you've worked a full year? How much longer do you have?
+A: 還差兩個月。難道我得(děi)再忍兩個月嗎？ | Two more months. Surely I don't have to put up with it for another two months?
+B: 只不過兩個月而已，獎金有五萬塊呢！你先問出版社願不願意等。要是他們願意，你就拿了獎金再辭。 | It's only two months, and the bonus is fifty thousand! Ask the publisher first whether they're willing to wait. If they are, take your bonus and then resign.
+q: A為什麼想辭掉工作？ | Why does A want to quit his job? | 待遇沒有別家好 | 做滿一年還沒有獎金 | *打電話常常被罵，壓力太大 | 家裡的人勸他換工作
+q: A覺得出版社的工作怎麼樣？ | What does A think of the job at the publishing company? | 薪水比較多，可是要打電話 | 比較輕鬆，可是沒有獎金 | 離家比較近，可是他不懂外語 | *錢比較少，可是跟他念過的有關
+q: B建議A怎麼做？ | What does B suggest A do? | *請出版社等他兩個月 | 馬上辭掉現在的工作 | 先回家跟父母商量 | 忍一忍，別換工作了
+
+== d4 | dialogue | Two words that sound the same
+A: 都十二點半了，你怎麼還在念書？明天考什麼？ | It's half past twelve already. Why are you still studying? What's the test tomorrow?
+B: 憲法。老師說，考的不是哪一個國家的憲法，而是憲法裡一般有什麼、為什麼要這樣規定。比方說，為什麼很多國家都規定任期，還規定最多能連任幾次？ | The constitution. The teacher says it isn't about any one country's constitution but about what constitutions generally contain and why they lay things down that way. For example, why do so many countries fix a term of office, and also the number of times you can be re-elected?
+A: 是不是怕一個人的權力太大，時間又太久？ | Is it because they're afraid of one person having too much power for too long?
+B: 對！可是「權利」跟「權力」聽起來一模一樣，我每次都寫錯。投票到底是哪一個？ | Right! But "right" and "power" sound exactly the same, and I write them wrong every time. Which one is voting?
+A: 投票是「權利」。你這樣記：「利」是利益的利，是你應該得到的；「力」是力氣的力，有了它，別人就得(děi)聽你的。 | Voting is a "right". Remember it like this: the lì is the lì of "benefit", something you ought to have; the other lì is the lì of "strength", and once you have it, other people have to listen to you.
+B: 這個辦法好！你是學設計的，怎麼比我還清楚？ | That's a good way! You study design, so how come you're clearer about it than I am?
+A: 難道你忘了嗎？去年我也修過這門課，就是因為這兩個字寫錯，被扣了十分。 | Have you forgotten? I took this course too last year, and I lost ten marks for writing exactly these two wrong.
+B: 好，那我把這兩個字各寫十遍就去睡。要是考得好，明天晚上我請客！ | All right, then I'll write each of the two ten times and go to bed. If I do well, dinner's on me tomorrow!
+q: 明天的考試主要考什麼？ | What is tomorrow's test mainly about? | 一個國家的憲法和它的歷史 | *憲法一般規定什麼，還有原因 | 哪些國家的人有投票權 | 怎麼寫「權利」跟「權力」
+q: A教(jiāo)B用什麼方法記這兩個字？ | What way of remembering the two words does A teach B? | 把兩個字各寫十遍 | 多聽幾次，聽聲音哪裡不同 | 記住老師上課說過的話 | *想想「利益」和「力氣」的意思
+q: A為什麼這麼清楚這兩個字哪裡不同？ | Why is A so clear about how the two words differ? | 他是學法律的 | 他常常幫老師改作業 | *他去年寫錯，被扣過分 | 他剛剛才查過書
+
+== d5 | dialogue | An article for the school newspaper
+A: 學校的報紙要我寫文章，談一個公共議題。我選了核能，可是寫了三天，還是寫不下去。 | The school newspaper wants me to write an article on a public issue. I picked nuclear power, but I've been at it for three days and I'm stuck.
+B: 是資料太少嗎？ | Is there too little material?
+A: 剛好相反。有的專家支持，有的專家反對，我看來看去，覺得兩邊說的都有道理，不知道應該支持誰。 | Just the opposite. Some experts are for it and some are against; I read one after another and feel that both sides have a point, and I don't know who I should support.
+B: 難道你一定要支持一邊嗎？報紙只要反映不同的意見就好了，結論應該由看報紙的人自己想。 | Do you really have to support one side? A newspaper only needs to reflect the different opinions; the conclusion should be left to the readers.
+A: 可是我們的老師常說，寫文章一定要表達自己的看法。 | But our teacher often says that when you write an article you must express a view of your own.
+B: 那是寫作業。在報紙上，你把兩邊的意見都寫清楚，而且寫得一樣長，這樣才公平。 | That's for homework. In a newspaper, you set out both sides' opinions clearly and at the same length; that's what is fair.
+A: 有道理。不過，我到現在只跟反對的人談過。你認識支持核能的人嗎？ | That makes sense. But so far I've only talked to people who are against it. Do you know anyone who is for it?
+B: 我們系就有一位教授，我明天幫你問他有沒有空(kòng)。你先別(bié)急著寫。 | There's a professor in our own department who is. I'll ask him for you tomorrow whether he has time. Don't rush into writing yet.
+q: A為什麼寫不下去？ | Why is A stuck? | 他找不到夠多的資料 | 專家都不願意跟他談 | 老師不同意他寫這個議題 | *他覺得兩邊都對，不知道該支持誰
+q: B覺得報紙上的文章應該怎麼寫？ | How does B think an article in a newspaper should be written? | 把自己的看法寫清楚 | *把兩邊的意見寫得一樣清楚 | 跟平常寫作業一樣寫 | 只寫多數(shù)專家的意見
+q: A接下來打算做什麼？ | What is A going to do next? | *跟一位支持核能的教授談談 | 再找幾個反對核能的人 | 換一個比較容易的議題 | 請老師幫他改文章
+
+== d6 | dialogue | Four boxes of books
+A: 喂，你好。我在學校看到你們的海報，說你們在收二手書。我有四箱書想捐出來。 | Hello. I saw your poster at school saying that you're collecting second-hand books. I have four boxes I'd like to give away.
+B: 太好了，謝謝你！我們收的書是要給弱勢家庭的孩子看的。請問是哪方面的書？ | Wonderful, thank you! The books we collect are for children from disadvantaged families. What kind of books are they?
+A: 兩箱是我小時候看的故事書，一箱是漫畫，還有一箱是大學的課本。我下個月要搬家，帶不走。 | Two boxes are story books I read as a child, one is comics, and one is university textbooks. I'm moving next month and can't take them with me.
+B: 故事書和漫畫都很歡迎。課本就很抱歉，沒辦法收，因為來這裡看書的都是小學生，看不懂。 | The story books and comics are very welcome. But I'm sorry, we can't take the textbooks, because the ones who come here to read are all primary school children, and they wouldn't understand them.
+A: 沒關係，課本我再問問別人。你們什麼時候有人在？ | That's fine, I'll ask someone else about the textbooks. When is there somebody there?
+B: 平常晚上七點以後都有人，星期天整天都在。對了，我們都是義務來幫忙的，星期天下午孩子最多，常常忙不(bú)過(guò)來。你那個時候有沒有空(kòng)？ | There's someone here after seven on ordinary evenings, and all day on Sundays. By the way, we're all here as volunteers, and Sunday afternoon is when there are the most children and we often can't keep up. Are you free then?
+A: 有空是有空，可是我沒教(jiāo)過小孩，在這方面一點經驗也沒有。 | I am free, but I've never taught children; I have no experience at all in that area.
+B: 別擔心，只不過是坐在旁邊，陪孩子看看書、說說故事而已。你把書拿來的時候，先看看我們怎麼做，再決定也不晚。 | Don't worry, it's only sitting with the children, reading with them and telling them stories. When you bring the books, see how we do it first; there'll still be time to decide then.
+q: A應該拿幾箱書過去？ | How many boxes of books should A bring over? | 一箱 | 兩箱 | *三箱 | 四箱
+q: A為什麼要把這些書捐出來？ | Why does A want to give these books away? | 書已經太舊了 | *他要搬家，帶不走 | 學校請大家幫忙 | 他想認識那些孩子
+q: B希望A星期天下午幫什麼忙？ | What does B hope A will help with on Sunday afternoons? | 教(jiāo)小學生寫功課 | 把大家捐的書整理好 | 到學校去貼海報 | *陪孩子，說故事給他們聽
+
+== p1 | passage | The empty room on the first floor
+T: 各位住戶大家好，這裡是大樓管理室。 | Hello to all residents. This is the building management office.
+T: 一樓的空房間要改成什麼，這個星期六要由大家投票決定。 | What the empty room on the first floor is to be turned into will be decided by a vote of all of you this Saturday.
+T: 大家提出了兩個建議：一個是健身房，一個是給孩子讀書的地方。 | Two proposals have been put forward: one is a gym, and the other is a place for children to study.
+T: 投票的時間是早上十點到下午四點，每一戶有一票，投票的人必須滿十八歲。 | Voting is from ten in the morning until four in the afternoon. Each household has one vote, and the person voting must be at least eighteen.
+T: 星期六不在家的住戶，請在星期五晚上九點以前，先到管理室來投。 | Residents who will not be at home on Saturday, please come to the management office and vote beforehand, before nine o'clock on Friday evening.
+T: 按照規定，要有超過一半的住戶投票，結果才算；人數(shù)不夠的話，下個月再投一次。 | According to the rules, the result only counts if more than half of the households vote. If there are not enough, we will vote again next month.
+T: 改房間的錢由大樓的經費來付，大家不必另外交錢。 | The cost of converting the room will be paid out of the building's funds, so nobody has to pay anything extra.
+T: 謝謝大家，請盡可能都來投票。 | Thank you, everyone, and please do your best to come and vote.
+q: 大家星期六要決定什麼？ | What will everyone decide on Saturday? | 大樓的經費要怎麼收 | 管理室要不要搬到一樓 | *空房間要怎麼利用 | 健身房晚上開到幾點
+q: 星期六不在家的住戶應該怎麼辦？ | What should residents do who are away on Saturday? | *星期五晚上九點以前先去投票 | 請鄰居幫他們投票 | 下個月再去投票 | 打電話告訴管理室
+q: 按照規定，在什麼情況下得(děi)再投一次票？ | By the rules, in what case will there have to be another vote? | 兩個建議的票一樣多 | 大樓的錢不夠付 | 有人覺得結果不公平 | *來投票的住戶太少
+
+== p2 | passage | Candidate number three
+T: 各位同學好，我是三號候選人，大家叫我小林就好。 | Hello, everyone. I'm candidate number three; just call me Xiao Lin.
+T: 其實我沒有報名。上個星期我請了一天假，回來就發現自己變成班長(zhǎng)候選人了。 | Actually, I didn't put my name down. Last week I took a day off, and when I came back I found I had become a candidate for head of the class.
+T: 本來我有一點生氣，後來想一想，也許是大家相信我，才寫了我的名字。 | At first I was a little angry; then I thought about it, and perhaps you wrote down my name because you trust me.
+T: 我的形象不太完美，也不是最佳人選：全班都知道我常常遲到。 | My image isn't exactly perfect, and I'm not the ideal person for the job either: the whole class knows that I'm often late.
+T: 可是在修理東西方面，我很有經驗。教室的冷氣和電腦，不都是我修好的嗎？ | But when it comes to fixing things, I have plenty of experience. The air conditioner and the computer in the classroom: wasn't it me who fixed them both?
+T: 前面兩位候選人都很積極，說選上以後每個月都要帶大家去爬山。我自己爬不動，所以去哪裡玩，還是由全班投票決定比較好。 | The two candidates before me are both very keen, and said that if they're elected they'll take everyone hiking every month. I'd never make it up a mountain myself, so it's better for the whole class to vote on where we go.
+T: 我只答應大家一件事：從明天起，我不再遲到了。謝謝！ | I promise you only one thing: from tomorrow on, I won't be late any more. Thank you!
+q: 小林為什麼會成為候選人？ | How did Xiao Lin come to be a candidate? | *他請假的時候，同學寫了他的名字 | 老師請他出來為(wèi)大家服務 | 前面兩位候選人勸他出來選 | 他自己報名，想當班長(zhǎng)
+q: 小林說自己哪方面不夠好？ | In what respect does Xiao Lin say he isn't good enough? | 他動不動就生氣 | 他修東西的經驗太少 | *他常常晚到 | 他不太了解班上的同學
+q: 小林跟前面兩位候選人有什麼不同？ | How is Xiao Lin different from the two candidates before him? | 他答應要修好教室的冷氣 | *他想讓全班決定去哪裡玩 | 他每個月都要帶大家去爬山 | 他覺得自己一定選得上

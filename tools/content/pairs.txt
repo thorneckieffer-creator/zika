@@ -1034,3 +1034,108 @@ side: 這樣一來 | 我下個月要搬到學校附近，這樣一來，上課�
 捷運通到淡水以後，從台北去只要四十分鐘，___，週末去玩的人就越來越多了。 | 這樣一來 | Once the MRT reached Tamsui, it took only forty minutes from Taipei; as a result, more and more people went there at weekends. | A fact, and what came of it → 這樣一來.
 你說你在這條街上住了三十年，___，你小時候就住在這裡嘍？ | 這麼說 | You say you've lived on this street for thirty years; so you were already living here as a child, then? | Worked out about the past from what you told me; nothing new comes of it → 這麼說.
 去年我們又找了一個室友，___，每個人的房租就少了兩千塊。 | 這樣一來 | Last year we found one more roommate; that way each person's rent came down by two thousand. | What we did, and what comes of it → 這樣一來.
+
+# Book 3 Lesson 12 (31 December 2026). Written from the vocabulary and grammar of that lesson, checked by
+# tools/check_pairs.py; not yet read by Thorne or his teacher (docs/content.md). In 為／為了 every 為了 stands after 是
+# (就是, 只是, 都是, 其實是) with a whole spoken phrase after it: at the head of a sentence writing shortens it to 為
+# (為節省時間, 為不遲到). Every 為 is a service or a good that reaches a person; for the sake of someone (為了孩子搬家,
+# 為了家人做飯) and a feeling over someone (為她高興, where 為了 is heard) are not asked. In 上／方面 every 上 makes an
+# adverb (習慣上, 口頭上, 表面上, 實際上) or says what kind of husband he is (法律上的先生): 法律方面 and 傳統方面 can
+# open a sentence as its topic, so 法律上 and 傳統上 are not asked there. Every 方面 comes right after 這, 各, 哪, 其他,
+# 很多 or 兩: after a verb phrase (處理問題方面) people say 上 as well. In 只不過／才 every 才 is a number asked about with
+# 怎麼 or 為什麼; a plain number in a statement (才五分鐘, 只不過五分鐘) takes either and is not asked, and neither is an
+# action that is small or just done (才開個玩笑而已, 我才說了一句), which people say with 才 too.
+== daodi | 到底／難道 | 3.11 → 3.12
+choices: 到底 / 難道
+test: It really asks: there is a question word or a choice in it (誰, 什麼, 去不去), and never 嗎 → 到底. The speaker can hardly believe it and expects "no": a plain statement turned into a question, often with 嗎 → 難道.
+points: 到底=g41-1 難道=g42-3
+side: 到底 | 他到底來不來？ | Is he coming or not? A real question, and it wants an answer.
+side: 難道 | 難道他不來了嗎？ | Don't tell me he isn't coming? The speaker can hardly believe it.
+你昨天說想當班長，今天又說不想，你___要不要出來選？ | 到底 | Yesterday you said you wanted to be head of the class, today you say you don't. Are you going to run or not? | 要不要 is a choice, and the speaker wants the answer → 到底.
+投票只到下午四點，現在都三點五十分了，他___忘了嗎？ | 難道 | Voting is only open until four, and it's already ten to. Don't tell me he's forgotten? | No question word, 嗎 at the end, and hard to believe → 難道.
+班遊的事已經討論了一個鐘頭，大家___想去哪裡？ | 到底 | We've been discussing the class trip for an hour. Where on earth does everybody want to go? | 哪裡 is a question word → 到底.
+你每天加班到十點，老闆還要你週末來上班，___他以為你不用休息嗎？ | 難道 | You work until ten every night and the boss still wants you in at the weekend. Surely he doesn't think you can do without rest? | It expects "of course not", with 嗎 → 難道.
+___是誰把腳踏車停在大樓門口的？大家都出不去了。 | 到底 | Who on earth left a bicycle in the doorway of the building? Nobody can get out. | 誰 is a question word → 到底.
+我把票投給你，是因為你的看法有道理，___你以為是因為你請我喝咖啡嗎？ | 難道 | I voted for you because what you said made sense. Surely you don't think it was because you bought me a coffee? | It expects "no", with 嗎 → 難道.
+會開了兩個小時，大家還是不知道垃圾的問題___由誰來處理。 | 到底 | The meeting went on for two hours, and people still don't know who is actually supposed to deal with the rubbish. | 誰 is a question word, here inside a longer sentence → 到底.
+教室裡一個人也沒有，___今天不用上課？ | 難道 | There isn't a soul in the classroom. Don't tell me there's no class today? | A plain statement the speaker can hardly believe; 嗎 is left out → 難道.
+他辭掉了那麼好的工作，___是為了什麼？ | 到底 | He gave up such a good job. What on earth for? | 什麼 is a question word → 到底.
+只差一票而已，___不能再算一次嗎？ | 難道 | There was only one vote in it. Surely they can count them again? | It can hardly be true that they can't, with 嗎 → 難道.
+這間套房你已經看了三次了，你___租不租？房東還在等你的電話。 | 到底 | You've been to see this studio three times now. Are you taking it or not? The landlord is still waiting for your call. | 租不租 is a choice, and the speaker is losing patience → 到底.
+我們認識十年了，___你還不相信我嗎？ | 難道 | We've known each other for ten years. Surely you trust me by now? | Hard to believe after ten years, with 嗎 → 難道.
+
+== youbei | 由／被 | 2.11 → 3.12
+choices: 由 / 被
+test: Whose job it is, who is to do it or decide it → 由. What was done to someone or something, and how it ended up (吃光了, 拿走了) → 被.
+points: 由=g42-2 被=g26-1
+side: 由 | 晚飯由弟弟來做。 | My younger brother is making dinner: that is his job.
+side: 被 | 晚飯被弟弟吃光了。 | My younger brother ate all of the dinner: that is what happened to it.
+這次班遊的車票___我來訂，你們找旅館就好。 | 由 | For this class trip I'll be the one to book the tickets; you just find the hotel. | Handing out the jobs, with 來 → 由…來.
+我的雨傘放在門口，不到十分鐘就___人拿走了。 | 被 | I left my umbrella by the door, and in less than ten minutes somebody had walked off with it. | What happened to the umbrella: 拿走了 → 被.
+下個學期誰當班長，___全班同學投票來決定。 | 由 | Who will be head of the class next term is for the whole class to decide by a vote. | Who gets to decide, with 來 → 由…來.
+他這個月遲到了三次，昨天___老闆罵了一頓。 | 被 | He has been late three times this month, and yesterday he got a good telling-off from the boss. | What was done to him: 罵了一頓 → 被.
+房租我們一人付一半，垃圾___他來倒，客廳我打掃。 | 由 | We each pay half the rent; taking the rubbish out is his job, and I clean the living room. | Whose job it is, with 來 → 由…來.
+我的腳踏車停在路口，___計程車撞壞了。 | 被 | My bicycle was parked at the corner, and a taxi ran into it and wrecked it. | What happened to the bicycle: 撞壞了 → 被.
+大樓的問題，應該___住在這裡的人一起想辦法。 | 由 | It should be the people who live here who work out together what to do about the building's problems. | Who ought to do it → 由.
+我提出來的辦法太花錢了，馬上就___主任拒絕了。 | 被 | The plan I put forward cost too much, and the director turned it down at once. | What happened to the plan: 拒絕了 → 被.
+奶奶下個星期住院，白天___叔叔來照顧，晚上我去。 | 由 | Grandma goes into hospital next week. My uncle will look after her during the day, and I'll go at night. | Whose turn it is, with 來 → 由…來.
+我昨天買的豆漿___室友喝光了，今天早上只好喝水。 | 被 | My roommate drank up all the soy milk I bought yesterday, so this morning I had to make do with water. | What happened to the soy milk: 喝光了 → 被.
+明天的口頭報告，前半段___小林說明，後半段我來說。 | 由 | In tomorrow's oral report, Xiao Lin is to explain the first half and I'll do the second. | Who does which part → 由.
+我上課偷看手機，___老師看到了，下課以後他叫我去辦公室。 | 被 | I was sneaking looks at my phone in class and the teacher saw me; after the lesson he called me to his office. | What happened to me: 看到了 → 被.
+
+== weiweile | 為／為了 | 2.7 → 3.12
+choices: 為 / 為了
+test: The person who gets the service or the good of it, then straight on to the verb → 為. An aim, something you want to happen or to avoid → 為了. (為了孩子搬家 is said too, and writing shortens 為了 to 為 before an aim; neither is asked here.)
+points: 為=g42-5 為了=n22-3
+side: 為 | 他為大家介紹台灣的小吃。 | He introduces Taiwan's snacks to everyone.
+side: 為了 | 他介紹台灣的小吃，是為了讓大家多了解台灣。 | He introduces Taiwan's snacks so that everyone gets to know Taiwan better.
+這條捷運線___附近的住戶帶來很多方便，大家上班不必再轉車了。 | 為 | This MRT line has made life much easier for the people who live nearby; they no longer have to change on the way to work. | The people who get the good of it, then the verb → 為. A train line has no aim of its own.
+他每個星期都去那家咖啡店，其實是___跟老闆的貓玩。 | 為了 | He goes to that café every week, but really it's to play with the owner's cat. | What he goes there to do: an aim → 為了.
+今天來了很多新同學，請社長先___大家介紹一下這個社團。 | 為 | A lot of new people have come today; would the head of the club please start by introducing the club to them all? | The people it is done for, then the verb → 為.
+我們五點就出門，就是___早一點到，坐到前面的位子。 | 為了 | We left at five for one reason: to get there early and have seats at the front. | What they wanted to happen: an aim → 為了.
+我打電話去銀行，接電話的小姐說：「您好，我姓林，很高興___您服務。」 | 為 | I phoned the bank, and the woman who answered said, "Hello, my name is Lin. I'm happy to be of service to you." | The person it is done for, then the verb: 為您服務 → 為.
+我昨天熬夜，都是___把這份報告寫完。 | 為了 | I stayed up late last night, all to get this paper finished. | What I wanted to happen: an aim → 為了.
+醫生正在___奶奶檢查身體，請大家先在外面等一下。 | 為 | The doctor is examining Grandma; would everyone please wait outside for a moment. | The person it is done for, then the verb → 為.
+他每天走路去學校，只是___多運動一點。 | 為了 | He walks to school every day simply to get a bit more exercise. | What he wants to get out of it: an aim → 為了.
+那位老先生一邊走，一邊___我們說明這些老房子的歷史。 | 為 | As we walked along, the old gentleman explained the history of these old houses to us. | The people it is done for, then the verb → 為.
+我學做台灣小吃，是___回國以後也吃得到。 | 為了 | I'm learning to make Taiwanese snacks so that I'll still be able to eat them once I'm back in my own country. | What I want to happen: an aim → 為了.
+我們一坐下，老闆就過來___我們倒茶。 | 為 | The moment we sat down, the owner came over to pour tea for us. | The people it is done for, then the verb → 為.
+室友把垃圾放在門口，就是___出門的時候不要忘了拿去倒。 | 為了 | My roommate leaves the rubbish by the door precisely so that he won't forget to take it out when he goes. | What he wants to avoid: an aim → 為了.
+
+== fangmian | （在）…上／（在）…方面 | 3.9 → 3.12
+choices: 上 / 方面
+test: How something is true or done, often an adverb in English (by habit 習慣上, verbally 口頭上, on the surface 表面上) → 上. Right after a word that only points or counts (這, 各, 哪, 其他, 很多, 兩) → 方面: 上 needs a noun before it. When the noun is the area you are talking about (價格, 工作, 法律), 上 and 方面 can both be right, so that is not asked here.
+points: 上=g39-5 方面=g42-6
+side: 上 | 習慣上，客人應該先吃。 | By custom the guests should eat first: that is how it is done.
+side: 方面 | 這方面，客人的意見很重要。 | In this area the guests' opinion matters: 這 stands right before it.
+我們習慣___叫他小王，其實他已經五十歲了。 | 上 | Out of habit we call him Xiao Wang, though in fact he's already fifty. | What we do by habit → 習慣上.
+電腦有問題可以找小林，他對這___很有研究。 | 方面 | If there's something wrong with your computer, ask Xiao Lin; he knows a great deal about this kind of thing. | Right after 這 → 這方面. ✗ 這上.
+她跟先生三年前就分開住了，可是他還是她法律___的先生。 | 上 | She and her husband have lived apart for three years, but legally he is still her husband. | How he is her husband: by law → 法律上的. ✗ 法律方面的先生.
+她成績好，人又熱心，各___都適合當班長。 | 方面 | Her marks are good and she's always ready to help; in every respect she'd make a good head of the class. | Right after 各 → 各方面. ✗ 各上.
+房東口頭___答應了，可是還沒跟我簽約。 | 上 | The landlord has agreed verbally, but he hasn't signed a contract with me yet. | How he agreed: only in words → 口頭上.
+不管是哪___的問題，開會的時候都可以提出來。 | 方面 | Whatever area the problem is in, you can bring it up at the meeting. | Right after 哪 → 哪方面. ✗ 哪上.
+他表面___說沒關係，其實心裡很難過。 | 上 | On the surface he says it doesn't matter, but inside he is really upset. | How it looks from outside → 表面上.
+這間套房除了房租有一點貴以外，其他___我都很滿意。 | 方面 | Apart from the rent being a little high, I'm very happy with this studio in every other respect. | Right after 其他 → 其他方面. ✗ 其他上.
+朋友過生日的時候，台灣人習慣___不送鐘，因為聽起來不吉利。 | 上 | By custom, people in Taiwan don't give a clock for a friend's birthday, because it sounds unlucky. | What custom says → 習慣上.
+台北跟我老家在很多___都不一樣，我過了半年才習慣。 | 方面 | Taipei is different from my hometown in a lot of ways; it took me half a year to get used to it. | Right after 很多 → 很多方面. ✗ 很多上.
+大家都以為她是老師，實際___她還在念大學。 | 上 | Everyone thinks she's a teacher; actually she's still at university. | How things really are → 實際上.
+選社長的時候，能力和個性兩___都要考慮。 | 方面 | When you choose the head of a club, you have to consider both sides: ability and personality. | Right after 兩 → 兩方面. ✗ 兩上.
+
+== zhibuguo | 只不過／才 | 2.3 → 3.12
+choices: 只不過 / 才
+test: It is this and nothing more, with an action, a state or 是 after it, often 而已 at the end → 只不過. "How come only …?": a number that is less than it should be → 才. (In a plain statement a number takes either, 才五分鐘 or 只不過五分鐘; that is not asked here.)
+points: 只不過=g42-1 才=n18-4
+side: 只不過 | 我只不過看看而已。 | I'm only having a look: that's all it is.
+side: 才 | 你怎麼才看了一本？ | How come you've only read one? Fewer than it should be.
+別生氣，他___喜歡跟人開玩笑而已。 | 只不過 | Don't be angry; he just likes joking with people. | That is all it is, no number, with 而已 → 只不過.
+班上有二十五個人，怎麼___來了八個？ | 才 | There are twenty-five people in the class. How come only eight are here? | Fewer than there should be, asked with 怎麼 → 才.
+我不反對你的辦法，我___擔心會太花錢而已。 | 只不過 | I'm not against your plan; I'm just worried that it will cost too much. | That is all it is, no number, with 而已 → 只不過.
+今天要考試，你昨天晚上怎麼___睡三個小時？ | 才 | There's a test today. How come you only slept three hours last night? | Less than you should have, asked with 怎麼 → 才.
+你不必特別準備什麼，___是大家一起吃個飯而已。 | 只不過 | You don't have to prepare anything special; it's only all of us having a meal together. | This and no more, with 而已 → 只不過.
+老師要我們寫五百個字，你怎麼___寫了一百個？ | 才 | The teacher told us to write five hundred characters. How come you've only written a hundred? | Fewer than you should have, asked with 怎麼 → 才.
+他不是專家，___喜歡看這方面的書而已。 | 只不過 | He's no expert; he just likes reading books on the subject. | That is all it is, with 而已 → 只不過.
+你怎麼___給我兩百塊？我們說好的是五百塊。 | 才 | How come you've only given me two hundred? What we agreed on was five hundred. | Less than it should be, asked with 怎麼 → 才.
+這___是我自己的看法而已，你為什麼那麼激動？ | 只不過 | This is only my own opinion. Why are you getting so worked up? | This and no more, with 而已 → 只不過. 這才是 would be "this is the real one".
+報告這麼難寫，老師為什麼___給我們三天？ | 才 | The paper is so hard to write. Why has the teacher given us only three days? | Less than it should be, asked with 為什麼 → 才.
+他沒有生病，___是太累了而已。 | 只不過 | He isn't ill; he's just too tired. | That is all it is, with 而已 → 只不過.
+你怎麼___吃了兩個餃子？是不是不舒服？ | 才 | How come you've only eaten two dumplings? Aren't you feeling well? | Fewer than you should have, asked with 怎麼 → 才.

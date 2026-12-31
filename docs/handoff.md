@@ -1,27 +1,37 @@
-# Handoff — 30 December 2026
+# Handoff — 1 January 2027
 
 Read [master-plan.md](master-plan.md) first, above all its "Change of direction"; this file says where the work stands. Replace it at the end of each session.
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v105** (pushed 30 December 2026, on his word "push 105"; the site was compared with the commit, 62 files, none differs). Before it, the same day: v99 and v101 to v104. Nothing is waiting to be pushed but this note. The next push waits for his yes again.
+**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. Nothing else is waiting to be pushed: the branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac. The next push waits for his yes again.
 
 What is still his to do:
 
-1. **Open every device once, online**, so that each takes the release.
+1. **Open every device once, online, before 19 January**, so that each takes the release. A device still on v105 that day has no Lesson 9 and writes Lesson 8 down as his class; v110 then keeps that until the schedule moves on (Sentences, pairs and Listening leave Lesson 9 out there). His cards and the day's set are right all the same, and choosing the lesson in "Where you are" should mend it (the checker saw the first part, and did not finish the second).
 2. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
 3. **His ears on Kate**: `~/Desktop/kate-check-2/index.html`. v103 and v104 went out before anyone had listened. The words he prefers as before go back in through `kept.json` (v103, below); **the pack is on devices now, so a changed pack needs a new name**.
+4. **Two questions for his teacher** ([decisions.md](decisions.md)): is 危險 wéixiǎn (the book, and the app) or wēixiǎn (his class word list)? Is 當做 dāngzuò (the book, and the app) or dàngzuò (the Ministry's dictionary)?
+5. **The lists of Lessons 9 to 12 for a native speaker** are on the Desktop: `zika-sentences-to-check-L9.txt` to `-L12.txt`, `zika-pairs-to-check-L9.txt` to `-L12.txt`, each with the writers' own doubts at the end.
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the rest of Lesson 12, a lesson a release (prompt 18), then what is open in [roadmap.md](roadmap.md).
+**Next:** the check of Lessons 1 to 8 (prompt 19, parked on the branch `prompt-19-wip` after three looks of the checker), then prompt 17, and what is open in [roadmap.md](roadmap.md).
+
+## v110 (prompt 18, Release E): Lesson 12 in full
+
+- **What it is:** 417 usage phrases for 84 words, 300 sentences, 84 word pages, five pairs (到底／難道, 由／被, 為／為了, （在）…上／（在）…方面, 只不過／才), two stories (只差一票, 老師捐出來的書), eight listening items. Nothing in `js/` changed; one scenario, `lesson-12-practice`.
+- **Nothing of the book's own text is in it.** Every line of Lessons 9 to 12 was compared with the text of the volume. Two sentences written without sight of the book stood close to a line of it (competing with other people, L9; forgetting what one was going to say, L11) and were replaced here; what is still shared is a run of eight characters or so in two others, plain phrases (在網路上買東西, 大部分的時間都在).
+- **Read twice, some of it three times** by readers who had not written it ([writers-briefs.md](writers-briefs.md)); what they were still unsure of is at the end of the two lists on the Desktop, `zika-sentences-to-check-L12.txt` and `zika-pairs-to-check-L12.txt`.
+- **Nobody has checked:** the Chinese by a native speaker; the sound (no clip was made; the device's voice reads all of it); a real iPhone or iPad.
+- **Tested, for v110 and so for all five:** the release check; the service worker's test from v105, the version the devices have (23 checks: a v105 deck and a sync code carried across, offline, a half-published release); a copy of his deck of 31 December played to 19 January, studying every day and only opening the app: Lesson 9's first set opens by itself (訂單, 客戶, 方便 …), his 2,177 cards, their rungs and counts unmoved; the whole harness (6,405 steps of 255 runs, none threw) compared with v109: the differences are Lesson 12 arriving and the clocks that differ from run to run; every scenario in WebKit (260 checks); the checker's PASS on the first official look.
 
 ## v109 (prompt 18, Release D): Lesson 11 in full
 
 - **What it is:** 410 usage phrases for 83 words, 297 sentences, 83 word pages, three pairs (不得不／只好, 甚至／至於, 這麼說／這樣一來), two stories (房東太太的蘿蔔糕, 打給爺爺的電話), eight listening items. Nothing in `js/` changed; one scenario, `lesson-11-practice`. The reader behind the pinyin and the tiles (`tools/check_usage.py`) now takes 不得不, 只不過 and 客家 as words (不得不 before a fourth tone is bùdébú) and writes a name like 小王 Xiǎo Wáng; in Lessons 1 to 10 that changed four lines, by that capital alone.
 - **Read twice, some of it three times** by readers who had not written it ([writers-briefs.md](writers-briefs.md)); what they were still unsure of is at the end of the two lists on the Desktop, `zika-sentences-to-check-L11.txt` and `zika-pairs-to-check-L11.txt`.
 - **Nobody has checked:** the Chinese by a native speaker; the sound (no clip was made; the device's voice reads all of it); a real iPhone or iPad.
-- **Tested:** the release check; the whole harness (6,354 steps of 252 runs, none threw) compared with v108: the differences are Lesson 11 arriving and the clocks that differ from run to run; in WebKit 74 runs, the lesson, drill, story, listening and fit scenarios; the service worker's test from v108 (23 checks, by the checker); the checker: an early look at Lessons 11 and 12 on a copy (fifteen points, eleven of them put right before either release), then PASS on the first official look. The rest of WebKit is run for v110, the version the devices get.
+- **Tested:** the release check; the whole harness (6,354 steps of 252 runs, none threw) compared with v108: the differences are Lesson 11 arriving and the clocks that differ from run to run; in WebKit 74 runs, the lesson, drill, story, listening and fit scenarios; the service worker's test from v108 (23 checks, by the checker); the checker: an early look at Lessons 11 and 12 on a copy (fifteen points, all but two of them put right before either release), then PASS on the first official look. The rest of WebKit is run for v110, the version the devices get.
 
 ## v108 (prompt 18, Release C): Lesson 10 in full
 

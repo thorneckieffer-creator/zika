@@ -1,0 +1,491 @@
+# lesson: B3 L12
+# Book 3 Lesson 12, the first half (生詞一: 投票 … 候選人, and the first three grammar points). Small everyday votes and
+# offices: the head of the class or of a club, a family that votes on getting a dog, a meeting about where the bicycles are
+# parked; with class, rented rooms, food, work and the MRT. Where a word needs a public issue (反核, 核能, 政黨) the
+# sentence says only that people see it differently, or that someone is reading about it.
+# Original sentences, written for 字卡.
+#
+# Book 3 Lesson 12, second half (生詞二 and g42-4 to g42-6): small everyday votes and offices (the head of the class, the
+# president of a club, the neighbours and their rubbish), quitting a job, a cousin's tea house, a teacher who retires and gives
+# her books away, volunteering, donating, second-hand books, a novel and its publishers; with class, rented rooms, food and the MRT.
+# No real party, politician, election or policy, and no side taken on any public issue. Original sentences, written for 字卡.
+
+# 投票
+我還沒想好要投票給誰。 | Wǒ hái méi xiǎng hǎo yào tóupiào gěi shéi. | I haven't decided who to vote for yet. | 投票
+要不要養狗，我們全家投票決定。 | Yào búyào yǎng gǒu, wǒmen quánjiā tóupiào juédìng. | We put it to a family vote whether to get a dog. | 投票
+昨天選班長(zhǎng)的時候，我投了他一票，因為他做事很認真。 | Zuótiān xuǎn bān zhǎng de shíhòu, wǒ tóu le tā yí piào, yīnwèi tā zuò shì hěn rènzhēn. | When we chose the class leader yesterday I voted for him, because he takes whatever he does seriously. | 投票 |  | 昨天選班長(zhǎng)的時候，我選了他，因為他做事很認真。
+
+# 抱歉
+讓你等這麼久，真抱歉。 | Ràng nǐ děng zhème jiǔ, zhēn bàoqiàn. | I'm so sorry to have kept you waiting this long. | 抱歉 |  | 真不好意思，讓你等了這麼久。
+很抱歉，今天的鳳梨酥已經賣完了。 | Hěn bàoqiàn, jīntiān de fènglí sū yǐjīng mài wán le. | I'm very sorry, today's pineapple cakes are sold out. | 抱歉
+我打破了室友的杯子，覺得很抱歉，馬上買了一個新的給他。 | Wǒ dǎ pò le shìyǒu de bēizi, juéde hěn bàoqiàn, mǎshàng mǎi le yí ge xīn de gěi tā. | I broke my roommate's cup and felt really bad about it, so I bought him a new one right away. | 抱歉
+
+# 表妹
+表妹下個月要結婚了。 | Biǎomèi xià ge yuè yào jiéhūn le. | My cousin is getting married next month. | 表妹
+表妹放假的時候常來台北找我玩。 | Biǎomèi fàngjià de shíhòu cháng lái Táiběi zhǎo wǒ wán. | My cousin often comes to Taipei to see me when she's on holiday. | 表妹 |  | 表妹常趁放假的時候來台北找我玩。
+表妹雖然比我小三歲，做起事來卻比我認真得多。 | Biǎomèi suīrán bǐ wǒ xiǎo sān suì, zuò qǐ shì lái què bǐ wǒ rènzhēn de duō. | My cousin is three years younger than me, but she's far more serious about the things she does than I am. | 表妹 | g38-6
+
+# 反核
+牆上貼著一張反核海報。 | Qiáng shàng tiē zhe yì zhāng fǎn hé hǎi bào. | There's an anti-nuclear poster up on the wall. | 反核
+有人支持反核的看法，也有人不同意。 | Yǒu rén zhīchí fǎn hé de kànfǎ, yě yǒu rén bù tóngyì. | Some people support the anti-nuclear view, and some don't agree with it. | 反核 |  | 反核的看法，有人支持，也有人反對。
+這本書談反核運動的歷史，也談支持核能的人怎麼想。 | Zhè běn shū tán fǎn hé yùndòng de lìshǐ, yě tán zhīchí hénéng de rén zěnme xiǎng. | This book covers the history of the anti-nuclear movement, and also what people who support nuclear power think. | 反核
+
+# 遊行
+這條路明天有遊行。 | Zhè tiáo lù míngtiān yǒu yóuxíng. | There's a march along this road tomorrow. | 遊行
+遊行快結束了，路上還是擠滿了人。 | Yóuxíng kuài jiéshù le, lùshàng háishì jǐmǎn le rén. | The march is nearly over, but the streets are still packed with people. | 遊行 | g35-1 | 遊行快結束了，路上的人還是非常多。
+他第一次參加遊行，沒想到走了三個小時，腿痛得要命。 | Tā dìyī cì cānjiā yóuxíng, méi xiǎngdào zǒu le sān ge xiǎoshí, tuǐ tòng de yàomìng. | It was his first time on a march; he hadn't expected to walk for three hours, and his legs were killing him. | 遊行
+
+# 政治
+他們一見面就談政治。 | Tāmen yí jiànmiàn jiù tán zhèngzhì. | They start talking politics the minute they meet. | 政治
+他對政治沒興趣，只關心球賽。 | Tā duì zhèngzhì méi xìngqù, zhǐ guānxīn qiúsài. | He has no interest in politics; all he cares about is ball games. | 政治 |  | 他只關心球賽，政治的事他一點也不想知道。
+我表哥念的是政治系，畢業以後卻去旅行社上班。 | Wǒ biǎogē niàn de shì zhèngzhì xì, bìyè yǐhòu què qù lǚxíng shè shàngbān. | My cousin majored in political science, but after he graduated he went to work for a travel agency. | 政治 | g38-6
+
+# 熱衷
+他最近很熱衷運動。 | Tā zuìjìn hěn rèzhōng yùndòng. | He's really into exercise these days. | 熱衷
+我室友很熱衷學外語，一次學三種。 | Wǒ shìyǒu hěn rèzhōng xué wàiyǔ, yí cì xué sān zhǒng. | My roommate is mad about learning languages; she's studying three at once. | 熱衷 |  | 我室友對學外語非常有興趣，一次學三種。
+她念大學時很熱衷社團活動，現在下了班卻只想回家。 | Tā niàn dàxué shí hěn rèzhōng shètuán huódòng, xiànzài xià le bān què zhǐ xiǎng huí jiā. | At university she threw herself into club activities, but now when work is over she just wants to go home. | 熱衷 | g38-6
+
+# 前途
+這個工作很有前途。 | Zhège gōngzuò hěn yǒu qiántú. | This job has a real future. | 前途
+父母總是擔心孩子的前途。 | Fùmǔ zǒngshì dānxīn háizi de qiántú. | Parents are always worrying about their children's future. | 前途 |  | 父母總是擔心孩子將來會怎麼樣。
+學什麼比較有前途很難說，不如選自己喜歡的。 | Xué shénme bǐjiào yǒu qiántú hěn nán shuō, bùrú xuǎn zìjǐ xǐhuān de. | It's hard to say which subject has the better future; you'd be better off choosing one you like. | 前途 | g35-3
+
+# 勸
+你去勸勸小王吧。 | Nǐ qù quàn quàn Xiǎo Wáng ba. | Go and try to talk Xiao Wang round, will you? | 勸
+媽媽勸我別熬夜，身體比成績重要。 | Māma quàn wǒ bié áoyè, shēntǐ bǐ chéngjī zhòngyào. | My mom urged me not to stay up so late; health matters more than grades. | 勸 |  | 媽媽叫我不要熬夜，她說身體比成績重要。
+不管我們怎麼勸，爺爺就是不去醫院檢查。 | Bùguǎn wǒmen zěnme quàn, yéye jiù shì bú qù yīyuàn jiǎnchá. | No matter how we try to persuade him, Grandpa just won't go to the hospital for a check-up. | 勸 | g31-7
+
+# 而已
+只寫錯兩個字而已。 | Zhǐ xiě cuò liǎng ge zì éryǐ. | Only two characters wrong. | 而已 | | 只有兩個字寫錯了。
+這件外套五百塊而已，真便宜。 | Zhè jiàn wàitào wǔbǎi kuài éryǐ, zhēn piányí. | This jacket was only five hundred NT dollars; what a bargain. | 而已
+我學中文學了三個月而已，聽得懂一點，還不太會說。 | Wǒ xué Zhōngwén xué le sān ge yuè éryǐ, tīng de dǒng yìdiǎn, hái bútài huì shuō. | I've only been learning Chinese for three months; I understand a little, but I can't really speak it yet. | 而已 | | 我才學了三個月的中文，聽得懂一點，可是還不太會說。
+
+# 民主
+這個做法不太民主。 | Zhège zuòfǎ bútài mínzhǔ. | This way of doing it isn't very democratic. | 民主
+老師很民主，考試的時間讓我們選。 | Lǎoshī hěn mínzhǔ, kǎoshì de shíjiān ràng wǒmen xuǎn. | Our teacher is very democratic; she lets us choose when the test will be. | 民主
+社長(zhǎng)什麼都自己決定，大家都覺得這樣太不民主了。 | Shè zhǎng shénme dōu zìjǐ juédìng, dàjiā dōu juéde zhèyàng tài bù mínzhǔ le. | The club president decides everything by himself, and we all think that's not democratic at all. | 民主 |  | 社長(zhǎng)從來不問大家的意見，大家都覺得這樣很不民主。
+
+# 表達
+我不知道該怎麼表達。 | Wǒ bù zhīdào gāi zěnme biǎodá. | I don't know how to put it. | 表達 |  | 我不知道該怎麼說才好。
+我們送老師一張卡片，表達感謝。 | Wǒmen sòng lǎoshī yì zhāng kǎpiàn, biǎodá gǎn xiè. | We gave our teacher a card to express our thanks. | 表達
+他不會表達自己的感覺，女朋友總是不知道他在想什麼。 | Tā búhuì biǎodá zìjǐ de gǎnjué, nǚpéngyǒu zǒngshì bù zhīdào tā zài xiǎng shénme. | He's no good at expressing how he feels; his girlfriend never knows what he's thinking. | 表達
+
+# 公共
+客廳是大家的公共空間。 | Kètīng shì dàjiā de gōnggòng kōng jiān. | The living room is a shared space for everyone. | 公共 |  | 客廳是大家一起用的地方。
+捷運站外面就有公共自行車可以租。 | Jiéyùn zhàn wàimiàn jiù yǒu gōnggòng zìxíngchē kěyǐ zū. | There are public bikes for rent right outside the MRT station. | 公共
+我的手機沒電了，這附近還找得(de)到公共電話嗎？ | Wǒ de shǒujī méi diàn le, zhè fùjìn hái zhǎo de dào gōnggòng diànhuà ma? | My phone's out of battery; can you still find a public phone around here? | 公共
+
+# 議題
+下次開會討論什麼議題？ | Xià cì kāihuì tǎolùn shénme yìtí? | What issue are we discussing at the next meeting? | 議題
+年輕人越來越關心環境議題。 | Niánqīngrén yuèláiyuè guānxīn huánjìng yìtí. | Young people care more and more about environmental issues. | 議題 |  | 關心環境問題的年輕人越來越多了。
+今天的議題是腳踏車該停哪裡，大家談了兩個小時才決定。 | Jīntiān de yìtí shì jiǎotàchē gāi tíng nǎlǐ, dàjiā tán le liǎng ge xiǎoshí cái juédìng. | Today's issue was where the bicycles should be parked, and it took everyone two hours of talking to decide. | 議題
+
+# 核能
+我在找核能方面的資料。 | Wǒ zài zhǎo hénéng fāngmiàn de zīliào. | I'm looking for material on nuclear power. | 核能 | g42-6
+核能這個議題，我們下次上課再討論。 | Hénéng zhège yìtí, wǒmen xià cì shàngkè zài tǎolùn. | We'll discuss the issue of nuclear power in our next class. | 核能 |  | 下次上課的時候，我們再談核能的議題。
+這門課會介紹各種能源，包括風力、太陽能和核能。 | Zhè mén kè huì jièshào gè zhǒng néng yuán, bāokuò fēng lì, tàiyáng néng hàn hénéng. | This course covers different kinds of energy, including wind, solar and nuclear power. | 核能
+
+# 電廠
+電廠裡面不能拍照。 | Diànchǎng lǐmiàn bù néng pāizhào. | You can't take photos inside the power plant. | 電廠
+那座電廠就在我老家附近的海邊。 | Nà zuò diànchǎng jiù zài wǒ lǎojiā fùjìn de hǎibiān. | That power plant is on the coast, right near my hometown. | 電廠
+小時候學校帶我們去參觀電廠，我才知道電是怎麼來的。 | Xiǎo shíhòu xuéxiào dài wǒmen qù cānguān diànchǎng, wǒ cái zhīdào diàn shì zěnme lái de. | When I was little our school took us to visit a power plant, and that's when I found out where electricity comes from. | 電廠
+
+# 由
+這件事由我負責。 | Zhè jiàn shì yóu wǒ fù zé. | I'm in charge of this. | 由 | g42-2 | 這件事我來負責。
+早餐由飯店準備，午餐要自己買。 | Zǎocān yóu fàndiàn zhǔnbèi, wǔcān yào zìjǐ mǎi. | The hotel provides breakfast; for lunch you buy your own. | 由 | g42-2
+房租由我先付給房東，水電費等帳單來了再一起算。 | Fángzū yóu wǒ xiān fù gěi fángdōng, shuǐdiànfèi děng zhàngdān lái le zài yìqǐ suàn. | I pay the rent to the landlord first, and we work out the water and electricity together when the bills come. | 由 | g42-2
+
+# 專家
+專家的話不一定對。 | Zhuānjiā de huà bù yídìng duì. | What the experts say isn't always right. | 專家 |  | 專家也可能說錯。
+專家建議每天走路三十分鐘。 | Zhuānjiā jiànyì měitiān zǒulù sānshí fēnzhōng. | Experts recommend walking for thirty minutes a day. | 專家 |  | 專家說，每天最好走三十分鐘的路。
+要是不知道怎麼選電腦，就去問我室友，他是電腦專家。 | Yàoshì bù zhīdào zěnme xuǎn diànnǎo, jiù qù wèn wǒ shìyǒu, tā shì diànnǎo zhuānjiā. | If you don't know how to choose a computer, go and ask my roommate; he's a computer expert. | 專家
+
+# 全面
+學校要全面檢查冷氣。 | Xuéxiào yào quánmiàn jiǎnchá lěngqì. | The school is going to check every one of its air conditioners. | 全面
+這棟大樓的電線要全面換新。 | Zhè dòng dàlóu de diàn xiàn yào quánmiàn huàn xīn. | All the wiring in this building is going to be replaced. | 全面
+考試以前，我把這學期學過的語法全面複習了一遍。 | Kǎoshì yǐqián, wǒ bǎ zhè xuéqí xué guò de yǔfǎ quánmiàn fù xí le yí biàn. | Before the exam I went over all the grammar we'd learned this term from start to finish. | 全面 |  | 考試以前，這學期學過的語法我全都複習了一遍。
+
+# 民意
+民意是會改變的。 | Mínyì shì huì gǎibiàn de. | Public opinion does change. | 民意
+那家報社每個月都做民意調查。 | Nà jiā bào shè měi ge yuè dōu zuò mínyì diàochá. | That newspaper runs an opinion poll every month. | 民意
+社長(zhǎng)開玩笑說，大家都想吃火鍋，他不能不聽民意。 | Shè zhǎng kāi wánxiào shuō, dàjiā dōu xiǎng chī huǒguō, tā bù néng bù tīng mínyì. | The club president joked that since everyone wanted hot pot, he had to listen to the will of the people. | 民意
+
+# 代表
+小林是我們的代表。 | Xiǎo Lín shì wǒmen de dàibiǎo. | Xiao Lin is our representative. | 代表
+民意代表是大家投票選出來的。 | Mínyì dàibiǎo shì dàjiā tóupiào xuǎn chūlái de. | Elected representatives are chosen by the people's votes. | 代表
+我一向不敢在大家面前說話，沒想到被選為(wéi)班上的代表。 | Wǒ yíxiàng bù gǎn zài dàjiā miàn qián shuōhuà, méi xiǎngdào bèi xuǎn wéi bān shàng de dàibiǎo. | I've never dared to speak in front of people, and I never expected to be chosen as the class representative. | 代表 | g40-3 | 我從來不敢在大家面前說話，可是大家居然選我當班上的代表。
+
+# 處理
+這件事我來處理。 | Zhè jiàn shì wǒ lái chǔlǐ. | I'll deal with this. | 處理 |  | 這件事交給我吧。
+冷氣壞了，房東說他會找人處理。 | Lěngqì huài le, fángdōng shuō tā huì zhǎo rén chǔlǐ. | The air conditioning is broken; the landlord says he'll get someone to see to it. | 處理 |  | 冷氣壞了，房東說他會找人來修理。
+搬家以前，舊床和舊書桌要先處理掉，新房間放不下。 | Bān jiā yǐqián, jiù chuáng hàn jiù shūzhuō yào xiān chǔlǐ diào, xīn fángjiān fàng bú xià. | Before I move I have to get rid of the old bed and desk; they won't fit in the new room. | 處理 | g35-5
+
+# 政黨
+他沒有參加任何政黨。 | Tā méiyǒu cānjiā rèn hé zhèngdǎng. | He doesn't belong to any political party. | 政黨
+那個國家有十幾個大大小小的政黨。 | Nàge guójiā yǒu shí jǐ ge dà dà xiǎo xiǎo de zhèngdǎng. | That country has more than ten political parties, large and small. | 政黨
+我爺爺奶奶支持的政黨不同，投票那天還是一起出門。 | Wǒ yéye nǎinai zhīchí de zhèngdǎng bùtóng, tóupiào nà tiān háishì yìqǐ chūmén. | My grandparents support different political parties, but on voting day they still leave the house together. | 政黨
+
+# 難道
+難道你不餓嗎？ | Nándào nǐ bú è ma? | You mean you're not hungry? | 難道 | g42-3
+你穿這麼少，難道不覺得冷嗎？ | Nǐ chuān zhème shǎo, nándào bù juéde lěng ma? | You're wearing so little; surely you're cold? | 難道 | g42-3 | 你穿這麼少，不會冷嗎？
+我找了半天都找不到錢包，難道是忘在早餐店了？ | Wǒ zhǎo le bàn tiān dōu zhǎo bú dào qiánbāo, nándào shì wàng zài zǎocān diàn le? | I've been looking for ages and can't find my wallet; could I have left it at the breakfast place? | 難道 | g42-3
+
+# 滿
+你滿二十歲了嗎？ | Nǐ mǎn èrshí suì le ma? | Have you turned twenty yet? | 滿 | g42-4
+工作滿一年，老闆就會給你七天假。 | Gōngzuò mǎn yì nián, lǎobǎn jiù huì gěi nǐ qī tiān jià. | Once you've worked a full year, the boss gives you seven days off. | 滿 | g42-4 | 工作一年以後，老闆就會給你七天假。
+我來台灣滿兩年了，還是不習慣這裡的夏天。 | Wǒ lái Táiwān mǎn liǎng nián le, háishì bù xíguàn zhèlǐ de xiàtiān. | It's been a full two years since I came to Taiwan, and I'm still not used to the summers here. | 滿 | g42-4
+
+# 憲法
+憲法課是星期幾？ | Xiànfǎ kè shì xīngqí jǐ? | What day is the constitutional law class? | 憲法
+念法律系的人都得(děi)修憲法這門課。 | Niàn fǎlǜ xì de rén dōu děi xiū xiànfǎ zhè mén kè. | Everyone in the law department has to take the course on constitutional law. | 憲法 |  | 憲法是法律系的學生非修不可的課。
+憲法不是不能改，只是比改一般的法律難多了。 | Xiànfǎ búshì bù néng gǎi, zhǐ shì bǐ gǎi yìbān de fǎlǜ nán duō le. | It's not that a constitution can't be changed; it's just much harder than changing an ordinary law. | 憲法
+
+# 投票權
+我明年才有投票權。 | Wǒ míngnián cái yǒu tóupiào quán. | I won't have the right to vote until next year. | 投票權 |  | 我明年才可以投票。
+每個社員都有投票權，一人一票。 | Měi ge shè yuán dōu yǒu tóupiào quán, yì rén yí piào. | Every member of the club has a vote: one person, one vote. | 投票權
+沒交社費的人可以來開會，但是沒有投票權。 | Méi jiāo shè fèi de rén kěyǐ lái kāihuì, dànshì méiyǒu tóupiào quán. | People who haven't paid the club fee can come to the meeting, but they don't get a vote. | 投票權
+
+# 選舉
+選舉的結果出來了。 | Xuǎnjǔ de jiéguǒ chūlái le. | The election results are out. | 選舉
+每到選舉，街上就特別熱鬧。 | Měi dào xuǎnjǔ, jiē shàng jiù tèbié rènào. | Whenever there's an election, the streets get especially lively. | 選舉
+社長(zhǎng)選舉的時候，只有一個人出來選，所以大家都投給她。 | Shè zhǎng xuǎnjǔ de shíhòu, zhǐyǒu yí ge rén chūlái xuǎn, suǒyǐ dàjiā dōu tóu gěi tā. | When the club elected its president only one person stood, so everyone voted for her. | 選舉
+
+# 權利
+休假是員工的權利。 | Xiūjià shì yuángōng de quánlì. | Taking time off is an employee's right. | 權利
+客人有權利知道菜裡放了什麼。 | Kèrén yǒu quánlì zhīdào cài lǐ fàng le shénme. | Customers have a right to know what's been put in the food. | 權利
+別忘了，你有權利拒絕，不想做的事可以直接說不。 | Bié wàngle, nǐ yǒu quánlì jùjué, bù xiǎng zuò de shì kěyǐ zhíjiē shuō bù. | Don't forget, you have the right to refuse; if you don't want to do something, you can just say no. | 權利
+
+# 表示
+點頭表示同意。 | Diǎn tóu biǎoshì tóngyì. | Nodding means you agree. | 表示
+他一直看時間，表示他想走了。 | Tā yìzhí kàn shíjiān, biǎoshì tā xiǎng zǒu le. | He keeps looking at the time, which means he wants to leave. | 表示 |  | 他一直看時間，應該是想走了。
+他沒回你的簡訊，並不表示他在生氣，也許只是太忙了。 | Tā méi huí nǐ de jiǎnxùn, bìng bù biǎoshì tā zài shēngqì, yěxǔ zhǐ shì tài máng le. | Just because he hasn't answered your text doesn't mean he's angry; maybe he's just too busy. | 表示 | g32-5 | 他沒回你的簡訊，不一定是在生氣，可能只是太忙了。
+
+# 反映
+價格反映了品質。 | Jiàgé fǎnyìng le pǐnzhí. | The price reflects the quality. | 反映
+這首歌反映了年輕人的心情。 | Zhè shǒu gē fǎnyìng le niánqīngrén de xīnqíng. | This song reflects how young people feel. | 反映
+投票的結果反映了大家的想法，多數(shù)人還是想去海邊。 | Tóupiào de jiéguǒ fǎnyìng le dàjiā de xiǎngfǎ, duō shù rén háishì xiǎng qù hǎibiān. | The result of the vote reflected what everyone thought: most people still wanted to go to the seaside. | 反映 |  | 從投票的結果看得出來，大部分的人還是想去海邊。
+
+# 為
+他為妹妹唱了一首歌。 | Tā wèi mèimei chàng le yì shǒu gē. | He sang a song for his little sister. | 為 | g42-5
+媽媽每天早上為全家準備早餐。 | Māma měitiān zǎoshàng wèi quánjiā zhǔnbèi zǎocān. | Mom makes breakfast for the whole family every morning. | 為 | g42-5 | 媽媽每天早上都做早餐給全家人吃。
+你不必為我擔心，我已經找到新的房子，下個月就搬。 | Nǐ búbì wèi wǒ dānxīn, wǒ yǐjīng zhǎodào xīn de fángzi, xià ge yuè jiù bān. | You don't need to worry about me; I've already found a new place, and I'm moving next month. | 為 | g42-5 | 別擔心我，新的房子已經找到了，下個月就搬。
+
+# 服務
+今天由小林為您服務。 | Jīntiān yóu Xiǎo Lín wèi nín fúwù. | Xiao Lin will be looking after you today. | 服務 | g42-2
+她在醫院服務了三十年才退休。 | Tā zài yīyuàn fúwù le sānshí nián cái tuìxiū. | She served at the hospital for thirty years before she retired. | 服務 |  | 她在醫院工作了三十年以後才退休。
+我們社團每個月去山上的小學服務，陪孩子念書。 | Wǒmen shètuán měi ge yuè qù shānshàng de xiǎoxué fúwù, péi háizi niànshū. | Every month our club goes to a primary school up in the mountains to help out, keeping the children company while they study. | 服務
+
+# 職位
+這個職位要會日文。 | Zhège zhíwèi yào huì Rìwén. | You need to know Japanese for this position. | 職位
+公司給了他更高的職位和薪水。 | Gōngsī gěi le tā gèng gāo de zhíwèi hàn xīnshuǐ. | The company gave him a higher position and higher pay. | 職位
+這個職位的薪水很高，可是動不動就得(děi)出國開會。 | Zhège zhíwèi de xīnshuǐ hěn gāo, kěshì dòng bú dòng jiù děi chūguó kāihuì. | This position pays very well, but you have to go abroad for meetings all the time. | 職位 | g40-6 | 這個職位的薪水很高，可是常常要出國開會。
+
+# 任期
+他的任期下個月就滿了。 | Tā de rènqí xià ge yuè jiù mǎn le. | His term is up next month. | 任期 | g42-4 | 他只做到下個月。
+社長(zhǎng)的任期多長，要看社團的規定。 | Shè zhǎng de rènqí duō cháng, yào kàn shètuán de guīdìng. | How long the president serves depends on the club's rules. | 任期 | g40-2
+班長(zhǎng)的任期只有一個學期，所以每學期都得(děi)重(chóng)新選一次。 | Bān zhǎng de rènqí zhǐyǒu yí ge xuéqí, suǒyǐ měi xuéqí dōu děi chóng xīn xuǎn yí cì. | The class leader serves for only one semester, so there has to be a new vote every semester. | 任期
+
+# 選民
+選民在門口排隊投票。 | Xuǎnmín zài ménkǒu páiduì tóupiào. | Voters are lining up at the door to vote. | 選民
+候選人站在路口跟選民打招呼。 | Hòuxuǎn rén zhàn zài lùkǒu gēn xuǎnmín dǎ zhāohū. | The candidate is standing at the intersection saying hello to voters. | 選民
+電視台在街上訪問了幾位選民，問他們最關心什麼議題。 | Diànshì tái zài jiē shàng fǎng wèn le jǐ wèi xuǎnmín, wèn tāmen zuì guānxīn shénme yìtí. | A TV station interviewed a few voters in the street, asking them which issues they cared about most. | 選民
+
+# 完美
+這個計畫還不夠完美。 | Zhège jìhuà hái bú gòu wánměi. | This plan isn't quite perfect yet. | 完美
+這間套房很完美，只是貴了一點。 | Zhè jiān tàofáng hěn wánměi, zhǐ shì guì le yìdiǎn. | This studio apartment is perfect, only a little expensive. | 完美 |  | 這間套房什麼都好，就是貴了一點。
+她什麼事都要做到完美，所以一份報告常常改十幾次。 | Tā shénme shì dōu yào zuòdào wánměi, suǒyǐ yí fèn bàogào chángcháng gǎi shí jǐ cì. | She wants everything she does to be perfect, so she often revises a single report more than ten times. | 完美
+
+# 積極
+他找工作很積極。 | Tā zhǎo gōngzuò hěn jījí. | He's being very active about looking for a job. | 積極
+上課的時候她總是積極發言。 | Shàngkè de shíhòu tā zǒngshì jījí fā yán. | In class she's always keen to speak up. | 積極 |  | 上課的時候，她總是很主動地(de)說出自己的意見。
+她積極練習發音，不到半年，就說得(de)跟台灣人差不多了。 | Tā jījí liànxí fāyīn, bú dào bàn nián, jiù shuō de gēn Táiwān rén chābùduō le. | She worked hard on her pronunciation, and in less than half a year she sounded almost like a Taiwanese person. | 積極 | g31-2
+
+# 最佳
+這是最佳選擇。 | Zhè shì zuìjiā xuǎnzé. | This is the best choice. | 最佳 |  | 沒有比這個更好的選擇了。
+早上七點是爬山的最佳時間。 | Zǎoshàng qī diǎn shì páshān de zuìjiā shíjiān. | Seven in the morning is the best time to go hiking. | 最佳 |  | 想爬山，早上七點去最好。
+他第一次演電影，就得到了最佳男主角獎。 | Tā dìyī cì yǎn diànyǐng, jiù dédào le zuìjiā nán zhǔjiǎo jiǎng. | It was his first film, and he won the award for best actor. | 最佳
+
+# 推銷員
+我爸爸以前是推銷員。 | Wǒ bàba yǐqián shì tuīxiāo yuán. | My dad used to be a salesman. | 推銷員
+門口有個推銷員，要不要開門？ | Ménkǒu yǒu ge tuīxiāo yuán, yào búyào kāi mén? | There's a salesman at the door. Should we open it? | 推銷員 |  | 門口有個人來推銷東西，要不要開門？
+我本來只想聽推銷員介紹一下，結果一買就買了三瓶。 | Wǒ běnlái zhǐ xiǎng tīng tuīxiāo yuán jièshào yíxià, jiéguǒ yì mǎi jiù mǎi le sān píng. | I only meant to hear what the salesman had to say, and I ended up buying three bottles. | 推銷員 | g39-7
+
+# 有道理
+你說的很有道理。 | Nǐ shuō de hěn yǒu dàolǐ. | What you say makes a lot of sense. | 有道理 |  | 你說得很對。
+我覺得你們兩個人的話都有道理。 | Wǒ juéde nǐmen liǎng ge rén de huà dōu yǒu dàolǐ. | I think you both have a point. | 有道理
+我媽的話聽起來很煩，可是後來想想，還真有道理。 | Wǒ mā de huà tīng qǐlái hěn fán, kěshì hòulái xiǎng xiǎng, hái zhēn yǒu dàolǐ. | What my mom says sounds annoying, but when I think it over later, she really does have a point. | 有道理
+
+# 候選人
+這次有三位候選人。 | Zhè cì yǒu sān wèi hòuxuǎn rén. | There are three candidates this time. | 候選人
+候選人要先說明自己的想法。 | Hòuxuǎn rén yào xiān shuōmíng zìjǐ de xiǎngfǎ. | The candidates have to explain their ideas first. | 候選人 |  | 出來選的人要先告訴大家自己有什麼想法。
+兩位候選人都是我的好朋友，我到底該投給誰呢？ | Liǎng wèi hòuxuǎn rén dōu shì wǒ de hǎo péngyǒu, wǒ dàodǐ gāi tóu gěi shéi ne? | Both candidates are good friends of mine; who on earth should I vote for? | 候選人 | g41-1
+
+# 學術界
+她想進學術界工作。 | Tā xiǎng jìn xuéshùjiè gōngzuò. | She wants to work in academia. | 學術界
+我表姐在學術界已經十幾年了。 | Wǒ biǎo jiě zài xuéshùjiè yǐjīng shí jǐ nián le. | My older cousin has been in academia for more than ten years. | 學術界
+他本來想留在學術界，後來覺得薪水太低，就去公司上班了。 | Tā běnlái xiǎng liú zài xuéshùjiè, hòulái juéde xīnshuǐ tài dī, jiù qù gōngsī shàngbān le. | He originally wanted to stay in academia, but then he decided the pay was too low and went to work for a company. | 學術界 |  | 他原來想在大學做研究，可是薪水實在太低，最後就去公司上班了。
+
+# 從政
+他從來沒想過從政。 | Tā cónglái méi xiǎng guò cóngzhèng. | He has never thought of going into politics. | 從政 | g34-4 | 他從來沒想過要走政治這條路。
+要是有一天你從政了，你最想改變什麼？ | Yàoshì yǒu yì tiān nǐ cóngzhèng le, nǐ zuì xiǎng gǎibiàn shénme? | If you went into politics one day, what would you most want to change? | 從政
+有人問小林想不想從政，他說他連當班長(zhǎng)都怕麻煩。 | Yǒu rén wèn Xiǎo Lín xiǎng bù xiǎng cóngzhèng, tā shuō tā lián dāng bān zhǎng dōu pà máfán. | Someone asked Xiao Lin if he wanted to go into politics; he said even being class leader was too much bother for him. | 從政
+
+# 政策
+這是學校的新政策。 | Zhè shì xuéxiào de xīn zhèngcè. | This is the school's new policy. | 政策
+公司的新政策讓大家可以在家上班。 | Gōngsī de xīn zhèngcè ràng dàjiā kěyǐ zài jiā shàngbān. | The company's new policy lets everyone work from home. | 政策 |  | 公司改了規定，現在大家都可以在家上班了。
+每家公司的休假政策都不一樣，簽約以前一定要先問清楚。 | Měi jiā gōngsī de xiūjià zhèngcè dōu bù yíyàng, qiān yuē yǐqián yídìng yào xiān wèn qīngchǔ. | Every company's leave policy is different; be sure to ask about it before you sign the contract. | 政策
+
+# 安定
+她只想過安定的生活。 | Tā zhǐ xiǎng guò āndìng de shēnghuó. | All she wants is a settled life. | 安定
+找到工作以後，她的生活安定多了。 | Zhǎodào gōngzuò yǐhòu, tā de shēnghuó āndìng duō le. | Her life has been much more settled since she found a job. | 安定
+爸媽希望我早點安定下來，可是我還想到處去看看。 | Bàmā xīwàng wǒ zǎodiǎn āndìng xiàlái, kěshì wǒ hái xiǎng dàochù qù kànkan. | My parents hope I'll settle down soon, but I still want to go and see the world. | 安定
+
+# 辭
+我上個月把工作辭了。 | Wǒ shàng ge yuè bǎ gōngzuò cí le. | I quit my job last month. | 辭 |  | 我上個月辭職了。
+你真的要辭嗎？要不要再考慮一下？ | Nǐ zhēnde yào cí ma? Yào búyào zài kǎolǜ yíxià? | Are you really going to quit? Don't you want to think it over a bit more? | 辭
+他才做了兩個星期就想辭，因為每天都得(děi)加班到半夜。 | Tā cái zuò le liǎng ge xīngqí jiù xiǎng cí, yīnwèi měitiān dōu děi jiābān dào bànyè. | After only two weeks he already wants to quit, because he has to work until midnight every day. | 辭
+
+# 頭腦
+她頭腦很好，學得(de)很快。 | Tā tóunǎo hěn hǎo, xué de hěn kuài. | She has a good brain and learns fast. | 頭腦
+小王很有生意頭腦，什麼都賣得(de)出去。 | Xiǎo Wáng hěn yǒu shēngyì tóunǎo, shénme dōu mài de chūqù. | Xiao Wang has a real head for business; he can sell anything. | 頭腦
+我沒睡飽的時候頭腦不清楚，連自己的生日都會寫錯。 | Wǒ méi shuì bǎo de shíhòu tóunǎo bù qīngchǔ, lián zìjǐ de shēngrì dōu huì xiě cuò. | When I haven't had enough sleep I can't think straight; I even get my own birthday wrong. | 頭腦
+
+# 改革
+大家都在談這次改革。 | Dàjiā dōu zài tán zhè cì gǎigé. | Everyone is talking about this reform. | 改革
+新社長(zhǎng)打算做一些改革，大家都很期待。 | Xīn shè zhǎng dǎsuàn zuò yìxiē gǎigé, dàjiā dōu hěn qídài. | The new club president plans to make some reforms, and everyone is looking forward to them. | 改革
+每次改革都有人反對，所以要先聽聽大家的看法。 | Měi cì gǎigé dōu yǒu rén fǎnduì, suǒyǐ yào xiān tīng tīng dàjiā de kànfǎ. | Every reform has people against it, so you should first listen to what everyone thinks. | 改革 |  | 每次想改變什麼，都會有人不同意，所以要先問問大家的意見。
+
+# 看法
+你對這件事有什麼看法？ | Nǐ duì zhè jiàn shì yǒu shénme kànfǎ? | What's your view on this? | 看法 |  | 這件事你怎麼看？
+我跟室友的看法常常不一樣。 | Wǒ gēn shìyǒu de kànfǎ chángcháng bù yíyàng. | My roommate and I often see things differently. | 看法
+老師要我們上網找資料，再寫一份報告說明自己的看法。 | Lǎoshī yào wǒmen shàngwǎng zhǎo zīliào, zài xiě yí fèn bàogào shuōmíng zìjǐ de kànfǎ. | The teacher wants us to look for information online and then write a report explaining our own views. | 看法
+
+# 教育
+我姐姐在大學念教育。 | Wǒ jiějie zài dàxué niàn jiàoyù. | My older sister is studying education at university. | 教育
+他們把孩子的教育看得(de)很重。 | Tāmen bǎ háizi de jiàoyù kàn de hěn zhòng. | They take their children's education very seriously. | 教育 |  | 他們非常重視孩子的教育。
+阿嬤小時候家裡窮，沒受過什麼教育，卻很會做生意。 | Āmà xiǎo shíhòu jiā lǐ qióng, méi shòu guò shénme jiàoyù, què hěn huì zuò shēngyì. | Grandma's family was poor when she was little and she had hardly any schooling, yet she's very good at business. | 教育 | g38-6
+
+# 方面
+你對哪方面比較有興趣？ | Nǐ duì nǎ fāngmiàn bǐjiào yǒu xìngqù? | Which area are you more interested in? | 方面 | g42-6 | 你對什麼比較有興趣？
+他各方面都不錯，就是常常遲到。 | Tā gè fāngmiàn dōu búcuò, jiù shì chángcháng chídào. | He's good in every respect; it's just that he's often late. | 方面 | g42-6
+選學校的時候，我會先考慮學費和交通這兩個方面。 | Xuǎn xuéxiào de shíhòu, wǒ huì xiān kǎolǜ xuéfèi hàn jiāotōng zhè liǎng ge fāngmiàn. | When I choose a school, the two things I consider first are tuition and transport. | 方面
+
+# 得到
+她得到了一個好機會。 | Tā dédào le yí ge hǎo jīhuì. | She got a good opportunity. | 得到
+沒得到房東的同意，我不敢養貓。 | Méi dédào fángdōng de tóngyì, wǒ bù gǎn yǎng māo. | I don't dare keep a cat without the landlord's permission. | 得到 |  | 房東沒答應，所以我不敢養貓。
+只要得到一半以上的票，小林就能當班長(zhǎng)了。 | Zhǐyào dédào yíbàn yǐshàng de piào, Xiǎo Lín jiù néng dāng bān zhǎng le. | As long as he gets more than half the votes, Xiao Lin will be class leader. | 得到 |  | 只要有一半以上的人投給小林，他就能當班長(zhǎng)了。
+
+# 連任
+他打算連任班長(zhǎng)。 | Tā dǎsuàn liánrèn bān zhǎng. | He plans to stay on as class leader for another term. | 連任 |  | 他打算再當一次班長(zhǎng)。
+這位社長(zhǎng)已經連任兩次了。 | Zhè wèi shè zhǎng yǐjīng liánrèn liǎng cì le. | This club president has already been re-elected twice. | 連任
+她做得(de)那麼好，大家都勸她連任，可是她說她累了。 | Tā zuò de nàme hǎo, dàjiā dōu quàn tā liánrèn, kěshì tā shuō tā lèi le. | She did such a good job that everyone urged her to serve another term, but she said she was tired. | 連任
+
+# 屆
+我跟她是同一屆的。 | Wǒ gēn tā shì tóng yí jiè de. | She and I were in the same year at school. | 屆
+這一屆的社長(zhǎng)是大家投票選出來的。 | Zhè yí jiè de shè zhǎng shì dàjiā tóupiào xuǎn chūlái de. | This term's club president was chosen by a vote of all the members. | 屆 | g35-2
+第一屆做菜比賽只有八個人參加，今年已經是第五屆了。 | Dìyī jiè zuòcài bǐsài zhǐyǒu bā ge rén cānjiā, jīnnián yǐjīng shì dì wǔ jiè le. | Only eight people entered the first cooking contest; this year is already the fifth. | 屆
+
+# 支持度
+小林的支持度最高。 | Xiǎo Lín de zhīchídù zuì gāo. | Xiao Lin has the most support. | 支持度 |  | 支持小林的人最多。
+為什麼他的支持度越來越低？ | Wèishénme tā de zhīchídù yuèláiyuè dī? | Why is his support getting lower and lower? | 支持度
+新社長(zhǎng)答應多辦一些活動以後，支持度馬上提高了不少。 | Xīn shè zhǎng dāyìng duō bàn yìxiē huódòng yǐhòu, zhīchídù mǎshàng tígāo le bù shǎo. | After the new club president promised to hold more activities, her approval rating went up quite a bit right away. | 支持度 |  | 新社長(zhǎng)說會多辦一些活動，支持他的人馬上變多了。
+
+# 落選
+他落選了，心情很差。 | Tā luòxuǎn le, xīnqíng hěn chā. | He lost the election and is in a very bad mood. | 落選 |  | 他沒選上，心情很不好。
+就算落選了，也沒什麼好難過的。 | Jiù suàn luòxuǎn le, yě méi shénme hǎo nánguò de. | Even if you lose the election, it's nothing to be sad about. | 落選 | g37-3 | 就算沒選上，也不必那麼難過。
+她去年落選了，但是沒放棄，今年又出來選社長(zhǎng)。 | Tā qùnián luòxuǎn le, dànshì méi fàngqì, jīnnián yòu chūlái xuǎn shè zhǎng. | She lost last year but didn't give up, and this year she's running for club president again. | 落選 |  | 她去年沒選上社長(zhǎng)，可是並沒有放棄，今年還要再選一次。
+
+# 得票率
+他的得票率超過六成。 | Tā de dépiàolǜ chāoguò liù chéng. | He got more than sixty percent of the vote. | 得票率 |  | 投給他的人超過百分之六十。
+兩個人的得票率只差了一點。 | Liǎng ge rén de dépiàolǜ zhǐ chā le yìdiǎn. | Their shares of the vote were only slightly different. | 得票率
+三十個人投票，有十五個投給她，得票率剛好是五成。 | Sānshí ge rén tóupiào, yǒu shíwǔ ge tóu gěi tā, dépiàolǜ gānghǎo shì wǔ chéng. | Thirty people voted and fifteen of them chose her, so her share of the vote was exactly fifty percent. | 得票率
+
+# 預期
+結果跟預期的一樣。 | Jiéguǒ gēn yùqí de yíyàng. | The result was just as expected. | 預期 |  | 結果跟我們想的一樣。
+參加的人比預期的多了一倍。 | Cānjiā de rén bǐ yùqí de duō le yí bèi. | Twice as many people took part as expected. | 預期
+這次的考試成績不如預期，看來我得(děi)多花一點時間念書。 | Zhè cì de kǎoshì chéngjī bùrú yùqí, kàn lái wǒ děi duō huā yìdiǎn shíjiān niànshū. | My score on this test was lower than expected; it looks like I'll have to spend more time studying. | 預期
+
+# 暫時
+我暫時住在朋友家。 | Wǒ zhànshí zhù zài péngyǒu jiā. | I'm staying at a friend's place for the time being. | 暫時
+電腦壞了，你暫時用我的吧。 | Diànnǎo huài le, nǐ zhànshí yòng wǒ de ba. | Your computer's broken, so use mine for now. | 暫時 |  | 你的電腦壞了，就先用我的吧。
+房子還沒整理好，這些箱子只好暫時放在樓下。 | Fángzi hái méi zhěnglǐ hǎo, zhèxiē xiāngzi zhǐhǎo zhànshí fàng zài lóuxià. | The place isn't sorted out yet, so these boxes will just have to stay downstairs for now. | 暫時 | g32-7
+
+# 老家
+我室友的老家在台南。 | Wǒ shìyǒu de lǎojiā zài Táinán. | My roommate's hometown is Tainan. | 老家
+她每年過年都會回老家。 | Tā měi nián guò nián dōu huì huí lǎojiā. | She goes back to her hometown every Lunar New Year. | 老家
+台北雖然方便，但是他還是想念老家的海和阿嬤煮的菜。 | Táiběi suīrán fāngbiàn, dànshì tā háishì xiǎng niàn lǎojiā de hǎi hàn āmà zhǔ de cài. | Taipei is convenient, but he still misses the sea back home and his grandma's cooking. | 老家
+
+# 形象
+他很在乎自己的形象。 | Tā hěn zàihū zìjǐ de xíngxiàng. | He cares a lot about his image. | 形象 |  | 他很在乎別人怎麼看他。
+這家公司的形象一向很好。 | Zhè jiā gōngsī de xíngxiàng yíxiàng hěn hǎo. | This company has always had a good image. | 形象 | g40-3
+去面試的時候穿得(de)正式一點，才能給人專業的形象。 | Qù miànshì de shíhòu chuān de zhèngshì yìdiǎn, cái néng gěi rén zhuānyè de xíngxiàng. | Dress a bit more formally for an interview; that's how you come across as professional. | 形象
+
+# 商量
+我得(děi)先跟家人商量。 | Wǒ děi xiān gēn jiārén shāngliáng. | I have to talk it over with my family first. | 商量 |  | 我得(děi)先問問家人的意見。
+房租的事，你跟房東商量過了嗎？ | Fángzū de shì, nǐ gēn fángdōng shāngliáng guò le ma? | Have you talked to the landlord about the rent? | 商量
+垃圾要放在哪裡，鄰居們商量了一個晚上還沒決定。 | Lèsè yào fàng zài nǎlǐ, línjūmen shāngliáng le yí ge wǎnshàng hái méi juédìng. | The neighbours spent a whole evening discussing where the rubbish should go and still haven't decided. | 商量 |  | 鄰居們談了一個晚上，還沒決定垃圾要放在哪裡。
+
+# 人脈
+他的人脈很廣。 | Tā de rénmài hěn guǎng. | He has a wide network of contacts. | 人脈 |  | 他認識的人很多。
+她靠自己的人脈找到了工作。 | Tā kào zìjǐ de rénmài zhǎodào le gōngzuò. | She found a job through her own contacts. | 人脈 | g39-1 | 她靠認識的人介紹，找到了工作。
+他剛做生意的時候沒有人脈，只能一家一家去拜訪客戶。 | Tā gāng zuò shēngyì de shíhòu méiyǒu rénmài, zhǐ néng yì jiā yì jiā qù bàifǎng kèhù. | When he first went into business he had no contacts, so he could only call on customers one by one. | 人脈
+
+# 弱勢
+這個社團專門幫助弱勢。 | Zhège shètuán zhuān mén bāngzhù ruòshì. | This club is all about helping the disadvantaged. | 弱勢
+這筆錢會用來幫助弱勢學生。 | Zhè bǐ qián huì yòng lái bāngzhù ruòshì xuéshēng. | This money will be used to help disadvantaged students. | 弱勢
+她每個週末都教(jiāo)弱勢家庭的孩子英文，從來不收錢。 | Tā měi ge zhōumò dōu jiāo ruòshì jiātíng de háizi Yīngwén, cónglái bù shōu qián. | Every weekend she teaches English to children from disadvantaged families, and she never takes any money. | 弱勢 | g34-4 | 她每個週末都義務教(jiāo)弱勢家庭的孩子英文。
+
+# 退休
+我爺爺去年退休了。 | Wǒ yéye qùnián tuìxiū le. | My grandpa retired last year. | 退休
+老師下個月退休，我們想送她一份禮物。 | Lǎoshī xià ge yuè tuìxiū, wǒmen xiǎng sòng tā yí fèn lǐwù. | Our teacher is retiring next month, and we'd like to give her a present. | 退休
+退休以後，他每天早上去爬山，下午到圖書館看報紙。 | Tuìxiū yǐhòu, tā měitiān zǎoshàng qù páshān, xiàwǔ dào túshūguǎn kàn bàozhǐ. | Since retiring he goes hiking every morning and reads the papers at the library in the afternoon. | 退休
+
+# 事業
+他的事業很成功。 | Tā de shìyè hěn chénggōng. | His career is a great success. | 事業
+她為了事業，決定暫時不結婚。 | Tā wèile shìyè, juédìng zhànshí bù jiéhūn. | For the sake of her career, she has decided not to get married for now. | 事業
+表哥把事業看得(de)比什麼都重要，連週末都在公司加班。 | Biǎogē bǎ shìyè kàn de bǐ shénme dōu zhòngyào, lián zhōumò dōu zài gōngsī jiābān. | My cousin puts his career before everything else; he works overtime at the office even on weekends. | 事業 |  | 對表哥來說，工作是最重要的，他連週末也要去公司加班。
+
+# 捐
+我捐了五百塊。 | Wǒ juān le wǔbǎi kuài. | I donated five hundred NT dollars. | 捐
+這些舊衣服還能穿，可以捐給別人。 | Zhèxiē jiù yīfú hái néng chuān, kěyǐ juān gěi biérén. | These old clothes can still be worn; we could donate them. | 捐 |  | 這些舊衣服還沒壞，可以送給需要的人。
+要是每個人捐一點錢，我們就能幫他付醫藥費了。 | Yàoshì měi ge rén juān yìdiǎn qián, wǒmen jiù néng bāng tā fù yī yào fèi le. | If everyone gives a little money, we'll be able to help him pay his medical bills. | 捐
+
+# 義務
+她義務教(jiāo)我們中文。 | Tā yìwù jiāo wǒmen Zhōngwén. | She teaches us Chinese for free. | 義務 |  | 她教(jiāo)我們中文，可是不收錢。
+小王週末會去醫院義務幫忙。 | Xiǎo Wáng zhōumò huì qù yīyuàn yìwù bāngmáng. | Xiao Wang volunteers at a hospital on weekends. | 義務
+這些老師都是義務來教(jiāo)課的，我們至少該請他們吃個飯。 | Zhèxiē lǎoshī dōu shì yìwù lái jiāo kè de, wǒmen zhì shǎo gāi qǐng tāmen chī ge fàn. | These teachers all come to teach without pay; the least we can do is buy them a meal. | 義務
+
+# 經費
+我們社團沒有經費了。 | Wǒmen shètuán méiyǒu jīngfèi le. | Our club has run out of funds. | 經費 |  | 我們社團的錢都用完了。
+學校給的經費不夠辦活動。 | Xuéxiào gěi de jīngfèi bú gòu bàn huódòng. | The funds the school gives us aren't enough to hold activities. | 經費
+因為經費不夠，今年的晚會改成在教室裡舉行。 | Yīnwèi jīngfèi bú gòu, jīnnián de wǎnhuì gǎi chéng zài jiàoshì lǐ jǔxíng. | Because there isn't enough money, this year's evening party will be held in a classroom instead. | 經費
+
+# 競選
+她決定競選班長(zhǎng)。 | Tā juédìng jìngxuǎn bān zhǎng. | She has decided to run for class leader. | 競選 |  | 她決定出來選班長(zhǎng)。
+有三個人競選這一屆的社長(zhǎng)。 | Yǒu sān ge rén jìngxuǎn zhè yí jiè de shè zhǎng. | Three people are running for club president this term. | 競選
+競選社長(zhǎng)的時候他說要買新的籃球，結果到現在還沒買。 | Jìngxuǎn shè zhǎng de shíhòu tā shuō yào mǎi xīn de lánqiú, jiéguǒ dào xiànzài hái méi mǎi. | When he was running for club president he said he'd buy new basketballs, but he still hasn't. | 競選 | g39-7
+
+# 也許
+也許他今天不來了。 | Yěxǔ tā jīntiān bù lái le. | Maybe he isn't coming today. | 也許 |  | 他今天可能不會來了。
+你再問一次，也許他會答應。 | Nǐ zài wèn yí cì, yěxǔ tā huì dāyìng. | Ask him one more time; maybe he'll say yes. | 也許
+這條路每天都在塞車，也許坐捷運會快一點。 | Zhè tiáo lù měitiān dōu zài sāichē, yěxǔ zuò jiéyùn huì kuài yìdiǎn. | There's a traffic jam on this road every day; maybe the MRT would be a bit faster. | 也許 |  | 這條路天天塞車，坐捷運可能比較快。
+
+# 政治界
+他在政治界認識很多人。 | Tā zài zhèngzhìjiè rènshì hěn duō rén. | He knows a lot of people in politics. | 政治界
+她覺得自己不適合進政治界。 | Tā juéde zìjǐ bú shìhé jìn zhèngzhìjiè. | She doesn't think she's suited to the world of politics. | 政治界
+這本小說寫的是政治界的故事，但是人物都不是真的。 | Zhè běn xiǎo shuō xiě de shì zhèngzhìjiè de gùshì, dànshì rén wù dōu búshì zhēnde. | This novel is a story about the world of politics, but none of the characters are real. | 政治界
+
+# 權力
+班長(zhǎng)有什麼權力？ | Bān zhǎng yǒu shénme quánlì? | What powers does the class leader have? | 權力
+只有老師有權力改成績，班長(zhǎng)沒有。 | Zhǐyǒu lǎoshī yǒu quánlì gǎi chéngjī, bān zhǎng méiyǒu. | Only the teacher has the power to change grades; the class leader doesn't. | 權力 |  | 成績只能由老師來改，班長(zhǎng)不能改。
+有些人一有了權力，就不再聽別人的意見了。 | Yǒu xiē rén yì yǒu le quánlì, jiù bú zài tīng biérén de yìjiàn le. | Once some people have power, they stop listening to what anyone else thinks. | 權力 | g37-7
+
+# 辭掉
+她把工作辭掉了。 | Tā bǎ gōngzuò cídiào le. | She quit her job. | 辭掉 |  | 她不做那份工作了。
+你為什麼要辭掉這麼好的工作？ | Nǐ wèishénme yào cídiào zhème hǎo de gōngzuò? | Why would you quit such a good job? | 辭掉
+表哥辭掉工作以後，在我們學校附近開了一家茶館。 | Biǎogē cídiào gōngzuò yǐhòu, zài wǒmen xuéxiào fùjìn kāi le yì jiā cháguǎn. | After quitting his job, my cousin opened a tea house near our school. | 辭掉
+
+# 提出
+他提出了一個好辦法。 | Tā tíchū le yí ge hǎo bànfǎ. | He proposed a good solution. | 提出
+有問題的話，可以隨時提出來。 | Yǒu wèntí de huà, kěyǐ suíshí tíchū lái. | If you have any questions, you can raise them at any time. | 提出 | g31-1 | 要是有問題，隨時都可以問。
+鄰居們提出了三個處理垃圾的辦法，最後由大家投票決定。 | Línjūmen tíchū le sān ge chǔlǐ lèsè de bànfǎ, zuìhòu yóu dàjiā tóupiào juédìng. | The neighbours came up with three ways of dealing with the rubbish, and in the end it was decided by a vote of everyone. | 提出 | g42-2
+
+# 國民年金
+國民年金是什麼？ | Guómín niánjīn shì shénme? | What is the national pension? | 國民年金
+大家對國民年金有不同的看法。 | Dàjiā duì guómín niánjīn yǒu bùtóng de kànfǎ. | People have different views on the national pension. | 國民年金 |  | 每個人對國民年金的看法都不太一樣。
+老師要我們查國民年金是什麼，再用自己的話說明。 | Lǎoshī yào wǒmen chá guómín niánjīn shì shénme, zài yòng zìjǐ de huà shuōmíng. | The teacher wants us to look up what the national pension is and then explain it in our own words. | 國民年金
+
+# 中間選民
+你算是中間選民嗎？ | Nǐ suàn shì zhōngjiān xuǎnmín ma? | Would you call yourself a swing voter? | 中間選民 | g33-3
+中間選民常常到最後才決定投給誰。 | Zhōngjiān xuǎnmín chángcháng dào zuìhòu cái juédìng tóu gěi shéi. | Swing voters often don't decide who to vote for until the very end. | 中間選民
+選舉快到了，每位候選人都希望得到中間選民的支持。 | Xuǎnjǔ kuài dào le, měi wèi hòuxuǎn rén dōu xīwàng dédào zhōngjiān xuǎnmín de zhīchí. | The election is coming up, and every candidate hopes to win the support of swing voters. | 中間選民
+
+# 一陣子
+我想休息一陣子。 | Wǒ xiǎng xiūxí yí zhèn zi. | I want to take a break for a while. | 一陣子 |  | 我想休息一段時間。
+前一陣子他常常感冒，現在好多了。 | Qián yí zhèn zi tā chángcháng gǎnmào, xiànzài hǎo duō le. | He kept catching colds a while ago, but he's much better now. | 一陣子
+剛搬來的時候很不習慣，過了一陣子才交到新朋友。 | Gāng bān lái de shíhòu hěn bù xíguàn, guò le yí zhèn zi cái jiāo dào xīn péngyǒu. | When I first moved here I wasn't used to it at all; it took me a while to make new friends. | 一陣子
+
+# 下一步
+下一步該怎麼做？ | Xià yí bù gāi zěnme zuò? | What should we do next? | 下一步 |  | 接下來該怎麼做？
+水煮開以後，下一步就是放麵。 | Shuǐ zhǔ kāi yǐhòu, xià yí bù jiù shì fàng miàn. | Once the water has boiled, the next step is to put the noodles in. | 下一步
+她辭職以後還沒想好下一步，打算先回老家住一陣子。 | Tā cí zhí yǐhòu hái méi xiǎng hǎo xià yí bù, dǎsuàn xiān huí lǎojiā zhù yí zhèn zi. | Since quitting her job she hasn't worked out her next step; she plans to go back to her hometown for a while first. | 下一步
+
+# 盡可能
+我會盡可能幫你。 | Wǒ huì jìn kěnéng bāng nǐ. | I'll help you as much as I can. | 盡可能 |  | 只要我做得(de)到，我都會幫你。
+請大家盡可能說中文，別說英文。 | Qǐng dàjiā jìn kěnéng shuō Zhōngwén, bié shuō Yīngwén. | Please speak Chinese as much as possible, not English. | 盡可能
+我旅行的時候盡可能少帶東西，這樣走路才不會累。 | Wǒ lǚxíng de shíhòu jìn kěnéng shǎo dài dōngxi, zhèyàng zǒulù cái búhuì lèi. | When I travel I take as few things as possible, so that I don't get tired walking around. | 盡可能
+
+# 出版社
+他在出版社上班。 | Tā zài chūbǎn shè shàngbān. | He works at a publishing company. | 出版社
+那家出版社專門出學中文的書。 | Nà jiā chūbǎn shè zhuān mén chū xué Zhōngwén de shū. | That publisher specializes in books for learning Chinese. | 出版社
+她寫的小說被三家出版社拒絕過，沒想到後來賣得(de)那麼好。 | Tā xiě de xiǎo shuō bèi sān jiā chūbǎn shè jùjué guò, méi xiǎngdào hòulái mài de nàme hǎo. | Her novel was turned down by three publishers; who'd have thought it would end up selling so well? | 出版社 |  | 本來有三家出版社都不要她的小說，沒想到後來那麼多人買。
+
+# 捐出
+他捐出了一半的獎金。 | Tā juānchū le yíbàn de jiǎngjīn. | He donated half of his prize money. | 捐出
+老師退休以後捐出了所有的書。 | Lǎoshī tuìxiū yǐhòu juānchū le suǒyǒu de shū. | After she retired, the teacher donated all her books. | 捐出 |  | 老師退休以後，把書全都捐給別人了。
+他把家裡不用的桌椅捐出來，讓剛搬來台北的學生用。 | Tā bǎ jiā lǐ búyòng de zhuō yǐ juānchū lái, ràng gāng bān lái Táiběi de xuéshēng yòng. | He donated the tables and chairs his family no longer used, for students who had just moved to Taipei. | 捐出
+
+# 二手書
+這本二手書很便宜。 | Zhè běn èrshǒu shū hěn piányí. | This second-hand book is very cheap. | 二手書 |  | 這本書是二手的，很便宜。
+學期一(yì)結束，很多人都在賣二手書。 | Xuéqí yì jiéshù, hěn duō rén dōu zài mài èrshǒu shū. | As soon as the term ends, lots of people are selling second-hand books. | 二手書
+我買的二手書裡有別人寫的筆記，對考試幫助很大。 | Wǒ mǎi de èrshǒu shū lǐ yǒu biérén xiě de bǐjì, duì kǎoshì bāngzhù hěn dà. | The second-hand book I bought has someone else's notes in it, and they're a big help for the exam. | 二手書
+
+# g42-1 只不過…（而已）
+我只不過多睡了十分鐘而已，就沒趕上公車。 | Wǒ zhǐbúguò duō shuì le shí fēnzhōng éryǐ, jiù méi gǎn shàng gōngchē. | I only slept ten minutes longer, and I missed the bus. | 只不過…而已 | g42-1 | 我才多睡了十分鐘，就沒趕上公車。
+捷運站離這裡只不過三百公尺，走過去就好了。 | Jiéyùn zhàn lí zhèlǐ zhǐbúguò sānbǎi gōngchǐ, zǒu guòqù jiù hǎo le. | The MRT station is only three hundred meters from here; we can just walk. | 只不過… | g42-1 | 從這裡到捷運站才三百公尺，用走的就好了。
+這張桌子只不過舊了一點而已，丟掉太可惜了。 | Zhè zhāng zhuōzi zhǐbúguò jiù le yìdiǎn éryǐ, diū diào tài kěxí le. | This table is only a bit old; it would be a shame to throw it out. | 只不過…而已 | g42-1
+房東只不過是來看看冷氣而已，不是來收房租的。 | Fángdōng zhǐbúguò shì lái kànkan lěngqì éryǐ, búshì lái shōu fángzū de. | The landlord has only come to have a look at the air conditioning, not to collect the rent. | 只不過…而已 | g42-1
+新班長(zhǎng)只不過多了兩票而已，差一點就選不上了。 | Xīn bān zhǎng zhǐbúguò duō le liǎng piào éryǐ, chà yì diǎn jiù xuǎn bú shàng le. | The new class leader won by only two votes; she almost didn't get in. | 只不過…而已 | g42-1
+我只不過說他胖了一點，他居然三天都不跟我說話。 | Wǒ zhǐbúguò shuō tā pàng le yìdiǎn, tā jūrán sān tiān dōu bù gēn wǒ shuōhuà. | All I said was that he'd put on a little weight, and would you believe he didn't talk to me for three days! | 只不過… | g42-1
+這不過是我個(gè)人的意見而已，你們再討論看看。 | Zhè búguò shì wǒ gè rén de yìjiàn éryǐ, nǐmen zài tǎolùn kànkan. | This is only my personal opinion; do talk it over some more. | 不過…而已 | g42-1 | 我只是說說自己的想法，你們再討論看看。
+三個人而已，不用訂位吧？ | Sān ge rén éryǐ, búyòng dìngwèi ba? | There are only three of us; we don't need to book, do we? | …而已 | g42-1 | 我們才三個人，不用訂位吧？
+
+# g42-2 由
+孩子由我來接，你直接去餐廳吧。 | Háizi yóu wǒ lái jiē, nǐ zhíjiē qù cāntīng ba. | I'll pick up the kids; you go straight to the restaurant. | 由…來 | g42-2 | 我去接孩子，你直接去餐廳吧。
+這場演講由圖書館舉辦，誰都可以參加。 | Zhè chǎng yǎnjiǎng yóu túshūguǎn jǔbàn, shéi dōu kěyǐ cānjiā. | This talk is being put on by the library; anyone can come. | 由… | g42-2
+我們的社長(zhǎng)由全體社員投票選出。 | Wǒmen de shè zhǎng yóu quán tǐ shè yuán tóupiào xuǎn chū. | Our club president is elected by a vote of all the members. | 由… | g42-2
+要不要換工作，應該由你自己決定，別人的話聽聽就好。 | Yào búyào huàn gōngzuò, yīnggāi yóu nǐ zìjǐ juédìng, biérén de huà tīng tīng jiù hǎo. | Whether to change jobs should be up to you; listen to what others say, but leave it at that. | 由… | g42-2
+老師今天請假，由助教代課。 | Lǎoshī jīntiān qǐngjià, yóu zhùjiào dài kè. | The teacher is off today, so the teaching assistant is taking the class. | 由… | g42-2 | 老師今天請假，助教來幫他上課。
+按照習慣，喜餅由新娘家來選，錢由新郎家來付。 | Ànzhào xíguàn, xǐbǐng yóu xīnniáng jiā lái xuǎn, qián yóu xīnláng jiā lái fù. | By custom, the bride's family chooses the wedding cakes and the groom's family pays for them. | 由…來 | g42-2 | 按照習慣，新娘家選喜餅，新郎家付錢。
+這種藥一定要由醫生來開，你不能自己去藥局買。 | Zhè zhǒng yào yídìng yào yóu yīshēng lái kāi, nǐ bù néng zìjǐ qù yàojú mǎi. | This medicine has to be prescribed by a doctor; you can't just go to a pharmacy and buy it yourself. | 由…來 | g42-2
+今天的報告由誰先開始？ | Jīntiān de bàogào yóu shéi xiān kāishǐ? | Who's going first with today's presentations? | 由… | g42-2 | 今天的報告誰要先來？
+
+# g42-3 難道
+外面雨這麼大，難道你要騎機車去嗎？ | Wàimiàn yǔ zhème dà, nándào nǐ yào qí jīchē qù ma? | It's pouring out there; you're not going by scooter, are you? | 難道… | g42-3
+他說沒收到我的簡訊，難道我傳錯人了？ | Tā shuō méi shōudào wǒ de jiǎnxùn, nándào wǒ chuán cuò rén le? | He says he never got my text; could I have sent it to the wrong person? | 難道… | g42-3 | 他說沒收到我的簡訊，我是不是傳錯人了？
+你難道不知道圖書館裡不能吃東西嗎？ | Nǐ nándào bù zhīdào túshūguǎn lǐ bù néng chī dōngxi ma? | Don't you know you can't eat in the library? | 難道… | g42-3 | 圖書館裡不能吃東西，你怎麼會不知道？
+一碗麵五百塊？難道是用金子做的嗎？ | Yì wǎn miàn wǔbǎi kuài? Nándào shì yòng jīn zi zuò de ma? | Five hundred for a bowl of noodles? What is it, made of gold? | 難道… | g42-3
+我們已經投了三次票，難道還要再投一次嗎？ | Wǒmen yǐjīng tóu le sān cì piào, nándào hái yào zài tóu yí cì ma? | We've already voted three times; surely we don't have to vote again? | 難道… | g42-3
+冰箱裡的蛋糕不見了，難道又是你吃的？ | Bīngxiāng lǐ de dàngāo bújiànle, nándào yòu shì nǐ chī de? | The cake in the fridge is gone. Don't tell me you ate it again? | 難道… | g42-3
+你一口都沒吃，難道我做的菜這麼難吃嗎？ | Nǐ yì kǒu dōu méi chī, nándào wǒ zuò de cài zhème nán chī ma? | You haven't eaten a bite; is my cooking really that bad? | 難道… | g42-3 | 你一口都沒吃，我做的菜真的那麼難吃嗎？
+我們認識十年了，我難道會騙你嗎？ | Wǒmen rènshì shí nián le, wǒ nándào huì piàn nǐ ma? | We've known each other for ten years; would I lie to you? | 難道… | g42-3
+
+# g42-4 滿
+我來台灣已經滿一年了。 | Wǒ lái Táiwān yǐjīng mǎn yì nián le. | I've now been in Taiwan for a full year. | 滿… | g42-4 | 我來台灣已經整整一年了。
+申請的時候不滿十八歲的人，要請父母簽名。 | Shēnqǐng de shíhòu bù mǎn shíbā suì de rén, yào qǐng fùmǔ qiānmíng. | Anyone who is under eighteen when they apply must have a parent sign. | 滿… | g42-4 | 申請的人要是還不到十八歲，就得(děi)請父母簽名。
+房東說要住滿一年，提早搬走的話得(děi)多付一個月的房租。 | Fángdōng shuō yào zhù mǎn yì nián, tí zǎo bān zǒu de huà děi duō fù yí ge yuè de fángzū. | The landlord says I have to stay a full year; if I move out early, I have to pay an extra month's rent. | 滿… | g42-4
+在這個網站買滿五百塊，就不用付運費。 | Zài zhège wǎngzhàn mǎi mǎn wǔbǎi kuài, jiù búyòng fù yùn fèi. | If you spend five hundred NT dollars on this website, you don't have to pay for delivery. | 滿… | g42-4 | 在這個網站買五百塊以上的東西，就免運費。
+這門課要滿十個人才會開，現在還差兩個。 | Zhè mén kè yào mǎn shí ge rén cái huì kāi, xiànzài hái chā liǎng ge. | This course will only run if ten people sign up; we're still two short. | 滿… | g42-4
+那家麵包店下個星期就滿十年了，所有的麵包都打八折。 | Nà jiā miànbāo diàn xià ge xīngqí jiù mǎn shí nián le, suǒyǒu de miànbāo dōu dǎ bā zhé. | That bakery will be ten years old next week, and all the bread will be twenty percent off. | 滿… | g42-4
+她每天都要走滿一萬步，連下雨天也一樣。 | Tā měitiān dōu yào zǒu mǎn yíwàn bù, lián xiàyǔ tiān yě yíyàng. | She makes sure she walks a full ten thousand steps every day, even when it rains. | 滿… | g42-4
+醫生說這種藥要吃滿七天，不能覺得好一點就不吃了。 | Yīshēng shuō zhè zhǒng yào yào chī mǎn qī tiān, bù néng juéde hǎo yìdiǎn jiù bù chī le. | The doctor says this medicine has to be taken for a full seven days; you can't stop just because you feel a bit better. | 滿… | g42-4
+
+# g42-5 為
+她考上研究所了，大家都為(wèi)她高興。 | Tā kǎoshàng yánjiùsuǒ le, dàjiā dōu wèi tā gāoxìng. | She got into graduate school, and everyone is happy for her. | 為… | g42-5
+別為(wèi)我擔心，我一個人住得(de)很好。 | Bié wèi wǒ dānxīn, wǒ yí ge rén zhù de hěn hǎo. | Don't worry about me; I'm doing fine living on my own. | 為… | g42-5 | 你不用擔心我，我一個人住沒問題。
+班長(zhǎng)的工作就是為(wèi)同學服務。 | Bān zhǎng de gōngzuò jiù shì wèi tóngxué fúwù. | The class leader's job is to serve the other students. | 為… | g42-5 | 班長(zhǎng)的工作就是幫同學做事。
+這家餐廳為(wèi)吃素的客人準備了另一份菜單。 | Zhè jiā cāntīng wèi chīsù de kèrén zhǔnbèi le lìng yí fèn càidān. | This restaurant has a separate menu for vegetarian customers. | 為… | g42-5
+大家都怪小王，只有班長(zhǎng)為(wèi)他說話。 | Dàjiā dōu guài Xiǎo Wáng, zhǐyǒu bān zhǎng wèi tā shuōhuà. | Everyone blamed Xiao Wang; only the class leader spoke up for him. | 為… | g42-5
+老師退休那天，我們為(wèi)她辦了一場歡送會。 | Lǎoshī tuìxiū nà tiān, wǒmen wèi tā bàn le yì chǎng huān sòng huì. | On the day our teacher retired, we held a farewell party for her. | 為… | g42-5 | 老師退休那天，我們給她辦了一場歡送會。
+父母為(wèi)孩子做了那麼多，孩子長(zhǎng)大以後才明白。 | Fùmǔ wèi háizi zuò le nàme duō, háizi zhǎng dà yǐhòu cái míngbái. | Parents do so much for their children, and the children only realize it once they've grown up. | 為… | g42-5
+她每個星期天都去圖書館，為(wèi)孩子們說故事。 | Tā měi ge xīngqítiān dōu qù túshūguǎn, wèi háizimen shuō gùshì. | Every Sunday she goes to the library to tell the children stories. | 為… | g42-5
+
+# g42-6 （在）…方面
+在找房子方面，他比我有經驗多了。 | Zài zhǎo fángzi fāngmiàn, tā bǐ wǒ yǒu jīngyàn duō le. | When it comes to finding a place to live, he has far more experience than I do. | 在…方面 | g42-6
+價錢方面，我們可以再商量。 | Jiàqián fāngmiàn, wǒmen kěyǐ zài shāngliáng. | As for the price, we can talk about it some more. | …方面 | g42-6 | 價錢的事，我們可以再談。
+這兩家公司在薪水方面差不多，但是休假差很多。 | Zhè liǎng jiā gōngsī zài xīnshuǐ fāngmiàn chābùduō, dànshì xiūjià chā hěn duō. | The two companies are about the same when it comes to pay, but their leave is very different. | 在…方面 | g42-6
+他在做生意方面很有頭腦，開的每一家店都賺錢。 | Tā zài zuò shēngyì fāngmiàn hěn yǒu tóunǎo, kāi de měi yì jiā diàn dōu zhuànqián. | He's very clever when it comes to doing business; every shop he opens makes money. | 在…方面 | g42-6
+新室友各方面都很好，就是不太愛洗碗。 | Xīn shìyǒu gè fāngmiàn dōu hěn hǎo, jiù shì bútài ài xǐ wǎn. | My new roommate is great in every way, except that he's not too keen on washing dishes. | …方面 | g42-6 | 新室友什麼都好，就是不太愛洗碗。
+我不太懂電腦，這方面的事你去問小林吧。 | Wǒ bútài dǒng diànnǎo, zhè fāngmiàn de shì nǐ qù wèn Xiǎo Lín ba. | I don't know much about computers; go and ask Xiao Lin about that sort of thing. | …方面 | g42-6
+在吃的方面，她一點也不講究，每天都吃泡麵。 | Zài chī de fāngmiàn, tā yìdiǎn yě bù jiǎngjiù, měitiān dōu chī pàomiàn. | When it comes to food she isn't fussy at all; she eats instant noodles every day. | 在…方面 | g42-6 | 她吃東西一點也不講究，天天都吃泡麵。
+這家店的咖啡很好喝，但是在服務方面還需要改善。 | Zhè jiā diàn de kāfēi hěn hǎohē, dànshì zài fúwù fāngmiàn hái xūyào gǎishàn. | The coffee at this place is very good, but the service still needs to improve. | 在…方面 | g42-6

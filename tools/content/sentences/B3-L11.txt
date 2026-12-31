@@ -196,7 +196,7 @@
 # 輪到
 今天輪到你倒垃圾了。 | Jīntiān lúndào nǐ dào lèsè le. | It's your turn to take out the garbage today. | 輪到 |  | 今天該你倒垃圾了。
 我等了一個小時，終於輪到我了。 | Wǒ děng le yí ge xiǎoshí, zhōngyú lúndào wǒ le. | I waited an hour, and at last it was my turn. | 輪到
-輪到我報告的時候，我緊張得把要說的話都忘光了。 | Lúndào wǒ bàogào de shíhòu, wǒ jǐnzhāng de bǎ yào shuō de huà dōu wàng guāng le. | When it was my turn to present, I was so nervous that I forgot everything I was going to say. | 輪到 | g25-3 | 輪到我報告的時候，我太緊張了，要說什麼都想不起來。
+輪到我點菜的時候，店裡的水餃已經賣光了。 | Lúndào wǒ diǎn cài de shíhòu, diàn lǐ de shuǐjiǎo yǐjīng mài guāng le. | By the time it was my turn to order, the dumplings had sold out. | 輪到 | g25-3 | 等到我點菜的時候，已經沒有水餃了。
 
 # 打敗
 他打敗了去年的冠軍。 | Tā dǎ bài le qùnián de guànjūn. | He beat last year's champion. | 打敗
