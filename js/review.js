@@ -1,4 +1,4 @@
-/* The FSRS review: everything outside the term (the older books' read cards, the grammar cards), at most the day's
+/* The FSRS review: everything outside the term (the older books' read cards), at most the day's
    cap (buildQueue, js/core.js). The session's queue, the card front and back, grading, undo, the progress line and
    the summary at the end. The Review tab opens the day's sitting instead (js/sitting.js) whenever there is a term;
    this one is reached by name only: Catch-up's "Review", and "Older books" at the end of a session. */
@@ -21,19 +21,14 @@ function pickNext(){
   const learnDue=rq.learn.filter(cid=>S.cards[cid]&&S.cards[cid].st!==undefined&&S.cards[cid].due<=now);
   if(learnDue.length)return learnDue[0];
   if(rq.rev.length)return rq.rev[0];
-  if(rq.fresh.length)return rq.fresh[0];
   if(rq.learn.length)return rq.learn[0];
   return null;
 }
 function nextCard(){cur=pickNext();revealed=false;hintShown=false;renderRev();}
 function renderRev(){
-  /* grammar cards take the whole card; L1–L3 run only for the others */
-  if(cur&&isGram(cur))renderGramCard();
-  else{
-    renderRevBase();
-    renderRevMotion();
-    renderRevSession();
-  }
+  renderRevBase();
+  renderRevMotion();
+  renderRevSession();
   renderRevDictation();
   /* grade buttons: the actual return date */
   try{
@@ -49,7 +44,7 @@ function renderRevBase(){
     el.innerHTML=`<div class="card done">
       <div class="zhd zh">做得好</div>
       <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">All caught up</div>
-      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books or the grammar cards today: they come at most ${oldCap()} a day.</div>
+      <div class="muted small">${sessionN} card${sessionN===1?'':'s'} this session. Nothing more from the older books today: they come at most ${oldCap()} a day.</div>
       <div style="margin-top:16px"><button class="btn ghost" onclick="go('home')">Back to Today</button></div>
     </div>`;return;
   }
@@ -119,7 +114,7 @@ function renderRevSession(){try{
   } else if(SES.n>0){
     const done=el.querySelector('.card.done'); if(!done)return;
     const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000));
-    const q=buildQueue(), soon=q.learn.length+q.rev.length+q.fresh.length;
+    const q=buildQueue(), soon=q.learn.length+q.rev.length;
     done.innerHTML=`<div class="zhd zh">${acc>=90?'太棒了':acc>=70?'做得好':'加油'}</div>
       <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${soon?'Session done':'All caught up'}</div>
       <div class="sum">
@@ -143,7 +138,7 @@ function renderRevSession(){try{
 /* the production card: audio-first 聽寫 card */
 function renderRevDictation(){
   try{
-    if(!cur||isGram(cur)||modeOf(cur)!=='prod'||revealed||S.settings.prodAudio===false)return;
+    if(!cur||modeOf(cur)!=='prod'||revealed||S.settings.prodAudio===false)return;
     const w=wordOf(cur), st=document.querySelector('#vRev .stage'); if(!w||!st)return;
     st.innerHTML=`<div class="hint">聽寫 · listen, then write it on paper</div>
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
@@ -158,24 +153,24 @@ function renderRevDictation(){
 }
 /* card backs get the lookup row */
 function renderRevLookup(){
-  try{if(!cur||isGram(cur)||!revealed)return;const st=document.querySelector('#vRev .stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(wordOf(cur).t));}catch(e){}
+  try{if(!cur||!revealed)return;const st=document.querySelector('#vRev .stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(wordOf(cur).t));}catch(e){}
 }
 function reveal(){revealed=true;renderRev();}
-function skipKnown(level){if(!cur)return;const wid=cur.split(':')[0];(level==='m'?markMastered:markKnown)(wid);['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(cid=>cid.split(':')[0]!==wid);});nextCard();}
+function skipKnown(level){if(!cur)return;const wid=cur.split(':')[0];(level==='m'?markMastered:markKnown)(wid);['learn','rev'].forEach(k=>{rq[k]=rq[k].filter(cid=>cid.split(':')[0]!==wid);});nextCard();}
 /* One grade = one undo step. The snapshot holds everything a grade can touch, so undo is exact. */
 function grade(g){
   lastGrade=g;haptic(g===1?'again':'good');
   if(animOn()){const st=document.querySelector('#vRev .stage');if(st){st.classList.add(g===1?'swipe-left':'swipe-right');}}
   if(!cur)return;
   const snap=o=>JSON.parse(JSON.stringify(o||{}));
-  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),gintro:snap(S.gintro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES),rq:snap(rq)});
+  undoStack.push({cid:cur,card:snap(S.cards[cur]),log:snap(S.log),intro:snap(S.intro),hard:(S.hard||[]).slice(),pick:(S.pick||[]).slice(),ses:snap(SES),rq:snap(rq)});
   if(undoStack.length>25)undoStack.shift();
-  undoStack[undoStack.length-1].sd=sdAnswer(isGram(cur)?'g':modeOf(cur)==='prod'?'w':'r',isGram(cur)?cur:cur.split(':')[0],g,{gap:knSince(knOf(S.cards[cur]),tmToday())});
+  undoStack[undoStack.length-1].sd=sdAnswer(modeOf(cur)==='prod'?'w':'r',cur.split(':')[0],g,{gap:knSince(knOf(S.cards[cur]),tmToday())});
   const was=S.cards[cur]; if(!was||was.st===undefined)SES.newN++;
   SES.n++; SES.g[g]=(SES.g[g]||0)+1;
   if(g>=3){SES.run++;if(SES.run>SES.best)SES.best=SES.run;} else SES.run=0;
   rate(cur,g);sessionN++;
-  ['learn','rev','fresh'].forEach(k=>{const i=rq[k].indexOf(cur);if(i>-1)rq[k].splice(i,1);});
+  ['learn','rev'].forEach(k=>{const i=rq[k].indexOf(cur);if(i>-1)rq[k].splice(i,1);});
   const c=S.cards[cur];
   /* still in its learning steps → back into this session, unless the grade just parked it as a leech */
   if(!c.susp&&c.due<=Date.now()+15*MIN&&(c.st==='learn'||c.st==='relearn'))rq.learn.push(cur);
@@ -185,7 +180,7 @@ function doUndo(){ // step back through as many cards as the stack holds
   const u=undoStack.pop(); if(!u)return; sdUndo(u.sd);
   mgBack(S,S.cards,u.cid,u.card);
   S.log=u.log;logKeep(dkey(new Date()));S.intro=u.intro;
-  if(u.hard){S.gintro=u.gintro;S.hard=u.hard;S.pick=u.pick;}
+  if(u.hard){S.hard=u.hard;S.pick=u.pick;}
   if(u.ses)Object.assign(SES,u.ses);
   rq=u.rq;   /* and the session's queue, so that the card is in it again */
   save();
@@ -198,7 +193,7 @@ let lastGrade=0;
 const SES={t0:0,n:0,g:[0,0,0,0,0],run:0,best:0,newN:0,lastRun:0};
 function sesReset(){SES.t0=Date.now();SES.n=0;SES.g=[0,0,0,0,0];SES.run=0;SES.best=0;SES.newN=0;SES.lastRun=0;}
 
-/* the older books and the grammar cards, asked for by name */
+/* the older books, asked for by name */
 function revOld(){REV_OLD=true;go('rev');}
 let REV_OLD=false;
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

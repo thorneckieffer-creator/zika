@@ -68,7 +68,7 @@ function rerenderAfterSync(){
       if(n&&n.id===TS.cur&&n.kind===TS.kind)TS.force={id:n.id,kind:n.kind,how:n.how,shown:true,typed:TS.typed};
       if(TS.page||PD.fix)tmSitRender(); else tmSitNext();
     }
-    else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev','fresh'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
+    else if(view==='rev'){ if(rq){rq=buildQueue();['learn','rev'].forEach(k=>{rq[k]=rq[k].filter(c=>c!==cur);});} if(cur&&!S.cards[cur])nextCard(); else renderRev(); }
     else if(view==='set')renderSet(); else go(view);
   }catch(e){}
 }
@@ -336,7 +336,7 @@ function shWelcome(){
   </div>`;
   m.style.display='flex';
 }
-/* the lesson's words and grammar go into the deck, so there is something to study at once */
+/* the lesson's words are open at once, so there is something to study */
 function shWelcomeDone(){
   const ln=Math.min(MAX_LN,Math.max(1,WELCOME.ln|0)), name=WELCOME.name.trim();
   if(name)S.settings.userName=name;
@@ -346,7 +346,7 @@ function shWelcomeDone(){
   S.term=tmBlank(ln,bookRange(bookOf(ln))[1]); S.term.lessons[ln].o1=tmToday(); S.term.live=ln;
   /* after the term is set, so that the lessons before it are not taken for term lessons: no rung is written on their cards */
   if(WELCOME.known)for(let l=1;l<ln;l++)(LESSON_WORDS[l]||[]).forEach(w=>markKnown(w.id));
-  trackGram(ln); save();
+  save();
   shClose(); go('home');
 }
 /* someone with a deck on another device: straight to the sync code on Today */

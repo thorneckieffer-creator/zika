@@ -280,21 +280,15 @@ function tmWall(items,o){
   });
   return out;
 }
-/* Which cards the older books' number serves (queueWords and queueGrammar, js/core.js): the read cards of words
-   outside the term, names only when they are studied, and the grammar cards of lessons before the term (`old`). The
-   older books' write cards are served by nothing since v70 and are left alone; so is every card of the term's lessons,
-   and every card of My words (they live in S.my.c, never in the cards given here). A grammar card of the term's
-   lessons is not moved but uses the number (`fixed`). o = {word(id), gramLesson(id), isName(w), names, gram}. */
+/* Which cards the older books' number serves (queueWords, js/core.js): the read cards of words outside the term, names only when
+   they are studied. The older books' write cards are served by nothing since v70 and the grammar cards by nothing since v116, and both
+   are left alone; so is every card of the term's lessons, and every card of My words (they live in S.my.c, never in the cards
+   given here). o = {word(id), isName(w), names}. */
 function tmWallKinds(T,o){
-  const gl=cid=>o.gramLesson(cid.slice(2))||0, gram=cid=>cid.slice(0,2)==='g:';
-  return {
-    old:(cid,c)=>{
-      if(c.t)return false;
-      if(gram(cid))return !!o.gram&&!!gl(cid)&&!T.lessons[gl(cid)];
-      if(cid.slice(-4)!==':rec')return false;
-      const w=o.word(cid.split(':')[0]); return !!w&&!!w.l&&!T.lessons[w.l]&&(!!o.names||!o.isName(w));
-    },
-    fixed:cid=>gram(cid)&&!!o.gram&&!!gl(cid)&&!!T.lessons[gl(cid)]};
+  return {old:(cid,c)=>{
+    if(c.t||cid.slice(-4)!==':rec')return false;
+    const w=o.word(cid.split(':')[0]); return !!w&&!!w.l&&!T.lessons[w.l]&&(!!o.names||!o.isName(w));
+  }};
 }
 /* The spread worked out on a deck. env = tmWallKinds(…) and {recall(card, ms) → how likely it is remembered at that
    moment (FSRS), cap, from, done}, `from` the first day, `done` the older-book cards already graded on it. Answers {cid: day} for every older-book card whose due must change: the ones that move to
@@ -305,7 +299,6 @@ function tmWallPlan(T,cards,env){
   for(const cid in cards){
     const c=cards[cid]; if(!c||c.st===undefined||c.susp)continue;
     if(env.old(cid,c))items.push({id:cid,day:tmDay(c.due||0),r:c.st==='rev'?env.recall(c,at):0});
-    else if(env.fixed&&env.fixed(cid,c)){const d=tmDay(c.due||0);if(d>=from)load[d]=(load[d]||0)+1;}
   }
   const out=tmWall(items,{from,cap:env.cap,shut:tmWallShut(T),load:d=>load[d]||0});
   if(env.cap>0)items.forEach(x=>{if(!out[x.id]&&cards[x.id].due!==tmMs(x.day))out[x.id]=x.day;});
@@ -849,7 +842,7 @@ let TM_SEEN='';
 function tmDayTurn(){
   const day=tmToday(); if(TM_SEEN===day)return; const first=!TM_SEEN; TM_SEEN=day; if(first)return;
   try{if(tmFollow())saveLocal();}catch(e){}
-  if(view==='home')renderHome(); else if(view==='rev'&&TS.on){if(TS.page)tmSitRender();else tmSitNext();} else if(view==='gram'&&!gq)renderGram();
+  if(view==='home')renderHome(); else if(view==='rev'&&TS.on){if(TS.page)tmSitRender();else tmSitNext();} else if(view==='gram'){gqOld();if(!gq)renderGram();}
 }
 
 /* a term word marked ✓ or ★ by hand (the Library, triage): its write card is given the rung the mark amounts to at once */
@@ -870,10 +863,10 @@ function tmMigrate(){
 }
 
 /* ---------- the older books' wall, spread (v88) ---------- */
-/* the rules of the first half, given this deck: its words, its grammar, its settings, FSRS */
+/* the rules of the first half, given this deck: its words, its settings, FSRS */
 function tmWallEnv(from){
   const T=tmGet();
-  return Object.assign(tmWallKinds(T,{word:id=>byId[id],gramLesson:id=>(GP[id]||{}).l,isName,names:!!S.settings.includeNames,gram:S.settings.gramCards!==false}),
+  return Object.assign(tmWallKinds(T,{word:id=>byId[id],isName,names:!!S.settings.includeNames}),
     {from:from||tmToday(),cap:oldCap(),done:!from||from===tmToday()?oldDoneToday():0,recall:(c,ms)=>retrievability(Math.max(0.01,(ms-(c.last||0))/DAY),c.S||0.01)});
 }
 /* the spread applied to this deck: each card in the plan gets the first moment of its day, and nothing else changes */

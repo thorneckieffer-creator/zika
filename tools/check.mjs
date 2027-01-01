@@ -382,6 +382,10 @@ try {
   else note('tone coach: 12 synthetic tones and 36 two-syllable takes heard right at three voices; octave fall kept, octave flicker repaired');
 } catch (e) { fail('tone coach self-test could not run: ' + e.message); }
 
+/* ---------- how grammar comes back (js/gramknow.js): the days between, a miss, an old answer, the order of a visit ---------- */
+try { execFileSync(process.execPath, [join(root, 'tools/gram_sim.mjs'), 'selftest'], { stdio: 'pipe' }); note('grammar: 3, 7, 14, 28 days, a miss back to the start, this week\'s patterns first'); }
+catch (e) { fail('grammar self-test (node tools/gram_sim.mjs selftest):\n      ' + String(e.stderr || e.message).trim().split('\n').join('\n      ')); }
+
 /* 7. the term's rules still hold: the ladder, the day's set, the eve passes, the ceiling, the flattening, the move of
    older cards onto the ladder. tools/term_sim.mjs runs js/term.js as it is on small made-up terms. */
 try { execFileSync(process.execPath, [join(root, 'tools/term_sim.mjs'), 'selftest'], { stdio: 'pipe' }); note('term: the ladder, the day\'s set, the ceiling and the migration rules hold on the made-up terms'); }

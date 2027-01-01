@@ -292,17 +292,19 @@ function tmSitDone(el,p){
   const evName=ev?sdEvName(ev)+' · Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l):'';
   const F=rfAny()&&!read?rfTally(rfIds('all'),S.cards,today):null;
   const offers=[read&&left?offer('Write','new words and the writes that are due',`tmSitStart('write')`):'',
+    gkOffer()?offer('Grammar','patterns, the next test’s lesson first · '+gkName(gkAmt()).split(' · ')[1],`gkStart('rev')`):'',
     F&&rfNext(true)?offer('Refresh',`flashcards of the past lessons, ${F.fade+F.slip?F.fade+F.slip+' of '+F.n+' words fading':F.n+' words'}`,'rfOpen()'):'',
     slips?offer('Your slips',`${slips} character${slips===1?'':'s'} you write wrong · ${slMin(slips)}`,'slStart()'):'',
     two?offer('Two sentences',`with ${two} · 1 minute`,'snTwo()'):'',
     lsDue()?offer('One listening','a short dialogue or passage · 1 minute','lsOne()'):'',
     ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
-      ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}${wpLessonCount(ev.l)?', then the lesson’s patterns':''}`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
+      ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}${(GRAMMAR[ev.l]||[]).length?', then the lesson’s patterns':''}`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
   if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
   const soon=ev&&tmNum(ev.day)-tmNum(today)<=1?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1; if(soon>0)offers.unshift(offers.splice(soon,1)[0]);   /* the day before, its rehearsal is the first of them */
+  const gram=offers.findIndex(x=>/>Grammar</.test(x)); if(gram>2)offers.splice(2,0,offers.splice(gram,1)[0]);   /* whatever comes before it, Grammar is among the three in sight */
   const first=offers.slice(0,offers.length>4?3:4).join(''), rest=offers.slice(offers.length>4?3:4);
   const unfolded=!!el.querySelector('.offers-more[open]');   /* drawn again (a file came, words were taken): "N more" stays as he left it */
   el.innerHTML=rfSeg(read?'r':'w')+`<div class="card done sd-done">

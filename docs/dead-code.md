@@ -94,7 +94,7 @@ The harness never calls these 117, but each has a caller that leads back to a sc
 | `copies` | `cpSound` ← 87 |
 | `core` | `leechUnpark` ← settings:234 |
 | `drills` | `recStop` ← 186 · `recPlay` ← 288 · `makeExam` ← 235 · `examStart` ← 334 · `examStop` ← 180 · `examCard` ← 236 |
-| `grammar` | `gramChunk` ← 146 · `gramUnchunk` ← 145 · `trackGramIds` ← 438 · `wpLesson` ← rehearse:209 |
+| `grammar` | `gramChunk` ← 146 · `gramUnchunk` ← 145 · (`trackGramIds` and `wpLesson` went in v116) |
 | `home` | `printPaperSheet` ← catchup:123 |
 | `know` | `knFaded` ← refresh:96 |
 | `library` | `triageBack` ← 246 · `confText` ← 579 · `confCopy` ← 600 · `confDownload` ← 600 |

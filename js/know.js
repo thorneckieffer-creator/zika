@@ -130,9 +130,11 @@ function knTwo(id){
 /* the same in words, a line each, with the day it was last right */
 /* `ks` holds the ways that are asked: {r, w}, or only {r} for a word with nothing to write */
 const knLines=id=>knLinesOf({r:knGet(id,'r'),w:knGet(id,'w')});
-function knLinesOf(ks){
-  const d=tmToday(); return ['r','w'].filter(x=>x in ks).map(x=>{const k=ks[x], n=knSince(k,d);
-    return `<div class="kn-line"><i class="kn-sw ${knCls(k,d)}"></i><b>${KN_WAY[x]}</b><span>${esc(knSay(k,d,x))}${n>=0&&!k.e?`<small> · last right ${n===0?'today':n===1?'yesterday':n+' days ago'}</small>`:''}</span></div>`;}).join('');
+function knLinesOf(ks){const d=tmToday();return ['r','w'].filter(x=>x in ks).map(x=>knLine(ks[x],KN_WAY[x],knSay(ks[x],d,x))).join('');}
+/* one of them, for a pattern too (js/gramknow.js) */
+function knLine(k,name,say){
+  const d=tmToday(), n=knSince(k,d);
+  return `<div class="kn-line"><i class="kn-sw ${knCls(k,d)}"></i><b>${name}</b><span>${esc(say)}${n>=0&&!k.e?`<small> · last right ${n===0?'today':n===1?'yesterday':n+' days ago'}</small>`:''}</span></div>`;
 }
 /* a bar cut by level, the longest held first, faded parts paler: on(part) is the js a tap runs, or nothing */
 function knParts(o){

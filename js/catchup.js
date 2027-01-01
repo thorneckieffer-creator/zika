@@ -76,9 +76,8 @@ function catchSheet(cls,html){
 const catchHead=(t,back)=>`<div class="sheet-h"><div class="row catch-hd">${back?`<button class="xbtn" onclick="${back}" aria-label="back" title="back">‹</button>`:''}<b>${t}</b></div><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div>`;
 /* the count of the top block: the cards that are ready today, in the order they are served */
 function catchReadySheet(){
-  const q=buildQueue(), ids=q.learn.concat(q.rev,q.fresh);
+  const q=buildQueue(), ids=q.learn.concat(q.rev);
   const row=cid=>{
-    if(isGram(cid)){const g=GP[cid.slice(2)];return g?shRow({t:esc(g.p.t||''),d:`<span class="lib-ln">${esc(lnLabel(g.l))}</span>grammar`,r:''}):'';}
     const w=wordOf(cid); return w?libWordRow(w,{dict:1,ln:1}):'';
   };
   catchSheet('catch-r',catchHead('Ready today · '+ids.length)+`<div class="lib-sum">At most ${oldCap()} a day, the most-forgotten first.</div>${dcFold(ids.map(row),30)}

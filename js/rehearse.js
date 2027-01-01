@@ -125,6 +125,9 @@ function rhSave(){
 }
 function rhExit(){pdEnd();pdRunPut();const b=RH.back;RH.phase='pick';drillMode=null;dq=null;shBackTo(b);}
 
+/* the mock test's other half: every pattern of the lesson once, and then back to where the test was begun */
+function rhGrammar(l){const b=RH.back;pdEnd();pdRunPut();RH.phase='pick';RH.mock=null;drillMode=null;dq=null;startGramQuiz(GRAMMAR[l],{once:true,from:b||'home'});}
+
 function rhRow(id){
   const w=tmW(id), g=RH.marks[id]||0, peek=RH.seen[id]===2;
   return `<div class="rh-row" data-id="${id}"><span class="rh-n">${RH.ids.indexOf(id)+1}</span>
@@ -199,14 +202,14 @@ function rhRender(){
 }
 /* the mock test's result: the score, what was missed and what was shaky, and the lesson's patterns to go on with */
 function rhMockDone(s){
-  const l=RH.mock.l, miss=RH.ids.filter(id=>RH.marks[id]===1), shaky=RH.ids.filter(id=>RH.marks[id]===2), pats=wpLessonCount(l);
+  const l=RH.mock.l, miss=RH.ids.filter(id=>RH.marks[id]===1), shaky=RH.ids.filter(id=>RH.marks[id]===2), pats=(GRAMMAR[l]||[]).length;
   const list=(ids,cap)=>ids.length?`<div class="lab" style="margin-top:12px">${cap} · ${ids.length}</div><div class="rh-list">${ids.map(id=>{const w=tmW(id);return `<div class="rh-row"><div class="rh-w"><span class="zh">${w.mine?esc(w.t):dcZh(w.t)}</span><span class="pyline">${tonePinyin(esc(w.p))}</span><span class="small muted">${esc(w.m)}</span></div></div>`;}).join('')}</div>`:'';
   return `<div class="card"><div class="lab">${esc(RH.title)}</div>
     <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
     ${!miss.length&&!shaky.length?`<div class="small muted" style="margin-top:12px">${s.n?'Nothing missed.':'Nothing was marked.'}</div>`:''}
     ${list(miss,'Missed')}${list(shaky,'Shaky')}
     <div class="small muted" style="margin-top:12px">Each mark was that word’s write for today: a miss is back in Review and on the first rungs, as always.</div>
-    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">${pats?`<button class="btn" onclick="RH.mock=null;wpLesson(${l})">Which pattern? · ${pats} sentence${pats===1?'':'s'}</button><button class="btn ghost" onclick="rhExit()">Done</button>`:`<button class="btn" onclick="rhExit()">Done</button>`}</div></div>`;
+    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">${pats?`<button class="btn" onclick="rhGrammar(${l})">Grammar · ${pats} pattern${pats===1?'':'s'}</button><button class="btn ghost" onclick="rhExit()">Done</button>`:`<button class="btn" onclick="rhExit()">Done</button>`}</div></div>`;
 }
 /* keys while a run is playing: space hears it again, p shows the pinyin then the meaning, the arrows move */
 function rhKey(e){

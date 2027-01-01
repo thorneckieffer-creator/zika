@@ -19,9 +19,9 @@ export default {
         const n = (GRAMMAR[31] || []).length, h = TG.h();
         TG.ok(TG.rows().length === n && n > 0, 'not one row for each pattern: ' + TG.rows().length + ' of ' + n);
         TG.ok(!document.querySelector('#vGram .gr-open'), 'a pattern is open before it is tapped');
-        TG.ok(TG.filled('#vGram') === 1 && /Drill this lesson/.test(document.querySelector('#vGram .btn:not(.ghost)').textContent), 'not one filled button, Drill this lesson');
+        TG.ok(TG.filled('#vGram') === 1 && /^Grammar · 5 minutes$/.test(document.querySelector('#vGram .btn:not(.ghost)').textContent.trim()) && /Drill this lesson/.test(document.querySelector('#vGram .gr-drill').textContent), 'not one filled button, Grammar · 5 minutes, and Drill this lesson beside it');
         TG.ok(!TG.phone || h <= 1688, 'Grammar opens at ' + h + ' px on the phone'); TG.fits();
-        TG.ok(TG.rows().every(r => r.querySelector('.rw-b > b').textContent.trim() && r.querySelector('.gr-dot') && r.querySelectorAll('button, a, input, select').length === 0), 'a row is not its Chinese, its English and a mark alone');
+        TG.ok(TG.rows().every(r => r.querySelector('.rw-b > b').textContent.trim() && r.querySelector('.gk2') && r.querySelectorAll('button, a, input, select').length === 0), 'a row is not its Chinese, its English and a mark alone');
         TG.ok(!document.querySelector('#vGram input, #vGram select, #vGram .tgl'), 'a setting on the Grammar page');
         return [gramLesson, n, h, TG.rows().slice(0, 3).map(r => r.querySelector('.rw-b').textContent.trim())]` },
     { name: 'every-title-cuts', js: `
@@ -38,7 +38,7 @@ export default {
         TG.ok(/The trap/.test(c[0].textContent) && c[0].querySelectorAll('.gsent').length === new Set(p.s.map(s => s.k)).size + Math.min(1, snFromClass(p.id).length), 'not the trap and one sentence of each kind');
         TG.ok(/Everyday/.test(c[0].textContent) && !c[0].querySelector('.py2'), 'the sentences are not sorted, or their pinyin shows before "more"');
         TG.ok(/Build 5/.test(c[0].querySelector('.sn-pat .btn').textContent) && [...c[0].querySelectorAll('.btn')].some(b => /Drill this pattern/.test(b.textContent)), 'no Build 5 or no drill of its own');
-        TG.ok(c[0].querySelector('.grasp') && c[0].querySelector('.gdots') && /cloze card/.test(c[0].querySelector('.gr-st').textContent), 'its state is not said in the card');
+        TG.ok(/When to use it/.test(c[0].querySelector('.gr-st').textContent) && /Say it/.test(c[0].querySelector('.gr-st').textContent), 'how long he has held it is not said in the card');
         TG.ok(TG.filled('#vGram') === 1, 'a second filled button in the opened card'); TG.fits();
         r.scrollIntoView(); return [c[0].querySelector('.gr-st').textContent.replace(/\\s+/g, ' ').trim(), c[0].querySelectorAll('.btn').length, c[0].querySelectorAll('.gnl .nlink').length]` },
     { name: 'row-more', js: `
@@ -78,36 +78,20 @@ export default {
         TG.ok(rows.length === lessonsOf(1).length, 'not the lessons of Book 1'); rows[4].click();
         TG.ok(!TG.sheet() && gramLesson === bookRange(1)[0] + 4 && /Book 1 · Lesson 5/.test(document.querySelector('#vGram .gr-head').textContent), 'choosing a lesson did not close the sheet and change the page');
         const h = TG.h(); TG.ok(!TG.phone || h <= 1688, 'a Book 1 lesson is ' + h + ' px on the phone'); return [gramLesson, TG.rows().length, h, TG.rows().map(r => r.querySelector('.rw-b').textContent.trim())]` },
-    /* ---- the lesson's "…": cloze cards, the pairs, Notion ---- */
+    /* ---- the lesson's "…": the pairs, Notion ---- */
     { name: 'lesson-sheet', js: `
-        const l = lessonsOf(3).find(x => gramPairs(x).length && gramClozableCount(x) && !gramTrackedCount(x)) || lessonsOf(3).find(x => gramClozableCount(x) && !gramTrackedCount(x)); TG.ok(l, 'no Book 3 lesson without grammar cards in the fixture'); TG.l = l; gramGo(l);
+        const l = lessonsOf(3).find(x => gramPairs(x).length); TG.l = l; gramGo(l);
         document.querySelector('#vGram .gr-more').click(); TG.ok(TG.title() === 'Book 3 · Lesson ' + lnInBook(l), 'the … did not open the lesson’s sheet: ' + TG.title());
-        const c = TG.sheet(), t = c.textContent.replace(/\\s+/g, ' '); TG.ok(/0 of \\d+ patterns? in the review queue/.test(t) && [...c.querySelectorAll('.btn')].some(b => /^Add \\d+ cloze cards?$/.test(b.textContent.trim())), 'no Add N cloze cards in the sheet');
+        const c = TG.sheet(), t = c.textContent.replace(/\\s+/g, ' '); TG.ok(!/cloze|queue/i.test(t) && new RegExp(GRAMMAR[l].length + ' patterns').test(t), 'the sheet still speaks of cards, or not of its patterns: ' + t.slice(0, 120));
         /* v82: the pairs of the lesson that can start at his lesson; the others are counted in the line below them */
         const canStart = gramPairs(l).filter(p => p.q.some(q => q.l <= S.settings.curLesson)), toCome = gramPairs(l).length - canStart.length;
         TG.ok(c.querySelectorAll('.wp-here .rw').length === canStart.length, 'not the pairs this lesson touches'); TG.ok(!toCome === !c.querySelector('.gr-later'), 'the pairs to come are not counted'); TG.ok(c.querySelector('.nlink'), 'no link to the lesson’s page in Notion');
-        TG.ok(!document.querySelector('#vGram .wp-here') && ![...document.querySelectorAll('#vGram .btn')].some(b => /cloze/.test(b.textContent)), 'the pairs or the cloze button are still on the page');
+        TG.ok(!document.querySelector('#vGram .wp-here'), 'the pairs are on the page');
         return [l, gramPairs(l).length, t.slice(0, 160)]` },
-    { name: 'lesson-sheet-add', js: `
-        const c = TG.sheet(), tot = gramClozableCount(TG.l); [...c.querySelectorAll('.btn')].find(b => /^Add /.test(b.textContent.trim())).click();
-        TG.ok(TG.sheet() === c, 'adding slid a new sheet in'); TG.ok(gramTrackedCount(TG.l) === tot && new RegExp(tot + ' of ' + tot).test(c.textContent), 'the cards were not added, or the sheet does not say so');
-        TG.ok(GRAMMAR[TG.l].filter(gramClozable).every(p => JSON.stringify(S.cards[gramCid(p.id)]) === '{}'), 'a new grammar card is not the empty card trackGram makes');
-        TG.ok(![...c.querySelectorAll('.btn')].some(b => /^Add /.test(b.textContent.trim())) && [...c.querySelectorAll('.btn')].some(b => /^Remove /.test(b.textContent.trim())), 'the sheet does not offer to remove them');
-        return [tot, Object.keys(S.cards).filter(isGram).length]` },
-    { name: 'lesson-sheet-remove-asks', js: `
-        const c = TG.sheet(), tot = gramTrackedCount(TG.l); [...c.querySelectorAll('.btn')].find(b => /^Remove /.test(b.textContent.trim())).click();
-        TG.ok(gramTrackedCount(TG.l) === tot && /and their progress\\?|and its progress\\?/.test(c.textContent), 'Remove did not ask first');
-        [...c.querySelectorAll('.btn')].find(b => /^Keep/.test(b.textContent.trim())).click(); TG.ok(gramTrackedCount(TG.l) === tot, 'Keep removed them');
-        [...c.querySelectorAll('.btn')].find(b => /^Remove /.test(b.textContent.trim())).click(); const q = c.textContent.replace(/\\s+/g, ' ').slice(0, 140);
-        [...c.querySelectorAll('.btn')].find(b => /^Remove (it|them)$/.test(b.textContent.trim())).click();
-        TG.ok(gramTrackedCount(TG.l) === 0 && JSON.stringify(S.cards) === TG.cards, 'adding and removing did not leave the deck as it was'); return q` },
     { name: 'lesson-sheet-pair', js: `
         const rows = TG.sheet().querySelectorAll('.wp-here .rw'); if (!rows.length) { shClose(); return 'no pair in this lesson'; }
         const k = gramPairs(TG.l)[0].k; __key('Enter', rows[0]); TG.ok(!TG.sheet() && view === 'drill' && drillMode === 'wp' && WP.qs && WP.qs.every(it => it.p.k === k), 'a pair did not open its round in Which pattern?');
         const n = WP.qs.length; wpStop(); go('gram'); return [k, n]`, noShot: true },
-    { name: 'lesson-sheet-gear', js: `
-        gramLessonSheet(); TG.sheet().querySelector('.gearb').click(); const card = document.getElementById('gramSetCard');
-        TG.ok(!TG.sheet() && view === 'set', 'the gear did not go to Settings'); const out = [view, !!card, card ? card.querySelector('.lab').textContent : '']; go('gram'); return out`, noShot: true },
     /* ---- a sheet closes by Escape and by a pull down; the page behind stays where it was ---- */
     { name: 'sheet-escape', js: `
         gramGo(31); window.scrollTo(0, 200); const y = scrollY; gramLessonSheet(); TG.ok(TG.sheet(), 'no sheet'); __key('Escape'); TG.ok(!TG.sheet(), 'Escape did not close the sheet'); TG.ok(scrollY === y, 'the page behind moved'); return [y, scrollY]`, noShot: true },
@@ -119,9 +103,9 @@ export default {
         const t = TG.title(); __key('Escape'); return t` },
     /* ---- a parked pattern: said on its row, un-parked in its card ---- */
     { name: 'parked', js: `
-        const p = GRAMMAR[31].find(gramClozable), i = GRAMMAR[31].indexOf(p), cid = gramCid(p.id); S.cards[cid] = { susp: 1 }; gramOpen = {}; renderGram();
-        const r = TG.rows()[i]; TG.ok(/^parked · /.test(r.querySelector('.d').textContent) && r.querySelector('.gr-dot.pk'), 'a parked pattern does not say so on its row'); r.click(); await TG.wait();
-        const b = [...document.querySelectorAll('#vGram .gr-open .btn')].find(x => /Un-park/.test(x.textContent)); TG.ok(b, 'no Un-park in the card'); b.click();
+        const p = GRAMMAR[31][1], i = GRAMMAR[31].indexOf(p), cid = gramCid(p.id); S.cards[cid] = { susp: 1 }; gramOpen = {}; renderGram();
+        const r = TG.rows()[i]; TG.ok(/^parked · /.test(r.querySelector('.d').textContent) && /parked/.test(r.querySelector('.gk2 i').title), 'a parked pattern does not say so on its row'); r.click(); await TG.wait();
+        const b = [...document.querySelectorAll('#vGram .gr-open .gr-st .link')].find(x => /un-park/.test(x.textContent)); TG.ok(b, 'no un-park in the card'); b.click();
         TG.ok(S.cards[cid] && !S.cards[cid].susp && !/parked/.test(TG.rows()[i].textContent), 'Un-park did not un-park'); delete S.cards[cid]; save(); gramOpen = {}; renderGram();
         TG.ok(JSON.stringify(S.cards) === TG.cards, 'the deck is not as it was'); return [p.id, i]`, noShot: true },
     /* ---- Families: the second view ---- */
@@ -135,7 +119,7 @@ export default {
         const rows = () => [...document.querySelectorAll('#vGram .gr-fam')]; __key('Enter', rows()[1]); TG.ok(rows()[1].classList.contains('open'), 'Enter did not open the family'); rows()[0].click();
         const f = gramFams()[0], c = document.querySelectorAll('#vGram .gr-open'); TG.ok(c.length === 1 && rows()[0].classList.contains('open') && !rows()[1].classList.contains('open'), 'more than one family open');
         TG.ok(c[0].querySelectorAll('.rw').length === f.pts.length, 'the family does not list its patterns'); const b = [...c[0].querySelectorAll('.gr-acts .btn')].map(x => x.textContent.trim());
-        TG.ok(b.includes('Drill the family') && b.includes('Add cloze cards'), 'the family’s actions are missing: ' + b); rows()[0].scrollIntoView(); return [f.f.k, f.pts.length, b]` },
+        TG.ok(b.includes('Drill the family') && !b.some(x => /cloze/.test(x)), 'the family’s actions: ' + b); rows()[0].scrollIntoView(); return [f.f.k, f.pts.length, b]` },
     { name: 'family-drill', js: `
         const f = gramFams()[0]; [...document.querySelectorAll('#vGram .gr-open .gr-acts .btn')].find(b => /Drill the family/.test(b.textContent)).click();
         TG.ok(gq && gq.qs.every(q => famOf(q.p) === f.f.k), 'the family drill is not of the family'); const n = gq.qs.length; gq = null; renderGram(); TG.ok(gramView === 'fam' && document.querySelector('#vGram .gr-fam.open'), 'back from the drill the family is not where it was'); return n`, noShot: true },

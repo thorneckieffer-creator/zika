@@ -50,7 +50,7 @@ function fbLogLocal(kind,extra){SYNC.log.unshift({at:Date.now(),kind,extra:extra
 function fbPayload(at){
   const json=JSON.stringify(S);
   const conf={}; try{const w=(S.conf&&S.conf.words)||{};for(const k in w)conf[k.replace(/[.#$\[\]\/]/g,'_')]=w[k];}catch(e){}
-  let due=0,started=0; try{const q=buildQueue();due=q.learn.length+q.rev.length+q.fresh.length;started=Object.values(S.cards).filter(c=>c.st!==undefined).length;}catch(e){}
+  let due=0,started=0; try{const q=buildQueue();due=q.learn.length+q.rev.length;started=Object.values(S.cards).filter(c=>c.st!==undefined).length;}catch(e){}
   return {v:18,json,device:DEVICE.name,device_id:DEVICE.id,synced_at:at,bytes:json.length,replace:SYNC.rep||0,
     conf,hard_list:(S.hard||[]).slice(),summary:{cards:Object.keys(S.cards).length,started,due,streak:streakCount()}};
 }

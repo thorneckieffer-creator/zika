@@ -11,8 +11,8 @@ function akText(o){
   const cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1)+'…':x;}, w=[];
   w.push(`${cut(o.t,60)}${o.p?' '+cut(o.p,60):''}${o.m?` (${cut(o.m,140)})`:''}${o.l?`, 當代中文課程 Book ${bookOf(o.l)} Lesson ${lnInBook(o.l)}`:''}.`);
   if(o.in)w.push(`The sentence: ${cut(o.in,120)}`);
-  const bare=x=>cut(x,120).replace(/[。.]$/,'');
-  if(o.mine)w.push(`I answered ${bare(o.mine)}, and that was wrong${o.right?`: it is ${bare(o.right)}`:''}.`);
+  const bare=x=>cut(x,120).replace(/[。.]$/,''), dot=x=>/[！？!?]$/.test(x)?'':'.';
+  if(o.mine){const t=`I answered ${bare(o.mine)}, and that was wrong${o.right?`: it is ${bare(o.right)}`:''}`;w.push(t+dot(t));}
   return w.join(' ')+' '+AK_HOW;
 }
 const akUrl=o=>'https://claude.ai/new?q='+encodeURIComponent(akText(o)).replace(/'/g,'%27');

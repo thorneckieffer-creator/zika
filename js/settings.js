@@ -212,8 +212,8 @@ function polishPanel(){
   </div>`;
 }
 /* Card strategy: how the ladder works, in three lines, and the numbers that steer it: his last amount (js/study.js), the
-   older books' daily cap, and how many new words from outside the lessons come in at a time; then the grammar cards' allowance and FSRS's
-   retention, which only the older books and the grammar cards use. */
+   older books' daily cap, and how many new words from outside the lessons come in at a time; then FSRS's retention, which only the
+   older books use. */
 function cardStratPanel(){
   const s=S.settings, L=leechList();
   const num=(k,min,max,def,label,blur='')=>`<input type="number" aria-label="${label}" min="${min}" max="${max}" value="${s[k]??def}" onchange="const v=parseInt(this.value);S.settings.${k}=Math.min(${max},Math.max(${min},isNaN(v)?${def}:v));save();"${blur?` onblur="${blur}"`:''}>`;
@@ -221,16 +221,15 @@ function cardStratPanel(){
       <p><b>Your amount.</b> You choose how long to study, or how many new characters. The words of the nearest 聽寫 or test always come first, and a word you do not reach is never lost.</p>
       <p><b>The older books.</b> ${esc(tmOlderName())} stay on FSRS, ${oldCap()} a day in Catch-up, the most-forgotten first; the crash-course words you could not write join the ladder there, at most ${s.crashIntake??5} a day.</p>
       <p><b>Class words and the Core 1000</b> come into My words when you ask for them, at the end of a session or in their lists: read and listen, no writing.</p>
-      <p><b>Desired retention</b> steers the older books and the grammar cards only: 85–90% is the sweet spot, 95% roughly doubles their load.</p>
+      <p><b>Desired retention</b> steers the older books only: 85–90% is the sweet spot, 95% roughly doubles their load.</p>
       <p><b>Leeches.</b> A word missed 4 times goes to the hard list and tonight’s paper; missed 7 times it is parked until you un-park it.</p>`);
   return `<div class="card" id="stratCard"><div class="lab">Card strategy${a.q}</div>${a.note}
     ${setRow('Your amount','what Start is set to; “change” beside it asks the same',`<button class="btn ghost sm" onclick="sdChange()">${sdChoiceName(sdChoice())}</button>`)}
-    ${setRow('Older books a day',esc(tmOlderName())+' and the grammar cards, most-forgotten first',num('oldCap',0,200,15,'Older books a day','if(tmWallDue())save()')   /* on leaving the box: its arrows pass through 1, 2, 3 on the way to the number he means */)}
+    ${setRow('Older books a day',esc(tmOlderName())+', most-forgotten first',num('oldCap',0,200,15,'Older books a day','if(tmWallDue())save()')   /* on leaving the box: its arrows pass through 1, 2, 3 on the way to the number he means */)}
     ${setRow('Crash-course words onto the ladder','at most this many a day, when you write in Catch-up; 0 stops them',num('crashIntake',0,60,5,'Crash-course intake'))}
     ${setRow('Class words at a time','what one tap brings into My words, newest class first; 0 takes the button away',num('classIntake',0,50,5,'Class words at a time'))}
     ${setRow('Core 1000 words at a time','what one tap brings in: TOCFL levels 1–3 the course does not teach, most frequent first; 0 takes the button away',num('coreIntake',0,50,5,'Core 1000 words at a time'))}
-    ${setRow('New grammar cards a day','cloze cards; the Grammar tab decides which lessons are in',num('newGramPerDay',0,30,4,'New grammar cards a day'))}
-    ${setRow('Desired retention','the older books and the grammar cards only',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" aria-label="Desired retention" onchange="S.settings.retention=this.value/100;save()" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
+    ${setRow('Desired retention','the older books only',`<div class="row"><input type="range" min="80" max="97" value="${Math.round((s.retention||0.9)*100)}" aria-label="Desired retention" onchange="S.settings.retention=this.value/100;save()" oninput="this.nextElementSibling.textContent=this.value+'%'"><b>${Math.round((s.retention||0.9)*100)}%</b></div>`)}
     ${setRow('Leeches',L.length?'parked after 7 misses; tap one to un-park it':'none parked',`<div class="row setbtns">${L.map(c=>`<button class="btn ghost sm zh" onclick="leechUnpark('${c}')" title="un-park">${esc(byId[c.split(':')[0]].t)} ↩</button>`).join('')}</div>`)}
   </div>`;
 }

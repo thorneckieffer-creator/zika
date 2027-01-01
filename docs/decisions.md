@@ -4,6 +4,22 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-01 — v116, grammar comes back by itself
+
+Prompt 17, release B ([feature-map.md](feature-map.md), [study-data.md](study-data.md#how-long-a-word-has-held)). Until now grammar was drilled when he thought of it, and the cloze cards of a few lessons stood in the older books' queue.
+
+- **The record of a pattern is read from the log of answers and is not stored.** A record on a card would have to be merged: two devices that drill the same pattern offline would each bring a card, and one would win. The log is only ever added to, and the merge keeps what either holds, so both answers count; an answer taken back is gone from the record too; and a device on an older release carries everything without knowing what it is. It costs about half a kilobyte a day, and the log is kept for 200 days, longer than the term.
+- **Two halves that are never mixed,** as reading and writing are for a word: knows when to use it, and can say it. The second is his own mark, so it counts only on a day when nothing had shown him the pattern first: a sentence made a minute after reading two good ones is a copy.
+- **One right answer is half a guess.** A day proves a gap only with two different questions right and none wrong. One alone is a visit left in the middle: the pattern comes back the next day, and when it is right then, the gap it proves is the one the first answer came after.
+- **Three new patterns a day is a rule, not a default.** It held for what comes by itself and not for Keep going, where he could meet twelve in an evening; what is met twelve at a time is all due on the same day after. Going on brings what is nearest to its day, and never a pattern he has only just learned: asked every day, its gap would stay one day.
+- **On the morning of a test its lesson is still the next test's,** until noon. From then on it is the next one.
+- **The waits are 3, 7, 14 and 28 days,** the steps of `js/know.js`; the next day after a miss, two days after a shaky day.
+- **The lesson with the next test first, then one pattern class has passed,** before what is due elsewhere. The first version served everything due before anything new: in sixty simulated days of five minutes he met 48 of the 87 patterns of Book 3. With one place a day kept for a new one he meets all 87.
+- **The minutes a day** (`node tools/gram_sim.mjs`, sixty days): at five minutes 5.3 a day, never more than 5.7; at ten, 9.7. All that is ever due takes 12.7 a day on average and 23.4 on the worst, which is more than the ten he allowed, so five minutes is what the button says and nothing tells him that more was due.
+- **The old cloze cards are left in the deck and served by nothing.** They asked him to see which word was missing. Their number in the older books' fifteen is free for words. Deleting them would gain nothing and could not be undone.
+- **What the drills counted before is shown as "practised before" and proves nothing,** because it has no dates.
+- **The mock test's second half is every pattern of the lesson once,** in place of twelve sentences of Which pattern?. A miss brings no second question, as in a test.
+
 ## 2027-01-01 — v115, grammar is asked by whether its condition holds
 
 Prompt 17, release A ([content.md](content.md#questions-that-test-a-grammar-rule-v115)). Until now "Drill this lesson" took a sentence from a card and made the wrong choices itself: random words, the sentence shuffled. He answered those by eye.

@@ -15,6 +15,7 @@ import tapsBrain from './taps/brain.mjs';
 import tapsLibrary from './taps/library.mjs';
 import tapsGrammar from './taps/grammar.mjs';
 import tapsGramquiz from './taps/gramquiz.mjs';
+import tapsGramknow from './taps/gramknow.mjs';
 import tapsMyWords from './taps/mywords.mjs';
 import tapsPos from './taps/pos.mjs';
 import tapsKnownBugs from './taps/knownbugs.mjs';
@@ -111,10 +112,10 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
         P5.fits('the entry of ${w1}'); dcClose(); dcOpen('${w2}'); await P5.wait(250); t = document.getElementById('dcSheet').innerText;
         P5.ok(/搭配/.test(t), 'the entry of ${w2} has no 搭配'); P5.fits('the entry of ${w2}');
         const pages = LESSON_WORDS[P5.l].filter(w => SENTENCES.p[w.id]).length; dcClose(); return pages;` },
-    { name: 'which-pattern', js: `const pool = wpLessonPool(P5.l), keys = pool.map(x => x.p.k).sort().join(' ');
+    { name: 'which-pattern', js: `const pool = PAIRS.map(p => ({ p, qs: p.q.filter(q => q.l === P5.l) })).filter(x => x.qs.length), keys = pool.map(x => x.p.k).sort().join(' ');
         P5.ok(keys === '${pairs}', 'the pairs of Lesson ${n} are not ${pairs}: ' + keys);
         P5.ok(pool.every(x => x.qs.length >= 4), 'a pair of Lesson ${n} has fewer than four sentences to ask at Lesson ${n}');
-        go('drill'); wpLesson(P5.l); await P5.wait(); P5.ok(drillMode === 'wp', 'Which pattern? did not start on Lesson ${n}'); P5.fits('Which pattern?, the question');
+        wpBegin(pool.map(x => x.p.k)); await P5.wait(); P5.ok(drillMode === 'wp' && view === 'drill', 'Which pattern? did not start on Lesson ${n}'); P5.fits('Which pattern?, the question');
         wpPick(0); await P5.wait(); P5.fits('Which pattern?, the answer'); const t = document.getElementById('vDrill').innerText.replace(/\\s+/g, ' ').slice(0, 90); wpStop(); return t;` },
     { name: 'stories', js: `P5.ok(READINGS[P5.l] && READINGS[P5.l].length === 2, 'Lesson ${n} does not have two stories');
         drillScope = 'lesson'; drillLesson = P5.l; rdStart(); await P5.wait(); P5.ok(RD.ln === P5.l, 'Stories did not open on Lesson ${n}'); P5.fits('Stories, the list');
@@ -410,11 +411,11 @@ export const scenarios = [
     ...[3, 1, 3, 4, 2, 3, 1, 3, 3, 3].map((g, i) => ({ name: `card${i}`, js: `reveal(); grade(${g}); __tick(40000)`, noShot: true })),
     { name: 'home', js: `go('home')` }, { name: 'undo', js: `revOld(); doUndo(); doUndo(); doUndo()`, noShot: true }, { name: 'brain', js: `go('brain')`, noShot: true }] },
   { name: 'older-books', fixture: 'deck', sizes: ['phone'], steps: [
-    { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]`, noShot: true }, { name: 'grade', js: `reveal(); grade(3); reveal(); grade(1); __tick(20000)`, noShot: true },
+    { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length]`, noShot: true }, { name: 'grade', js: `reveal(); grade(3); reveal(); grade(1); __tick(20000)`, noShot: true },
     { name: 'catch-up', js: `go('catch'); return [catchCount(), oldCap(), [...document.querySelectorAll('#vCatch .btn')].filter(b => !b.classList.contains('ghost') && !b.classList.contains('sm')).map(b => b.textContent.trim())]` },
     { name: 'catch-up-older', js: `[...document.querySelectorAll('#vCatch .btn')].find(b => b.textContent.trim().startsWith('Review ')).click(); const n0 = oldDoneToday(); for (let i = 0; i < 40 && cur; i++) { reveal(); grade(3); __tick(20000); } return [n0, oldDoneToday(), oldCap(), view]`, noShot: true },
-    { name: 'grammar-cards', js: `go('home'); const g = Object.keys(S.cards).filter(isGram).slice(0, 6); g.forEach((c, i) => rate(c, 1 + i % 4)); return [S.intro, S.gintro, g.map(c => S.cards[c].st)]`, noShot: true },
-    { name: 'leech', js: `const c = Object.keys(S.cards).find(k => !isGram(k) && S.cards[k].st === 'rev'); S.cards[c].lapses = 3; rate(c, 1); const a = [S.cards[c].lapses, isHard(c.split(':')[0])]; S.cards[c].st = 'rev'; S.cards[c].lapses = 6; rate(c, 1); return [a, S.cards[c].susp, S.cards[c].leech]`, noShot: true }] },
+    { name: 'no-grammar-cards', js: `go('home'); const g = Object.keys(S.cards).filter(c => c.startsWith('g:')), was = JSON.stringify(g.map(c => S.cards[c])), q = buildQueue(); revOld(); for (let i = 0; i < 30 && cur; i++) { if (cur.startsWith('g:')) throw new Error('older books: a grammar card was asked: ' + cur); reveal(); grade(3); __tick(9000); } if (JSON.stringify(g.map(c => S.cards[c])) !== was) throw new Error('older books: an old grammar card was changed'); return [g.length, q.rev.length]`, noShot: true },
+    { name: 'leech', js: `const c = Object.keys(S.cards).find(k => !k.startsWith('g:') && S.cards[k].st === 'rev'); S.cards[c].lapses = 3; rate(c, 1); const a = [S.cards[c].lapses, isHard(c.split(':')[0])]; S.cards[c].st = 'rev'; S.cards[c].lapses = 6; rate(c, 1); return [a, S.cards[c].susp, S.cards[c].leech]`, noShot: true }] },
   { name: 'sync-burst', fixture: 'deck', sizes: ['phone'], local: linkedIdle, cloud: { code: CODE }, steps: [
     { name: 'burst', js: `revOld(); for (let i = 0; i < 4 && cur; i++) { reveal(); grade(3); __tick(300); } fbPush(); reveal(); grade(2); fbPush(); __tick(100)`, noShot: true },
     { name: 'to-the-background', js: `reveal(); grade(3); document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pagehide')); __tick(3000)`, noShot: true }] },
@@ -498,8 +499,7 @@ export const scenarios = [
     { name: 'key-3-still-grades', js: `const n = SES.n, c = cur; const b = document.querySelector('#vRev .awb'); b.focus(); b.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true, cancelable: true })); return [SES.n - n, cur !== c, awList().length]`, noShot: true },
     { name: 'mark-and-take-off', js: `if (!revealed) reveal(); const b = () => document.querySelector('#vRev .awb'); b().click(); const on = [b().getAttribute('aria-pressed'), awList().length]; b().click(); return [on, b().getAttribute('aria-pressed'), awList().length]`, noShot: true },
     { name: 'keys-1-2-4', js: `const out = []; for (const k of ['1', '2', '4']) { if (!revealed) reveal(); const n = SES.n; document.querySelector('#vRev .awb').click(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); out.push(k + ':' + (SES.n - n)); __tick(20000); } return [out, awList().map(x => x.t + ' ' + x.v)]`, noShot: true },
-    { name: 'a-write-card', js: `go('home'); const id = Object.keys(S.cards).find(k => k.endsWith(':prod') && !isGram(k) && byId[k.split(':')[0]]).split(':')[0]; drillDictRun([id], 'one'); const q = document.querySelectorAll('#vDrill .awb').length; dq.state = 'reveal'; renderDrill(); return [drillMode, 'on the question side: ' + q, 'on the answer side: ' + document.querySelectorAll('#vDrill .awb').length]` },
-    { name: 'a-grammar-card', js: `go('home'); revOld(); const had = !!cur && isGram(cur); if (cur) reveal(); return [had, cur && isGram(cur) ? document.querySelectorAll('#vRev .awb').length : 'not a grammar card']`, noShot: true },
+    { name: 'a-write-card', js: `go('home'); const id = Object.keys(S.cards).find(k => k.endsWith(':prod') && byId[k.split(':')[0]]).split(':')[0]; drillDictRun([id], 'one'); const q = document.querySelectorAll('#vDrill .awb').length; dq.state = 'reveal'; renderDrill(); return [drillMode, 'on the question side: ' + q, 'on the answer side: ' + document.querySelectorAll('#vDrill .awb').length]` },
     { name: 'dictionary', js: `go('lib'); libLessonSheet(3); document.querySelector('#shSheet .lib-wsl .rw .dcc').click(); shClose(); const b = document.querySelector('#dcSheet .awb'); const was = b.getAttribute('aria-pressed'); b.click(); return [dcTop(), was, document.querySelector('#dcSheet .awb').getAttribute('aria-pressed'), awList().length]` },
     { name: 'a-word-in-it', js: `document.querySelector('#dcSheet .dc-w').click(); const b = document.querySelector('#dcSheet .awb'); b.click(); return [dcTop(), b.dataset.p, awList().length]`, noShot: true },
     { name: 'settings-row', js: `dcClose(); setOpen('awRow'); const r = document.getElementById('awRow'); r.scrollIntoView({ block: 'center' }); return [r.querySelector('b').textContent, [...r.querySelectorAll('button')].map(b => b.textContent + (b.disabled ? ' (off)' : ''))]` },
@@ -914,7 +914,7 @@ export const scenarios = [
         finally { window.fetch = F; const c = await caches.open('zika-assets-v1'); for (let i = 1; i <= 8; i++) { await c.delete(ksUrl('B9-L0' + i)); delete KATELINES['B9-L0' + i]; KS.stored.delete('B9-L0' + i); } KS.mem.clear(); }
         const old = 'assets/kate-s/B3-L05-00000000.pack', c = await caches.open('zika-assets-v1'); await c.put(old, new Response('x')); await ksFetch('B3-L05'); K.ok(!(await c.match(old)) && await c.match(ksUrl('B3-L05')), 'the lesson’s earlier edition stays on the device');
         K.ok(!Object.keys(localStorage).some(k => /kate|^ks/i.test(k)), 'a pack is in localStorage'); return kept`, noShot: true },
-    { name: 'sounds-wrong-on-a-line', js: `localStorage.removeItem('zika_sounds_wrong_v1'); revOld(); if (!cur || isGram(cur)) throw new Error('no word card'); reveal(); const b = () => document.querySelector('#vRev .awb'), word = b().dataset.t, line = Object.keys((await ksLoad('B3-L05')).ix).find(k => /，.*。$/.test(k));
+    { name: 'sounds-wrong-on-a-line', js: `localStorage.removeItem('zika_sounds_wrong_v1'); revOld(); if (!cur) throw new Error('no word card'); reveal(); const b = () => document.querySelector('#vRev .awb'), word = b().dataset.t, line = Object.keys((await ksLoad('B3-L05')).ix).find(k => /，.*。$/.test(k));
         ksSay(line); await K.wait(); b().click(); const one = awList(); K.ok(one.length === 1 && one[0].t === line && one[0].v === 'ks:' + KATELINES['B3-L05'].f, 'the mark is not about the whole line: ' + JSON.stringify(one)); K.ok(b().getAttribute('aria-pressed') === 'true' && /Kate \\(kate-s\\/B3-L05-/.test(awText()), 'the list does not name her: ' + awText());
         playAudio(word, 'x'); await K.wait(); K.ok(b().getAttribute('aria-pressed') === 'false', 'after the word is played the button is still about the line'); b().click(); K.ok(awList()[1].t === word, 'the word cannot be marked'); ksSay(line); await K.wait(); setOpen('awRow'); const r = document.getElementById('awRow'); K.ok(r.textContent.includes(line) && r.querySelector('.awb').getAttribute('aria-pressed') === 'true', 'Settings does not name the last line'); return awText().replace(/\\t[^\\t]*$/gm, '').split('\\n').map(x => x.split('\\t').length)` },
     { name: 'settings', js: `const m = myDeck(); m.w.uzz1 = { t: '貓頭鷹', p: 'māotóuyīng', m: 'owl' }; setOpen('ksMiss'); await K.wait(); const r = document.getElementById('ksMiss'); K.ok(ksMissing().some(w => w.t === '貓頭鷹') && r.textContent.includes('· ' + ksMissing().length), 'the word is not counted: ' + r.textContent);
@@ -1054,12 +1054,12 @@ export const scenarios = [
     { name: 'two-that-are-given', js: `SENTENCES.s.push(...Array.from(snTodayIds()).slice(0, 2).map(id => ['我 喜歡 ' + dcHead(byId[id].t) + ' 。', 'wǒ', 'a sentence made for this test', BM.l, id, '', '', '', 0])); SNX = null; await BM.end(); const two = BM.offer('Two sentences'); BM.ok(two && /with today’s words · 1 minute/.test(two.textContent), 'today’s words have sentences and are not offered: ' + (two && BM.txt(two)));
         two.querySelector('button').click(); await snLoad(); await BM.wait(); BM.ok(view === 'drill' && SN.R && SN.R.qs.length === 2 && SN.R.qs.some(q => SN.today.has(q.s.key)), 'the offer did not start two sentences with today’s words'); const r = SN.R.qs.map(q => q.mode); snExit(); return r`, noShot: true },
     { name: 'the-mock-test', js: `const e = tmGet().lessons[BM.l]; while (tmNum(e.test) - tmNum(tmToday()) > 1) { const d = new Date(__now() + 86400000); d.setHours(9, 30, 0, 0); __setNow(d.getTime()); tmDayTurn(); BM.sit(); }
-        await BM.end(); let m = BM.offer('Mock test'); BM.ok(m && !/patterns/.test(m.textContent), 'the mock test promises patterns the lesson does not have: ' + (m && BM.txt(m))); const without = BM.txt(m);
+        const pats = GRAMMAR[BM.l]; BM.ok(pats && pats.length, 'the lesson has no patterns to take away'); GRAMMAR[BM.l] = []; await BM.end(); let m = BM.offer('Mock test'); BM.ok(m && !/patterns/.test(m.textContent), 'the mock test promises patterns the lesson does not have: ' + (m && BM.txt(m))); const without = BM.txt(m);
         /* the next thing ahead is Today's first card, which says no more than "Mock test"; a test behind a 聽寫 is a row, which says what comes in it */
         const ev = { day: e.test, kind: 'test', l: BM.l, ids: tmM().lessons.find(x => x.l === BM.l).sets.flatMap(x => x.ids) }, row = () => homeEvRow(ev, tmToday()).match(/title="([^"]*)"/)[1];
         BM.ok(row() === 'a mock test: the lesson’s weakest words', 'Today promises the patterns: ' + row());
-        const p = PAIRS.find(x => x.q.length), q = p.q[0], was = q.l; q.l = BM.l; BM.ok(/then its patterns$/.test(row()), 'a lesson with a pair does not say its patterns come too: ' + row());
-        await BM.end(); m = BM.offer('Mock test'); BM.ok(/then the lesson’s patterns/.test(m.textContent), 'the end of the day does not say the patterns come too'); q.l = was; tmSitRender(); m = BM.offer('Mock test'); m.scrollIntoView(); BM.fits('the end of the day before the test'); return without` }] },
+        GRAMMAR[BM.l] = pats; BM.ok(/then its patterns$/.test(row()), 'a lesson with patterns does not say they come too: ' + row());
+        await BM.end(); m = BM.offer('Mock test'); BM.ok(/then the lesson’s patterns/.test(m.textContent), 'the end of the day does not say the patterns come too'); tmSitRender(); m = BM.offer('Mock test'); m.scrollIntoView(); BM.fits('the end of the day before the test'); return without` }] },
 
   /* The move to the ladder. A deck from before v69 with Book 3 words marked ✓ and ★ and one graded by FSRS: each gets its
      rung, the copy of the deck taken first is whole, and not one card of another book, nor any read card, has changed. */
@@ -1128,7 +1128,7 @@ export const scenarios = [
     { name: 'rehearsal-from-today', js: `go('home'); const b = document.querySelector('#vHome .ev.go'); O.ok(b, 'Today has no coming 聽寫 to rehearse'); b.click(); O.ok(drillMode === 'reh' && RH.phase === 'play', 'the coming row did not open the rehearsal'); return [RH.title, RH.ids.length]` },
     { name: 'rehearsal-pinyin', js: `rhShow(); return document.querySelector('#vDrill .rh-stage').textContent.replace(/\s+/g, ' ').trim()` },
     { name: 'rehearsal-marks', js: `RH.phase = 'mark'; rhRender(); RH.ids.slice(0, 3).forEach((id, i) => rhMark(id, [3, 2, 1][i])); return [Object.keys(RH.marks).length, document.getElementById('rhSave').textContent]` },
-    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 3 && o.length <= 7 && o.includes('聽寫 rehearsal') && o.includes('Learn again') && document.querySelectorAll('#vRev .offers > .orow').length <= 4, 'the end of a session does not offer the rest: ' + o); O.ok([...document.querySelectorAll('#vRev .sd-two .btn')].map(b => b.textContent).join() === 'Done', 'with nothing left there is more than Done'); return o` },
+    { name: 'review-offers', js: `O.sit(); go('rev'); const o = [...document.querySelectorAll('#vRev .offers .orow b')].map(e => e.textContent); O.ok(o.length >= 3 && o.length <= 8 && o.includes('聽寫 rehearsal') && o.includes('Learn again') && document.querySelectorAll('#vRev .offers > .orow').length <= 4, 'the end of a session does not offer the rest: ' + o); O.ok([...document.querySelectorAll('#vRev .sd-two .btn')].map(b => b.textContent).join() === 'Done', 'with nothing left there is more than Done'); return o` },
     { name: 'drill-tab', js: `RH.phase = 'pick'; drillMode = null; dq = null; go('drill'); const n = document.querySelectorAll('#vDrill .dgrid.top4 .dcard').length; O.ok(n === 4, 'the Drill tab shows ' + n + ' tiles, not four'); return [n, drillLesson, tmNearestTest()]` },
     { name: 'grammar-tab', js: `go('gram'); O.ok(gramLesson === shLesson(), 'Grammar did not open on the class lesson'); gramLessonSheet(); const pairs = !!document.querySelector('#shSheet .wp-here'); shClose(); return [gramLesson, pairs]` },   /* v77: the lesson's pairs are in its "…" sheet */
     { name: 'brain-tab', js: `go('brain'); return [brainScope]` },
@@ -1180,7 +1180,7 @@ export const scenarios = [
     { name: 'fold', js: `const f = document.querySelector('#vHome details.fold'); f.open = true; f.scrollIntoView()` },
     { name: 'sitting', js: `go('rev'); return [TS.kind, byId[TS.cur].t, lnLabel(byId[TS.cur].l)]` }, { name: 'answer', js: `tmSitReveal()` },
     { name: 'library', js: `shOpenLesson(31)` }, { name: 'settings', js: `setOpen('termCard')` },
-    { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length, rq.fresh.length]` },
+    { name: 'catch-up', js: `go('catch')`, noShot: true }, { name: 'older-books', js: `revOld(); return [TS.on, cur, rq.learn.length, rq.rev.length]` },
     /* v71: the TOCFL map on that deck */
     { name: 'tocfl', js: `brainView = 'tocfl'; go('brain'); const L = lvLevels(5), c = lvCoreMeter();
         return { levels: [1, 2, 3, 4, 5].map(l => [l, L[l].n, L[l].w, L[l].r, L[l].m, L[l].a, L[l].g].join('/')), core: [c.n, c.w, c.r, c.m, c.g].join('/'), my: Object.keys(myDeck().w).length, code: SYNC.code }` },
@@ -1544,9 +1544,9 @@ export const scenarios = [
         const t0 = tmWordSt(SW.miss); rhSave(); const t = tmWordSt(SW.miss); SW.ok(t.r === 1 && t.g === 1, 'a miss in the mock test did not drop the word to the first rung');
         const txt = document.getElementById('vDrill').textContent; SW.ok(/Missed · 1/.test(txt) && /Shaky · 1/.test(txt) && txt.includes(byId[SW.miss].p), 'the result does not list what was missed');
         return [t0.r, t.r, [...document.querySelectorAll('#vDrill .btn')].map(b => b.textContent.trim())]` },
-    { name: 'mock-patterns', js: `const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /Which pattern/.test(x.textContent)); SW.ok(b, 'no Which pattern? after the mock test'); b.click();
-        SW.ok(drillMode === 'wp' && WP.qs && WP.qs.length > 0 && WP.qs.every(it => it.q.l === 31), 'the patterns after the mock test are not this lesson\\'s'); return [WP.qs.length, WP.qs.map(it => it.p.k)]` },
-    { name: 'to-the-sweep', js: `wpStop(); go('lib'); const rows = SW.to('2027-02-02', (x, day) => tmHash(x.id + day) % 23 === 0 ? 1 : 3);
+    { name: 'mock-patterns', js: `const b = [...document.querySelectorAll('#vDrill .btn')].find(x => /^Grammar · \\d+ patterns$/.test(x.textContent)); SW.ok(b, 'no grammar after the mock test'); b.click(); await gqLoad(); await new Promise(r => __realSetTimeout(r, 80));
+        SW.ok(view === 'gram' && gq && gq.once && gq.qs.length === GRAMMAR[31].length && gq.qs.every(q => GP[q.p.id].l === 31), 'the grammar after the mock test is not every pattern of this lesson once'); return gq.qs.length` },
+    { name: 'to-the-sweep', js: `gq = null; go('lib'); const rows = SW.to('2027-02-02', (x, day) => tmHash(x.id + day) % 23 === 0 ? 1 : 3);
         const started = tmM().lessons.slice(0, 10).flatMap(L => L.sets.flatMap(s => s.ids)).filter(id => tmWordSt(id));
         window.SW.hard = started.filter(id => (S.cards[id + ':prod'].lapses || 0) >= 3);
         if (SW.hard.length < 3) started.filter(id => !SW.hard.includes(id)).slice(0, 3 - SW.hard.length).forEach(id => { S.cards[id + ':prod'].lapses = 3; SW.hard.push(id); });
@@ -1619,7 +1619,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

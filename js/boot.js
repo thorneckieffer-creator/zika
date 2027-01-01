@@ -28,7 +28,7 @@ const BOOT_FLAGS=['_a2','_a3','_a4','_v11','_v18','_v22','_v25','_v26','_v28','_
 function bootFresh(){
   const s=S.settings;
   BOOT_FLAGS.forEach(f=>{s[f]=1;});
-  Object.assign(s,{audioSpeed:0.9,haptics:true,theme:'auto',gramCards:true,newGramPerDay:4,oldCap:15,crashIntake:5,curLesson:1,born:Date.now(),welcome:1});
+  Object.assign(s,{audioSpeed:0.9,haptics:true,theme:'auto',oldCap:15,crashIntake:5,curLesson:1,born:Date.now(),welcome:1});
 }
 
 function bootMigrate(){
@@ -53,12 +53,10 @@ function bootMigrate(){
   if(!S.conf){ try{ S.conf=confSnapshot(); saveLocal(); }catch(e){dvErr('migrating',e);} }   /* a deck from before confidence levels: stored here, not pushed */
   if(!S.settings._v18){S.settings._v18=1; if(S.settings.haptics===undefined)S.settings.haptics=true; if(!S.settings.theme)S.settings.theme='auto'; try{save();}catch(e){}}
   /* v25: class frontier moved to B2 L8 on 9/21; L8 grammar now the eight textbook points */
-  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;try{trackGram(23);}catch(e){dvErr('migrating',e);}try{save();}catch(e){}}
-  /* migration: the current lesson and the one before it get cloze cards on first run */
-  if(!S.settings._v22){S.settings._v22=1;if(S.settings.gramCards===undefined)S.settings.gramCards=true;if(!S.settings.newGramPerDay)S.settings.newGramPerDay=4;
-    try{const cl=S.settings.curLesson||22;trackGram(cl);if(cl>1)trackGram(cl-1);}catch(e){dvErr('migrating',e);} try{save();}catch(e){}};
+  if(!S.settings._v25){S.settings._v25=1;if((S.settings.curLesson||0)<23)S.settings.curLesson=23;try{save();}catch(e){}}
+  if(!S.settings._v22){S.settings._v22=1;}   /* it made the first grammar cards, which v116 stopped serving */
   if(!S.settings._v26){S.settings._v26=1;}   /* it set the write-card scope, which v70 removed */
-  if(!S.settings._v28){S.settings._v28=1;if((S.settings.curLesson||0)<26)S.settings.curLesson=26;try{trackGram(26);}catch(e){dvErr('migrating',e);}try{save();}catch(e){}}
+  if(!S.settings._v28){S.settings._v28=1;if((S.settings.curLesson||0)<26)S.settings.curLesson=26;try{save();}catch(e){}}
   if(!S.settings._v30){S.settings._v30=1;}   /* _v30 and _v31 set the old queue's limits, which v70 removed */
   if(!S.settings._v31){S.settings._v31=1;}
   normalizeState();
@@ -275,6 +273,7 @@ function bootListen(){
   });
   /* the grammar questions (js/gramquiz.js) */
   document.addEventListener('keydown',e=>{if(view==='gram'&&gq&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))gqKey(e);});
+  document.addEventListener('click',gqTap,true);   /* before any button hears of it */
   /* a session is kept as it stands whenever the app goes out of sight (js/study.js) */
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sdHold();});
   window.addEventListener('pagehide',sdHold);

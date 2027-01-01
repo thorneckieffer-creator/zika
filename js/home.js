@@ -132,7 +132,7 @@ function homeEvRow(e,today){
   const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
   if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
   const ready=tmReady(S.cards,e.ids,today), mock=homeMock(e,today);
-  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words'+(wpLessonCount(e.l)?', then its patterns':''):'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
+  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words'+((GRAMMAR[e.l]||[]).length?', then its patterns':''):'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
     <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */
@@ -238,20 +238,19 @@ function homeHow(){
       <p><b>You choose how much.</b> Start runs for the time or the number of new characters you chose, and you can stop at any word. A word you do not reach waits for the next time, behind the words of the nearest 聽寫. Nothing is lost and no day is counted against you.</p>
       <p><b>Your study is timed.</b> The clock runs while you study, on paper too, and stops when you do; “+ Time on paper” adds study away from the app. Your pace and where your time went are in Brain → Progress, and Settings → Backup exports all of it.</p>
       <p><b>Paper.</b> New characters follow a taper on real paper: the day you learn them ×${S.settings.writeTarget||20}, the next day ×5, the third day once. “Tonight's paper list” collects which characters are at which day and prints a 田字格 sheet with the right number of boxes.</p>
-      <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are in Catch-up, and offered at the end of a session. The crash course’s words you could not write join the writing ladder there, at most ${S.settings.crashIntake??5} a day, when you write there.</p>
-      <p><b>Grammar.</b> The Grammar tab holds the patterns of every lesson: when to use each one, its trap, and models. Its drill asks three things. Can you say it in this situation? Which of two patterns fits? Then say one of your own.</p>`};
+      <p><b>The older books.</b> Words from before this term stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are in Catch-up, and offered at the end of a session. The crash course’s words you could not write join the writing ladder there, at most ${S.settings.crashIntake??5} a day, when you write there.</p>
+      <p><b>Grammar.</b> A pattern comes in when class reaches its lesson, three a day at most, and comes back after 3, 7, 14 and 28 days. “Grammar · 5 minutes” in the Grammar tab, or at the end of a session, asks whether it may be said here, which of two patterns fits, or for a sentence of your own.</p>`};
   shHelpOpen('homeHow');
 }
 /* what is coming due over the next week, day by day (0: today and whatever is overdue): how many, and of what. A term
    word counts once, by its write card, and by its day, which turns at 04:00, not by hours from now. */
 function homeDue(){
-  const out=[0,1,2,3,4,5,6].map(()=>({n:0,L:{},old:0,gram:0})), now=Date.now(), today=tmNum(tmToday());
+  const out=[0,1,2,3,4,5,6].map(()=>({n:0,L:{},old:0})), now=Date.now(), today=tmNum(tmToday());
   for(const cid in S.cards){
-    const c=S.cards[cid]; if(!c||c.st===undefined||c.susp)continue;
-    const wid=cid.split(':')[0]; if(cid.endsWith(':rec')&&tmHas(wid))continue;
+    const c=S.cards[cid], wid=cid.split(':')[0]; if(!c||c.st===undefined||c.susp||wid==='g'||cid.endsWith(':rec')&&tmHas(wid))continue;   /* g: a grammar card from before v116, which nothing asks */
     const days=c.t?tmNum(c.t.d)-today:Math.floor((c.due-now)/DAY); if(days>=7)continue;
     const o=out[Math.max(0,days)], w=byId[wid]; o.n++;
-    if(isGram(cid))o.gram++; else if(c.t&&w&&tmHas(wid))o.L[w.l]=(o.L[w.l]||0)+1; else o.old++;
+    if(c.t&&w&&tmHas(wid))o.L[w.l]=(o.L[w.l]||0)+1; else o.old++;
   }
   return out;
 }
@@ -288,12 +287,11 @@ function homeDaySheet(day){
   if(ws.length)h+=`<div class="lab dlab">Last written this day · ${ws.length}</div><div class="dws">${ws.map(x=>`<span class="dw g${x.g}"><i>${x.g===1?'✗':x.g===2?'~':'✓'}</i><span class="zh">${dcZh(x.w.t.split('（')[0])}</span></span>`).join('')}</div>`;
   homeSheet(homeDayName(day),h);
 }
-/* what is due on one of the next six days: the term's writes lesson by lesson, then the older books and the grammar */
+/* what is due on one of the next six days: the term's writes lesson by lesson, then the older books */
 function homeDueSheet(i){
   const d=homeDue()[i]; if(!d)return; const day=tmAdd(tmToday(),i);
   let h=Object.keys(d.L).map(Number).sort((a,b)=>a-b).map(l=>homeLine('Book '+bookOf(l)+' · Lesson '+lnInBook(l),d.L[l]+' to write')).join('');
   if(d.old)h+=homeLine(esc(tmOlderName()),d.old+' card'+(d.old===1?'':'s'));
-  if(d.gram)h+=homeLine('Grammar',d.gram+' card'+(d.gram===1?'':'s'));
   if(!d.n)h='<div class="small muted">Nothing is due this day yet.</div>';
   else h+=`<div class="small muted dnote">As things stand today: every write between now and then moves it.</div>`;
   homeSheet('Due '+homeDayName(day)+' · '+d.n,h);
