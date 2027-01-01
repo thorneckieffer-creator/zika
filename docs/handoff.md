@@ -4,19 +4,20 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. **On `main` and not pushed: v111 and v112** (prompt 19, below); they wait for his yes. The branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac.
+**Live: v114.** v106 to v110 (prompt 18) and v111 to v114 (prompt 19, below) were pushed on 1 January 2027, the first five on his word of 31 December ("keep going until all five releases are ready to push then push it all"), the last four on his word of 1 January ("just get everything done now and then push it all"). A device goes to v114 in one step: the worker's test carries a deck and a sync code across from v105 and from v110 straight to v114. Nothing waits to be pushed. The branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac; `prompt-19-wip` holds the first build of Lessons 5 and 6, which v114 replaces.
 
 What is still his to do:
 
-1. **Open every device once, online, before 19 January**, so that each takes the release. A device still on v105 that day has no Lesson 9 and writes Lesson 8 down as his class; v110 then keeps that until the schedule moves on (Sentences, pairs and Listening leave Lesson 9 out there). His cards and the day's set are right all the same, and choosing the lesson in "Where you are" should mend it (the checker saw the first part, and did not finish the second).
+1. **Open every device once, online, before 19 January**, so that each takes the release. A device still on v105 that day has no Lesson 9 and writes Lesson 8 down as his class; the app then keeps that until the schedule moves on (Sentences, pairs and Listening leave Lesson 9 out there). His cards and the day's set are right all the same, and choosing the lesson in "Where you are" should mend it (the checker saw the first part, and did not finish the second).
 2. **When every device runs v101 or later: the database rules**, by his hand, in the Firebase console ([decisions.md](decisions.md), v101). Then, if he likes, **Change the sync code** on one device and the new code to the others.
 3. **His ears on Kate**: `~/Desktop/kate-check-2/index.html`. v103 and v104 went out before anyone had listened. The words he prefers as before go back in through `kept.json` (v103, below); **the pack is on devices now, so a changed pack needs a new name**.
 4. **Two questions for his teacher** ([decisions.md](decisions.md)): is 危險 wéixiǎn (the book, and the app) or wēixiǎn (his class word list)? Is 當做 dāngzuò (the book, and the app) or dàngzuò (the Ministry's dictionary)?
 5. **The lists of Lessons 9 to 12 for a native speaker** are on the Desktop: `zika-sentences-to-check-L9.txt` to `-L12.txt`, `zika-pairs-to-check-L9.txt` to `-L12.txt`, each with the writers' own doubts at the end.
+6. **A list for his teacher, Lessons 1 to 8:** `~/Desktop/zika-grammar-to-check-L1-8.txt`, the doubts first, then the new sentences.
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the rest of the check of Lessons 1 to 8 (prompt 19, below; its Lessons 5 and 6 are parked on the branch `prompt-19-wip` after three FAILs), then prompt 17, and what is open in [roadmap.md](roadmap.md).
+**Next:** prompt 17, and what is open in [roadmap.md](roadmap.md).
 
 ## v110 (prompt 18, Release E): Lesson 12 in full
 
@@ -69,14 +70,14 @@ What is still his to do:
 
 Runs beside prompt 18, each in a worktree of its own (`book3-check`, `book3-new`); the rules for the two are in both prompts. This heading is 19's.
 
-- **Release A, Lessons 5 and 6: parked on the branch `prompt-19-wip`, not on `main`. The checker failed it three times, and after the third it goes round again only on his word.** The three: 像 shown as 象 on every screen; Today's "trad ≠ simp" still counting 像, and a test line that pushed Next out of sight at 1180 × 796; a stray "…" in that same line. Each is put right on the branch, but no checker has seen the last state. What it changes: the meaning of 塞車 (a traffic jam first, the internet second), the simplified form of 想像, 熟 also "cooked through", and …不說 (6.2) for complaints only. **Until it lands, the app still has the old four.** Lesson 5's eight cards agree with the book as they are.
+- **Release A, Lessons 5 and 6: v114.** First in the prompt, last to land: the checker failed it three times on 31 December (像 shown as 象 on every screen; Today's "trad ≠ simp" still counting 像, and a test line that pushed Next out of sight; a stray "…" in that line), and it went round again on his word of 1 January ("just get everything done now and then push it all"), rebuilt on Release D. Changed: 塞車 is a traffic jam first and the internet second; the simplified form of 想像; 熟 is also "cooked through"; the trap of …不說 (6.2) says that the book marks it wrong for praise. Its card and its pair are as they were: the first build made them "complaints only", which readers said is not true of Taipei. Lesson 5's eight cards agree with the book as they are.
 - **Release B, Lessons 7 and 8: v111.** Built from `main`, without A. Changed: the card of 各 V 各的 (7.2) and its trap, the trap of 不再…了 (7.7), the word page of 因此, and the meanings of 緊張, 送, 煩 and 改變. No reading, no written character and no spoken line changed ([decisions.md](decisions.md), [content.md](content.md#corrections)).
 - **Release C, Lessons 1 to 4: v112.** On cards already studied: ten explanations say more or say it better (1.4 恐怕, 1.7 不管, 2.1 一般來說, 2.2 弄, 3.1 受到…影響, 3.2 幸虧, 3.4 是…可是, 3.6 死了, 4.1 不但…還, 4.8 講究), eight of them with a fuller pattern line; eleven traps are put right (1.2, 1.4, 1.7, 2.1, 2.2, 3.3, 3.4, 3.6, 4.1, 4.6, 4.8); six meanings are in plain English (旁聽, 分, 擔心, 週年慶, 出大太陽, 泡). No answer a card asks for changed.
 - **Release D, what was thin: v113.** Every one of the 62 grammar cards has six sentences sorted by what they show, the line between it and the patterns it competes with, and a line pointing forward on the earlier card. 18 words carry a Taiwan note, and the words that had no page have one. The sentences are in `tools/content/grammar_more.txt`.
 - **From him:** `~/Desktop/zika-grammar-to-check-L1-8.txt`, for his teacher: the doubts first, then every new sentence. No native speaker has read any of it.
 - **Not in Kate's voice:** the new sentences of Lesson 5 (the device's voice says them); they join her queue through `tools/voice_say.py` after 18 January, with Lessons 6 to 8.
 - **The page list** is `~/.cache/zika-book3/pages-19.md`, outside the repository: a line for every page, picture and grammar point of volumes 3-1 and 3-2, with what it gave and which release carries it.
-- **Next:** Release A, on his word. Then prompt 17, when 18 has finished too.
+- **Next:** prompt 17.
 
 ## v105: the automatic backup, a copy a day in the room
 
@@ -451,9 +452,9 @@ Second pass (fingerprint 84a31eb8f013): **PASS**, no problem found. It repeated 
 
 ## Next
 
-1. **The push of v105**, on his word.
-2. **After it, a look at the real room**: Settings → Backup and sync → Copies of your deck names today's copy on each device.
-3. **Book 3 Lessons 9 to 12**, before Lesson 9 opens on 19 January: [lessons-9-12.md](lessons-9-12.md); and the two days in February that go over the ceiling.
+1. **Prompt 17**, and with it the small things the checker of v113 and v114 left for it ([roadmap.md](roadmap.md)).
+2. **A look at the real room**: Settings → Backup and sync → Copies of your deck names today's copy on each device.
+3. **The forecast to 26 February**, looked at again once he has studied a few weeks with Lessons 9 to 12 in ([term-system.md](term-system.md)).
 4. **From him:** the final exam's date; the marked lists; how the writing pad does with his own hand.
 5. **Clean-up, when he says so:** the old worktrees under `.claude/worktrees/` and their branches. Every local branch is in the bundle in `~/Desktop/zika-archive/` and in his iCloud Drive.
 

@@ -23,7 +23,7 @@ Written 11 December 2026 with his consulting session. Each file is one release. 
 
 14. `18-book3-lessons-9-12.md` (31 December): Book 3 Lessons 9 to 12 from the publisher's own volume, every page of it, in five releases: the words and grammar of all four first, then the rest of each lesson. Runs at the same time as `19`, in a worktree of its own (`book3-new`); only this one adds words.
 
-15. `19-book3-lessons-1-8-check.md` (31 December): Lessons 1 to 8 checked against every page of volumes 3-1 and 3-2, and what is thin filled in, in four releases. Runs beside `18`, in `book3-check`. The rules for the two are in both files ("Two sessions at once"). **Built:** Release B (Lessons 7 and 8) is v111, C (Lessons 1 to 4) v112, D (what was thin) v113. Release A (Lessons 5 and 6) is parked on `prompt-19-wip` ([handoff.md](../handoff.md)).
+15. `19-book3-lessons-1-8-check.md` (31 December): Lessons 1 to 8 checked against every page of volumes 3-1 and 3-2, and what is thin filled in, in four releases. Runs beside `18`, in `book3-check`. The rules for the two are in both files ("Two sessions at once"). **Built:** Release B (Lessons 7 and 8) is v111, C (Lessons 1 to 4) v112, D (what was thin) v113. A (Lessons 5 and 6) v114 ([handoff.md](../handoff.md)).
 
 16. `17-grammar-that-sticks.md` (31 December): grammar asked and remembered the way words are. **Only after both `18` and `19` have landed on `main`.**
 

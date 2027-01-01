@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-01 — v114, Lessons 5 and 6 against the publisher's volume
+
+Every page of volume 3-2 for the two lessons, beside what the app says ([content.md](content.md#corrections)).
+
+- **Where the book and Taipei differ, the card says both.** …不說 is for complaints in the book, which marks it wrong with praise; people here say it of good things too. The card keeps "most often", the trap says what a test wants.
+- **A gloss is widened where the book's gloss fits only its own dialogue.** 塞車 was "net congestion": in the book's dialogue the internet is jammed, but the word is about cars. 熟 is a ripe fruit and also food cooked through.
+- **A word spelt with another character says nothing about the character.** 想像 is 想象 in China while 像 stays 像, and the app reads a character's simplified form off its words: the first build showed 象 for 像 everywhere (the checker found it). Three words are named in `SIMP_SPELT` (`js/chars.js`: 計畫, 想像, 倒楣; the last had given 楣 a false 霉 since v79), and the release check fails when two words disagree about a character. Today's "trad ≠ simp" reads the same table; it had compared each word with its own spelling.
+- **No spoken line was changed**, so none of Kate's clips went out.
+
 ## 2026-12-31 — v113, what was thin in Lessons 1 to 8
 
 - **Six sentences a grammar point, sorted by what they show** ([content.md](content.md#what-a-grammar-card-has-beside-its-own-two-sentences-v113)): everyday, negative or question, and one with an earlier pattern in it, named in its label. The older "Three models" showed three of a kind. Closed, the card shows one of each; six at once made it twice as long on a phone.
@@ -28,7 +37,7 @@ Every page of volume 3-2 for the two lessons, beside what the app says ([content
 - **各 V 各的 was described backwards.** The card said the verb comes twice; it is 各 that does.
 - **A gloss is widened where the book's gloss is misread or fits only one use.** 緊張 is "nervous" before it is "tense"; 送 "to take to" read as "to grow fond of"; 煩 is a person's mood as well as a nuisance; 改變 changes other things as well as itself.
 - **Corrections of words are lines in a file, applied by a script**, because `data/words.js` is one line that two sessions rebuild. A difference looked at and kept is a line too, so nobody weighs it twice.
-- **Lessons 5 and 6 (Release A) are not in it.** The checker failed that release three times; it is parked on `prompt-19-wip` and nothing of it was carried over but two tools that are not the app's.
+- **Lessons 5 and 6 (Release A) are not in it.** The checker failed that release three times; it was parked on `prompt-19-wip` and nothing of it was carried over but two tools that are not the app's. It landed last, as v114.
 
 ## 2026-12-31 — v106, Book 3 Lessons 9 to 12: the words and the grammar
 

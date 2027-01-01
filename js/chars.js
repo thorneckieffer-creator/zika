@@ -113,7 +113,10 @@ function playStrokes(hostId,done){
   ws.forEach(w=>{try{w.hideCharacter({duration:0})}catch(e){}});
   next(0);
 }
-const SIMP_CHAR={}; WORDS.forEach(w=>{if(w.s&&w.s.length===w.t.length){for(let i=0;i<w.t.length;i++){if(w.t[i]!==w.s[i])SIMP_CHAR[w.t[i]]=w.s[i];}}});
+/* A character's simplified form is read off the words it is in. A few words are only spelt with another character in China
+   (想像 → 想象, where 像 itself stays 像): they say nothing about the character. tools/check.mjs finds a new one. */
+const SIMP_SPELT=['計畫','想像','倒楣'];
+const SIMP_CHAR={}; WORDS.forEach(w=>{if(w.s&&w.s.length===w.t.length&&!SIMP_SPELT.includes(w.t)){for(let i=0;i<w.t.length;i++){if(w.t[i]!==w.s[i])SIMP_CHAR[w.t[i]]=w.s[i];}}});
 /* every character of the words studied: {ch, words, lesson: the first, k: the record of the word that holds it best (js/know.js), due} */
 function charModel(way){
   const map=new Map(), rec=knChars(way);

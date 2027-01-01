@@ -212,7 +212,7 @@ function homeStats(){
   const trackedWords=WORDS.filter(w=>tracked(w.id));
   const held=new Set(['r','w'].flatMap(x=>brHeld(x).ids)).size;
   const charSet=new Set(), tradDiff=new Set();
-  trackedWords.forEach(w=>{ if(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).st!==undefined)){ const tr=[...w.t], si=w.s?[...w.s]:null; tr.forEach((ch,i)=>{ if(/\p{Script=Han}/u.test(ch)){charSet.add(ch); if(si&&(si.length!==tr.length||si[i]!==ch))tradDiff.add(ch);} }); } });
+  trackedWords.forEach(w=>{ if(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).st!==undefined)){ [...w.t].forEach(ch=>{ if(/\p{Script=Han}/u.test(ch)){charSet.add(ch); if(SIMP_CHAR[ch])tradDiff.add(ch);} }); } });
   const a=weekCards(0), b=weekCards(1);
   const st=(k,n,l,cls)=>`<button type="button" class="stat${cls||''}" onclick="homeStatSheet('${k}')"><div class="n">${n}</div><div class="l">${l}</div></button>`;
   HOME_STAT={deck:trackedWords.length,chars:charSet.size,trad:tradDiff.size,held,week:a,last:b};

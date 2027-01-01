@@ -6,7 +6,14 @@
 #
 # fields: t word, p pinyin, pos part of speech, m meaning, s simplified (empty = written like the word)
 
-# Lessons 5 and 6: decided, and parked with Release A on the branch prompt-19-wip until the checker may look again.
+# == Lesson 5 (31 December 2026)
+w1482 | m | net congestion, jam | traffic jam, to be stuck in traffic; (of the internet) congested | the book glosses only its dialogue, where the internet is jammed; its own example for the word is cars on the road
+w1485 | s | 倒霉 | 倒霉 | kept: the volume leaves the simplified form out, the usual one in China is 倒霉
+w1537 | s |  | 想象 | the volume gives 想象, and that is the standard form in China; the printed book shows no simplified forms
+
+# == Lesson 6 (31 December 2026)
+w1547 | m | name of a man, an American-born Chinese | name of a man, an American-born Chinese | kept: the app knows a person's name by "name of"
+w1566 | m | to be ripe, to ripen | to be ripe, to ripen; (of food) cooked through | the printed book's own example for the word is food that is not cooked yet
 
 # == Lesson 7 (31 December 2026)
 w1625 | s | 它 | 它 | kept: the volume leaves the simplified form out; 牠 is written 它 in China

@@ -244,7 +244,7 @@ m: 我把「四點」聽成「十點」，差一點就遲到了。 | I misheard 
 
 ## g32-5 並 + 不 / 沒
 u: 大家都說這家餐廳很有名，我覺得並不怎麼樣。 | Everyone says this restaurant is famous; I don't actually think much of it.
-n: 我只是問問，並沒有要買。 | I'm only asking; I'm not actually going to buy.
+n: 我只是問問(wen)，並沒有要買。 | I'm only asking; I'm not actually going to buy.
 q: 他今天並不忙，為什麼不來幫忙？ | He isn't actually busy today, so why doesn't he come and help?
 m: 我以為中文很難，學了以後才發現並沒有那麼難。 | I thought Chinese was hard; once I'd started, I found it isn't actually that hard. | n22-1
 
@@ -308,7 +308,7 @@ q: 房間裡悶死了，你怎麼不開窗戶？ | It's stifling in here; why do
 m: 天氣說變就變，我沒帶外套，冷死了。 | The weather turned just like that; I hadn't brought a coat and I'm freezing. | g31-6
 
 ## g33-7 幾乎
-ov: 差不多 (Book 2 Lesson 3) can close a sentence or stand before any number; 幾乎 stands before 都, 每, 沒 or a verb and is about “all” or “none”.
+ov: 差不多 (Book 2 Lesson 3) can close a sentence or stand before any number; 幾乎 stands before 都, 每, 天天, 沒 or a verb and is about “all” or “none”.
 u: 我幾乎每個週末都去爬山。 | I go hiking almost every weekend.
 n: 他幾乎不喝酒。 | He hardly ever drinks.
 q: 你幾乎天天吃火鍋，不覺得油膩嗎？ | You have hot pot almost every day; don't you find it greasy?
@@ -491,7 +491,7 @@ q: 你來台灣，一方面學中文，一方面也想找工作嗎？ | You're i
 m: 網路一方面讓生活更方便，一方面也影響了人跟人的關係。 | On the one hand the internet makes life easier; on the other, it has affected how people relate to each other. | g27-1
 
 ## g36-8 隨著…，…也…
-u: 隨著孩子長大，媽媽也有了自己的時間。 | As the children grew up, Mum had some time to herself.
+u: 隨著孩子長大，媽媽也有了自己的時間。 | As the children grew up, Mom had some time to herself.
 u: 隨著城市的發展，這裡的房租也越來越貴了。 | As the city has developed, rents here have gone up and up.
 u: 隨著網路越來越方便，看報紙的人也越來越少了。 | As the internet gets easier to use, fewer and fewer people read newspapers.
 m: 隨著生活越來越好，有機蔬菜再貴也有人買了。 | As life gets better, there are now buyers for organic vegetables however expensive they are. | g33-9
@@ -501,7 +501,7 @@ m: 隨著生活越來越好，有機蔬菜再貴也有人買了。 | As life get
 ## g37-1 亂 + V
 t: 亂寫, 亂丟, 亂放, 亂花
 u: 我沒準備，考試的時候都是亂寫的。 | I hadn't prepared; in the test I just wrote down whatever came into my head.
-n: 別亂丟垃圾，垃圾桶在那邊。 | Don't just throw your rubbish anywhere; the bin is over there.
+n: 別亂丟垃圾，垃圾桶在那邊。 | Don't just throw your garbage anywhere; the trash can is over there.
 q: 是誰把我的書亂放的？ | Who left my books lying all over the place?
 m: 他寧可在家睡覺，也不要出去亂花錢。 | He would rather stay home and sleep than go out and throw his money around. | g36-5
 

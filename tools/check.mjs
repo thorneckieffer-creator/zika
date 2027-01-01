@@ -194,6 +194,12 @@ if (WORDS && BOOKS) {
     perLesson[w.l] = (perLesson[w.l] || 0) + 1;
   }
   for (let l = 1; l <= maxLn; l++) if (!perLesson[l]) fail(`WORDS: lesson ${l} has no words`);
+  /* one character, two simplified forms: one of the words is spelt with another character in China (想像 → 想象) and belongs in SIMP_SPELT (js/chars.js).
+     著 is both by right (隨著 → 随着, 著名 → 著名) */
+  { const spelt = (read('js/chars.js').match(/const SIMP_SPELT=\[(.*?)\]/) || [])[1] || '', forms = {};
+    for (const w of WORDS) { const s = w.s || w.t; if (s.length !== w.t.length || spelt.includes(`'${w.t}'`)) continue;
+      [...w.t].forEach((c, i) => { if (/\p{Script=Han}/u.test(c)) ((forms[c] ||= {})[[...s][i]] ||= []).push(w.t); }); }
+    for (const c in forms) if (c !== '著' && Object.keys(forms[c]).length > 1) fail(`WORDS: ${c} has two simplified forms: ${Object.entries(forms[c]).map(([f, ws]) => `${f} in ${ws[0]}`).join(', ')}; see SIMP_SPELT in js/chars.js`); }
   const titles = (course.match(/const LESSON_TITLES\s*=\s*\{([^\n]*)\};/) || [])[1] || '';
   for (let l = 1; l <= maxLn; l++) if (!new RegExp(`(^|[,{])${l}:"`).test(titles)) fail(`LESSON_TITLES: lesson ${l} has no title`);
 
