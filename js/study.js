@@ -215,7 +215,7 @@ function sdScreen(){
   if(SD.paused)return '';
   if(view==='rev'){
     if(TS.on)return !TS.cur?'':TS.kind==='read'?'r':TS.src==='again'?laTime():TS.kind==='new'||TS.kind==='pend'?sdWordKind(TS.cur):'w';
-    return !cur?'':modeOf(cur)==='prod'?'w':'r';
+    return cur?'r':'';
   }
   if(view==='gram')return 'g';   /* reading a grammar point is study too */
   if(view==='drill'&&drillMode==='reh'&&(RH.phase==='mark'||RH.phase==='ask'))return 'w';   /* checking what he wrote */

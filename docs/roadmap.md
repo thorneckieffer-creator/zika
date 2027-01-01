@@ -94,7 +94,6 @@ Carried over from the notes of v79 to v104, where each was written down as small
 Structure:
 
 - **Take out what is dead**, from the list in [dead-code.md](dead-code.md): prompt 20, part 4, after 4 January.
-- **Build the old-book review and the Drill tab directly**, in one pass, as Today (v69) and Settings (v77) are: `renderRev` and `renderDrill` still build a page and then add to it.
 - **Scenarios for what the harness never reaches**: [dead-code.md](dead-code.md) lists the functions no scenario calls; the exam's marking and undo are the largest (the tone coach with a recorded take has steps since v125).
 - **Load the course on demand.** `data/usage.js` waits for the first card since v97; the rest (levels, grammar, components, words) is still read at the start. Only if a measurement on his phone ever says start-up is slow (v75 measured 122 ms with the CPU slowed four times). A learner on Book 1 does not need Book 3: split `data/` by book and fetch what the learner's position needs.
 - **Modules.** The scripts share one global scope and inline `onclick` handlers call functions by name. Moving to ES modules would let a file say what it uses; it means replacing the inline handlers first.

@@ -36,7 +36,7 @@ Because the scope is shared, a function in any file can call a function in any o
 | `slips.js` | Your slips (`sl*`, v96): what makes and closes one, the stroke named by its shape and place, the strokes by which two characters differ, the round, and the line in the dictionary. |
 | `ask.js` | Ask Claude (`ak*`, v96): the question's text, the link to claude.ai and Copy the question, on a dictionary entry, a grammar point and a sentence he got wrong. |
 | `pad.js` | The writing pad (`pd*`, v95): the boxes, the pen and the finger, Check and what it says, the grade it suggests, the miss written again, the kept ink. The sitting, the rehearsal and the mock test show it. |
-| `review.js` | The FSRS review of the older books and the grammar: queue for the session, the card, grading, undo, the session summary. `startReview()` hands the Review tab to the day's set when there is one. |
+| `review.js` | The FSRS review of the older books: queue for the session, the card, grading, undo, the session summary. Only reading cards with a grade come to it (`queueWords`); what is new or written is the day's set. `startReview()` hands the Review tab to the day's set when there is one. |
 | `sitting.js` | The day's set as a sitting (`tmSit*`): the next word in the fixed order, the card, the front (`tmFront`: pinyin, the meaning one tap away, the homophone hint), the three grades, exact undo, the rung dots (`tmDots`), the end of a session (`tmSitDone`, v92: what was done, Keep going, Done, and what else there is) and its three offers. |
 | `library.js` | Library search and lesson lists, triage, word rows, confidence levels, the dialogue map. |
 | `brain.js` | The Brain views, the time-lapse, word-type categories, phonetic series. |
@@ -82,7 +82,7 @@ Every change to `S` ends in `save()`. Many changes in one tick make one write (`
 
 ## One definition per function
 
-Until November 2026 the app was version blocks, each wrapping or replacing earlier functions; fifty functions carried 129 layers. Every function now has one definition. `renderSet`, `renderRev` and `renderDrill` still read as steps in the order the versions added them (build the page, then insert, move or remove parts of it); rewriting each as one direct build is on the [roadmap](roadmap.md). Do not add a wrapper again: change the function, or add a step to it.
+Until November 2026 the app was version blocks, each wrapping or replacing earlier functions; fifty functions carried 129 layers. Every function now has one definition. A screen is built in one pass: its function writes the whole page once, and none paints a page and then inserts, moves or removes parts of it, with two exceptions: Grammar puts the row about a question just asked to Claude above whichever view it painted (`gramPaint`), and an answer of the day's set that is too tall gives up parts once its height is known (`tmSitFit`) (Today since v69, Settings since v77, Drill since v122, the older books' review since v127). Do not add a wrapper or a second pass: change the function.
 
 **A drill that takes over the Drill tab** (Stories, 用法) registers once: `DRILL_SCREENS[mode] = {start, render}` at the end of its file, plus its line in `DMODES` (`js/drills.js`). `start()` sets `drillMode` and calls `go('drill')`; `render()` paints `#vDrill` while `dq` is null.
 

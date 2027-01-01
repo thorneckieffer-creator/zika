@@ -267,7 +267,6 @@ export const scenarios = [
     { name: 'front', js: `revOld()` },
     ...[3, 1, 4, 2, 3, 3, 1, 3].flatMap((g, i) => [{ name: `card${i}-answer`, js: `reveal()`, noShot: i > 2 }, { name: `card${i}-grade${g}`, js: `grade(${g}); __tick(20000)`, noShot: i > 2 }]),
     { name: 'undo', js: `doUndo()`, noShot: true }, { name: 'undo-again', js: `doUndo()`, noShot: true },
-    { name: 'know', js: `skipKnown('k')`, noShot: true }, { name: 'mastered', js: `skipKnown('m')`, noShot: true },
     { name: 'next-day', js: `__tick(${DAY}); go('home')` }, { name: 'next-day-review', js: `revOld(); reveal()` },
   ] },
 

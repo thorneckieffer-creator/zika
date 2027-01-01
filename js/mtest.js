@@ -78,11 +78,6 @@ function mtUndo(){const u=MT.stack.pop();if(!u)return;const T=mtGet();sdUndo(u.s
 /* counts per pile, for the whole test or one lesson; w = can read but not write, x = cannot read yet */
 function mtStats(ln){const T=mtGet();const ids=T.order.length?T.order:mtWords();const sub=ln?ids.filter(id=>byId[id].l===ln):ids;const n={m:0,r:0,l:0,b:0,s:0,h:0,todo:0};sub.forEach(id=>{const r=T.res[id];if(r)n[r]++;else n.todo++;});n.n=sub.length;n.done=n.n-n.todo;n.w=n.r+n.l;n.x=n.b+n.s+n.h;return n;}
 function mtRender(){
-  mtRenderBase();
-  mtRenderLookup();
-}
-/* a function of its own, so that its early return ends only this step */
-function mtRenderBase(){
   const el=document.getElementById('vDrill'),T=mtGet();
   const wid=T.order[T.i],w=wid&&byId[wid];
   const tot=mtStats(),lessons=[];for(let l=T.lo;l<=T.hi;l++)lessons.push(l);
@@ -102,17 +97,13 @@ function mtRenderBase(){
     <div class="meaning" style="font-size:var(--fs4)">${esc(w.m)}</div>
     <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}</div>
     ${r?`<div class="bigzh zh" style="font-size:56px;margin-top:4px">${dcZh(w.t)}</div>${S.settings.strokeAnim?`<div id="strokeHost" class="strokerow">${strokeRoom(w.t.split('（')[0])}</div>`:''}${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`:''}
-  </div>
+  ${r?lookupRow(w.t):''}</div>
   ${r?`<div class="grades mt3">${MT_GRADES.map(g=>`<button${g.r==='h'?' data-sw="l"':g.r==='m'?' data-sw="r"':g.r==='r'?' data-sw="u"':''} onclick="mtMark('${g.r}')"><span class="${g.k}">${g.t}</span><span class="iv">${lad?(g.r==='m'?'a write · next rung':'not written · write it again'):g.iv}</span></button>`).join('')}</div>
     <div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>1</kbd>–<kbd>6</kbd> in the same order · </span>${left}</div>`
   :`<div style="margin-top:16px"><button class="btn big" onclick="MT.revealed=true;mtRender()">Show the character</button></div><div class="small muted" style="text-align:center;margin-top:8px"><span class="kbh"><kbd>space</kbd> · </span>${left}</div>`}`;
   if(r&&S.settings.strokeAnim&&document.getElementById('strokeHost'))try{renderStrokes('strokeHost',w.t.split('（')[0],{});}catch(e){}
   if(!r)shWarm();
   if(!r&&S.settings.autoplayAudio&&MT.lastSpoken!==wid){MT.lastSpoken=wid;setTimeout(()=>speakWord(wid),200);}
-}
-/* a function of its own, so that its early return ends only this step */
-function mtRenderLookup(){
-  try{if(!MT.revealed)return;const T=mtGet(),wid=T.order[T.i];const st=document.querySelector('#vDrill .stage');if(wid&&st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(byId[wid].t));}catch(e){}
 }
 /* the lessons before the crash course: every word not parked yet is marked known, ★ (the sheet that offers it asks first) */
 function mtOwnEarly(){

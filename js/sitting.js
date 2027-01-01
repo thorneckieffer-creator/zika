@@ -149,7 +149,7 @@ function tmFront(w,peek,onPeek,on){
       <div class="pyline wfront">${tonePinyin(esc(w.p))}</div>
       ${twin&&!peek?`<div class="twin" title="another word you have met is said the same way: this is the one meant">${esc(twin)}</div>`:''}
       ${peek?`<div class="meaning peeked">${esc(w.m)}</div><div class="small muted">best grade now ~ Shaky</div>`:`<div><span class="link small" onclick="${onPeek}">meaning</span></div>`}
-      ${window.usHint?usHint(w):''}${on||''}`;
+      ${usHint(w)}${on||''}`;
 }
 
 
@@ -199,7 +199,7 @@ function tmSitWrite(w){
       <div class="pos" style="text-align:center">${esc(w.m)}</div>
       <div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${tcMicBtn(w.id)}${awBtn(w.t,w.p)}${lvChipW(w)}</div>${snCollo(w)}
       ${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}</div>
-      <div class="ts-side">${compLines(w.t)}${window.usBlock&&!w.mine?usBlock(w):''}</div>`;
+      <div class="ts-side">${compLines(w.t)}${w.mine?'':usBlock(w)}</div>${lookupRow(w.t)}`;
   const cap=capped?`<div class="small muted" style="text-align:center;margin-top:8px">You looked at the meaning: ~ Shaky is the best this card can get.</div>`:'';
   const grades=look
     ?`<div class="grades g1w"><button data-sw="r" onclick="laSeen()"><span class="g3">${pdHere()?'Copy it':'Copied'}</span><span class="iv">asked from memory a few words later</span></button></div>
@@ -248,7 +248,6 @@ function tmSitRender(){
   if(read)rfSaySoon(w);
   else if(TS.revealed){
     if(S.settings.strokeAnim&&document.getElementById('strokeHost'))renderStrokes('strokeHost',w.t.split('（')[0],{});
-    try{const st=el.querySelector('.stage');if(st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(w.t));}catch(e){}
     if(S.settings.strokeAnim)ensureHW().then(tmSitFit); else tmSitFit(); if(kind==='look')say();   /* once the stroke boxes are in: renderStrokes asked first, so they are */
   }else say();
   if(!TS.revealed)shWarm();

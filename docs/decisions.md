@@ -4,6 +4,15 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v127, the older books' review is built in one pass
+
+Prompt 17, part F, item 8: "Settings, then Review, then Drill, each built in one pass". No change on screen.
+
+- **Settings and Drill needed nothing more.** `renderSet` has been one direct build since v77, which the notes did not say, and `renderDrill` since v122, when every drill went into the frame.
+- **The review was five functions, each adding to the page the one before had painted** (`renderRevBase`, then motion, session, dictation and look-up). It is one page now (`renderRev`), with the end of a session beside it (`revEnd`): 199 lines became 124.
+- **Half of what it built could never be seen.** `queueWords` hands this review only words with a reading grade, so a card to be written and a card never met do not come to it: the day's set does both since the term system. Those halves, the hint, "skip, I know this", the count of new cards and a setting nothing sets (`prodAudio`) went with them rather than being built again.
+- **The crash course's own steps** (`mtRender`) and the look-up row under the day's set were painted and then added to in the same way, and are written in one go too.
+
 ## 2027-01-02 — v126, the dictionary: common words first, simplified, a tap in an example
 
 Prompt 17, part F, item 6.
