@@ -1512,7 +1512,15 @@ export const scenarios = [
         const c = [...document.querySelectorAll('#vGram .sn-pat')].find(x => /Corrected in class/.test(x.textContent)); C.ok(c && c.querySelector('.sn-fixes .no') && c.querySelector('.sn-fixes .ok'), 'no ✗ → ✓ list on ' + gid);
         c.scrollIntoView(); return [gid, c.querySelector('.sn-fixes').textContent.replace(/\\s+/g, ' ').slice(0, 160)]` },
     { name: 'grammar-fix-it', js: `const c = [...document.querySelectorAll('#vGram .sn-pat')].find(x => /Corrected in class/.test(x.textContent)); [...c.querySelectorAll('.btn')].find(b => /改一改/.test(b.textContent)).click(); await C.wait();
-        C.ok(view === 'drill' && SN.R && SN.R.mode === 'fix' && SN.R.qs.every(q => q.s.fix), 'Fix it did not start from the card'); return [SN.R.title, SN.R.qs.length]` }] },
+        C.ok(view === 'drill' && SN.R && SN.R.mode === 'fix' && SN.R.qs.every(q => q.s.fix), 'Fix it did not start from the card'); return [SN.R.title, SN.R.qs.length]` },
+    /* v119: a correction whose reason the class notes give, and its pattern: both under her version, both on the list of his mistakes */
+    { name: 'fix-it-says-why', js: `snExit(); const X = SENTENCES.x, L = shLesson(), g = GRAMMAR[L][0].id, n = X.length; await gqLoad(); C.ok(snIdx().fix.every(f => typeof f.why === 'string'), 'a correction without its reason is not one without');
+        X.push(['我昨天不去學校', ['我昨天沒去學校', '昨天我沒去學校'], L, g, 'It did not happen, so 沒 and not 不.', 1]); SNX = null; snBegin('fix', [snQ('fix', snIdx().fix[n])], 'week', '', 'gram'); await C.wait(); const t0 = document.getElementById('vDrill').textContent;
+        C.ok(!/沒 and not 不/.test(t0) && !t0.includes(gqCond(g)), 'the reason or the condition gives the answer away'); snShow(); const t = document.getElementById('vDrill').textContent;
+        C.ok(document.querySelector('#vDrill .sn-why').textContent === 'It did not happen, so 沒 and not 不.' && gqCond(g) && t.includes(gqCond(g)), 'her version came without the reason and the condition'); C.ok(document.documentElement.scrollWidth <= innerWidth, 'it scrolls sideways');
+        snMark(false); const r = Object.values(S.mis).find(r => r.w === '我昨天不去學校'); C.ok(r && r.y === 'It did not happen, so 沒 and not 不.' && r.p === g && r.o === 'c', 'not on his list with the reason and the pattern: ' + JSON.stringify(r)); return t.replace(/\\s+/g, ' ')` },
+    { name: 'the-card-says-why', js: `snExit(); const L = shLesson(), g = GRAMMAR[L][0].id; go('gram'); gramView = 'lesson'; gramLesson = L; gramOpen = { 0: true }; renderGram(); await C.wait(); const c = document.querySelector('#vGram .sn-fixes'); C.ok(c && /It did not happen, so 沒 and not 不/.test(c.textContent), 'the card gives no reason');
+        C.ok([...document.querySelectorAll('#vGram .sn-fixes > div')].every(d => d.textContent.trim()), 'an empty line'); SENTENCES.x.pop(); SNX = null; c.scrollIntoView(); return c.textContent.replace(/\\s+/g, ' ')` }] },
 
   /* ---- v76, lesson tests, the review sweep, not losing a day to sync ---- */
   /* The whole term on the teacher's 進度表, day by day, every day's set done: the mock test three days before Lesson 1's

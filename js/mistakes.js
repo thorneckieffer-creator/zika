@@ -147,7 +147,7 @@ function msPut(w,r,y,o,p){
   const hers=b&&o!=='c'&&snReady()&&snIdx().fix.find(f=>msBare(f.wrong)===b);
   if(id)row=Object.assign(msAlso(R[id],x),{n:(R[id].n||1)+1});
   else{
-    row=hers?Object.assign(msAlso({k:'m',w,r:hers.right.join(' ／ '),o:'c'},x),{d:today,n:1}):Object.assign({d:today,n:1},x);
+    row=hers?Object.assign(msAlso({k:'m',w,r:hers.right.join(' ／ '),o:'c',p:hers.cond,y:hers.why},x),{d:today,n:1}):Object.assign({d:today,n:1},x);
     for(let t=now;R[id='m'+t.toString(36)];t++);
   }
   if(p)Object.assign(row,{p,g:0}); else if(!row.p){const q=msGuess(w,r,shLesson())[0];if(q)Object.assign(row,{p:q,g:1});}
@@ -173,7 +173,7 @@ function msOfPair(w,q,mine){
    only when the blank is the pattern's own word: `p` empty says so, and then none is guessed (msCatch) */
 function msOfSn(q){
   const s=q.s;
-  if(q.mode==='fix')return {k:'x',o:'c',w:s.wrong,r:s.right.join(' ／ '),p:''};   /* its pattern was guessed from her words: none rather than a wrong one */
+  if(q.mode==='fix')return {k:'x',o:'c',w:s.wrong,r:s.right.join(' ／ '),p:s.cond,y:s.why};   /* a pattern the notes name, and never the one guessed from the words */
   if(!['build','fill','tran'].includes(q.mode))return null;
   const p=s.g||(s.key.startsWith('g:')?s.key.slice(2):''), at=q.mode!=='fill'||p&&GP[p]&&(GP[p].p.tgt||[]).some(t=>t.includes(q.t)||(t.length>1?q.t.includes(t):q.t.endsWith(t)));   /* 當成 is V + 成, 成本 is not */
   return {k:'s',w:q.mode==='build'?q.mine.join(''):q.mode==='fill'?q.pre+q.chosen+q.post:q.mine,r:s.zh,e:s.en,p:at?p:''};

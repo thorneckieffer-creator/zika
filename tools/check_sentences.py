@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applib  # noqa: E402
 from check_usage import Reader, head_of, frame_of, word_groups, said_tones, plain, tone, NUM  # noqa: E402
+from class_files import Class  # noqa: E402
 from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 
 ROOT = applib.ROOT
@@ -346,94 +347,25 @@ def main():
             else:
                 problems.append(f'{at}: "{field}:" is not 搭配:, 比一比: or 台灣:')
 
-    # the class's sentences and corrections (tools/content/class/, written by another session from his class notes).
-    # She is the authority: a sentence is never reworded and the vocabulary and reading rules only warn. Rows carry a
+    # the class's sentences and corrections (tools/content/class/, read by tools/class_files.py, which names the lines it leaves
+    # out). She is the authority: a sentence is never reworded, and the vocabulary and reading rules only warn. Rows carry a
     # ninth field, 1 for 老師 (she said it or recast it), 2 for 同學 (a classmate's sentence she accepted).
-    warns, fixes = [], []
-    heads = {}
-    for gid, gl_ in gram_l.items():
-        g = next(x for x in GRAMMAR[str(gl_)] if x['id'] == gid)
-        heads[gid] = (gl_, g['t'].split(' · ')[0])
-    def gram_of_tag(tag, L):
-        """the grammar point a class file names (……的話, 不管…都, 恐怕／怕), among its lesson's: by its characters"""
-        if not tag:
-            return ''
-        first = re.split(r'[／/]', tag)[0]
-        a_ = ''.join(HAN.findall(first))
-        for gid, (gl_, h) in heads.items():
-            b_ = ''.join(HAN.findall(h))
-            if gl_ == L and a_ and b_ and (a_ == b_ or a_ in b_ or (len(b_) >= 2 and b_ in a_)):
-                return gid
-        return ''
-    def pat_of(h):
-        """a grammar point's head as a pattern its pieces in order: 受到（…的）影響 → 受到.*?影響; None when too loose"""
-        h = re.sub(r'（[^）]*）', '…', h)
-        if 'vs' in h:
-            return None
-        pieces = []
-        for piece in re.split(r'…+|\s\+\s|\+', h):
-            alts = [''.join(HAN.findall(x)) for x in piece.split('/')]
-            alts = [x for x in alts if x]
-            if alts:
-                pieces.append('(' + '|'.join(map(re.escape, alts)) + ')')
-        if not pieces or (len(pieces) == 1 and len(pieces[0]) <= 3 and pieces[0][1] in '是上成說談'):
-            return None
-        return re.compile('.*?'.join(pieces))
-    pats = {gid: pat_of(h) for gid, (_l, h) in heads.items()}
-    CLASS = ROOT / 'tools' / 'content' / 'class'
-    people = [w['t'] for w in WORDS if re.search(r'^a (woman|man) from', w['m'])
-              or (re.search(r'name of a', w['m']) and not re.search(r'place|district|area|city|mountain|county|town', w['m']))]
-    names = sorted(set(people) | {t[-2:] for t in people if len(t) >= 3}, key=len, reverse=True)   # 馬安同 and 安同
-    for f in sorted(CLASS.glob('B*-L*.txt')) if CLASS.exists() and not a.file else []:
-        fm = re.fullmatch(r'B(\d+)-L(\d+)(-corrections)?', f.stem)
-        if not fm:
-            continue
-        L = gl(int(fm.group(1)), int(fm.group(2)))
-        covered_cls = L
-        for n, raw in enumerate(f.read_text(encoding='utf-8').split('\n'), 1):
-            line = raw.strip()
-            if not line or line.startswith('#'):
-                continue
-            at = f'class/{f.name}:{n}'
-            parts = [x.strip() for x in line.split('|')]
-            for nm in names:
-                if any(nm in x for x in parts[:1] + parts[1:2] if fm.group(3)) or (not fm.group(3) and nm in parts[0]):
-                    problems.append(f'{at}: a name ({nm}): replace it with 同學 — {parts[0]}')
-            if fm.group(3):                              # what a student said | what she changed it to (／ two versions)
-                if len(parts) != 2 or not all(parts):
-                    problems.append(f'{at}: wants "what was said | what she changed it to"'); continue
-                right = parts[1].split('／')
-                gid = ''
-                best = 0
-                for g_, (gl_, h) in heads.items():
-                    if gl_ != L or not pats[g_]:
-                        continue
-                    if any(pats[g_].search(r) for r in [parts[0]] + right) and len(pats[g_].pattern) > best:
-                        gid, best = g_, len(pats[g_].pattern)
-                fixes.append([parts[0], right, L, gid])
-                continue
-            if len(parts) != 6:
-                problems.append(f'{at}: wants six fields: Chinese | pinyin | English | target | grammar | source'); continue
-            zh, py, en, tg, gtag, src = parts
-            if src not in ('老師', '同學'):
-                problems.append(f'{at}: source is 老師 or 同學, not {src}')
-            if not py:
-                problems.append(f'{at}: no pinyin (fill it, check it by hand, write it back)'); continue
-            if not en:
-                problems.append(f'{at}: no English')
-            want = reader.read(zh)[1]
-            seg = ' '.join(t[3] for t in reader.toks)
-            un = sorted({c for c in han(zh) if c not in met[L] and c not in NUM})
-            if un:
-                warns.append(f'{at}: characters not met by its lesson: {" ".join(un)} — {zh}')
-            if norm_py(py) != norm_py(want):
-                warns.append(f'{at}: pinyin differs from the course reading ({want}) — kept as written: {py}')
-            gid = gram_of_tag(gtag, L)
-            cands = [w for w in byT.get(tg, []) if w['l'] <= L] or [w for w in WORDS if w['t'] == tg and w['l'] <= L]
-            key = max(cands, key=lambda w: w['l'])['id'] if cands else ('g:' + gid if gid else 'cl:' + tg)
-            if tg and tg not in zh and not re.search('.*?'.join(map(re.escape, [x for x in re.split(r'[…．.\s]+', tg) if x])), zh):
-                warns.append(f'{at}: its target {tg} is not in it — {zh}')
-            out.append([seg, py, en, L, key, gid, '', '', 1 if src == '老師' else 2])
+    cls = Class() if not a.file else None
+    warns, fixes = [], cls.corrections if cls else []
+    for x in cls.sentences if cls else []:
+        zh, tg, L = x['zh'], x['tg'], x['L']
+        want = reader.read(zh)[1]
+        seg = ' '.join(t[3].replace(' ', '\u00a0') for t in reader.toks)      # Harry Potter keeps its space: the app cuts at the plain ones
+        un = sorted({c for c in han(zh) if c not in met[L] and c not in NUM})
+        if un:
+            warns.append(f'{x["at"]}: characters not met by its lesson: {" ".join(un)} — {zh}')
+        if norm_py(x['py']) != norm_py(want):
+            warns.append(f'{x["at"]}: pinyin differs from the course reading ({want}) — kept as written: {x["py"]}')
+        cands = [w for w in byT.get(tg, []) if w['l'] <= L] or [w for w in WORDS if w['t'] == tg and w['l'] <= L]
+        key = max(cands, key=lambda w: w['l'])['id'] if cands else ('g:' + x['g'] if x['g'] else 'cl:' + tg)
+        if tg and tg not in zh and not re.search('.*?'.join(map(re.escape, [y for y in re.split(r'[…．.\s]+', tg) if y])), zh):
+            warns.append(f'{x["at"]}: its target {tg} is not in it — {zh}')
+        out.append([seg, x['py'], x['en'], L, key, x['g'], '', '', 1 if x['src'] == '老師' else 2])
     ncls = sum(1 for r in out if len(r) > 8)
 
     if a.list:

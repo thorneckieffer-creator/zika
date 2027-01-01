@@ -6,7 +6,7 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 **Since 10 December 2026 the app is built for one learner and one term** ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). Everything about other users, the backend and the voice rebuild is parked where it stands, with nothing deleted.
 
-**Under way: prompt 17, grammar that sticks** ([prompts/README.md](prompts/README.md)). Release A, questions that test the rule, is v115; release B, grammar that comes back by itself, is v116. Release C, one list of his mistakes, is v117. Release D, his own sentences and the speaking exam, is v118; checking them inside the app is his decision ([costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). Next is release E, lessons from class.
+**Under way: prompt 17, grammar that sticks** ([prompts/README.md](prompts/README.md)). Release A, questions that test the rule, is v115; release B, grammar that comes back by itself, is v116. Release C, one list of his mistakes, is v117. Release D, his own sentences and the speaking exam, is v118; checking them inside the app is his decision ([costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). Release E, a new lesson's class notes in one command, is v119 (`node tools/class_in.mjs`, [content.md](content.md#his-classs-sentences-v73)). Next is part F: two weeks as him, then the list in the prompt (not its item 7, which prompt 21 does).
 
 ## The term system (Thorne, 10 December 2026)
 

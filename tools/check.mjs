@@ -133,7 +133,7 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
     for (const g in SN.t || {}) if (!gids.has(g)) fail(`data/sentences.js: a trap for ${g}, which is not a grammar point`);
     for (const id in SN.p || {}) if (!ids.has(id)) fail(`data/sentences.js: a word page for ${id}, which is not a course word`);
     (SN.s || []).forEach((r, i) => { if (r.length > 8 && r[8] !== 1 && r[8] !== 2) fail(`data/sentences.js: class sentence ${i} has no source (1 老師, 2 同學)`); });
-    (SN.x || []).forEach((x, i) => { if (!Array.isArray(x) || !x[0] || !Array.isArray(x[1]) || !x[1].length || !(x[2] > 0) || (x[3] && !gids.has(x[3]))) fail(`data/sentences.js: correction ${i} is not [said, [her version], lesson, grammar id]`); });
+    (SN.x || []).forEach((x, i) => { if (!Array.isArray(x) || !x[0] || !Array.isArray(x[1]) || !x[1].length || !(x[2] > 0) || (x[3] && !gids.has(x[3])) || (x.length > 4 && (x.length > 6 || typeof x[4] !== 'string' || (x.length === 6 ? x[5] !== 1 || !x[3] : !x[4])))) fail(`data/sentences.js: correction ${i} is not [said, [her version], lesson, grammar id, the reason, 1 when the notes name the pattern]`); });
   }
 }
 /* the grammar questions (v115): loaded on demand; every Book 3 point has its condition and its questions, and each question is whole.
@@ -382,6 +382,9 @@ try {
   else note('tone coach: 12 synthetic tones and 36 two-syllable takes heard right at three voices; octave fall kept, octave flicker repaired');
 } catch (e) { fail('tone coach self-test could not run: ' + e.message); }
 
+/* ---------- what was said in class (tools/content/class/): the reader of its files, and the lines the app does not have ---------- */
+try { const out = execFileSync('python3', [join(root, 'tools/class_files.py'), 'check'], { stdio: 'pipe' }).toString().trim(); if (out) note(out); }
+catch (e) { fail('class files self-test (python3 tools/class_files.py selftest):\n      ' + String(e.stderr || e.message).trim().split('\n').slice(-3).join('\n      ')); }
 /* ---------- how grammar comes back (js/gramknow.js): the days between, a miss, an old answer, the order of a visit ---------- */
 try { execFileSync(process.execPath, [join(root, 'tools/gram_sim.mjs'), 'selftest'], { stdio: 'pipe' }); note('grammar: 3, 7, 14, 28 days, a miss back to the start, this week\'s patterns first'); }
 catch (e) { fail('grammar self-test (node tools/gram_sim.mjs selftest):\n      ' + String(e.stderr || e.message).trim().split('\n').join('\n      ')); }

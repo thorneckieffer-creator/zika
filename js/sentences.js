@@ -14,7 +14,8 @@
    Since v73 the rows include the sentences of his class (tools/content/class/): a ninth field, 1 when the teacher said
    it or recast it (tagged 老師), 2 for a classmate's sentence she accepted; they come first in a round for their lesson,
    on their word's page and on their grammar point's card. SENTENCES.x holds her corrections, [what a student said,
-   [what she changed it to, …], lesson, grammar id or ''], for 改一改 Fix it and the ✗ → ✓ list on a grammar card.
+   [what she changed it to, …], lesson, grammar id or '', why, 1 when the class notes name the pattern (v119; both only
+   where they are there)], for 改一改 Fix it and the ✗ → ✓ list on a grammar card.
 
    The drill is one tile, five modes, rounds of ten: 排一排 build it, 填一填 fill it, 聽一聽 hear it and write it, 說一說 say it
    back, 翻一翻 say it in Chinese. A sentence is never shown before its lesson (shLesson), and a Core 1000 sentence only
@@ -38,7 +39,7 @@ function snLoad(){
 function snIdx(){
   if(SNX)return SNX; if(!snReady())return null;
   const list=SENTENCES.s.map((r,i)=>{const seg=String(r[0]).split(' ');return {i,seg,zh:seg.join(''),py:r[1],en:r[2],L:r[3],key:r[4],g:r[5]||'',alt:r[6]||'',apy:r[7]||'',src:r[8]===1?'老師':r[8]===2?'同學':''};});
-  const fix=(SENTENCES.x||[]).map((x,k)=>({i:'x'+k,fix:true,wrong:x[0],right:x[1],zh:x[1][0],seg:[x[1][0]],py:'',en:'',L:x[2],key:'x:'+k,g:x[3]||'',alt:'',apy:'',src:'老師'}));
+  const fix=(SENTENCES.x||[]).map((x,k)=>({i:'x'+k,fix:true,wrong:x[0],right:x[1],zh:x[1][0],seg:[x[1][0]],py:'',en:'',L:x[2],key:'x:'+x[0],g:x[3]||'',why:x[4]||'',cond:x[5]===1&&x[3]||'',alt:'',apy:'',src:'老師'}));
   SNX={list,fix}; return SNX;
 }
 const SN_WORD=/[㐀-鿿A-Za-z0-9]/;
@@ -129,7 +130,7 @@ function snRun(mode,scope,n,title,back){
 }
 function snBegin(mode,qs,scope,title,back){
   if(!qs.length){toast('No sentences for that yet');return;}
-  recKill(); recState=null; SN.R={mode,qs,k:0,ok:0,title:title||'',scope}; if(back)SN.back=back;
+  recKill(); recState=null; SN.R={mode,qs,k:0,ok:0,title:title||'',scope}; if(back)SN.back=back; if(mode==='fix')gqLoad();   /* a pattern's condition, under her version */
   drillMode='sn'; dq=null; if(view!=='drill')go('drill'); else renderDrill();
 }
 function snStart(){snRun(SN.mode,SN.scope,10);}
@@ -290,7 +291,8 @@ function snRender(){
       ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it right, or write it…"></textarea>
         <div class="qfoot"><button class="btn big" onclick="snShow()">Show how she put it</button></div>`
       :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}
-        <div class="sn-right">${s.right.map(r=>`<div class="zh">${snSrc(s)}✓ ${dcZh(r)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(r).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>`).join('')}</div>${snGramLine(s)}
+        <div class="sn-right">${s.right.map(r=>`<div class="zh">${snSrc(s)}✓ ${dcZh(r)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(r).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>`).join('')}</div>${s.why?`<div class="sn-why">${esc(s.why)}</div>`:''}
+        ${gqCond(s.cond)?`<div class="gr-when"><b>What has to be true:</b> ${esc(gqCond(s.cond))}</div>`:''}${snGramLine(s)}
         ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
   }else{
     body=`<div class="qen sn-en">${esc(s.en)}</div>
@@ -396,7 +398,7 @@ function snPatCard(p,kinds){
   return `<div class="sn-pat">${trap?`<div class="notebox trap"><b>The trap</b> ${esc(trap)}</div>`:''}
     ${ss.length?`<div class="dc-lab">${kinds?'From class':'Three models'}</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}`:''}${kinds}
     ${all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
-    ${fx.length?`<div class="dc-lab">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
+    ${fx.length?`<div class="dc-lab">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span>${f.why?`<div class="muted">${esc(f.why)}</div>`:''}</div>`).join('')}</div>
     <button class="btn sm ghost" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;
 }
 

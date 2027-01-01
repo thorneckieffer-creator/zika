@@ -4,6 +4,19 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v119, a new lesson's class notes in one command
+
+Prompt 17, release E ([content.md](content.md#his-classs-sentences-v73)). Class notes came in for Lessons 1 to 3 by hand, with four builders that each read the files in their own way and stopped at the first bad line.
+
+- **One reader and one command** (`tools/class_files.py`, `tools/class_in.mjs`). A new lesson is its files and one line in the terminal; no code knows which lessons there are.
+- **A bad line is left out, not a reason to stop.** The files are written in the evening after class, by another session. A lesson with one slip in it should still be in the app the next morning, and the report and the release check both keep naming the line.
+- **Pinyin is filled in only where two sources agree**, the course's readings and the dictionary's. One source alone was wrong in 1 line of 30, and a wrong reading would be learned. What they do not agree on waits for a person, about one line in four.
+- **The pattern and the reason of a correction are optional and go at the end of the line**, so the old files stay valid. A pattern that is named wins over the guess, and may be of an earlier lesson; the guess stays within the lesson.
+- **The reason is shown under her version and never before.** In 改一改 the pattern's condition stands there too, but only when the class notes name the pattern. The guess finds a pattern's words in the sentence, which is often not what she corrected (好不容易才睡覺 → 睡著), and once it was not even the pattern (交不到朋友 and 不到三天). A rule under the wrong sentence teaches something false.
+- **A name the course does not know is asked about, not left out.** The command knows the people of the book; a classmate it can only suspect, from a family name no word explains or a capital inside the pinyin. None of the 4,492 sentences in the app raises the question. The README said it caught names, and the checker wrote three that went in without a word; now it says whose job it is.
+- **On the list of mistakes too, only a pattern the notes name.** Since v117 a 改一改 correction is there without one; named in the notes, it brings its condition and the reason with it.
+- **No files for Lesson 4 or later were there on 2 January**, so this release brings in no new lesson. It was tried with made-up ones.
+
 ## 2027-01-01 — v118, his own sentences
 
 Prompt 17, release D ([feature-map.md](feature-map.md), [study-data.md](study-data.md#his-own-sentences), [costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). He made a sentence under every pattern and nobody ever said whether it was right.

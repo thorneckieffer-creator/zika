@@ -1174,6 +1174,7 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .sn-alt{border-top:1px dashed var(--line2);margin-top:8px;padding-top:4px}
 .sn-alt .lab{text-align:center;margin:0}
 .sn-g{text-align:center;margin-top:4px}
+.sn-why,.sn-box .gr-when{text-align:center;font-size:var(--fs2);line-height:1.5;margin:0 0 6px;overflow-wrap:anywhere}
 .sn-rec{flex-wrap:wrap}
 .sn-col{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs3);padding:2px 8px}
 /* an entry with a page for each of two words: whose page it is, then the page without a second rule */

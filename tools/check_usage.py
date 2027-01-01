@@ -289,7 +289,7 @@ class Reader:
         forced, clean = {}, ''
         i = 0
         while i < len(text):
-            m = re.match(r'\(([^)]+)\)', text[i:])
+            m = re.match(r'\(([^)㐀-鿿]+)\)', text[i:])       # 他(的)手機 is hers, and stays
             if m and clean:
                 forced[len(clean) - 1] = m.group(1)
                 i += m.end()

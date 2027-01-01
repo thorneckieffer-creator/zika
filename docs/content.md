@@ -249,8 +249,14 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 
 `tools/content/class/` holds what his teacher said and corrected, Book 3 lesson by lesson, written by his consulting session from his class notes (its README says how). This session never writes them, except the pinyin column, which it fills and checks.
 
+**A new lesson, or more lines of an old one: `node tools/class_in.mjs`** (v119). It reads every file, reports, builds `data/sentences.js`, `data/classwords.js`, `data/categories.js` and what else counts on them, stamps, and runs the release check; what is left is a release like any other. `--look` only reports, `--look FOLDER` on files that are somewhere else, `--all` prints every line of the report.
+
+- **One reader, `tools/class_files.py`**, for all four builders. A line that does not fit is left out and named, and the rest goes in: one slip never holds a lesson back. The release check names the files with lines the app does not have.
+- **Empty pinyin** is filled in when the course and `assets/dict.txt` read the line alike. When they do not, or a character is one no rule gets right (得, 長, 還你, 週一), the line waits until the reading is written in. Measured on the 4,355 sentences whose pinyin was checked by hand: it asks about one in four, and what it fills in alone is right in all but three (外頭, where the two differ by a light tone).
+- **Corrections may have a pattern and a reason** as third and fourth field. In `SENTENCES.x` a row's fifth value is the reason and the sixth is 1 when the notes name the pattern; `-` in the pattern's place means there is none.
+
 - **The pinyin** is the course's reading (`python3 tools/check_sentences.py --fill` style) corrected by hand for the two-reading characters, then written back into the file. `--warn` lists where it differs from the course's reader, and every difference is deliberate (a character the course does not teach, 得 děi, 當 dàng, 重 chóng, 地 de, no erhua).
-- **Installed with the sentences** (`python3 tools/check_sentences.py --write`): her sentences as rows tagged 老師 or 同學, her corrections as `x`, each matched to a grammar point of its lesson by the pattern's words on either side. The vocabulary rule only warns; a person's name of the course in a line is a problem (replace it with 同學).
+- **Installed with the sentences**: her sentences as rows tagged 老師 or 同學, her corrections as `x`, each on the grammar point it names, else matched to one of its lesson by the pattern's words on either side. The vocabulary rule only warns; a line with the name of a person of the course is left out (write 同學).
 - **Sentences that look wrong** go to him in `~/Desktop/zika-class-to-check.txt`; none is reworded here.
 - **What there is (11 December 2026):** 137 sentences (Lessons 1–3) and 84 corrections, 28 of them on a grammar point.
 
@@ -263,7 +269,7 @@ Original sentences around every word and grammar point, for 句子 Sentences (fi
 
 ## His class words (v74)
 
-`tools/content/class/B3-L<n>-words.txt`, written by his consulting session from the running word lists on his Notion lesson pages: `word | pinyin | meaning | group | class day | 🇹🇼 | course lesson | part of speech`. This session fills only the pinyin where it is empty or partial (from the course's readings, two-reading characters by hand; a reading the file gives is never replaced) and the eighth field; lines `# ?` it could not read into the format it puts in by hand where they are clear (group "Not grouped", no day) and leaves the rest for him. `python3 tools/check_classwords.py` checks a syllable a character, the day, that the course lesson is filled exactly for course words, no word twice, the labels; `--write` installs `data/classwords.js`.
+`tools/content/class/B3-L<n>-words.txt`, written by his consulting session from the running word lists on his Notion lesson pages: `word | pinyin | meaning | group | class day | 🇹🇼 | course lesson | part of speech`. This session fills only the pinyin where it is empty or partial (from the course's readings, two-reading characters by hand; a reading the file gives is never replaced) and the eighth field; lines `# ?` it could not read into the format it puts in by hand where they are clear (group "Not grouped", no day) and leaves the rest for him. `tools/class_files.py` holds the rules (a syllable a character, the day, the course lesson of a course word, no word twice, the labels) and `tools/check_classwords.py --write` installs `data/classwords.js`; `node tools/class_in.mjs` runs both.
 
 With Lessons 9 to 12 (v106) eighteen more of these became course words, and only their eighth field was filled: 冰箱, 競爭, 公立, 政府, 告, 危險, 飲食, 合理, 超過, 蛋餅, 煎, 服務, 店面, 網購, 節儉, 普遍, 燒, 曬乾.
 

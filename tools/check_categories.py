@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from applib import ROOT, read_data, write_data  # noqa: E402
+from class_files import Class  # noqa: E402
 from import_levels import forms_of  # noqa: E402
 
 SRC = ROOT / 'tools' / 'content' / 'categories.txt'
@@ -108,17 +109,11 @@ def main():
     words = [dict(w, pos=w['pos'] or extra.get(w['id'], '')) for w in words]
     # his class words that are not course words, by label
     class_pos = {}
-    for f in sorted((ROOT / 'tools' / 'content' / 'class').glob('B*-L*-words.txt')):
-        for raw in f.read_text(encoding='utf-8').split('\n'):
-            if not raw.strip() or raw.startswith('#'):
-                continue
-            x = [y.strip() for y in raw.split(' | ')]
-            if len(x) < 8 or x[6] or not x[7]:
-                continue
-            lab = x[7].lstrip('~')
-            class_pos.setdefault(lab, []).append(x[0])
-            if x[7].startswith('~'):
-                unchecked[('class', lab)] = unchecked.get(('class', lab), 0) + 1
+    for w in Class().words:
+        if not w['cw'] and w['pos']:
+            class_pos.setdefault(w['pos'], []).append(w['t'])
+            if not w['sure']:
+                unchecked[('class', w['pos'])] = unchecked.get(('class', w['pos']), 0) + 1
     # the Core 1000 gap words, by label (tools/content/core-glosses.txt: forms | pinyin | meaning | ~label)
     gloss_pos = {}
     gp = ROOT / 'tools' / 'content' / 'core-glosses.txt'

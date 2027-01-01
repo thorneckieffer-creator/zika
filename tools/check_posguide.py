@@ -26,7 +26,6 @@ data/posguide.js holds one line, `const POSGUIDE = {...}`:
      u: unlike, r: rule, q: [[right, wrong]]}
 Loaded by the app when the guide opens (js/levels.js, pgLoad), not at start-up. The tool never touches a deck."""
 import argparse
-import glob
 import json
 import re
 import sys
@@ -35,6 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applib  # noqa: E402
 from check_usage import Reader, word_groups, NUM  # noqa: E402
+from class_files import Class  # noqa: E402
 from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 
 ROOT = applib.ROOT
@@ -95,17 +95,12 @@ def main():
     met = {c for w in WORDS for c in HAN.findall(w['t'])}
     course_texts = {w['t'] for w in WORDS}
     reader = Reader(WORDS)
-    for f in sorted(glob.glob(str(ROOT / 'tools' / 'content' / 'class' / 'B*-words.txt'))):
-        for raw in open(f, encoding='utf-8'):
-            if raw.startswith('#') or '|' not in raw:
-                continue
-            p = [x.strip() for x in raw.split('|')]
-            t = p[0]
-            met.update(HAN.findall(t))
-            if t and t not in reader.words and len(p) > 1 and p[1]:
-                g = word_groups({'t': t, 'p': p[1]})
-                if g:
-                    reader.words[t] = g
+    for w in Class().words:
+        met.update(HAN.findall(w['t']))
+        if w['t'] not in reader.words:
+            g = word_groups({'t': w['t'], 'p': w['p']})
+            if g:
+                reader.words[w['t']] = g
     for t, p in READ.items():                      # a reading neither the course nor a class word gives on its own
         reader.words[t] = word_groups({'t': t, 'p': p})
         if len(t) == 1:
