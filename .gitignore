@@ -8,18 +8,12 @@
 # The checker's verdicts and reports: one set per working folder, never shared
 .claude/review/
 
-# Old working copies
-zika-v17/
-
 # Voice samples for listening (not shipped)
 voice-samples/
 
 # Python bytecode
 __pycache__/
 *.pyc
-
-# Recordings from tools/snap.mjs
-.snap/
 
 # What Firebase's emulator leaves beside its rules (tools/rules_test.mjs)
 firebase/*.log
