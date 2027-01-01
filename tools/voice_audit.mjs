@@ -171,12 +171,12 @@ const rowRate = C => C.map((r, e) => { const n = r.reduce((a, b) => a + b, 0); r
 /* ---------- tables ---------- */
 export function tally(clips) {
   const T = { clips: clips.length, ok: 0, notCut: 0, noPitch: 0, noKey: 0, graded: 0, neutral: 0, off: 0, offHeld: 0, offBoth: 0, strong: 0, clipFlag: 0, clipFlagHeld: 0, clipStrong: 0, clipBoth: 0,
-    byTone: {}, pair: {}, pairHeld: {}, pos: {}, len: {}, alts: 0, differ: 0, verdict: { ok: 0, close: 0, no: 0 }, clipNotOk: 0, clipNotOk2: [0, 0], single: [0, 0, 0, 0], multi: [0, 0, 0, 0] };
+    byTone: {}, pair: {}, pairHeld: {}, pos: {}, len: {}, alts: 0, differ: 0, verdict: { ok: 0, unsure: 0, no: 0 }, clipNotOk: 0, clipNotOk2: [0, 0], single: [0, 0, 0, 0], multi: [0, 0, 0, 0] };
   const bump = (o, k, off, offHeld) => { const x = o[k] = o[k] || { n: 0, off: 0, offHeld: 0 }; x.n++; if (off) x.off++; if (offHeld) x.offHeld++; };
   for (const c of clips) {
     if (c.status === 'not cut') { T.notCut++; continue; } if (c.status === 'no pitch') { T.noPitch++; continue; } if (c.status !== 'ok') { T.noKey++; continue; }
     T.ok++; if (c.flag) T.clipFlag++; if (c.flagHeld) T.clipFlagHeld++; if (c.strong) T.clipStrong++; if (c.flag && c.flagHeld) T.clipBoth++; if (c.alts > 1) T.alts++; if (c.differ) T.differ++;
-    const n = c.syl.length, notOk = c.syl.some(s => s.verdict === 'close' || s.verdict === 'no');
+    const n = c.syl.length, notOk = c.syl.some(s => s.verdict === 'unsure' || s.verdict === 'no');
     if (notOk) T.clipNotOk++; if (n === 2) { T.clipNotOk2[1]++; if (notOk) T.clipNotOk2[0]++; }
     c.syl.forEach((s, i) => {
       if (!(s.want >= 1 && s.want <= 4)) { T.neutral++; return; }
@@ -206,7 +206,7 @@ function report(name, T, Y) {
   row('clips that could not be cut into their syllables', String(T.notCut), ''); row('clips with no pitch found / no answer in the key', `${T.noPitch} / ${T.noKey}`, '');
   row('syllables graded (neutral tones left out: ' + T.neutral + ')', String(T.graded), '');
   row('**syllables where the tone measured is not the tone expected**', `**${T.off} (${pct(T.off, T.graded)})**`, `**${T.offHeld} (${pct(T.offHeld, T.graded)})**`);
-  row('the coach\'s own verdict on these syllables, as if the clip were the learner (`tcJudge`): ok / close / no', `${pct(T.verdict.ok, T.graded)} / ${pct(T.verdict.close, T.graded)} / ${pct(T.verdict.no, T.graded)}`, '');
+  row('the coach\'s own verdict on these syllables, as if the clip were the learner (`tcJudge`): ok / not sure / no', `${pct(T.verdict.ok, T.graded)} / ${pct(T.verdict.unsure, T.graded)} / ${pct(T.verdict.no, T.graded)}`, '');
   row('clips the coach would not pass in full (any syllable close or no); two-character words alone', `${T.clipNotOk} (${pct(T.clipNotOk, T.ok)}); ${pct(T.clipNotOk2[0], T.clipNotOk2[1])}`, '');
   row('…where both classifiers hear the same other tone', `${T.offBoth} (${pct(T.offBoth, T.graded)})`, '');
   row('**clips with at least one such syllable (flagged)**', `**${T.clipFlag} (${pct(T.clipFlag, T.ok)})**`, `**${T.clipFlagHeld} (${pct(T.clipFlagHeld, T.ok)})**`);

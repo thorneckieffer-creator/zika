@@ -346,12 +346,12 @@ try {
   /* a tone as [time 0–1, height 0–1 of the voice's range] */
   const SHAPE = { 1: [[0, .86], [1, .86]], 2: [[0, .38], [.25, .36], [1, .9]], 3: [[0, .36], [.45, .06], [.7, .05], [1, .24]], 4: [[0, .95], [1, .12]] };
   const voice = (lo, hi) => ({ lo, hi, sp: { base: 12 * Math.log2(Math.sqrt(lo * hi) / 100), sd: 12 * Math.log2(hi / lo) / 4 } });
-  const say = (v, tones, gap) => {                         /* sawtooth syllables of 0.36 s, `gap` seconds apart, with room either side */
+  const at = (pts, u) => { let j = 0; while (j < pts.length - 2 && u > pts[j + 1][0]) j++; return pts[j][1] + (pts[j + 1][1] - pts[j][1]) * (u - pts[j][0]) / (pts[j + 1][0] - pts[j][0]); };
+  const say = (v, tones, gap) => {                         /* sawtooth syllables of 0.36 s, `gap` seconds apart, with room either side; a tone is its number, or how high it is at u */
     const sr = 16000, x = []; let ph = 0; const silence = t => { for (let i = 0; i < t * sr; i++) x.push(0); };
     silence(0.3);
-    tones.forEach((t, k) => { const pts = SHAPE[t], n = Math.round(0.36 * sr);
-      for (let i = 0; i < n; i++) { const u = i / n; let j = 0; while (j < pts.length - 2 && u > pts[j + 1][0]) j++;
-        const h = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * (u - pts[j][0]) / (pts[j + 1][0] - pts[j][0]), f = v.lo * Math.pow(v.hi / v.lo, h);
+    tones.forEach((t, k) => { const n = Math.round(0.36 * sr);
+      for (let i = 0; i < n; i++) { const h = typeof t === 'function' ? t(i / n) : at(SHAPE[t], i / n), f = v.lo * Math.pow(v.hi / v.lo, h);
         ph += f / sr; ph -= Math.floor(ph); const env = Math.min(1, i / 400, (n - i) / 400); x.push(0.5 * env * (2 * ph - 1)); }
       if (k < tones.length - 1) silence(gap); });
     silence(0.3); return Float32Array.from(x);
@@ -360,11 +360,14 @@ try {
   for (const [name, v] of [['a low voice', voice(85, 190)], ['a middle voice', voice(130, 280)], ['a high voice', voice(180, 380)]]) {
     for (const t of [1, 2, 3, 4]) { const r = tc.tcAnalyse(say(v, [t], 0), 16000, 1, v.sp);
       if (!r || !r.syl[0] || r.syl[0].tone !== t) bad.push(`${name}: tone ${t} heard as ${r && r.syl[0] ? 'tone ' + r.syl[0].tone : 'nothing'}`);
-      else for (const o of [1, 2, 3, 4]) if (o !== t && tc.tcJudge(r.syl[0], o) === 'ok') bad.push(`${name}: a tone ${t} passes as tone ${o}`); }
+      else for (const o of [1, 2, 3, 4]) if ((tc.tcJudge(r.syl[0], o) === 'ok') !== (o === t)) bad.push(`${name}: a tone ${t} ${o === t ? 'is not called right' : 'passes as tone ' + o}`); }
     for (const pair of [[1, 4], [4, 2], [2, 3], [3, 1], [2, 4], [4, 4]]) for (const gap of [0.09, 0]) {     /* two syllables, with a pause and run together */
       const r = tc.tcAnalyse(say(v, pair, gap), 16000, 2, v.sp), got = r && r.syl.length === 2 && r.syl.every(Boolean) ? r.syl.map(s => s.tone).join('') : 'no two syllables';
       if (got !== pair.join('')) bad.push(`${name}: tones ${pair.join(' + ')}${gap ? '' : ' run together'} heard as ${got}`); }
   }
+  /* half way from one tone to another the coach says "not sure": never from right to wrong in one step (v125) */
+  for (const [a, b] of [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4]]) { const v = voice(130, 280), way = Array.from({ length: 21 }, (_, m) => { const r = tc.tcAnalyse(say(v, [u => at(SHAPE[a], u) * (1 - m / 20) + at(SHAPE[b], u) * m / 20], 0), 16000, 1, v.sp); return r && r.syl[0] ? tc.tcJudge(r.syl[0], a) : 'nothing'; }).filter((x, i, l) => x !== l[i - 1]).join(' ');
+    if (!/^ok unsure( no)?$/.test(way)) bad.push(`from tone ${a} to tone ${b} the verdict goes: ${way}`); }
   /* the cleaner: a voice may fall more than an octave inside one tone and must be left alone; a creaky low tone
      that flickers between a note and the octave below it must come out as one line */
   const jumps = st => { let m = 0, prev = NaN; for (const v of st) { if (isNaN(v)) continue; if (!isNaN(prev)) m = Math.max(m, Math.abs(v - prev)); prev = v; } return m; };
@@ -379,7 +382,7 @@ try {
     const soft = tc.tcAnalyse(x.map(s => s * 0.05), 16000, 1, v.sp); if (!soft || !soft.syl[0] || soft.syl[0].tone !== 4) bad.push('a soft fourth tone (a twentieth of full level) is no longer heard as tone 4'); }
   if (tc.tcExpected('nǐ hǎo').join('') !== '23' || tc.tcExpected('zhǎnlǎnguǎn').join('') !== '223' || tc.tcExpected('búyào').join('') !== '24') bad.push('tcExpected: third-tone sandhi or pinyin reading changed');
   if (bad.length) fail('tone coach self-test (synthetic tones through the app\'s analysis):\n      ' + bad.join('\n      '));
-  else note('tone coach: 12 synthetic tones and 36 two-syllable takes heard right at three voices; octave fall kept, octave flicker repaired');
+  else note('tone coach: 12 synthetic tones and 36 two-syllable takes heard right at three voices, "not sure" half way between two; octave fall kept, octave flicker repaired');
 } catch (e) { fail('tone coach self-test could not run: ' + e.message); }
 
 /* ---------- what was said in class (tools/content/class/): the reader of its files, and the lines the app does not have ---------- */

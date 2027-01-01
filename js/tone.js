@@ -76,20 +76,20 @@ function tcMicBtn(wid){
   return '<button class="spk" title="check my tones" aria-label="check my tones" onclick="event.stopPropagation();tcQuick(\''+wid+'\')">'+TC_MIC_SVG+'</button>';
 }
 function tcQuick(wid){
-  tcRelease(); TC.list=[wid]; TC.items={}; TC.kind=null; TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0; TC.focus=null; TC.cal=false;
+  tcRelease(); TC.list=[wid]; TC.items={}; TC.kind=null; TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0; TC.unsure=0; TC.hazy=null; TC.focus=null; TC.cal=false;
   tcState(); TC.state=S.vp.n<300?'cal':'ask';
   const m=shHost();
   m.innerHTML='<div class="modal-card tc-sheet"><div class="sheet-h"><b>Check my tones</b><button class="xbtn" onclick="shClose()" aria-label="close">✕</button></div><div id="tcQuick"></div></div>';
   m.style.display='flex'; TC.host='tcQuick'; tcRender();
 }
 function tcLeave(){tcRelease();TC.host=null;TC.list=[];TC.res=null;}
-/* keyboard, for the Mac: Space records (and stops), Enter moves on, A tries again, L listens, Esc closes the sheet */
+/* keyboard, for the Mac: Space records (and stops), Enter moves on or takes once more, A tries again, L listens, Esc closes the sheet */
 function tcKey(e){
   const on=TC.host||(view==='drill'&&drillMode==='tcoach'&&!dq&&tcRound());
   if(!on||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||''))return;
   const st=TC.state;
   if(e.code==='Space'&&(st==='ask'||st==='rec'||st==='cal')){e.preventDefault();tcRecord();}
-  else if(e.key==='Enter'&&st==='done'){e.preventDefault();tcNext();}
+  else if(e.key==='Enter'&&st==='done'){e.preventDefault();if(TC.res.once)tcAgain();else tcNext();}   /* the filled button */
   else if((e.key==='a'||e.key==='A')&&st==='done'){tcAgain();}
   else if((e.key==='l'||e.key==='L')&&(st==='ask'||st==='done')){tcSay();}
   else if(e.key==='Escape'&&TC.host){shClose();}
@@ -124,7 +124,7 @@ function tcStart(pair){
     const ph=shuf(tcPhrases()).slice(0,10); if(ph.length<2){toast('No short phrases for that scope yet');return;}
     if(tcPhrLesson()&&tcPhrLesson()!==drillLesson)toast('Phrases from '+lnLabel(tcPhrLesson())+': '+lnLabel(drillLesson)+' has none yet');
     ph.forEach(x=>{TC.items[x.id]=x;}); TC.kind='phr'; TC.focus=null;
-    TC.list=ph.map(x=>x.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0;
+    TC.list=ph.map(x=>x.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0; TC.unsure=0; TC.hazy=null;
     tcState(); TC.state=S.vp.n<300?'cal':'ask'; drillMode='tcoach'; dq=null; go('drill'); return;
   }
   const pool=tcPool(), manual=typeof pair==='string'&&/^[1-4]{2}$/.test(pair);
@@ -141,7 +141,7 @@ function tcStart(pair){
     const hit=shuf(pool.filter(w=>{const t=tcExpected(w.p).join(''); return f.kind==='pair'?t===f.k:t.includes(f.k);})).slice(0,6), ids=new Set(hit.map(w=>w.id));
     if(hit.length>=2){pick=shuf(hit.concat(pick.filter(w=>!ids.has(w.id)).slice(0,10-hit.length))); TC.focus=f;}
   }
-  TC.list=pick.slice(0,10).map(w=>w.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0;
+  TC.list=pick.slice(0,10).map(w=>w.id); TC.i=0; TC.res=null; TC.err=''; TC.done=0; TC.right=0; TC.total=0; TC.unsure=0; TC.hazy=null;
   tcState(); TC.state=S.vp.n<300?'cal':'ask';        /* first time: hear a sentence, to learn this voice's range */
   drillMode='tcoach'; dq=null; go('drill');
 }
@@ -197,20 +197,22 @@ async function tcGrade(input){
     if(!rough||rough.syl.length!==n||rough.syl.some(s=>!s)){ TC.err=rough?'I could not find '+n+' clear syllable'+(n>1?'s':'')+' in that take — say it a little slower and closer to the microphone.':'I could not hear a voice in that take. Check the microphone and try again.'; TC.state='ask'; TC.busy=false; tcRender(); return; }
     const me=tcUserStats(rough.med), got=tcAnalyse(null,0,n,me,rough.tr);
     let ref=null; const clip=await tcClip(w); if(clip){const ns=await tcNativeStats(); ref=tcAnalyse(clip.x,clip.sr,n,ns);}
-    const T=tcState(); let right=0, graded=0;
-    const syl=got.syl.map((s,i)=>{const e=want[i]; if(!e)return {e:0,ok:null,s};
-      const v=tcJudge(s,e), ok=v==='ok', close=v==='close'; graded++; if(ok)right++;
+    const T=tcState(); let right=0, graded=0, unsure=0;
+    const syl=got.syl.map((s,i)=>{const e=want[i]; if(!e)return {e:0,v:'na',s};
+      const v=tcJudge(s,e), ok=v==='ok', it={e,v,s,wr:written[i]}; if(v==='unsure'){unsure++;return it;}   /* counts for nothing */
+      graded++; if(ok)right++;
       T.by[e]=T.by[e]||[0,0]; T.by[e][1]++; if(ok)T.by[e][0]++; else {const k=e+'>'+s.tone;T.conf[k]=(T.conf[k]||0)+1;}
-      return {e,ok,close,s,wr:written[i]};});
+      return it;});
     if(n===2&&graded===2){const pr=T.pair[''+want[0]+want[1]]||[0,0]; pr[1]++; if(right===2)pr[0]++; T.pair[''+want[0]+want[1]]=pr;}
-    T.n++; if(!w.phr){const rec=T.w[wid]||[0,0]; rec[0]++; rec[1]=Math.max(rec[1],Math.round(right/Math.max(1,graded)*100)); T.w[wid]=rec;}
+    T.n++; if(!w.phr&&graded){const rec=T.w[wid]||[0,0]; rec[0]++; rec[1]=Math.max(rec[1],Math.round(right/graded*100)); T.w[wid]=rec;}
     tcLearn(got.voiced);
-    TC.res={syl,ref,right,graded,learning:!!me.learning}; TC.state='done'; TC.err=''; TC.total+=graded; TC.right+=right;
-    haptic(right===graded?'good':'again'); save();
+    const once=unsure>0&&TC.hazy!==wid; TC.hazy=unsure?wid:null;   /* asked for once more, not for ever: unsure twice running, and the round may go on */
+    TC.res={syl,ref,unsure,once,learning:!!me.learning}; TC.state='done'; TC.err=''; TC.total+=graded; TC.right+=right; TC.unsure+=unsure;
+    if(right<graded)haptic('again'); else if(!unsure)haptic('good'); save();
   }catch(e){ TC.err='That recording could not be read. Try again.'; TC.state='ask'; }
   TC.busy=false; tcRender();
 }
-function tcNext(){ TC.i++; TC.state='ask'; TC.res=null; TC.err=''; TC.done++; tcRender(); }
+function tcNext(){ TC.i++; TC.state='ask'; TC.res=null; TC.hazy=null; TC.err=''; TC.done++; tcRender(); }
 function tcAgain(){ TC.state='ask'; TC.res=null; TC.err=''; tcRender(); }
 function tcPlayMine(){ if(TC.url)new Audio(TC.url).play().catch(()=>{}); }
 /* two pitch curves per syllable: the native speaker's in grey, yours in colour, each drawn against its own voice's range */
@@ -224,7 +226,7 @@ function tcChart(res,chars){
     g+=`<rect x="${x0+3}" y="3" width="${W-6}" height="${H-6}" rx="10" class="tc-cell"/>`
       +`<line x1="${x0+10}" x2="${x0+W-10}" y1="${H/2}" y2="${H/2}" class="tc-mid"/>`
       +(r?`<path d="${line(r.z,x0)}" class="tc-ref"/>`:'')
-      +`<path d="${line(s.s.z,x0)}" class="tc-me ${s.ok===null?'na':s.ok?'ok':s.close?'close':'no'}"/>`;
+      +`<path d="${line(s.s.z,x0)}" class="tc-me ${s.v}"/>`;
   }
   return `<svg class="tc-chart" viewBox="0 0 ${n*W} ${H}" style="max-width:${n*132}px" role="img" aria-label="${tcRefDrawn(res)?'pitch curves, yours against the native speaker':'your pitch curve'}">${g}</svg>`;
 }
@@ -235,7 +237,8 @@ function tcRender(){
   if(TC.i>=TC.list.length){
     if(TC.host){shClose();return;}
     tcRelease();
-    el.innerHTML=`<div class="card done"><div class="zhd zh">練完了</div><div style="font-weight:600;font-size:var(--fs3)">${TC.total?Math.round(TC.right/TC.total*100):0}% of tones on target · ${TC.list.length} ${TC.kind==='phr'?'phrases':'words'}</div>
+    el.innerHTML=`<div class="card done"><div class="zhd zh">練完了</div><div style="font-weight:600;font-size:var(--fs3)">${TC.total?Math.round(TC.right/TC.total*100)+'% of tones on target':'No tone judged'} · ${TC.list.length} ${TC.kind==='phr'?'phrases':'words'}</div>${TC.unsure?`
+      <div class="small muted">Not sure of ${TC.unsure} syllable${TC.unsure===1?'':'s'}; not counted.</div>`:''}
       <div class="small muted" style="margin-top:8px">${tcSummary()}</div>
       <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="tcStart(${TC.kind==='phr'?"'phr'":''})">Another ten</button>${TC.kind==='phr'?'':`<button class="btn ghost" onclick="tcStart('phr')">Short phrases</button>`}<button class="btn ghost" onclick="drillMode=null;renderDrill()">Back to drills</button></div></div>`;
     return;
@@ -257,14 +260,17 @@ function tcRender(){
     ${shown?'':`<div class="meaning" style="font-size:var(--fs2);margin-top:2px">${esc(w.m)}</div>`}`;
   let body;
   if(st==='done'&&res){
-    const cls=s=>s.ok===null?'na':s.ok?'ok':s.close?'close':'no';
-    const lines=res.syl.map((s,i)=>s.ok===null?'':s.ok?'':`<div><b class="zh">${esc(chars[i])}</b> ${s.close?'was close, but leaned towards':'sounded like'} tone ${s.s.tone} (${TC_NAME[s.s.tone]}). <span class="tc-tip">${TC_TIP[''+s.e+s.s.tone]||''}</span></div>`).join('');
+    const tip=(e,k)=>`<span class="tc-tip">${TC_TIP[''+e+k]||''}</span>`;
+    const lines=res.syl.map((s,i)=>{const c=`<b class="zh">${esc(chars[i])}</b>`, k=s.v==='unsure'?tcNear(s.s,s.e):s.s.tone;
+      return s.v==='no'?`<div>${c} sounded like tone ${k} (${TC_NAME[k]}). ${tip(s.e,k)}</div>`
+        :s.v==='unsure'?`<div>${c} ${res.once?'Not sure':'Still not sure'}: between tone ${s.e} and tone ${k}. ${tip(s.e,k)}</div>`:'';}).join('')
+      +(res.unsure?`<div>${res.once?'Say it once more.':'Compare the two by ear and go on.'} <span class="muted">Not counted.</span></div>`:'');
     body=`${tcChart(res,chars)}
-      <div class="tc-chips">${res.syl.map((s,i)=>`<span class="tc-chip ${cls(s)}"><b class="zh">${esc(chars[i])}</b><i>${s.e?'tone '+s.e+(s.wr&&s.wr!==s.e?' (written '+s.wr+')':''):'neutral'}</i>${s.ok===null?'':s.ok?'✓':s.close?'≈':'✗'}</span>`).join('')}</div>
-      <div class="tc-say">${res.right===res.graded?'Every tone on target.':lines}</div>
+      <div class="tc-chips">${res.syl.map((s,i)=>`<span class="tc-chip ${s.v}"><b class="zh">${esc(chars[i])}</b><i>${s.e?'tone '+s.e+(s.wr&&s.wr!==s.e?' (written '+s.wr+')':''):'neutral'}</i>${{ok:'✓',unsure:'?',no:'✗',na:''}[s.v]}</span>`).join('')}</div>
+      <div class="tc-say">${lines||'Every tone on target.'}</div>
       <div class="tc-key">${tcRefDrawn(res)?'grey = the native speaker · colour = you':'colour = you · no native curve for this one'}${res.learning?' · still learning your voice range, so these first grades are rough':''}</div>
-      <div class="tc-acts">${TC.url?`<button class="btn ghost sm" onclick="tcPlayMine()">▶ Mine</button>`:''}<button class="btn ghost sm" onclick="tcSay()">▶ ${tcNative(w)?'Native':'Listen'}</button><button class="btn ghost sm" onclick="tcAgain()">Again</button><button class="btn sm" onclick="tcNext()">${TC.host?'Done':'Next →'}</button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>enter</kbd> ${TC.host?'done':'next'} · <kbd>A</kbd> again · <kbd>L</kbd> listen</div>`;
+      <div class="tc-acts">${TC.url?`<button class="btn ghost sm" onclick="tcPlayMine()">▶ Mine</button>`:''}<button class="btn ghost sm" onclick="tcSay()">▶ ${tcNative(w)?'Native':'Listen'}</button><button class="btn sm${res.once?'':' ghost'}" onclick="tcAgain()">${res.once?'Once more':'Again'}</button><button class="btn sm${res.once?' ghost':''}" onclick="tcNext()">${TC.host?'Done':'Next →'}</button></div>
+      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>enter</kbd> ${res.once?'once more':TC.host?'done':'next'} · ${res.once?'':'<kbd>A</kbd> again · '}<kbd>L</kbd> listen</div>`;
   }else{
     body=`<div class="hint" style="margin-top:8px">listen · then record yourself saying it${w.phr&&!tcNative(w)?' · the system voice reads this one':''}</div>
       ${TC.focus&&TC.i===0?`<div class="small muted" style="text-align:center;margin-top:4px">${TC.focus.manual?`This round: ten words of ${tcFocusName(TC.focus)}.`:`This round leans on ${tcFocusName(TC.focus)} — your hardest so far.`}</div>`:''}

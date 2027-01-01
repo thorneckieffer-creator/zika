@@ -78,7 +78,7 @@ function load(name, items) {
 }
 
 /* ---- the classifier, as tcClassify computes it ---- */
-const HID = 10, NIN = 17, PASS = (p, e) => app.tcJudge({ p, tone: p.indexOf(Math.max(...p)) + 1 }, e + 1) === 'ok';
+const HID = 10, NIN = 17, VERDICT = (p, e) => app.tcJudge({ p, tone: p.indexOf(Math.max(...p)) + 1 }, e + 1), PASS = (p, e) => VERDICT(p, e) === 'ok';
 let seed = 777; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
 /* how: 'spk' = judged against the speaker's own middle and spread; 'utt' = against this take alone (no voice profile yet).
@@ -115,15 +115,15 @@ function train(rows, weightOf, epochs = 70) {
   return net;
 }
 function score(net, d) {
-  const by = [[0, 0], [0, 0], [0, 0], [0, 0]], conf = {}; let pass = 0, noProfile = 0, wrong = 0, wn = 0;
+  const by = [[0, 0], [0, 0], [0, 0], [0, 0]], conf = {}; let pass = 0, noProfile = 0, wrong = 0, wn = 0, called = 0;
   for (const r of d.rows) {
     const { p } = forward(net, feat(r, 'spk', false)), k = p.indexOf(Math.max(...p));
     by[r.y][1]++; if (k === r.y) by[r.y][0]++; else { const c = (r.y + 1) + '>' + (k + 1); conf[c] = (conf[c] || 0) + 1; }
-    if (PASS(p, r.y)) pass++; if (PASS(forward(net, feat(r, 'utt', false)).p, r.y)) noProfile++;
+    if (PASS(p, r.y)) pass++; if (VERDICT(p, r.y) === 'no') called++; if (PASS(forward(net, feat(r, 'utt', false)).p, r.y)) noProfile++;
     for (let e = 0; e < 4; e++) if (e !== r.y) { wn++; if (PASS(p, e)) wrong++; }
   }
   const pc = a => a[1] ? String(Math.round(100 * a[0] / a[1])).padStart(3) + '%' : '   -', n = d.rows.length, tot = by.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
-  return `${pc(tot)} of ${String(n).padStart(4)} syllables  T1${pc(by[0])} T2${pc(by[1])} T3${pc(by[2])} T4${pc(by[3])} | graded right ${Math.round(100 * pass / n)}% (no voice profile ${Math.round(100 * noProfile / n)}%), a wrong tone let through ${(100 * wrong / wn).toFixed(1)}% | unsegmented ${d.noSeg}/${d.words} | ${Object.entries(conf).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => k + '×' + v).join(' ')}`;
+  return `${pc(tot)} of ${String(n).padStart(4)} syllables  T1${pc(by[0])} T2${pc(by[1])} T3${pc(by[2])} T4${pc(by[3])} | graded right ${Math.round(100 * pass / n)}% (no voice profile ${Math.round(100 * noProfile / n)}%), called wrong ${(100 * called / n).toFixed(1)}%, a wrong tone let through ${(100 * wrong / wn).toFixed(1)}% | unsegmented ${d.noSeg}/${d.words} | ${Object.entries(conf).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => k + '×' + v).join(' ')}`;
 }
 /* every voice counts the same and, within a voice, every tone; the two people count double, the bundled voice one and a half */
 function weights(names, data) { const cnt = {}, boost = { syl: 2, hsk: 2, pack: 1.5 }; for (const s of names) for (const r of data[s].rows) cnt[s + r.y] = (cnt[s + r.y] || 0) + 1; return r => 1000 * (boost[r.set] || 1) / cnt[r.set + r.y]; }

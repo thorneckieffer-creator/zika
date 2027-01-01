@@ -34,6 +34,7 @@ import tapsAgain from './taps/again.mjs';
 import tapsKept from './taps/kept.mjs';
 import tapsCode from './taps/code.mjs';
 import tapsFrame from './taps/frame.mjs';
+import tapsTone from './taps/tone.mjs';
 import tapsCalm from './taps/calm.mjs';
 import tapsCopies from './taps/copies.mjs';
 import tapsBackup from './taps/backup.mjs';
@@ -1644,7 +1645,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ frame: tapsFrame, backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
+  ...Object.entries({ tone: tapsTone, frame: tapsFrame, backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

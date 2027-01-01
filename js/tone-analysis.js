@@ -129,10 +129,14 @@ function tcClassify(shape,frames,sp){
   let k=0; for(let i=1;i<4;i++)if(p[i]>p[k])k=i;
   return {tone:k+1,p,z:x.slice(0,16)};
 }
-/* the verdict on one syllable, given the tone it should be. 'ok' when that tone is the likeliest or nearly so:
-   a native speaker passes about nine times in ten, a wrong tone slips through about one time in twelve.
-   'close' is a near miss, said in words and drawn in amber, and still counted as a miss. */
-function tcJudge(s,e){ const p=s.p[e-1]; return (s.tone===e||p>=0.34)?'ok':p>=0.2?'close':'no'; }
+/* the verdict on one syllable, given the tone it should be. A wrong verdict teaches the wrong tone, so there are three (v125):
+   'ok' when that tone is ahead of every other by a tenth, 'no' when it is under a tenth itself, and in between 'unsure', which
+   counts for nothing and asks for another take. On the two people of the bench, each judged by a network that never heard
+   them: a right tone called wrong fell from 10.1% to 4.4%, a wrong tone let through from 6.1% to 3.8%; 'unsure' on 11% of either. */
+const TC_SURE=0.1;
+function tcJudge(s,e){ const mine=s.p[e-1], other=Math.max(...s.p.filter((_,i)=>i!==e-1)); return mine-other>=TC_SURE?'ok':mine<TC_SURE?'no':'unsure'; }
+/* the tone it lay nearest to, his own left out: what 'unsure' names beside it */
+function tcNear(s,e){ let k=0; for(let i=1;i<=4;i++)if(i!==e&&(!k||s.p[i-1]>s.p[k-1]))k=i; return k; }
 /* the tones a listener should hear: pinyin as written, plus third-tone sandhi (3+3 → 2+3) */
 function tcExpected(p){
   const t=toneSeq(p).slice();

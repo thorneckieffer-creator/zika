@@ -4,6 +4,17 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v125, the tone coach may say "not sure"
+
+Prompt 17, part F, item 5: "A wrong verdict teaches me the wrong tone." The figures are in [voice.md](voice.md) ("Not sure").
+
+- **Three verdicts: right, not sure, wrong,** and the line between them is his own tone's likelihood: right when it leads every other by a tenth, wrong when it is under a tenth, not sure between. "Close", which was a near miss in amber and counted as a miss, is gone: it was the same doubt, said as a fault.
+- **Not "where the two best guesses are close", word for word.** That rule was measured too. It asks for another take as often, and still calls a right tone wrong twice as often, because the two likeliest can be close while his own is far behind both, or far apart while his own is a near third. What matters to him is whether his tone was said, so that is what is asked.
+- **The tenth was chosen on the bench, held out:** the two people of it were judged by a network that had never heard them. A smaller margin brings the wrong verdicts back; a larger one asks for every fifth syllable again.
+- **It asks for one more take, not for more and more.** Not sure a second time running, it says so, tells him to compare by ear, and lets him go on. A coach that holds him on one syllable teaches him to speak for the coach.
+- **A syllable it was not sure of counts for nothing:** not in the percentages, the tone-pair map or what the next round leans on. What he had before is kept as it is, judged by the older rule.
+- **The judge of Kate's clips keeps the older line** (`tools/voice_kate_judge.mjs`): it decides whether a clip is heard again by a person, and there a doubt must fail.
+
 ## 2027-01-02 — v124, four small faults that were only written down
 
 Prompt 17, part F, item 4: the list "Known and left" of [roadmap.md](roadmap.md). Each was made to happen first, then put right; each has a step in `tools/snap/taps/knownbugs.mjs`.

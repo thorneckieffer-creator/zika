@@ -854,11 +854,11 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .tc-mid{stroke:var(--line2);stroke-dasharray:3 4}
 .tc-ref{fill:none;stroke:var(--mut2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .tc-me{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.tc-me.ok{stroke:var(--acc)}.tc-me.no{stroke:var(--red)}.tc-me.close{stroke:var(--amber)}.tc-me.na{stroke:var(--mut)}
+.tc-me.ok{stroke:var(--acc)}.tc-me.no{stroke:var(--red)}.tc-me.unsure{stroke:var(--amber)}.tc-me.na{stroke:var(--mut)}
 .tc-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 .tc-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:var(--fs1);font-weight:700}
 .tc-chip b{font-size:var(--fs3)}.tc-chip i{font-style:normal;font-weight:500;color:var(--mut)}
-.tc-chip.ok{color:var(--acc)}.tc-chip.no{color:var(--red)}.tc-chip.close{color:var(--amber)}.tc-chip.na{color:var(--mut)}
+.tc-chip.ok{color:var(--acc)}.tc-chip.no{color:var(--red)}.tc-chip.unsure{color:var(--amber)}.tc-chip.na{color:var(--mut)}
 .tc-tip{color:var(--mut)}
 .tc-sheet{max-width:520px;padding:16px 16px 12px;max-height:calc(100vh - 40px);overflow:auto}
 .tc-sheet .stage{border:0;background:transparent;padding:4px 0 0;min-height:0!important}

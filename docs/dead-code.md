@@ -117,7 +117,7 @@ The harness never calls these 112, but each has a caller that leads back to a sc
 | `sync` | `fbChangeCode` ← 384 · `fbPasteCode` ← home:329 |
 | `term` | `tmSwHard` ← 239 · `tmSwOwes` ← 368 |
 | `text` | `firstTone` ← brain:371 |
-| `tone` | `tcCalDone` ← 181 · `tcStopRec` ← 168 · `tcAgain` ← 93 · `tcPlayMine` ← 266 |
+| `tone` | `tcPlayMine` (the others have steps since v125) |
 | `usage` | `usSetLn` ← 137 · `usShow` ← boot:367 · `usGrade` ← boot:367 · `usAddHard` ← 156 |
 
 The other 34 of the 155 are not functions of their own: event handlers (`onerror`, `onstop`, `ondataavailable`…), one-letter and local helpers, the stand-ins for storage, and parts of the QR library.

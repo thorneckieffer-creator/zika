@@ -7,7 +7,7 @@
                                                and is now flagged goes in kept.json, and keeps its old sound; so does one
                                                that now measures the mainland way. chosen.json is not touched.
 
-   A syllable passes when the coach would pass it (tcJudge 'ok'), or when it is a third tone that is measured as another
+   A syllable passes when its tone is the likeliest or has a third of the likelihood (the coach's own line until v125), or when it is a third tone that is measured as another
    low or falling one: a third tone that only falls low is normal Taiwan speech. Neutral tones are not graded.
    A clip is `out` when the course's reading is the Taiwan one and the syllable that makes it so measures as the mainland
    tone: that is the rule that does not bend. The measurement hears tones only: it cannot tell hàn from kàn. */
@@ -31,6 +31,7 @@ if (!CLEAN) writeFileSync(cacheFile, JSON.stringify(cache));
 const sp = statsOf(tracks, [...tracks.keys()]);
 /* a Taiwan reading whose tone differs from the mainland one: unmeasured, it cannot be kept */
 const tonal = it => it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== 5 && it.ml[i] !== it.want[i]);
+const passes = (s, e) => s.tone === e || s.p[e - 1] >= 0.34;   /* kept as it was: takes judged on different days must be comparable */
 function judge(t) {
   const it = items[t.key], n = it.syl.length, tr = tracks.get(t.file);
   if (!n) return { status: 'latin', bad: 0, score: 1, heard: [], tw: false };
@@ -40,9 +41,9 @@ function judge(t) {
   const heard = a.syl.map(s => s.tone); let bad = 0, score = 0, graded = 0;
   a.syl.forEach((s, i) => { const want = it.want[i]; if (want === 5) return; graded++;
     const low = want === 3 && s.tone === 4 && s.p[3] < 0.85;
-    if (app.tcJudge(s, want) !== 'ok' && !low) bad++; score += s.p[want - 1]; });
+    if (!passes(s, want) && !low) bad++; score += s.p[want - 1]; });
   /* the mainland way: at a syllable whose tone sets the two readings apart, the mainland tone is what is measured */
-  const tw = it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== it.want[i] && it.ml[i] !== 5 && heard[i] === it.ml[i] && app.tcJudge(a.syl[i], it.want[i]) !== 'ok');
+  const tw = it.tw.some(i => it.ml && it.want[i] !== 5 && it.ml[i] !== it.want[i] && it.ml[i] !== 5 && heard[i] === it.ml[i] && !passes(a.syl[i], it.want[i]));
   return { status: 'ok', bad, score: graded ? score / graded : 1, heard, tw };
 }
 const by = {}; for (const t of takes) (by[t.key] = by[t.key] || []).push({ ...t, ...judge(t) });
