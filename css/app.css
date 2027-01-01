@@ -968,6 +968,7 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 .dc-w .lnchip{flex:none;margin-left:0}
 .dc-morelink{padding:4px 8px 0;font-size:var(--fs1)}
 .dc-card .us-row{padding-left:8px;padding-right:8px}
+.dc-ex{display:flex;align-items:center;gap:8px}.dc-ex>div{flex:1 1 auto;min-width:0}.dc-ex .spk{flex:none}
 .dc-card .lookup{margin-top:0}
 .dc-card .cchip i{max-width:64px}
 .dc-credit{margin-top:12px;text-align:center}

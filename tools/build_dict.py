@@ -6,9 +6,16 @@ CC BY-SA 4.0. Download cedict_1_0_ts_utf-8_mdbg.txt.gz from that page, unpack it
 
     python3 tools/build_dict.py /path/to/cedict.txt
 
-What it writes: one line per traditional headword,
+How common a word is: 《通用詞頻表》, 國家教育研究院, CC BY 4.0, read from ~/.cache/zika-levels/freq.xlsx
+(tools/import_levels.py says where it comes from).
+
+What it writes: one line per traditional headword, the most common word first (v126) and the words the list does
+not have after them,
 
     字<TAB>pinyin<TAB>gloss[<TAB>pinyin<TAB>gloss ...]
+
+and before them one line for the search by simplified characters, with the head # and no pinyin: each simplified
+character followed by every traditional one it stands for (发發髮 后後后), itself among them where it is one.
 
 The first pinyin/gloss pair is the reading the app fills in; the rest are other
 readings, offered as alternatives. Choices made here, because the app is for a
@@ -21,7 +28,7 @@ learner in Taiwan who wants a short card, not a dictionary article:
   used, and the other words are written the way the course writes them: see
   taiwan_style(). tools/check.mjs measures the result against the course's pinyin.
 - A gloss is at most four short items and about 80 characters, without classifier
-  notes, cross-reference pinyin or simplified forms.
+  notes (an item of their own or, since 2026, in brackets after a meaning), cross-reference pinyin or simplified forms.
 - Of several readings, the everyday one comes first: for a single character the
   reading in the app's own COMPONENTS table, and surnames, variants, "used in"
   entries and literary senses after the rest.
@@ -35,9 +42,11 @@ import unicodedata
 from pathlib import Path
 
 import applib
+from import_levels import xlsx
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets' / 'dict.txt'
+FREQ = Path.home() / '.cache/zika-levels/freq.xlsx'
 MAX_HEAD = 8        # longer headwords are proverbs and full names; the app's longest-match lookup stops at 6
 MAX_ITEMS = 4
 MAX_GLOSS = 80
@@ -136,6 +145,7 @@ def clean(sense):
     s = re.sub(r'([㐀-鿿]+)\[[^\]]*\]', r'\1', s)              # 得[de2]   -> 得
     s = re.sub(r'([㐀-鿿]+)\|[㐀-鿿]+', r'\1', s)      # 無|无     -> 無
     s = re.sub(r'^\(bound form\)\s*', '', s)
+    s = re.sub(r'\s*\(CL:[^)]*\)', '', s)
     return re.sub(r'\s+', ' ', s).strip(' ;,')
 
 
@@ -159,6 +169,12 @@ def gloss(senses):
 
 KEEP_NEUTRAL = set('子麼了的得們兒著嗎吧呢啊呀啦嘛哦喔囉')     # particles and suffixes: neutral in Taiwan as well
 LEX_NEUTRAL = ('意思', '關係', '名字', '暖和', '東西')          # words the course itself writes with a neutral second syllable
+# a neutral syllable whose character has two full tones: the one of this word, by the Ministry's dictionary, by the course, or by its meaning
+# (當 "fitting" dàng, 數 "number" shù, 分 "share" fèn). Without this the character's everyday reading would be taken: 思量 sīliàng (v126)
+FULL = {'商量': 'liang2', '思量': 'liang2', '衡量': 'liang2', '鬆散': 'san3', '答應': 'ying4', '難為': 'wei2', '扁擔': 'dan4', '吆喝': 'he4', '憋悶': 'men4', '比劃': 'hua4',
+        '隔扇': 'shan4', '蹄膀': 'bang3', '妥當': 'dang4', '穩當': 'dang4', '順當': 'dang4', '快當': 'dang4', '值當': 'dang4', '度數': 'shu4', '歲數': 'shu4', '氣數': 'shu4',
+        '壽數': 'shu4', '福分': 'fen4', '安分': 'fen4', '生分': 'fen4'}
+FIRST = {'分量': 'fènliàng'}                                    # of two readings, the everyday one (the other is the component of a vector)
 COUNTED = set('一這那哪幾每上下兩半二三四五六七八九十百千')      # before these, 個 is the measure word: ge
 NUMERAL = set('第十初零〇二三四五六七八九百千萬')
 ORDINAL_NEXT = set('月號日')
@@ -187,7 +203,9 @@ def taiwan_style(head, toks, said, chars, tw):
                     out[at:at + len(sub)] = [cap(t, o) for t, o in zip(twr, out[at:at + len(sub)])]
         for i, ch in enumerate(head):
             low, reads, new = out[i].lower(), chars.get(ch, ()), None
-            if low[-1] != '5':
+            if low[-1] == '5' and i > 0 and head[i - 1:i + 1] in FULL:
+                new = FULL[head[i - 1:i + 1]]
+            elif low[-1] != '5':
                 new = None if ch in NOT_TAIWAN else next((t for _, std, t in reads if std == low and t != std), None)
             elif i > 0 and ch not in KEEP_NEUTRAL and head[i - 1] != ch and head[i - 1:i + 1] not in LEX_NEUTRAL:
                 new = next((std if ch in NOT_TAIWAN else t for _, std, t in reads if std[:-1] == low[:-1] and t[-1] != '5'), None)
@@ -219,17 +237,20 @@ def main():
     def rank(head, p, g, senses):
         weak = all(WEAK.match(clean(s) or 'see ') for s in senses if not SKIP.match(s))
         score = (5 if g.startswith('surname ') else 0) + (6 if weak else 0) + (3 if DATED.match(g) else 0) + (1 if p[0].isupper() else 0)
-        return score - 10 if len(head) == 1 and usual.get(head) == p.lower() else score
+        return score - 10 if len(head) == 1 and usual.get(head) == p.lower() or FIRST.get(head) == p else score
 
-    line = re.compile(r'^(\S+) \S+ \[([^\]]*)\] /(.*)/\s*$')
-    entries, tw, chars = [], {}, {}
+    line = re.compile(r'^(\S+) (\S+) \[([^\]]*)\] /(.*)/\s*$')
+    entries, tw, chars, simp = [], {}, {}, {}
     for raw in src.splitlines():
         if raw.startswith('#'):
             continue
         m = line.match(raw)
         if not m:
             continue
-        head, toks, senses = m.group(1), m.group(2).split(), m.group(3).split('/')
+        head, short, toks, senses = m.group(1), m.group(2), m.group(3).split(), m.group(4).split('/')
+        if len(head) == len(short):
+            for t, c in zip(head, short):
+                simp.setdefault(c, set()).add(t)
         if not HAN.search(head) or len(head) > MAX_HEAD or '\t' in head:
             continue
         said = taiwan(toks, senses)
@@ -269,16 +290,25 @@ def main():
             m = points.match(r[2])
             target = m and heads.get(m.group(1))
             if target and target is not rs:
-                best = min(target, key=lambda t: t[0])
+                best = min(target, key=lambda t: (bool(points.match(t[2])), t[1] != r[1], t[0]))     # 份量 is 分量 as it is read there: weight, not the component of a vector
                 if not points.match(best[2]):
                     r[2] = best[2]
 
-    rows = []
-    for head in sorted(heads):
+    fq = next(iter(xlsx(FREQ).values()))
+    usual_at = {}
+    for row in fq[1:]:
+        usual_at.setdefault(row[1].strip(), int(float(row[0])))
+    last = len(fq)
+    order = lambda w: (usual_at.get(w, last), w)
+
+    # a simplified character and what it stands for; those that are only themselves are not worth a place
+    short = ' '.join(c + ''.join(sorted(ts, key=order)) for c, ts in sorted(simp.items()) if ts != {c} and HAN.match(c))
+    rows = ['#\t\t' + short]
+    for head in sorted(heads, key=order):
         rs = sorted(heads[head], key=lambda r: r[0])[:MAX_READINGS]     # stable: CC-CEDICT's order breaks ties
         rows.append(head + '\t' + '\t'.join(r[1] + '\t' + r[2].replace('\t', ' ') for r in rs))
     OUT.write_text('\n'.join(rows) + '\n', encoding='utf-8')
-    print(f'{OUT.relative_to(ROOT)}: {len(rows):,} headwords, {OUT.stat().st_size / 1e6:.1f} MB · {len(tw):,} words with a stated Taiwan reading, '
+    print(f'{OUT.relative_to(ROOT)}: {len(rows) - 1:,} headwords ({sum(h in usual_at for h in heads):,} in order of use), {len(short.split()):,} simplified characters, {OUT.stat().st_size / 1e6:.1f} MB · {len(tw):,} words with a stated Taiwan reading, '
           f'{styled:,} more written the Taiwan way ({unread:,} entries without a readable pinyin or gloss left out)')
 
 

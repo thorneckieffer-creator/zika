@@ -11,14 +11,16 @@ The content area: the files in `data/` (`words.js`, `grammar.js`, `components.js
 python3 tools/build_dict.py /path/to/cedict.txt     # writes assets/dict.txt; then bump ?v= in DC.url (js/dict.js)
 ```
 
-- One line per traditional headword of up to eight characters: the everyday reading first, up to three other readings after it. A gloss is at most four short items.
-- **The pinyin is written the way the course writes it**, and the course is the measure: of the 1,381 course words the dictionary holds it reads 98.0% the way the course does (90.7% before the rules below); `node tools/check.mjs` prints the figure and fails under 97%. The rules, each found by comparing the two syllable by syllable (`taiwan_style()` in the tool):
+- One line per traditional headword of up to eight characters: the everyday reading first, up to three other readings after it. A gloss is at most four short items, without its measure words (since 2026 the source writes them in brackets after a meaning).
+- **The pinyin is written the way the course writes it**, and the course is the measure: of the 1,941 course words the dictionary holds it reads 97.8% the way the course does (90.7% before the rules below); `node tools/check.mjs` prints the figure and fails under 97%. The rules, each found by comparing the two syllable by syllable (`taiwan_style()` in the tool):
   - a stated Taiwan reading is used (垃圾 lèsè), and longer words follow it (垃圾車);
   - a character keeps its Taiwan reading inside words (期 qí, 績 jī, 究 jiù, 微 wéi), except four the course does not teach that way (法, 應, 亞, 括);
   - Taiwan's full tone replaces the mainland's neutral one (朋友 péngyǒu, 衣服 yīfú, 回來 huílái), except on particles and suffixes, doubled characters and a few words (意思, 東西);
   - 一 and 不 carry the tone they are spoken with (yíyàng, yìqǐ, búcuò).
-- What is left wrong is mostly characters with two readings where the neutral tone hid which one was meant (答應 dāyìng comes out dāyīng). The course's own reading always wins for a course word, so these only show in words outside the course.
-- Not in it: slang and phrases (沒差), which get pinyin from their parts and no meaning; simplified headwords; how common a word is. The lines are in CC-CEDICT's own order, so the app orders the dictionary's words by what the learner can read (`dcRank`). If a frequency list is added, the simplest way is to write the lines most common first: the app already keeps the file's order among equals.
+- Where the neutral tone hides which of a character's two readings is meant, a table says it (`FULL`, v126: 答應 dāyìng, 思量 sīliáng, 妥當 tuǒdàng), from the Ministry's dictionary, the course or the meaning. The course's own reading always wins for a course word, so these only show in words outside the course.
+- Not in it: slang and phrases (沒差), which get pinyin from their parts and no meaning.
+- **The most common word is first (v126).** The lines are in the order of 《通用詞頻表》 (the list of [Word levels](#word-levels-and-the-core-1000-v71), read from `~/.cache/zika-levels/freq.xlsx`): 61,147 of the 122,443 words are in it, the others follow in CC-CEDICT's own order. Everything that lists dictionary words keeps the file's order, so nothing in the app works it out.
+- **The first line, `#`, is for a search typed in simplified:** 3,275 simplified characters, each with every traditional one it stands for (发 發髮, 里 裡里), taken from the two spellings CC-CEDICT gives of each word.
 
 ## Where the content comes from
 

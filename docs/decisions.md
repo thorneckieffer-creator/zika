@@ -4,6 +4,18 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v126, the dictionary: common words first, simplified, a tap in an example
+
+Prompt 17, part F, item 6.
+
+- **The order is in the file, not in the app.** `tools/build_dict.py` writes the most common word first, by the Academy's 《通用詞頻表》, which was on the Mac already and may be shipped with credit. The app's own guess at it (`dcRank`: words made of course characters first, short before long) is deleted: it put 乴 behind 學位, which was right, and 你媽 before most of what he would want, which was not. Measured use beats what he can already read: a word he meets every day is worth seeing though one character is new.
+- **The list was built again from this week's CC-CEDICT** (406 words new, 106 gone, 537 changed), because the order cannot be added to a file whose source is not at hand. Its readings agree with the course's a little better than before (97.8%, the check wants 97).
+- **Where CC-CEDICT gives a syllable no tone and its character has two, the word says which** (`FULL` in `tools/build_dict.py`). The builder took the character's everyday reading, and 思量 came out sīliàng, 妥當 tuǒdāng, 歲數 suìshǔ. All 160 such words were looked up in the Ministry's dictionary; where it has a full tone that one is used, where it has none the meaning decides (當 "fitting" is dàng, 數 "number" is shù), 24 words in all. And a spelling that only points at another (揹 → 背) takes the meaning of the same reading: 揹 said "to turn one's back" and says "to carry on one's back".
+- **A simplified search is tried as everything it can stand for,** and not turned into one spelling: 发 is 發 or 髮, and only the words themselves say which. The table comes out of the dictionary's own pairs, so no second list is shipped. The course's own words need none of that: they have their simplified form beside them, and are found by it with no dictionary on the device (计划 finds 計畫, which the table cannot know: 划 stands for 劃).
+- **In an example a tap on a character opens it, and the row still says itself;** the speaker is there so that both can be seen. ‹ comes back to the example, not to the top of the entry: the lists he had opened are open again, and the row he was at is held in its place while what stands above it is drawn.
+- **The old copy of the list leaves the device when the new one is stored** (7 MB), and not before. The new one is fetched nine seconds after the release first opens; a device that goes offline inside those seconds has the course's own entries and no dictionary until it is online again. The rule is in the service worker, for every file with a `?v=`.
+- **A curse is in no list of an entry and is found by a search.** What counts is what the first meaning says: marked vulgar, an insult, a curse or derogatory, or itself an English swear word (`DC_RUDE`, js/dict.js; 199 words). Mild ones go with them (混蛋, 壞蛋), which costs nothing. Nothing is taken out of the dictionary.
+
 ## 2027-01-02 — v125, the tone coach may say "not sure"
 
 Prompt 17, part F, item 5: "A wrong verdict teaches me the wrong tone." The figures are in [voice.md](voice.md) ("Not sure").

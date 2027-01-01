@@ -15,10 +15,10 @@
 
    VERSION is bumped by hand together with APP_VERSION in js/core.js. FILES and DIGEST are written by
    `node tools/stamp.mjs`; `node tools/check.mjs` fails when they are out of date. */
-const VERSION = 'zika-v125';
+const VERSION = 'zika-v126';
 /* FILES:BEGIN — written by tools/stamp.mjs, do not edit by hand */
-const DIGEST = 'ef46e25725fb';
-const FILES = [["index.html","f64cf127c9c7"],["manifest.webmanifest","1037668406b7"],["voice.html","88088877971f"],["css/app.css","878d4ccc6de0"],["data/course.js","67f533b9c69f"],["data/words.js","96e91c7597f6"],["data/grammar.js","b6ed794b9ef4"],["data/components.js","b4c022fce5da"],["data/readings.js","f6cd21a608c4"],["data/pairs.js","70e4786c2347"],["data/levels.js","b7bcc18d1513"],["data/categories.js","a86330c791b6"],["data/notionlinks.js","a85d1775c88e"],["data/katelines.js","94cd37ed94ad"],["js/core.js","94a2e028b8f9"],["js/term.js","467bc990bc8e"],["js/study.js","45a9a16544e0"],["js/text.js","cab8069e3905"],["js/know.js","311c778dffbd"],["js/shell.js","7078797f834c"],["js/frame.js","cbbcbaf35d50"],["js/audio.js","9b8288ce25af"],["js/say.js","680e3d1bf730"],["js/chars.js","13f227bd6cac"],["js/dict.js","34841efaf642"],["js/sync.js","cc519dec79f6"],["js/backup.js","c3c0f8c61914"],["js/copies.js","d08c7d1a49eb"],["js/home.js","29d5f80570cf"],["js/review.js","62bdc2bcf229"],["js/marker.js","074cc89d174d"],["js/pad.js","d24ae5deb3af"],["js/sitting.js","80cfde605db4"],["js/again.js","d6d529fd0edf"],["js/ask.js","40e66a6e4798"],["js/refresh.js","8d1b3dbfcb98"],["js/library.js","e51b84d1d219"],["js/brain.js","d976933d8a2f"],["js/grammar.js","e947713595c2"],["js/gramquiz.js","597419bc8656"],["js/gramknow.js","2a83455f1cbd"],["js/mistakes.js","a1229d72b0b1"],["js/own.js","821af8198fee"],["js/drills.js","d0c9fff15c8d"],["js/exam.js","bb5215d7c4c7"],["js/rehearse.js","5b75fe0739c8"],["js/slips.js","f6d715b9adf6"],["js/marks.js","d36f4d3c86b1"],["js/listen.js","afc5ff971442"],["js/mtest.js","68e1da40ee85"],["js/catchup.js","06559dd85af7"],["js/settings.js","90b4360df142"],["js/tone-analysis.js","a5dc926b78cc"],["js/tone.js","0de140f9ec76"],["js/stories.js","b6d3cb68753e"],["js/my-words.js","eed84c56f343"],["js/usage.js","639422675a71"],["js/levels.js","998f0aca7169"],["js/sentences.js","84bd2b0cbc5d"],["js/classwords.js","6fe3b289fb95"],["js/merge.js","a388ed2c1868"],["js/devices.js","3e169f1df3f3"],["js/boot.js","05fd94b5900e"],["data/usage.js","86b76497d0a9"],["data/sentences.js","dd9b0c509209"],["data/listening.js","9c9c9eb90fac"],["data/classwords.js","a16ec9e8a1a9"],["data/posguide.js","39a67d36a63f"],["data/gramq.js","69f90a48439e"]];
+const DIGEST = '87e58dce49dc';
+const FILES = [["index.html","c4c6714f02a3"],["manifest.webmanifest","1037668406b7"],["voice.html","88088877971f"],["css/app.css","dd577ef455db"],["data/course.js","67f533b9c69f"],["data/words.js","96e91c7597f6"],["data/grammar.js","b6ed794b9ef4"],["data/components.js","b4c022fce5da"],["data/readings.js","f6cd21a608c4"],["data/pairs.js","70e4786c2347"],["data/levels.js","b7bcc18d1513"],["data/categories.js","a86330c791b6"],["data/notionlinks.js","a85d1775c88e"],["data/katelines.js","94cd37ed94ad"],["js/core.js","19e1f5edc6f9"],["js/term.js","467bc990bc8e"],["js/study.js","45a9a16544e0"],["js/text.js","cab8069e3905"],["js/know.js","311c778dffbd"],["js/shell.js","7078797f834c"],["js/frame.js","cbbcbaf35d50"],["js/audio.js","9b8288ce25af"],["js/say.js","680e3d1bf730"],["js/chars.js","13f227bd6cac"],["js/dict.js","77aad90a6335"],["js/sync.js","cc519dec79f6"],["js/backup.js","c3c0f8c61914"],["js/copies.js","d08c7d1a49eb"],["js/home.js","29d5f80570cf"],["js/review.js","62bdc2bcf229"],["js/marker.js","074cc89d174d"],["js/pad.js","d24ae5deb3af"],["js/sitting.js","80cfde605db4"],["js/again.js","d6d529fd0edf"],["js/ask.js","40e66a6e4798"],["js/refresh.js","8d1b3dbfcb98"],["js/library.js","109b12ff7662"],["js/brain.js","d976933d8a2f"],["js/grammar.js","e947713595c2"],["js/gramquiz.js","597419bc8656"],["js/gramknow.js","2a83455f1cbd"],["js/mistakes.js","a1229d72b0b1"],["js/own.js","821af8198fee"],["js/drills.js","d0c9fff15c8d"],["js/exam.js","bb5215d7c4c7"],["js/rehearse.js","5b75fe0739c8"],["js/slips.js","f6d715b9adf6"],["js/marks.js","d36f4d3c86b1"],["js/listen.js","afc5ff971442"],["js/mtest.js","68e1da40ee85"],["js/catchup.js","06559dd85af7"],["js/settings.js","90b4360df142"],["js/tone-analysis.js","a5dc926b78cc"],["js/tone.js","0de140f9ec76"],["js/stories.js","b6d3cb68753e"],["js/my-words.js","eed84c56f343"],["js/usage.js","639422675a71"],["js/levels.js","998f0aca7169"],["js/sentences.js","84bd2b0cbc5d"],["js/classwords.js","a0241fc5f897"],["js/merge.js","a388ed2c1868"],["js/devices.js","3e169f1df3f3"],["js/boot.js","05fd94b5900e"],["data/usage.js","86b76497d0a9"],["data/sentences.js","dd9b0c509209"],["data/listening.js","9c9c9eb90fac"],["data/classwords.js","a16ec9e8a1a9"],["data/posguide.js","39a67d36a63f"],["data/gramq.js","69f90a48439e"]];
 /* FILES:END */
 const SHELL = VERSION.replace('zika-', 'zika-shell-') + '-' + DIGEST;   // one cache per release: zika-shell-v63-<digest>
 const ASSETS = 'zika-assets-v1';                        // bump only when a file under assets/ changes
@@ -61,6 +61,13 @@ self.addEventListener('install', e => {
   })());
 });
 
+/* an earlier edition of a file under assets/ (strokes.json?v=3, dict.txt?v=1) goes once this one is stored */
+const lastEdition = async (assets, f) => {
+  const now = new URL(f, self.location);
+  if (!now.search || !(await assets.match(now.href))) return;
+  for (const req of await assets.keys(now.href, { ignoreSearch: true })) if (req.url !== now.href) await assets.delete(req);
+};
+
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const assets = await caches.open(ASSETS);
@@ -78,12 +85,7 @@ self.addEventListener('activate', e => {
       } catch (err) { /* a cache that cannot be read is simply dropped */ }
       await caches.delete(k);
     }
-    /* an earlier edition of a file under assets/ (strokes.json?v=3) goes once this release's is stored */
-    for (const f of ASSET_FILES) {
-      if (!f.includes('?') || !(await assets.match(f))) continue;
-      const now = new URL(f, self.location);
-      for (const req of await assets.keys(f, { ignoreSearch: true })) if (req.url !== now.href) await assets.delete(req);
-    }
+    for (const f of ASSET_FILES) await lastEdition(assets, f);
     await self.clients.claim();
   })());
 });
@@ -114,7 +116,7 @@ self.addEventListener('fetch', e => {
 
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
-      if (r.status === 200) { const cp = r.clone(); caches.open(ASSETS).then(c => c.put(e.request, cp)); }
+      if (r.status === 200) { const cp = r.clone(); e.waitUntil(caches.open(ASSETS).then(c => c.put(e.request, cp).then(() => lastEdition(c, e.request.url))).catch(() => { /* no room: asked for again next time */ })); }
       return r;
     }))
   );

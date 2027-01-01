@@ -312,8 +312,9 @@ if (WORDS && BOOKS) {
   if (!existsSync(join(root, 'assets/dict.txt'))) fail('assets/dict.txt is missing (python3 tools/build_dict.py)');
   else {
     const lines = read('assets/dict.txt').split('\n').filter(Boolean), dict = new Map();
-    let bad = 0; for (const l of lines) { const f = l.split('\t'); if (f.length < 3 || f.length % 2 === 0 || f.some(x => !x)) bad++; else dict.set(f[0], f); }
+    let bad = 0; for (const l of lines) { const f = l.split('\t'); if (f.length < 3 || f.length % 2 === 0 || f.some((x, i) => !x && !(f[0] === '#' && i === 1))) bad++; else dict.set(f[0], f); }
     if (bad) fail(`assets/dict.txt: ${bad} malformed lines`);
+    if (!lines[0].startsWith('#\t\t') || !/ 发發/.test(lines[0]) || lines.indexOf(lines.find(l => l.startsWith('我們\t'))) > 200) fail('assets/dict.txt: not in the order of use, or without its line of simplified characters (python3 tools/build_dict.py)');
     if (lines.length < 100000) fail(`assets/dict.txt: only ${lines.length} words`);
     for (const [w, py] of [['垃圾', 'lèsè'], ['珍珠奶茶', 'zhēnzhūnǎichá'], ['女兒', "nǚ'ér"], ['行', 'xíng']]) if ((dict.get(w) || [])[1] !== py) fail(`assets/dict.txt: ${w} should read ${py}, found ${(dict.get(w) || [])[1]}`);
     /* the course is the measure of the dictionary's pinyin: of the course words it holds, how many does it read the way the course does? (98.0% when built, v62; 90.7% before taiwan_style) */

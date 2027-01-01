@@ -296,7 +296,7 @@ function buildLibIdx(){
     const p=libStrip(w.p);
     const pn=p.replace(/[^a-z0-9]/g,'');
     const al=READ_ALIAS[w.t]||'';
-    return {w, t:w.t, p, pn, alias:al, m:libStrip(w.m)};
+    return {w, t:w.t, s:w.s||'', p, pn, alias:al, m:libStrip(w.m)};   /* s: as it is written in simplified, where that differs */
   });
   return LIBIDX;
 }
@@ -367,7 +367,7 @@ function libMatches(q){
   const hits=[];
   for(let k=0;k<idx.length;k++){
     const e=idx[k];
-    const s=libScore(e,qq,qn);
+    const s=Math.max(libScore(e,qq,qn),e.s.includes(qq)?libScore({t:e.s,p:'',pn:'',m:''},qq,'')-3:0);   /* typed in simplified: just after what is written as he typed it */
     if(s<floor)continue;
     if(!libPassesFilter(e.w))continue;
     hits.push({w:e.w,s:s,k:k});

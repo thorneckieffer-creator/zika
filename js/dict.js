@@ -6,17 +6,26 @@
 
 /* ---- the word list (v62): CC-CEDICT, CC BY-SA 4.0, cut down by tools/build_dict.py to one line per word:
    字<TAB>pinyin<TAB>gloss[<TAB>pinyin<TAB>gloss …] — the first pair is the everyday reading (Taiwan's where it differs), the rest are other readings.
+   The most common word is first (the Academy's frequency list, v126), and every list of the dictionary's words keeps that order. Its first line has
+   the head #: each simplified character with what it stands for, for a search typed in simplified (dcTrad).
    7 MB, about 3 MB over the air: fetched the first time it is needed, then kept by the service worker with the other assets. ---- */
-const DC={url:'assets/dict.txt?v=1',map:null,wait:null,failed:false,warm:false,
+const DC={url:'assets/dict.txt?v=2',map:null,simp:null,wait:null,failed:false,warm:false,
   ix:null,ixWait:null};   /* ix: the same words by pinyin and by meaning, for the search (dcIndex) */
 function dcLoad(){
   if(DC.map)return Promise.resolve(DC.map);
   if(!DC.wait)DC.wait=fetch(DC.url).then(r=>{if(!r.ok)throw new Error('dict '+r.status);return r.text();}).then(txt=>{
     const m=new Map(); let i=0;
     while(i<txt.length){const e=txt.indexOf('\n',i), end=e<0?txt.length:e, tab=txt.indexOf('\t',i); if(tab>i&&tab<end)m.set(txt.slice(i,tab),txt.slice(tab+1,end)); i=end+1;}
+    const s=m.get('#')||''; m.delete('#'); DC.simp=new Map(s.slice(1).split(' ').map(x=>{const c=[...x];return [c[0],c.slice(1)];}));
     DC.map=m; DC.failed=false; return m;
   }).catch(()=>{DC.wait=null;DC.failed=true;return null;});   /* offline before the first fetch: the next call tries again */
   return DC.wait;
+}
+/* What he typed, as the dictionary may write it: a simplified character is every traditional one it stands for (发 is 發 and 髮), and itself
+   where it is one too (里). As typed comes first where that is traditional. Nothing to change, or no dictionary yet: what he typed. */
+function dcTrad(q){
+  let out=['']; for(const c of String(q||'')){const o=DC.simp&&DC.simp.get(c)||[c]; out=out.flatMap(a=>o.map(x=>a+x)).slice(0,60);}
+  return out.includes(q)?[q,...out.filter(x=>x!==q)]:out;
 }
 function dcEntry(t){
   const v=DC.map&&DC.map.get(t); if(!v)return null;
@@ -105,6 +114,7 @@ function dcZh(text){
 
 /* ---- the entry sheet ---- */
 const DCV={stack:[],      /* the entries opened one from another; the last is on screen */
+  at:[],                  /* how far down each of them was when the next was opened */
   links:[],sents:[],      /* what the rows of the entry on screen open and speak, by position */
   found:[],               /* the Library's dictionary results, by position */
   p:'',was:null};         /* the reading the speaker button says; where the focus was before the sheet opened */
@@ -114,14 +124,34 @@ function dcHost(){let m=document.getElementById('dcSheet');if(!m){m=document.cre
 function dcIsOpen(){const m=document.getElementById('dcSheet');return !!m&&m.style.display==='flex';}
 function dcOpen(t){
   t=dcHead(t); if(!t)return;
-  if(!dcIsOpen()){DCV.stack=[];DCV.was=document.activeElement;}
-  if(dcTop()!==t)DCV.stack.push(t);
-  if(DCV.stack.length>40)DCV.stack.shift();
+  if(!dcIsOpen()){DCV.stack=[];DCV.at=[];DCV.was=document.activeElement;}
+  if(dcTop()!==t){if(DCV.stack.length)DCV.at[DCV.stack.length-1]=dcPlace(); DCV.stack.push(t);}
+  if(DCV.stack.length>40){DCV.stack.shift();DCV.at.shift();}
   const m=dcHost(); if(m.nextElementSibling)document.body.appendChild(m);   /* the sheet opened last is in front (shFront) */
   dcRender();
 }
 function dcOpenWord(wid){const w=byId[wid]; if(w)dcOpen(w.t);}
-function dcBack(){DCV.stack.pop(); if(DCV.stack.length)dcRender(); else dcClose();}
+function dcBack(){
+  DCV.stack.pop(); if(!DCV.stack.length){dcClose();return;}
+  dcRender(); dcTo(DCV.at[DCV.stack.length-1]);   /* to the example he came from */
+}
+/* Where he is in the entry on screen: the lists he has opened (the heading of each), and the first row in sight with its distance from
+   the top. dcTo puts him back there in the entry painted again. A row, not a number of pixels: what stands above it is drawn a moment
+   later (the strokes), so the row is held in its place until he moves the sheet himself. */
+const dcRows=c=>[...c.querySelectorAll('.dc-w,.us-row,.sn-row,.dc-sense')].filter(r=>r.getClientRects().length), dcLabOf=d=>{const l=d.parentElement.querySelector('.dc-lab');return l?l.textContent:'';};
+function dcPlace(){
+  const c=dcHost().querySelector('.modal-card'); if(!c)return null;
+  const y=c.getBoundingClientRect().top, r=dcRows(c).find(r=>r.getBoundingClientRect().top>=y);
+  return {open:[...c.querySelectorAll('.dc-rest:not([hidden])')].map(dcLabOf),row:r?r.textContent:'',top:r?r.getBoundingClientRect().top-y:0,y:c.scrollTop};
+}
+function dcTo(at){
+  const c=dcHost().querySelector('.modal-card'); if(!c||!at)return;
+  c.querySelectorAll('.dc-rest').forEach(d=>{if(at.open.includes(dcLabOf(d)))dcUnfold(d);});
+  const put=()=>{const r=at.row&&dcRows(c).find(r=>r.textContent===at.row); if(r)c.scrollTop+=r.getBoundingClientRect().top-c.getBoundingClientRect().top-at.top; else c.scrollTop=at.y;};
+  put(); if(!at.y)return;
+  const seen=new ResizeObserver(put), off=()=>{seen.disconnect(); ['pointerdown','touchstart','wheel','keydown'].forEach(e=>c.removeEventListener(e,off));};
+  [...c.children].forEach(x=>seen.observe(x)); ['pointerdown','touchstart','wheel','keydown'].forEach(e=>c.addEventListener(e,off,{passive:true})); setTimeout(off,3000);
+}
 function dcClose(){
   const m=document.getElementById('dcSheet'); if(m){m.style.display='none';m.innerHTML='';}
   DCV.stack=[]; if(!LS.playing)ksHush();   /* a dialogue goes on under the sheet */
@@ -136,12 +166,13 @@ function dcWordRow(x){
 /* a list that shows its first n rows and keeps the rest one tap away, without repainting the sheet */
 function dcFold(rows,n){
   if(rows.length<=n)return rows.join('');
-  return rows.slice(0,n).join('')+`<div hidden>${rows.slice(n).join('')}</div><div class="dc-morelink"><span class="link" onclick="this.parentElement.previousElementSibling.hidden=false;this.parentElement.remove()">${rows.length-n} more</span></div>`;
+  return rows.slice(0,n).join('')+`<div class="dc-rest" hidden>${rows.slice(n).join('')}</div><div class="dc-morelink"><span class="link" onclick="dcUnfold(this.parentElement.previousElementSibling)">${rows.length-n} more</span></div>`;
 }
+function dcUnfold(d){const l=d.nextElementSibling; d.hidden=false; if(l&&l.classList.contains('dc-morelink'))l.remove();}
 function dcSentRow(s,t){
   const k=s.zh.indexOf(t), i=DCV.sents.push(s)-1;
-  const zh=k<0?esc(s.zh):esc(s.zh.slice(0,k))+'<b>'+esc(t)+'</b>'+esc(s.zh.slice(k+t.length));
-  return `<div class="us-row${s.full?' sent':''}" onclick="dcSay(${i})" title="tap to hear it"><div class="us-zh zh" lang="zh-Hant">${zh}</div><div class="us-sub">${S.settings.showPy!==false&&s.py?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div>`;
+  const zh=k<0?dcZh(s.zh):dcZh(s.zh.slice(0,k))+'<b>'+dcZh(t)+'</b>'+dcZh(s.zh.slice(k+t.length));   /* a character opens its entry, the rest of the row says it */
+  return `<div class="us-row dc-ex${s.full?' sent':''}" onclick="dcSay(${i})"><div><div class="us-zh zh" lang="zh-Hant">${zh}</div><div class="us-sub">${S.settings.showPy!==false&&s.py?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div><button class="spk" type="button" aria-label="say it" title="say it">${SPK_SVG}</button></div>`;
 }
 /* the My words line of an entry: its state there, or the button that adds it. Nothing for what the course teaches (a word, or a
    character of its words): that is studied in the course's own deck. */
@@ -179,7 +210,7 @@ function dcPosLine(M,t){
 }
 function dcRender(){
   const t=dcTop(); if(!t)return;
-  if(!usReady())usLoad().then(ok=>{if(!ok||dcTop()!==t)return;const c=dcHost().querySelector('.modal-card'),y=c?c.scrollTop:0;dcRender();const d=dcHost().querySelector('.modal-card');if(d)d.scrollTop=y;});   /* its example phrases, with the page left where he has it */
+  if(!usReady())usLoad().then(ok=>{if(!ok||dcTop()!==t)return;const at=dcPlace();dcRender();dcTo(at);});   /* its example phrases, with the page left where he has it */
   const m=dcHost(), M=dcModel(t), I=dcIdx(); DCV.links=[]; DCV.sents=[]; DCV.p=M.p;
   const names=w=>S.settings.includeNames||!isName(w);
   const n=[...t].length, size=n<=1?64:n<=2?50:n<=4?38:n<=7?28:22;
@@ -211,7 +242,7 @@ function dcRender(){
   (M.single?(I.byCh.get(t)||[]):WORDS.filter(w=>dcHead(w.t).includes(t))).filter(names).slice().sort((a,b)=>a.l-b.l).forEach(w=>{const h=dcHead(w.t); if(seen.has(h))return; seen.add(h); using.push({t:h,p:w.p,m:w.m,l:w.l});});
   const usingSec=using.length?`<div class="dc-sec"><div class="dc-lab">${M.single?'Words with '+esc(t)+' in your course':'Course words that contain it'}</div>${dcFold(using.map(dcWordRow),6)}</div>`:'';
   const ss=dcSents(t,M.single);
-  const sentSec=ss.length?`<div class="dc-sec"><div class="dc-lab">Examples · tap to hear</div>${dcFold(ss.map(s=>dcSentRow(s,t)),3)}</div>`:'';
+  const sentSec=ss.length?`<div class="dc-sec"><div class="dc-lab">Examples</div>${dcFold(ss.map(s=>dcSentRow(s,t)),3)}</div>`:'';
   m.innerHTML=`<div class="modal-card dc-card" tabindex="-1" role="dialog" aria-label="Dictionary" data-peek>
     <div class="sheet-h"><div class="row" style="gap:8px;flex-wrap:nowrap">${DCV.stack.length>1?`<button class="xbtn" onclick="dcBack()" aria-label="back" title="back">‹</button>`:''}<b>Dictionary</b></div><button class="xbtn" onclick="dcClose()" aria-label="close">✕</button></div>
     ${head}<div id="dcClass"></div><div id="dcPage"></div>${M.single?strokes+built:charsSec+strokes}${sentSec}${usingSec}<div id="dcMore"></div>
@@ -234,6 +265,8 @@ function dcAsk(M){
   if(a)a.innerHTML=akHtml({t:M.t,p:M.p,m:c?c.m:M.my&&M.my.m||M.comp&&M.comp.g||M.dict&&M.dict[0].m||'',l:c&&c.l});
   if(s&&M.single&&(S.slip||{})[M.t])loadStrokes().then(()=>{if(dcTop()===M.t&&s.isConnected)s.innerHTML=slSay(M.t)?`<div class="dc-slip">${esc(slSay(M.t))}</div>`:'';});
 }
+/* A curse is found by a search for it and offered by nothing. By what the first meaning says: marked vulgar, an insult or a curse, or itself one */
+const DC_RUDE=/\((vulgar|insult|curse)|^(\([^)]*\) )?\(derog|fuck|\b(bastard|bitch|cunt|slut|whore|nigger|asshole|goddamn|blowjob|shit)\b|\bdamn it\b|(^|[;)] )drop dead\b|\bto hell\b|\bwhat the hell\b/i;
 /* the dictionary's part of the entry: its readings and meanings, and more words that contain this one. It is filled in when the
    dictionary is in memory; an entry that has nothing else to go on, or no reading, is painted again once it arrives. */
 function dcFill(){
@@ -255,18 +288,9 @@ function dcFill(){
     +M.dict.map(x=>`<div class="dc-sense">${M.dict.length>1||flat(x.p)!==flat(M.p)?`<span class="dc-rp">${tonePinyin(esc(x.p))}</span> `:''}${esc(x.m)}</div>`).join('');
   else defs.innerHTML=M.bare?`<div class="small muted">${M.han.length?'Not in the dictionary as one word.':'Not in the dictionary.'}</div>`:'';
   if(!M.han.length){more.innerHTML='';return;}
-  const I=dcIdx(), known=new Set(BCHARS), hits=[];
-  for(const k of DC.map.keys()){ if(k===t||k.indexOf(t)<0||I.byT.has(k))continue; hits.push(k); }
-  const rows=hits.map((k,i)=>({k,i,r:dcRank(k,known)})).sort((a,b)=>a.r-b.r||a.i-b.i).slice(0,30).map(x=>{const e=dcEntry(x.k)||[{p:'',m:''}];return dcWordRow({t:x.k,p:e[0].p,m:e[0].m});});
+  const I=dcIdx(), rows=[];   /* the thirty most common */
+  for(const k of DC.map.keys()){ if(k===t||k.indexOf(t)<0||I.byT.has(k))continue; const e=dcEntry(k)||[{p:'',m:''}]; if(DC_RUDE.test(e[0].m))continue; rows.push(dcWordRow({t:k,p:e[0].p,m:e[0].m})); if(rows.length>=30)break; }
   more.innerHTML=rows.length?`<div class="dc-sec"><div class="dc-lab">${M.single?'More words with '+esc(t):'Longer words and phrases'} · from the dictionary</div>${dcFold(rows,5)}</div>`:'';
-}
-/* The order the dictionary's own words are listed in, lower first. CC-CEDICT has no word frequencies, so this goes by what a learner
-   can use: words written only with characters the course teaches, everyday senses before variants, surnames and labelled
-   usages, short before long. */
-const DC_RARE=/^\(|variant of|surname |abbr\. for|\bsee |used in |\((?:old|archaic|literary|dialect|vulgar)\)/;
-function dcRank(t,known){
-  const v=DC.map.get(t)||'';
-  return (dcHan(t).every(c=>known.has(c))?0:100)+(DC_RARE.test(v.slice(v.indexOf('\t')+1))?40:0)+[...t].length;
 }
 /* a word the course does not teach goes into My words with the reading and meaning the entry shows */
 function dcAdd(){
@@ -300,26 +324,22 @@ function dcIndex(){
   });
   return DC.ixWait;
 }
-/* the dictionary's words for a search, without the ones the course teaches (the Library lists those itself). Scored as the Library
-   scores its own (libScore); by pinyin or meaning only a real match counts: the whole reading or its start, or one whole sense. */
+/* The dictionary's words for a search, without the ones the course teaches (the Library lists those itself): the word itself, then the most
+   common. By characters, what holds them as he typed them comes before what holds them read as simplified; by pinyin or meaning only a
+   real match counts (libScore), a whole reading or one whole sense before the start of a reading. */
 function dcFind(q,max){
   const ix=DC.ix; q=String(q||'').trim(); if(!ix||!q)return [];
-  const I=dcIdx(), han=/\p{Script=Han}/u.test(q), qq=libStrip(q), qn=qq.replace(/[^a-z0-9]/g,''), e={t:'',p:'',pn:'',alias:'',m:''}, hits=[];
-  for(let k=0;k<ix.t.length;k++){
-    const t=ix.t[k]; let s=0;
-    if(han){const i=t.indexOf(q); if(i<0)continue; s=t===q?100:i===0?92:84;}
+  const I=dcIdx(), han=/\p{Script=Han}/u.test(q), qs=han?dcTrad(q):[], qq=libStrip(q), qn=qq.replace(/[^a-z0-9]/g,''), e={t:'',p:'',pn:'',alias:'',m:''}, hits=[];
+  for(let k=0;k<ix.t.length;k++){   /* k: how common it is, the lower the more */
+    const t=ix.t[k]; let r=0;
+    if(han){if(!qs.includes(t)){const i=qs.findIndex(x=>t.includes(x)); if(i<0)continue; r=i?2:1;}}
     else{
       const pn=ix.pn[k], m=ix.m[k]; if(!(qn&&pn.indexOf(qn)===0)&&m.indexOf(qq)<0)continue;
-      e.t=t; e.p=e.pn=pn; e.m=m; s=libScore(e,qq,qn); if(s<66)continue;
+      e.t=t; e.p=e.pn=pn; e.m=m; const s=libScore(e,qq,qn); if(s<66)continue; r=s>=70?1:2;
     }
-    if(I.byT.has(t))continue;
-    hits.push({k,s});
+    if(!I.byT.has(t))hits.push({k,r});
   }
-  const known=new Set(BCHARS);
-  hits.forEach(h=>{h.r=dcRank(ix.t[h.k],known);});
-  /* the word itself first; then what the learner can read before what they cannot (xue: 學位 before 乴), each by how well it matches */
-  const top=h=>h.s===100?0:h.r<100?1:2;
-  return hits.sort((a,b)=>top(a)-top(b)||b.s-a.s||a.r-b.r||a.k-b.k).slice(0,max).map(h=>{const t=ix.t[h.k], d=dcEntry(t)||[{p:'',m:''}];return {t,p:d[0].p,m:d[0].m};});
+  return hits.sort((a,b)=>a.r-b.r||a.k-b.k).slice(0,max).map(h=>{const t=ix.t[h.k], d=dcEntry(t)||[{p:'',m:''}];return {t,p:d[0].p,m:d[0].m};});
 }
 /* ---- the quick entry (v77): press and hold a Chinese word, or hover it with Option held ---- */
 /* Where: on the tappable characters (dcZh) and inside anything marked data-peek (a list of words, an answer, a

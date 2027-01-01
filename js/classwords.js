@@ -220,7 +220,7 @@ function cwEntryHtml(M){
   const r=cwOf(M.t); if(!r)return '';
   const link=notionA(r.cid?'':notionSec(r.l,'新詞'));
   const sents=r.s.map(cwSent).filter(Boolean);
-  const sentRows=sents.map(s=>{const i=DCV.sents.push(s)-1;return `<div class="us-row sent" onclick="dcSay(${i})" title="tap to hear it"><div class="us-zh zh" lang="zh-Hant">${esc(s.zh)}</div><div class="us-sub">${S.settings.showPy!==false&&s.py?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div>`;}).join('');
+  const sentRows=sents.map(s=>dcSentRow({...s,full:true},M.t)).join('');
   if(r.cid){
     const w=byId[r.cid], same=w&&String(w.m).trim().toLowerCase()===String(r.m).trim().toLowerCase();
     return `<div class="cw-mark small muted">said in class · ${esc(cwShort(r.day)||lnLabel(r.l))}${!same&&r.m?` · <span class="cw-her">her meaning: ${esc(r.m)}</span>`:''}${r.tw?' · 🇹🇼':''}</div>`
@@ -245,8 +245,8 @@ function cwEntryFill(M){
 function cwFind(q,max){
   q=String(q||'').trim().toLowerCase(); if(!q||!cwReady())return [];
   const plain=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const qn=plain(q), han=/\p{Script=Han}/u.test(q);
-  return cwIdx().list.filter(r=>!r.cid&&(han?r.t.includes(q):(qn&&plain(r.p).startsWith(qn))||r.m.toLowerCase().includes(q))).slice(0,max||12);
+  const qn=plain(q), han=/\p{Script=Han}/u.test(q), qs=dcTrad(q);
+  return cwIdx().list.filter(r=>!r.cid&&(han?qs.some(x=>r.t.includes(x)):(qn&&plain(r.p).startsWith(qn))||r.m.toLowerCase().includes(q))).slice(0,max||12);
 }
 function cwFindHtml(q){
   const rs=cwFind(q,12); if(!rs.length)return '';
