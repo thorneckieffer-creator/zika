@@ -2,15 +2,15 @@
 
 Built on 10 December 2026 as v69, on Thorne's brief of the same day ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). The app has one job this term: he is taking Book 3 at twelve lessons in thirteen weeks (1 December 2026 to 26 February 2027), he is not keeping up, and every Book 3 word has to be written from memory on the day his teacher asks for it.
 
-Changed on 11 December 2026 as v70 ([prompts/02-everything-counts-and-tabs.md](prompts/02-everything-counts-and-tabs.md)): the write card's front is the pinyin; every graded write anywhere is one record; the 聽寫 rehearsal; the older books under a daily cap; the tabs reshaped around the term.
+Changed on 11 December 2026 as v70 ([archive/prompts/02-everything-counts-and-tabs.md](archive/prompts/02-everything-counts-and-tabs.md)): the write card's front is the pinyin; every graded write anywhere is one record; the 聽寫 rehearsal; the older books under a daily cap; the tabs reshaped around the term.
 
-Changed on 25 December 2026 as v79 ([prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)): Lessons 5 to 8 are in the app with their real words, so their sets open by the 進度表; a word with no character to write is in no set; and the forecast below is run on the real counts.
+Changed on 25 December 2026 as v79 ([archive/prompts/11-book3-lessons-5-8.md](archive/prompts/11-book3-lessons-5-8.md)): Lessons 5 to 8 are in the app with their real words, so their sets open by the 進度表; a word with no character to write is in no set; and the forecast below is run on the real counts.
 
-Changed on 26 December 2026 as v91 ([prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md), Release 1): the sitting asks for the nearest 聽寫 first and shows new words five at a time.
+Changed on 26 December 2026 as v91 ([archive/prompts/13-the-daily-loop.md](archive/prompts/13-the-daily-loop.md), Release 1): the sitting asks for the nearest 聽寫 first and shows new words five at a time.
 
 Changed on 27 December 2026 as v93 (the same prompt, Release 3): a word he could not read in Refresh is written first; "ready" also means fresh; the read cards are back, for Refresh alone.
 
-Changed on 31 December 2026 as v106 ([prompts/18-book3-lessons-9-12.md](prompts/18-book3-lessons-9-12.md)): Lessons 9 to 12 are in with their real words, the 春假 sweep ends on 12 February instead of the 14th, and the forecast is run on the whole book.
+Changed on 31 December 2026 as v106 ([archive/prompts/18-book3-lessons-9-12.md](archive/prompts/18-book3-lessons-9-12.md)): Lessons 9 to 12 are in with their real words, the 春假 sweep ends on 12 February instead of the 14th, and the forecast is run on the whole book.
 
 This note holds the rules the term system runs by, the audit of his deck taken before it was built, the before-and-after table for every Book 3 word, the writes it expects of him day by day until 26 February, and what "done" means for the release. The code is `js/term.js` (the rules, and the same rules applied to the deck) and `js/sitting.js` (the sitting). `tools/term_sim.mjs` runs the app's own rules outside the app.
 

@@ -149,7 +149,7 @@ His words: "to run a set of words again in a learning format, as often as I like
 
 ## 2026-12-27 — v97, nothing between him and the next word (prompt 13, Release 7)
 
-[prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md). His rule: "nothing between me and the next word", counted and measured, and no new look. No migration.
+[archive/prompts/13-the-daily-loop.md](archive/prompts/13-the-daily-loop.md). His rule: "nothing between me and the next word", counted and measured, and no new look. No migration.
 
 - **The taps, before (v90) and after (v97), from Today:** the first word 1, 1. The next 聽寫's rehearsal 1, 1. A card of Refresh: there was none, 2. How a 聽寫 went: there was none, 1. Two sentences or one listening: 3 and more, 1 from the end of a session (Drill as before). A lesson's words, a word's entry, the grammar of the lesson: 1 or 2, as before.
 - **A round has the screen to itself on a phone** (`shQuiet()`, `body.quiet`): the header, the tabs and the foot step aside while `bootBusy()` says that something is open, so the rule for "do not reload now" and the rule for "keep quiet" are one. The link **focus** in the older books, which does the same by hand, is on the tablet only now. The way out had to move for it: into the top line of a story and of the crash course. An end card is not a round: the tabs are back there. The one banner that stays is the one that says his progress is not being saved.
@@ -242,7 +242,7 @@ His words: "it's up to me how much I get done each day of study. My amount of st
 
 ## 2026-12-26 — v91, the nearest 聽寫 first, Taiwan's stroke order, and a fairer clock (prompt 13, Release 1)
 
-[prompts/13-the-daily-loop.md](prompts/13-the-daily-loop.md). Built in the cloud, on the branch `build/v91-daily-loop`, at his word: "Set it up and build it here so that I can have my computer shut and off." No migration: nothing in the deck changes.
+[archive/prompts/13-the-daily-loop.md](archive/prompts/13-the-daily-loop.md). Built in the cloud, on the branch `build/v91-daily-loop`, at his word: "Set it up and build it here so that I can have my computer shut and off." No migration: nothing in the deck changes.
 
 - **The order of the sitting is by date, not by kind.** `tmPlan` puts the day's words in groups by the next date they are for, and `tmNext` walks the groups. He never finishes the day's set (9 days of 14 in December, never the whole of it), so what comes last does not get written: the order is what decides whether he is ready on Tuesday. The set itself, its size and its dates are the same.
 - **Shown five, written five** (`TM_BATCH`). It keeps no state: the times on the cards say whether the last thing done was showing a word or asking one, so leaving, an undo, another device and a reload all find the right next card. (Counting the words met today was tried first and lost its place after a miss in the rehearsal.)
@@ -255,7 +255,7 @@ His words: "it's up to me how much I get done each day of study. My amount of st
 
 ## 2026-12-26 — v90, his real pace: each sitting is timed and kept in its day's record (prompt 9, part 4)
 
-[prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 4. A new field in the deck, `S.term.days[day].sit`; no migration, because nothing that exists changes: a deck without it has no sittings and keeps the guess.
+[archive/prompts/09-harden-what-is-live.md](archive/prompts/09-harden-what-is-live.md), part 4. A new field in the deck, `S.term.days[day].sit`; no migration, because nothing that exists changes: a deck without it has no sittings and keeps the guess.
 
 - **What is timed is the day's set and nothing else.** Catch-up's ladder, the drills and the rehearsal are left out: Today's time is the time of the day's set, and it is measured on the day's set. A write elsewhere still counts as the word's write (one record); it just has no clock.
 - **One entry per sitting, written at each answer**, not at the end: an iPhone that kills the page loses nothing but the pause after the last answer. Its key is the device and the start (`dv`, `s`), so the merge keeps both devices' sittings of one day as a union and never doubles one; the same sitting on both sides keeps the copy whose last answer is later (`mgSits` in `js/merge.js`). Merging a copy in again changes nothing (the merge tool's selftest and the harness check it).
@@ -266,7 +266,7 @@ His words: "it's up to me how much I get done each day of study. My amount of st
 
 ## 2026-12-26 — v89, prompt 9 part 3, the devices check and the one-tap report
 
-Prompt 9 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)), part 3. `js/devices.js`.
+Prompt 9 ([archive/prompts/09-harden-what-is-live.md](archive/prompts/09-harden-what-is-live.md)), part 3. `js/devices.js`.
 
 - **The device rows are in the deck, as `S.devs`, keyed by device id.** Each device writes only its own row: on every save (`dvStamp` in `saveNow`: name, kind, release, saved-at, today's set as it sees it) and on every sync (`dvSynced`: stamped into the copy being sent, taken back if the push fails, and stored here once it arrived). Two copies are made one as a union, the row written later (`at`) winning, a tie keeping this side's (`mgDevs`, js/merge.js, so the merge tool and the app agree). Every path that replaces or merges the deck carries the rows: taking the room's copy (`fbAdopt`), a merge (`mgDecks`), Undo of a sync (`fbRevert`), Import, a snapshot restored, Erase all progress. Why in the deck: the iPad can only say how it is doing through the copy it sends; a row kept anywhere else would never reach the Mac.
 - **No migration flag.** The field is new and additive: a deck without it has no rows, and the first save makes it. Nothing existing is changed, so there is nothing for a flag to guard; a deck from a device on an older release simply has no `devs` until a device on this one saves it (an older release keeps the field, since it stores the deck whole, but never updates its row: it shows as it last was).
@@ -277,7 +277,7 @@ Prompt 9 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)
 
 ## 2026-12-26 — v88, the older books' wall, spread
 
-[prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md), part 2; built on 12 December, brought onto v87 with one change. The rules and the table are in [term-system.md](term-system.md#the-older-books-wall-spread-v88).
+[archive/prompts/09-harden-what-is-live.md](archive/prompts/09-harden-what-is-live.md), part 2; built on 12 December, brought onto v87 with one change. The rules and the table are in [term-system.md](term-system.md#the-older-books-wall-spread-v88).
 
 - **The first day is the day it runs, kept in the deck as the mark** (`S.settings._oldSpread`). It was a fixed date, 13 December; each day the release waited to be pushed would have put fifteen cards in the past. Two devices that spread the deck apart, on different days, agree when they meet: the earlier spread's days stand.
 - **Only what the older books' number serves is moved:** their read cards and the grammar cards of lessons before the term. Their write cards are served by nothing since v70.
@@ -366,7 +366,7 @@ Round 3 of his request of 26 December: try to break it, on copies only. What bro
 
 ## 2026-12-25 — v79, Book 3 Lessons 5 to 8 from the printed book
 
-Prompt 11, Release A ([prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)). 294 words appended (w1479 to w1772), no card and no id of an earlier word touched, no migration, no new setting.
+Prompt 11, Release A ([archive/prompts/11-book3-lessons-5-8.md](archive/prompts/11-book3-lessons-5-8.md)). 294 words appended (w1479 to w1772), no card and no id of an earlier word touched, no migration, no new setting.
 
 - **The printed book is a second source, and the page wins.** The publisher's volume for these lessons was never downloaded, and Lesson 5's first set opened the next morning. The words came as a text file typed from his photos of the book; the importer got a second reader for it (`--words`) with the checks a typed file needs (numbers without a gap, a syllable for each character, a part of speech or a name). Every entry was then read against its page: nine meanings and one simplified form were corrected, and the book's misprint for 幸福 was not copied. Only word metadata came from the book. Nothing of its dialogues, readings or example sentences is in the repository, the app, a note or a commit message; the 31 grammar cards and Lesson 5's 328 usage phrases are the app's own, written from open references and each lesson's vocabulary, and held to it by `check_grammar.py` and `check_usage.py`.
 - **A word with no character to write is in no 聽寫 set** (`tmSkips`, beside the names). EMBA is printed in the book's list; there is nothing of it to write from memory, and a card that can only be marked right would sit in every count for the rest of the term. It stays a course word everywhere else and the Library says "Not asked in writing". The rule also takes KTV out of Book 1 Lesson 7's sets, for a learner whose term holds Book 1 (not Thorne: that lesson is in his older books, where nothing changes). X分之Y has two characters to write and is asked.
@@ -383,7 +383,7 @@ Prompt 11, Release A ([prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons
 
 ## 2026-12-12 — v78, parts of speech in plain English
 
-Prompt 9, part 1 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-live.md)). One new setting, no migration.
+Prompt 9, part 1 ([archive/prompts/09-harden-what-is-live.md](archive/prompts/09-harden-what-is-live.md)). One new setting, no migration.
 
 - **The English names live in the code; the guide's text in a content file.** The names (`LV_POS_EN`) and groups (`LV_POS_GROUPS`, js/levels.js) are needed on every row and answer side, before any data file could arrive. The guide (frames, cards, quiz items) is long, edited by hand and checked, so it is `tools/content/pos-guide.txt` → `data/posguide.js`, loaded on demand like the sentences.
 - **"Words I have met" means the course's characters and his class words'.** The guide holds its sentences to the sentence lab's rule, widened by his class words, because his examples (蟑螂, 雙) come from class. 狗 is not met, so that quiz item was rewritten.
@@ -395,7 +395,7 @@ Prompt 9, part 1 ([prompts/09-harden-what-is-live.md](prompts/09-harden-what-is-
 
 ## 2026-12-12 — v77, less on every page, and more of it answers a tap
 
-Prompt 10 ([prompts/10-less-on-every-page.md](prompts/10-less-on-every-page.md)). No state change: nothing in the deck, no migration, no new setting.
+Prompt 10 ([archive/prompts/10-less-on-every-page.md](archive/prompts/10-less-on-every-page.md)). No state change: nothing in the deck, no migration, no new setting.
 
 - **What a page remembers is the device's, outside the deck.** The last Brain view, a filter, which explanations have been read: one object in `localStorage` under `zika_ui` (`shUi`). It is not in `S`, so it is never synced, never in a backup, and "every saved state identical" holds by construction. The cost: a second device shows its own last view, which is what a device-local preference should do.
 - **An explanation shows unasked once, and never on a device that already has a deck.** `shHelpInit` marks everything as read when the device has progress at the first v77 start. Thorne has read these paragraphs for a month; showing all of them once more on every page would have been the opposite of the release. A new learner sees each once, with "Got it"; leaving the page also counts as read.
@@ -434,7 +434,7 @@ Prompt 10 ([prompts/10-less-on-every-page.md](prompts/10-less-on-every-page.md))
 
 ## 2026-12-11 — v71, word levels, the Core 1000 and categories: the calls made on the way
 
-The brief ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-categories.md)) fixed what it does; these are the choices it left open.
+The brief ([archive/prompts/04-tocfl-core1000-categories.md](archive/prompts/04-tocfl-core1000-categories.md)) fixed what it does; these are the choices it left open.
 
 - **The Core 1000 is TBCL levels 1 to 3, not 八千詞 入門 + 基礎.** The TOCFL is built on TBCL from 2027; TBCL 2026 is under CC BY 4.0 and can be shipped; its levels 1 to 3 are a defined set of 1,269 words (400 + 402 + 467), close to the thousand he asked for. The 八千詞 list comes with no licence, so it could not be the set the app ships and lists.
 - **The 八千詞 list is not shipped.** No licence was found with the download or on tocfl.edu.tw. Only its band number per course word is kept in `data/levels.js` (shown in a chip's title, and as the chip of a course word TBCL lacks); My words get TBCL only. The source spreadsheets stay outside the repository, in `~/.cache/zika-levels/`.
@@ -464,7 +464,7 @@ The brief ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-c
 
 ## 2026-12-11 — v70, every write counts once: the calls made on the way
 
-The brief ([prompts/02-everything-counts-and-tabs.md](prompts/02-everything-counts-and-tabs.md)) fixed what it does; these are the choices it left open.
+The brief ([archive/prompts/02-everything-counts-and-tabs.md](archive/prompts/02-everything-counts-and-tabs.md)) fixed what it does; these are the choices it left open.
 
 - **One door for a write, `tmWrite`.** Every place that grades a written word calls it; the first write of a day moves the rung, a later one only counts when it is a miss. A word not yet started becomes a word written cold on ✓ (fourth rung, as "I can already write this" in the sitting) and a word met today on ✗ or ~ (it is then written from memory at the end of the day's set). A second door per drill would have been the layering rule 2 forbids.
 - **The old-book spread is a cap on what is served, not a rewrite of due dates.** At most `oldCap` a day (15), the lowest retrievability first. Moving 1,487 due dates in his deck would have been a one-way change to his progress for no gain: the cap gives the same days and leaves every card as FSRS left it, so lowering or raising the number later is instant and harmless. On his copy it clears the overdue pile by 30 December and turns the February wall (up to 81 a day) into 15 a day, cleared by 10 March ([term-system.md](term-system.md#older-books-and-grammar-v70)).

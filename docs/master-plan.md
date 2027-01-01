@@ -16,7 +16,7 @@ From today 字卡 is built for one learner, Thorne, for this term. Nothing else 
 - **The term.** Book 3, twelve lessons in thirteen weeks, 1 December 2026 to 26 February 2027. Every lesson runs the same four class days in a row: 聽寫 1, 聽寫 2 the next day, the workbook handed in, then the lesson test; often the next lesson's 聽寫 1 is the class day after the last lesson's test. Quizzes and dictations are 50% of his grade and homework 15%.
 - **The one problem the app works on:** he is not keeping up. Since term started the study log shows about twenty graded cards, while he sorted about nine hundred words with the triage and crash-course keys. He uses the sorting and does not use the queue.
 - **What is built instead** is the term system ([term-system.md](term-system.md)): a term schedule with his teacher's real dates, one job per Book 3 word ("write it from the pinyin and the English") on a fixed ladder of days, one set of work a day behind one button, and a Today that shows what he owes. It is release **v69**.
-- **Parked, with nothing deleted:** the accounts release, the removal of the room code, backend steps 7 to 11, Voice V2 to V4 (but for Kate's voice, [prompt 12](prompts/12-kate-voice.md)). The branches `engine`, `backend` and `accounts` and their worktrees stay exactly as they are; the Supabase project `zika-dev` is left alone. The accounts release takes whatever number is free when it comes back.
+- **Parked, with nothing deleted:** the accounts release, the removal of the room code, backend steps 7 to 11, Voice V2 to V4 (but for Kate's voice, [prompt 12](archive/prompts/12-kate-voice.md)). The branches `engine`, `backend` and `accounts` and their worktrees stay exactly as they are; the Supabase project `zika-dev` is left alone. The accounts release takes whatever number is free when it comes back.
 - **How to work is unchanged:** decide and act, write decisions down, commit locally, no push without his yes.
 
 ## How to work
@@ -53,7 +53,7 @@ Rewritten on 10 December 2026. The class dates are his teacher's 進度表 and l
 | 1 December 2026 | Term starts |
 | 10 December | The change of direction; the term system is built (v69) |
 | 14 December | Lesson 2 test; Lesson 3's 聽寫 are 15 and 16 December |
-| before 26 December | **Book 3 Lessons 5 to 8 are in the app** (v79, built 25 December from the printed book's word lists and his photos of it: [prompts/11-book3-lessons-5-8.md](prompts/11-book3-lessons-5-8.md)). Lesson 5's first set opens on 26 December |
+| before 26 December | **Book 3 Lessons 5 to 8 are in the app** (v79, built 25 December from the printed book's word lists and his photos of it: [prompts/11-book3-lessons-5-8.md](archive/prompts/11-book3-lessons-5-8.md)). Lesson 5's first set opens on 26 December |
 | before 19 January | **Book 3 Lessons 9 to 12 must be in the app**: Lesson 9's first set opens on 19 January. The same way, from the book, or from volume 010 if he downloads it in the DangDai app ([content.md](content.md)) |
 | 25 December, 1 January, 4 to 10 February | No class (春假 is 4 to 10 February). The ladder runs through them |
 | 9 to 20 February | About 670 old-book cards he parked as mastered in mid-November come due (the audit in [term-system.md](term-system.md)). They are never in the day's set |

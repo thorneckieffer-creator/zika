@@ -51,7 +51,7 @@ What is still his to do:
 
 ## v106 (prompt 18, Release A): Lessons 9 to 12, the words and the grammar
 
-- **What it is:** 307 words (w1773 to w2079; 2,079 in all), 118 new characters with their strokes and parts, 25 grammar points with a trap and two sentences each, the 聽寫 sets, titles, levels and kinds. All twelve lessons of Book 3 are in the app. [lessons-9-12.md](lessons-9-12.md), [decisions.md](decisions.md).
+- **What it is:** 307 words (w1773 to w2079; 2,079 in all), 118 new characters with their strokes and parts, 25 grammar points with a trap and two sentences each, the 聽寫 sets, titles, levels and kinds. All twelve lessons of Book 3 are in the app. [lessons-9-12.md](archive/lessons-9-12.md), [decisions.md](decisions.md).
 - **Built in `.claude/worktrees/book3-new`**, beside prompt 19 in `book3-check`, by the rules in both prompts.
 - **On a copy of his deck of 31 December:** Lesson 9's first set opens on 19 January by itself with 15 words, both when the app was only opened until then and when every day was done; every one of the 2,177 cards, My words, the log and the history are as they were at start-up; the only change is the sweep's last day (14 → 12 February).
 - **Read:** 90 of the volume's 95 items; the other five are the recordings of the listening exercises (sound only) and the pictures of single characters' strokes.
@@ -92,7 +92,7 @@ Runs beside prompt 18, each in a worktree of its own (`book3-check`, `book3-new`
 
 ## v104 (prompt 16, Release B): Lesson 5's sentences in Kate's voice
 
-- **What it is:** 836 lines of Book 3 Lesson 5, one pack of 12.8 MB, found by the exact line; every speaker goes through `js/say.js` ([voice.md](voice.md#sentences-in-her-voice-v104), [architecture.md](architecture.md#audio-playback)). Settings has two new rows. The pinyin under 149 grammar examples is corrected ([grammar-pinyin-v104.md](grammar-pinyin-v104.md)).
+- **What it is:** 836 lines of Book 3 Lesson 5, one pack of 12.8 MB, found by the exact line; every speaker goes through `js/say.js` ([voice.md](voice.md#sentences-in-her-voice-v104), [architecture.md](architecture.md#audio-playback)). Settings has two new rows. The pinyin under 149 grammar examples is corrected ([grammar-pinyin-v104.md](archive/grammar-pinyin-v104.md)).
 - **Credits:** 7,244 used, 3,068 left. Nothing was bought. **No more until 18 January.**
 - **Not in her voice:** nine lines Whisper doubts (five of the 607 phrases, grammar examples and sentences), some 190 short phrases, speaker B.
 - **Nobody has heard:** any of it. The tones of the sentences are unchecked until a Taiwanese ear has listened; Whisper hears only the sounds.
@@ -213,7 +213,7 @@ Runs beside prompt 18, each in a worktree of its own (`book3-check`, `book3-new`
 
 **Pushed together on 26 December 2026, on his word** ("go, run the final checks and push it all"): v85, v86, v87, v88, v89 and v90 (below), one commit each, every one with the checker's PASS on its exact files. Nothing of those waits to be pushed.
 
-**What is live:** v98, since 28 December. Before it v97, from 27 December. Before it v90, from 26 December. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](prompts/11-book3-lessons-5-8.md).
+**What is live:** v98, since 28 December. Before it v97, from 27 December. Before it v90, from 26 December. Before it v84, Kate's voice, pushed the same day on his yes. Before it v83, the same day: all of prompt 11 (Book 3 Lessons 5 to 8) but its voice clips. Before it: v79, pushed on 25 December on his yes ("yes, push it and go on to Release B"), `bb13e41`: Book 3 Lessons 5 to 8, Release A of [prompt 11](archive/prompts/11-book3-lessons-5-8.md).
 
 **The checker** passed v79 on its second pass (fingerprint 84a31eb8f013). The harness's golden recording is v83's since 26 December.
 

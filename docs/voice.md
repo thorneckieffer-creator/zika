@@ -177,7 +177,7 @@ One card a word, with the reading it should have; under it the sources' clips as
 
 ## Kate (ElevenLabs), the pack
 
-Made on 26 December 2026 for prompt 12 ([prompts/12-kate-voice.md](prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **In the app since v84, as his voice. Nobody has listened to the clips yet:** the listening page waits for a native ear. The app never calls ElevenLabs: the pack is a static file like the others.
+Made on 26 December 2026 for prompt 12 ([archive/prompts/12-kate-voice.md](archive/prompts/12-kate-voice.md)): Thorne chose "Kate - Clear & Warm Taiwan Mandarin" (voice `GtmTpQCao3r0Mlh20d92`, model `eleven_v4`) by ear. **In the app since v84, as his voice. Nobody has listened to the clips yet:** the listening page waits for a native ear. The app never calls ElevenLabs: the pack is a static file like the others.
 
 **What there is.** `assets/audio-kate2.pack` and its index: 2,438 clips under 2,444 keys, 11.5 MB, mono, 24 kHz, cleaned, trimmed and levelled. Every word and single character of Book 3 Lessons 1–8, Book 2 and Book 1. 種, 長, 得, 了 and 當 have a clip for each reading (`字@pinyin`). Nothing was left out.
 
@@ -256,7 +256,7 @@ Until v104 the device's own voice read every phrase and sentence. Kate now says 
 
 **The order** (his): Lesson 5's remaining phrases, then Book 3 Lessons 6, 7, 8, then 1 to 4; the Core 1000; Book 2, Book 1; TOCFL and the guide. The prices are in [costs.md](costs.md).
 
-**Lessons learned:** 音樂, 樂團, 餅乾 and 倒楣 sent as IPA are now and then swallowed; the second take sends them as characters (`EASY`). The service refused one download as a moderation matter, probably for a course word (色情), when the clips were joined in its sandbox; each batch's own link worked. The pinyin printed under the grammar examples came from a mainland tool and was wrong in 149 lines ([grammar-pinyin-v104.md](grammar-pinyin-v104.md)); `tools/line_readings.py` finds and corrects it.
+**Lessons learned:** 音樂, 樂團, 餅乾 and 倒楣 sent as IPA are now and then swallowed; the second take sends them as characters (`EASY`). The service refused one download as a moderation matter, probably for a course word (色情), when the clips were joined in its sandbox; each batch's own link worked. The pinyin printed under the grammar examples came from a mainland tool and was wrong in 149 lines ([grammar-pinyin-v104.md](archive/grammar-pinyin-v104.md)); `tools/line_readings.py` finds and corrects it.
 
 ## Tone coach (聲調教練, beta; analysis rebuilt in v52)
 

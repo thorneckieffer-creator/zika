@@ -10,7 +10,7 @@ v48 tried putting the rest of the old look back as well (the paper grain, 明體
 
 ## House rules (Thorne, 11 December 2026)
 
-Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md](prompts/04-tocfl-core1000-categories.md)); they hold for every change from now on.
+Given with the prompts of 11 December ([archive/prompts/04-tocfl-core1000-categories.md](archive/prompts/04-tocfl-core1000-categories.md)); they hold for every change from now on.
 
 - **Nothing new gets a tab.** Practice lives in Drill, progress and maps live in Brain, words live in Library and My words.
 - **One filled button per screen** (`taps-calm` counts them). A new screen must be usable without reading an explanation.
@@ -20,7 +20,7 @@ Given with the prompts of 11 December ([prompts/04-tocfl-core1000-categories.md]
 
 ## The five rules (v77, Thorne, 12 December 2026)
 
-Given with [prompts/10-less-on-every-page.md](prompts/10-less-on-every-page.md): "the pages are too long, too dense,
+Given with [archive/prompts/10-less-on-every-page.md](archive/prompts/10-less-on-every-page.md): "the pages are too long, too dense,
 and too much is static". They hold for every screen from now on, and the checker tests them on every release
 ([review-checklist.md](review-checklist.md), lines 39–44).
 
