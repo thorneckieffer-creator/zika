@@ -12,7 +12,7 @@ The release area: `tools/check.mjs`, `tools/stamp.mjs`, `tools/snap.mjs`, `tools
 
 ## A release
 
-1. Before the change: `node tools/snap.mjs record` (about three minutes; it records the app as it is).
+1. Before the change: `node tools/snap.mjs record` (about fifteen minutes; it records the app as it is).
 2. Make the change. Bump `APP_VERSION` in `js/core.js` and `VERSION` in `sw.js` to the same number. Bump `ASSETS` in `sw.js` only if a file under `assets/` changed.
 3. `node tools/stamp.mjs` — writes the release number onto the file addresses in `index.html` (`js/core.js?v=64`) and rewrites the service worker's list of shell files. Run it after the version bump, and after any change to the page, `js/`, `css/` or `data/`.
 4. `node tools/check.mjs` — every script parses and is loaded, no name is defined twice, the versions agree, the stamp is current, the storage key, the data, the voice packs, a self-test of the tone coach on synthetic tones, and one of the term's rules on small made-up terms (`node tools/term_sim.mjs selftest`).
