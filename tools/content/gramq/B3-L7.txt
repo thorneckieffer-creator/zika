@@ -2,6 +2,7 @@
 
 == g37-1 | 亂 + V
 cond: It is done with no order, no care or no thought, and you find that bad. (Of your own work it is modest: “it is nothing much”.)
+miss: when it was done with care, or nothing was wrong with it
 yes: One minute was left in the test, and your classmate still had two questions to do. He put down the first thing that came into his head. | 最後兩題他是亂寫的。 | He did not think at all, he just wrote something → 亂寫.
 no: Your classmate kept half an hour for the last two questions. He read each answer three times before he gave in the paper. | 最後兩題他是亂寫的。 | He took his time and thought hard. 亂寫 is writing with no thought. | 最後兩題他想了很久才寫。
 no: Friends come for dinner and ask where their bags should go. There is a lot of space, and any place is fine with you. | 包包不要亂放。 | There is no wrong place for a bag tonight. 亂放 is putting things where they should not be. | 包包隨便放就好。
@@ -14,6 +15,7 @@ say: Your brother told a friend of yours that you are getting married. Not a wor
 
 == g37-2 | 各 V 各的
 cond: Two people or more do the same kind of thing, but apart: everybody has his own, and nothing is shared.
+miss: when it was done together
 no: In the evening your roommate makes the rice and you make the vegetables. At seven the two of you sit down and eat it. | 晚飯我們各吃各的。 | It is one dinner for both of you. 各吃各的 is two dinners, hers and yours. | 晚飯我們一起吃。
 yes: Your roommate makes herself some noodles at six. You come home at nine with a lunch box. It is like this every day. | 晚飯我們各吃各的。 | She has hers and you have yours → 各吃各的.
 yes: You had noodles with a classmate last night. She gave the boss 120 for her bowl, and you gave him 150 for yours. | 昨天晚上我們各付各的。 | She paid for hers, you paid for yours → 各付各的.
@@ -26,6 +28,7 @@ say: You want to see a love story, and your brother wants to see a film about do
 
 == g37-3 | 就算…也…
 cond: The first half makes no difference, whether it is so or not: what you say in the second half stays true.
+miss: when the first half did make a difference
 yes: You and a friend are going up a mountain tomorrow. The news says that it may be wet, so you have both bought something to keep you dry. | 就算下雨，我們也會去爬山。 | Rain would change nothing, you go → 就算.
 no: You and a friend want to go up a mountain tomorrow. You have agreed that you both stay at home if it is wet. | 就算下雨，我們也會去爬山。 | Rain would change your plan. 就算 is for what makes no difference. | 下雨的話，我們就不去爬山了。
 no: You love a pair of shoes. They cost 1,100, and you have only 1,000 with you. You tell your friend that you would take them at once if the boss took 100 off. | 就算便宜一點，我也不買。 | A slightly lower price would change your answer, so 就算 does not fit. | 便宜一點的話，我就買。
@@ -38,6 +41,7 @@ say: Your classmate has studied hard, and now he is afraid of a bad score. Tell 
 
 == g37-4 | 因為 + N
 cond: One thing or one person makes it happen: it is the cause, and not something you hope to get.
+miss: when that was not what made it happen
 yes: You came back from Hualien yesterday. You went alone, and on the train and at the hostel you got to know six nice people. | 因為這次旅行，我認識了很多新朋友。 | The trip is over, and it brought you these friends → 因為這次旅行.
 no: You got to know six nice people in class this year. Last weekend you all went to Hualien together, and you came back yesterday. | 因為這次旅行，我認識了很多新朋友。 | You knew them before you went, so the trip did not bring you these friends. | 這次旅行，我是跟新朋友一起去的。
 no: Your friend is as healthy as can be. He has given up beer because he wants the money for a trip to Japan. | 因為身體的關係，他不喝酒了。 | Nothing is wrong with his body. The trip is what he is after: 為了. | 為了去日本玩，他不喝酒了。
@@ -50,6 +54,7 @@ say: Your roommate plays the songs of one band all day. You did not know them be
 
 == g37-5 | 一來…，二來…
 cond: You do or think one thing, and you have two reasons for it or more. They are reasons side by side, not steps one after the other.
+miss: for steps, not reasons
 yes: You always go straight home after class. Today you are going to Shida Road, and your roommate asks what for. | 我下課以後要去師大路，一來吃晚飯，二來買書。 | She asks what for, and you have two reasons → 一來, 二來.
 no: You have two things to do on Shida Road after class. Your friend wants to eat with you there, and asks what you will do first. | 我下課以後要去師大路，一來吃晚飯，二來買書。 | She asks about the order. 一來, 二來 count reasons, not steps. | 我先吃晚飯，再去買書。
 no: The flat is an hour from your school. That is fine with you: you like to read on the bus. Only the rent is more than you have. | 我不想租那間房子，一來太貴，二來太遠。 | The long way is no problem for you, so you have one reason and not two. | 我不想租那間房子，因為房租太貴了。
@@ -61,6 +66,7 @@ say: Your friends are going to sing at KTV tonight, and you don’t want to. Tel
 
 == g37-6 | V 來 V 去
 cond: It is done again and again, or here, there and back again. Once is not enough, and neither is going straight on.
+miss: when it was only once, or all one way
 yes: This morning you went to the bank, to school for a paper, to the bank again, and then to the post office. | 我今天跑來跑去，累死了。 | Here, there, and here again → 跑來跑去.
 no: This morning you ran ten kilometres along the river, straight on to the sea. Then you took the bus home. | 我今天跑來跑去，累死了。 | It was far, but always in one direction. 跑來跑去 is here, there and back. | 我今天跑了很遠，累死了。
 no: Friends asked you to a concert. A ticket is 5,000, and you said no before they had finished asking. Tell your roommate. | 我想來想去，還是決定不去。 | You did not need to think at all. 想來想去 is thinking about it for a long time. | 我馬上就決定不去了。
@@ -73,6 +79,7 @@ say: You have lived in four different flats this year, and now your landlord wan
 
 == g37-7 | 不再…了
 cond: It was so for some time, and now that has ended: not only for today, but from now on.
+miss: when it was not over for good, or had never been so
 yes: For years you had three cups of coffee a day. In May you gave it up, and you sleep much better. | 我不再喝咖啡了。 | You used to drink it, and that is over → 不再.
 no: A friend wants to buy you a coffee. You have never had one in your life, because you hate the smell. | 我不再喝咖啡了。 | You never drank it, so nothing has ended. 不再 needs a “before”. | 我從來不喝咖啡。
 no: You work at a café every Saturday. This week you stay at home because of an exam; next Saturday you will be there again. | 我不再打工了。 | You go back next week, so it is not over. | 我這個星期六不打工。

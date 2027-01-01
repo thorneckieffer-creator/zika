@@ -2,6 +2,7 @@
 
 == g38-1 | 不是…就是…
 cond: There are two possibilities and no third. Either you can’t tell which of the two it is, or it is always one or the other.
+miss: when there was a third possibility
 yes: You have looked all over your room for your phone. Only your bag and your coat are left. | 我的手機不是在包包裡，就是在外套裡。 | Two places are left, and it has to be in one of them → 不是…就是.
 no: You can’t find your phone. Your roommate calls it, and you hear it ring inside your coat. | 我的手機不是在包包裡，就是在外套裡。 | You hear it in the coat, so you know which of the two it is. | 我的手機在外套裡。
 no: Your classmate comes to school on foot, by bike, by bus or by MRT. It depends on the weather and on how late he is. | 他不是走路來學校，就是騎腳踏車來。 | He has four ways to come. 不是…就是 says there are only these two. | 他有時候走路來學校，有時候坐公車來。
@@ -14,6 +15,7 @@ say: Your mother asks what you have for breakfast. It is one of the same two thi
 
 == g38-2 | 算了
 cond: You wanted something, or were upset about it, and now you stop: it is not worth waiting, trying or arguing any longer.
+miss: when there was nothing to give up, or you could not
 yes: You want to eat at a famous noodle shop. Eighty people are waiting outside, and you have class in half an hour. | 算了，我們下次再來吧。 | You wanted to eat here, and you give it up for today → 算了.
 no: You have just had the best noodles of your life. You pay, and you and your friend both want to eat here again. | 算了，我們下次再來吧。 | You got what you came for, so there is nothing to give up. | 真好吃，我們下次再來吧。
 no: It is a warm evening, and the restaurant is near. You both love to walk, and nobody has thought of the bus. | 算了，我們走路去吧。 | Nobody was waiting or trying, so there is nothing to give up. | 天氣這麼好，我們走路去吧。
@@ -26,6 +28,7 @@ say: Your old phone is broken again, and to repair it costs more than a new one.
 
 == g38-3 | 這樣一來
 cond: The first part is a fact, a change or a plan. The second part is new, and it comes about because of the first.
+miss: when it did not come from what was said before
 yes: Two of you share a flat. Your roommate leaves next month, and nobody else wants her room. | 我室友下個月要搬走，這樣一來，我就得(děi)一個人付房租了。 | She leaves, and that leaves the whole rent to you → 這樣一來.
 no: Your roommate has no job, and you have always paid the rent for both of you. Next month she moves out. | 我室友下個月要搬走，這樣一來，我就得一個人付房租了。 | You pay it alone now, too. What follows 這樣一來 has to be new. | 我室友下個月要搬走，不過房租本來就都是我付的。
 no: Every Monday you cook at home, and you have done so for years. The noodle shop downstairs has a new sign: closed on Mondays. | 那家店星期一不開門了，這樣一來，我星期一就得(děi)自己做飯了。 | You cooked on Mondays before, too. What follows 這樣一來 has to be new. | 那家店星期一不開門了，不過我星期一都自己做飯。
@@ -38,6 +41,7 @@ say: Four of you are going to the night market. A taxi costs two hundred. Tell t
 
 == g38-4 | 早就…了
 cond: It happened or began long before now, often much earlier than the other person thinks. It did not happen just now.
+miss: when it had only just happened
 yes: Your roommate sits down to tomorrow’s homework and asks if you want to do it together. You did yours last Friday. | 功課我早就寫完了。 | Last Friday is long before she thinks → 早就.
 no: You write the last line of your homework and put down your pen. Your roommate comes in and asks if you still have much to do. | 功課我早就寫完了。 | You finished this minute. 早就 is for long before now. | 功課我剛寫完。
 no: You are meeting two friends at seven. At seven one of them calls: is the other one there yet? You see him come in at the door. | 他早就到了。 | He is coming in right now. 早就 says he has been there for a long time. | 他剛到。
@@ -50,6 +54,7 @@ say: Your teacher thinks you still live in the dorm. You moved out a year ago. |
 
 == g38-5 | 從…起
 cond: It begins at that time and goes on from then. It is not for one day only.
+miss: for one day only
 no: There is a street market on Friday, and all scooters have to go for the day. On Saturday everybody can park here again. | 從星期五起，這裡不能停機車。 | It is for Friday only. 從…起 says it begins on Friday and goes on. | 星期五這裡不能停機車。
 yes: There is a new sign in your street. You can leave your scooter here until Thursday, and after that never again. | 從星期五起，這裡不能停機車。 | Friday is the first day, and it stays that way → 從…起.
 yes: Coffee keeps you awake at night, and you have had enough of it. The cup in your hand is the last one. | 從明天起，我不喝咖啡了。 | Tomorrow is the first day, and no end is named → 從…起.
@@ -62,6 +67,7 @@ say: Nobody in your flat washes up. Write a note for the kitchen: everybody does
 
 == g38-6 | 卻
 cond: The second thing goes against what the first one makes you expect.
+miss: when it was just what one would expect
 yes: Your roommate has no classes on Wednesdays; that is the day he works in a café. This Wednesday you see him in a classroom. | 今天是星期三，他卻去上課了。 | On a Wednesday you expect him in the café, not in class → 卻.
 no: Your roommate has class every Wednesday and has never missed one. It is Wednesday, and he has left with his books. | 今天是星期三，他卻去上課了。 | On a Wednesday you expect him in class, and that is where he is. | 今天是星期三，所以他去上課了。
 no: Your boss is very rich. The phone he has just bought came out last week, and it costs more than you make in two months. | 他那麼有錢，卻買了那支手機。 | A rich man with an expensive phone is what you expect. 卻 goes against that. | 他那麼有錢，當然買得起那支手機。
@@ -74,6 +80,7 @@ say: Your phone said it would stay dry, so your umbrella is at home. Now you are
 
 == g38-7 | 因為…而…
 cond: The first thing is already true, and it is the real reason for the second. Who or what it happens to stands before 因為. You write it more than you say it.
+miss: when it was not the real reason
 rival: none | 因為…所以… says the same thing when people talk, and both can stand in the same place. Only how written it sounds is different, so no situation makes one of them wrong.
 yes: The landlord wanted four thousand more a month. Your classmate could not pay that, and found a cheaper room. | 他因為房租太貴而搬家。 | The rent is what made him go → 因為…而.
 no: Your classmate had a small, cheap room. In May he moved to a nice flat near the school, and now he works every evening to pay for it. | 他因為房租太貴而搬家。 | His old rent was low. The high rent came after he moved, so it is not why he moved. | 他搬家以後，每天都得打工付房租。
@@ -89,6 +96,7 @@ say: There is a typhoon. Write one line for the door of the shop where you work:
 
 == g38-8 | 經過
 cond: You have been through something that took time or work, like practice, talks or thinking it over, and the result comes out of that.
+miss: when it took no time or work
 yes: On Monday you fell off your friend’s scooter twice. You tried again every evening, and the next Monday you rode it to school. | 經過一個星期的練習，我會騎機車了。 | A week of trying, and then you could do it → 經過.
 no: You had never been on a scooter. You got on your friend’s this morning, and rode off as if you had always done it. | 經過一個星期的練習，我會騎機車了。 | It took no practice at all. 經過 needs something you had to go through first. | 我第一次騎機車就會騎了。
 no: You ask your three friends where to go at the weekend. One says Hualien, and the others shout yes at the same time. | 經過一個晚上的討論，我們決定去花蓮玩。 | It took a second, and there were no talks to go through. | 我們馬上就決定去花蓮玩了。

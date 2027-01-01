@@ -2,6 +2,7 @@
 
 == g34-1 | 不但…，還…
 cond: Both things are true, and they point the same way: both good, or both bad. The second is one more on top of the first.
+miss: when one was good and one bad, or only one was true
 yes: You love spicy food, and you have little money left this month. You tell your roommate about a shop you found. | 那家店的牛肉麵不但很辣，還很便宜。 | For you both are good points, and the second goes on top of the first → 不但…還.
 no: You can’t eat spicy food, and your mouth still hurts from lunch. Your roommate asks how the noodles were and what they cost. | 那家店的牛肉麵不但很辣，還很便宜。 | For you 辣 is bad and 便宜 is good, so they do not point the same way. | 那家店的牛肉麵很便宜，可是太辣了。
 no: Your friend works in a café. People think he makes the coffee. He has not touched the machine yet; all day he washes cups. | 他不但要煮咖啡，還要洗杯子。 | Only one of the two is true. 不但…還 says he does both. | 他的工作不是煮咖啡，而是洗杯子。
@@ -14,6 +15,7 @@ say: Your roommate borrowed your umbrella and lost it. Then he did not even say 
 
 == g34-2 | 說 vs 談
 cond: 談: two or more people go over a matter together, and both sides have something to say about it. If the words go one way (news, a message, an order), it is 說.
+miss: with 談 for one-way words, or 說 for a two-way talk
 no: Your sister asks if your mother knows about tonight. You sent your mother one line: home at ten. She has not answered. | 我跟媽媽談過了。 | One line, and only from you. 談 needs the two of you to go over it. | 我跟媽媽說過了。
 yes: Your sister asks about your plan to leave school for a year. Last night you and your mother sat in the kitchen with it for two hours. | 我跟媽媽談過了。 | Two hours, and both of you had a lot to say → 談.
 yes: Your roommate brings friends home every night, and you can’t sleep. You want to find a way that is all right for both of you. | 我有一件事想跟你談。 | You want to work it out together, so she has to speak too → 談.
@@ -25,6 +27,7 @@ say: You can’t work on Fridays any more. Tell a colleague what you will do tom
 
 == g34-3 | 不是…，而是…
 cond: Somebody has the wrong idea, or could easily have it, and you put it right. The first thing is not true; the second one is.
+miss: when the first thing was true too, or you were not sure
 yes: You ordered one coffee and nothing else. The waiter puts a cup of black tea in front of you. | 我點的不是紅茶，而是咖啡。 | The tea is wrong, and coffee is right → 不是…而是.
 no: You ordered a black tea and a coffee. The tea is here. You are still waiting for the coffee, so you call the waiter. | 我點的不是紅茶，而是咖啡。 | You did order the tea, so it is not wrong. 不是…而是 throws the first thing out. | 我還點了一杯咖啡。
 no: Your friend stays away from your Friday dinners. He told you why: he finds them dull, and he works on Fridays. You pass it on as he said it. | 他不是不想來，而是沒有時間。 | He does not want to come, and he has no time. Both are true, so nothing is thrown out. | 他不想來，而且也沒有時間。
@@ -36,6 +39,7 @@ say: The woman in the shop brings you the big shirt. You asked for the small one
 
 == g34-4 | 從來不／從來沒
 cond: 從來沒…過: not one time in your life up to now. 從來不…: that is how you always live. It is not about one day, one week, or a thing you have done once.
+miss: for a short time only, or for something you had done once
 no: You drink three coffees a day. Your doctor wants you to have none this week, and a friend puts one in front of you. | 謝謝，我從來不喝咖啡。 | It is only for this week. 從來不 is how you live all the time. | 謝謝，我這個星期不喝咖啡。
 yes: A friend puts a coffee in front of you. You have hated the smell since you were small, and you always drink tea. | 謝謝，我從來不喝咖啡。 | It has always been so, and not only today → 從來不.
 yes: Next week you fly to Japan, and you are nervous. All the trips in your life so far were by train or by bus. | 我從來沒坐過飛機。 | Not one time in your life up to now → 從來沒…過.
@@ -47,6 +51,7 @@ say: Your roommate wants to order food again. You have always cooked for yoursel
 
 == g34-5 | 上
 cond: 上 a bus: you get on. 上 class or work: you are there for the lesson or the job. 上網: you go online. The food 上: it comes to your table. 上 TV: people see you on it.
+miss: for waiting, ordering, studying at home or watching TV
 yes: Your bus is at the stop, and its door is open. It leaves in five minutes, and the two of you are standing in the cold. | 我們上車吧。 | The bus is there, and you can get on → 上車.
 no: You two are in a café, ten minutes’ walk from the stop. The bus comes in half an hour. You think it is time to pay and leave. | 我們上車吧。 | There is no bus yet to get on. 上車 is the step from the street into the bus. | 我們去等車吧。
 no: Your friend is still on his way to the restaurant. You have told the waiter what you two want, and he has gone to the kitchen. | 我們的菜已經上了。 | The food is still in the kitchen. 菜上了 says it is on the table. | 我們的菜已經點好了。
@@ -62,6 +67,7 @@ rival: none | 上 and 去 are often both said (上台北, 去台北), and with �
 
 == g34-6 | 非…不可
 cond: Nothing else will do: somebody will not hear of anything else, or the thing itself demands it. It is not for a nice idea, or when another way is just as good.
+miss: when another way was just as good
 yes: Your brother wants a phone that costs a month’s pay. You show him three cheaper ones, and he does not even look at them. | 他非買那支手機不可。 | He will not hear of any other phone → 非…不可.
 no: Your brother needs a phone. He says all ten in the shop look fine to him, and then he points to the one by the door. | 他非買那支手機不可。 | Any of the ten would do for him. 非…不可 says no other one will. | 他想買那支手機。
 no: Your roommate slept badly and has a small headache. He asks what you think. You are sure one good night will make him well. | 你非去看醫生不可。 | You think sleep is enough, so there is another way. 非…不可 leaves no other. | 你今天早一點睡就好了。
@@ -73,6 +79,7 @@ say: Friends ask you out tonight. Your report is for tomorrow at eight, and the 
 
 == g34-7 | 對…來說
 cond: The person in the middle is the one who sees it that way, or the one it is true for. For other people it can be different. It is not what that person said.
+miss: with the wrong person in it, or for what somebody said
 no: Your teacher writes a new character on the board, and she has to look it up first herself. You know it from the sign of your favourite shop. | 對老師來說，這個字很簡單。 | It is easy for you, and not for her. The person in the middle has to be you. | 對我來說，這個字很簡單。
 yes: Your teacher writes a long character in three seconds. You have all practised it for a week, and you still get it wrong. | 對老師來說，這個字很簡單。 | Easy for her and hard for all of you → 對…來說.
 yes: Your classmate has no job and lives on two hundred a day. Friends want him to come to a concert; a ticket is one thousand. | 對他來說，一千塊很多。 | For somebody with two hundred a day it is a lot; for others it may not be → 對…來說.
@@ -84,6 +91,7 @@ say: A friend with a good job says eight thousand a month for a room is cheap. T
 
 == g34-8 | 對…講究
 cond: It is something you choose, like food, clothes or tea, and only the good kind, done the right way, will do for you. It is not for grades.
+miss: for something one is not choosy about
 yes: Your friend makes tea only with water from the mountains, in a small old pot, and he counts the seconds. You have just watched him. | 他真講究！ | Tea is something he chooses, and every detail has to be right → 講究.
 no: Your classmate got 98 points and could not eat all evening. Now he studies until two every night. You tell a friend about him. | 他真講究！ | Grades are not something you choose, like food or clothes. For grades it is 重視. | 他很重視成績。
 no: Your father drinks six coffees a day. From a can, from the convenience store, cold from yesterday: he likes them all. | 我爸爸對咖啡很講究。 | He takes any coffee he can get. 講究 is for somebody who wants only the good kind. | 我爸爸很喜歡喝咖啡。

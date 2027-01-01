@@ -2,6 +2,7 @@
 
 == g32-1 | 一般來說
 cond: It is like this most of the time, or with most people, and there can be exceptions. One single time or one single person is not enough.
+miss: for one time or one person
 yes: You have had lunch at the noodle shop ten times, and you stood in line there once. A classmate asks if she will have to wait. | 一般來說，那家麵店不用等。 | Nine times out of ten, with one exception → 一般來說.
 no: You have had lunch at the noodle shop ten times. Yesterday it poured, and you got a table at once; the other nine times you stood in line. A classmate asks if she will have to wait. | 一般來說，那家麵店不用等。 | Yesterday was the exception. Nine times out of ten you had to wait. | 那裡常常要等很久。昨天不用等，是因為下大雨。
 no: You asked twenty landlords if you could cook in the room. Nineteen said yes, and one said no. A friend who needs a room asks what it is like here. | 一般來說，這裡的房東不讓人在房間裡做飯。 | One landlord out of twenty is the exception. Most of them let you cook. | 只有一個房東不讓人在房間裡做飯。
@@ -13,6 +14,7 @@ say: A new classmate asks how much homework you get. On most days you need an ho
 
 == g32-2 | 弄
 cond: Somebody did something, by accident or on purpose, and this is how the thing ended up because of it. What exactly he did does not matter.
+miss: when the person you named had not caused it
 no: On the day you moved in, the window in your room was already broken: it did not close. The landlord comes by and asks you about it. | 我把窗戶弄壞了。 | It was like that before you came. Nothing you did made it that way. | 我搬進來的時候，窗戶就已經壞了。
 yes: The window in your room was hard to open. You pulled at it with both hands, and now it does not close any more. The landlord asks you about it. | 我把窗戶弄壞了。 | It closed until you pulled at it; what you did ended like this → 弄壞.
 yes: You had your phone at lunch. It is not in your bag and not at the restaurant, and you don’t know where you left it. | 我把手機弄丟了。 | You left it somewhere yourself, and nobody can say how → 弄丟.
@@ -24,6 +26,7 @@ say: You have a form in front of you. Your teacher has explained it once, and yo
 
 == g32-3 | 再說
 cond: You have already given one reason for what you want or think. Now you add a second one for the same thing: not the first reason, and not one against it.
+miss: when it was not a second reason for the same thing
 yes: Your class is going out for dinner, and you don’t want to go. There is a test tomorrow, and the classmate you can’t stand will be there. | 我不去了，明天要考試，再說，他也會去。 | The test is one reason to stay at home, and he is the second → 再說.
 no: Your class is going out for dinner, and your best friend will be there. You have a test tomorrow morning, so you tell them that you will stay at home. | 我不去了，明天要考試，再說，他也會去。 | The test is a reason to stay at home. That your best friend goes is not one more; it is a reason to go. | 他也會去，可是我明天要考試，不能去。
 no: Your friend asks if you want to see a film tonight. You would love to, but you have to work. This is the first thing you say. | 再說，我今天晚上也沒空(kòng)。 | You have not given any reason yet, so there is nothing to add a second one to. | 對不起，我今天晚上沒空(kòng)。
@@ -35,6 +38,7 @@ say: Your roommate asks why you always buy your fruit at the same shop. Give her
 
 == g32-4 | V 成
 cond: It turned into something else, or somebody took it for something else. What it really is comes first; what it became, or seemed to be, comes after 成.
+miss: with the real thing after 成, or when nothing changed
 yes: Your friend said one o’clock. You came at seven, and he had gone home long ago. Tell him what went wrong. | 我把「一(yì)點」聽成「七點」了。 | He said one, and in your ears it became seven → 聽成七點.
 no: Your friend said seven o’clock. You came at one and waited for six hours. Tell him what went wrong. | 我把「一(yì)點」聽成「七點」了。 | What he really said was seven, so seven comes first. What you heard comes after 成. | 我把「七點」聽成「一(yì)點」了。
 no: You buy four pieces of cake at the shop, one for each of your friends, and put them on the table. | 我把蛋糕分成四塊了。 | They were four pieces before you bought them. You did not turn one thing into four. | 我買了四塊蛋糕。
@@ -46,6 +50,7 @@ say: Yesterday you bought a blue coat. At home you saw that you like the white o
 
 == g32-5 | 並不／並沒
 cond: Somebody thinks that it is so, or has just said it. It can also be what you thought yourself. Now you say that it is not so.
+miss: when nobody thought the opposite
 yes: You come home with your school bag. Your roommate asks what you learned in class today. You were at the doctor’s all morning. | 我今天並沒有去上課。 | She thinks that you were in class, and you were not → 並沒.
 no: You are ill, and this morning your mother told you to stay in bed. She calls in the evening, and you tell her that you did what she said. | 我今天並沒有去上課。 | Your mother never thought that you went, so there is nothing to put right. | 我今天沒去上課。
 no: Your friend says how cheap the new restaurant is. You had dinner there yesterday, and you think so too. | 那家餐廳並不貴。 | You both think the same. 並 is for telling somebody that he is wrong. | 對啊，那家餐廳真的不貴。
@@ -57,6 +62,7 @@ say: At home everybody told you that it is warm in Taipei in winter. Now it is J
 
 == g32-6 | 尤其是
 cond: What you have just said is true of the whole group. This one belongs to the group, and it is even more true of this one than of the others.
+miss: when the others were not so, or this one was not more so
 no: It was 35 degrees on every day of this week, and Wednesday was just like the others. Tell your family about the week. | 這個星期每天都很熱，尤其是星期三。 | Wednesday was no hotter than the other days, so there is no reason to name it. | 這個星期每天都一樣熱。
 yes: It was 34 degrees every day this week, and on Wednesday it was 38. Tell your family about the week. | 這個星期每天都很熱，尤其是星期三。 | All the days were hot, and Wednesday was hotter than the rest → 尤其是.
 yes: Your roommate cooks every evening, and you never leave anything. When she makes beef soup, you have three bowls. | 她做的菜我都喜歡，尤其是牛肉湯。 | You like all of it, and the soup even more → 尤其是.
@@ -68,6 +74,7 @@ say: A friend wants to visit your home town and asks about the weather. It rains
 
 == g32-7 | 只好
 cond: There was no other choice, and the reason has been said first. You would rather have done something else: if you wanted to do it, it is not 只好.
+miss: when there was a choice, or it was what you wanted
 yes: You and your friends wanted to climb a mountain today, and then it began to pour. Your mother calls and asks what you are doing. | 外面下大雨，我只好在家看電影。 | You wanted to be on the mountain, and the rain left you only this → 只好.
 no: You have looked forward all week to a whole day at home with your films. It is pouring outside. Your mother calls and asks what you are doing. | 外面下大雨，我只好在家看電影。 | This is just what you wanted to do all week. 只好 says that you wanted something else. | 外面下大雨，我正好可以在家看電影。
 no: You have just told your roommate about breakfast at the hotel: eggs, rice, soup, bread, as much as you wanted. You love bread. You go on and tell her what you had. | 我只好吃麵包。 | You could have anything, and you took what you love. | 我吃了我最喜歡的麵包。

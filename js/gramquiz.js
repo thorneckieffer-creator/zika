@@ -20,7 +20,8 @@
 /* the round: {scope: [patterns], once: each pattern a single time (the mock test), five: the minutes (gkStart), from: where it goes back to,
    qs: [questions], i, ok, state: 'load' | 'ask' | 'show' (two good sentences, not marked yet) | 'done', chosen, undo: [what each answer changed]} */
 let gq=null;
-const GQ_KIND={can:'能不能說？ Can you say it?',fits:'句型 Which one fits?',say:'說說看 Say it'};
+const GQ_KIND={can:'能不能說？ Can you say it?',fits:'句型 Which one fits?',say:'說說看 Say it',fix:'改一改 Put it right'};
+const gqOwn=q=>q.k==='say'||q.k==='fix';   /* he makes the sentence himself and marks it */
 
 /* ---------- the data, on demand ---------- */
 function gqReady(){return typeof GRAMQ!=='undefined'&&!!GRAMQ&&!!GRAMQ.q;}
@@ -131,11 +132,12 @@ function gqLog(k,id,g,o){const F=gq.five, L=SD.live, t=L?L.t.g||0:0, name=sdAnsw
    ask what he remembers from a minute ago; in the minutes, the second question of the visit is that one when it has not been asked. */
 function gqAnswer(ok){
   const g=gq, q=g.qs[g.i], F=g.five, cf=q.k==='fits'?wpStat(q.w.k):null;
-  const u={q,i:g.i,ok:g.ok,qs:g.qs.slice(),said:new Set(g.said),cf:cf&&Object.assign({},cf)}; if(F)Object.assign(u,{wait:g.wait.slice(),ms:F.ms,all:F.all,had:new Set(F.had),more:F.more}); g.undo.push(u);
-  u.sd=gqLog('g',gkAns(q),ok?3:1,{gap:knSince(gkGet(q.p.id,q.k==='say'?'s':'w'),tmToday())});
+  const u={q,i:g.i,ok:g.ok,qs:g.qs.slice(),said:new Set(g.said),cf:cf&&Object.assign({},cf)}; if(F)Object.assign(u,{wait:g.wait.slice(),ms:F.ms,all:F.all,had:new Set(F.had),more:F.more,fmis:F.mis&&F.mis.slice()}); g.undo.push(u);
+  if(q.k==='fix')u.sd=gqLog('g','m:'+q.id,ok?3:1);   /* one of his mistakes (js/mistakes.js) */
+  else{u.sd=gqLog('g',gkAns(q),ok?3:1,{gap:knSince(gkGet(q.p.id,q.k==='say'?'s':'w'),tmToday())});if(!ok)u.mis=msCatch(msOfGq(q,g.chosen));}
   if(q.k==='fits'){wpMark(q.w,ok);const at=wpPoint(q.w,q.q);if(at&&at!==q.p.id)u.op=gkOpened(at);}   /* the rule under the answer may be another pattern's: he has read it */
   if(ok)g.ok++; else q.bad=true;
-  if(!ok&&!q.again&&!g.once){
+  if(!ok&&q.k!=='fix'&&!q.again&&!g.once){
     if(F){if(q.k!=='say'&&!g.wait.some(x=>x.p===q.p))g.wait.push({p:q.p,at:g.qs.length+2,again:true});}
     else{const x=gqTake(gqPool(q.p),q.k==='say'?['say','can','fits']:['can','fits','say'],g.said,Math.random()<0.5);if(x)g.qs.push(Object.assign(gqSet(x),{again:true}));}
   }
@@ -144,9 +146,9 @@ function gqAnswer(ok){
 /* the last answer taken back, here and in the record; as many as the round has */
 function gqBack(){
   const g=gq, u=g&&g.undo.pop(); if(!u)return; delete u.q.bad;
-  Object.assign(g,{i:u.i,ok:u.ok,qs:u.qs,said:u.said,state:u.q.k==='say'?'show':'ask',chosen:null}); if(g.five){g.wait=u.wait;Object.assign(g.five,{ms:u.ms,all:u.all,had:u.had,more:u.more});}
+  Object.assign(g,{i:u.i,ok:u.ok,qs:u.qs,said:u.said,state:gqOwn(u.q)?'show':'ask',chosen:null}); if(g.five){g.wait=u.wait;Object.assign(g.five,{ms:u.ms,all:u.all,had:u.had,more:u.more,mis:u.fmis});}
   if(u.cf){if(u.cf.n)S.cf[u.q.w.k]=u.cf;else delete S.cf[u.q.w.k];}
-  sdUndo(u.sd); if(u.op)sdUndo(u.op); gqTurn();
+  msDrop(u.mis); sdUndo(u.sd); if(u.op)sdUndo(u.op); gqTurn();
 }
 /* a new pattern's card, read */
 function gqRead(){const q=gq&&gq.qs[gq.i];if(!q||q.k!=='card')return;gqLog('o',gkId(q.p.id,'v'),0);gqNext();}
@@ -156,7 +158,7 @@ function gqPick(i){
   gq.chosen=i; gqAnswer(q.k==='fits'?q.opts[i]===q.q.a:(i===0)===q.yes); gqDraw();
 }
 /* 說說看: what he wrote, if he wrote, stays beside the two good sentences; he marks it, and the next question comes */
-function gqShow(){const q=gq&&gq.qs[gq.i];if(!q||gq.state!=='ask')return;const el=document.getElementById('gqInp');q.mine=el?el.value.trim():'';gq.state='show';gqDraw();window.scrollTo(0,0);}
+function gqShow(){const q=gq&&gq.qs[gq.i];if(!q||gq.state!=='ask')return;const el=document.getElementById('gqInp');q.mine=el?el.value.trim():'';gq.state='show';if(q.k==='fix'&&q.p)gkOpened(q.p.id);gqDraw();window.scrollTo(0,0);}   /* under his mistake stands the rule: what he answers on it after that proves no gap */
 function gqMark(ok){if(!gq||gq.state!=='show')return;gqAnswer(ok);gqNext();}
 /* the keys: 1 to 4 choose, space or Enter goes on; on a sentence of his own 1 is "not yet" and 2 "mine works" */
 function gqKey(e){
@@ -165,8 +167,8 @@ function gqKey(e){
   const go=(e.code==='Space'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button,a,[role=button]')), n='1234'.indexOf(e.key);
   if(e.key==='u'){e.preventDefault();gqBack();}
   else if(q.k==='card'){if(go){e.preventDefault();gqRead();}}
-  else if(gq.state==='ask'&&q.k!=='say'&&n>=0&&n<(q.k==='can'?2:q.opts.length)){e.preventDefault();gqPick(n);}
-  else if(gq.state==='ask'&&q.k==='say'&&go){e.preventDefault();gqShow();}
+  else if(gq.state==='ask'&&!gqOwn(q)&&n>=0&&n<(q.k==='can'?2:q.opts.length)){e.preventDefault();gqPick(n);}
+  else if(gq.state==='ask'&&gqOwn(q)&&go){e.preventDefault();gqShow();}
   else if(gq.state==='show'&&(n===0||n===1)){e.preventDefault();gqMark(n===1);}
   else if(gq.state==='done'&&go){e.preventDefault();gqNext();}
 }
@@ -194,12 +196,15 @@ function gqFits(q,done){
     +(done?`${gqWhy(right,q.q.why)}${gqRule(at,q.w.test)}
       ${akHtml({t:q.w.zh,m:'which one fits?',l:q.q.l,in:q.q.pick?q.q.en:`${q.q.zh.replace('⬚','＿')} (${q.q.en})`,mine:right?'':wpSay(q.opts[gq.chosen]),right:wpSay(q.q.a)})}`:'');
 }
+/* where he writes his sentence, if he writes it, and the same above the good ones */
+const gqBox=q=>`<textarea class="gtxt zh" id="gqInp" lang="zh-Hant" placeholder="out loud, or write it here" oninput="gq.qs[gq.i].mine=this.value">${esc(q.mine||'')}</textarea>`;
+const gqMine=q=>q.mine?`<div class="gq-mine"><span class="lab">Yours</span> <span class="zh">${esc(q.mine)}</span></div>`:'';
 function gqSay(q,show){
   const name=`<b class="zh" lang="zh-Hant">${esc(q.card&&tgtIn(q.p,q.zh)||gqName(q.p))}</b>`;   /* an older card's title may name two patterns; its sentence holds one */
   return `<div class="gq-sit">${q.card?'“'+esc(q.sit)+'”':esc(q.sit)}</div>
     ${!show?`<div class="qen">Say it with ${name}</div>
-      <textarea class="gtxt zh" id="gqInp" lang="zh-Hant" placeholder="out loud, or write it here" oninput="gq.qs[gq.i].mine=this.value">${esc(q.mine||'')}</textarea>`
-    :`${q.mine?`<div class="gq-mine"><span class="lab">Yours</span> <span class="zh">${esc(q.mine)}</span></div>`:''}
+      ${gqBox(q)}`
+    :`${gqMine(q)}
       <div class="gq-two">${gqLine(q.zh,q.py)}${q.zh2?gqLine(q.zh2,q.py2):''}</div>${gqRule(q.p.id)}
       ${akGram(q.p.id,{in:q.zh})}`}`;
 }
@@ -215,15 +220,15 @@ function gqPaint(el){
   if(g.i>=g.qs.length){if(F)gkEnd(el);else gqEnd(el);return;}
   const q=g.qs[g.i], done=g.state==='done', at=F?`${Math.floor(F.ms/60000)}${F.min?' of '+F.min:''} min`:`${g.i+1} / ${g.qs.length}`;
   if(q.k==='card'){el.innerHTML=top('新句型 New pattern',at)+`<div class="qbox gq">${gqCard(q.p)}</div><div class="qfoot wp-foot"><button class="btn" onclick="gqRead()">Next →</button></div>`;return;}
-  const body=q.k==='can'?gqCan(q,done):q.k==='fits'?gqFits(q,done):gqSay(q,g.state==='show');
+  const body=q.k==='can'?gqCan(q,done):q.k==='fits'?gqFits(q,done):q.k==='fix'?msAsk(q,g.state==='show'):gqSay(q,g.state==='show');
   const foot=done?`<button class="btn" onclick="gqNext()">Next →</button>`
-    :q.k!=='say'?'':g.state==='ask'?`<button class="btn" onclick="gqShow()">Show ${q.card?'a good sentence':'two good sentences'}</button>`
+    :!gqOwn(q)?'':g.state==='ask'?`<button class="btn" onclick="gqShow()">Show ${q.k==='fix'?'the right one':q.card?'a good sentence':'two good sentences'}</button>`
     :`<button class="btn ghost" data-sw="l" onclick="gqMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="gqMark(true)">Mine works ✓</button>`;
   el.innerHTML=top(GQ_KIND[q.k],at+(q.again?' · one more':''))+`<div class="qbox gq">${body}</div>${foot?`<div class="qfoot wp-foot">${foot}</div>`:''}`;
 }
 /* the patterns that went wrong, with what has to be true for each; a tap opens its card */
 function gqMissed(){
-  const rows=[...new Set(gq.qs.filter(q=>q.bad).map(q=>q.p))].map(p=>{const l=GP[p.id].l;return shRow({on:`gqAgain(${l},${GRAMMAR[l].indexOf(p)})`,cls:'gq-again',t:`<span class="zh" lang="zh-Hant">${esc(gqName(p))}</span>`,d:esc(gqCond(p.id)||gramRowText(p).en)});}).join('');
+  const rows=[...new Set(gq.qs.filter(q=>q.bad&&q.p).map(q=>q.p))].map(p=>{const l=GP[p.id].l;return shRow({on:`gqAgain(${l},${GRAMMAR[l].indexOf(p)})`,cls:'gq-again',t:`<span class="zh" lang="zh-Hant">${esc(gqName(p))}</span>`,d:esc(gqCond(p.id)||gramRowText(p).en)});}).join('');
   return rows?`<div class="lab gq-miss">Look at again</div><div class="rwl">${rows}</div>`:'';
 }
 /* the round is over */

@@ -1591,6 +1591,26 @@ button.shchip{border:0;font:inherit;color:inherit}
 .gr-go{flex:1 1 100%;margin-top:0}
 .gr-go .btn.big{flex:1}
 .gr-drill{flex:1 1 100%}
+/* v117: one list of his mistakes (js/mistakes.js) */
+.ms-head{padding-top:16px}
+@media(max-width:699px){.ms-head .gr-go{flex-wrap:wrap;gap:8px}.ms-head .gr-go .btn{flex:1 1 100%}}
+.ms-row.open .d{display:none}   /* the open card says it */
+.ms-most{flex:1 1 240px;min-width:0;line-height:1.5}
+.ms-most b{font-size:var(--fs3)}
+.ms-row .rw-b b{font-weight:500}
+.ms-row .rw-b b,.ms-row .rw-b .d{white-space:normal}
+.ms-w{color:var(--red)}
+.ms-open .sn-wrong,.ms-open .sn-right{text-align:left;font-size:var(--fs3);margin:4px 0;overflow-wrap:anywhere}
+.ms-pat i{font-size:var(--fs1)}
+.ms-y{max-width:520px;margin:0 auto;text-align:left}
+.ms-open .gr-e,.ms-y,.ms-open .ov,.ms-row .rw-b .d{overflow-wrap:anywhere}
+.ms-add .gtxt{min-height:48px;max-width:none;display:block;resize:none}
+.ms-add .lab{display:block;margin:12px 0 4px}
+.ms-add input.gtxt,.ms-pick input.gtxt{min-height:0;padding:8px 12px;font-size:var(--fs2);max-width:none}
+.ms-pick input.gtxt{margin-bottom:8px}
+.ms-who{margin:16px 0 4px}
+.ms-who button{white-space:normal;line-height:1.2}
+.qbox .sn-wrong{overflow-wrap:anywhere}
 @media(min-width:700px){.gr-head{padding-bottom:8px}.gr-go{flex:0 0 auto}.gr-go .btn.big{flex:none;width:auto;padding:12px 24px}.gr-drill{flex:0 0 auto;width:auto}}
 .gr-more{flex:none;min-width:44px;min-height:36px;font-size:var(--fs3);line-height:1}
 .gr-lab{display:flex;align-items:center;margin:16px 0 8px}

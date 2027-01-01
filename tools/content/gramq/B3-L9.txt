@@ -2,6 +2,7 @@
 
 == g39-1 | 靠
 cond: Without this person, this work, this money or this luck it would not have happened: the whole thing depends on it.
+miss: when it would have happened anyway
 yes: Your parents send you nothing. The café where you work pays you on the fifth, and you give the money to your landlord on the sixth. | 我靠打工付房租。 | No café, no money for the landlord: the rent depends on that job → 靠.
 no: Your parents pay for your room. You work in a café two evenings a week and save that money for a trip to Japan. | 我靠打工付房租。 | The rent does not depend on your job. Your parents pay it. | 我的房租都靠父母。
 no: Your friend has hurt his hand. He is carrying six boxes up to the fourth floor and won’t let you take even one. | 你不能什麼事都靠別人。 | He lets nobody do anything for him. That line is for someone who leaves it all to others. | 你不用什麼事都自己來，我幫你搬吧。
@@ -13,6 +14,7 @@ say: Last night you were lost and your phone was dead. A man in a convenience st
 
 == g39-2 | 既…又…
 cond: Two things are true of one person or thing at the same time, and the second is added to the first. Not only one of the two, and not first one and later the other.
+miss: when the two were not both true at the same time
 yes: He teaches swimming in the morning. In the afternoon he sits next to you in Chinese class. | 他既是老師，又是學生。 | He is the one and the other, on the same day → 既…又….
 no: He sat next to you in Chinese class for two years. He finished in June, never wants to see a classroom again, and now he teaches swimming. | 他既是老師，又是學生。 | First a student, later a teacher. 既…又… needs the two at the same time. | 他以前是學生，現在是老師。
 no: Yesterday you paid NT$60 for a big bowl of noodles. They tasted of nothing, and you left half. | 那家店的麵既便宜，又好吃。 | Only the price was good. A good point against a bad one takes 可是. | 那家店的麵很便宜，可是不好吃。
@@ -24,6 +26,7 @@ say: You want to sell your old scooter. Tell a friend the two things that are wr
 
 == g39-3 | …以內
 cond: The number is the edge: anything up to it is inside, and anything over it is outside.
+miss: when it could be more than that number
 yes: Your teacher explains the running test: whoever is still on the road after half an hour doesn’t pass. | 你們要在三十分鐘以內跑完。 | Half an hour is the most you may take → 以內.
 no: Your teacher says that nobody has to be fast today. He wants everyone to keep running for half an hour, and longer is even better. | 你們要在三十分鐘以內跑完。 | Half an hour is the least here, not the most. 以內 is for the most. | 你們最少要跑三十分鐘。
 no: Your last two pairs of shoes cost NT$800 and fell apart in a month. This time you want to spend two or three thousand. | 我想買一千塊以內的鞋子。 | You want to go over a thousand. 以內 makes a thousand the most you will pay. | 我想買兩三千塊的鞋子。
@@ -35,6 +38,7 @@ say: You bought a fridge. If it breaks in the first seven days, the shop gives y
 
 == g39-4 | 占
 cond: There is a whole (all the students, all your money), and you say how big a part of it this is, or that it is the biggest part, the second biggest…
+miss: when the part was not that big, or it was no part at all
 yes: There are twenty people in your class. Ten of them come from Japan. | 我們班日本人占一半。 | The whole is the class, and ten of twenty is the part → 占一半.
 no: There are twenty people in your class. Six of them come from Japan, and no other country has so many. | 我們班日本人占一半。 | They are the biggest group, but six of twenty is not half. | 我們班日本人最多。
 no: Forty of the foreign students at your school are Japanese and only three are Thai. In this week’s test the best mark went to one of the Thais. | 我們學校的外國學生，泰國人占第一位。 | 占第一位 says they are the biggest group. They are only three; one of them did best in a test. | 這次考試，考得最好的是泰國同學。
@@ -46,6 +50,7 @@ say: Your trip to Japan cost NT$40,000. The plane alone was NT$20,000. Tell a fr
 
 == g39-5 | （在）…上
 cond: What you say is true on one side of the matter, and that is the side you name: the price, work, daily life… It says nothing about the other sides.
+miss: for a side where it was not true
 yes: One studio is NT$12,000 a month and the other is NT$12,300. The first one gets the sun all day; the second one has no window. | 這兩間套房在價格上差不多。 | They are alike in one thing only, and you name it: the price → 在價格上.
 no: The two studios are on the same floor, with the same bed, the same window and the same AC. One is NT$8,000 a month and the other is NT$15,000. | 這兩間套房在價格上差不多。 | They are alike in everything but the price, so the price is the wrong side to name. | 這兩間套房只有在價格上不一樣。
 no: He has never seen your homework. He found you a room, carried your fridge up the stairs and showed you where to buy food. | 他在功課上幫了我很多忙。 | All of that is daily life, not schoolwork, so you have to name the other side. | 他在生活上幫了我很多忙。
@@ -57,6 +62,7 @@ say: Your friend and his girlfriend like the same films and the same food. But h
 
 == g39-6 | 給…帶來
 cond: A person, a thing or an event makes a difference to somebody or something, good or bad. The one who feels the difference comes after 給.
+miss: with the wrong one named, or when it changed nothing
 yes: Your roommate loses her key every week, and you have to get up at two in the morning to open the door for her. | 我室友給我帶來很多麻煩。 | She does it and you feel it, so 我 comes after 給.
 no: You lose your key every week, and your roommate has to get up at two in the morning to open the door for you. | 我室友給我帶來很多麻煩。 | It is the other way round: you do it and she feels it, so she comes after 給. | 我給我室友帶來很多麻煩。
 no: People have waited in line outside this shop for twenty years. Last month an MRT station opened across the road, and the line is as long as before. | 新的捷運站給這家店帶來很多客人。 | The station made no difference: the customers were there already. | 這家店本來就有很多客人。
@@ -68,6 +74,7 @@ say: It is eleven at night, and your door won’t open. You have to ask your lan
 
 == g39-7 | 結果
 cond: It is over, and you tell how it turned out, often not the way somebody planned or thought.
+miss: when it was not over yet
 yes: He told you and your friend that he would be there at six. At seven the two of you stopped waiting and went home. | 我們等了一個小時，結果他沒來。 | The waiting is over, and that is how it turned out → 結果.
 no: He told you and your friend that he would be there at six. It is seven, and he has just written that his bus is around the corner. | 我們等了一個小時，結果他沒來。 | It is not over: he is nearly there. 結果 tells how it turned out. | 我們等了一個小時，他還沒到。
 no: You have tickets for a film at eight. It is six, and you and your friend have just sat down in a noodle shop next to the cinema. | 我們本來要去看電影，結果去吃麵了。 | You are still going to the film. 結果 would say that it turned out another way. | 我們先吃麵，再去看電影。

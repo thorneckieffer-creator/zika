@@ -4,6 +4,28 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-01 — v117, one list of his mistakes
+
+Prompt 17, release C ([feature-map.md](feature-map.md), [study-data.md](study-data.md#his-mistakes)). What he got wrong was in four drills that each forgot it, and what his teacher said was in his notebook.
+
+- **The drills put a wrong sentence on the list themselves;** what was said in class he types, with two boxes. 聽一聽 and 說一說 are left out: they are about hearing and about sound. Characters stay in Your slips, which draws them.
+- **What he types is in his deck and nowhere else.** No file of the repository and no service holds it; a backup and the sync room hold it as they hold the rest of the deck.
+- **First as it was, then in a new situation.** Putting the same sentence right twice would show that he remembers the sentence. So the second time, a week later, his pattern is asked with other sentences (two different questions, by v116's own rule), and only when the mistake has no pattern is the sentence itself asked again.
+- **Two right days a week or more apart, and nothing wrong between, take it off the list.** It is kept sixty days more, so that a copy of the deck from before does not bring it back.
+- **The answers are in the record of study** (`m:<id>`), like those of the patterns: two devices that put the same one right both count. The list itself is a row a mistake, and of two copies the later row wins. The id of one the app caught is made from the question, so two devices that caught the same one hold one row.
+- **A device still on an older release drops the rows it gets in a merge.** So a device on this release puts its own rows back into any copy it takes (`mgMis`), as it does with the record of study.
+- **His class teacher's version is the right one,** whoever typed first; what the tutor says instead stands beside it. His tutor's never takes the place of hers.
+- **The app guesses the pattern only when it is fairly sure.** The words of a pattern's name have to stand in a sentence in their order (對, then 來說), and a character alone (才, 把, 上) counts half, because it is in too many sentences. The first version took any word a pattern drills: on the 324 questions whose pattern is known it was right 240 times and wrong 53, and on things he would type it found 上 in 桌子上 and 才 in 剛才. Now: 203 right, 23 wrong, 98 with no guess. A wrong rule under a mistake costs more than none. A guess shows a "?" and he can change it; the sheet to change it puts the likely ones first.
+- **The first right day is the mistake itself, put right.** Its pattern right twice in the minutes took a mistake off the list that he had never been asked.
+- **Two devices that change the same row offline:** the later row wins whole, so the other's words are lost. Joining two texts field by field would make sentences nobody wrote.
+- **At most three of them open the five minutes** (six of ten, twenty without an end), his teacher's first. They take the place of something else there, so the minutes stay what he chose.
+- **A pattern whose rule stood under a mistake he has just put right is not asked that day:** he would only be reading it back.
+- **Today gets one small link, and the one beside it is shorter** ("+ Mistake · + Paper time", before "+ Time on paper"): nothing new to read, as the prompt asks.
+- **What was said in class does not go to Claude from here either.** Of a row from 改一改, and of one of his teacher's sentences he built or filled in wrong, **Ask Claude** sends the pattern alone, as 句子 itself does; what he typed himself, and the app's own sentences, go whole. The checker found the first version sending all of them.
+- **A 改一改 correction is there without a pattern.** The one it has in 改一改 was guessed from the words of her sentence and is sometimes the wrong one (不到 for 交不到朋友): under a mistake its condition would stand as a fact. What he types himself keeps its guess, with the "?", and one tap changes it.
+- **A word mixed up in 填一填 is put down to no pattern.** The sentence's pattern is named only when the blank was the pattern's own word; 條件 for 天然 says nothing about 難怪. Such a row has no "?" either, and comes back as the sentence itself.
+- **Keep going goes on with the mistakes that are due,** three more in the five minutes: the end of the minutes used to offer it only while patterns were left.
+
 ## 2027-01-01 — v116, grammar comes back by itself
 
 Prompt 17, release B ([feature-map.md](feature-map.md), [study-data.md](study-data.md#how-long-a-word-has-held)). Until now grammar was drilled when he thought of it, and the cloze cards of a few lessons stood in the older books' queue.

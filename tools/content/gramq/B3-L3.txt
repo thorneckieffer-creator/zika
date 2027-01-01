@@ -2,6 +2,7 @@
 
 == g33-1 | 受到…影響
 cond: Something from outside has made it different from before: what somebody does or feels, or how a thing goes. Who or what has changed stands in front of 受到, or after the comma (受到…影響，…).
+miss: with the wrong one in front, or when nothing had changed
 yes: Your roommate never liked tea. You make a pot every evening and give her a cup. Last week she bought her own tea. | 我室友受到我的影響，也開始喝茶了。 | She is the one who changed, and she stands in front → 受到我的影響.
 no: You never liked tea. Your roommate makes a pot every evening and gives you a cup. Last week you bought your own tea. | 我室友受到我的影響，也開始喝茶了。 | You are the one who changed, not your roommate. The one who changed stands in front. | 我受到室友的影響，也開始喝茶了。
 no: It has been pouring since noon. The ball game is inside, as always. It starts on time, and every seat is taken. | 今天的比賽受到了天氣的影響。 | Nothing about the game is different because of the rain. | 今天的比賽沒受到天氣的影響。
@@ -13,6 +14,7 @@ say: There is a typhoon, and no trains are running. Tell your friend on the phon
 
 == g33-2 | 幸虧
 cond: Something bad was close, and this one fact kept it away or made it less bad. Good news alone is not enough.
+miss: when nothing bad was close
 yes: Your friends went to the beach without you. They sat in the car for five hours, and it rained all day. | 幸虧我沒去。 | A bad day was waiting for you too, and staying at home kept you out of it → 幸虧.
 no: You love that band, but you had to work on the night of the concert. The singer came down and sang with your friends. | 幸虧我沒去。 | You missed something good. 幸虧 needs something bad that you got out of. | 可惜我沒去。
 no: A classmate has found a job and takes her friends out for dinner. You have a lovely evening, and you tell your mother about it on the phone. | 幸虧同學請我吃飯。 | Nothing bad was close. It was a nice evening and no more. | 今天同學請我吃飯，我很開心。
@@ -24,6 +26,7 @@ say: At dinner time three friends stood at your door, and the only food you had 
 
 == g33-3 | 算是
 cond: You judge it: next to what is usual for such things, it is enough to be called that. It is not a plain fact, and you are not choosing between two things.
+miss: when it was a plain fact
 yes: He was born in Tainan. When he was three his family moved to Taipei, and he has lived here for forty years. | 他算是台北人。 | He was not born here, but after forty years you can call him that → 算是.
 no: He was born in Taipei, and so were his parents. He has never lived anywhere else. | 他算是台北人。 | That is a plain fact. 算是 is for when you have to judge. | 他是台北人。
 no: Most rooms in this street cost about 9,000. You and a friend are looking at one for 15,000. | 這間算是便宜的。 | Next to what rooms here usually cost, 15,000 is a lot. | 這間算是貴的。
@@ -35,6 +38,7 @@ say: A friend wants to take a taxi to the night market. It is fifteen minutes on
 
 == g33-4 | 是…
 cond: Somebody has just said it, or you can both see it, and you agree: yes, that is so. It is not news, and you do not think the opposite.
+miss: when it was news, or you did not agree
 rival: none | 很 alone is right wherever 是很 is, 雖然 says the same before a “but”, and 並不 can be said after “you’re right” as well
 yes: A friend sees your room for the first time. He says that ten people could sleep in it, and he is right. | 我的房間是很大。 | He said it first, and you say yes to it → 是.
 no: You have just rented a room, and you love it. You phone your parents, who know nothing about it yet, to tell them how much space you have. | 我的房間是很大。 | It is news to them. You tell something for the first time without 是. | 我的房間很大！
@@ -49,6 +53,7 @@ say: You buy stinky tofu, and your classmate runs to the other side of the stree
 
 == g33-5 | 難怪
 cond: Something seemed strange to you, and now you know the reason. 難怪 goes in front of the thing that seemed strange, not in front of the reason.
+miss: to give a reason, or before you knew it
 yes: His chair was empty all morning, and you asked yourself where he was. At noon you hear that he has a high fever. | 難怪他今天沒來。 | Now you know the reason, and the empty chair is not strange any more → 難怪.
 no: His chair was empty all morning. He does not answer his phone, and nobody in the class has heard anything. | 難怪他今天沒來。 | You still do not know the reason. 難怪 comes after you have found it. | 他今天怎麼沒來？
 no: You watched a ball game until four in the morning. Your roommate asks why you look so tired, and you tell her. | 難怪我這麼累。 | She asks for the reason. 難怪 does not give one; it is what you say when you hear one. | 因為我看比賽看到四點。
@@ -60,6 +65,7 @@ say: Your friend never answers his phone in the evening. Today he tells you that
 
 == g33-6 | …死了
 cond: It is so strong that you can hardly stand it, and you make it sound even stronger. It is mostly a complaint; 高興 and 羨慕 take it too.
+miss: when it was not that strong
 rival: none | 極了 and 得不得了 can be said wherever 死了 can, so no sentence would have only one right answer
 yes: It is four in the afternoon. You got up late and had no breakfast, and at noon the shop was closed. | 我餓死~了。 | Nothing to eat all day, and you can hardly stand it → 餓死了.
 no: It is half past eleven, and you could eat something. Your friend wants to finish her homework first, and you are happy to wait. | 我餓死~了。 | You are a little hungry, and waiting is no trouble. 死了 is for when you can hardly stand it. | 我有一點餓，不過可以等你。
@@ -74,6 +80,7 @@ say: Your roommate did not come home last night and did not answer her phone. In
 
 == g33-7 | 幾乎
 cond: It comes very close to all, to none, or to “cannot at all”; only a little is missing. Half is not enough, and if nothing is missing you leave 幾乎 out.
+miss: when it was not close to all or none
 yes: You swim every morning before class. This year you stayed at home two times, both times because of a typhoon. | 我幾乎每天都去游泳。 | Only two days are missing in a whole year → 幾乎每天.
 no: You swim on Monday and on Thursday. On the other days you have no time. | 我幾乎每天都去游泳。 | Two days out of seven are far from every day. | 我一個星期去游泳兩次。
 no: You have looked into every corner of the restaurant. All forty tables are empty. | 餐廳裡幾乎沒有客人。 | There is not even one guest. 幾乎沒有 says that there are one or two. | 餐廳裡一個客人也沒有。
@@ -85,6 +92,7 @@ say: You are at a big birthday party. You know the birthday girl and your roomma
 
 == g33-8 | 多少
 cond: It is more than zero, but not much, and you do not say how much. That is sure, or it is what you ask somebody for.
+miss: for a lot, for an exact number, or when you were not sure
 yes: Your little brother hates vegetables. Tonight two small pieces are gone from his bowl. Your mother asks you about it. | 青菜他多少吃了一點。 | Two pieces are not much, but more than zero → 多少.
 no: Your mother asks on the phone if your little brother has eaten his vegetables. You have been in your room all evening and have no idea. | 青菜他多少吃了一點。 | You did not see it. 多少 is for when you are sure that it is more than zero. | 我不知道他吃了沒有。
 no: Your teacher asks if you have looked at the book yet. You have read all of it, two times, and you want her to know. | 這本書我多少看了一點。 | You read everything. 多少 says that it was not much. | 這本書我看了兩遍。
@@ -96,6 +104,7 @@ say: Your roommate is ill and does not want any dinner. You have made soup for h
 
 == g33-9 | 再…也…
 cond: It can go as far as it likes, and what comes after 也 stays the same. If it does change what somebody does, you cannot say this.
+miss: when more of it would change things
 yes: You call your mother every Sunday. You called her in the week when you had five tests, and you called her when you had two jobs. | 我再忙也會打電話給媽媽。 | Five tests and two jobs changed nothing: you called → 再忙也.
 no: A friend asks how often you call your mother. When you have a lot to do, you forget it, and she waits for weeks. | 我再忙也會打電話給媽媽。 | Being busy does change it: then you do not call. | 我一忙就忘了打電話給媽媽。
 no: You and your friends want to go hiking tomorrow. You have all agreed to stay at home and play cards if it pours. | 雨再大，我們也要去爬山。 | Heavy rain does change your plan: then you stay at home. | 雨太大的話，我們就不去爬山了。

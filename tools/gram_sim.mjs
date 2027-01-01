@@ -17,7 +17,7 @@ import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), argv = process.argv.slice(2);
 const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i < 0 ? dflt : argv[i + 1]; };
 const A = vm.createContext({ console, DRILL_SCREENS: {}, S: {} });
-for (const f of ['data/course', 'data/words', 'data/grammar', 'data/pairs', 'data/gramq', 'js/text', 'js/term', 'js/merge', 'js/study', 'js/know', 'js/gramknow']) vm.runInContext(readFileSync(join(root, f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), A);
+for (const f of ['data/course', 'data/words', 'data/grammar', 'data/pairs', 'data/gramq', 'js/text', 'js/term', 'js/merge', 'js/study', 'js/know', 'js/gramknow', 'js/mistakes']) vm.runInContext(readFileSync(join(root, f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), A);
 
 const GL = {}, Q = {}, FIRST = A.BOOKS.find(b => b.n === 3).first, LAST = FIRST + 11;
 for (const l in A.GRAMMAR) for (const p of A.GRAMMAR[l]) { GL[p.id] = +l; Q[p.id] = { w: [], s: [] }; }
@@ -60,9 +60,21 @@ function run() {
   console.log(`the record grew by ${(JSON.stringify(days).length / 1024).toFixed(0)} KB`);
 }
 
+/* ---------- his mistakes (js/mistakes.js): when one comes back, and when it leaves ---------- */
+function mistakes() {
+  const bad = [], ok = (c, m) => { if (!c) bad.push('mistakes: ' + m); }, d = n => A.tmAdd('2027-03-01', n), at = n => A.tmMs(d(n)) + 3600000, r = { k: 'g', r: '甲', p: 'x', l: d(0), la: at(0) };
+  const st = (puts, pat) => A.msState(r, puts.map(([n, g]) => [at(n), g]), (pat || []).map(([n, g]) => [d(n), g])), how = (s, n, can) => A.msHow(r, s, d(n), can);
+  ok(how(st([]), 0, true) === '' && how(st([]), 1, true) === 'p', 'it does not wait for the next day'); let s = st([[1, true]]); ok(s.f === d(1) && how(s, 7, true) === '' && how(s, 8, true) === 'n' && how(s, 8, false) === 'p', 'a week after it was put right it does not come in a new situation');
+  ok(st([[1, true]], [[8, 3]]).g === d(8) && !st([[1, true]], [[7, 3]]).g, 'right twice a week apart does not take it off, or six days do'); ok(!st([[1, true]], [[4, 1], [8, 3]]).g && !st([[1, true]], [[4, 1], [8, 3]]).f && st([[1, true], [9, true]], [[4, 1], [8, 3]]).f === d(9), 'a miss between does not start it over');
+  ok(!st([], [[1, 3], [9, 3]]).g, 'its pattern was right twice, and it left without being put right');
+  ok(!st([[1, true]], [[8, 0]]).g, 'a day that proved nothing took it off'); ok(!st([[1, true], [1, false]]).f, 'a day with a miss in it is a right day');
+  const p = A.msParse('甲 | 乙 | why\n丙 → 丁\nnothing\n\n✗ 戊｜✓ 己'); ok(p.rows.length === 3 && p.rows[0][2] === 'why' && p.rows[2].join() === '戊,己,' && p.bad.join() === 'nothing', 'a paste: ' + JSON.stringify(p));
+  const a = A.msAlso({ k: 'm', w: '甲', r: '乙', o: 't' }, { r: '丙', o: 'c', y: 'so' }), b = A.msAlso(a, { r: '丁', o: 't' }); ok(a.r === '丙' && a.o === 'c' && a.v[0].r === '乙' && a.y === 'so' && b.r === '丙' && b.v.map(x => x.r).join() === '乙,丁', 'the class teacher\'s is not the right one');
+  return bad;
+}
 /* ---------- the rule, tried ---------- */
 function selftest() {
-  const bad = [], ok = (c, m) => { if (!c) bad.push(m); }, D = '2027-03-01', d = n => A.tmAdd(D, n);
+  const bad = mistakes(), ok = (c, m) => { if (!c) bad.push(m); }, D = '2027-03-01', d = n => A.tmAdd(D, n);
   /* a record from a few lines: [day, pattern, how it was asked, right or wrong, which question] */
   const rec = (...xs) => { const days = {}; xs.forEach(([n, id, k, g, key], i) => { const r = days[d(n)] = days[d(n)] || { a: {} }; r.a = { d: (r.a.d ? r.a.d + ',' : '') + token(100 + i, id, k, key === undefined ? 'q' + i : key, g, 5) }; }); return days; };
   const read = (...xs) => A.gkRead(rec(...xs)), two = (n, id, g = 3) => [[n, id, 'c', 3], [n, id, 'f', g]];

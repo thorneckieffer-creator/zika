@@ -6,7 +6,7 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 **Since 10 December 2026 the app is built for one learner and one term** ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). Everything about other users, the backend and the voice rebuild is parked where it stands, with nothing deleted.
 
-**Under way: prompt 17, grammar that sticks** ([prompts/README.md](prompts/README.md)). Release A, questions that test the rule, is v115; release B, grammar that comes back by itself, is v116. Next is release C, one list of his mistakes.
+**Under way: prompt 17, grammar that sticks** ([prompts/README.md](prompts/README.md)). Release A, questions that test the rule, is v115; release B, grammar that comes back by itself, is v116. Release C, one list of his mistakes, is v117. Next is release D, his own sentences.
 
 ## The term system (Thorne, 10 December 2026)
 

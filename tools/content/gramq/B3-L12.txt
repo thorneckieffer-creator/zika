@@ -2,6 +2,7 @@
 
 == g42-1 | 只不過…（而已）
 cond: It is this and no more. You want it to sound small, because somebody makes too much of it, or might.
+miss: when you did not want it to sound small
 yes: You have a cold. Your roommate hears you cough and wants to take you to the hospital in a taxi at once. | 我只不過是感冒而已。 | A cold is a small thing, and she is making too much of it → 只不過.
 no: You have a bad cold and can’t get out of bed. You phone your boss because you want the day off. | 我只不過是感冒而已。 | That tells him it is nothing. You want the day off because it is something. | 我感冒了，很不舒服，今天想請假。
 no: You saw an umbrella you liked, but it cost too much and you left it in the shop. Your sister asks why you didn’t buy it. | 那把雨傘只不過三百塊而已。 | You thought it was a lot of money. 只不過 makes it sound like very little. | 那把雨傘要三百塊，太貴了。
@@ -13,6 +14,7 @@ say: You drank one glass of your roommate’s milk. She has not said a word to y
 
 == g42-2 | 由
 cond: You are saying whose job it is, or was, to do something, or who has the right to decide it. It does not say what somebody did to you or to your things.
+miss: when it was not about whose job it is
 no: You come home late. Your roommate has washed all your dirty bowls, and you want to thank her. | 碗由你來洗。 | That gives her the job. She has done it already, and it was not her job at all. | 謝謝你幫我洗碗。
 yes: You and your roommate are sharing out the housework. You will do all the cooking, and she has to do something too. | 碗由你來洗。 | You are saying whose job it is → 由.
 yes: It is your friend’s birthday on Sunday. You have the whole day free, and any place he likes is fine with you. | 要去哪裡玩由你決定。 | It is his birthday, and the choice is his → 由.
@@ -25,6 +27,7 @@ say: Your teacher asks who is cleaning the classroom this week. You have the lis
 
 == g42-3 | 難道
 cond: Something makes you think so, and you can hardly believe it, or you are sure the answer is no. You are not simply asking because you want to know.
+miss: for a plain question
 yes: Your roommate has often told you that she can’t read one word of Japanese. Now she is lying on her bed with a thick Japanese book, and she is laughing. | 難道你看得懂日文嗎？ | She said that she can’t, and now it looks as if she can: you can hardly believe it → 難道.
 no: You have a letter in Japanese and need help with it. You ask a new classmate; you know nothing about her yet. | 難道你看得懂日文嗎？ | Nothing makes you think so; you just want to know. With 難道 it sounds as if you don’t believe she can. | 請問你看得懂日文嗎？
 no: You want to study in the library this afternoon. Before you leave home, you phone them to find out if you can come. | 難道圖書館今天休息嗎？ | You have seen nothing strange; you just need to know. | 請問圖書館今天有沒有開？
@@ -37,6 +40,7 @@ say: The bus comes every ten minutes, but you have stood here for forty. Tell yo
 
 == g42-4 | 滿 (an amount)
 cond: The number is complete: all of it is there, not a day, a step or a dollar short.
+miss: when the number was not complete
 no: Next Monday it will be one year since your first Chinese class. Your mother asks how long you have been learning. | 我學中文滿一年了。 | A few days are still missing. 滿 needs the whole year. | 我學中文快一年了。
 yes: You had your first Chinese class on the third of May last year. Today is the fifth of May. | 我學中文滿一年了。 | All twelve months are over → 滿一年.
 yes: A shop gives a bag to everybody who spends a thousand dollars. You have just paid one thousand and forty. | 我買滿一千塊了。 | The whole thousand is there → 買滿.
@@ -49,6 +53,7 @@ say: You and a classmate wanted to study for two hours. After an hour and a half
 
 == g42-5 | 為
 cond: You name the one who gets the good of what somebody does. Or, with a feeling, you name the one you feel it for: the good or bad thing happens to them, not to you.
+miss: when it was not done or felt for that person
 no: It is your first week at a new school. At lunch nobody looks at you. Then Xiao Lin (小林) sits down and asks where you are from. | 只有小林為我說話。 | He talks with you: 跟. 為我說話 is to speak up for me when others are against me. | 只有小林跟我說話。
 yes: The whole office says the mistake was yours. Xiao Lin (小林) stands up and says that this is not fair to you. | 只有小林為我說話。 | He speaks, and you get the good of it → 為.
 yes: Your old classmate is getting married next month. He has found a really nice girl. | 我真為他高興。 | The good thing happens to him, and you feel it for him → 為.
@@ -61,6 +66,7 @@ say: You work in a good restaurant. Two guests sit down, and they have never eat
 
 == g42-6 | （在）…方面
 cond: The matter has several sides or parts, and you speak about one of them, or about all of them with 各. It is never one single thing you can point at.
+miss: for one single thing, not one side of a matter
 yes: You have a new job, and you have just told a friend that the hours are too long. The work, the people and the pay are all good. | 其他方面都很好。 | The work, the people and the pay are sides of one job → 方面.
 no: You bought four apples, and one of them is bad. Your roommate asks about the three that are still in the bag. | 其他方面都很好。 | Three apples are things, not sides of one matter. | 其他的都很好。
 no: Your teacher told everybody to buy one certain book. You show its picture in the bookshop; no other book will do. | 請問你們有這方面的書嗎？ | That asks for any book on the subject. You need this one. | 請問你們有這本書嗎？

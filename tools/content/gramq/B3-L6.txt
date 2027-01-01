@@ -2,6 +2,7 @@
 
 == g36-1 | 因為…才
 cond: It is so, or it has happened, for this one reason only. Without that reason it would not be so, or would not have happened.
+miss: when it would have happened without that reason too
 yes: You have a warm coat and did not need another one. Then you saw one at half price. Tell your roommate why you came home with it. | 因為打折，我才買這件外套的。 | At the full price you would have left it in the shop → 因為…才.
 no: You had wanted this coat for months, and you came with the money for the full price. At the counter it was cheaper. Tell a friend why you bought it. | 因為打折，我才買這件外套的。 | You were going to buy it at any price, so the lower price is not why. | 這件外套我想買很久了。
 no: You always go to work by taxi. It is raining today, and somebody new in the office asks why you came by taxi. | 因為下雨，我才坐計程車的。 | You come by taxi on dry days too. The rain changed nothing. | 我每天都坐計程車上班。
@@ -13,6 +14,7 @@ say: You never did any sport. Then your roommate took you along to basketball, a
 
 == g36-2 | …不說，也…
 cond: Two things that point the same way, mostly two complaints. The first is enough by itself, and the second comes on top of it.
+miss: when one was bad and the other was good
 no: You hate crowds. Your favourite beach is two hours away, and a friend asks what is so good about it. | 那個海邊遠不說，人也很少。 | For you the empty beach is the good side. It is not one more thing to complain about. | 那個海邊雖然遠，可是人很少。
 yes: You wanted to meet people. After two hours on the bus you stood on a beach with no music, no shops and nobody to talk to. Tell your roommate. | 那個海邊遠不說，人也很少。 | The long way was bad, and then there was nobody there → 不說.
 yes: The test was difficult, and it went on for three hours. You come out hungry and with a headache. Tell your roommate. | 今天的考試難不說，時間也很長。 | A hard test is bad enough, and three hours of it is worse → 不說.
@@ -24,6 +26,7 @@ say: You waited an hour for your food, and when it came it was cold. Tell a frie
 
 == g36-3 | 再加上
 cond: You have already named a cause or a cost. This is one more on top of it, and together they lead to one result or one sum.
+miss: when the second thing did not add to the first
 yes: You and your roommate can’t stand crowds. The night market everybody talks about is always full of people, and it is two hours away. You stayed at home. | 那個夜市很遠，再加上人很多，所以我們沒去。 | Far is one cause, the crowd is one more, and you stayed at home → 再加上.
 no: You and your roommate love crowds, and this night market is always full. It is two hours away, and you stayed at home. | 那個夜市很遠，再加上人很多，所以我們沒去。 | The crowd was why you wanted to go. It is not one more cause for staying at home. | 那個夜市很熱鬧，可是太遠了，所以我們沒去。
 no: You pay eight thousand a month for your room. The electricity, about a thousand, is already in that. Tell a friend what you need each month. | 房租八千塊，再加上電費，一個月差不多要九千塊。 | The electricity is inside the eight thousand. Nothing goes on top. | 房租一個月八千塊，不用再付電費。
@@ -35,6 +38,7 @@ say: A friend asks what you spend on food in a month. Your meals come to six tho
 
 == g36-4 | 什麼都…，就是…
 cond: It is true of everything, with one exception. After 就是 comes that one exception, and it goes against the first half.
+miss: when there was more than one exception, or none
 yes: You need ten things for dinner. Nine of them are in your bag already, and the place where the eggs should be is empty. | 這家超市什麼都有，就是沒有雞蛋。 | Nine out of ten are there, and a single thing is missing → 就是.
 no: It is the day after the typhoon. The supermarket still has salt and a few drinks. The bread, the vegetables, the meat and the eggs are all gone. | 這家超市什麼都有，就是沒有雞蛋。 | Nearly everything is gone, so the eggs are not the one exception. | 這家超市什麼吃的都沒有了。
 no: A friend is coming for dinner. He won’t touch fish, he won’t touch meat, and spicy food makes him ill. | 他什麼都吃，就是不吃魚。 | There are three things he can’t have. 就是 names the single one. | 他不吃魚，也不吃肉，還不能吃辣的。
@@ -46,6 +50,7 @@ say: Your teacher has told a story and asks if you understood it. You did, from 
 
 == g36-5 | 寧可…，也要…
 cond: You don’t like the first thing, but you accept it. After 也要 comes what matters more to you; after 也不 comes what you refuse.
+miss: when there was no choice to make, or with the two swapped
 no: Class starts in an hour, and your home is five minutes away. Your phone is still on your bed, so you turn round. | 我寧可遲到，也要回去拿手機。 | You have plenty of time. You don’t have to come late to get the phone. | 時間還早，我回去拿手機。
 yes: Class starts in two minutes, and your teacher gets angry when people are late. Your phone is still on your bed. You turn round. | 我寧可遲到，也要回去拿手機。 | You don’t want to be late, but the phone matters more to you → 寧可.
 yes: Your roommate has a new game. It is four in the morning, he has class at eight, his eyes are red, and he is still playing. | 他寧可不睡覺，也要玩遊戲。 | He gives up his sleep, because the game matters more to him → 寧可.
@@ -57,6 +62,7 @@ say: Your favourite band is coming, and the tickets are very expensive. To pay f
 
 == g36-6 | 像…的 + N
 cond: You are talking about a whole kind. The one you name belongs to that kind, and it shows which kind you mean.
+miss: for that one only, not for its kind
 yes: A girl on the MRT had a bag that you loved, and she let you take a photo of it. In a shop you show the photo and say what you are looking for. | 我想買一個像這樣的包包。 | You are looking for one of that kind, and the photo shows which kind → 像…的.
 no: It is the last bag of its kind in the shop, and you have looked at it from all sides. You put it on the counter and take out your money. | 我想買一個像這樣的包包。 | You want this very bag, not another one of its kind. | 我要買這個包包。
 no: There is one sentence in your book that you get wrong again and again. Others like it give you no trouble. Your teacher puts her finger on that one. | 像這樣的句子，你常常寫錯。 | She means this one sentence. You get the others like it right, so it does not stand for a kind. | 這個句子，你常常寫錯。
@@ -68,6 +74,7 @@ say: You have just tried a friend’s bike. It is so light that you can pick it 
 
 == g36-7 | 一方面…，一方面…
 cond: There is one thing, and you give two reasons for it or two sides of it. Both are true at the same time. It is not two actions at one moment.
+miss: for two actions at once, or when only one reason counted
 yes: Your old flat took half of your pay, and the bus to the office took an hour. Now you have moved, and a friend asks why. | 我搬到這裡，一方面房租便宜，一方面離公司也近。 | You had two reasons to move, and both counted → 一方面.
 no: You moved because of the rent. Your new room is ten minutes from the office, and you always work at home. A friend asks why you moved. | 我搬到這裡，一方面房租便宜，一方面離公司也近。 | Only the rent counted. You never go to the office, so that is not a second reason. | 我搬到這裡，是因為房租便宜。
 no: You eat at home to save money. Your roommate always has the TV on at dinner, and you would love some quiet. A friend asks why you like eating at home. | 我喜歡在家吃飯，一方面省錢，一方面可以看電視。 | Only the money is a reason. You would rather have the TV off, so it is not a second one. | 我喜歡在家吃飯，是因為比較省錢。
@@ -79,6 +86,7 @@ say: Your teacher asks what the class thinks of phones. Give her one good thing 
 
 == g36-8 | 隨著…，…也…
 cond: Two things are both changing, little by little, and the second one changes along with the first.
+miss: when only one of them was changing
 no: It has been 35 degrees every day since June. In August the pool became free for students, and every week more of them come. | 隨著天氣越來越熱，來游泳的人也越來越多了。 | The heat has stayed the same. What comes after 隨著 has to be changing. | 因為學生不用付錢，所以來游泳的人越來越多了。
 yes: In April it was 24 degrees, and you had the pool to yourself. Every week it got a little warmer, and every week there were a few more people in the water. | 隨著天氣越來越熱，來游泳的人也越來越多了。 | The weather changes, and the number of people changes with it → 隨著.
 yes: Your classmate was not happy here at first. Month by month he understood more, talked to more people, and felt more at home. | 隨著中文越來越好，他也越來越喜歡台灣了。 | His Chinese grew, and his love for the place grew with it → 隨著.

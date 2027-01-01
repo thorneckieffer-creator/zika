@@ -96,7 +96,7 @@ Undo takes back the last answer exactly (the card, the day's count, the hard lis
 **Rebuilt in v92. The app never sets an amount and never shows a debt.** Four blocks and one filled button:
 
 1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days, and since v93 still fresh: within the days its proof covers), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
-2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Time on paper** beside it.
+2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Mistake** (v117: what was corrected in class, [feature-map.md](feature-map.md)) and **+ Paper time** beside it.
    On the day of a 聽寫 or test its line stands above that: **Morning look** until noon, **How did 聽寫 1 go?** after it (v94, below).
 3. **Coming up**: the next three dated things after that, each a button that opens its rehearsal (v70). A workbook is a plain line.
 4. **The term**: twelve bars, one a lesson (not started, first three rungs, beyond, last written wrong).

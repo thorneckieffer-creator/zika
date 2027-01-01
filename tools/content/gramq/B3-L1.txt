@@ -2,6 +2,7 @@
 
 == g31-1 | …的話
 cond: You do not know whether it is so, you only imagine it, or you leave it to the other person (累的話就先回家吧). Then you say what you would do, or what would happen, in that case.
+miss: when you already knew for sure that it was so
 yes: A friend asks you to come to the beach tomorrow. Your teacher is ill, and she will write tonight to say whether there is class. | 我明天有課的話，就不能跟你去了。 | Class or no class: you don’t know yet → 的話.
 no: A friend asks you to come to the beach tomorrow. You have class then, as you do every Monday. | 我明天有課的話，就不能跟你去了。 | You know that you have class. 的話 is for what you don’t know yet. | 我明天有課，不能跟你去。
 no: It poured all day yesterday, and you stayed at home. A classmate asks why you were not on the mountain. | 要是昨天下雨的話，我們就不會去爬山了。 | It did rain, and you did not go. That sentence says it was dry and you went. | 昨天下雨，所以我們沒去爬山。
@@ -13,6 +14,7 @@ say: A new classmate is coming to your house for the first time. The lanes there
 
 == g31-2 | 不到
 cond: The real number is lower than the one you say, and you mean that it is not much, or not enough.
+miss: when you wanted it to sound like a lot, or it was not less
 yes: Everybody says you wait two hours for a table at that restaurant. You got one after fifty minutes, and you are pleased. | 我等了不到一個鐘頭。 | Fifty minutes, and you mean that it was short → 不到.
 no: You stood in the rain for fifty-five minutes, waiting for your friend. You are angry, and you want him to know how long it was. | 我等了不到一個鐘頭。 | 不到 makes the time sound short, and you want it to sound long. | 我等了快一個鐘頭！
 no: You came to Taipei eleven months ago. A classmate who came last week thinks that you are new here too, and you tell her that you are not. | 我來台北不到一年。 | 不到 makes the time sound short, and you want it to sound long. | 我來台北快一年了。
@@ -24,6 +26,7 @@ say: A friend asks why you eat at the noodle shop downstairs every day. A big bo
 
 == g31-3 | 差一點（就）…
 cond: It came very close to happening, but in the end it did not happen.
+miss: when it really happened, or was not over yet
 yes: There was one ticket left when it was your turn. Now it is in your hand. | 我差一點沒買到票。 | You have the ticket, and it was very close → 差一點沒.
 no: The girl in front of you bought the last ticket. You go home with nothing. | 我差一點沒買到票。 | That says you have a ticket now. You have none, so turn it round: 差一點就買到了. | 我差一點就買到票了。
 no: You and your sister are in a taxi. Your train leaves in five minutes, and you can’t see the station yet. | 我們差一點就趕不上了。 | It is not over yet. 差一點 looks back at something that did not happen in the end. | 我們快趕不上火車了。
@@ -35,6 +38,7 @@ say: You need sixty points to pass, and you got fifty-nine. Tell your friend. | 
 
 == g31-4 | 恐怕…
 cond: It is your own guess, or a careful way to say no, and it is not good news. What you saw with your own eyes needs no 恐怕.
+miss: for good news, or for something you saw
 yes: It is five to eight, and class starts at eight. Your classmate has just written that he is still in bed. | 他恐怕會遲到。 | It is your guess, and it is not good → 恐怕.
 no: Your classmate hates to be late. Class is at eight, and he is there at half past seven every day. A friend asks what he is like. | 他恐怕會遲到。 | You don’t think it will happen; it is what he fears, and that is 怕. | 他很怕遲到。
 no: It has not rained for three months, and your father’s fruit trees are dying. The news says that rain is coming, and you run to tell him. | 明天恐怕會下雨。 | Rain is just what he is waiting for. 恐怕 is for news nobody wants. | 明天應該會下雨！
@@ -46,6 +50,7 @@ say: Your classmate has not opened a book since September, and the exam is tomor
 
 == g31-5 | 好不容易
 cond: It has worked out already, and it took a lot of trouble or a long wait.
+miss: when it was easy, or had not worked out
 no: There is no good bread where you live. A friend asks why you never eat any. | 我好不容易才買到好吃的麵包。 | That says you have some now, after a long search. You have none: it is hard to get there. | 我家附近不容易買到好吃的麵包。
 yes: You went to six shops this morning. Now you come home with good bread in your bag. | 我好不容易才買到好吃的麵包。 | Six shops, and now you have it → 好不容易.
 yes: The people upstairs sang until three in the morning, and you lay awake for hours. In the morning your roommate asks how you slept. | 我昨晚好不容易才睡著。 | You did fall asleep, after hours of trying → 好不容易.
@@ -57,6 +62,7 @@ say: You phoned the bank eleven times, and nobody was there. The twelfth time so
 
 == g31-6 | 說…就…
 cond: It happens from one moment to the next: there is no warning, and nothing is made ready before.
+miss: when it came slowly, or needed planning first
 yes: At breakfast your neighbour was here, as always. At noon his room is empty, and he has not told anybody. | 他說搬就搬了。 | Nobody knew, and he was gone in one morning → 說搬就搬.
 no: Your neighbour told everybody in March that he was leaving in June. He packed for weeks, and today he went. Your roommate was abroad, and asks you whether you knew about it. | 他說搬就搬了。 | Everybody knew it for three months, and he had time to pack. | 他三月就說六月要搬了。
 no: At noon a few drops fell. At one it rained a little, at two a little more, and now, at four, it is pouring. | 今天的雨說下就下。 | It came slowly, over four hours. 說…就… is for something that happens from one moment to the next. | 今天的雨越下越大。
@@ -68,6 +74,7 @@ say: Yesterday you had tea at the shop downstairs. Today the shop is empty, and 
 
 == g31-7 | 不管…都…
 cond: There is more than one way it could be, and the result is the same every time.
+miss: when it did make a difference
 yes: You have a good raincoat. On Monday you were on your bike in the sun, and on Tuesday in the rain. | 不管天氣好不好，我都騎腳踏車去學校。 | Sun or rain, you ride → 不管.
 no: You go to school by bike in the sun, and by bus in the rain. A classmate asks how you get there. | 不管天氣好不好，我都騎腳踏車去學校。 | In the rain you take the bus, so the weather does change it. | 下雨的話，我就坐公車去學校。
 yes: Your brother has slept on a bus, at the cinema, and once on the floor of a train station. | 不管在哪裡，他都睡得著(zháo)。 | Bus, cinema or floor, he sleeps → 不管.

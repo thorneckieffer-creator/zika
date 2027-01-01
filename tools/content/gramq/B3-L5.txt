@@ -2,6 +2,7 @@
 
 == g35-1 | V 滿
 cond: The place has no room left, or feels that way: it is full of the thing, or covered with it.
+miss: when there was room left
 yes: You look for a free chair in the café and find not even one. People are standing with their cups in their hands. | 咖啡店裡坐滿了人。 | Not one free chair: the place is full → 坐滿.
 no: It is a quiet morning in a big café. Three people are reading, each at their own table. | 咖啡店裡坐滿了人。 | Three people do not fill a big café. 滿 needs a place with no room left. | 咖啡店裡坐著三個人。
 yes: You come home with your dinner. Your roommate’s things are everywhere on the table, and you can’t put your bowl down. | 桌子上放滿了她的東西。 | No room even for a bowl: the table is covered → 放滿.
@@ -13,6 +14,7 @@ say: It is the weekend. Tell a friend on the phone why you can’t have lunch at
 
 == g35-2 | V 出
 cond: Something is there now that was not there before: somebody thought of it, wrote it or made it.
+miss: when nothing new was there
 no: On Monday you told your roommate what you were going to cook for your friends. Today she asks you what it was, and it has gone right out of your head. | 我想不出來要做什麼菜。 | You had the plan already and lost it. That is 想不起來; 出來 is for something new. | 我想不起來要做什麼菜了。
 yes: Friends are coming for dinner. You have been thinking for an hour, and there is still no plan. | 我想不出來要做什麼菜。 | There never was a plan; you have to make one up → 想不出來.
 yes: A band of students had no songs of their own in January. By March they had three. | 他們兩個月就寫出了三首歌。 | The songs did not exist before they wrote them → 寫出.
@@ -23,6 +25,7 @@ say: You can read a character, but when you pick up the pen nothing comes. Tell 
 
 == g35-3 | 不如
 cond: The second thing is the better one. Say A 不如 B only when you would choose B.
+miss: when the first one was better
 yes: It is an hour on foot to your school, and ten minutes by bus. A classmate asks how he should go. | 走路去不如坐公車去。 | The bus is the better choice, and it comes second → 不如.
 no: You and your classmate have seen each other’s rooms. Both are small, and yours is a little bigger. You compare the two. | 我的房間不如你的大。 | That says his is the bigger one. Yours is, so the two have to change places. | 你的房間不如我的大。
 no: Two shops sell beef noodles. You have tried both, and you could not say which is better. | 這家的牛肉麵不如那家的。 | 不如 says the second one is better. You think they are the same. | 這家的牛肉麵跟那家的一樣好吃。
@@ -33,6 +36,7 @@ say: You tried to cook your mother’s dish. It was all right, but hers is bette
 
 == g35-4 | 再不…就…了
 cond: It has not happened yet and there is still time. If it stays that way, something bad follows soon, and the bad thing goes after 就.
+miss: when it was too late, or nothing bad would follow
 yes: The last MRT leaves in ten minutes. You are still at the restaurant, and your friend is ordering tea. | 再不走就來不及了。 | There are ten minutes left, and trouble if you stay → 再不.
 no: You run to the MRT station. The lights are off and the last train left half an hour ago. | 再不走就來不及了。 | The train is gone. 再不 is a warning while there is still time. | 來不及了，最後一班車已經走了。
 no: It is nine in the evening. Your roommate has slept ten hours every night this week, and she goes to bed at ten today too. | 你再不睡覺就要生病了。 | She sleeps enough, so nothing bad is on its way. 再不 warns of trouble. | 你今天也早一點睡吧。
@@ -43,6 +47,7 @@ say: You have been waiting for your friend for half an hour. Tell him on the pho
 
 == g35-5 | V 掉
 cond: It is gone: thrown out, eaten up, sold, washed out. Or it is off, like a light or the AC. If some of it is left, or it still runs, it is not 掉. (壞掉 is another use: a change for the worse.)
+miss: when some of it was left
 no: There was a lunch box for you. You ate half of it, and the other half is for tonight. | 我把便當吃掉了。 | Half of it is still there. 吃掉 says it is all gone. | 這個便當我只吃了一半。
 yes: There were two lunch boxes on the table. Your brother asks where his is. You were very hungry. | 我把便當吃掉了。 | Nothing of it is left → 吃掉.
 no: The AC was too cold. You turned it from high to low, and it is still running. | 我把冷氣關掉了。 | It is still running. 關掉 says it is off. | 我把冷氣關小了。
@@ -53,6 +58,7 @@ say: You are the last one to leave the classroom. Your teacher reminds you about
 
 == g35-6 | 居然
 cond: You did not expect it. What you knew before made you think the opposite.
+miss: when it was what you expected
 yes: Your classmate skips half the classes and never opens a book. Today he got full marks in the test. | 他居然考了一百分。 | From what you knew of him, nobody would have guessed it → 居然.
 no: Your classmate studies six hours a day and has had full marks in every test so far. Today he has them again. | 他居然考了一百分。 | From him this is just what everybody expects. 居然 is for what you did not expect. | 他又考了一百分。
 no: It is August in Taipei. It was 36 degrees yesterday, and it is 36 degrees today. | 今天居然這麼熱。 | August in Taipei is always like this, so there is nothing to be surprised about. | 今天還是這麼熱。
@@ -64,6 +70,7 @@ say: You told your roommate three times about your exam today. She had loud frie
 
 == g35-7 | 既然…就…
 cond: You both know the fact already. What follows is what to do about it: a decision, advice, or a question. It is not the reason why something happened.
+miss: to say why something happened, not what to do about it
 yes: You and two friends have your shoes on to go and play ball. You all look out of the window, and it is pouring. | 既然下雨了，我們就不去打球了。 | All of you can see the rain, and a decision follows → 既然.
 no: On Monday your teacher asks why you were not at the ball game on Saturday. She was not in Taipei that day. | 既然下雨了，我們就不去打球了。 | She asks for the reason of something that is over. 既然 goes on to a decision. | 因為下雨，所以我們沒去打球。
 no: It is Monday, ten o’clock. Your little brother is still in bed, because he lay awake until five. His teacher phones and asks why he is not in class. | 既然他昨天晚上沒睡好，就讓他多睡一點吧。 | She asks why. That sentence says what to do, not the reason. | 因為他昨天晚上沒睡好，所以今天沒去上課。
@@ -74,6 +81,7 @@ say: Your classmate has said three times that he hates his new phone. He bought 
 
 == g35-8 | V 個不停
 cond: It goes on and on without a break, and often people have had enough of it. It is something that can go on, like talking, laughing or raining. It is not a wish or a request.
+miss: when it soon stopped, or to ask somebody to go on
 yes: It has been raining since Tuesday. Today is Saturday, and none of your clothes are dry. | 雨下個不停，真麻煩。 | Five days without a break, and you are tired of it → 下個不停.
 no: At noon it rained for ten minutes. You waited in a shop, and then the sun came out. | 雨下個不停，真麻煩。 | It stopped after ten minutes. 個不停 says that it does not stop. | 剛剛下了十分鐘的雨。
 no: Your phone rang once in the library. You picked it up at once, and it was quiet again. | 我的手機響個不停。 | It rang once. 個不停 needs it to go on and on. | 我的手機響了一下。

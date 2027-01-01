@@ -2,6 +2,7 @@
 
 == g41-1 | 到底
 cond: Something is not clear, and it has begun to bother you: people disagree, somebody keeps changing his mind, or you just can’t make it out. Now you want the real answer.
+miss: for a plain first question
 yes: Your friend said tea, then coffee, then tea again. Five people are waiting behind you, and the girl in the shop is looking at you both. | 你到底要喝什麼？ | Three answers so far, and not one you can use → 到底.
 no: You work in a tea shop. A man comes in, walks straight up to you and says hello. | 你到底要喝什麼？ | It is your first question to him. 到底 says that you have waited too long for a clear answer. | 請問您要喝什麼？
 no: You visit a friend. A small boy you have never seen before opens the door and smiles at you. | 你到底幾歲？ | He has not told you anything yet, so there is nothing unclear. | 小朋友，你幾歲？
@@ -14,6 +15,7 @@ say: Your roommate has been in the bathroom for an hour. You have asked twice, a
 
 == g41-2 | 甚至
 cond: You are saying how far something goes, and this goes one step further the same way: it is the strongest case, often the one people would expect least.
+miss: for something one would expect, not the strongest case
 yes: Your brother puts chilli on everything, from his breakfast to his fruit. At this restaurant he took one look at the red soup and ate only rice. | 這個火鍋太辣了，甚至連我哥哥都不敢吃。 | He is the last person anybody would expect to stop → 甚至.
 no: Your brother cries when there is one drop of chilli in his soup. At this restaurant he took one look at the red soup and ate only rice. | 這個火鍋太辣了，甚至連我哥哥都不敢吃。 | He is the first person anybody would expect to stop, not the last. | 這個火鍋太辣了，我哥哥當然不敢吃。
 no: Your roommate has exams, and she has hardly slept since Monday. Last night was her best night this week: three hours. | 我室友這個星期都睡得很少，昨天甚至只睡了三個小時。 | Last night was better than the other nights. 甚至 needs one that was even worse. | 我室友這個星期都睡得很少，昨天算是睡得比較久了。
@@ -26,6 +28,7 @@ say: Your classmate has a big test on Friday. He listens to Chinese on the bus a
 
 == g41-3 | 這麼說
 cond: Somebody has just told you something, and from those words you work out what must be so too. What you only see, or your own news, does not count.
+miss: when nobody had just told you anything
 no: You are in a room with no windows. Your roommate opens the door. She has not said a word yet, but her hair and her shoes are wet. | 這麼說，外面在下雨嘍？ | You see it; nobody has told you anything. 這麼說 starts from somebody’s words. | 你的頭髮都濕了，外面在下雨嗎？
 yes: You are in a room with no windows. Your roommate calls from the street: she will be late, because she has to buy an umbrella first. | 這麼說，外面在下雨嘍？ | She talked about an umbrella, and you work out the rest → 這麼說.
 yes: You love basketball. Your new neighbour tells you that he is in the park with his ball every Saturday at seven, and that he is always the last to go home. | 這麼說，你也喜歡打籃球嘍？ | You work it out from what he told you → 這麼說.
@@ -37,6 +40,7 @@ say: On Saturday you and a friend want to ride to Tamsui on his scooter. He has 
 
 == g41-4 | 跟…有關
 cond: There is a real link between the two: one is about the other, or one is a reason for the other. To be near it or to like it is not enough.
+miss: when there was no real link
 yes: Your paper tells how farmers in Taiwan began to grow tea. A classmate asks what you are writing about. | 我的報告跟茶有關。 | Tea is what the paper is about → 跟茶有關.
 no: Your paper tells how the Taipei MRT was built. You write it in a tea shop, with a hot cup next to you. A classmate asks what you are writing about. | 我的報告跟茶有關。 | The tea is next to the paper, not in it. | 我的報告跟捷運有關。
 no: Your friend lies awake until three every night. His office is quiet and he likes it there, but the baby upstairs cries and cries. | 他最近睡不好，跟工作有關。 | His work is not what keeps him awake. The baby is. | 他最近睡不好，跟樓上的孩子有關。
@@ -49,6 +53,7 @@ say: You come into the classroom. Two classmates stop talking and look at you. A
 
 == g41-5 | 不得不
 cond: There is no other way left, and as a rule you would rather not do it: it is not your own wish. Only 不得不說, “I have to admit”, can bring in something you are glad to say.
+miss: when there was a choice, or you wanted to
 yes: You love your bike and ride it every day. But the rent is due tomorrow, you have no money, and nobody can lend you any. | 我不得不把腳踏車賣掉。 | You want to keep it, and there is no other way to pay → 不得不.
 no: You have just bought a better bike. A friend would love to have the old one, and you are glad about the money. | 我不得不把腳踏車賣掉。 | You are happy to sell it, and nothing forces you. | 我想把舊的腳踏車賣掉。
 no: Your paper is due in three weeks. It is about your favourite band, and tonight you feel like writing. | 今天晚上我不得不在家寫報告。 | There is plenty of time. You write because you want to. | 今天晚上我想在家寫報告。
@@ -61,6 +66,7 @@ say: Your computer broke last night, and your paper is due today. Tell your teac
 
 == g41-6 | 以及
 cond: Every thing on the list counts, not just one of them. And you are writing, or speaking in a careful way; when you chat with friends, you say 跟.
+miss: in a chat, or when only one of them counts
 yes: A bank’s website tells foreign students what they need to open an account. If one of the two is missing, they can’t open it. | 請帶學生證以及護照。 | They need the one and the other → 以及.
 no: A library’s website tells foreign students what they need to get a card. They can choose which of the two they bring. | 請帶學生證以及護照。 | One of them is enough. 以及 asks for both. | 請帶學生證或是護照。
 no: Your teacher writes on the class website. Friday’s test will be on one lesson only, and on Thursday she will say which of the two it is. | 星期五考第十課以及第十一課。 | Only one of the two will be in the test. 以及 says that both are. | 星期五考第十課或是第十一課。

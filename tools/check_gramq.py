@@ -33,8 +33,8 @@ from check_register import TERMS, ERHUA, LOOK, ER_OK  # noqa: E402
 
 SRC = applib.ROOT / 'tools' / 'content' / 'gramq'
 OUT = applib.ROOT / 'data' / 'gramq.js'
-HEADER = ('/* GRAMQ — the questions that test a grammar rule: what has to be true (c), and per pattern its yes/no situations and '
-          '"say it" situations (q). Installed by tools/check_gramq.py --write from tools/content/gramq/; never edit by hand. '
+HEADER = ('/* GRAMQ — the questions that test a grammar rule: what has to be true (c), what was so when it went wrong, in a few words (m), and per pattern '
+          'its yes/no situations and "say it" situations (q). Installed by tools/check_gramq.py --write from tools/content/gramq/; never edit by hand. '
           'Loaded when a screen needs it, not at start-up. */\n')
 ENDS = '。？！」'
 JARGON = re.compile(r'\b(complement|clause|predicate|modal|subordinat\w*|aspect|resultative|conjunction|attributive|adverbial|'
@@ -131,18 +131,20 @@ def parse(path, C, errors):
                 errors.append(f'{where}: wants "== g35-6 | 居然" with the id of a grammar point'); cur = None; continue
             if lesson and C.point[f[0]][0] != lesson:
                 errors.append(f'{where}: {f[0]} is not a pattern of {C.label(lesson)}')
-            cur = dict(id=f[0], name=f[1], cond='', q=[], rival='', at=where, file=Path(path).name, l=C.point[f[0]][0])
+            cur = dict(id=f[0], name=f[1], cond='', miss='', q=[], rival='', at=where, file=Path(path).name, l=C.point[f[0]][0])
             out.append(cur); continue
         kind, _, rest = line.partition(':')
         kind, f = kind.strip(), [x.strip() for x in rest.split('|')]
         if cur is None:
             errors.append(f'{where}: a line before the first "=="'); continue
-        want = dict(cond=1, yes=3, no=4, say=3, rival=2).get(kind)
+        want = dict(cond=1, miss=1, yes=3, no=4, say=3, rival=2).get(kind)
         if not want or len(f) != want or not all(f):
-            errors.append(f'{where}: wants {dict(cond="cond: one line", yes="yes: situation | 中文。 | why", no="no: situation | 中文。 | why | 中文。", say="say: situation | 中文。 | 中文。", rival="rival: none | the reason").get(kind, "cond / yes / no / say / rival")} — {line[:70]}')
+            errors.append(f'{where}: wants {dict(cond="cond: one line", miss="miss: when …", yes="yes: situation | 中文。 | why", no="no: situation | 中文。 | why | 中文。", say="say: situation | 中文。 | 中文。", rival="rival: none | the reason").get(kind, "cond / miss / yes / no / say / rival")} — {line[:70]}')
             continue
         if kind == 'cond':
             cur['cond'] = f[0]
+        elif kind == 'miss':
+            cur['miss'] = f[0]
         elif kind == 'rival':
             cur['rival'] = f[1]
         elif kind == 'say':
@@ -215,6 +217,8 @@ def main():
             errors.append(f'{p["at"]}: the condition is {len(p["cond"])} characters; one line is under 190')
         for x in C.late(p['cond'], max(cap, p['l'])):
             errors.append(f'{p["at"]}: the condition uses {x}')
+        if not re.match(r'(when|where|in|for|with|without|before|after|about|to|as|if) ', p['miss']) or len(p['miss']) > 70 or JARGON.search(p['miss']) or p['miss'].endswith('.'):
+            errors.append(f'{p["at"]}: {pid} wants "miss: when …", a few plain words (70 characters at most, no full stop)')
         for q in p['q']:
             for key in ('zh', 'zh2'):
                 zh = q[key]
@@ -274,7 +278,7 @@ def main():
         for p in pats:
             if a.list not in ('*', p['id']):
                 continue
-            print(f'\n{p["id"]} {p["name"]}   ({C.label(p["l"])})\n   has to be true: {p["cond"]}')
+            print(f'\n{p["id"]} {p["name"]}   ({C.label(p["l"])})\n   has to be true: {p["cond"]}\n   said {p["miss"]}')
             for q in p['q']:
                 zh, py = C.say(q['zh'])
                 print(f'   {dict(y="YES", n="NO ", s="SAY")[q["k"]]} {q["sit"]}\n       {zh}   {py}' + (f'\n       {q["why"]}' if q['why'] else ''))
@@ -298,9 +302,10 @@ def main():
     if a.write:
         if a.file:
             sys.exit('--write installs every file, not one')
-        out = {'c': {}, 'q': {}}
+        out = {'c': {}, 'm': {}, 'q': {}}
         for p in pats:
             out['c'][p['id']] = p['cond']
+            out['m'][p['id']] = p['miss']
             rows = []
             for q in p['q']:
                 zh, py = C.say(q['zh'])

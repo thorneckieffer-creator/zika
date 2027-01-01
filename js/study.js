@@ -553,8 +553,8 @@ function sdCsv(){
     (D[day].s||[]).forEach(x=>{const t=x.t||{};ses.push([day,sdClock(x.s),sdClock(x.e),sdDevice(x.dv),x.ch||'',m1(sdMsOf(x)),m1(t.n),m1(t.m),m1(t.w),m1(t.p),m1(t.r),m1(t.l),m1(t.s),m1(t.g),'',x.nc,x.nw,x.w,x.a,'','',x.ch?x.o==='r'?'refresh':x.o==='w'?'write':'both':'']);});
     (D[day].p||[]).forEach(x=>{if(!x.x)ses.push([day,sdClock(x.at),'',sdDevice(x.dv),'','','','','','','','','','',x.m,'','','','',x.l?lnLabel(x.l):'',x.n||'','']);});
     sdAnswers(D[day]).forEach(o=>{
-      const w=tmW(o.id), gk=/^g:/.test(o.id)&&GK_ID.exec(o.id), gp=/^g:/.test(o.id)&&GP[gk?gk[1]:o.id.slice(2)], word=o.k==='n'||o.k==='c', l=w&&w.l||gp&&gp.l||0;
-      ans.push([day,sdClock(tmMs(day)+o.t*1000),sdDevice(o.dv),w?w.t:gp?gp.p.t:o.id,w?w.p:'',l?bookOf(l):'',l?lnInBook(l):'',gk?GK_ANS[gk[2]]:o.k==='o'&&o.g==='0'?'shown in practice':SD_ANS[o.k]||o.k,word||o.g==='0'?'':o.g,o.k==='n'||o.g==='0'&&o.k==='o'?'':o.k==='c'||+o.g>=3?1:0,o.s,o.gap>=0?o.gap:'',word?o.g:'',w?sdHan(w.t).reduce((a,c)=>a+sdStrokes(c),0)||'':'','ncpwao'.includes(o.k)&&!gp?(o.pad?'screen':'paper'):'']);});
+      const w=tmW(o.id), gk=/^g:/.test(o.id)&&GK_ID.exec(o.id), mi=/^m:/.test(o.id)&&(S.mis||{})[o.id.slice(2)], gp=/^g:/.test(o.id)&&GP[gk?gk[1]:o.id.slice(2)], word=o.k==='n'||o.k==='c', l=w&&w.l||gp&&gp.l||0;
+      ans.push([day,sdClock(tmMs(day)+o.t*1000),sdDevice(o.dv),w?w.t:gp?gp.p.t:mi&&mi.r||o.id,w?w.p:'',l?bookOf(l):'',l?lnInBook(l):'',/^m:/.test(o.id)?'a mistake put right':gk?GK_ANS[gk[2]]:o.k==='o'&&o.g==='0'?'shown in practice':SD_ANS[o.k]||o.k,word||o.g==='0'?'':o.g,o.k==='n'||o.g==='0'&&o.k==='o'?'':o.k==='c'||+o.g>=3?1:0,o.s,o.gap>=0?o.gap:'',word?o.g:'',w?sdHan(w.t).reduce((a,c)=>a+sdStrokes(c),0)||'':'','ncpwao'.includes(o.k)&&!gp?(o.pad?'screen':'paper'):'']);});
   });
   return [ses,ans].map(rows=>'\ufeff'+rows.map(r=>r.map(sdCell).join(',')).join('\r\n')+'\r\n');   /* the mark at the front makes a spreadsheet read the characters */
 }

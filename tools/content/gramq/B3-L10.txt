@@ -2,6 +2,7 @@
 
 == g40-1 | 至於
 cond: You have just said something about one matter. Now you turn to another one that goes with it, and you say something about that.
+miss: as the first thing you said, or on the same subject
 yes: Your landlord asks you two things on the phone: is the AC working again, and when will he get his money? You have just answered the first. | 至於房租，我下個星期再給您。 | The AC is done, and now comes the other matter → 至於.
 no: You call your landlord about the money for this month. He picks up, you say hello, and this is the first thing you tell him. | 至於房租，我下個星期再給您。 | Nothing was said before it. 至於 turns from one matter to the next. | 我想跟您說，房租我下個星期再給您。
 no: For ten minutes you have told your mother about the person you live with now: where he is from, what he studies, what he eats. You add one more thing. | 至於我的新室友，他很安靜，也很客氣。 | You are still on the same person. 至於 needs a turn to something else. | 還有，他很安靜，也很客氣。
@@ -13,6 +14,7 @@ say: A friend asks about the new restaurant. You have said that the food is good
 
 == g40-2 | 看
 cond: The answer is still open, or it is not the same every time. After 看 comes the thing that settles it.
+miss: when the answer was settled already
 yes: There is a ball game on Saturday, and your foot hurts. If it is fine by then, you play. If not, you stay at home. | 我星期六去不去打球，要看我的腳好了沒有。 | It is still open, and the foot settles it → 要看.
 no: There is a ball game on Saturday, and your foot hurts. You have promised everybody that you will play, with or without the pain. | 我星期六去不去打球，要看我的腳好了沒有。 | You have decided already, and the foot changes nothing. 要看 needs something still open. | 我的腳還在痛，可是星期六我一定會去打球。
 no: You are selling cakes at school. Every cake costs 50, also for people who take ten. Somebody asks what one costs. | 一個多少錢，要看你買幾個。 | The price is fixed: the number changes nothing. | 一個五十塊，買幾個都一樣。
@@ -24,6 +26,7 @@ say: A friend who has never been here asks if Taipei is hot. In July it is terri
 
 == g40-3 | 一向
 cond: It has been this way all the time until now: a habit, or how somebody is. Not just one evening or one week, and not something still to come.
+miss: for something that was not always so
 yes: He has been your boss for five years. In all that time you have not heard one rude word from him. | 他對人一向很客氣。 | Five years, and never any other way → 一向.
 no: Yesterday you met your friend’s boss for the first time. He smiled and gave you some tea. You know nothing else about him. | 他對人一向很客氣。 | You have seen one afternoon, not how he has been all along. | 他昨天對我很客氣。
 no: Your sister has three cups of coffee a day. The doctor told her to stop for one week, and today is the second day. | 我姐姐一向不喝咖啡。 | It is only for this week. Until two days ago she had three cups a day. | 我姐姐這個星期不喝咖啡。
@@ -35,6 +38,7 @@ say: A friend needs somebody to write a report with. You know a classmate who ha
 
 == g40-4 | 拿…來說
 cond: You have just said something general. After 拿 comes one case of it, and what you say about that case shows that it is true.
+miss: when nothing general had been said
 yes: You have just told your mother that the students in your class don’t get enough sleep. | 拿我來說，我一天只睡五個小時。 | You are one of those students, and your five hours show it → 拿我來說.
 no: You feel tired all day, so you see a doctor. The first thing she asks is how many hours you sleep. | 拿我來說，我一天只睡五個小時。 | She asks about you alone. Nothing general was said that you could be one case of. | 我一天只睡五個小時。
 no: You have just told a friend that the restaurants near your school are terribly expensive. Then you two walk past the one that is not. | 拿這家麵店來說，一碗牛肉麵才九十塊。 | This shop shows the opposite of what you said. After 拿 comes a case that fits. | 可是這家麵店很便宜，一碗牛肉麵才九十塊。
@@ -46,6 +50,7 @@ say: Tell your mother that the people in your class are interesting. Then pick o
 
 == g40-5 | 受
 cond: The one you name first is the one who gets it: people like him, respect him or take him seriously, or something has an effect on him.
+miss: for the one who does it, not the one who gets it
 yes: You began to learn Chinese last year. Your little brother saw how much fun you had, and now he goes to a class too. | 我弟弟受我的影響，也開始學中文了。 | It went from you to him, and he is named first → 受.
 no: Your little brother was the first to learn Chinese. He talked about it so much that last month you went to a class too. | 我弟弟受我的影響，也開始學中文了。 | It went the other way: you got it from him, so you are named first. | 我受弟弟的影響，也開始學中文了。
 no: The owner of the new coffee shop stands at the door, smiles at everybody and asks them to come in. They all walk past. | 那家新開的咖啡店很受歡迎。 | The shop welcomes people, and they don’t want to go in. 受歡迎 says that people like the shop. | 那家新開的咖啡店沒什麼客人。
@@ -57,6 +62,7 @@ say: Your grandfather was the only doctor in a small place for forty years. Tell
 
 == g40-6 | 動不動就
 cond: It happens again and again, for little or no reason, and you have had enough of it.
+miss: when it was not often, or had a good reason
 yes: Your roommate shouts when a cup is in the wrong place, when a light is on, when the phone rings. It was five times this week. | 我室友動不動就罵人。 | Five times in a week, each time for nothing → 動不動就.
 no: You have lived with your roommate for two years. He has shouted once, on the day you broke his new computer. | 我室友動不動就罵人。 | Once in two years, and he had a reason. 動不動就 is again and again, for nothing. | 我室友很少罵人。
 no: Your classmate has a bad stomach, and he has to see his doctor every Wednesday morning. You take notes for him and hope that he gets well soon. | 小王動不動就請假。 | It is every week, but always for a good reason, and you are not tired of it. | 小王的胃不好，每個星期三早上都得請假去看醫生。

@@ -2,6 +2,7 @@
 
 == n15-2 | 把…了
 cond: You both know which thing it is, and you tell what was done to it, or will be, so that it ends up gone or different.
+miss: when you did not both know which thing it was
 yes: There was one bowl of noodles left, and it was for your brother. He comes home hungry and asks where it is. | 我把牛肉麵吃了。 | He knows which bowl, and now it is gone → 把.
 no: It is two in the afternoon. A classmate asks what you had for lunch. | 我把牛肉麵吃了。 | He has not heard of any noodles. 把 is for a thing you both have in mind. | 我吃了牛肉麵。
 yes: You are going home for good next month. A friend points at the bike in front of your house and asks about it. | 我想把腳踏車賣了。 | You both see the bike, and soon it will be gone → 把.
@@ -12,6 +13,7 @@ say: Your roommate’s tea was on the table. You were not thinking, and now the 
 
 == n21-4 | 把…到／在／給
 cond: You both know which thing it is. Somebody moves it or gives it away, and you say where it ends up, or who gets it.
+miss: when nobody moved it, or you did not both know which thing
 yes: Your roommate left her phone in the bathroom. You took it out of there, and now she asks where it is. | 我把你的手機放在桌子上了。 | You moved it, and you say where it is now → 把…放在.
 no: Your roommate can’t find her phone. You see it lying on the table, and you have not touched it. | 我把你的手機放在桌子上了。 | It was there already. That sentence says you are the one who put it there. | 你的手機在桌子上。
 yes: There was a cake in the kitchen this morning. Your roommate comes home and asks where it went. | 我把蛋糕送給房東了。 | You both know the cake, and you say who has it now → 把…給.
@@ -21,6 +23,7 @@ say: Your classmate was ill, and your teacher gave you a book for her. She has i
 
 == g8-3 | 比較
 cond: There is something to compare with, and this one has more of it.
+miss: with nothing to compare, or when both were the same
 yes: There are two noodle shops by your school, and you have eaten in both. A friend asks where to go. | 那家麵店比較好吃。 | Two shops, and one of them is better → 比較.
 no: Your grandmother’s village has one noodle shop and no other place to eat. A visitor asks where he can have lunch. | 那家麵店比較好吃。 | There is only one place, so there is nothing to compare it with. | 那裡有一家麵店，很好吃。
 yes: You look at two rooms with your roommate. One has space for two beds, the other for one. She asks about the first. | 這個房間比較大。 | It has more space than the other one → 比較.
@@ -31,6 +34,7 @@ say: Your teacher asks what is harder for you, reading or writing. | 我覺得�
 
 == g27-3 | 變
 cond: It was not like this before, and now it is. The quality comes right after 變; if 很, 非常 or 越來越 comes first, it is 變得.
+miss: when nothing had changed
 yes: You have not seen your cousin for two years. He used to come up to your shoulder, and now you look up at him. | 他變高了。 | He was short before, and you see the change → 變.
 no: Your classmate brings his brother, and you have never met him. His head nearly touches the top of the door. | 他變高了。 | You did not know him before, so you can’t speak of a change. | 他很高。
 yes: You have eaten here for years. A bowl of noodles was NT$80 last month, and now it is NT$200. | 這家店的麵變得很貴。 | It was cheap before, and now it is not → 變得很貴.
@@ -41,6 +45,7 @@ say: When you moved in, there was one old shop on your street. Now there are six
 
 == n19-4 | 算
 cond: It comes close enough to be called that: cheap, cold, one of us. You are not saying which of two has more of it. For “not really”, 不 goes in front, and no 是 after it.
+miss: for a plain fact, or when it was not even close
 yes: Most rooms near your school are about NT$12,000 a month. A friend shows you one for NT$7,000. | 這個房間算便宜。 | For that part of town, anybody would call it cheap → 算便宜.
 no: Two rooms are free on your street. Both cost twice what everybody else there pays, and the second is a little less than the first. | 這個房間算便宜。 | It costs less than the other one, but nobody would call it cheap. | 這個房間比較便宜，可是還是太貴了。
 yes: He never signed up and pays nothing, but he sits in on every class and does all the homework. Someone asks who he is. | 他也算我們班的同學。 | He is not on the list, but he comes close enough → 算.
@@ -51,6 +56,7 @@ say: A bowl of noodles is NT$100 nearly everywhere. At your shop it is NT$60. A 
 
 == g26-1 | 被
 cond: Somebody or something else did it, and the one it happened to had no say in it. You tell it from the side of that one. Mostly it is bad news.
+miss: for the one who did it, or for something you let happen
 yes: You kept your last piece of bread for breakfast. In the morning it is gone, and your roommate says sorry. | 我的麵包被室友吃了。 | She did it, and it is bad luck for you → 被.
 no: Your roommate came home late and hungry. You gave her your bread and were glad to help. Tell your mother about it. | 我的麵包被室友吃了。 | You gave it to her yourself. 被 makes it sound like something she did to you. | 我把麵包給室友吃了。
 yes: You leave your phone on the table in a café and go to get some water. You come back, and the table is empty. | 我的手機被人拿走了。 | Somebody did that to you → 被.
@@ -60,6 +66,7 @@ say: You came twenty minutes late for the third time this week, and your teacher
 
 == n11-2 | 就
 cond: It came sooner, or took less time, than one would think. The time goes before 就.
+miss: when it was late or took long
 yes: You asked your friend to come at seven. At half past six somebody is at the door, and it is him. | 他六點半就到了。 | That is half an hour early → 就.
 no: You asked your friend to come at six. You have been waiting for half an hour when he walks in. | 他六點半就到了。 | He is late. 就 makes it sound early. | 他六點半才到。
 yes: Your teacher gives the class an hour to write a page of characters. You put down your pen long before the others. | 我十分鐘就寫完了。 | Ten minutes is short for that → 就.
@@ -69,6 +76,7 @@ say: Class is at nine. Your classmate was in the room at six this morning. Tell 
 
 == n18-4 | 才
 cond: It came later, or took longer, than one would think. Before a number: it is less than one would think.
+miss: when it was early, or when the number seemed high
 yes: Your roommate is always in bed by nine. Last night a friend called, and she turned off the light at midnight. | 她昨天十二點才睡覺。 | For her that is very late → 才.
 no: Your roommate never goes to bed before three. Last night she had a cold and turned off the light at midnight. | 她昨天十二點才睡覺。 | For her that is early. 才 makes it sound late. | 她昨天十二點就睡覺了。
 yes: A bowl of noodles is NT$120 everywhere near your school. Today you found a shop where you pay half. | 這碗麵才六十塊。 | It is less than you would think → 才.
@@ -78,6 +86,7 @@ say: A shop owner thinks you have been learning Chinese for years. It has been t
 
 == n10-5 | 因為…所以…
 cond: The first thing is so, and it is what made the second one happen.
+miss: when the first was not the reason, or was not so yet
 yes: You tried on a coat and loved it. Then you saw the price, and you put it back. | 因為太貴，所以我沒買。 | The price is what stopped you → 因為…所以.
 no: The coat was NT$20,000, and your father was happy to pay for it. You could not close it, and you put it back. | 因為太貴，所以我沒買。 | It did cost a lot, but that is not what stopped you. The size is. | 因為太小，所以我沒買。
 yes: Your bus to the mountain leaves in an hour. It is pouring, and everybody has just said no. | 因為下雨，所以我們不去爬山了。 | It is raining, and that is what stopped you → 因為…所以.
@@ -87,6 +96,7 @@ say: A friend asks why you have dinner at the night market every day. Your place
 
 == n22-3 | 為了
 cond: It is a goal: something you want, and you do the other thing to get it. What was there before and made you do it is 因為.
+miss: for a cause, not a goal
 yes: There is a bus, and it is faster. But your doctor wants you to move more, and so do you. | 為了健康，我每天走路去學校。 | Being healthy is what you are after → 為了.
 no: No bus and no MRT goes to your school. You hate walking, and your feet hurt every evening. | 為了健康，我每天走路去學校。 | You walk because there is no bus, not to be healthy. | 因為沒有公車，所以我每天走路去學校。
 yes: You want a scooter next year. Eating out costs a lot, and you put away every dollar you can. | 為了買機車，我每天自己做飯。 | The scooter is what you are after → 為了.
@@ -97,6 +107,7 @@ say: Your parents work until late every evening and send you the money for your 
 
 == n22-1 | 以為
 cond: Somebody believed it, and it was not so. The one who says it knows that now.
+miss: when it was really so
 yes: For a month you have ordered only vegetables for your friend. Today he orders beef and asks why you never do. | 我以為你不吃肉。 | He does eat meat, and now you know → 以為.
 no: Your friend never eats meat, and he told you so long ago. He sees that there is only tofu on the table and thanks you. | 我以為你不吃肉。 | You were right: he eats none. 以為 says that you were wrong. | 我知道你不吃肉。
 yes: You were up until three with your books. In the morning your teacher tells you that it is next week. | 我以為今天要考試。 | It is not today, and now you know → 以為.
@@ -107,6 +118,7 @@ say: Your friend told you that she was going back to Japan last week. Now she is
 
 == n22-2 | 要不然
 cond: First you say what has to be done. What follows is the bad thing that comes if it is not done. (要不然 in front of another idea, 要不然我們明天去吧, is a different use.)
+miss: when the first part would not keep anything bad away
 yes: It is ten in the evening. Your roommate wants to sleep early, and she is making her third cup. | 你別再喝咖啡了，要不然會睡不著(zháo)。 | If she goes on drinking, she lies awake: a bad thing → 要不然.
 no: Your roommate has to work all night and must not fall asleep. At ten she makes her third cup. | 你別再喝咖啡了，要不然會睡不著(zháo)。 | Tonight she wants to stay awake, so nothing bad follows. | 你多喝一點咖啡，今天晚上不能睡覺。
 yes: Class starts in ten minutes. The bus takes half an hour. | 我們坐計程車去吧，要不然會遲到。 | If you take the bus, you are late: a bad thing → 要不然.
@@ -116,6 +128,7 @@ say: It is midnight, and your roommate is singing. Your landlord lives upstairs,
 
 == n18-3 | 想起來
 cond: You knew it once, and it went out of your head. Now it is back, or it will not come back.
+miss: for something new, not something you had forgotten
 yes: You ate somewhere very good last year. All morning you have tried to tell a friend what it was called. On the MRT you have it. | 店的名字，我想起來了！ | You knew it last year, and now it is back → 想起來.
 no: You and two friends are going to open a tea shop, and you have no name for it yet. In the shower you have a good idea. | 店的名字，我想起來了！ | There was no name before. 想起來 brings back something you once knew. | 我想到一個很好的名字！
 yes: You wrote this character ten times last week. In the exam your hand stopped. On the MRT home you see it in front of you again. | 那個字怎麼寫，我想起來了。 | You knew it last week, and now it is back → 想起來.
@@ -126,6 +139,7 @@ say: This morning you could not tell a friend what your first Chinese teacher wa
 
 == n16-3 | V 著
 cond: It is so already and goes on without a change: he is sitting, it is open, it is in his hand, a smile is on his face. Sitting down, opening and putting on come before that.
+miss: when it was not like that yet
 yes: He came to class straight from the shop. Everybody is looking at his back, where the price is still hanging. | 他穿著一件新衣服。 | It is on him, and it stays on → 穿著.
 no: You are waiting for him in the shop. One of his arms is in, and he can’t find the hole for the other one. | 他穿著一件新衣服。 | He is still putting it on. 著 is for when it is on. | 他還在穿衣服。
 yes: He could not keep his face straight from the first word to the last. | 他笑著告訴我這件事。 | The smile was there the whole time → 笑著.
@@ -136,6 +150,7 @@ say: A friend is going to meet your sister at the café and asks how he will kno
 
 == n23-7 | V 下去
 cond: It has begun already, and it goes on from here.
+miss: when it had not begun yet
 yes: You have had Chinese class for a year. Your parents ask if that is enough for you, and it is not. | 我想學下去。 | You are in the middle of it, and you go on → 學下去.
 no: You have never had a Chinese class. You would like to have your first one in September. | 我想學下去。 | You have not begun yet, so there is nothing to go on with. | 我想開始學中文。
 yes: You are half an hour into it. It is so bad that you pick up your bag and walk to the door. | 這部電影我看不下去了。 | You had begun, and you could not go on → 看不下去.
@@ -146,6 +161,7 @@ say: Your friend is in the middle of a good story. She stops and asks if you are
 
 == n16-4 | 一邊…一邊…
 cond: One person does two things at the same time. It can be one evening, or the same few years, like work and school.
+miss: when the two were not at the same time
 yes: You are in the kitchen. There is soup on the stove, and your favourite band is on the radio. | 我一邊做飯，一邊聽音樂。 | The two go on together → 一邊…一邊.
 no: You cook in a quiet kitchen. After dinner you lie down on your bed and put on your favourite band. | 我一邊做飯，一邊聽音樂。 | One comes first and the other later, not together. | 我先做飯，再聽音樂。
 yes: He has class every morning. In the afternoon he works in a shop. | 他一邊念書，一邊打工。 | In the same months he does both → 一邊…一邊.
@@ -156,6 +172,7 @@ say: Your teacher asks what dinner is like in your family. Nobody is quiet for a
 
 == n19-1 | 除了…都／還…
 cond: With 都 after it, that one is out and all the others are in. With 也 or 還 after it, that one is in, and there is more.
+miss: with 都 for one that counts too, or 還 for one that does not
 yes: The whole class went to KTV on Friday. Your teacher had no time and went home. | 除了老師以外，大家都去了。 | She is out, and all the others are in → 除了…都.
 no: The whole class went to KTV on Friday. Your teacher came along, and she sang better than all of you. | 除了老師以外，大家都去了。 | She was there. With 都 after it, 除了 leaves her out. | 大家都去了，老師也去了。
 yes: He is in the water every morning, and in the evening he plays ball. He loves it all. | 除了游泳以外，他還喜歡打籃球。 | He likes the first, and there is more → 除了…還.
@@ -166,6 +183,7 @@ say: You went to the market for fruit, and you came home with fruit and a new sh
 
 == g27-2 | 只要…就…
 cond: This one thing is enough. Nothing more is needed.
+miss: when more than that was needed
 yes: Students pay nothing. They show their card at the door and walk in. | 只要是學生，就可以進去。 | Being a student is enough → 只要.
 no: Students have to buy a ticket, and they have to come with their teacher. | 只要是學生，就可以進去。 | Being a student is not enough here. It takes two more things. | 學生得(děi)買票，還得(děi)跟老師一起去。
 yes: You have a car and a free evening. Your friend does not know yet when his train gets in. | 只要你打電話來，我就去接你。 | His call is enough, and you are on your way → 只要.
@@ -176,6 +194,7 @@ say: Your mother asks what you want for your birthday. You want her beef noodles
 
 == g28-3 | 比方說
 cond: You have said something general. Now you name one or two out of several, not the only one and not all of them.
+miss: when it was the only one, or all of them
 yes: You swim on Monday, run on Wednesday and play tennis on Sunday. Someone asks what you like. | 我喜歡運動，比方說游泳。 | Swimming is one of several → 比方說.
 no: You go to the pool every day. You have tried all the other sports, and you can’t stand any of them. | 我喜歡運動，比方說游泳。 | It is the only one you like, so it can’t stand for others. | 我只喜歡游泳。
 yes: You have two free weeks in July and some money. A friend asks about your plans, and you have not decided. | 我想去別的國家玩，比方說日本。 | Japan is one of several places → 比方說.
@@ -185,6 +204,7 @@ say: Someone asks if you like the food in Taiwan. You like nearly all of it. Nam
 
 == n19-6 | 沒想到
 cond: You thought it would go another way, and then this happened.
+miss: when it was what you expected
 yes: He can’t stand parties and has never come to one. At nine in the evening he is at your door. | 沒想到他來了。 | You were sure he would stay at home → 沒想到.
 no: He told you yesterday that he would be there at nine. At nine he is at your door. | 沒想到他來了。 | He told you, so you knew. | 他來了。
 yes: The sky was blue when you went into the cinema. Two hours later everybody outside is running. | 沒想到下雨了。 | With that blue sky you did not think of rain → 沒想到.
@@ -195,6 +215,7 @@ say: You were always afraid of stinky tofu. Today you tried it, and now you want
 
 == g24-4 | 越來越
 cond: It has been changing for some time, step by step, and each time there is more of it. You are not comparing two things.
+miss: when it was not changing step by step
 yes: It was 25 degrees on Monday, 20 on Wednesday, and it is 14 today. | 天氣越來越冷。 | Every time you look it is colder → 越來越.
 no: It was 14 degrees on Monday, 14 on Wednesday, and it is 14 today. | 天氣越來越冷。 | It is cold, but it is not getting colder. | 這個星期都很冷。
 yes: You paid NT$9,000 for your room the first year, NT$11,000 the second, and now it is NT$14,000. | 台北的房租越來越貴。 | It goes up year after year → 越來越.
@@ -205,6 +226,7 @@ say: In your first month here you understood nobody. Each month it has been a li
 
 == g29-2 | 不但…而且…
 cond: Both are true, and both point the same way: both good, or both bad. The second adds to the first.
+miss: when one was good and the other was bad
 yes: You love hot food. Your mouth is burning, and you order a second bowl. | 這碗麵不但很辣，而且很好吃。 | You like it hot, so these are two good things → 不但…而且.
 no: You can’t eat hot food. After three bites your eyes are full of tears and you have to stop. The taste is very good. | 這碗麵不但很辣，而且很好吃。 | For you hot is bad and the taste is good. They point two ways. | 這碗麵很好吃，可是太辣了。
 yes: You want a coat that goes over three sweaters. You find one for NT$500, and it does. | 這件大衣不但很大，而且很便宜。 | You wanted a big one, so these are two good things → 不但…而且.
@@ -215,6 +237,7 @@ say: A friend comes to Taipei and is not sure about the MRT. Tell him two good t
 
 == g29-1 | 連…都…
 cond: It is the last one you would expect it of. If it is so with that one, it is so with all the others.
+miss: when it was just the one you would expect
 yes: The new phone is very easy. Your mother has never liked computers, and it took her five minutes. | 連我媽媽都會用。 | She is the last one you would expect it of → 連.
 no: Your mother makes phones. She is the one who explains the new ones to everybody in the company. | 連我媽媽都會用。 | She is the first one you would expect it of, not the last. | 我媽媽當然會用。
 yes: He has lived in Taipei for forty years and drives a taxi. You ask him where a street is, and he shakes his head. | 連他都不知道。 | If he does not know it, nobody will → 連.
@@ -225,6 +248,7 @@ say: Nobody did well in the exam. The best student of your class always gets 100
 
 == n14-5 | 沒有…那麼…
 cond: The first has less of it than the second. And the second really has it: 沒有昨天那麼熱 means that yesterday was hot.
+miss: when the first had as much or more, or neither had it
 yes: It was 37 degrees yesterday, and you could not sleep. Today it is 29. | 今天沒有昨天那麼熱。 | Yesterday was hot, and today is less so → 沒有…那麼.
 no: It was 12 degrees yesterday, and you wore two coats. Today it is 9. | 今天沒有昨天那麼熱。 | Yesterday was not hot at all. 那麼熱 says that it was. | 今天比昨天冷。
 yes: A cup of coffee is NT$90 here. In the shop next door you paid NT$180. | 這家店沒有那家那麼貴。 | Here it costs less, and the other one is expensive → 沒有…那麼.
@@ -235,6 +259,7 @@ say: Someone says your Chinese is the best in the class. You know that your clas
 
 == n13-1 | 一…就…
 cond: The second thing comes right after the first, with nothing in between. Or it follows every time the first one happens.
+miss: when it did not follow right away
 yes: A friend has dinner at your place. He puts the empty bowl down, and the door shuts behind him. | 他一吃完飯就走了。 | Nothing came in between → 一…就.
 no: A friend had dinner at your place. The bowls were empty at seven. He told you stories about his family, and at nine he put on his coat. | 他一吃完飯就走了。 | There were two hours in between. | 他吃完飯以後，聊了兩個小時才走。
 yes: It is the same every time: one cup in the afternoon, and at four in the morning you are still awake. | 我一喝咖啡就睡不著(zháo)。 | It follows every time → 一…就.
@@ -244,6 +269,7 @@ say: Your roommate sits down on the MRT, and her eyes are shut. It is like that 
 
 == g8-4 | 又…又…
 cond: The same thing is both at once, and the two go together: not one good and one bad.
+miss: when one was good and one was bad
 yes: There is space for a bed and nothing else, and you pay NT$15,000 a month. | 我的房間又小又貴。 | Two bad things about one room → 又…又.
 no: You paid NT$3,000 for this phone, and you can’t read the characters on it without your glasses. A friend asks about it. | 這支手機又小又便宜。 | The price is good, and small is bad for you: one of each. | 這支手機很便宜，可是太小了。
 yes: You are holding two shirts. Each was NT$100, and everybody says how well they look on you. | 這兩件衣服又便宜又好看。 | Each of them is both → 又…又.
@@ -254,6 +280,7 @@ say: You walked up a mountain for five hours with nothing to eat. Tell your frie
 
 == n15-4 | 一點／有一點
 cond: 有一點 before the quality: it is more than you like. 一點 after the quality: more than another one, or more than it is now.
+miss: with 有一點 to compare, or 一點 to complain
 yes: You try on a coat, and nobody can see your hands any more. The shop asks how it is. | 這件衣服有一點大。 | It is bigger than you like → 有一點 in front.
 no: You need a coat that goes over two sweaters. You hold up two coats, and this one has more space. | 這件衣服有一點大。 | It is bigger than the other one, and you like that. 有一點大 says it is too big for you. | 這件衣服大一點，我要這件。
 yes: Two phones look nearly the same. Your friend is holding one for NT$9,000. You are holding the other one, and it is NT$9,500. | 這支手機貴一點。 | It is more than another one → 一點 after 貴.

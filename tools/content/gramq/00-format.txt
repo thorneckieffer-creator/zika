@@ -6,6 +6,8 @@
 #
 #     == g35-6 | 居然                 the pattern's id, and its short name
 #     cond: …                         WHAT HAS TO BE TRUE before he can say this. One plain line of English, no jargon.
+#     miss: when …                    the same turned round, a few words: what was so when he said it and should not have. It stands
+#                                     after the pattern in "only 只好 when there was a choice · 3 times" (Grammar → Mistakes).
 #     yes: situation | 中文。 | why              能不能說？ The sentence can be said in that situation.
 #     no:  situation | 中文。 | why | 中文。     It cannot. The last field is what one says there instead.
 #     say: situation | 中文。 | 中文。           說說看 He writes or says it himself; two good versions, both with the pattern.

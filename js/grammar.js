@@ -8,6 +8,7 @@ function tgtIn(p,zh){return p.tgt.find(t=>zh.includes(t));}
 function gramPaint(){
   const el=document.getElementById('vGram');
   if(gq)gqPaint(el);   /* a round of questions (js/gramquiz.js) */
+  else if(gramView==='mis')msView(el);   /* what he got wrong (js/mistakes.js) */
   else if(gramView==='fam')gramFamView(el); else gramLessonView(el);   /* every pattern by family, or a lesson's patterns */
 }
 let gramDay='';
@@ -19,12 +20,12 @@ function renderGram(){
 }
 
 /* ---------- the tab while no quiz runs (v77) ----------
-   Two views under a row of two buttons. Lessons: the lesson (a tap chooses another, "…" holds what else can be done
+   Three views under a row of three buttons. Lessons: the lesson (a tap chooses another, "…" holds what else can be done
    to it), the one filled button, and a row for each pattern that opens in place to its pattern card, one at a time.
-   Families: every pattern up to the learner's lesson, family by family. Which view shows, which row is open and
+   Families: every pattern up to the learner's lesson, family by family. Mistakes: what he got wrong (js/mistakes.js). Which view shows, which row is open and
    whether a card shows all its sentences is the page's own memory: none of it is in the deck. */
 let gramView='lesson', gramMore=false, gramFam='';
-function gramViews(){return `<div class="seg wide"><button class="${gramView==='lesson'?'on':''}" onclick="gramSetView('lesson')">Lessons</button><button class="${gramView==='fam'?'on':''}" onclick="gramSetView('fam')">Families</button></div>
+function gramViews(){return `<div class="seg wide"><button class="${gramView==='lesson'?'on':''}" onclick="gramSetView('lesson')">Lessons</button><button class="${gramView==='fam'?'on':''}" onclick="gramSetView('fam')">Families</button><button class="${gramView==='mis'?'on':''}" onclick="gramSetView('mis')">Mistakes</button></div>
   <div class="pg-door"><button type="button" class="link" onclick="pgOpen()">Parts of speech</button> · what each kind of word does, and how they make a sentence</div>`;}
 function gramSetView(v){gramView=v;renderGram();}
 /* What a row says: the pattern's Chinese, and a few words of English. Both are cut from the point's own title
@@ -273,7 +274,7 @@ function wpPick(i){
   const ok=it.opts[i]===it.q.a;
   /* a miss comes back once at the end of the round */
   if(!ok&&!it.again)WP.qs.push({p:it.p,q:it.q,opts:it.q.pick?shuf(it.q.opts):it.opts,again:true});
-  WP.chosen=i;WP.state='done';if(ok)WP.ok++;
+  WP.chosen=i;WP.state='done';if(ok)WP.ok++; else msCatch(msOfPair(it.p,it.q,it.opts[i]));
   const at=wpPoint(it.p,it.q); sdAnswer('g',at?gkId(at,'f',wpFull(it.q)):'g:'+it.p.k,ok?3:1,{gap:at?knSince(gkGet(at,'w'),tmToday()):-1}); wpMark(it.p,ok);haptic(ok?'good':'again');wpRender();
 }
 function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();window.scrollTo(0,0);}
