@@ -345,7 +345,7 @@ function snKey(e){
 
 /* ---------- the word page, in the dictionary ---------- */
 /* For a course word with a page: 搭配 (the chunks it turns up in), 句子 (its sentences, each with a speaker), 比一比 (its
-   nearest confusable and the test that decides). Filled in once the sentences are loaded. */
+   nearest confusable and the test that decides), and what the word brings with it in Taiwan, where there is something to tell. Filled in once the sentences are loaded. */
 /* The pages of an entry: one for each of its course words he has met that has one, in the book's order (亂 the adverb
    and 亂 the adjective of one lesson; 理想 of two lessons); before he has met any, the last one's. */
 function snPagesOf(cws){
@@ -361,6 +361,7 @@ function snPageHtml(P,which){
   if(P.p.c&&P.p.c.length)out.push(`<div class="dc-sec"><div class="dc-lab">搭配 · what it goes with</div><div class="sn-col">${P.p.c.map(c=>`<span>${dcZh(c)}</span>`).join('')}</div></div>`);
   if(P.ss.length)out.push(`<div class="dc-sec"><div class="dc-lab">句子 · tap ▶ to hear</div>${P.ss.map(s=>`<div class="sn-row"><button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><div><div class="zh">${snSrc(s)}${dcZh(s.zh)}</div><div class="us-sub">${S.settings.showPy!==false?`<span class="us-py">${tonePinyin(esc(s.py))}</span>`:''}<span>${esc(s.en)}</span></div></div></div>`).join('')}</div>`);
   if(P.p.v)out.push(`<div class="dc-sec"><div class="dc-lab">比一比</div><div class="sn-cmp"><b class="zh">${esc(head)}</b> or <b class="zh">${dcZh(P.p.v[0])}</b>? ${esc(P.p.v[1])}</div></div>`);
+  if(P.p.n)out.push(`<div class="notebox tw"><b>Taiwan</b> ${esc(P.p.n)}</div>`);
   return out.join('');
 }
 function snPageFill(M){
@@ -377,16 +378,24 @@ function snCollo(w){
 }
 
 /* ---------- the pattern card, in Grammar ---------- */
+/* a point's sentences from his class, up to three, once the sentences are loaded and his lesson has reached them; first
+   those that hold the pattern itself (幸虧 before 還好, which the teacher gave beside it) */
+function snFromClass(id){
+  if(!snReady())return [];
+  const key=GP[id]?GP[id].p.t.split(' · ')[0].match(/\p{Script=Han}+/gu)||[]:[], holds=s=>key.filter(k=>s.zh.includes(k)).length;
+  return (SENTENCES.g[id]||[]).map(i=>snIdx().list[i]).filter(s=>s.src&&snOk(s)).sort((a,b)=>holds(b)-holds(a)).slice(0,3);
+}
 /* A Book 3 point, inside the row Grammar opens (gramCard, js/grammar.js): its trap in one line, three model sentences,
-   Build 5 (排一排 on its sentences), and what the teacher corrected in class with 改一改. Its spacing is the stylesheet's. */
-function snPatCard(p){
-  if(!snReady()){snLoad().then(ok=>{if(ok&&view==='gram'&&!gq)renderGram();});return '';}
+   Build 5 (排一排 on its sentences), and what the teacher corrected in class with 改一改. Its spacing is the stylesheet's.
+   kinds: the point's own sentences, sorted by what they show; then only the class's stand before them, one until "more". */
+function snPatCard(p,kinds){
+  if(!snReady()){snLoad().then(ok=>{if(ok&&view==='gram'&&!gq)renderGram();});return kinds;}
   const ids=SENTENCES.g[p.id]||[], trap=SENTENCES.t&&SENTENCES.t[p.id], fx=snIdx().fix.filter(f=>f.g===p.id&&snOk(f));
-  if(!ids.length&&!trap&&!fx.length)return '';
-  const ss=ids.map(i=>snIdx().list[i]).filter(snOk).sort((a,b)=>!!b.src-!!a.src).slice(0,3), head=p.t.split(' · ')[0];
+  if(!ids.length&&!trap&&!fx.length)return kinds;
+  const all=ids.map(i=>snIdx().list[i]).filter(snOk), ss=kinds?snFromClass(p.id).slice(0,gramMore?3:1):all.slice().sort((a,b)=>!!b.src-!!a.src).slice(0,3), head=p.t.split(' · ')[0];
   return `<div class="sn-pat">${trap?`<div class="notebox trap"><b>The trap</b> ${esc(trap)}</div>`:''}
-    ${ss.length?`<div class="dc-lab">Three models</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}
-    <button class="btn sm ghost" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
+    ${ss.length?`<div class="dc-lab">${kinds?'From class':'Three models'}</div>${ss.map(s=>`<div class="gsent"><span class="z zh">${snSrc(s)}${esc(s.zh)}</span><button class="spk" onclick="event.stopPropagation();snSpeak(${JSON.stringify(s.zh).replace(/"/g,'&quot;')})">${SPK_SVG}</button><span class="e">${esc(s.en)}</span></div>`).join('')}`:''}${kinds}
+    ${all.length?`<button class="btn sm ghost" onclick="event.stopPropagation();snGram('${p.id}')">Build 5 · 排一排</button>`:''}
     ${fx.length?`<div class="dc-lab">Corrected in class</div><div class="sn-fixes">${fx.map(f=>`<div><span class="no zh">✗ ${esc(f.wrong)}</span> → <span class="ok zh">✓ ${esc(f.right.join(' ／ '))}</span></div>`).join('')}</div>
     <button class="btn sm ghost" onclick="event.stopPropagation();snRun('fix','g:${p.id}',${Math.min(fx.length,10)},${JSON.stringify('改一改 · '+head).replace(/"/g,'&quot;')},'gram')">改一改 · Fix it</button>`:''}</div>`;
 }

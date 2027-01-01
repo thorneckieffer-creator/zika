@@ -35,19 +35,21 @@ export default {
         TG.ok(c.length === 1 && r.classList.contains('open') && r.getAttribute('aria-expanded') === 'true' && r.nextElementSibling === c[0], 'the row did not open in place, under itself');
         TG.ok(c[0].closest('[data-peek]'), 'the opened card is not a place to press and hold');
         TG.ok(c[0].textContent.includes(p.e) && (!p.pat || c[0].querySelector('.patline')), 'no explanation or no pattern line');
-        TG.ok(/The trap/.test(c[0].textContent) && c[0].querySelectorAll('.sn-pat .gsent').length === 3 && c[0].querySelectorAll('.gsent').length === 3, 'not the trap and three sentences');
+        TG.ok(/The trap/.test(c[0].textContent) && c[0].querySelectorAll('.gsent').length === new Set(p.s.map(s => s.k)).size + Math.min(1, snFromClass(p.id).length), 'not the trap and one sentence of each kind');
+        TG.ok(/Everyday/.test(c[0].textContent) && !c[0].querySelector('.py2'), 'the sentences are not sorted, or their pinyin shows before "more"');
         TG.ok(/Build 5/.test(c[0].querySelector('.sn-pat .btn').textContent) && [...c[0].querySelectorAll('.btn')].some(b => /Drill this pattern/.test(b.textContent)), 'no Build 5 or no drill of its own');
         TG.ok(c[0].querySelector('.grasp') && c[0].querySelector('.gdots') && /cloze card/.test(c[0].querySelector('.gr-st').textContent), 'its state is not said in the card');
         TG.ok(TG.filled('#vGram') === 1, 'a second filled button in the opened card'); TG.fits();
         r.scrollIntoView(); return [c[0].querySelector('.gr-st').textContent.replace(/\\s+/g, ' ').trim(), c[0].querySelectorAll('.btn').length, c[0].querySelectorAll('.gnl .nlink').length]` },
     { name: 'row-more', js: `
         const b = document.querySelector('#vGram .gr-morel'), p = GRAMMAR[31][0]; TG.ok(b, 'the rest of the sentences are not behind more'); b.click();
-        const n = document.querySelectorAll('#vGram .gr-open .gsent').length; TG.ok(n === 3 + p.s.length && !document.querySelector('#vGram .gr-morel'), 'more did not show every sentence: ' + n);
+        const n = document.querySelectorAll('#vGram .gr-open .gsent').length; const zh = [...document.querySelectorAll('#vGram .gr-open .gsent .z')].map(e => e.textContent);
+        TG.ok(n === p.s.length + snFromClass(p.id).length && new Set(zh).size === n && !document.querySelector('#vGram .gr-morel'), 'more did not show every sentence once: ' + n);
         TG.ok(TG.rows()[0].classList.contains('open'), 'more closed the row'); return [b.textContent.trim(), n]` },
     { name: 'row-enter', js: `
         const y = TG.rows()[1]; __key('Enter', y); const r = TG.rows();
         TG.ok(document.querySelectorAll('#vGram .gr-open').length === 1 && r[1].classList.contains('open') && !r[0].classList.contains('open'), 'Enter did not open the second row and close the first');
-        TG.ok(document.activeElement === r[1], 'the focus did not stay on the row'); TG.ok(document.querySelectorAll('#vGram .gr-open .gsent').length <= 3 || !!document.querySelector('#vGram .gr-open .sn-pat .gsent'), 'more carried over to the next row');
+        TG.ok(document.activeElement === r[1], 'the focus did not stay on the row'); TG.ok(!!document.querySelector('#vGram .gr-open .gr-morel'), 'more carried over to the next row');
         return [JSON.stringify(gramOpen), r[1].querySelector('.rw-b').textContent.trim()]` },
     { name: 'row-space-closes', js: `
         __key(' ', TG.rows()[1]); TG.ok(!document.querySelector('#vGram .gr-open') && TG.rows().every(r => r.getAttribute('aria-expanded') === 'false'), 'space did not close the open row');

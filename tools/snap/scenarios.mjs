@@ -97,7 +97,7 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
         P5.fits('Sentences, ${mode}, the question'); P5.answer(); await P5.wait(); P5.fits('Sentences, ${mode}, the answer');
         const zh = R.qs[0].s.zh; snExit(); return zh;` })),
     { name: 'pattern-cards', js: `go('gram'); gramGo(P5.l); gramOpen = { 0: true, 4: true }; renderGram(); await P5.wait(200);
-        const t = document.getElementById('vGram').innerText; P5.ok(/The trap/.test(t) && /Three models/.test(t), 'a pattern card of Lesson ${n} has no trap or no models');
+        const t = document.getElementById('vGram').innerText; P5.ok(/The trap/.test(t) && (GRAMMAR[P5.l][0].s.some(s => s.k) ? /Everyday/.test(t) && /With [^\\n]+ · B[123] L/.test(t) : /Three models/.test(t)), 'a pattern card of Lesson ${n} has no trap or no models');
         P5.fits('Grammar on Lesson ${n}'); snGram(GRAMMAR[P5.l][0].id); await P5.wait();
         P5.ok(SN.R && SN.R.qs.length === 5, 'no round of five from the pattern card'); P5.fits('Build 5 from a pattern card');
         /* v83: every pattern met so far that has five sentences fills its round, and the longest one's tiles fit the window */
@@ -194,7 +194,8 @@ const lessonScreens = list => list.flatMap(([n, l, word]) => [
       { name: 'grammar-' + n, js: `dcClose(); await snLoad(); go('gram'); gramGo(${l}); gramOpen = { 0: true }; renderGram(); await LSN.wait(200); const cards = document.querySelectorAll('#vGram .gr-row, #vGram .gcard, #vGram .card').length;
           const txt = document.getElementById('vGram').textContent; /* a point with sentences of the app's own (Lesson 5 since v80) shows three of them as models and keeps its card's examples behind "N more" */
           /* only sentences he has met: Lesson 8's wait for its week */ const models = (SENTENCES.g[GRAMMAR[${l}][0].id] || []).some(i => snOk(snIdx().list[i]));
-          LSN.ok((models ? txt.includes('Three models') && /[0-9] more/.test(txt) : txt.includes(GRAMMAR[${l}][0].s[0].zh)) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [LSN.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
+          /* a point whose sentences are sorted by what they show has one of each on the card, the rest behind "N more" */ const p0 = GRAMMAR[${l}][0], sorted = p0.s.some(s => s.k);
+          LSN.ok((sorted ? ['u', 'n', 'm'].every(k => { const s = p0.s.find(x => x.k === k); return !s || txt.includes(s.zh); }) && /[0-9] more/.test(txt) : models ? txt.includes('Three models') && /[0-9] more/.test(txt) : txt.includes(GRAMMAR[${l}][0].s[0].zh)) && txt.includes('The trap') && document.querySelectorAll('#vGram .gr-row').length === GRAMMAR[${l}].length, 'the lesson\\'s grammar points, or the first one\\'s sentences and trap, are not on the page'); return [LSN.fits('Grammar'), cards, GRAMMAR[${l}].map(p => p.t)]` },
       { name: 'rehearsal-' + n, js: `go('lib'); rhLesson(${l}, 0); await LSN.wait(); const want = tmM().lessons.find(x => x.l === ${l}).sets.flatMap(s => s.ids);
           LSN.ok(view === 'drill' && RH.ids.length === want.length && RH.ids.every(id => want.includes(id) && /[\\u3400-\\u9fff]/.test(byId[id].t.split('（')[0])), 'the rehearsal is not the lesson\\'s written words: ' + RH.ids.length + ' of ' + want.length); return [LSN.fits('the rehearsal'), RH.title, RH.ids.length]` },
       { name: 'try-it-first-' + n, js: `rhExit(); libTryFirst(${l}); await LSN.wait(); const want = LESSON_WORDS[${l}].filter(w => !tmSkips(w)).length;
@@ -1306,9 +1307,9 @@ export const scenarios = [
     { name: 'word-page', js: `snExit(); dcOpen('開學'); await snLoad(); await C.wait(); const p = document.getElementById('dcPage'); C.ok(p && /搭配/.test(p.textContent) && /句子/.test(p.textContent) && /比一比/.test(p.textContent), 'the word page is not in the entry');
         p.scrollIntoView(); return p.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
     { name: 'pattern-card', js: `dcClose(); go('gram'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await snLoad(); await C.wait(); const c = document.querySelector('#vGram .sn-pat');
-        C.ok(c && /The trap/.test(c.textContent) && c.querySelectorAll('.gsent').length === 3, 'no pattern card'); c.scrollIntoView(); return c.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
+        C.ok(c && /The trap/.test(c.textContent) && c.querySelectorAll('.gsent').length === new Set(GRAMMAR[31][0].s.map(s => s.k)).size + Math.min(1, snFromClass(GRAMMAR[31][0].id).length), 'no pattern card'); c.scrollIntoView(); return c.textContent.replace(/\\s+/g, ' ').slice(0, 200)` },
     { name: 'pattern-card-later', js: `const L = shLesson() + 1; gramLesson = L; gramOpen = { 0: true }; renderGram(); await C.wait(); const c = document.querySelector('#vGram .sn-pat');
-        C.ok(!c || !c.querySelector('.gsent'), 'a later lesson shows its sentences'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await C.wait(); return [L, c ? c.textContent.replace(/\\s+/g, ' ').slice(0, 120) : '']`, noShot: true },
+        C.ok(!c || !c.querySelector('.sn-src'), 'a later lesson shows sentences of the class'); gramLesson = 31; gramOpen = { 0: true }; renderGram(); await C.wait(); return [L, c ? c.textContent.replace(/\\s+/g, ' ').slice(0, 120) : '']`, noShot: true },
     { name: 'build-five', js: `document.querySelector('#vGram .sn-pat .btn').click(); await C.wait(); C.ok(view === 'drill' && SN.R && SN.R.qs.length === 5 && SN.R.mode === 'build', 'Build 5 did not start five'); C.ok(SN.R.qs.every(q => q.s.g === 'g31-1' || q.s.key === 'g:g31-1'), 'a sentence of another point'); return SN.R.title` },
     { name: 'answer-side', js: `snExit(); C.next(); go('rev'); let n = 0, seen = ''; while (TS.on && TS.cur && n < 200) { tmSitReveal(); const c = document.querySelector('#vRev .sn-collo'); if (c) { seen = c.textContent; break; } tmSitKey(3); __tick(8000); n++; }
         C.ok(seen, 'no 搭配 line on an answer side'); return seen` }] },

@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-31 — v113, what was thin in Lessons 1 to 8
+
+- **Six sentences a grammar point, sorted by what they show** ([content.md](content.md#what-a-grammar-card-has-beside-its-own-two-sentences-v113)): everyday, negative or question, and one with an earlier pattern in it, named in its label. The older "Three models" showed three of a kind. Closed, the card shows one of each; six at once made it twice as long on a phone.
+- **Their pinyin waits for "more".** Beside three sentences it made the card a third longer, and he reads them first anyway.
+- **A sentence of his class still stands first**, one until "more": it is the one he has heard said.
+- **The line between two patterns is on both cards**: the later one says what it takes over from the earlier (**Overlap**), the earlier one points forward (**Later**), on 34 cards of Books 1 and 2 as well.
+- **No new screen for what the book teaches besides.** The customs and stories are a line on the word they belong to (**Taiwan**, 18 words); the usage notes are on their cards.
+- **A second reader is not a native speaker.** All 248 new sentences were read by a second model that had not written them; 24 changed. So were the notes (74 lines between patterns, the Taiwan notes, the new pages), their facts looked up; 12 changed, among them that 吳寶春 had "no schooling" and that 雄黃 is yellow. The list for his teacher is `~/Desktop/zika-grammar-to-check-L1-8.txt`, with the doubts first.
+
 ## 2026-12-31 — v112, Lessons 1 to 4 against the publisher's volume
 
 Every page of volume 3-1, beside what the app says ([content.md](content.md#corrections)). These cards have been studied since 1 December, so what changed on them is listed in [handoff.md](handoff.md).

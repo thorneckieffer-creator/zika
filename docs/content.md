@@ -90,6 +90,15 @@ What the importer does by hand, for reference:
 5. Make the new words' clips and ship the pack under a new file name ([voice.md](voice.md)).
 6. `node tools/check.mjs` reports any lesson without words, character without strokes, or word without a clip.
 
+## What a grammar card has beside its own two sentences (v113)
+
+`tools/content/grammar_more.txt` holds, by point id: `ov:` (the overlap with an earlier point), `fw:` (on the earlier card, the line pointing forward), `u:` / `n:` / `q:` / `m:` (sentences: everyday, negative, question, with an earlier pattern and its id) and `t:` (more words the card may blank). `import_dangdai.py` puts it into `data/grammar.js` with the cards, `check_grammar.py` checks it under the cards' own rules.
+
+- **Six a point for Book 3 Lessons 1 to 8**: the two in `book3_grammar.py` and four here. Written by one session, then all 248 read by a second reader that had not written them (as a teacher in Taipei would; a model, not a person): 24 changed. His own reading and his teacher's are still open (`~/Desktop/zika-grammar-to-check-L1-8.txt`).
+- **Held against the book by script**: no new sentence shares seven characters in a row with volumes 3-1 and 3-2, but for the pattern itself.
+- **The cards of Books 1 and 2** have their overlap in `data/grammar.js`; only their `fw` line comes from this file, and the importer changes nothing else on them.
+- **A word page may carry `台灣:`**, what the word brings with it in Taiwan, told in our own words.
+
 ## Corrections
 
 Lessons that are already in, held against their source again (Book 3 Lessons 1–8 against volumes 3-1 and 3-2, from v111 on).

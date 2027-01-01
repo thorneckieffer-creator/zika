@@ -17,7 +17,8 @@ Adds, for each lesson in the source that the app does not have yet:
   • the word list (new ids continuing from the current maximum, in textbook order),
   • the lesson title, and the lesson's entry in BOOKS,
   • the DLGMAP string (1 = first text, 2 = second text: dialogue and essay from Book 3 on),
-  • grammar points from tools/content/book<N>_grammar.py when that file covers the lesson. The book's grammar is
+  • grammar points from tools/content/book<N>_grammar.py when that file covers the lesson, with the sentences and the
+    lines about other points that tools/content/grammar_more.txt adds to them. The book's grammar is
     installed from that file on every run, so a point written after its lesson was imported comes in too; a point
     already in the app keeps its id (the file's order is the ids' order, and points are only ever added at the end).
 
@@ -32,7 +33,8 @@ import argparse, glob, importlib.util, json, re, sqlite3, sys
 from pathlib import Path
 
 import applib
-from check_usage import word_groups
+from check_grammar import read_more, with_more
+from check_usage import Reader, word_groups
 
 ROOT = Path(__file__).resolve().parent.parent
 ZH = '一二三四五六'
@@ -316,28 +318,42 @@ def main():
         book['count'] = u
         added.append((u, len(lessons[u]), len(gram.get(u, [])), titles.get(u, '')))
 
-    # the book's grammar is what its file says, for every lesson the app holds
+    # the book's grammar is what its file says, for every lesson the app holds, with what grammar_more.txt adds
+    more = read_more(Reader(WORDS))
     grammar_changed = []
     for u in sorted(gram):
         if u > book['count']:
             continue
         ln = book['first'] + u - 1
         pts = [dict(id=f'g{ln}-{i + 1}', t=p['t'], e=p['e'], pat=p['pat'], tgt=p['tgt'], alt=p.get('alt', []), s=p['s'],
-                    cy=f'Write your own sentence using 「{p["tgt"][0]}」.') for i, p in enumerate(gram[u])]
+                    **{k: p[k] for k in ('ov', 'fw') if p.get(k)}, cy=f'Write your own sentence using 「{p["tgt"][0]}」.')
+               for i, p in enumerate(with_more(p, more.get(f'g{ln}-{i + 1}')) for i, p in enumerate(gram[u]))]
         had = GRAMMAR.get(str(ln), [])
         if len(pts) < len(had):
             sys.exit(f'{gram_file.name}: Lesson {u} has {len(pts)} points, the app {len(had)}: a grammar id would be lost')
         if pts != had:
             GRAMMAR[str(ln)] = pts; grammar_changed.append((u, len(had), len(pts)))
+    # the cards of the earlier books keep what they have; only the line that points forward is written here
+    forward = 0
+    for k in GRAMMAR:
+        for p in GRAMMAR[k] if int(k) < book['first'] else []:
+            fw = more.get(p['id'], {}).get('fw', '')
+            if fw != p.get('fw', ''):
+                forward += 1
+                p.pop('fw', None)
+                if fw:
+                    p['fw'] = fw
     GRAMMAR = {k: GRAMMAR[k] for k in sorted(GRAMMAR, key=int)}
 
-    if not added and not grammar_changed:
+    if not added and not grammar_changed and not forward:
         print('nothing to import — every lesson in this source is already in the app, and its grammar is as the file has it'); return
     for u, n, g, t in added:
         print(f'  Book {a.book} Lesson {u}: {n} words, {g} grammar points — {t}')
     for u, had, now in grammar_changed:
         if u not in [x[0] for x in added]:
             print(f'  Book {a.book} Lesson {u}: grammar {had} → {now} points (rewritten from {gram_file.name})')
+    if forward:
+        print(f'  Books 1 and 2: the line pointing forward changed on {forward} points (grammar_more.txt)')
     if a.dry_run:
         print('dry run: nothing written'); return
 

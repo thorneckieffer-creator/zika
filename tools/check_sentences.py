@@ -24,7 +24,8 @@ Rules, enforced here:
   * every word of a covered lesson that is not a name has three sentences, short (6–10 characters), middle (10–16)
     and long (16–24, with a comma: two clauses); every grammar point of a covered lesson has eight;
   * a word page names a word of the course; its 搭配 chunks each hold the word and use only characters the course
-    teaches; its 比一比 has the other word and the test that decides.
+    teaches; its 比一比 has the other word and the test that decides;
+    its 台灣 is a plain note on what the word brings with it in Taiwan.
 What a reader checks: that a person in Taipei would say it. --list prints the list to mark.
 """
 import argparse, itertools, json, re, sys, unicodedata
@@ -340,8 +341,10 @@ def main():
                 if not other.strip() or not test.strip():
                     problems.append(f'{at}: 比一比 wants "other word | the test that decides"')
                 pages[head[1]]['v'] = [other.strip(), test.strip()]
+            elif field == '台灣':
+                pages[head[1]]['n'] = rest.strip()
             else:
-                problems.append(f'{at}: "{field}:" is not 搭配: or 比一比:')
+                problems.append(f'{at}: "{field}:" is not 搭配:, 比一比: or 台灣:')
 
     # the class's sentences and corrections (tools/content/class/, written by another session from his class notes).
     # She is the authority: a sentence is never reworded and the vocabulary and reading rules only warn. Rows carry a

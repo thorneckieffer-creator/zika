@@ -89,7 +89,7 @@
 品種: 新品種 = a new variety | 品種很多 = lots of varieties | 不同的品種 = different varieties | 這是什麼品種的番茄？ = What variety of tomato is this? | 這個品種的芒果特別甜。 = This variety of mango is especially sweet.
 氣候: 氣候變化 = climate change | 氣候溫暖 = a warm climate | 台灣的氣候 = Taiwan's climate | 台灣的氣候很適合種(zhòng)水果。 = Taiwan's climate is well suited to growing fruit. | 我還不太適應(yìng)這裡的氣候。 = I'm still not quite used to the climate here.
 長: 長(zhǎng)高了 = has grown taller | 長(zhǎng)得很快 = to grow fast | 長(zhǎng)得很好 = to grow well | 今年雨水夠，菜長(zhǎng)得很好。 = There's been enough rain this year and the vegetables are growing well. | 夏天天氣熱，菜長(zhǎng)得特別快。 = In the summer heat the vegetables grow especially fast.
-熟: 熟了 = ripe | 還沒熟 = not ripe yet | 熟透了 = fully ripe | 番茄熟了，可以摘了。 = The tomatoes are ripe and can be picked. | 這些芒果還沒熟，過幾天再吃。 = These mangoes aren't ripe yet; eat them in a few days.
+熟: 熟了 = ripe | 還沒熟 = not ripe yet | 熟透了 = fully ripe | 煮熟 = to cook through | 番茄熟了，可以摘了。 = The tomatoes are ripe and can be picked. | 這些芒果還沒熟，過幾天再吃。 = These mangoes aren't ripe yet; eat them in a few days.
 片: 一片田 = a stretch of fields | 一片土地 = a stretch of land | 一片大海 = an expanse of sea | 屋子前面是一片田。 = In front of the house is a stretch of fields. | 這片土地是祖父留下來的。 = This land was left to us by my grandfather.
 田: 種(zhòng)田 = to farm | 下田 = to go out to work in the fields | 一片田 = a stretch of fields | 農夫一早就下田工作。 = Farmers are out working in the fields from early morning. | 田裡種(zhòng)的都是番茄。 = Everything growing in the field is tomatoes.
 照顧: 照顧孩子 = to look after the children | 照顧病人 = to look after the sick | 照顧自己 = to look after oneself | 你一個人在國外，要好好照顧自己。 = You're abroad on your own; take good care of yourself. | 表哥每天都要照顧田裡的菜。 = My cousin has to tend the vegetables in the field every day.

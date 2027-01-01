@@ -1,0 +1,600 @@
+# What a grammar card has besides its explanation, its pattern and its first two sentences (tools/content/book3_grammar.py):
+# more sentences, sorted by what they show, and the lines that tie it to the cards around it. Written for this app;
+# nothing here is the book's text. tools/import_dangdai.py puts it into data/grammar.js with the cards,
+# tools/check_grammar.py checks it.
+#
+#   ## g31-2 不到            the point, by its id; the pattern after it is for the reader of this file
+#   ov: …                    the overlap: which earlier point it extends or competes with, the lesson named, what changed
+#   fw: …                    on the earlier card: one short line pointing forward
+#   t: 說下就下, 說生氣就生氣   more words a card may blank, when a sentence below holds none of the card's own
+#   u: 中文。 | English.      everyday use
+#   n: …                     a negative            q: …   a question
+#   m: 中文。 | English. | n23-7     with an earlier pattern in it: that point's id
+#
+# A sentence uses only characters met by the end of the point's lesson. Its pinyin is the course's own reading; where a
+# character has two, the sentence forces one in place: 當(dàng). The cards of Books 1 and 2 have an overlap of their own in
+# data/grammar.js, so they only get "fw" here.
+
+
+# ---------- Book 1 Lesson 4 ----------
+
+## g4-1 多少 vs 幾
+fw: Book 3 Lesson 3: 多少 without a question is “at least some”: 多少吃一點.
+
+# ---------- Book 1 Lesson 5 ----------
+
+## g5-5 可是 and 所以
+fw: Book 3 Lesson 8: 卻 is an adverb, “but, yet”: it stands after the subject, and can share a sentence with 可是.
+
+# ---------- Book 1 Lesson 7 ----------
+
+## g7-2 從…到…
+fw: Book 3 Lesson 8: 從…起 gives only the start: 從明天起.
+
+## g7-3 得 (děi)
+fw: Book 3 Lesson 4: 非…不可 is a stronger “have to”.
+
+# ---------- Book 1 Lesson 9 ----------
+
+## g9-3 要是…就…
+fw: Book 3 Lesson 1: 的話 can close the “if” half, with or without 要是. Lesson 5: 再不…就…了 is an “if” that warns.
+
+# ---------- Book 1 Lesson 10 ----------
+
+## n10-4 Sentence-final 了
+fw: Book 3 Lesson 7: 不再…了, “not any more”, ends in this same 了.
+
+## n10-5 因為…，所以…
+fw: Book 3 Lesson 5: 既然 starts from a fact both sides know. Lesson 6: 因為…才… is “only because”. Lesson 7: 因為 + noun is “because of”. Lesson 8: 因為…而… is the written form.
+
+# ---------- Book 1 Lesson 11 ----------
+
+## n11-2 S + Time/Place + 就 … (了)
+fw: Book 3 Lesson 8: 早就…了 is “ages ago”.
+
+# ---------- Book 1 Lesson 12 ----------
+
+## n12-2 S 是 + focus + V 的
+fw: Book 3 Lesson 3: 是 with no 的 grants a point before a “but”: 是很貴，可是很好.
+
+# ---------- Book 1 Lesson 13 ----------
+
+## n13-1 一…，就…
+fw: Book 3 Lesson 1: 說…就… puts one verb in both slots: 說走就走, “just like that”.
+
+## n13-3 QW + 都
+fw: Book 3 Lesson 1: 不管 puts a whole condition before the 都. Lesson 6: 什麼都…，就是… names one exception.
+
+# ---------- Book 1 Lesson 14 ----------
+
+## n14-5 Comparing actions: VOV 得 比 … / 沒有 … 這麼
+fw: Book 3 Lesson 5: 不如 is a more written “not as good as”. It takes only a good quality, or none; 沒有…這麼 takes a bad one too: 沒有這麼貴.
+
+# ---------- Book 2 Lesson 1 ----------
+
+## n16-4 一邊 …，一邊 …
+fw: Book 3 Lesson 6: 一方面…，一方面… looks alike, but gives two reasons or two sides, not two actions at once.
+
+# ---------- Book 2 Lesson 2 ----------
+
+## n17-2 還是 … 吧！
+fw: Book 3 Lesson 2: 只好 is for when there is only one choice left.
+
+# ---------- Book 2 Lesson 3 ----------
+
+## n18-1 差不多
+fw: Book 3 Lesson 1: 差一點 is “nearly happened, but did not”. Lesson 3: 幾乎 is “almost” before 都, 每 or 沒.
+
+## n18-2 V 過 / 沒 V 過
+fw: Book 3 Lesson 4: 從來沒 V 過 is “never once”.
+
+## n18-4 才
+fw: Book 3 Lesson 1: 不到 is “under” a number, and 好不容易才 “at last, after a struggle”. Lesson 6: 因為…才… is “only because”.
+
+# ---------- Book 2 Lesson 4 ----------
+
+## n19-4 算
+fw: Book 3 Lesson 3: 算是 is “counts as”. Lesson 8: 算了 is “forget it”.
+
+## n19-6 沒想到
+fw: Book 3 Lesson 5: 居然 says the same surprise from inside the clause, after the subject.
+
+# ---------- Book 2 Lesson 5 ----------
+
+## n20-1 Vs + 得不得了
+fw: Book 3 Lesson 3: 死了 is “extremely” too, mostly to complain.
+
+# ---------- Book 2 Lesson 6 ----------
+
+## n21-4 Ⅳ. 把
+fw: Book 3 Lesson 2: V + 成 in the same 把 frame says what the thing turns into.
+
+## n21-5 Ⅴ. 而且
+fw: Book 3 Lesson 2: 再說 adds an argument rather than a fact.
+
+# ---------- Book 2 Lesson 7 ----------
+
+## n22-2 …，要不然…
+fw: Book 3 Lesson 3: 幸虧 often comes before it: the lucky fact, then what would have happened.
+
+## n22-4 Directional complements: V + 出／進／過 + 來／去
+fw: Book 3 Lesson 5: 出 with no movement is “comes into being”: 想出一個辦法. Lesson 7: V 來 V 去 is “back and forth, again and again”.
+
+# ---------- Book 2 Lesson 8 ----------
+
+## n23-7 V + 下去
+fw: Book 3 Lesson 5: V + 個不停 is not stopping at all.
+
+## n23-8 V + 完
+fw: Book 3 Lesson 2: 弄 can stand in for the action before a result: 弄完, 弄懂.
+
+# ---------- Book 2 Lesson 9 ----------
+
+## g24-3 極了
+fw: Book 3 Lesson 3: 死了 is “extremely” too, mostly to complain.
+
+## g24-4 越來越
+fw: Book 3 Lesson 6: 隨著…，…也越來越… ties two changes together, in writing.
+
+## g24-5 各
+fw: Book 3 Lesson 7: 各 before a verb, 各 V 各的, is “each does their own”.
+
+# ---------- Book 2 Lesson 10 ----------
+
+## g25-3 光
+fw: Book 3 Lesson 5: V + 掉 is “away, gone”, where 光 is “nothing left”.
+
+## g25-6 像
+fw: Book 3 Lesson 2: 尤其是 picks one example out. Lesson 6: 像…這樣的 + N puts the examples before the noun.
+
+# ---------- Book 2 Lesson 11 ----------
+
+## g26-1 被
+fw: Book 3 Lesson 3: 受到 + noun is the other “on the receiving end”: 受到影響.
+
+## g26-4 愛上
+fw: Book 3 Lesson 4: 上 as a verb of its own has many meanings: 上班, 上車, 上菜.
+
+# ---------- Book 2 Lesson 14 ----------
+
+## g29-2 不但…而且
+fw: Book 3 Lesson 4: 不但…，還… does the same, with 還 before the second verb. Lesson 6: …不說，也… stacks two points, most often complaints.
+
+# ---------- Book 3 Lesson 1 ----------
+
+## g31-1 …的話
+ov: 要是…就… (Book 1 Lesson 9) opens the “if” half; 的話 closes it. Use either one, or both: 要是你有空的話.
+u: 你週末有空的話，來我家吃飯吧。 | If you're free this weekend, come over to my place for dinner.
+n: 你不想去的話，就別去了。 | If you don't want to go, then don't.
+q: 考不上的話怎麼辦？ | What if I don't get in?
+m: 你把表填好了的話，現在就可以去辦手續。 | If you've filled in the form, you can go and do the paperwork right now. | n15-2
+
+## g31-2 不到
+ov: 才 (Book 2 Lesson 3) also calls an amount small, but the number is exact: 才五百塊 is five hundred, 不到五百塊 is under it.
+u: 我來台灣還不到三個月。 | I've been in Taiwan for less than three months.
+u: 這支手機用了不到一年就壞了。 | This phone broke after less than a year.
+q: 這個蛋糕真的不到五百塊嗎？ | Is this cake really under five hundred?
+m: 他念了不到一個鐘頭，就念不下去了。 | After less than an hour of studying, he couldn't go on. | n23-7
+
+## g31-3 差一點（就）…
+ov: 差不多 (Book 2 Lesson 3) is about being close: about the same, nearly done. 差一點 is about an event that nearly happened, and did not.
+u: 我下車的時候，差一點忘了拿背包。 | Getting off, I almost forgot my backpack.
+n: 昨天的筆試太難了，我差一點沒考過。 | Yesterday's written test was so hard that I almost didn't pass. (I passed.)
+q: 你是不是差一點坐錯車？ | You nearly got on the wrong bus, didn't you?
+m: 他只考了六十分，差一點就被當(dàng)了。 | He only got sixty; he very nearly failed the course. | g26-1
+
+## g31-4 恐怕…
+u: 現在路上車很多，恐怕要一個鐘頭才能到。 | There's a lot of traffic right now; I'm afraid it will take an hour to get there.
+n: 我明天有事，恐怕不能跟你們去了。 | Something has come up tomorrow; I'm afraid I can't go with you.
+q: 這樣下去，恐怕不行吧？ | If it goes on like this, that's not going to work, is it?
+m: 雨越來越大，我們恐怕不能去爬山了。 | The rain is getting heavier and heavier; I'm afraid we can't go hiking. | g24-4
+
+## g31-5 好不容易
+ov: The 才 after it is the “later than expected” of Book 2 Lesson 3; 好不容易 adds that it was a struggle.
+u: 我們等了兩個鐘頭，好不容易才等到位子。 | We waited two hours before we finally got a table.
+u: 好不容易放假了，我想睡到中午。 | I've finally got a day off; I want to sleep until noon.
+q: 你好不容易考上了大學，怎麼不念了？ | You worked so hard to get into university; why have you dropped out?
+m: 我學了一個夏天，好不容易才學會游泳。 | It took me a whole summer, but I finally learned to swim. | n23-3
+
+## g31-6 說…就…
+ov: 一…就… (Book 1 Lesson 13) is “as soon as”, usually with two different verbs. Here one verb goes in both slots, and the point is “with no warning”.
+t: 說來就來, 說放棄就放棄, 說生氣就生氣
+u: 他說來就來，也沒先打電話。 | He just turned up, without even phoning first.
+n: 學中文不能說放棄就放棄。 | You can't just give up on Chinese like that.
+q: 你怎麼說生氣就生氣？ | Why do you lose your temper just like that?
+m: 他們說走就走，連旅館都還沒訂。 | They just upped and went, without even booking a hotel. | g29-1
+
+## g31-7 不管…都…
+ov: The question word with 都 is from Book 1 Lesson 13 (什麼都, 誰都). 不管 puts a whole condition in front: 不管你買什麼，我都喜歡.
+fw: Lesson 3: 再…也… says much the same with no question form. Lesson 7: 就算…，也… is “even if”, one plain case.
+u: 不管你什麼時候來，我們都很歡迎。 | Whenever you come, you'll be welcome.
+n: 不管誰請他喝酒，他都不喝。 | No matter who offers him a drink, he won't have one.
+q: 不管多貴，你都要買嗎？ | You'll buy it however expensive it is?
+m: 不管坐公車還是騎機車，都比走路快得多。 | Whether you take the bus or ride a scooter, either is a lot faster than walking. | n15-5
+
+# ---------- Book 3 Lesson 2 ----------
+
+## g32-1 一般來說
+u: 一般來說，台灣人過年的時候都會回家。 | In Taiwan, generally speaking, everyone goes home for the New Year.
+n: 一般來說，打過折的商品不能退。 | Generally speaking, discounted goods can't be returned.
+q: 一般來說，申請獎學金要準備哪些資料？ | Generally speaking, what documents do you need to apply for a scholarship?
+m: 一般來說，年紀越大，睡得越少。 | Generally speaking, the older people get, the less they sleep. | g27-4
+
+## g32-2 弄
+ov: The results after it are those of Book 2 Lesson 8: 弄懂, 弄完. 弄 only saves you naming the action.
+u: 你先坐一下，我去弄晚飯。 | Have a seat; I'll go and get dinner ready.
+n: 別弄了，店員說這台電腦修不好。 | Leave it; the clerk says this computer can't be fixed.
+q: 外套上的油弄得掉嗎？ | Can the grease on this coat be got out?
+m: 這支新手機我弄了一個晚上，還是弄不懂怎麼用。 | I spent all evening on this new phone and still can't work out how to use it. | n23-4
+
+## g32-3 再說
+ov: 而且 (Book 2 Lesson 6) adds a fact that points the same way; 再說 adds one more argument, to settle the matter.
+fw: Lesson 6: 再加上 adds one more cause, and the result follows.
+u: 我們走路去吧，天氣這麼好，再說，也不遠。 | Let's walk: the weather is so nice, and besides, it isn't far.
+n: 別買了，家裡還有很多，再說，今天也沒打折。 | Don't buy any: there's plenty at home, and besides, there's no discount today.
+q: 你為什麼要換手機？這支還很好用，再說，你不是要省錢嗎？ | Why change your phone? This one still works fine, and besides, aren't you trying to save money?
+m: 我不想搬家，這裡離學校很近，再說，房東對我好得不得了。 | I don't want to move: it's close to school here, and besides, the landlord is incredibly nice to me. | n20-1
+
+## g32-4 V + 成
+ov: The frame is the 把 of Book 2 Lesson 6 (V + 到 / 在 / 給), which says where a thing ends up; 成 says what it ends up as. As there, 不 and 沒 go before 把.
+u: 他把二十塊看成兩百塊，嚇了一跳。 | He misread twenty dollars as two hundred and got quite a shock.
+n: 我還沒把這些錢換成美金。 | I haven't changed this money into US dollars yet.
+q: 你怎麼把「大」寫成「太」了？ | How did you come to write 大 as 太?
+m: 我把「四點」聽成「十點」，差一點就遲到了。 | I misheard four o'clock as ten o'clock and was very nearly late. | g31-3
+
+## g32-5 並 + 不 / 沒
+u: 大家都說這家餐廳很有名，我覺得並不怎麼樣。 | Everyone says this restaurant is famous; I don't actually think much of it.
+n: 我只是問問，並沒有要買。 | I'm only asking; I'm not actually going to buy.
+q: 他今天並不忙，為什麼不來幫忙？ | He isn't actually busy today, so why doesn't he come and help?
+m: 我以為中文很難，學了以後才發現並沒有那麼難。 | I thought Chinese was hard; once I'd started, I found it isn't actually that hard. | n22-1
+
+## g32-6 尤其是
+ov: 像 (Book 2 Lesson 10) gives examples of a group; 尤其是 picks the one it is most true of.
+u: 路上總是很擠，尤其是早上上班的時候。 | The roads are always packed, especially in the morning when people go to work.
+n: 我不太吃肉，尤其是牛肉。 | I don't eat much meat, especially not beef.
+q: 大家都很忙，尤其是你，怎麼還有時間來看我？ | Everyone is busy, you most of all; how do you still find time to come and see me?
+m: 我對台灣的文化越來越有興趣，尤其是原住民的音樂。 | I'm getting more and more interested in Taiwan's culture, especially the music of its indigenous peoples. | g24-4
+
+## g32-7 只好
+ov: 還是…吧 (Book 2 Lesson 2) is the choice you think best; 只好 is the only one left.
+u: 最後一班捷運已經走了，我們只好坐計程車回家。 | The last MRT had already left, so we had to take a taxi home.
+n: 錢不夠，我只好不買了。 | I didn't have enough money, so I had to leave it.
+q: 票都賣光了，我們是不是只好明天再來？ | The tickets are all gone; I suppose we'll just have to come back tomorrow?
+m: 外面的雨越下越大，我們只好在咖啡店裡等。 | It was raining harder and harder, so all we could do was wait in the café. | g27-4
+
+# ---------- Book 3 Lesson 3 ----------
+
+## g33-1 受到（…的）影響
+ov: 被 (Book 2 Lesson 11) also starts from the one on the receiving end, but takes an action verb: 被騙. 受到 takes a noun: 受到影響.
+u: 最近雨太多，芒果的收成也受到了影響。 | There has been too much rain lately, and the mango harvest has been affected too.
+n: 高鐵沒受到颱風的影響，班次跟平常一樣。 | The high-speed trains weren't affected by the typhoon; they're running as usual.
+q: 你想學中文，是受到誰的影響？ | Who was it that got you interested in learning Chinese?
+m: 不管做什麼工作，都會受到經濟的影響。 | Whatever job you do, you will be affected by the economy. | g31-7
+
+## g33-2 幸虧…
+ov: 要不然 (Book 2 Lesson 7) often follows: 幸虧 names the lucky fact, 要不然 what would have happened without it.
+u: 幸虧路上車不多，我們才沒遲到。 | Luckily there wasn't much traffic; that's the only reason we weren't late.
+u: 我的錢包掉了，幸虧有人撿到。 | I dropped my wallet; luckily someone picked it up.
+n: 幸虧你沒去，那家餐廳的菜難吃極了。 | Good thing you didn't go; the food at that restaurant is awful.
+m: 幸虧你打電話叫我，要不然我恐怕還在睡覺。 | Luckily you phoned to wake me, or I'd probably still be asleep. | g31-4
+
+## g33-3 算是…
+ov: In Book 2 Lesson 4 算 was working out a sum. 算是 weighs one thing against others of its kind.
+t: 不算
+u: 他在台灣住了十年，算是半個台灣人了。 | He has lived in Taiwan for ten years; he practically counts as half Taiwanese.
+n: 二十五度不算熱，我覺得很舒服。 | Twenty-five degrees doesn't count as hot; I find it comfortable.
+q: 坐高鐵去台南要一千多塊，算是貴的嗎？ | The high-speed train to Tainan costs over a thousand; does that count as expensive?
+m: 跟我們那裡比起來，這裡的房租算是很便宜的。 | Compared with where I come from, rent here counts as very cheap. | g24-2
+
+## g33-4 是…
+ov: The 是…的 of Book 1 Lesson 12 ends in 的 and picks out when, where or how something happened. This 是 has no 的: it only grants a point before the “but”.
+t: 是不, 是有
+u: 你說得對，今天是很悶。 | You're right, it is muggy today.
+u: 那家店的火鍋是很好吃，而且也不貴。 | The hot pot there is good, that's true, and it isn't expensive either.
+n: 這件外套是不便宜，但是穿起來很舒服。 | This coat isn't cheap, I grant you, but it's very comfortable to wear.
+m: 他說話是有一點快，可是多聽幾次就聽得懂了。 | He does speak a bit fast, but after you've heard him a few times you can understand. | n23-4
+
+## g33-5 難怪
+u: 他每天都去健身房，難怪身體那麼好。 | He goes to the gym every day; no wonder he's in such good shape.
+n: 冷氣沒開，難怪我們都覺得這麼悶。 | The AC isn't on; no wonder we all find it so stuffy.
+q: 你昨天沒睡嗎？難怪你今天這麼累，要不要喝杯咖啡？ | Didn't you sleep last night? No wonder you're so tired today. Would you like a coffee?
+m: 他們家連冷氣都沒有，難怪他天天去圖書館。 | They don't even have air conditioning at home; no wonder he goes to the library every day. | g29-1
+
+## g33-6 …死了
+ov: 得不得了 (Book 2 Lesson 5) and 極了 (Book 2 Lesson 9) are “extremely” too, and suit good things and bad alike; 死了 is mostly a complaint.
+u: 等了你一個多鐘頭，我快餓死了。 | I've been waiting for you for over an hour; I'm starving.
+u: 聽到考上大學的消息，她高興死了。 | She was thrilled to bits at the news that she'd got into university.
+q: 房間裡悶死了，你怎麼不開窗戶？ | It's stifling in here; why don't you open a window?
+m: 天氣說變就變，我沒帶外套，冷死了。 | The weather turned just like that; I hadn't brought a coat and I'm freezing. | g31-6
+
+## g33-7 幾乎
+ov: 差不多 (Book 2 Lesson 3) can close a sentence or stand before any number; 幾乎 stands before 都, 每, 沒 or a verb and is about “all” or “none”.
+u: 我幾乎每個週末都去爬山。 | I go hiking almost every weekend.
+n: 他幾乎不喝酒。 | He hardly ever drinks.
+q: 你幾乎天天吃火鍋，不覺得油膩嗎？ | You have hot pot almost every day; don't you find it greasy?
+m: 那天我累得幾乎站不起來。 | I was so tired that day that I could hardly stand up. | n23-6
+
+## g33-8 多少
+ov: In Book 1 Lesson 4 多少 asked “how much?”. Here it asks nothing: “at least some”.
+u: 在國外旅行，多少要注意一下安全。 | When you travel abroad you should pay at least some attention to safety.
+n: 他沒告訴我，我多少有一點不高興。 | He didn't tell me, and I was at least a little unhappy about it.
+q: 你一個人住，多少會做一點菜吧？ | You live on your own; you must be able to cook at least a little?
+m: 父母不管多忙，多少都會關心孩子的功課。 | However busy they are, parents take at least some interest in their children's homework. | g31-7
+
+## g33-9 再…也…
+ov: 不管…都… (Book 3 Lesson 1) says much the same with a question form: 不管多忙都要去, 再忙也要去.
+fw: Lesson 5: 再不…，就…了 looks alike, but is a warning. Lesson 7: 就算…，也… is “even if”.
+t: 再冷, 再便宜, 再累, 再難
+u: 天氣再冷，他也要去游泳。 | However cold it gets, he still goes swimming.
+n: 東西再便宜，不需要也別買。 | However cheap something is, don't buy it if you don't need it.
+q: 工作再累，你也不休息嗎？ | However tiring the work is, you still won't take a break?
+m: 中文再難，我也要學下去。 | However hard Chinese gets, I'm going to keep learning it. | n23-7
+
+# ---------- Book 3 Lesson 4 ----------
+
+## g34-1 不但…，還…
+ov: Book 2 Lesson 14 had 不但…而且…. 還 can do the work of 而且, or stand after it: 而且還.
+fw: Lesson 6: …不說，也… also stacks two points, most often complaints.
+u: 台南不但古蹟多，還有很多道地的小吃。 | Tainan not only has lots of historic sites, it has plenty of authentic snacks too.
+u: 他不但請我們吃飯，而且還送我們去車站。 | He not only treated us to dinner, he took us to the station as well.
+n: 那裡不但不貴，還可以看夜景。 | Not only is that place not expensive, you can see the night view from there too.
+m: 這碗麵不但很好吃，還不到一百塊。 | This bowl of noodles is not only delicious, it's under a hundred dollars. | g31-2
+
+## g34-2 說 vs 談
+u: 我們談了一個晚上，最後決定去台南。 | We talked it over all evening and in the end decided on Tainan.
+u: 他喜歡跟朋友談歷史，一談就是好幾個鐘頭。 | He likes discussing history with his friends; once they start, it goes on for hours.
+q: 你跟房東談過房租的事了嗎？ | Have you talked to the landlord about the rent?
+m: 除了功課以外，老師也常跟我們談生活上的問題。 | Besides homework, our teacher often talks with us about problems in our lives. | n19-1
+
+## g34-3 …不是…，而是…
+fw: Lesson 8: 不是…就是… is “either … or …”; both stay possible.
+u: 坐車的時候，最重要的不是速度，而是安全。 | When you're in a car, what matters most isn't speed but safety.
+u: 我要找的不是新房子，而是有歷史的老房子。 | What I'm looking for isn't a new house but an old one with some history.
+q: 你不是討厭他，而是羨慕他吧？ | It's not that you dislike him; you envy him, don't you?
+m: 我不去夜市，不是因為太遠，而是因為擠得受不了。 | I don't go to the night market, not because it's far, but because it's unbearably crowded. | n23-6
+
+## g34-4 從來 + 不 / 沒
+ov: 沒 V 過 (Book 2 Lesson 3) is “have not”; 從來 in front of it makes that “never once”.
+u: 我從來沒吃過這麼道地的擔仔麵。 | I've never had danzai noodles as authentic as this.
+n: 我爸爸從來不生氣。 | My dad never gets angry.
+q: 你從來沒吃過臭豆腐嗎？ | Have you never had stinky tofu?
+m: 這裡的冬天再冷，也從來沒下過雪。 | However cold the winters get here, it has never snowed. | g33-9
+
+## g34-5 上
+ov: In 愛上 (Book 2 Lesson 11) 上 came after the verb, as a result. Here 上 is the verb.
+u: 車來了，快上車吧！ | The bus is here; quick, get on!
+n: 今天放假，不必上班。 | It's a holiday today; I don't have to go to work.
+q: 我們坐了這麼久，菜怎麼還沒上？ | We've been sitting here so long; why hasn't the food been served?
+m: 他做的水煎包上過電視，現在每天都賣光。 | His pan-fried buns have been on television, and now they sell out every day. | g25-3
+
+## g34-6 非…不可
+ov: 得 děi (Book 1 Lesson 7) is “have to”; 非…不可 is stronger: nothing else will do.
+u: 想吃那家的雞排，非早一點去不可。 | If you want that place's chicken cutlet, you have to go early.
+n: 你不喜歡的話，也不是非買不可。 | If you don't like it, you don't have to buy it.
+q: 我後天去行不行？非明天去不可嗎？ | Can I go the day after tomorrow? Does it have to be tomorrow?
+m: 他的手機一沒電，他就非馬上充電不可。 | The moment his phone battery dies, he simply has to charge it at once. | n13-1
+
+## g34-7 對…來說
+u: 對老人來說，這條路太窄了，走路不方便。 | For old people this street is too narrow; it's awkward to walk along.
+n: 對我來說，成績不是最重要的。 | To me, grades aren't the most important thing.
+q: 對你來說，什麼樣的工作才理想？ | What kind of job would be ideal, for you?
+m: 對從來沒看過雪的人來說，下雪是一件很浪漫的事。 | To people who have never seen snow, a snowfall is something romantic. | g34-4
+
+## g34-8 對…講究
+u: 我爸爸很講究吃，常常開車到很遠的地方去買菜。 | My dad is very particular about food; he often drives a long way to buy it.
+n: 我對住的地方不太講究，乾淨就好。 | I'm not very fussy about where I live, as long as it's clean.
+q: 你為什麼對泡茶這麼講究？ | Why are you so particular about making tea?
+m: 日本人對做菜很講究，菜不但要好吃，還要好看。 | The Japanese are very particular about cooking: a dish must not only taste good but look good too. | g34-1
+
+# ---------- Book 3 Lesson 5 ----------
+
+## g35-1 V + 滿
+t: 坐滿, 裝滿
+u: 週末的電影院坐滿了人。 | On weekends the cinema is full of people.
+u: 她的包包裡裝滿了演唱會要用的東西。 | Her bag is stuffed with things for the concert.
+n: 餐廳今天沒坐滿，我們不用等位子。 | The restaurant isn't full today; we don't have to wait for a table.
+m: 那家店一打折，門口就擠滿了等著買外套的客人。 | As soon as that shop has a sale, the doorway fills up with customers waiting to buy jackets. | n13-1
+
+## g35-2 V + 出
+t: 想出, 寫不出來, 想得出, 畫出
+u: 老闆想出了一個好辦法，生意就越來越好了。 | The boss came up with a good idea, and business has been getting better and better.
+n: 這個字我會念，可是寫不出來。 | I can read this character, but I can't write it.
+q: 你想得出更好的辦法嗎？ | Can you think of a better way?
+m: 他花了一年的時間，才畫出這本漫畫。 | It took him a year to draw this comic. | n18-4
+
+## g35-3 不如
+u: 我的中文不如他。 | My Chinese isn't as good as his.
+u: 聽別人說不如自己去看看。 | Hearing about it from others is no match for going to see for yourself.
+q: 坐公車不如坐捷運快，你為什麼不坐捷運？ | The bus isn't as fast as the MRT; why don't you take the MRT?
+m: 自己做的不如媽媽做的好吃，所以過年我非回家不可。 | My own cooking isn't as good as Mom's, so I absolutely have to go home for New Year. | g34-6
+
+## g35-4 再不…，就…了
+u: 你再不起床，就要遲到了。 | If you don't get up now, you're going to be late.
+u: 手機再不充電，就要關機了。 | If the phone doesn't get charged soon, it's going to shut down.
+q: 你再不去看醫生，感冒就會更嚴重，你不怕嗎？ | If you don't see a doctor soon, your cold is going to get worse; aren't you worried?
+m: 你要是再不休息，身體就要受不了了。 | If you don't rest soon, your body isn't going to take it. | g9-3
+
+## g35-5 V + 掉
+ov: 光 (Book 2 Lesson 10) says nothing is left: 吃光. 掉 says the thing is gone from where it was: 吃掉.
+t: 賣掉, 洗得掉, 吃掉, 忘掉
+u: 不開心的事，睡一覺(jiào)就忘掉吧。 | Whatever's making you unhappy, sleep on it and forget it.
+u: 他把舊手機賣掉，換了一支新型的。 | He sold off his old phone and got a new model.
+q: 你怎麼把我的蛋糕吃掉了？ | How come you ate my cake?
+m: 褲子上的咖啡洗不掉，我只好再買一條。 | The coffee on my pants won't wash out, so I had to buy another pair. | g32-7
+
+## g35-6 居然
+ov: 沒想到 (Book 2 Lesson 4) opens the clause; 居然 stands inside it, after the subject. They often come together: 沒想到他居然忘了.
+u: 他居然忘了我的生日。 | He actually forgot my birthday.
+n: 這麼冷的天氣，他居然不穿外套。 | Weather this cold, and he isn't even wearing a jacket.
+q: 這麼重要的事，他居然沒告訴你？ | Something this important, and he didn't even tell you?
+m: 我以為這個包包很貴，沒想到居然不到一千塊。 | I assumed this bag was expensive; to my surprise it was under a thousand. | g31-2
+
+## g35-7 既然…（就）…
+u: 既然來了，就多坐一下吧。 | Since you're here, stay a little longer.
+n: 既然這支手機還能用，我就不買新的了。 | Since this phone still works, I won't buy a new one.
+q: 既然你覺得這裡的房租太貴，為什麼不搬家呢？ | If you think the rent here is too high, why don't you move?
+m: 既然票這麼難買，我們就別去了，再說，明天還要上課。 | Since tickets are this hard to get, let's not go; besides, there's class tomorrow. | g32-3
+
+## g35-8 V + 個不停
+ov: V + 下去 (Book 2 Lesson 8) is choosing to go on; V + 個不停 is not stopping, and often someone has had enough.
+t: 笑個不停, 吃個不停, 震動個不停, 下個不停
+u: 看那部連續劇的時候，我室友笑個不停。 | My roommate couldn't stop laughing while watching that series.
+u: 我的手機震動個不停，原來是同學在聊演唱會的事。 | My phone wouldn't stop buzzing; it turned out my classmates were talking about the concert.
+q: 你怎麼吃個不停？不怕胖嗎？ | Why do you never stop eating? Aren't you afraid of putting on weight?
+m: 雨下個不停，我們只好待在家裡。 | The rain just won't let up, so we have no choice but to stay home. | g32-7
+
+# ---------- Book 3 Lesson 6 ----------
+
+## g36-1 因為…才…
+fw: Lesson 8: 因為…而… is the written link between cause and result, without “only”.
+u: 因為喜歡這裡的氣候，他才決定在這裡種(zhòng)番茄。 | It was only because he liked the climate here that he decided to grow tomatoes here.
+n: 因為那天真的太累了，我才沒去幫你的。 | The only reason I didn't go and help you was that I was really worn out that day.
+q: 你是因為薪水高，才做這份工作的嗎？ | Did you take this job only because the pay is good?
+m: 因為雨下個不停，我們才待在屋子裡的。 | We only stayed indoors because the rain wouldn't stop. | g35-8
+
+## g36-2 …不說，（S）也…
+u: 這種手機貴不說，功能也不多。 | This kind of phone is expensive, and on top of that it doesn't do much.
+u: 昨天的演唱會人太多不說，聲音也不清楚。 | Yesterday's concert was too crowded, and what's more, the sound wasn't clear.
+q: 這份工作累不說，薪水也不高，你為什麼還要做？ | The job is tiring, and the pay isn't good either; why do you still do it?
+m: 他天天遲到不說，居然連功課也不寫。 | He's late every day, and what's worse, he doesn't even do his homework, if you can believe it. | g35-6
+
+## g36-3 再加上
+u: 我昨天沒睡好，再加上感冒，今天一點精神都沒有。 | I slept badly last night, and with a cold on top of that, I have no energy at all today.
+u: 房租、學費、生活費，再加上買書的錢，一個月要兩萬多塊。 | Rent, tuition, living costs, plus money for books: it comes to over twenty thousand a month.
+n: 我不會開車，再加上那裡沒有公車，所以一直沒去過。 | I can't drive, and there's no bus there either, so I've never been.
+m: 那家店的東西好吃，再加上價錢也不貴，難怪天天有很多人。 | The food there is good, and on top of that it isn't expensive; no wonder it's busy every day. | g33-5
+
+## g36-4 什麼都…，就是…
+ov: 什麼都 is from Book 1 Lesson 13; what is new is 就是, which names the one exception.
+u: 這間房子什麼都好，就是離捷運站遠了一點。 | Everything about this place is good, except that it's a bit far from the MRT.
+n: 我弟弟什麼都不怕，就是怕黑。 | My little brother isn't afraid of anything, except the dark.
+q: 你什麼都會做，就是不會做飯嗎？ | You can do everything except cook?
+m: 她對什麼都很講究，就是穿得很隨便。 | She's particular about everything, except that she dresses any old how. | g34-8
+
+## g36-5 寧可…，也要…
+u: 他寧可少賺一點，也要用天然的方式種(zhòng)菜。 | He would rather earn a little less and grow his vegetables the natural way.
+n: 我寧可餓肚子，也不吃那家店的東西。 | I would rather go hungry than eat anything from that place.
+n: 我寧可週末不出門，也要把功課寫完。 | I would rather stay in all weekend than leave my homework unfinished.
+m: 我寧可走路，也不坐擠滿了人的公車。 | I would rather walk than take a bus that's packed with people. | g35-1
+
+## g36-6 像…的 + N
+u: 我喜歡像平溪那樣安靜的地方。 | I like quiet places like Pingxi.
+n: 我不喜歡像臭豆腐那樣味道很特別的東西。 | I don't like things with a peculiar smell, like stinky tofu.
+q: 像這樣的房子，一個月的房租要多少？ | How much is the monthly rent for a place like this?
+m: 像他這樣從來不生氣的人，非常難得。 | People like him, who never get angry, are very rare. | g34-4
+
+## g36-7 一方面…，一方面…
+fw: Lesson 7: 一來…，二來… counts the reasons off, is more spoken, and can go past two.
+u: 她週末去打工，一方面賺生活費，一方面練習說中文。 | She has a weekend job: for one thing it pays her living costs, and for another she gets to practise her Chinese.
+n: 我不想買車，一方面沒錢，一方面也不容易找到停車的地方。 | I don't want to buy a car: for one thing I don't have the money, and for another it isn't easy to find parking.
+q: 你來台灣，一方面學中文，一方面也想找工作嗎？ | You're in Taiwan partly to learn Chinese and partly to look for work, is that it?
+m: 網路一方面讓生活更方便，一方面也影響了人跟人的關係。 | On the one hand the internet makes life easier; on the other, it has affected how people relate to each other. | g27-1
+
+## g36-8 隨著…，…也…
+u: 隨著孩子長大，媽媽也有了自己的時間。 | As the children grew up, Mum had some time to herself.
+u: 隨著城市的發展，這裡的房租也越來越貴了。 | As the city has developed, rents here have gone up and up.
+u: 隨著網路越來越方便，看報紙的人也越來越少了。 | As the internet gets easier to use, fewer and fewer people read newspapers.
+m: 隨著生活越來越好，有機蔬菜再貴也有人買了。 | As life gets better, there are now buyers for organic vegetables however expensive they are. | g33-9
+
+# ---------- Book 3 Lesson 7 ----------
+
+## g37-1 亂 + V
+t: 亂寫, 亂丟, 亂放, 亂花
+u: 我沒準備，考試的時候都是亂寫的。 | I hadn't prepared; in the test I just wrote down whatever came into my head.
+n: 別亂丟垃圾，垃圾桶在那邊。 | Don't just throw your rubbish anywhere; the bin is over there.
+q: 是誰把我的書亂放的？ | Who left my books lying all over the place?
+m: 他寧可在家睡覺，也不要出去亂花錢。 | He would rather stay home and sleep than go out and throw his money around. | g36-5
+
+## g37-2 各 V 各的
+ov: In Book 2 Lesson 9 各 stood before a noun: 各地, “every place”. Here it stands before a verb: each one separately.
+t: 各走各的, 各做各的, 各買各的, 各吃各的
+u: 下了課，大家各走各的，很少一起吃飯。 | After class everyone goes their own way; we rarely eat together.
+u: 他們兩個人各做各的事，都沒說話。 | The two of them each got on with their own things, and neither said a word.
+q: 我們是一起買，還是各買各的？ | Shall we buy it together, or each get our own?
+m: 我跟室友不但各吃各的，還很少說話。 | My roommate and I not only eat separately, we hardly talk to each other either. | g34-1
+
+## g37-3 就算…，也…
+fw: Lesson 8: 就算了 at the end of a sentence is “then never mind”, a different word.
+u: 就算你不告訴我，我也知道你在想什麼。 | Even if you don't tell me, I know what you're thinking.
+n: 就算再難過，也不能不吃飯。 | Even if you're terribly sad, you still have to eat.
+q: 就算沒有錢，你也願意跟他結婚嗎？ | Would you be willing to marry him even if he had no money?
+m: 就算大家都反對，這件事我也非做不可。 | Even if everyone is against it, I have to do this. | g34-6
+
+## g37-4 因為 + noun，S
+u: 因為天氣的關係，飛機晚了兩個鐘頭。 | Because of the weather, the plane was two hours late.
+u: 因為這場大雨，今天的比賽改到下個星期。 | Because of this heavy rain, today's match has been moved to next week.
+n: 他們不是因為錢分手的。 | It wasn't because of money that they broke up.
+m: 你是因為男朋友才來台灣的嗎？ | Is your boyfriend the only reason you came to Taiwan? | g36-1
+
+## g37-5 一來…，二來…
+u: 我們決定養貓，一來貓比較安靜，二來不必每天帶出去散步。 | We decided to get a cat: first, cats are quieter; second, you don't have to walk them every day.
+u: 她想搬出去住，一來離公司近，二來比較自由，三來可以學著獨立。 | She wants to move out: first, it's closer to work; second, she'll have more freedom; third, she can learn to stand on her own feet.
+n: 我沒參加社團，一來沒時間，二來沒興趣。 | I didn't join any clubs: first, I don't have time; second, I'm not interested.
+m: 既然放假，我們就去花蓮吧，一來風景美，二來可以看看爺爺。 | Since we have time off, let's go to Hualien: first, the scenery is beautiful; second, we can visit Grandpa. | g35-7
+
+## g37-6 V 來 V 去
+ov: In Book 2 Lesson 7 來 and 去 gave a real direction (走出來, 走出去). Here they only say “back and forth, again and again”.
+t: 走來走去, 說來說去, 改來改去
+u: 考試以前，他緊張得在教室裡走來走去。 | Before the exam he was so nervous that he paced up and down the classroom.
+n: 地上都是水，別跑來跑去，小心跌倒。 | The floor is all wet; stop running around, or you'll fall.
+q: 說來說去，你就是不想去，對不對？ | When all is said and done, you just don't want to go, do you?
+m: 這份報告改來改去，居然越改越差。 | I've revised this report over and over, and it's actually got worse. | g35-6
+
+## g37-7 不再…了
+ov: The 了 is the one of Book 1 Lesson 10, “things have changed”; 不再 says how: it used to be so, and now it is not.
+u: 有了孩子以後，他不再每天加班了。 | Since they had a child, he no longer works overtime every day.
+u: 弟弟長大了，不再怕黑了。 | My little brother has grown up; he's not afraid of the dark any more.
+q: 你真的不再生他的氣了嗎？ | Are you really not angry with him any more?
+m: 隨著工作越來越忙，他也不再跟我們去爬山了。 | As work got busier and busier, he stopped coming hiking with us. | g36-8
+
+# ---------- Book 3 Lesson 8 ----------
+
+## g38-1 不是…就是…
+u: 這把傘不是你的，就是你室友的。 | This umbrella is either yours or your roommate's.
+n: 我約他出來，他不是沒空(kòng)，就是不想出門。 | When I ask him out, he's either busy or doesn't feel like going out.
+q: 你每個週末不是睡覺，就是看手機，不無聊嗎？ | Every weekend you're either asleep or on your phone; isn't that boring?
+m: 這幾天不是颳風，就是下雨，衣服一直乾不了。 | These days it's either windy or raining, and the washing just won't dry. | n23-5
+
+## g38-2 算了
+u: 這把傘修不好了，丟了算了。 | This umbrella is past repair; just throw it out and be done with it.
+n: 算了，別想了，下次再努力吧。 | Never mind, stop thinking about it; try again next time.
+q: 就這樣算了嗎？你不覺得不公平嗎？ | You're just letting it go? Don't you think it's unfair?
+m: 既然他不想來就算了，我們自己去。 | If he doesn't want to come, never mind; we'll go by ourselves. | g35-7
+
+## g38-3 這樣一來
+u: 店裡多請了兩個人，這樣一來，老闆就不必天天加班了。 | The shop has taken on two more people; that way the boss won't have to work late every day.
+n: 圖書館晚上不開了，這樣一來，我就沒有地方念書了。 | The library no longer opens in the evening; that means I have nowhere to study.
+q: 兩門課你都不修了，這樣一來，學分不就不夠了嗎？ | You're dropping both courses? In that case, won't you be short of credits?
+m: 我們各付各的吧，這樣一來，就不會有人不高興了。 | Let's each pay for ourselves; that way nobody will be unhappy. | g37-2
+
+## g38-4 早就…了
+ov: 就 in Book 1 Lesson 11 was “sooner than expected” after a time you name: 八點就來了. 早就 names no time: long before now.
+u: 那部電影我早就看過了。 | I saw that film ages ago.
+n: 他早就不住在這裡了。 | He hasn't lived here for a long time.
+q: 你早就認識他了，怎麼沒跟我說？ | You've known him for ages; why didn't you tell me?
+m: 我室友不但早就起床了，還把早餐做好了。 | My roommate has not only been up for ages, she's made breakfast too. | g34-1
+
+## g38-5 從…起
+ov: 從…到… (Book 1 Lesson 7) gives both ends; 從…起 gives only the start.
+u: 從明天起，我要每天早上跑步。 | Starting tomorrow, I'm going to go running every morning.
+u: 從那天起，他們就成了好朋友。 | From that day on they were good friends.
+n: 從下個星期起，這家店星期一不營業。 | From next week, this shop will not be open on Mondays.
+m: 從今天起，我不再熬夜了。 | From today on, I'm not staying up late any more. | g37-7
+
+## g38-6 卻
+u: 他說他不餓，卻吃了三碗飯。 | He said he wasn't hungry, yet he ate three bowls of rice.
+u: 昨天我們約好七點見面，他卻八點才到。 | We'd agreed to meet at seven yesterday, but he didn't turn up until eight.
+n: 大家都笑了，他卻不覺得好笑。 | Everyone laughed, but he didn't find it funny.
+m: 我準備了一個星期，考試的時候卻什麼都寫不出來。 | I prepared for a week, yet in the exam I couldn't write a thing. | g35-2
+
+## g38-7 因為…而…
+u: 她因為工作太忙而忘了吃飯。 | She was so busy with work that she forgot to eat.
+u: 許多年輕人因為房租太貴而搬到別的城市。 | Many young people move to other cities because rents are too high.
+n: 不要因為一次沒考好而放棄。 | Don't give up because of one bad exam.
+m: 他因為受到女朋友的影響而開始學中文。 | Influenced by his girlfriend, he started learning Chinese. | g33-1
+
+## g38-8 經過
+u: 經過三年的努力，她終於考上了醫學系。 | After three years of hard work, she finally got into medical school.
+n: 沒經過父母的同意，他就休學了。 | He took time off from his studies without his parents' consent.
+q: 經過這件事，你還信任他嗎？ | After what happened, do you still trust him?
+m: 經過一個星期的考慮，我們決定生意各做各的。 | After a week of thinking it over, we decided to run our businesses separately. | g37-2

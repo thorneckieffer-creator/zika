@@ -6,6 +6,9 @@
     python3 tools/check_grammar.py --draft FILE --emit    prints the draft as the P(…) lines book3_grammar.py holds,
                                                           then its traps as lines for tools/content/sentences/traps.txt
 
+What grammar_more.txt adds to a card (more sentences by what they show, the overlap, the line pointing forward) is
+checked with it, under the same rules; an "m:" sentence names the earlier point it has in it.
+
 A card is the book's pattern as its title, an explanation, a pattern line, the words a cloze card blanks, and example
 sentences. Every explanation and sentence is original: nothing of the book's text is copied (docs/content.md).
 
@@ -94,6 +97,59 @@ def read_draft(path):
     return G, traps
 
 
+MORE = ROOT / 'tools' / 'content' / 'grammar_more.txt'
+KINDS = 'unqm'          # everyday · negative · question · with an earlier pattern
+
+
+def read_more(reader, path=MORE):
+    """tools/content/grammar_more.txt → {point id: dict(ov, fw, t=[targets], s=[sentence])}. A sentence is
+    dict(zh, py, en, k='u'|'n'|'m') and, for 'm', w=the earlier point's id; a question is filed with the negatives."""
+    M, cur = {}, None
+    for n, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
+        line = line.strip()
+        if not line or (line.startswith('#') and not line.startswith('##')):
+            continue
+        where = f'{path.name}:{n}'
+        if line.startswith('##'):
+            gid = line[2:].split()[0]
+            if gid in M:
+                sys.exit(f'{where}: {gid} is there twice')
+            cur = M[gid] = dict(ov='', fw='', t=[], s=[]); continue
+        kind, _, rest = line.partition(':')
+        rest = rest.strip()
+        if cur is None or not rest or kind not in ('ov', 'fw', 't', *KINDS):
+            sys.exit(f'{where}: wants "ov:", "fw:", "t:", "u:", "n:", "q:" or "m:" under a ## line — {line}')
+        if kind in ('ov', 'fw'):
+            cur[kind] = rest
+        elif kind == 't':
+            cur['t'] += [x.strip() for x in re.split(r'[,，]', rest) if x.strip()]
+        else:
+            f = [x.strip() for x in rest.split(' | ')]
+            if len(f) != (3 if kind == 'm' else 2):
+                sys.exit(f'{where}: wants "中文。 | English."' + (' and " | " with the id of the earlier point' if kind == 'm' else '') + f' — {line}')
+            zh, py = syllables(reader, f[0])
+            s = dict(zh=zh, py=py, en=f[1].replace("'", '’'), k='n' if kind == 'q' else kind)
+            if kind == 'm':
+                s['w'] = f[2]
+            cur['s'].append(s)
+    return M
+
+
+def with_more(point, more):
+    """A card and what grammar_more.txt adds to it: its own two sentences are everyday use, or a question."""
+    if not more:
+        return point
+    p = dict(point)
+    if more['s']:
+        own = [dict(s, k='n' if s['zh'].endswith('？') else 'u') for s in point['s']]
+        p['s'] = sorted(own + more['s'], key=lambda s: 'unm'.index(s['k']))
+        p['tgt'] = point['tgt'] + [t for t in more['t'] if t not in point['tgt']]
+    for k in ('ov', 'fw'):
+        if more[k]:
+            p[k] = more[k]
+    return p
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--book', type=int, default=3)
@@ -113,6 +169,20 @@ def main():
         G = mod.G
 
     problems, shown, points, sents = [], [], 0, 0
+    if not a.draft:
+        GRAMMAR = applib.read_data('GRAMMAR')
+        order = [p['id'] for k in sorted(GRAMMAR, key=int) for p in GRAMMAR[k]]
+        order += [i for u in sorted(G) for n in range(1, len(G[u]) + 1) if (i := f'g{book["first"] + u - 1}-{n}') not in order]
+        M = read_more(reader)
+        for gid, m in M.items():
+            if gid not in order:
+                problems.append(f'{MORE.name}: there is no point {gid}'); continue
+            if m['ov'] and not gid.startswith(tuple(f'g{book["first"] + u - 1}-' for u in G)):
+                problems.append(f'{MORE.name}: {gid} is of an earlier book, whose overlap is in data/grammar.js: only "fw" here')
+            for s in m['s']:
+                if s['k'] == 'm' and (s['w'] not in order or order.index(s['w']) >= order.index(gid)):
+                    problems.append(f'{MORE.name}: {gid} 「{s["zh"]}」 names {s["w"]}, which is not an earlier point')
+        G = {u: [with_more(p, M.get(f'g{book["first"] + u - 1}-{i}')) for i, p in enumerate(G[u], 1)] for u in G}
     for u in sorted(G):
         ln = book['first'] + u - 1
         met = {c for w in WORDS if w['l'] <= ln for c in HAN.findall(w['t'])} | set(NUM)

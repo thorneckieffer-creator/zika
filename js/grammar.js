@@ -248,12 +248,29 @@ function gramRow(p,i,open){
   return gramRw({on:`gramToggle(${i})`,cls:'gr-row'+(open?' open':''),mark:gramDot(p.id),t:`<span class="zh" lang="zh-Hant">${esc(x.zh)}</span>`,d:(c&&c.susp?'parked · ':'')+esc(x.en)},'p'+i,open)
     +(open?gramCard(p,i,x):'');
 }
+/* The sentences of a point that has them sorted by what they show (Book 3): everyday use, the negative or the question,
+   one with an earlier pattern in it. One of each, the rest and all the pinyin with "more"; '' for a point whose sentences
+   are one plain list. */
+const GRAM_KINDS=['u','n','m'];
+function gramKinds(p,sent){
+  if(!p.s.some(s=>s.k))return '';
+  const lab=(k,a)=>{
+    if(k==='u')return 'Everyday';
+    if(k==='n'){const q=a.filter(s=>/？$/.test(s.zh)).length; return !q?'Negative':q===a.length?'Question':'Negative and question';}
+    const w=GP[a[0].w]; return 'With '+(w?`<span class="zh">${esc(gramRowText(w.p).zh)}</span> · ${esc(lnLabel(w.l))}`:'an earlier pattern');
+  };
+  return GRAM_KINDS.map(k=>{
+    const all=p.s.filter(s=>s.k===k), a=gramMore?all:all.slice(0,1);
+    return a.length?`<div class="dc-lab">${lab(k,a)}</div>${a.map(sent).join('')}`:'';
+  }).join('');
+}
 /* The pattern card, under its row: everything the point has. Three sentences show (a Book 3 point's three models
    where it has them, else its first three examples); the rest come with "more". */
 function gramCard(p,i,x){
   const ln=GP[p.id]?GP[p.id].l:gramLesson, lv=gramGrasp(p.id), c=S.cards[gramCid(p.id)], g=gStat(p.id);
-  const pat=snPatCard(p), first=/class="gsent"/.test(pat)?0:3, rest=p.s.length-first;
-  const sent=s=>`<div class="gsent"><span class="z zh" lang="zh-Hant">${esc(s.zh)}</span>${spkBtnText(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}</div>`;
+  const sent=s=>`<div class="gsent"><span class="z zh" lang="zh-Hant">${esc(s.zh)}</span>${spkBtnText(s.zh)}<span class="e">${esc(s.en)}</span>${S.settings.showPy!==false&&s.py&&(gramMore||!s.k)?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}</div>`;
+  const kinds=gramKinds(p,sent), pat=snPatCard(p,kinds), shown=kinds?new Set(p.s.map(s=>s.k)).size:0;
+  const first=kinds?p.s.length:/class="gsent"/.test(pat)?0:3, rest=kinds?p.s.length-shown+Math.max(0,snFromClass(p.id).length-1):p.s.length-first;
   return `<div class="gr-open">
     ${x.whole?'':`<div class="gr-t">${esc(p.t)}</div>`}
     <div class="gr-e">${esc(p.e)}</div>
@@ -261,10 +278,11 @@ function gramCard(p,i,x){
       ${c&&c.susp?`<button class="btn sm ghost" onclick="gramUnpark('${p.id}')">Un-park</button>`:''}</div>
     ${p.pat?`<div class="patline">${esc(p.pat)}</div>`:''}
     ${pat}
-    ${p.s.slice(0,gramMore?p.s.length:first).map(sent).join('')}
+    ${kinds?'':p.s.slice(0,gramMore?p.s.length:first).map(sent).join('')}
     ${rest>0&&!gramMore?`<button class="link gr-morel" type="button" onclick="gramShowMore(${i})">${first?rest+' more':rest+' more example'+(rest>1?'s':'')} ›</button>`:''}
     ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
     ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
+    ${p.fw?`<div class="notebox ov"><b>Later</b> ${esc(p.fw)}</div>`:''}
     <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),notionSay(ln,p.id))}</span>`:''}</div>
     ${akGram(p.id)}
   </div>`;
