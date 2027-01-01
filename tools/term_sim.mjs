@@ -271,7 +271,7 @@ function selftest() {
   /* what is coming, and readiness */
   { const X = mk([[4, 4]], [[1, 2, 3, 4]]); const ev = tm.tmEvents(X.T, X.M, D).map(e => e.kind).join(','); ok(ev === 'd1,d2,wb,test', 'the events of a lesson are ' + ev);
     for (let i = -2; i <= 0; i++) doDay(X, add(i)); const s1 = X.M.lessons[0].sets[0].ids; ok(tm.tmReady(X.cards, s1, D) === 4 && tm.tmReady(X.cards, s1, add(1)) === 4 && tm.tmBar(X.cards, X.M.lessons[0]).early === 8, 'ready is not "last write right, on two different days"');
-    ok(tm.tmReady(X.cards, s1, add(3)) === 0, 'a word written on two days running is called ready three days later, when it has faded'); }
+    ok(tm.tmReady(X.cards, s1, add(3)) === 4 && tm.tmReady(X.cards, s1, add(4)) === 0, 'a word written on two days running is ready for three days, as the eve of a test takes it, and no longer'); }
 
   /* how long a word has held (js/know.js, v93): the longest gap after which it was still right, and how it stands now */
   { const at = (k, ...xs) => xs.reduce((a, [n, g, seen]) => tm.knNext(a, g, add(n), seen === undefined ? '' : add(seen)), k), say = (k, n) => tm.knLv(k) + ' ' + tm.knNow(k, add(n));

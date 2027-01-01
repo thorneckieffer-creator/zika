@@ -972,6 +972,7 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 .card.coming{padding-top:16px;padding-bottom:8px}
 .ev{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--tint)}
 .ev:first-of-type{border-top:0}
+.next-now>.ev:first-child,.coming>.ev:first-child{padding-top:0}
 .ev-d{flex:none;width:52px;text-align:center;line-height:1.15}
 .ev-d b{display:block;font-size:var(--fs2);font-weight:700}
 .ev-d span{font-size:var(--fs1);color:var(--mut)}
@@ -991,6 +992,8 @@ html:not([data-links]) .nlink,html:not([data-links]) .nl{display:none!important}
 .next-h{flex-wrap:nowrap;align-items:baseline;gap:12px}.next-h .link{flex:none}
 .next-go{gap:16px;margin-top:16px;flex-wrap:nowrap}
 .next-open{margin-top:12px}
+.next-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.next-links .link{padding:8px 0}
+.next-now .btn.big{margin:4px 0 12px}
 .bk-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);color:var(--mut);white-space:nowrap;overflow:hidden;cursor:pointer}
 .bk-line .link{flex:none}
 .card.hero.today .btn.big{flex:1;max-width:340px}

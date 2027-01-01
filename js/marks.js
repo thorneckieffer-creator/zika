@@ -52,14 +52,21 @@ function txAsk(){
 /* the row of a thing dated today: the morning look until noon, then how it went */
 function txToday(e,today){
   if(!txKind(e))return homeEvRow(e,today);
-  const x=txRes(e); if(x&&x.w){const s=txScore(e,x);return txEv(e,today,sdEvName(e)+txOf(e),`${s.ok} of ${s.n} right`,'See it');}
+  const x=txRes(e); if(x&&x.w){const s=txScore(e,x);return txEv(e,today,txShort(e),`${s.ok} of ${s.n} right`,'See it');}
   if(txNoon())return x?'':txRow(e,today);
-  const ids=tmLook(S.cards,e.ids,today,TX_LOOK), name=sdEvName(e)+txOf(e);
+  const ids=tmLook(S.cards,e.ids,today,TX_LOOK), name=txShort(e);
   if(!ids.length)return `<div class="ev">${txDate(e.day,today)}<div class="ev-b"><b>${name}</b><div class="small muted">You are ready</div></div></div>`;
-  return `<button type="button" class="ev go" onclick="txLook('${e.day}','${e.kind}',${e.l})" title="the words most likely to go wrong, heard and written once">${txDate(e.day,today)}<div class="ev-b"><b>${name}</b><div class="small muted">About ${txMin(ids.length)} · ${ids.length} word${ids.length===1?'':'s'}</div></div><span class="ev-r">Morning look ›</span></button>`;
+  if(txLookNow(e))return `<div class="ev">${txDate(e.day,today)}<div class="ev-b"><b>${name}</b><div class="small muted">${ids.length===1?'The word':`The ${ids.length} words`} most likely to go wrong</div></div></div><button type="button" class="btn big tx-look" onclick="txLook('${e.day}','${e.kind}',${e.l})">Morning look · ${txMin(ids.length)}</button>`;
+  return `<button type="button" class="ev go" onclick="txLook('${e.day}','${e.kind}',${e.l})" title="the words most likely to go wrong, heard and written once">${txDate(e.day,today)}<div class="ev-b"><b>${name}</b><div class="small muted">${ids.length} more word${ids.length===1?'':'s'} · ${txMin(ids.length)}</div></div><span class="ev-r">Morning look ›</span></button>`;
+}
+/* before noon, until one of its words has been written today: then it is the thing to do now, and Today's filled button */
+function txLookNow(e){
+  const today=tmToday(); if(!txKind(e)||e.day!==today||txNoon()||txRes(e)||!tmLook(S.cards,e.ids,today,TX_LOOK).length)return false;
+  const ids=new Set(e.ids); return !sdAnswers(sdDay(today)).some(o=>'wpca'.includes(o.k)&&ids.has(o.id));
 }
 const txMin=n=>{const m=Math.max(1,Math.round(n*25/60));return m+' minute'+(m===1?'':'s');};      /* a rehearsed word, written and marked: about 25 seconds */
 const txOf=e=>' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l);
+const txShort=e=>(e.kind==='test'?'Test':sdEvName(e))+txOf(e);      /* in a row of Today, on one line */
 function txDate(day,today){
   const d=new Date(tmMs(day)), f=o=>d.toLocaleDateString('en-GB',o);
   return `<div class="ev-d${day===today?' soon':''}"><b>${day===today?'Today':f({weekday:'short'})}</b><span>${f({day:'numeric',month:'short'})}</span></div>`;

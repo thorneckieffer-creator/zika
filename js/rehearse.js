@@ -58,7 +58,7 @@ function rhStartEvent(day,kind,l){
   const Lm=tmM().lessons.find(x=>x.l===l); if(!Lm)return;
   if(kind==='test'&&rhMockOn(day,tmToday(),l)){rhMock(l);return;}
   const k=kind==='d1'?1:kind==='d2'?2:0, ids=k?Lm.sets[k-1].ids:Lm.sets[0].ids.concat(Lm.sets[1].ids);
-  rhRun(ids,(k?'聽寫 '+k:'Lesson test')+' · Book '+bookOf(l)+' Lesson '+lnInBook(l),view);
+  rhRun(ids,rhTitle({day,kind,l}),view);
 }
 /* a lesson test is close enough for the mock test */
 function rhMockDue(day,today){const n=tmNum(day)-tmNum(today);return n>=0&&n<=RH_MOCK_DAYS;}
@@ -72,9 +72,15 @@ function rhMockIds(l){
     .sort((a,b)=>a.t.r-b.t.r||(b.c.lapses||0)-(a.c.lapses||0)||(since(a.t)<since(b.t)?-1:since(a.t)>since(b.t)?1:0)||(a.id<b.id?-1:1))
     .slice(0,RH_MOCK).map(x=>x.id);
 }
+const rhMockName=l=>'Mock test · Book '+bookOf(l)+' Lesson '+lnInBook(l);
+/* what the rehearsal of a dated thing is called, and whether it has been written through on this device today: then the end of a session does not put it first again */
+function rhTitle(e){return e.kind==='test'&&rhMockOn(e.day,tmToday(),e.l)?rhMockName(e.l):(e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':'Lesson test')+' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l);}
+const RH_DID='zika_rehearsed';
+function rhDids(){try{const x=JSON.parse(store.getItem(RH_DID)||'{}');return x.d===tmToday()?x.t:[];}catch(e){return [];}}
+const rhDid=t=>rhDids().includes(t);
 function rhMock(l){
   const ids=rhMockIds(l); if(!ids.length){toast('None of this lesson’s words has been written yet');return;}
-  rhRun(ids,'Mock test · Book '+bookOf(l)+' Lesson '+lnInBook(l),view,{l});
+  rhRun(ids,rhMockName(l),view,{l});
 }
 function rhLesson(l,k){
   const Lm=tmM().lessons.find(x=>x.l===l), ids=Lm?(k?Lm.sets[k-1].ids:Lm.sets[0].ids.concat(Lm.sets[1].ids)):(LESSON_WORDS[l]||[]).filter(w=>S.settings.includeNames||!isName(w)).map(w=>w.id);
@@ -121,6 +127,7 @@ function rhCount(){const n=Object.keys(RH.marks).length, b=document.getElementBy
 function rhSave(){
   const c={1:0,2:0,3:0};
   RH.ids.forEach(id=>{const g=RH.marks[id];if(!g)return;c[g]++;const s=RH.ink[id];sdAnswer('w',id,g,{b:'w',run:1,pad:pdInked(s)});if(s)pdKeepInk(s,g);slWrote(id,g,s);if(!tmWrite(id,g)&&g===1&&byId[id])drillMiss(id,'prod');});
+  try{store.setItem(RH_DID,JSON.stringify({d:tmToday(),t:[...new Set([...rhDids(),RH.title])]}));}catch(e){}
   RH.saved={c,n:c[1]+c[2]+c[3]}; RH.phase='done'; RH.ink={}; if((pdRunGet()||{}).title===RH.title)pdRunDrop(); save(); rhRender(); window.scrollTo(0,0);
 }
 function rhExit(){pdEnd();pdRunPut();const b=RH.back;RH.phase='pick';drillMode=null;dq=null;shBackTo(b);}

@@ -141,8 +141,10 @@ function gkVisits(more){
 /* at the end of a session: offered when something is due, and once: not when he has answered a visit or two's worth today */
 function gkOffer(){
   if(!gqReady()){gqLoad().then(ok=>{if(ok)tmSitAgain();});return false;}
-  return gkDay(sdDay(tmToday())).filter(x=>'cfs'.includes(x.k)).length<6&&(msDue().length>0||gkVisits(false).length>0);
+  return gkDay(sdDay(tmToday())).filter(x=>'cfs'.includes(x.k)).length<6&&gkDue();
 }
+/* is there a pattern, or a mistake of his own, that comes by itself today? `more`: or one that is not due, asked when nothing is */
+const gkDue=more=>msDue().length>0||gkVisits(!!more).length>0;
 
 /* ---------- how it is said ---------- */
 const GK_WAY={w:'When to use it',s:'Say it'}, GK_SQ={w:'用',s:'說'};

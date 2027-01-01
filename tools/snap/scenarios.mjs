@@ -27,6 +27,7 @@ import tapsPace from './taps/pace.mjs';
 import tapsClock from './taps/clock.mjs';
 import tapsRefresh from './taps/refresh.mjs';
 import tapsMarks from './taps/marks.mjs';
+import tapsFortnight from './taps/fortnight.mjs';
 import tapsPad from './taps/pad.mjs';
 import tapsSlips from './taps/slips.mjs';
 import tapsAgain from './taps/again.mjs';
@@ -571,7 +572,7 @@ export const scenarios = [
     { name: 'four-days-away', js: `TT.next(5); const p = tmNow(), ids = p.due.concat(p.fresh, p.pend).map(x => x.id), top = [...document.querySelectorAll('#vHome > *:not(details)')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.tlegend').forEach(x => x.remove()); return c.textContent; }).join(' ');
         TT.ok(p.day === '2026-12-09' && p.total <= 100, 'after four skipped days the set is ' + p.total + ', over the ceiling');
         TT.ok(new Set(ids).size === ids.length, 'a word is in the set twice'); TT.ok(p.due.length > 0, 'nothing came back');
-        TT.ok(!/to write|tomorrow:|missed|part done|come back|streak|ceiling/i.test(top), 'after four days away Today shows a debt: ' + top); TT.ok(/studied \\d+ of the last 14 days/.test(top), 'Today does not say how often he studied');
+        TT.ok(!/to write|tomorrow:|missed|part done|come back|streak|ceiling/i.test(top), 'after four days away Today shows a debt: ' + top); TT.ok(/studied \\d+ of 14 days/.test(top), 'Today does not say how often he studied');
         return [TT.plan(), document.querySelector('#vHome .mline').textContent, [...document.querySelectorAll('#vHome .mbars button')].map(b => b.firstElementChild ? b.firstElementChild.className || 'min' : '-').join(' ')]` },
     { name: 'everything-waiting', js: `homeWaitSheet(); const t = document.getElementById('homeSheet').textContent; TT.ok(/Everything waiting/.test(t) && /B3 L1/.test(t) && /to write/.test(t), 'the sheet does not list the lessons: ' + t); TT.ok(document.querySelectorAll('#homeSheet .fc .bar').length === 6, 'not six days ahead'); return t.replace(/\\s+/g, ' ').slice(0, 200)` },
     { name: 'everything-waiting-closed', noShot: true, js: `shClose()` },
@@ -650,7 +651,7 @@ export const scenarios = [
         L5.ok(p.day === '2026-12-29' && b.eve === s2.length, 'the eve of 聽寫 2 does not hold every word of 生詞二 once: ' + JSON.stringify(b));
         L5.day(); return [p.day, p.total, b]`, noShot: true },
     { name: 'friday-the-mock-test-is-offered', js: `let p; while (tmToday() < '2027-01-01') { p = L5.next(); L5.ok(!p.fresh.concat(p.due).some(x => x.l > L5.l), 'a word of Lesson 6 is asked for on ' + p.day); if (tmToday() < '2027-01-01') L5.day(); }
-        const row = document.querySelector('#vHome .hero'); L5.ok(/Lesson test · Lesson 5/.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before Lesson 5\\'s test, Today does not offer the mock test');
+        const row = document.querySelector('#vHome .hero'); L5.ok(/Lesson 5 test · /.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before Lesson 5\\'s test, Today does not offer the mock test');
         row.scrollIntoView(); return [p.day, p.total, row.textContent.replace(/\\s+/g, ' ').trim()]` },
     { name: 'the-mock-test', js: `document.querySelector('#vHome .next-h .link').click(); L5.ok(view === 'drill' && RH.mock && RH.mock.l === L5.l && RH.ids.length > 0 && RH.ids.length <= 25 && RH.ids.every(id => byId[id].l === L5.l), 'the mock test of Lesson 5 did not start: ' + RH.ids.length);
         const el = document.getElementById('vDrill'); L5.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
@@ -1542,7 +1543,7 @@ export const scenarios = [
         return [T.sweeps, tmSweeps(T).length]`, noShot: true },
     { name: 'to-the-mock-test', js: `go('lib'); const rows = SW.to('2026-12-05'); go('home');
         const row = document.querySelector('#vHome .hero');
-        SW.ok(/Lesson test/.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before the lesson test, Today does not offer the mock test'); row.scrollIntoView(); return [rows.length, row.textContent.replace(/ +/g, ' ').trim()]` },
+        SW.ok(/Lesson \\d+ test/.test(row.textContent) && /Mock test/.test(row.textContent), 'three days before the lesson test, Today does not offer the mock test'); row.scrollIntoView(); return [rows.length, row.textContent.replace(/ +/g, ' ').trim()]` },
     { name: 'mock-test', js: `rhStartEvent('2026-12-08', 'test', 31); SW.ok(view === 'drill' && RH.mock && RH.mock.l === 31 && RH.ids.length > 0 && RH.ids.length <= 25, 'the mock test did not start: ' + RH.ids.length);
         SW.ok(RH.ids.every(id => byId[id].l === 31), 'a word of another lesson is in the mock test');
         const el = document.getElementById('vDrill'); SW.ok(el.querySelector('.meaning') && el.querySelector('.pyline') && !el.querySelector('.spk'), 'a mock test word is not shown by pinyin and English alone');
@@ -1629,7 +1630,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

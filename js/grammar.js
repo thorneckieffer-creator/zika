@@ -68,7 +68,7 @@ function gramPark(id,on){const c=S.cards[gramCid(id)]=S.cards[gramCid(id)]||{};i
 
 function gramLessonView(el){
   ksOpen(gramLesson); if(!gqReady())gqLoad().then(ok=>{if(ok&&view==='gram'&&!gq&&document.querySelector('#vGram .gr-open'))renderGram();});   /* a pattern's condition, and the questions for the first tap */
-  const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]);
+  const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]), rest=gqReady()&&!gkDue(true);   /* `rest`: every pattern he has met was asked today */
   const a=shAbout('gramLesson','Grammar, lesson by lesson',
     `<p>One row for each pattern of the lesson, with two squares: <b class="zh">用</b> you know when to use it, <b class="zh">說</b> you can say it yourself. They darken as they do for words: the longest time after which you still got it right, and fainter once it is longer ago than that.</p>
      <p>Tap a row to open it where it is: what has to be true before you can say it, the explanation, the pattern, the trap, model sentences, what the teacher corrected in class, Build 5, Notion, and a drill of that one pattern. One row is open at a time. Press and hold a Chinese word for its meaning.</p>
@@ -77,8 +77,8 @@ function gramLessonView(el){
   <div class="card gr-head">
     ${shRow({on:'gramPickSheet()',t:'Book '+bookOf(ln)+' · Lesson '+lnInBook(ln),d:pts.length+' pattern'+(pts.length===1?'':'s')+' · '+esc(LESSON_TITLES[ln]||''),
       ctl:`<button class="btn sm ghost gr-more" type="button" onclick="event.stopPropagation();gramLessonSheet()" title="more for this lesson" aria-label="more for this lesson">…</button>`})}
-    <div class="row next-go gr-go"><button class="btn big" onclick="gkStart()">${gkName(gkAmt())}</button><span class="link small" role="button" tabindex="0" onclick="gkSheet()">change</span></div>
-    ${pts.length?`<button class="btn ghost gr-drill" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill this lesson</button>`:''}
+    ${rest?'<div class="small muted">Nothing more comes by itself today.</div>':`<div class="row next-go gr-go"><button class="btn big" onclick="gkStart()">${gkName(gkAmt())}</button><span class="link small" role="button" tabindex="0" onclick="gkSheet()">change</span></div>`}
+    ${pts.length?`<button class="btn ${rest?'big':'ghost'} gr-drill" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill this lesson</button>`:''}
   </div>
   <div class="lab gr-lab">Patterns${a.q}</div>${a.note}
   ${pts.length?`<div class="rwl gr-list" data-peek>${pts.map((p,i)=>gramRow(p,i,i===open)).join('')}</div>`

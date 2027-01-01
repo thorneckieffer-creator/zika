@@ -274,7 +274,7 @@ function tmSitSaid(){
   const out=[min?`${min} minute${s(min)}`:'less than a minute']; if(L.nc)out.push(`${L.nc} new character${s(L.nc)}`); if(L.w)out.push(`${L.w} word${s(L.w)} written`); const rf=rfSaid(L); if(rf)out.push(rf);
   if(was&&now&&was.day===now.day&&was.kind===now.kind&&was.l===now.l){
     const name=now.kind==='test'?'Lesson '+lnInBook(now.l):tmSetName(now.kind==='d1'?1:2);
-    if(now.rd>was.rd)out.push(`${name} went from ${was.rd} to ${now.rd} ready`); else if(now.on>was.on)out.push(`${name}: ${now.on} of ${now.n} written at least once`);
+    if(now.rd>was.rd)out.push(`${name} went from ${was.rd} to ${now.rd} ready`); else if(now.on>was.on)out.push(`${name}: ${now.on} of ${now.n} written at least once`); else if(L.w&&now.rd)out.push(`${name}: ${now.rd} of ${now.n} ready`);
   }
   return out;
 }
@@ -303,7 +303,7 @@ function tmSitDone(el,p){
     weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
   if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
-  const soon=ev&&tmNum(ev.day)-tmNum(today)<=1?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1; if(soon>0)offers.unshift(offers.splice(soon,1)[0]);   /* the day before, its rehearsal is the first of them */
+  const reh=ev?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1, did1=reh>=0&&rhDid(rhTitle(ev)); if(did1)offers.push(offers.splice(reh,1)[0]); else if(reh>0&&tmNum(ev.day)-tmNum(today)<=1)offers.unshift(offers.splice(reh,1)[0]);   /* the day before, its rehearsal is the first of them; done today already, the last */
   const gram=offers.findIndex(x=>/>Grammar</.test(x)); if(gram>2)offers.splice(2,0,offers.splice(gram,1)[0]);   /* whatever comes before it, Grammar is among the three in sight */
   const first=offers.slice(0,offers.length>4?3:4).join(''), rest=offers.slice(offers.length>4?3:4);
   const unfolded=!!el.querySelector('.offers-more[open]');   /* drawn again (a file came, words were taken): "N more" stays as he left it */

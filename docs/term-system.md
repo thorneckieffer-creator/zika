@@ -95,7 +95,7 @@ Undo takes back the last answer exactly (the card, the day's count, the hard lis
 
 **Rebuilt in v92. The app never sets an amount and never shows a debt.** Four blocks and one filled button:
 
-1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days, and since v93 still fresh: within the days its proof covers), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
+1. **The next 聽寫 or test**: which and when, a bar over its own words (N of N ready: last write right, written on at least two days, and since v93 still fresh: within the days its proof covers, or, since v120, written right in the last three days: `TM_TRUST`, the same days for which the eve of a test leaves a word alone), what is in it (new characters, words made of characters he has met), what his time gets him (`sdFact`: "About 1 h 10 more at your pace. 30 minutes a day gets 25 of 33 written by Tuesday."), **Rehearse** (the 聽寫 rehearsal of that set; the mock test from three days before a lesson test), and **Start** with the amount he chose last on it, **change** beside it. A session begun and not finished says **Carry on**.
 2. **My study**: today, this week, how many of the last fourteen days, and a bar a day as tall as the day was long. **+ Mistake** (v117: what was corrected in class, [feature-map.md](feature-map.md)) and **+ Paper time** beside it.
    On the day of a 聽寫 or test its line stands above that: **Morning look** until noon, **How did 聽寫 1 go?** after it (v94, below).
 3. **Coming up**: the next three dated things after that, each a button that opens its rehearsal (v70). A workbook is a plain line.
@@ -115,7 +115,7 @@ Gone in v92, from Today, Review and the tabs (Catch-up's and My words' numbers t
 
 ### The day of a 聽寫 (v94)
 
-- **Until noon, the morning look** (`tmLook`): at most twelve words of the set, about 25 seconds each, as a rehearsal: missed or shaky the last time, never written, written on one day only, then faded. Nothing qualifies: "You are ready".
+- **Until noon, the morning look** (`tmLook`; since v120 the filled button of Today until one of the set's words has been written that day, `txLookNow`): at most twelve words of the set, about 25 seconds each, as a rehearsal: missed or shaky the last time, never written, written on one day only, then faded. Nothing qualifies: "You are ready".
 - **From noon, "How did 聽寫 1 go?"** until the lesson's test is over (a test: a week), or until he answers or says "Don't ask". He taps the words marked wrong and saves. Each mark is that day's write, once: ✗ a miss, the others right (`tmWrite`; for a day gone by `tmMarked`). A test counts only the words he says were on it. Undo puts back the cards, the counts and the hard list.
 - **Ready against right:** how many of the set were ready is kept before the day's first write. My study shows both in one table, and after three results and ten ready words one line says whether "ready" is too generous.
 - **A past one** is filled in from its lesson's sheet in the Library.
@@ -366,7 +366,7 @@ Days with nothing in any column are left out.
                  and since v92, on a day with study kept: min, paper (minutes), nc (new characters) ],
          next: [ up to 3, soonest first, from `at` on: 聽寫 1, 聽寫 2, lesson tests and the final (no workbooks)
                  { day, kind: 'd1'|'d2'|'test'|'final', what: '聽寫 1 · Book 3 Lesson 5', book: 3, lesson: 5,
-                   words: N, ready: N } ] }               ready = last write right, on two days or more, and still fresh (js/know.js)
+                   words: N, ready: N } ] }               ready = last write right, on two days or more, and still fresh (js/know.js) or written right in the last three days
   ```
 
   A day with nothing written has no record and the block is not rewritten that day: the job reads `at` to know how old it is. `words: 0` means the lesson's words are not in the app yet.

@@ -4,6 +4,21 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v120, two weeks lived on a copy of his deck
+
+Prompt 17, part F, item 1: the days from 2 to 15 January on a copy of his deck, at phone size, with the clock moved a day at a time: mornings, two 聽寫, two tests, a lazy Saturday, a day missed. Every place where one waits, reads twice or taps three times for one thing was written down, and these were mended.
+
+- **"Ready" fell while he studied** (53 of 65 on the eve of a test, 49 after the half hour; "30 minutes a day gets 34 of them ready" under a bar at 42). On the eve of a 聽寫 or test the day's set leaves out a word written right in the two days before, which is right: one more write would prove nothing. But the count called such a word faded on the day itself, so no amount of study could have kept it. Now one number (`TM_TRUST`, three days) says both: how far back a right write is trusted on the eve, and how long a word counts as ready after one. **What it costs:** a word written on two days running is now called ready on the third day, where v93 said it had faded after one. The table in My study ("ready" against right) will say if that is too generous. The schedule is untouched: what is asked, and when, is the same.
+- **The line under the bar says no number that goes against it.** The bar counts what is ready today; "30 minutes a day gets …" counts the day of the test, when a word written three days ago no longer is. So on an eve "51 of 68 ready" could stand over "6 of them ready". Counting the bar for the day of the test would hold it at 0 for most of a week, so the line gives way: it says what gets written, or how many get ready when that is more than now, and when all are ready today, what keeps them so ("About 13 min more at your pace keeps all 53 ready for tomorrow"). With days between, it says that the minutes are spread over them ("…, between now and Monday, keeps all 68 ready"): done in one evening and then left, they would not.
+- **The morning of a 聽寫 has one filled button, its look.** The blue button was the evening's half hour and the look a grey word. It goes back by itself once a word of the set has been written that day, read from the record: nothing new is kept.
+- **One sentence when one is enough.** "About 13 min more", "30 minutes a day gets all 68 written by Monday, 67 of them ready" and "36 of 68 ready" were three numbers for one question.
+- **What is no longer news is not said:** the new characters once all have been met; the day's name twice in a row of Coming up.
+- **Learn again, Refresh and Grammar on one line.** Grammar was three taps from Today, and nothing on Today led to it. The prompt allows something new on Today only if something else gets quieter: two lines became one.
+- **The same mock test is not the first thing offered again the same day.** That it was done is kept on the device (`zika_rehearsed`, today's titles only): it is a matter of manners, not of his record, so it does not sync.
+- **A message goes when a sheet opens.** "Undo" lay over the buttons of the next sheet. A message said in the same moment as the sheet stays: it belongs to it.
+- **No filled button that answers "nothing".** When every pattern has been asked today, Grammar says so and **Drill this lesson** is the filled one.
+- **The end of a session says where the lesson stands even when the number did not move,** since a word's second write on one day cannot move it and silence read like a fault.
+
 ## 2027-01-02 — v119, a new lesson's class notes in one command
 
 Prompt 17, release E ([content.md](content.md#his-classs-sentences-v73)). Class notes came in for Lessons 1 to 3 by hand, with four builders that each read the files in their own way and stopped at the first bad line.

@@ -78,21 +78,26 @@ function homeNext(T,M,today,ev){
   let h='';
   if(ev){
     const rd=tmReady(S.cards,ev.ids,today), n=ev.ids.length, has=sdInSet(ev), s=k=>k===1?'':'s', name=bookOf(ev.l)===bookOf(shLesson())?'Lesson '+lnInBook(ev.l):'Book '+bookOf(ev.l)+' Lesson '+lnInBook(ev.l), when=tmWhen(ev.day,today);
-    const in_=[has.chars?`${has.chars} new character${s(has.chars)}${has.got?` (${has.got} met so far)`:''}`:'',has.old?`${has.old} word${s(has.old)} made of characters you have met`:''].filter(Boolean).join(' · '), fact=sdFact(ev);
-    h=`<div class="row spread next-h"><div class="hero-line">${sdEvName(ev)} · ${name} · ${when.charAt(0).toUpperCase()+when.slice(1)}</div><span class="link small" role="button" tabindex="0" onclick="${homeRehearse(ev)}">${homeMock(ev,today)?'Mock test':'Rehearse'} ›</span></div>
+    /* what is new in it; once every new character has been met there is nothing to say */
+    const in_=has.chars&&has.got>=has.chars?'':!has.chars?`${has.old} word${s(has.old)}, all from characters you have met`:`${has.chars} new character${s(has.chars)}${has.got?` (${has.got} met)`:''}${has.old?` · ${has.old} word${s(has.old)} from old ones`:''}`, fact=sdFact(ev);
+    h=`<div class="row spread next-h"><div class="hero-line">${ev.kind==='test'?name+' test':sdEvName(ev)+' · '+name} · ${when.charAt(0).toUpperCase()+when.slice(1)}</div><span class="link small" role="button" tabindex="0" onclick="${homeRehearse(ev)}">${homeMock(ev,today)?'Mock test':'Rehearse'} ›</span></div>
       <button type="button" class="next-bar" onclick="libLessonSheet(${ev.l})" aria-label="${rd} of ${n} ready; open the lesson’s words"><span class="sbar"><i style="width:${Math.round(100*rd/n)}%"></i></span><span class="next-n">${rd} of ${n} ready</span></button>
-      <div class="small muted">${in_}</div>${fact?`<div class="small next-fact">${fact}</div>`:''}`;
+      ${in_?`<div class="small muted">${in_}</div>`:''}${fact?`<div class="small next-fact">${fact}</div>`:''}`;
   }else h=`<div class="hero-line">${waits?'No 聽寫 or test ahead':'Everything due today is written'}</div>`;
   /* one filled button: Start, with what he chose the last time; when nothing waits, the way to what else there is */
+  const look=now.find(e=>txLookNow(e)), big=look?'btn big ghost':'btn big';      /* on the morning of a 聽寫 or a test its look is the filled one (js/marks.js) */
   const g=sdChoice(), start=sdOpen()?'Carry on':'Start · '+(g==='free'?'until I stop':sdChoiceName(g));
   const can=sdCan(waits), written=!waits&&ev?'<div class="small next-fact">Everything due today is written.</div>':'';
-  const go=(can?`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
-    :`${written}<div class="row next-go"><button class="btn big" onclick="LA.r=null;go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
-  const past=rfAny()?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="rfOpen()">Refresh ${rfName()} ›</span></div>`:'';   /* the flashcards of the past lessons: here and one more tap */
-  const round=laOpen(), again=round?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="go('rev')">Carry on: ${round} ›</span></div>`:ev?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="homeAgain()">Learn again ›</span></div>`:'';   /* the words of this 聽寫 as practice, or started over (js/again.js) */
+  const go=(can?`${written}<div class="row next-go"><button class="${big}" onclick="LA.r=null;go('rev')">${start}</button><span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span></div>`
+    :`${written}<div class="row next-go"><button class="${big}" onclick="LA.r=null;go('rev')">More, if you like</button>${waits?'<span class="link small" role="button" tabindex="0" onclick="sdChange()">change</span>':''}</div>`)+(!waits&&next?`<div class="next-open"><span class="link small" role="button" tabindex="0" onclick="tmOpenNext()">Open the next set now · ${esc(lnLabel(next.l))} ${tmSetName(next.k)}</span></div>`:'');
+  /* one line of what else there is: the words of this 聽寫 as practice, or started over (js/again.js), the flashcards of the past lessons, the patterns that are due */
+  const round=laOpen(), link=(t,js)=>`<span class="link small" role="button" tabindex="0" onclick="${js}">${t} ›</span>`;
+  const links=[round?link('Carry on: '+round,"go('rev')"):ev?link('Learn again','homeAgain()'):'',rfAny()?link('Refresh','rfOpen()'):'',gkPts().length?link('Grammar','homeGram()'):''].filter(Boolean).join('');
   const rows=now.map(e=>txToday(e,today)).join('');   /* the morning look, or how it went (js/marks.js) */
-  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${again}${past}</div></div>`;
+  return `<div class="card hero today">${rows?`<div class="next-now">${rows}</div>`:''}<div class="hero-body">${h}${go}${links?`<div class="next-links">${links}</div>`:''}</div></div>`;
 }
+/* the minutes of grammar when something is due, else the tab, where any pattern can be drilled */
+function homeGram(){gqLoad().then(()=>{if(view!=='home')return;if(gkDue())gkStart('home');else go('gram');});}
 function homeAgain(){const x=laNextUp();laSheet(x.l,x.k);}
 /* 2. his study: today, this week, the last fourteen days, a bar a day as tall as the day was long */
 function homeStudy(today){
@@ -125,14 +130,14 @@ function homeRehearse(e){return e.kind==='final'?`rhRun(tmM().lessons.reduce((a,
 /* one dated thing as a row */
 function homeEvRow(e,today){
   const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], wds=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const d=new Date(tmNum(e.day)*86400000), n=tmNum(e.day)-tmNum(today), when=tmWhen(e.day,today), cap=when.charAt(0).toUpperCase()+when.slice(1);
+  const d=new Date(tmNum(e.day)*86400000), n=tmNum(e.day)-tmNum(today);
   const date=`<div class="ev-d${n<=1?' soon':''}"><b>${n===0?'Today':n===1?'Tmrw':wds[d.getUTCDay()]}</b><span>${d.getUTCDate()} ${mon[d.getUTCMonth()]}</span></div>`;
-  if(e.kind==='tocfl')return `<button class="ev go" onclick="brainView='tocfl';go('brain')" title="Brain → TOCFL">${date}<div class="ev-b"><b>${e.name}</b><div class="small muted">${cap} · ${e.sub}</div></div><span class="ev-r">TOCFL ›</span></button>`;
-  if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)} · due ${when}</div></div>`;
+  if(e.kind==='tocfl')return `<button class="ev go" onclick="brainView='tocfl';go('brain')" title="Brain → TOCFL">${date}<div class="ev-b"><b>${e.name}</b><div class="small muted">${e.sub}</div></div><span class="ev-r">TOCFL ›</span></button>`;
+  if(e.kind==='wb')return `<div class="ev wb">${date}<div class="ev-b">Workbook · Book ${bookOf(e.l)} Lesson ${lnInBook(e.l)}</div></div>`;
   const name=sdEvName(e), L=e.l?' · Book '+bookOf(e.l)+' Lesson '+lnInBook(e.l):'';
-  if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · its words are not in the app yet</div></div></div>`;
+  if(!e.ids.length)return `<div class="ev">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">Its words are not in the app yet</div></div></div>`;
   const ready=tmReady(S.cards,e.ids,today), mock=homeMock(e,today);
-  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words'+((GRAMMAR[e.l]||[]).length?', then its patterns':''):'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${cap} · ${ready} of ${e.ids.length} ready</div>
+  return `<button class="ev go" onclick="${homeRehearse(e)}" title="${mock?'a mock test: the lesson’s weakest words'+((GRAMMAR[e.l]||[]).length?', then its patterns':''):'聽寫 rehearsal for this set'}">${date}<div class="ev-b"><b>${name}${L}</b><div class="small muted">${ready} of ${e.ids.length} ready</div>
     <div class="sbar"><i style="width:${Math.round(100*ready/e.ids.length)}%"></i></div></div><span class="ev-r">${mock?'Mock test':'聽寫'} ›</span></button>`;
 }
 /* the lessons a sweep covers, book by book: "Book 3 Lessons 1–10", or "every lesson" for the final's */

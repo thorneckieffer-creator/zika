@@ -87,14 +87,17 @@ function shSaveWarn(){
     +' so what you study now is lost when this page closes. Keep a copy: <b>Settings → Backup → Export</b>.';
   b.style.display='block';
 }
-let toastTimer=null;
+let toastTimer=null, toastAt=0;
 function toast(msg,o){
-  o=o||{}; const host=document.getElementById('toastHost'); if(!host)return;
+  o=o||{}; const host=document.getElementById('toastHost'); if(!host)return; toastAt=Date.now();
   host.innerHTML=`<div class="toast"><span>${msg}</span>${o.action?`<button class="tact">${esc(o.action)}</button>`:''}</div>`;
   const b=host.querySelector('.tact'); if(b)b.onclick=()=>{host.innerHTML='';if(o.onAction)o.onAction();};
   host.style.display='block'; clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{const t=host.querySelector('.toast');if(t){t.classList.add('out');setTimeout(()=>{host.innerHTML='';host.style.display='none';},260);}},o.ms||3500);
 }
+
+/* a sheet opens: what was said about the thing before it goes, or it lies over the sheet's own buttons. Said in the same moment, it is the sheet's */
+function toastOff(){const host=document.getElementById('toastHost');if(host&&Date.now()-toastAt>300){clearTimeout(toastTimer);host.innerHTML='';host.style.display='none';}}
 
 function sysDark(){return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 
@@ -355,7 +358,7 @@ function shWelcomeLink(){shClose();go('home');const i=document.getElementById('h
 function linksOn(){return !S.settings.born||!!S.settings.notion;}
 
 function shHost(){let m=document.getElementById('shSheet');if(!m){m=document.createElement('div');m.id='shSheet';m.className='modal';
-  document.body.appendChild(m);shGuard(m,shClose);}return m;}
+  document.body.appendChild(m);shGuard(m,shClose);}if(m.style.display!=='flex')toastOff();return m;}
 /* the one sheet, brought in front of another sheet that is open (the dictionary's own): a sheet opened from inside
    the dictionary is seen at once, and closing it shows the dictionary again */
 function shFront(){const m=shHost();if(m.nextElementSibling)document.body.appendChild(m);return m;}

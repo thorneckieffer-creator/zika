@@ -24,6 +24,7 @@ const TM_TOP=TM_LADDER.length;
 const TM_TURN=4;                     /* the day turns at 04:00 local */
 const TM_LEAD=3, TM_CAP=100, TM_BACK=8;         /* a set opens this many days before its 聽寫; the most writes the plan puts in a day; a missed word is asked again after this many others */
 const TM_URGE='0';                    /* the group of the words he could not read (tmUrge) */
+const TM_TRUST=3;                     /* a word written right this many days before a test or later is left alone on its eve, and counts as ready for it */
 const TM_BATCH=5, TM_HARD=3;         /* new words shown before they are asked for from memory; hard ones, fewer (js/study.js: sdHard) */
 
 /* ---------- days ---------- */
@@ -363,7 +364,7 @@ function tmPlan(T,M,cards,hard,today,most,more){
         if(t.l===today||t.f===today)at.push(it.at);
         if(t.l===today){done++;if(t.f===today)newDone++;if(t.g===1||t.a===today)missed++;if(t.a===today)again.push(it);return;}
         if(t.r===0){items.push(Object.assign(it,{kind:'pend',tier:2,over:0,slack:0,b:behind&&t.f===today?1:0}));return;}
-        const eve=dEve||(testEve&&!(t.g===3&&t.l&&tmNum(t.l)>=N-2));
+        const eve=dEve||(testEve&&!(t.g===3&&t.l&&tmNum(t.l)>=N+1-TM_TRUST));
         if(!eve&&!ug&&t.d>today){if(it.sw===1)swPool.push(Object.assign(it,{hard:tmSwHard(cards[id+':prod'])?1:0}));else if(it.sw===2)swSecond.push(it);return;}
         const over=Math.max(0,N-tmNum(t.d));
         items.push(Object.assign(it,{kind:'due',tier:eve?1:t.r<=3?2:3,over,slack:(!eve&&t.r>=5&&over<2)?1:0,eve:eve?1:0}));
@@ -494,9 +495,11 @@ function tmEvents(T,M,today){
   return out.sort((a,b)=>(a.day<b.day?-1:a.day>b.day?1:0)||a.l-b.l||a.ord-b.ord);
 }
 /* ready for a test on `day`: the last write was right, it has been written on at least two different days, and on that
-   day it is still fresh, no longer since the last right write than the gap the word has proved (js/know.js) */
+   day it is still fresh, no longer since the last right write than the gap the word has proved (js/know.js), or it was
+   written right in the three days before. Those are the words the eve of a test leaves alone (tmPlan), so the count must
+   not call them faded: no amount of study could have made them ready again */
 function tmReady(cards,ids,day){let n=0;ids.forEach(id=>{if(tmReadyOne(cards[id+':prod'],day))n++;});return n;}
-function tmReadyOne(c,day){const t=tmSt(c);return !!t&&t.g===3&&t.n>=2&&knNow(knOf(c),day)==='fresh';}
+function tmReadyOne(c,day){const t=tmSt(c);return !!t&&t.g===3&&t.n>=2&&(knNow(knOf(c),day)==='fresh'||!!t.l&&tmNum(day)-tmNum(t.l)<=TM_TRUST);}
 /* a lesson's words by where they stand: not started, on the first three rungs, beyond, and (of the started) last written wrong */
 function tmBar(cards,Lm,sw){
   const b={n:0,none:0,early:0,far:0,miss:0,sw:-1};

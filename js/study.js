@@ -479,8 +479,15 @@ function sdFact(ev){
     const near=tmNum(ev.day)-tmNum(today)<=21;   /* further off than three weeks, what a day's amount gets is not worth working out */
     const guess=!(r.nc.own||r.w.own&&!sdInSet(ev).chars), amt=g==='free'?sdUsual():+g.slice(1);
     const o=sdToward(g,amt,ev), got=near&&o?sdPlay(T,M,S.cards,S.hard,today,ev,o,r,sdCharsNext()):null, n=ev.ids.length, by=tmWhen(ev.day,today);
-    const gets=!got||!got.on?'':got.rd>=got.on?`gets you to ${got.rd===n?'all '+n:got.rd+' of '+n} ready by ${by}`:`gets ${got.on===n?'all '+n:got.on+' of '+n} written by ${by}${got.rd?', '+got.rd+' of them ready':''}`;
-    h=`About ${sdDur(Math.max(1,need/60))} more at your pace${guess?' (a guess so far)':''}.${gets?` ${amt} ${g[0]==='c'?'new characters':'minutes'} a day ${gets}.`:''}`;
+    /* the bar over it says how many are ready today. A word written three days ago is not any more on the day itself, so the amount may get fewer
+       ready by then: no such number is said, only one that adds to the bar. When all of them are ready now, the time is what keeps them so */
+    const ready=tmReady(S.cards,ev.ids,today), on=ev.ids.filter(id=>(tmOf(S.cards,id)||{}).l).length, all=k=>k===n?'all '+n:k+' of '+n;
+    const gets=!got||!got.on||ready===n?'':got.rd>=got.on||got.on===on&&got.rd>ready?`gets you to ${all(got.rd)} ready by ${by}`:got.on>on?`gets ${all(got.on)} written by ${by}${got.rd>ready?', '+got.rd+' of them ready':''}`:'';
+    /* what is left of today's amount covers it: then that is the one number there is to know */
+    const now=got&&got.rd===n&&o.min&&Math.round(need/60)<=Math.round((o.min*60-o.used)/60);
+    /* the time is what is left until the day, not one evening's: with days between, it says so */
+    const far=tmNum(ev.day)-tmNum(today)>1, more=`About ${sdDur(Math.max(1,need/60))} more at your pace${guess?' (a guess so far)':''}`, span=far?`, between now and ${by},`:'';
+    h=`${more}${ready===n?`${span} keeps all ${n} ready${far?'':' for '+by}.`:now?`${span} gets all ${n} ready${far?'':' by '+by}.`:`.${gets?` ${amt} ${g[0]==='c'?'new characters':'minutes'} a day ${gets}.`:''}`}`;
   }
   SD_FACT={at,h}; return h;
 }
@@ -504,7 +511,7 @@ function sdStudied(day){const s=sdSum(sdDay(day));return s.min+s.paper>0||sdCoun
 function sdLine(){
   const today=tmToday(), of=d=>{const s=sdSum(sdDay(d));return s.min+s.paper;}, dow=(new Date(tmNum(today)*86400000).getUTCDay()+6)%7;
   let wk=0, n=0; for(let i=0;i<=dow;i++)wk+=of(tmAdd(today,-i)); for(let i=0;i<14;i++)if(sdStudied(tmAdd(today,-i)))n++;
-  return `Today ${sdDur(of(today))} · this week ${sdDur(wk)} · studied ${n} of the last 14 days`;
+  return `Today ${sdDur(of(today))} · this week ${sdDur(wk)} · studied ${n} of 14 days`;
 }
 
 /* ---------- time on paper, put in by hand ---------- */
