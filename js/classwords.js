@@ -83,7 +83,7 @@ function cwAdd(r){
 function cwPaint(){myPaint();if(dcIsOpen())dcRender();}
 function cwForget(ids){
   const d=myDeck();
-  ids.forEach(id=>{delete d.w[id];for(const k in d.c)if(k.split(':')[0]===id)delete d.c[k];});
+  ids.forEach(id=>{myGone(id,1);delete d.w[id];for(const k in d.c)if(k.split(':')[0]===id)delete d.c[k];});
   save(); cwPaint();
 }
 /* Learn, on one word */

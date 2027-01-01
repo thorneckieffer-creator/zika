@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=123;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=124;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -47,14 +47,14 @@ const DEVICE={
 
 /* ============ STATE ============ */
 let DECK_LEN=0;   /* the stored deck's length in characters (js/copies.js, cpUsed) */
-let S = {cards:{}, settings:{retention:0.9, modes:{rec:true,prod:true}, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
+let S = {cards:{}, settings:{retention:0.9, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
 /* The saved deck is read here, the moment S exists, and not at start-up: the page's buttons work as soon as their
    script has loaded, so a tap in the gap before js/boot.js runs must never find (and then save) an empty deck.
    Cards are "w123:rec" / "w123:prod" / "g:n22-1" -> {st:'learn'|'rev'|'relearn', S, D, due, last, reps, lapses, days, known, susp}. */
 function deckLoad(){
   try{
     const raw=store.getItem(KEY);
-    if(raw){DECK_LEN=raw.length; const p=JSON.parse(raw); S={...S,...p, settings:{...S.settings,...(p.settings||{}), modes:{rec:true,prod:true,...((p.settings||{}).modes||{})}}};}
+    if(raw){DECK_LEN=raw.length; const p=JSON.parse(raw); S={...S,...p, settings:{...S.settings,...(p.settings||{})}};}
     else{
       const old=store.getItem('shida_b1_fsrs_v1');
       if(old){ // migrate v1 (hw/mean/pin) -> v2 (rec/prod)
@@ -101,7 +101,7 @@ function deckStore(){
   if(DECK_UNSTORED){DECK_UNSTORED=0;try{shSaveWarn();dvErrStore();}catch(e){}}
   return true;
 }
-const MASTER_S=45; // days of stability from which a card of the older books counts as parked (mastAt, Catch-up's "already owned")
+const MASTER_S=45; // days of stability from which a card of the older books counts as parked (mastAt: marked known)
 /* Every change to S ends in save(). Many changes in one tick make one write (saveNow): the state is stored, the
    backup file and the cloud push are queued, and whatever cached a view of the deck is told it is stale. */
 let savePending=false;
@@ -240,13 +240,12 @@ function cardId(wid,m){return wid+':'+m;}
 function wordOf(cid){return byId[cid.split(':')[0]];}
 function modeOf(cid){return cid.split(':')[1];}
 function tracked(wid){return MODES.some(m=>S.cards[cardId(wid,m)]);}
-function trackWord(wid){MODES.forEach(m=>{if(S.settings.modes[m]&&!S.cards[cardId(wid,m)])S.cards[cardId(wid,m)]={};});save();}
+function trackWord(wid){MODES.forEach(m=>{if(!S.cards[cardId(wid,m)])S.cards[cardId(wid,m)]={};});save();}
 function untrackWord(wid){MODES.forEach(m=>{delete S.cards[cardId(wid,m)];});save();}
 function markKnown(wid){ // "I already know this" — skip learning, verify in ~3 weeks
   if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid);
   if(S.pick)S.pick=S.pick.filter(x=>x!==wid);
   MODES.forEach(m=>{
-    if(!S.settings.modes[m])return;
     const k=cardId(wid,m), c=S.cards[k];
     if(c&&c.st==='rev'&&c.S>=21)return;
     S.cards[k]={st:'rev',S:21,D:4,due:Date.now()+fuzz(21)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1,...knKeep(c,k)};   /* a mark proves nothing, and takes nothing proved away */
@@ -258,7 +257,6 @@ function markMastered(wid){ // "I know this well" (★): asked again in ~3 month
   if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid);
   if(S.pick)S.pick=S.pick.filter(x=>x!==wid);
   MODES.forEach(m=>{
-    if(!S.settings.modes[m])return;
     const k=cardId(wid,m); S.cards[k]={st:'rev',S:90,D:3,due:Date.now()+fuzz(90)*DAY,last:Date.now(),reps:1,lapses:0,days:99,known:1,mastAt:Date.now(),...knKeep(S.cards[k],k)};
     if(m==='prod')tmMark(wid);
   });
@@ -302,14 +300,14 @@ function buildQueue(){
   QCACHE={v:QV,t:now,q:{learn:q.learn.slice(),rev:q.rev.slice()}};
   return q;
 }
+/* does this review ask the word when its day comes? A word with a reading grade, outside the term. A word without one is asked by nothing here */
+function oldAsks(wid){const c=S.cards[cardId(wid,'rec')];return !!c&&c.st!==undefined&&!c.susp&&!c.t&&!tmHas(wid);}
 /* the older books' read cards that are due: learning steps and reviews */
 function queueWords(){
   const now=Date.now(), learn=[], rev=[];
   for(const cid in S.cards){
-    const c=S.cards[cid], w=wordOf(cid); if(!w||!c||c.susp||c.st===undefined||c.t)continue;
-    if(modeOf(cid)!=='rec'||tmHas(w.id))continue;        /* a write card of the older books is not scheduled; the term's words are the day's set */
+    const c=S.cards[cid], w=wordOf(cid); if(!w||modeOf(cid)!=='rec'||!oldAsks(w.id))continue;        /* a write card of the older books is not scheduled; the term's words are the day's set */
     if(!S.settings.includeNames&&isName(w))continue;
-    if(!S.settings.modes.rec)continue;
     if(c.due<=now)(c.st==='rev'?rev:learn).push(cid);
   }
   return {learn,rev};
@@ -371,7 +369,7 @@ function ago(t){if(!t)return 'never';const s=Math.floor((Date.now()-t)/1000);if(
 
 /* one state shape, whatever path loaded it (import, snapshot restore, cloud adopt) */
 function normalizeState(){
-  S.settings=S.settings||{}; S.settings.modes=Object.assign({rec:true,prod:true},S.settings.modes||{});
+  S.settings=S.settings||{};
   if(!S.settings.retention)S.settings.retention=0.9; if(!S.settings.writeTarget)S.settings.writeTarget=20;
   S.cards=S.cards||{}; S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]}; S.cf=S.cf||{}; S.gram=S.gram||{};
   mgSitsOut(S);   /* the sittings v90 and v91 timed become sessions of the study record (v92). Not behind a flag but on what the deck holds: one from a device still on them may bring more */

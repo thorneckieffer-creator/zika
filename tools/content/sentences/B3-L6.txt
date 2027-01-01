@@ -368,7 +368,7 @@
 我什麼都不怕，就是怕蟲。 | Wǒ shénme dōu bú pà, jiù shì pà chóng. | I'm not afraid of anything, except bugs. | 什麼都…，就是… | g36-4
 出門以前我什麼都帶了，就是忘了帶錢包。 | Chūmén yǐqián wǒ shénme dōu dài le, jiù shì wàngle dài qiánbāo. | I took everything with me before I left, except that I forgot my wallet. | 什麼都…，就是… | g36-4 | 出門以前我只忘了帶錢包，別的都帶了。
 
-# g36-5 寧可…，也要…
+# g36-5 寧可…，也要… / 也不…
 我寧可多走十分鐘，也要去那家店買麵包。 | Wǒ níngkě duō zǒu shí fēnzhōng, yě yào qù nà jiā diàn mǎi miànbāo. | I'd rather walk an extra ten minutes and get my bread from that shop. | 寧可…也要 | g36-5 | 為了買那家店的麵包，多走十分鐘我也願意。
 他寧可少睡一點，也要把功課寫完。 | Tā níngkě shǎo shuì yìdiǎn, yě yào bǎ gōngkè xiě wán. | He would rather sleep a little less than leave his homework unfinished. | 寧可…也要 | g36-5
 我妹妹寧可一個月不喝飲料，也要買演唱會的票。 | Wǒ mèimei níngkě yí ge yuè bù hē yǐnliào, yě yào mǎi yǎnchànghuì de piào. | My little sister would rather go a month without buying drinks than miss out on a concert ticket. | 寧可…也要 | g36-5 | 為了買演唱會的票，我妹妹一個月不喝飲料都可以。

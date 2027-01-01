@@ -355,7 +355,7 @@ function heatmapHtml(){
 }
 function nextDueText(){
   const now=Date.now(); let next=Infinity;
-  for(const cid in S.cards){const c=S.cards[cid];if(!c||c.st===undefined||c.susp||!S.settings.modes[modeOf(cid)])continue;if(c.due>now&&c.due<next)next=c.due;}
+  for(const cid in S.cards){const c=S.cards[cid];if(!c||c.st===undefined||c.susp||c.t||modeOf(cid)!=='rec'||tmHas(cid.split(':')[0]))continue;if(c.due>now&&c.due<next)next=c.due;}
   if(!isFinite(next))return '';
   const d=new Date(next), today=dkey(new Date())===dkey(d);
   const tm=new Date(new Date().getTime()+86400000);

@@ -165,7 +165,7 @@ function fbAdopt(r,how){
   const undo0=SYNC.revert; if(!(even&&undo0))SYNC.revert={json:before,dev:r.device,at:r.synced_at,when:Date.now()};   /* a copy with the same work leaves the Undo of the sync before it */
   SYNC.applying=true;
   try{
-    S=p; S.settings=Object.assign({},S.settings||{},keep,prevFlags); strictLocalPut(own); S.settings.modes=Object.assign({rec:true,prod:true},S.settings.modes||{});
+    S=p; S.settings=Object.assign({},S.settings||{},keep,prevFlags); strictLocalPut(own);
     S.pick=S.pick||[]; S.hard=S.hard||[]; S.log=S.log||{}; S.intro=S.intro||{}; S.hist=S.hist||{d:[],s:[]};
     dvCarry(devs0); dvSynced(Date.now());   /* every device row either copy held; this one took the room's copy now */
     DECK_EMPTY_OK=true;   /* the cloud's copy was chosen, by this device being empty or by the learner: it is stored whatever it holds */

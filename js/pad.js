@@ -55,7 +55,7 @@ function pdFit(root){
     const n=+h.dataset.n, small=innerWidth<701, gap=8; let size;
     const cols=h.classList.contains('pd-write')?Math.min(n,small?(n>4?3:2):n>8?5:4):Math.min(n,small?4:6), rows=Math.ceil(n/cols), W=(h.clientWidth-gap*(cols-1))/cols;
     if(h.classList.contains('pd-row'))size=56;
-    else if(h.classList.contains('pd-back'))size=Math.min(W,innerHeight<900&&innerWidth>=900?112:140);
+    else if(h.classList.contains('pd-back'))size=Math.min(W,h.closest('.tight')?72:innerHeight<900&&innerWidth>=900?112:140);
     else{
       h.style.setProperty('--pd','0px'); h.style.setProperty('--pdc',cols);
       const tabs=document.querySelector('.tabs'), foot=tabs&&getComputedStyle(tabs).position==='fixed'?tabs.offsetHeight:0;

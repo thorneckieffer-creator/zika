@@ -1,0 +1,6 @@
+# Corrections to the words of Books 1 and 2, as decided; tools/fix_words.py applies them.
+# 著 as a particle and in 睡著 is 着 in simplified characters (著 stays in 著名); 隨著 and 接著 of Book 3 had it, these had nothing, so
+# Library → Trad ≠ Simp left them out while their entry said 简.
+w596 | s |  | 着 | the particle
+w1137 | s |  | 急着 | the particle
+w1201 | s |  | 睡着 | the result, zháo

@@ -68,7 +68,6 @@ function startDrill(mode){
   if(mode==='rec'||mode==='tone'||mode==='dict'){
     let pool=drillWords();
     if(pool.length<2){renderDrill();return;}
-    const bank=WORDS.filter(w=>!isName(w));
     const N=Math.min(20,Math.max(6,pool.length));
     const order=shuf(pool).slice(0,N);
     for(const w of order){
@@ -84,12 +83,7 @@ function startDrill(mode){
         qs.push({mode:'tone',w,correct:seq.join('-'),opts:shuf([...opts])});
         continue;
       }
-      const kind=['c2m','m2c','a2c'][Math.floor(Math.random()*3)];
-      const seenT=new Set([w.t]), seenM=new Set([w.m]);
-      const distinct=list=>shuf(list).filter(x=>x.id!==w.id&&!seenT.has(x.t)&&!seenM.has(x.m)&&seenT.add(x.t)&&seenM.add(x.m));
-      let distr=distinct(bank.filter(x=>x.l===w.l)).slice(0,3);
-      if(distr.length<3)distr=distr.concat(distinct(bank).slice(0,3-distr.length));
-      qs.push({mode:'rec',kind,w,opts:shuf([w,...distr])});
+      qs.push(drillRecQ(w));
     }
   } else if(mode==='speak'){
     const pts=drillPoints().filter(p=>p.s&&p.s.length);
@@ -121,11 +115,22 @@ function drillGrade(g){
   slWrote(q.w.id,g); if(!tmWrite(q.w.id,g)&&g===1)drillMiss(q.w.id,'prod');
   haptic(g===1?'again':'good'); drillNext();
 }
-/* a 聽寫 round over given words, straight to the first: Review's "extra writes", a lesson's "try it first" */
-function drillDictRun(ids,title,back){
-  const qs=ids.map(id=>tmW(id)).filter(Boolean).map(w=>({mode:'dict',w}));
+/* a question of 認字: the characters, the meaning or the sound, and four words to choose from, those of its lesson first */
+function drillRecQ(w){
+  const bank=WORDS.filter(w=>!isName(w));
+  const kind=['c2m','m2c','a2c'][Math.floor(Math.random()*3)];
+  const seenT=new Set([w.t]), seenM=new Set([w.m]);
+  const distinct=list=>shuf(list).filter(x=>x.id!==w.id&&!seenT.has(x.t)&&!seenM.has(x.m)&&seenT.add(x.t)&&seenM.add(x.m));
+  let distr=distinct(bank.filter(x=>x.l===w.l)).slice(0,3);
+  if(distr.length<3)distr=distr.concat(distinct(bank).slice(0,3-distr.length));
+  return {mode:'rec',kind,w,opts:shuf([w,...distr])};
+}
+/* a round over given words, straight to the first: Review's "extra writes" and a lesson's "try it first" (dict), the words before the
+   crash course (rec). back: the tab it came from */
+function drillRun(mode,ids,title,back){
+  const ws=ids.map(id=>tmW(id)).filter(Boolean), qs=ws.map(w=>mode==='rec'?drillRecQ(w):{mode,w});
   if(!qs.length){toast('No words to write');return;}
-  recKill(); drillMode='dict'; dq={qs,i:0,ok:0,state:'ask',chosen:null,title:title||'',back}; go('drill');
+  recKill(); drillMode=mode; dq={qs,i:0,ok:0,state:'ask',chosen:null,title:title||'',back}; go('drill');
 }
 function drillPick(i){
   if(!dq||dq.state!=='ask')return;

@@ -6,7 +6,7 @@
 const SET={g:null,q:'',hit:null};   /* the group whose page is open (null: the list) · what the search box holds · the card and row to show */
 const SET_GROUPS=[
   {t:'You and the term',d:'Your name and lesson · the term schedule · look and feel',cards:['setYouCard','termPanel','polishPanel']},
-  {t:'Study',d:'The ladder and its numbers · card types · My words · grammar · paper and screen',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','setPadCard','confPanel']},
+  {t:'Study',d:'The ladder and its numbers · names · My words · grammar · paper and screen',cards:['cardStratPanel','setTypesCard','setHanded','gramSetPanel','setPaperCard','setPadCard','confPanel']},
   {t:'Sound',d:'Voice, speed and strokes · the offline pack',cards:['setAudioCard','offlinePanel']},
   {t:'Backup and sync',d:'Your devices and a report · copies of your deck · cloud sync · the backup file',cards:['dvPanel','cpPanel','ipadPanel','syncPanel','bkPanel']},
   {t:'About',d:'Sources and licences',cards:['setAboutCard']}];
@@ -90,8 +90,7 @@ function setYouCard(){
 }
 function setTypesCard(){
   const s=S.settings;
-  return `<div class="card" id="typesCard"><div class="lab">Card types</div>
-    ${MODES.map(m=>setRow(MODE_LABEL[m],m==='rec'?'see the 字 → recall meaning, pinyin and tones':'see the English → recall the 字, its pinyin and tones',setTgl(s.modes[m],`S.settings.modes.${m}=!S.settings.modes.${m};save();renderSet();`,MODE_LABEL[m]))).join('')}
+  return `<div class="card" id="typesCard"><div class="lab">Names</div>
     ${setRow('Include names','people like 陳月美; off by default',setTgl(s.includeNames,'S.settings.includeNames=!S.settings.includeNames;save();renderSet();','Include names'))}
   </div>`;
 }

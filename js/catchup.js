@@ -26,10 +26,11 @@ function catchLessonCounts(ln){
 function catchLessons(){const T=mtGet(), term=tmGet().lessons||{}, out=[];for(let l=T.lo;l<=T.hi;l++)if(!term[l])out.push(l);return out;}
 /* tonight's paper, the part of it that is Catch-up's */
 function catchPaper(){const T=mtGet(), term=tmGet().lessons||{};return paperList().filter(it=>it.w.l<=T.hi&&it.w.l>=T.lo&&!term[it.w.l]);}
-/* Book 1 Lessons 1–8, "already owned": how many are marked known and parked, and the ones that are not */
+/* the lessons before the crash course's first (Book 1 Lessons 1–10 on his deck): how many of their words are marked known and parked, and
+   the ones that are not: `seen`, which the older books' review asks when they are due, and `bare`, which nothing else in the app asks */
 function catchOwned(){
-  const early=WORDS.filter(w=>w.l<=8&&!isName(w)), left=early.filter(w=>!MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt));
-  return {n:early.length,done:early.length-left.length,left};
+  const early=WORDS.filter(w=>w.l<mtGet().lo&&!isName(w)), left=early.filter(w=>!MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt));
+  return {n:early.length,done:early.length-left.length,left,seen:left.filter(w=>oldAsks(w.id)),bare:left.filter(w=>!oldAsks(w.id)),t:early.length?lnLabel(1)+'–'+lnLabel(mtGet().lo-1).replace(/^B1 /,''):''};
 }
 function renderCatch(){
   const el=document.getElementById('vCatch'), old=dueCount(), cp=tmCrashPlan(), cl=cp.left+cp.again.length;
@@ -48,7 +49,7 @@ function renderCatch(){
   </div>
   <div class="rwl" id="catchRows">
     ${shRow({on:'catchLadderSheet()',t:'Onto the writing ladder',d:lad,ctl:cl?`<button class="btn sm${old?' ghost':''}" onclick="event.stopPropagation();tmCrashStart()">Write ${cl}</button>`:'',r:cl?'':undefined})}
-    ${shRow({on:'catchOwnedSheet()',t:'B1 L1–L8 · already owned',d:`${own.done} of ${own.n} marked known`,r:own.n?Math.round(own.done/own.n*100)+'%':''})}
+    ${own.n?shRow({on:'catchOwnedSheet()',t:own.t+' · before the crash course',d:`${own.done} of ${own.n} marked known`,r:Math.round(own.done/own.n*100)+'%'}):''}
     ${lessons.length?shRow({on:'catchPilesSheet()',t:'The crash course',d:`★ ${tot.m} of ${tot.n} written${todo?' · '+todo+' not sorted':''}`})
       :shRow({t:'The crash course',d:'All of it is in the term: Review has its words.',r:''})}
     ${pl.length?shRow({on:'catchPaperSheet()',t:'Tonight’s paper · catch-up words',d:pl.length+' word'+(pl.length===1?'':'s')+' to write out by hand'}):''}
@@ -95,11 +96,14 @@ function catchLadderSheet(){
     <div class="sacts">${cl?`<button class="btn ghost" onclick="shClose();tmCrashStart()">Write ${cl}</button>`:''}<button class="btn ghost" onclick="shClose();setOpen('stratCard')">How many join a day · Settings</button></div>`);
 }
 function catchOwnedSheet(){
-  const o=catchOwned();
-  catchSheet('catch-o',catchHead('B1 L1–L8 · already owned')+`<div class="helpb"><p>${o.done} of the ${o.n} words of Book 1 Lessons 1–8 are marked known and parked. They are asked again after about three months, and only then is any of them proved.</p></div>
-    ${catchList('Not parked',o.left)}
-    ${o.left.length?`<div class="sacts" id="catchOwnActs"><button class="btn ghost" onclick="catchOwnAsk()">Mark all as known</button></div>`:''}`);
+  const o=catchOwned(), a=o.seen.length, b=o.bare.length;
+  const rest=a&&b?`The review of the older books asks ${a} of the others when they are due. The other ${b} ${b===1?'is':'are'} asked nowhere until you mark them.`:a?'The review of the older books asks the others when they are due.':'The others are asked nowhere until you mark them.';
+  catchSheet('catch-o',catchHead(o.t+' · before the crash course')+`<div class="helpb"><p>${o.done} of these ${o.n} words are marked known and parked. They are asked again after about three months, and only then is any of them proved.</p>${o.left.length?`<p>${rest}</p>`:''}</div>
+    ${catchList('Asked nowhere',o.bare,12)}${catchList('In the review of the older books',o.seen,12)}
+    ${o.left.length?`<div class="sacts" id="catchOwnActs"><button class="btn ghost" onclick="catchOwnTry()">認字 · try ${Math.min(20,b||a)} of them</button><button class="btn ghost" onclick="catchOwnAsk()">Mark all as known</button></div>`:''}`);
 }
+/* do I know them? a round of 認字 on up to twenty that are not parked, of those asked nowhere where there are any: a miss goes on the hard list, as in every round */
+function catchOwnTry(){const o=catchOwned();shClose();drillRun('rec',shuf((o.bare.length?o.bare:o.left).map(w=>w.id)).slice(0,20),'認字 · before the crash course','catch');}
 /* Mark all as known asks in the sheet before it parks the words for three months */
 function catchOwnAsk(){
   const a=document.getElementById('catchOwnActs'), n=catchOwned().left.length; if(!a)return;

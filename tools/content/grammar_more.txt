@@ -471,7 +471,7 @@ n: 我弟弟什麼都不怕，就是怕黑。 | My little brother isn't afraid o
 q: 你什麼都會做，就是不會做飯嗎？ | You can do everything except cook?
 m: 她對什麼都很講究，就是穿得很隨便。 | She's particular about everything, except that she dresses any old how. | g34-8
 
-## g36-5 寧可…，也要…
+## g36-5 寧可…，也要… / 也不…
 u: 他寧可少賺一點，也要用天然的方式種(zhòng)菜。 | He would rather earn a little less and grow his vegetables the natural way.
 n: 我寧可餓肚子，也不吃那家店的東西。 | I would rather go hungry than eat anything from that place.
 n: 我寧可週末不出門，也要把功課寫完。 | I would rather stay in all weekend than leave my homework unfinished.

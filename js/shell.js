@@ -128,7 +128,7 @@ function countUp(root){
   (root||document).querySelectorAll('[data-count]').forEach(el=>{
     const to=parseFloat(el.dataset.count)||0, suf=el.dataset.suf||'', t0=performance.now(), dur=200;
     if(!animOn()||to===0){el.textContent=to+suf;return;}
-    (function f(t){const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f);})(t0);
+    (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)), e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f);})(t0);
   });
 }
 function ringSvg(frac,size,stroke,cls){
@@ -318,8 +318,11 @@ function shLessonProgress(ln){
   ws.forEach(w=>{if(MODES.some(m=>{const c=S.cards[cardId(w.id,m)];return c&&c.st!==undefined;}))started++;});
   return {started,total:ws.length};
 }
+/* each tab opens where he is: Drill on the lesson named (at the start, the one whose test is nearest), Grammar on the one class is on, the Brain,
+   the Library and the pattern pairs on its book. At every start, and when he says himself where he is */
+function shTabsAt(drill){const l=shLesson();drillLesson=drill||l;gramLesson=l;brainScope=libBook=WP.book=bookOf(l);}
 function shSetLesson(v){
-  v=Math.min(MAX_LN,Math.max(1,v|0)); S.settings.curLesson=v; try{drillLesson=v;}catch(e){}
+  v=Math.min(MAX_LN,Math.max(1,v|0)); S.settings.curLesson=v; shTabsAt(v);
   ksStart(); save(); shCourse(); if(view==='home')renderHome(); if(view==='set')renderSet();
 }
 /* ---------- the first run: a device with no deck (js/boot.js, bootFresh) ---------- */
@@ -343,7 +346,7 @@ function shWelcome(){
 function shWelcomeDone(){
   const ln=Math.min(MAX_LN,Math.max(1,WELCOME.ln|0)), name=WELCOME.name.trim();
   if(name)S.settings.userName=name;
-  S.settings.curLesson=ln; try{drillLesson=ln;}catch(e){}
+  S.settings.curLesson=ln; shTabsAt(ln);
   delete S.settings.welcome;
   /* the term is the rest of this book, with no dates; its first set is open at once, so there is something to study */
   S.term=tmBlank(ln,bookRange(bookOf(ln))[1]); S.term.lessons[ln].o1=tmToday(); S.term.live=ln;

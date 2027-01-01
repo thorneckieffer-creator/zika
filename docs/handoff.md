@@ -21,6 +21,7 @@ His tests are on 4, 8, 15 and 21 January, and he studies from the live app. **Wh
 - **v121, one frame for a round**: grammar questions, 句子 and 句型 have one top line, one way out, and **Next always in the same place at the foot**; what he missed is shown whole at the end, and on the iPad a round no longer scrolls. Changes nothing saved.
 - **v122, every other drill in the same frame.** Where he marks himself, the mark is the last tap: no Next after it. Every end names what he missed, 口說, 閱讀 and Your slips too. Changes nothing saved.
 - **v123, 排一排 takes every right order** (我明天去 and 明天我去): 2,369 other orders of 1,540 sentences, written by one reader and judged by a second. No native speaker has read them. Changes nothing saved.
+- **v124, small faults**: the switches Recognize and Write are gone from Settings (they did not do what they said), the words before the crash course have a round in Catch-up and its sheet says which of them nothing asks, every tab of a new device opens at the lesson class is on, long words fit after a check, Undo of an added word holds on every device, 寧可…，也要… has 也不… in its name too, a pattern’s box takes the accent’s colour, and the parts of a character stand together. Changes nothing saved.
 
 ## What is still his to do
 

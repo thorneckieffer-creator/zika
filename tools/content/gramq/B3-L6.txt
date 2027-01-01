@@ -48,7 +48,7 @@ yes: Your bag is packed, the hotel is booked, and your boss has given you the da
 say: Your new room is big, quiet and cheap, and it is next to the school. But it has no window. Tell a friend about it. | 我的新房間什麼都好，就是沒有窗戶。 | 房間很大，也很安靜，什麼都好，就是沒有窗戶。
 say: Your teacher has told a story and asks if you understood it. You did, from the beginning on, but her very last sentence was too fast for you. | 老師，我什麼都聽懂了，就是最後一句沒聽懂。 | 前面我什麼都聽懂了，就是最後那一句太快，沒聽懂。
 
-== g36-5 | 寧可…，也要…
+== g36-5 | 寧可…，也要… / 也不…
 cond: You don’t like the first thing, but you accept it. After 也要 comes what matters more to you; after 也不 comes what you refuse.
 miss: when there was no choice to make, or with the two swapped
 no: Class starts in an hour, and your home is five minutes away. Your phone is still on your bed, so you turn round. | 我寧可遲到，也要回去拿手機。 | You have plenty of time. You don’t have to come late to get the phone. | 時間還早，我回去拿手機。

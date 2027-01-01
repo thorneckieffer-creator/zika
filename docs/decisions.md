@@ -4,6 +4,23 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v124, four small faults that were only written down
+
+Prompt 17, part F, item 4: the list "Known and left" of [roadmap.md](roadmap.md). Each was made to happen first, then put right; each has a step in `tools/snap/taps/knownbugs.mjs`.
+
+- **The switches Recognize and Write are gone, not repaired.** Switched on, they made no cards for the words already there, and switched off they stopped a word of the term from being written, which nothing in Settings said. Since the writing ladder came (v64) what is asked is decided by the schedule and by the two numbers of Card strategy, so a repaired switch would be a second answer to the same question. A deck that still carries `settings.modes` keeps it, unread; an older release on another device puts its own default in when it is missing.
+- **The words before the crash course have a way to be asked.** They sit in the deck, and no list served the ones without a reading grade: the older books' review takes only words that have one, and the crash course starts after them. Serving them by themselves would be new work every day that he did not choose, so the row in Catch-up says what they are, says how many the review asks when they are due and how many nothing asks, and offers a round of 認字 on up to twenty of the second kind. One rule says which are which, for the sheet and for the review (`oldAsks`, js/core.js). A miss goes on the hard list, as in every round. The next hour named under "nothing is waiting" no longer counts cards that nothing serves.
+- **The row is worked out from where the crash course starts,** not from "Lessons 1 to 8", which was true of the first range only.
+- **The older books' review says "N today"**, counted from the day's log, where it said "N done", counted from the moment the page was loaded.
+- **An answer that is too tall gives up its parts in a fixed order** (`tmSitFit`): after a check, where his own strokes stand above it, the 搭配 line, then the size of his strokes, then the large line over the stroke boxes of a long word; on a new word the phrases, then the breakdown of a word of five characters. Of the 71 words of four characters or more two still scroll after a check at 1180 × 796, 世界麵包大賽 and 貨比三家不吃虧: cutting more would take away what he came to compare.
+- **Undo names the word it takes out** (a class word just taken, a word just added from the dictionary), so that another device drops it as well; Delete did this since v102.
+- **Two more that a reader of the grammar found.** 寧可…，也要… (Book 3 Lesson 6) also teaches 寧可…，也不…, and its name and its pattern line now say both; its id is the same. The box a pattern stands in is in the accent he chose, where it stayed green: green says "learned or correct", and a pattern is neither. By day its words are in ink, because an accent's own colour on its own tint is under 4.5 : 1. With the Classic accent nothing looks different.
+- **The parts of a character stand together.** In the breakdown on an answer the part that gives the meaning (氵 in 漫) was pulled away from the others: its class, `meaning`, is also the class of the English under a word, which is centred with margins of its own.
+- **著, 急著 and 睡著 have their simplified form** (着, 急着, 睡着), so that Library → Trad ≠ Simp lists them as their entry does (`tools/content/book12_fixes.txt`).
+- **Every tab opens where the class is, from the first minute.** On a new device Grammar, the Brain, the Library and the pattern pairs stood at Book 1 Lesson 1 until the app was opened again, because only the start set them; the welcome and the class sheet moved Drill alone. One function sets all five now (`shTabsAt`, js/shell.js), at the start, after the welcome and when he says which lesson the class is on.
+- **A number that counts up starts at nought.** At the end of a session it could show a minus for one frame: the browser's time of the frame may lie before the moment the count was started (`countUp`).
+- **The two weeks were lived once more, at the iPad's size** (3 to 18 January, on the copy of his deck): nothing makes one wait, and the parts of a character were the one fault found.
+
 ## 2027-01-02 — v123, 排一排 takes every right order
 
 Prompt 17, part F, item 3. "我明天去" built as "明天我去" was marked wrong, and so taught that it is.

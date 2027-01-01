@@ -197,7 +197,7 @@ function libTriage(ln,dlg){shClose();startTriage(ln,dlg);}
    write (three days out); otherwise it is met today and written from memory in today's set (tmWrite). */
 function libTryFirst(ln){
   const ids=(LESSON_WORDS[ln]||[]).filter(w=>!tmSkips(w)&&!tmWordSt(w.id)).map(w=>w.id);
-  drillDictRun(ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln),'lib');
+  drillRun('dict',ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln),'lib');
 }
 
 /* ---------- TRIAGE (the older books) ---------- */
@@ -214,7 +214,7 @@ function triageAct(a){
   if(!tri)return;
   const wid=tri.list[tri.i];
   /* 'learn' takes a word off the hard list, and a card that was only marked by hand starts over as a new one */
-  if(wid&&a==='learn'){ if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid); MODES.forEach(m=>{const cid=cardId(wid,m), k=knOf(S.cards[cid],m==='prod'&&knStar(wid));if(S.settings.modes[m]&&k&&k.h)S.cards[cid]={};}); }
+  if(wid&&a==='learn'){ if(isHard(wid))S.hard=S.hard.filter(x=>x!==wid); MODES.forEach(m=>{const cid=cardId(wid,m), k=knOf(S.cards[cid],m==='prod'&&knStar(wid));if(k&&k.h)S.cards[cid]={};}); }
   if(!wid)return;
   tri.acts=tri.acts||{}; if(tri.acts[wid])tri.n[tri.acts[wid]]--; tri.acts[wid]=['hard','learn','know','mast'].includes(a)?a:'skip';
   if(a==='hard'){trackWord(wid);addHard(wid);S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);tri.n.hard++;}

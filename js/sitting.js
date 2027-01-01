@@ -160,18 +160,27 @@ function tmFront(w,peek,onPeek,on){
    arrive, in the middle of the card's flip, and a turning card is drawn shorter than it is. */
 function tmSitFit(){
   if(view!=='rev'||!matchMedia('(min-width:900px) and (max-height:900px)').matches)return;
-  const st=document.querySelector('#vRev .stage.ts'), g=document.querySelector('#vRev .grades'), box=st&&st.querySelector('.us-box'), w=box&&byId[box.dataset.w];
-  if(!w||!g)return;
+  const st=document.querySelector('#vRev .stage.ts'), g=document.querySelector('#vRev .grades'); if(!st||!g)return;
+  const box=st.querySelector('.us-box'), w=box&&byId[box.dataset.w], all=box&&box.outerHTML;
   let top=0; for(let e=st;e;e=e.offsetParent)top+=e.offsetTop;
-  const room=innerHeight-top-parseFloat(getComputedStyle(g).marginTop)-g.offsetHeight-1, all=box.outerHTML;   /* 1: the sizes are whole pixels */
-  if(st.offsetHeight<=room)return;
-  for(let n=box.querySelectorAll('.us-row').length-1;n>=0;n--){
+  const room=innerHeight-top-parseFloat(getComputedStyle(g).marginTop)-g.offsetHeight-1, fits=()=>st.offsetHeight<=room;   /* 1: the sizes are whole pixels */
+  if(fits())return;
+  /* with his own strokes above it the left column is the tall one: there the 搭配 go, which the phrases beside them say as well, then his boxes get
+     smaller (.tight), and for a word of six characters the line in large type goes: its stroke boxes stand right under it (.bare) */
+  const mine=st.querySelector('.pd-back'), co=st.querySelector('.sn-collo');
+  if(mine){if(co)co.remove();if(fits())return;st.classList.add('tight');pdFit();if(fits())return;st.classList.add('bare');if(fits())return;st.classList.remove('bare');}
+  for(let n=w?box.querySelectorAll('.us-row').length-1:-1;n>=0;n--){
     st.querySelector('.us-box').outerHTML=usBlock(w,false,n);
-    if(st.offsetHeight<=room)return;
+    if(fits())return;
   }
-  /* a hard new word also has its parts: there the phrases give way whole rather than push the buttons off the screen */
-  if(st.querySelector('.sd-learn')){st.querySelector('.us-box').remove();return;}
-  st.querySelector('.us-box').outerHTML=all;
+  /* a hard new word also has its parts: there the phrases give way whole rather than push the buttons off the screen, and after them
+     the breakdown, which for a word of five characters says the same parts again */
+  if(st.querySelector('.sd-learn')){
+    if(box)st.querySelector('.us-box').remove();
+    const side=st.querySelector('.ts-side'); if(!fits()&&side)side.remove();
+    return;
+  }
+  if(w)st.querySelector('.us-box').outerHTML=all;
 }
 /* A card's parts, for a write; rfParts (js/refresh.js) answers the same for a flashcard: tag and rec (the chip), where (the
    top line's right end), front, back, show (the button under the front) and grades (what is under the back). */
@@ -300,7 +309,7 @@ function tmSitDone(el,p){
     ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
       ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}${(GRAMMAR[ev.l]||[]).length?', then the lesson’s patterns':''}`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
-    weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}','rev')`):'',
+    weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillRun('dict',tmWeakest(20),'Extra writes · the weakest ${weak.length}','rev')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
   if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
   const reh=ev?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1, did1=reh>=0&&rhDid(rhTitle(ev)); if(did1)offers.push(offers.splice(reh,1)[0]); else if(reh>0&&tmNum(ev.day)-tmNum(today)<=1)offers.unshift(offers.splice(reh,1)[0]);   /* the day before, its rehearsal is the first of them; done today already, the last */

@@ -51,10 +51,10 @@ function mtApply(wid,r){
   /* how long the word had held goes on from here (js/know.js): ★ is a write of today that was right, any other pile one
      that was not, and a pile of a word he cannot read says as much of its reading. A word with nothing proved keeps an empty card. */
   const next=(way,g)=>{const id=cardId(wid,way), k=knOf(S.cards[id],way==='prod'&&knStar(wid));return g===3||k&&(k.y||k.b)?{k:knNext(k,g,tmToday(),way==='prod'?tmSeen(S.cards,wid,tmToday()):sdSeen(wid))}:{};};
-  if(r==='m'){const n=next('prod',3);markMastered(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],n);return;}
+  if(r==='m'){const n=next('prod',3);markMastered(wid);Object.assign(S.cards[cardId(wid,'prod')],n);return;}
   const w=next('prod',1), rd=next('rec',r==='h'||r==='s'?1:2);
-  if(r==='r'){trackWord(wid);if(S.settings.modes.prod)S.cards[cardId(wid,'prod')]=w;return;}
-  untrackWord(wid);trackWord(wid);if(S.settings.modes.prod)Object.assign(S.cards[cardId(wid,'prod')],w);if(S.settings.modes.rec)Object.assign(S.cards[cardId(wid,'rec')],rd);
+  if(r==='r'){trackWord(wid);S.cards[cardId(wid,'prod')]=w;return;}
+  untrackWord(wid);trackWord(wid);Object.assign(S.cards[cardId(wid,'prod')],w);Object.assign(S.cards[cardId(wid,'rec')],rd);
   if(r!=='l')addHard(wid);
   if(r==='h'){S.pick=S.pick||[];if(!S.pick.includes(wid))S.pick.push(wid);}
 }
@@ -114,11 +114,9 @@ function mtRenderBase(){
 function mtRenderLookup(){
   try{if(!MT.revealed)return;const T=mtGet(),wid=T.order[T.i];const st=document.querySelector('#vDrill .stage');if(wid&&st&&!st.querySelector('.lookup'))st.insertAdjacentHTML('beforeend',lookupRow(byId[wid].t));}catch(e){}
 }
-/* B1 L1–L8 are owned: every word not parked yet is marked known, ★ (the sheet that offers it asks first) */
+/* the lessons before the crash course: every word not parked yet is marked known, ★ (the sheet that offers it asks first) */
 function mtOwnEarly(){
-  let n=0;
-  WORDS.filter(w=>w.l<=8&&!isName(w)).forEach(w=>{if(!(MODES.some(m=>(S.cards[cardId(w.id,m)]||{}).mastAt))){markMastered(w.id);n++;}});
-  S.hard=(S.hard||[]).filter(x=>byId[x].l>8); save(); toast(n+' words parked');
+  const left=catchOwned().left; left.forEach(w=>markMastered(w.id)); toast(left.length+' words parked');
   shRepaint();
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

@@ -426,10 +426,7 @@ function bootStart(){
   tmDayTurn();   /* notes which day the app started on */
   sdLoad();      /* a session the app was closed in goes on (js/study.js) */
   laLoad();      /* and so does a round of practice (js/again.js) */
-  /* each tab opens where the term is: Drill on the lesson whose test is nearest, Grammar on the lesson class is on,
-     the Brain, the Library and the pattern pairs on its book */
-  try{drillLesson=tmNearestTest();}catch(e){drillLesson=S.settings.curLesson||drillLesson;}
-  try{gramLesson=shLesson();brainScope=libBook=WP.book=bookOf(shLesson());}catch(e){}
+  {let near=0;try{near=tmNearestTest();}catch(e){} try{shTabsAt(near);}catch(e){}}
   try{tabsSync();tabIntoView();if(view==='set')renderSet();}catch(e){}
   /* ---------- start ---------- */
   try{shLook();if(view==='home')renderHome();else if(view==='set')renderSet();}catch(e){console.error(e);}

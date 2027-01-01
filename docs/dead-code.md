@@ -101,7 +101,7 @@ The harness never calls these 112, but each has a caller that leads back to a sc
 | `listen` | `lsRate` ← 164 · `lsNextItem` ← 199 |
 | `marks` | `txLook` ← 59 · `txRest` ← 99 |
 | `merge` | `mgUnAt` ← 293 |
-| `mtest` | `mtRestart` ← 36 · `mtOwnEarly` ← catchup:108 |
+| `mtest` | `mtRestart` ← 36 · `mtOwnEarly` ← catchup:110 |
 | `my-words` | `myFillMissing` ← 243 · `mySetKind` ← 409 · `myListOnly` ← 239 · `myPick` ← 456 · `myNewTopic` ← 457 · `myUseAlt` ← 518 · `myParse` ← 565 · `mySaveMany` ← 485 · `myTopicRename` ← 588 · `myTopicNew` ← 590 |
 | `pad` | `pdCanvas` ← 131 · `pdFinger` ← 107 · `pdNote` ← 106 · `pdUndo` ← 44 · `pdClear` ← 44 · `pdPaint` ← 144 · `pdTake` ← boot:254 · `pdFixGo` ← boot:251 · `pdFixAgain` ← 231 · `pdCopy` ← settings:109 |
 | `refresh` | `rfToWrite` ← 170 · `rfPick` ← 183 |

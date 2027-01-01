@@ -110,7 +110,7 @@ function renderRevSession(){try{
   const el=document.getElementById('vRev');
   if(cur){
     const run=SES.run, show=run>=3, pop=show&&run!==SES.lastRun; SES.lastRun=run;
-    el.insertAdjacentHTML('afterbegin',`<div class="srow"><span class="small muted">${SES.n} done</span>${show?`<span class="runchip ${pop?'pop':''}">${run} in a row${run>=10?' ✦':''}</span>`:''}</div>`);
+    el.insertAdjacentHTML('afterbegin',`<div class="srow"><span class="small muted">${oldDoneToday()} today</span>${show?`<span class="runchip ${pop?'pop':''}">${run} in a row${run>=10?' ✦':''}</span>`:''}</div>`);
   } else if(SES.n>0){
     const done=el.querySelector('.card.done'); if(!done)return;
     const acc=Math.round((SES.g[3]+SES.g[4])/SES.n*100), mins=Math.max(1,Math.round((Date.now()-SES.t0)/60000));

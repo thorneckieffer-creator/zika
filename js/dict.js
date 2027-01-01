@@ -276,7 +276,7 @@ function dcAdd(){
     if(dcIsOpen()&&dcTop()===t){const box=document.getElementById('dcMy'); if(box)box.innerHTML=dcMine(dcModel(t));}};
   if(r.dup){paint();return;}
   save(); paint();
-  toast('Added '+esc(t)+' to My words',{action:'Undo',ms:7000,onAction:()=>{const d=myDeck(); delete d.w[r.id]; for(const k in d.c)if(k.split(':')[0]===r.id)delete d.c[k]; save(); paint();}});
+  toast('Added '+esc(t)+' to My words',{action:'Undo',ms:7000,onAction:()=>{const d=myDeck(); myGone(r.id,1); delete d.w[r.id]; for(const k in d.c)if(k.split(':')[0]===r.id)delete d.c[k]; save(); paint();}});
 }
 
 /* ---- the search (the Library's box): the dictionary by pinyin without tones and by meaning. Built once, in slices

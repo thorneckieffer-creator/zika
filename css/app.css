@@ -151,7 +151,7 @@ details.guide .gd p{margin-bottom:8px}
 .stage .bigzh{font-size:78px;line-height:1.25;font-weight:500}
 .stage .hint{color:var(--mut);font-size:var(--fs1)}
 .stage .pyline{font-size:var(--fs4);font-weight:500}
-.stage .meaning{font-size:var(--fs3);max-width:480px;margin:0 auto;color:var(--ink)}
+.stage .meaning:not(.apart){font-size:var(--fs3);max-width:480px;margin:0 auto;color:var(--ink)}
 .stage .pos{font-size:var(--fs1);font-weight:700;color:var(--mut)}
 .stage .simpnote{font-size:var(--fs1);color:var(--plum)}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
@@ -349,7 +349,8 @@ select.vsel{max-width:230px;padding:8px 8px;border:1px solid var(--line);border-
 .tonebtn{font-size:var(--fs3)!important;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .revealbox{border-top:1px dashed var(--line2);margin-top:12px;padding-top:12px}
 .gp-head{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;font-size:var(--fs2)}
-.patline{font-size:var(--fs1);color:var(--acc);background:var(--accT);border-radius:var(--r);padding:8px 12px;margin:4px auto;max-width:560px}
+.patline{font-size:var(--fs1);color:var(--brandInk);background:var(--brandT);border-radius:var(--r);padding:8px 12px;margin:4px auto;max-width:560px}
+html[data-accent] .patline{color:var(--ink)} /* by day an accent's own colour on its own tint is under 4.5 : 1 */
 .notebox{font-size:var(--fs1);border-radius:var(--r);padding:8px 12px;margin-top:8px;text-align:left}
 .notebox b{font-weight:700;margin-right:4px;font-size:var(--fs1)}
 .notebox.tw{background:var(--accT);color:var(--acc)}
@@ -1830,6 +1831,7 @@ body.focus .sd-ask,body.quiet .sd-ask{top:calc(env(safe-area-inset-top) + 8px)} 
 .sd-learn{display:grid;gap:8px;justify-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--tint);text-align:center}
 @media (min-width:900px) and (max-height:900px){   /* on an iPad on its side: at the head of the right column */
   .stage.ts:has(>.sd-learn){grid-template-rows:auto 1fr auto}
+  .stage.ts.tight .rv-main{gap:4px} .stage.ts.tight .stroketools{margin:0} .stage.ts.bare .bigzh,.stage.ts.bare .stroketools{display:none}
   .stage.ts>.sd-learn{grid-column:2;grid-row:1;margin:0 0 4px 24px;padding-bottom:8px;gap:4px}
   .stage.ts:has(>.sd-learn)>.rv-main{grid-row:1/3}
   .stage.ts:has(>.sd-learn)>.ts-side{grid-row:2/4}
