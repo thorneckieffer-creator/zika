@@ -2,6 +2,15 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-31 — v112, Lessons 1 to 4 against the publisher's volume
+
+Every page of volume 3-1, beside what the app says ([content.md](content.md#corrections)). These cards have been studied since 1 December, so what changed on them is listed in [handoff.md](handoff.md).
+
+- **A pattern line shows every shape the book teaches.** Eight of ours showed fewer, among them: 弄 with only a noun after it (弄晚飯), 受到影響 without a source, 不管 with A 還是 B, 很講究 with the thing behind it, 幸虧 with 才, 不但…而且還.
+- **A trap may not forbid what the book allows.** 一千塊不到 is said; 一般來說 may stand after the place or the time; 死了 goes with a few good feelings (高興死了). The traps now name the safe form for a test and say the other exists. Nor may it forbid what the app itself says: the checker's first look found 算是 "never" before 不 over the model 算是還不錯, and 弄 with "nothing between" over 弄不清楚. Every "never" and "always" is now searched for in the app's own sentences first.
+- **恐怕 is a guess and 怕 is a fear**: the card and its trap now name both, because the two are the commonest mix-up of 1.4.
+- **A slip of the source is not copied.** "To fret over with", "bath in", a missing space, "Points" without saying which: six glosses are put into plain English, and each says in the file what was wrong.
+
 ## 2026-12-31 — v111, Lessons 7 and 8 against the publisher's volume
 
 Every page of volume 3-2 for the two lessons, beside what the app says ([content.md](content.md#corrections)).

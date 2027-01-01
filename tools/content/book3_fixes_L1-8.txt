@@ -26,3 +26,22 @@ w1765 | m | name of a man, a famous baker from Taiwan | name of a man, a famous 
 w1769 | t | EMBA（高級管理人員工商管理碩士） | EMBA（高級管理人員工商管理碩士） | kept: the printed book has the long form; the volume lists the four letters
 w1769 | p | EMBA (gāojí guǎnlǐ rényuán gōngshāng guǎnlǐ shuòshì) | EMBA (gāojí guǎnlǐ rényuán gōngshāng guǎnlǐ shuòshì) | kept: the reading of the long form
 w1769 | s | EMBA（高级管理人员工商管理硕士） | EMBA（高级管理人员工商管理硕士） | kept: the same
+
+# == Lesson 1 (31 December 2026)
+w1245 | m | to audit,to sit in (on a class) | to audit, to sit in (on a class) | a space was missing
+w1246 | m | Points | points, marks (in a test) | the gloss did not say which points
+w1276 | m | to worry about, to fret over with | to worry about, to fret over | "over with" is a slip in the volume
+
+# == Lesson 2 (31 December 2026)
+w1312 | m | anniversary | a store's anniversary sale; anniversary | in the lesson, and in Taiwan, it is the big sale
+
+# == Lesson 3 (31 December 2026)
+w1372 | m | to be blazing hot | the sun is blazing; to be blazing hot | it is the sun that is out, on a cold day too
+
+# == Lesson 4 (31 December 2026)
+w1432 | p | gānggang | gānggang | kept: the volume's pinyin; its own zhuyin has both syllables in the first tone
+w1453 | m | to steep (tea)to soak oneself in, i.e., to bath in | to steep (tea); to soak in, to bathe in (a hot spring) | two meanings had run together
+w1458 | p | gǔjī | gǔjī | kept: the volume's pinyin and Taiwan's dictionary; its zhuyin differs
+w1463 | p | dàodì | dàodì | kept: the volume's pinyin and Taiwan's dictionary; its zhuyin differs
+w1471 | p | dāi | dāi | kept: the volume's pinyin and Taiwan's dictionary; its zhuyin differs
+w1476 | m | to leave behind | to leave behind | kept: "to stay on" is a use of it too, but beside 待 (to stay, to remain) in the same lesson two answers of one question would be right

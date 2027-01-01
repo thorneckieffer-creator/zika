@@ -481,7 +481,7 @@ side: 到 | 我把這些書搬到樓上。 | I moved these books upstairs: same 
 
 == yiban | 一般／一般來說 | 3.2 → 3.2
 choices: 一般 / 一般來說
-test: 一般來說 opens the sentence, with a comma, and covers the whole statement; 一般 sits after the subject, before the verb, or before a noun (一般人, 一般的).
+test: 一般來說 covers the whole statement and usually has a comma after it; 一般 sits after the subject, before the verb, or before a noun (一般人, 一般的).
 points: 一般來說=g32-1
 side: 一般來說 | 一般來說，台灣人吃晚飯吃得比較早。 | Generally speaking, people in Taiwan eat dinner early.
 side: 一般 | 我一般七點吃晚飯。 | I usually eat dinner at seven.

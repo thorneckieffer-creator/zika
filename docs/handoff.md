@@ -4,7 +4,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. **On `main` and not pushed: v111** (prompt 19, below); it waits for his yes. The branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac.
+**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. **On `main` and not pushed: v111 and v112** (prompt 19, below); they wait for his yes. The branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac.
 
 What is still his to do:
 
@@ -71,8 +71,9 @@ Runs beside prompt 18, each in a worktree of its own (`book3-check`, `book3-new`
 
 - **Release A, Lessons 5 and 6: parked on the branch `prompt-19-wip`, not on `main`. The checker failed it three times, and after the third it goes round again only on his word.** The three: 像 shown as 象 on every screen; Today's "trad ≠ simp" still counting 像, and a test line that pushed Next out of sight at 1180 × 796; a stray "…" in that same line. Each is put right on the branch, but no checker has seen the last state. What it changes: the meaning of 塞車 (a traffic jam first, the internet second), the simplified form of 想像, 熟 also "cooked through", and …不說 (6.2) for complaints only. **Until it lands, the app still has the old four.** Lesson 5's eight cards agree with the book as they are.
 - **Release B, Lessons 7 and 8: v111.** Built from `main`, without A. Changed: the card of 各 V 各的 (7.2) and its trap, the trap of 不再…了 (7.7), the word page of 因此, and the meanings of 緊張, 送, 煩 and 改變. No reading, no written character and no spoken line changed ([decisions.md](decisions.md), [content.md](content.md#corrections)).
+- **Release C, Lessons 1 to 4: v112.** On cards already studied: ten explanations say more or say it better (1.4 恐怕, 1.7 不管, 2.1 一般來說, 2.2 弄, 3.1 受到…影響, 3.2 幸虧, 3.4 是…可是, 3.6 死了, 4.1 不但…還, 4.8 講究), eight of them with a fuller pattern line; eleven traps are put right (1.2, 1.4, 1.7, 2.1, 2.2, 3.3, 3.4, 3.6, 4.1, 4.6, 4.8); six meanings are in plain English (旁聽, 分, 擔心, 週年慶, 出大太陽, 泡). No answer a card asks for changed.
 - **The page list** is `~/.cache/zika-book3/pages-19.md`, outside the repository: a line for every page, picture and grammar point of volumes 3-1 and 3-2, with what it gave and which release carries it.
-- **Next:** Release C (Lessons 1 to 4), then D (what is thin).
+- **Next:** Release D (what is thin).
 
 ## v105: the automatic backup, a copy a day in the room
 
