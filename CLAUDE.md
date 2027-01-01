@@ -4,7 +4,7 @@ A PWA with no build step for studying *A Course in Contemporary Chinese* (當代
 
 **Read [docs/master-plan.md](docs/master-plan.md) first.** It is Thorne's plan of 21 November 2026 as he changed it on 10 December: what is being built, in what order, and how to work. Where it and any other note disagree, it wins.
 
-**Since 10 December 2026 the app is built for one learner, Thorne, for one term** (Book 3, 1 December 2026 to 26 February 2027). The only open work is the term system ([docs/term-system.md](docs/term-system.md)). Other users, the backend and the voice rebuild are parked where they stand: delete nothing of theirs, and work on none of it until he says so.
+**Since 10 December 2026 the app is built for one learner, Thorne, for one term** (Book 3, 1 December 2026 to 26 February 2027). The only open work is the term system ([docs/term-system.md](docs/term-system.md)) and the prompts he writes for it ([docs/prompts/README.md](docs/prompts/README.md)). Other users, the backend and the voice rebuild are parked where they stand: delete nothing of theirs, and work on none of it until he says so.
 
 **Then, at the start of a session:** [docs/handoff.md](docs/handoff.md) (what is live, what waits for him, what is next) and [docs/roadmap.md](docs/roadmap.md) (what is open). **Only when the work needs it:** the notes of the area you work in (below), [docs/layout.md](docs/layout.md) (what every file is for), [docs/decisions.md](docs/decisions.md) (why it is built this way), [docs/dead-code.md](docs/dead-code.md). **`docs/archive/` is not read** unless you are looking for history: what is there is no longer true or is done.
 
@@ -80,6 +80,7 @@ And on content (same day): the app stands on its own material. The textbook's di
 - **A round has the screen to itself on a phone** (v97): a screen he answers on is named in `bootBusy()` (`js/boot.js`), which hides the header and the tabs through `shQuiet()`; its way out is in sight without scrolling (a new one: in its top line). Large files wait for the first card (`shWarm`).
 - **No screen says what was left undone** (v92, his word: "it's up to me how much I get done each day"): no total for a day, no count of what is left, no missed day, no streak. What waits is said only in Today's "Everything waiting". Every answer, in any drill, is logged with `sdAnswer` before its card changes ([docs/study-data.md](docs/study-data.md)).
 - **Record before, check after.** `node tools/snap.mjs record`, make the change, `node tools/snap.mjs check`. A change that is not meant to alter behaviour must come back identical; one that is must differ only where intended.
+- **No `id` in `manifest.webmanifest`**: it would change the identity of already-installed copies.
 - The files in `data/` are single enormous lines. Never read them whole; grep with `cut -c1-300`, and read or write them through `tools/applib.py`.
 - Everything on screen is book by book ("Book 2 · Lesson 7"). The internal lesson index (`w.l`) is a private key: never print it.
 

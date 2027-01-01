@@ -10,7 +10,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The clean-up (prompt 20, parts 1 to 3) is committed on `main` and not pushed:** only notes, `.gitignore` and the list of dead code ([dead-code.md](dead-code.md)). No file a device loads has changed, so it needs no version number and no checker. Everything taken out of the folder is in `~/Desktop/zika-archive/cleanup-2027-01/`: `keep/` has the bundle of every branch and its `README.txt` with the commands to bring one back; `trash/` is his to empty.
 
-He has the Lesson 5 test on Monday 4 January and studies from the live app: no release before it that is not asked for.
+He has the Lesson 5 test on Monday 4 January and studies from the live app. **Anything that changes the saved deck waits until after it**; prompt 17's Release A, which changes none, may be offered before.
 
 ## What is still his to do
 
@@ -25,7 +25,7 @@ This list is the current one; "Waiting on Thorne" in the master plan is from Nov
    - `zika-ask-teacher.txt`: 40 lines on the Chinese of Lessons 5 to 8, worst first.
    - `zika-sentences-to-check….txt` and `zika-pairs-to-check….txt`: one of each for Lessons 1 to 4 together, then one of each a lesson, L5 to L12, the writers' doubts at the end.
    - `zika-class-to-check.txt`, `zika-class-words-to-check.txt`: from his class notes.
-6. **The pinyin corrected in v104** under the grammar examples: [archive/grammar-pinyin-v104.md](archive/grammar-pinyin-v104.md). Nobody has read the list yet.
+6. **The pinyin corrected in v104** under the grammar examples: [archive/grammar-pinyin-v104.md](archive/grammar-pinyin-v104.md). Nobody has read the list yet. For him to know besides: in v81 the tone of 一 and 不 was put right in 33 lines he had already seen (一半, 一塊, 一切, 不見了, 一兩 now read yíbàn, yíkuài, yíqiè, bújiànle, yìliǎng).
 7. **The final exam's date**, once his teacher has said: Settings → Term schedule.
 8. **After a week of writing on the screen:** Settings → Study → Writing on the screen → Copy for tuning; the limits in `js/marker.js` are set from that.
 9. **A yes to push the clean-up**, then the two old branches on GitHub, and the things in [dead-code.md](dead-code.md) that work but that he may not want.
@@ -42,7 +42,7 @@ This list is the current one; "Waiting on Thorne" in the master plan is from Nov
 
 1. **Prompt 17**, grammar that sticks ([prompts/17-grammar-that-sticks.md](prompts/17-grammar-that-sticks.md)), and with it the small things the checker of v113 and v114 left for it ([roadmap.md](roadmap.md#content)). It starts by making a fresh harness recording: the one in `~/.cache/zika-snap/zika/golden` is v105's.
 2. **Prompt 20, part 4**, after 4 January: the dead code taken out.
-3. **From 18 January**, Kate's credits are refilled (3,068 left until then, `tools/voice_say.py report`): the rest of Lesson 5's sentences, then 6, 7 and 8 ([prompts/16-kate-says-everything.md](prompts/16-kate-says-everything.md)). The sentences v113 added are not in her voice yet.
+3. **From 18 January**, Kate's credits are refilled (3,068 left until then, `tools/voice_say.py report`). **First the words of Lessons 9 to 12**, Lesson 9 before the others: 289 words and 118 characters have no clip of hers, and Lesson 9 is asked from 19 January ([voice.md](voice.md#sentences-in-her-voice-v104)). Then the rest of Lesson 5's sentences, then 6, 7 and 8 ([prompts/16-kate-says-everything.md](prompts/16-kate-says-everything.md)). The sentences v113 added are not in her voice yet.
 4. **The forecast to 26 February**, looked at again once he has studied a few weeks with Lessons 9 to 12 in ([term-system.md](term-system.md)).
 5. What is open besides is in [roadmap.md](roadmap.md). The order of the prompts: [prompts/README.md](prompts/README.md).
 
@@ -54,16 +54,16 @@ Unchanged since 25 November; the detail is in [roadmap.md](roadmap.md#app), [bac
 - **`backend`** is contained in `engine`. `users-sync`, `users-accounts` and `review/users-sync`, `review/users-accounts` are as reviewed on 15 November.
 - **`zika-dev`** (Supabase) has paused; nothing needs it.
 - **Voice:** V0 and V1 as far as tools go, no V1 winner.
-- The branches on this Mac are `main`, those six and `archive/single-user`, which is never moved or deleted; nor is the tag `single-user-v65`.
+- The branches on this Mac are `main`, those six and `archive/single-user`, which is never moved or deleted; nor is the tag `single-user-v65`. The `accounts` branch and worktree the master plan names were not here any more before the clean-up; `users-accounts` is the accounts work. The zip of v65 is in `~/Desktop/03 Mandarin & Teaching (Taiwan)/Zika app (字卡)/zika-archive/`.
 
 ## What to know
 
 - **A lesson from the printed book:** photos stay in his iCloud folder untouched; work on copies under `~/.cache/zika-book3/`. Only word metadata goes in the repository: no page, dialogue, reading or example sentence, not even reworded line by line.
 - **The room-code sync still sends whole decks, and since v76 merges them card by card when both hold work.** If a deck is ever imported: sync and close the iPad and iPhone first; import on the Mac; open the other devices one at a time.
-- **His backup file** is `My Drive/字卡 zika sync/zika-progress.json`. To look at a real deck without touching anything, copy it to a scratch folder and run `ZIKA_DECK=<copy> node tools/snap.mjs run --only term-real --out <folder>`. The tab pictures are the same with `--only tabs-real` and `ZIKA_AT=<a time>`. A scenario file of one's own runs with `ZIKA_SCEN=<file.mjs>`.
+- **His backup file** is `My Drive/字卡 zika sync/zika-progress.json`, in his **work** Google account, the one synced to this Mac; in November the Drive connector was signed in to his personal account and did not see it. To look at a real deck without touching anything, copy it to a scratch folder and run `ZIKA_DECK=<copy> node tools/snap.mjs run --only term-real --out <folder>`. The tab pictures are the same with `--only tabs-real` and `ZIKA_AT=<a time>`. A scenario file of one's own runs with `ZIKA_SCEN=<file.mjs>`.
 - **Comparing a recording across a release that adds words:** every saved state differs, because the history keeps one character per word. Set the longer strings aside before reading the rest.
 - **`tools/content/class/`** is written by his consulting session from his class notes; this one fills only the pinyin, the part of speech and, when a class word becomes a course word, its course lesson.
-- **The Mac has 64 GB.** Up to six harness jobs at once are fine; a full run takes about fifteen minutes. A headless Chrome left over from a killed run holds memory until it is closed (`pkill -f zika-snap-`).
+- **The Mac has 64 GB.** Up to six harness jobs at once are fine (prompt 17 asks for one heavy browser job at a time: keep to that there); a full run takes about fifteen minutes. A headless Chrome left over from a killed run holds memory until it is closed (`pkill -f zika-snap-`).
 - **In a cloud session:** `export CHROME=/usr/bin/google-chrome TZ=Asia/Taipei` first; `tools/devices.mjs` and `tools/days.mjs` say false things in another time zone. The checker runs there when it is told to use Playwright instead of the Chrome extension.
 - **This folder is on a Desktop that iCloud syncs.** That is the likely source of the `index 2` copies found inside `.git` on 1 January. A folder whose name ends in `.nosync` is left out of iCloud.
 - **Files outside the repository:** `~/Desktop/zika-archive/`, the lists above, `~/Desktop/zika-v75-pictures/` and `zika-v77-pictures/`; `~/.config/zika/` (keys); `~/.cache/zika-book3/` (copies of his photos, the page list of volumes 3-1 and 3-2), `~/.cache/zika-voice/`, `~/.cache/zika-levels/` (the TBCL and 八千詞 downloads), `~/.cache/zika-chars/`, `~/.cache/zika-snap/` and `zika-snap-18/` (recordings).
