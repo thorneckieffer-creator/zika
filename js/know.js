@@ -179,7 +179,7 @@ function knWeek(from,to){
   const was=new Set(); for(let n=tmNum(from);n<=tmNum(to);n++)sdAnswers(sdDay(tmStr(n))).forEach(o=>{const k=o.k==='e'?'w':o.k;if((k==='w'||k==='r')&&o.g==='1'&&o.gap>=0&&!was.has(k+o.id)){was.add(k+o.id);slip++;ids.add(o.id);}});
   return {up,slip,ids:[...ids]};
 }
-/* "4 h 10 studied · 11 new characters · 23 words reached 1 week or more · 6 slipped"; nothing for a week with nothing in it */
+/* "4 h 10 min studied · 11 new characters · 23 words reached 1 week or more · 6 slipped"; nothing for a week with nothing in it */
 function knWeekLine(from,to){
   let min=0,nc=0; for(let n=tmNum(from);n<=tmNum(to);n++){const s=sdSum(sdDay(tmStr(n)));min+=s.min+s.paper;nc+=s.nc;}
   const w=knWeek(from,to), n=new Set(w.up.map(x=>x.id)).size, s=x=>x===1?'':'s'; if(!min&&!nc&&!n&&!w.slip)return '';

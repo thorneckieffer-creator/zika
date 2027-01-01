@@ -47,7 +47,7 @@
 我好羨慕你喔！ | Wǒ hǎo xiànmù nǐ ō! | I'm so jealous of you! | 羨慕 | 
 大家都羨慕他中文說得那麼好。 | Dàjiā dōu xiànmù tā Zhōngwén shuō de nàme hǎo. | Everyone envies how well he speaks Chinese. | 羨慕 | | 他的中文說得那麼好，大家都很羨慕。
 我很羨慕我室友，因為她每天都不用熬夜，成績還是很好。 | Wǒ hěn xiànmù wǒ shìyǒu, yīnwèi tā měitiān dōu búyòng áoyè, chéngjī háishì hěn hǎo. | I'm jealous of my roommate: she never has to stay up late, and her grades are still great. | 羨慕 | 
-他上學期休學了。 | Tā shàngxué qí xiūxué le. | He took last semester off from school. | 休學 | 
+他上學期休學了。 | Tā shàng xuéqí xiūxué le. | He took last semester off from school. | 休學 | 
 她想先休學一年去打工存錢。 | Tā xiǎng xiān xiūxué yì nián qù dǎgōng cún qián. | She wants to take a year off school first to work and save money. | 休學 | | 她打算休學一年，先去打工存點錢。
 如果你真的覺得很累，可以先休學一學期，不用馬上放棄。 | Rúguǒ nǐ zhēnde juéde hěn lèi, kěyǐ xiān xiūxué yì xuéqí, búyòng mǎshàng fàngqì. | If you're really worn out, you can take a semester off; you don't have to give up right away. | 休學 | 
 你弟弟很用功。 | Nǐ dìdi hěn yònggōng. | Your little brother works really hard at school. | 用功 | 
@@ -72,7 +72,7 @@
 熬夜對身體不好，你早點睡吧。 | Áoyè duì shēntǐ bù hǎo, nǐ zǎodiǎn shuì ba. | Staying up late is bad for you; go to bed earlier. | 熬夜 | | 你別再熬夜了，對身體不好，早點睡。
 因為期末報告太多了，所以這個星期我熬了好幾天的夜。 | Yīnwèi qímò bàogào tài duō le, suǒyǐ zhège xīngqí wǒ áo le hǎo jǐ tiān de yè. | I've got so many end-of-term papers that I've stayed up late several nights this week. | 熬夜 | 
 我這門課被當(dàng)了。 | Wǒ zhè mén kè bèi dàng le. | I failed this course. | 當 | 
-他上學期被當(dàng)了兩門課，現在很擔心。 | Tā shàngxué qí bèi dàng le liǎng mén kè, xiànzài hěn dānxīn. | He failed two courses last semester and he's really worried now. | 當 | | 他上學期有兩門課被當(dàng)，所以現在很煩。
+他上學期被當(dàng)了兩門課，現在很擔心。 | Tā shàng xuéqí bèi dàng le liǎng mén kè, xiànzài hěn dānxīn. | He failed two courses last semester and he's really worried now. | 當 | | 他上學期有兩門課被當(dàng)，所以現在很煩。
 如果這次期末考再考不好，這門課恐怕會被當(dàng)。 | Rúguǒ zhè cì qímò kǎo zài kǎo bù hǎo, zhè mén kè kǒngpà huì bèi dàng. | If I do badly on the final again, I'm afraid I'll fail this course. | 當 | g31-4
 恐怕要下雨了。 | Kǒngpà yào xiàyǔ le. | I'm afraid it's going to rain. | 恐怕 | g31-4
 這麼晚了，捷運恐怕已經停了。 | Zhème wǎn le, jiéyùn kǒngpà yǐjīng tíng le. | It's so late, I'm afraid the MRT has already stopped running. | 恐怕 | g31-4 | 都這麼晚了，我看捷運已經沒車了。

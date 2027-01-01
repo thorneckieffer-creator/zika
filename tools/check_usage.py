@@ -43,7 +43,7 @@ DEFAULT = {'了': 'le', '得': 'de', '著': 'zhe', '地': 'dì', '的': 'de', '�
            '空': 'kōng', '差': 'chā', '分': 'fēn', '教': 'jiāo', '相': 'xiāng', '應': 'yīng', '調': 'diào', '待': 'dāi',
            '擔': 'dān', '幾': 'jǐ', '一': 'yī', '不': 'bù'}
 # Everyday words the course uses without listing them (or lists only as a pattern), so they are written as one word.
-EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一下': 'yíxià', '一樣': 'yíyàng', '一些': 'yìxiē',
+EXTRA = {'上學期': 'shàng xuéqí', '星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一下': 'yíxià', '一樣': 'yíyàng', '一些': 'yìxiē',
          '大家': 'dàjiā', '不得不': 'bùdébù', '只不過': 'zhǐbúguò', '客家': 'Kèjiā', '這裡': 'zhèlǐ', '那裡': 'nàlǐ', '這些': 'zhèxiē', '那些': 'nàxiē', '一共': 'yígòng',
          '不用': 'búyòng', '不要': 'búyào', '不會': 'búhuì', '不是': 'búshì', '不太': 'bútài', '不對': 'búduì',
          '沒有': 'méiyǒu', '還有': 'háiyǒu', '只有': 'zhǐyǒu', '這個': 'zhège', '那個': 'nàge',

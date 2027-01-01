@@ -65,8 +65,8 @@ function sdSum(rec){
   ((rec||{}).p||[]).forEach(x=>{if(!x.x)o.paper+=x.m||0;});
   o.min=Math.round(ms/60000); return o;
 }
-/* minutes said as a person would: 35 min · 1 h · 4 h 10 */
-function sdDur(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;return h?h+' h'+(m?' '+m:''):m+' min';}
+/* minutes said as a person would: 35 min · 1 h · 4 h 10 min */
+function sdDur(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;return (h?h+' h'+(m?' ':''):'')+(m||!h?m+' min':'');}
 
 /* ---------- his pace ---------- */
 /* Three kinds, kept apart: a new character (everything its word took on the day it was met, divided by the characters
@@ -380,7 +380,7 @@ function sdLoad(){
   const now=Date.now(); let h=null; try{h=JSON.parse(store.getItem(SD_LIVE)||'null');}catch(e){}
   if(h&&h.live&&h.live.dv===DEVICE.id){
     SD.live=h.live; SD.last=h.last||now; SD.at=h.at||SD.last; SD.to=h.to||SD.at; SD.k=h.k||''; SD.pend=h.pend||0; SD.over=h.over||0; sdPut();   /* what Today showed the last time is in the record again, if it was closed before anything was saved */
-    const gap=now-SD.last;
+    const gap=Math.max(0,now-SD.last);   /* a clock set back takes no minutes away */
     if(h.live.day!==tmToday()||now-SD.at>=SD_LONG)sdEnd(true);
     else if(h.on&&SD.k&&gap<=SD_CARD){SD.pend+=gap;SD.last=SD.at=SD.to=now;SD.out=h.id||'';sdFlush(true);}   /* as long as any card may take */
     else if(h.on&&sdHand(SD.k)){SD.out=h.id||'';sdAskShow(sdSilence(gap,0,SD.out,SD.to));}
@@ -469,7 +469,7 @@ function sdReady(){
 function sdEvName(e){return e.kind==='d1'?'聽寫 1':e.kind==='d2'?'聽寫 2':e.kind==='test'?'Lesson test':'Final exam';}
 /* how many new characters each word brings when the words are learned one after the other: asked word by word, in that order */
 const sdCharsNext=()=>{const used=new Set();return id=>{const w=tmW(id);if(!w||!w.l)return 0;const cs=sdNewChars(id).filter(c=>!used.has(c));cs.forEach(c=>used.add(c));return cs.length;};};
-/* "About 1 h 10 more at your pace. 30 minutes a day gets you to 26 of 33 ready by Tuesday." With too little time for a
+/* "About 1 h 10 min more at your pace. 30 minutes a day gets you to 26 of 33 ready by Tuesday." With too little time for a
    second day's write, what gets written is said, and how much of it is ready. Kept until the deck or the choice changes. */
 let SD_FACT=null;
 function sdFact(ev){
@@ -507,11 +507,11 @@ const sdFrom=()=>{const D=sdDays();return Object.keys(D).filter(d=>D[d].a).sort(
 function sdCount(day,from=sdFrom()){const a=sdSum(sdDay(day)).a, l=day<=from&&S.log[day], n=l?(l.rev||0)+(l.new||0):0;return n>a?{n,log:l}:{n:a,log:null};}
 /* did he study that day? */
 function sdStudied(day){const s=sdSum(sdDay(day));return s.min+s.paper>0||sdCount(day).n>0;}
-/* "Today 35 min · this week 4 h 10 · studied 9 of the last 14 days"; time on paper is in it */
+/* "Today 35 min · week 4 h 10 min · 9 of 14 days", one line on a phone; time on paper is in it */
 function sdLine(){
   const today=tmToday(), of=d=>{const s=sdSum(sdDay(d));return s.min+s.paper;}, dow=(new Date(tmNum(today)*86400000).getUTCDay()+6)%7;
   let wk=0, n=0; for(let i=0;i<=dow;i++)wk+=of(tmAdd(today,-i)); for(let i=0;i<14;i++)if(sdStudied(tmAdd(today,-i)))n++;
-  return `Today ${sdDur(of(today))} · this week ${sdDur(wk)} · studied ${n} of 14 days`;
+  return `Today ${sdDur(of(today))} · week ${sdDur(wk)} · ${n} of 14 days`;
 }
 
 /* ---------- time on paper, put in by hand ---------- */

@@ -26,6 +26,7 @@ His tests are on 4, 8, 15 and 21 January, and he studies from the live app. **Wh
 - **v126, the dictionary**: common words first, simplified characters find the word, a tap on a character of an example opens it. Each device fetches the new list once (7 MB), best on Wi-Fi. Changes nothing saved.
 - **v127, the older books' review built in one pass.** Nothing changes on screen; the harness says so at three sizes. Changes nothing saved.
 - **v128, the dead code is out** (prompt 20, part 4), and the harness presses the buttons only a hand had reached. Nothing changes on screen. Changes nothing saved.
+- **v129, what the last checks found**: an answer no longer moves the buttons in 能不能說？ and 句型 (the pinyin stands under them now), "2 h 1 min" where it said "2 h 1", two sentences with 上學期 cut rightly, Catch-up's sheet says so when the review asks nothing, and a clock set back takes no minutes away. Changes nothing saved.
 
 ## What is still his to do
 

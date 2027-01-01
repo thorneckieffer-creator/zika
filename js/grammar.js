@@ -292,8 +292,10 @@ function wpOpt(o){return o===WP_NONE?'∅ nothing':esc(o);}
    the name of the function a choice calls with its place. */
 function wpFace(p,q,opts,done,chosen,pick){
   const ans=q.a===WP_NONE?'':q.a; let zh='';
-  if(!q.pick){const [a,b]=q.zh.split('⬚');zh=done?dcZh(a)+(ans?'<span class="blank">'+dcZh(ans)+'</span>':'')+dcZh(b||''):esc(a)+'<span class="blank">&nbsp;&nbsp;&nbsp;</span>'+esc(b||'');}
-  return `${q.pick?`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one fits: “${esc(q.en)}”${done?' '+spkBtnText(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+spkBtnText(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
+  /* the blank is as wide as the longest choice, and the speaker has its place before it is there: the answer moves nothing */
+  const blank=x=>`<span class="blank${done&&!ans?' none':''}" style="min-width:max(52px,${Math.max(...opts.map(o=>o.length))}em)">${x}</span>`, spk=t=>done?' '+spkBtnText(t):` <span class="gq-hid" aria-hidden="true">${spkBtnText('')}</span>`;
+  if(!q.pick){const [a,b]=q.zh.split('⬚');zh=done?dcZh(a)+blank(ans?dcZh(ans):'&nbsp;')+dcZh(b||''):esc(a)+blank('&nbsp;')+esc(b||'');}
+  return `${q.pick?`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one fits: “${esc(q.en)}”${spk(q.a)}</div>`:`<div class="qzh zh">${zh}${spk(q.zh.replace('⬚',ans))}</div><div class="qen">${esc(q.en)}</div>`}
     <div class="opts ${q.pick?'sm':''}" ${q.pick?'style="grid-template-columns:1fr"':''}>${opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(chosen===i?'wrong':'')):''}" onclick="${pick}(${i})">${done&&q.pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>`;
 }
 function wpRender(){

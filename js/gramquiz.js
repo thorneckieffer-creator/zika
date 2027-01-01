@@ -179,9 +179,9 @@ function gqWhy(ok,why){return `<div class="why ${ok?'ok':'bad'}"><b>${ok?'✓':'
 function gqCan(q,done){
   const right=done&&(gq.chosen===0)===q.yes, cls=i=>!done?'':(i===0)===q.yes?'right':gq.chosen===i?'wrong':'';
   return `<div class="gq-sit">${esc(q.sit)}</div>
-    ${done&&q.yes?gqLine(q.zh,q.py):`<div class="qzh zh" lang="zh-Hant">${done?dcZh(q.zh):esc(q.zh)}</div>`}
+    <div class="qzh zh" lang="zh-Hant">${done?dcZh(q.zh):esc(q.zh)}</div>
     <div class="opts gq-yn"><button class="${cls(0)}" onclick="gqPick(0)"><span class="zh">能說</span> Yes</button><button class="${cls(1)}" onclick="gqPick(1)"><span class="zh">不能說</span> No</button></div>
-    ${done?`${q.yes?'':`<div class="gq-inst"><div class="lab">Say this instead</div>${gqLine(q.zh2,q.py2)}</div>`}${gqWhy(right,q.why)}${gqRule(q.p.id)}
+    ${done?`${q.yes?`<div class="py2">${spkBtnText(q.zh)} ${tonePinyin(esc(q.py))}</div>`:`<div class="gq-inst"><div class="lab">Say this instead</div>${gqLine(q.zh2,q.py2)}</div>`}${gqWhy(right,q.why)}${gqRule(q.p.id)}
       ${akGram(q.p.id,{in:q.zh+' — '+q.sit,mine:right?'':gq.chosen===0?'that it can be said here':'that it cannot be said here',right:q.yes?'fine here':'not right here; '+q.zh2})}`:''}`;
 }
 function gqFits(q,done){

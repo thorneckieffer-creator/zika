@@ -4,6 +4,16 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v129, what the last checks of prompt 17 found
+
+Small faults the checkers of v117 to v128 named and did not fail a release for. All but one were older than those releases. They are a release of their own, so that the twelve that had passed stayed as they were checked.
+
+- **An answer moves no choice.** In 能不能說？ the pinyin came in over the two buttons and pushed them down; it stands under them now, with the speaker, at the head of the answer. In 句型 the blank is as wide as the longest choice from the start, and the speaker's place is kept free: the same width for every choice, so it gives nothing away. Measured on a round of every lesson, 1,132 questions (`no-answer-moves-a-choice`), and by the checker on all of them.
+- **Minutes say that they are minutes:** "About 2 h 1 min more at your pace", where it said "2 h 1 more". Today's line under My study is shorter for it ("Today 35 min · week 4 h 10 min · 9 of 14 days"), so that it stays on one line on a phone.
+- **Catch-up's sheet on the words before the crash course** said that the review asks the others when they are due, also with "Older books a day" at 0, when it asks none, the parked ones neither.
+- **上學期 is one word** (`EXTRA`, `tools/check_usage.py`): the longest word the course knows at that place is 上學, so two sentences of Book 3 Lesson 1 read "shàngxué qí" and their tiles were cut there.
+- **A clock set back takes no minutes away.** A session found again at the start counted the time since its last touch also when the clock had gone back since, and its minutes fell below zero.
+
 ## 2027-01-02 — v128, what is dead is out, and the harness presses what only a hand had pressed
 
 Prompt 17, part F, item 8, and with it part 4 of prompt 20. No change on screen. The list of what went, and of what stays and why, is [dead-code.md](dead-code.md).

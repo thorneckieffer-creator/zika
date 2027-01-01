@@ -592,7 +592,7 @@ export const scenarios = [
     { name: 'four-days-away', js: `TT.next(5); const p = tmNow(), ids = p.due.concat(p.fresh, p.pend).map(x => x.id), top = [...document.querySelectorAll('#vHome > *:not(details)')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.tlegend').forEach(x => x.remove()); return c.textContent; }).join(' ');
         TT.ok(p.day === '2026-12-09' && p.total <= 100, 'after four skipped days the set is ' + p.total + ', over the ceiling');
         TT.ok(new Set(ids).size === ids.length, 'a word is in the set twice'); TT.ok(p.due.length > 0, 'nothing came back');
-        TT.ok(!/to write|tomorrow:|missed|part done|come back|streak|ceiling/i.test(top), 'after four days away Today shows a debt: ' + top); TT.ok(/studied \\d+ of 14 days/.test(top), 'Today does not say how often he studied');
+        TT.ok(!/to write|tomorrow:|missed|part done|come back|streak|ceiling/i.test(top), 'after four days away Today shows a debt: ' + top); TT.ok(/ \\d+ of 14 days/.test(top), 'Today does not say how often he studied');
         return [TT.plan(), document.querySelector('#vHome .mline').textContent, [...document.querySelectorAll('#vHome .mbars button')].map(b => b.firstElementChild ? b.firstElementChild.className || 'min' : '-').join(' ')]` },
     { name: 'everything-waiting', js: `homeWaitSheet(); const t = document.getElementById('homeSheet').textContent; TT.ok(/Everything waiting/.test(t) && /B3 L1/.test(t) && /to write/.test(t), 'the sheet does not list the lessons: ' + t); TT.ok(document.querySelectorAll('#homeSheet .fc .bar').length === 6, 'not six days ahead'); return t.replace(/\\s+/g, ' ').slice(0, 200)` },
     { name: 'everything-waiting-closed', noShot: true, js: `shClose()` },

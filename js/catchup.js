@@ -97,9 +97,9 @@ function catchLadderSheet(){
 }
 function catchOwnedSheet(){
   const o=catchOwned(), a=o.seen.length, b=o.bare.length;
-  const rest=a&&b?`The review of the older books asks ${a} of the others when they are due. The other ${b} ${b===1?'is':'are'} asked nowhere until you mark them.`:a?'The review of the older books asks the others when they are due.':'The others are asked nowhere until you mark them.';
-  catchSheet('catch-o',catchHead(o.t+' · before the crash course')+`<div class="helpb"><p>${o.done} of these ${o.n} words are marked known and parked. They are asked again after about three months, and only then is any of them proved.</p>${o.left.length?`<p>${rest}</p>`:''}</div>
-    ${catchList('Asked nowhere',o.bare,12)}${catchList('In the review of the older books',o.seen,12)}
+  const on=oldCap(), rest=a&&b?`The review of the older books asks ${a} of the others when they are due. The other ${b} ${b===1?'is':'are'} asked nowhere until you mark them.`:a?'The review of the older books asks the others when they are due.':'The others are asked nowhere until you mark them.';
+  catchSheet('catch-o',catchHead(o.t+' · before the crash course')+`<div class="helpb"><p>${o.done} of these ${o.n} words are marked known and parked. ${on?'They are asked again after about three months, and only then is any of them proved.':'While “Older books a day” is 0 (Settings → Study), none of these words is asked.'}</p>${on&&o.left.length?`<p>${rest}</p>`:''}</div>
+    ${catchList('Asked nowhere',o.bare,12)}${catchList(on?'In the review of the older books':'Waiting for the review of the older books',o.seen,12)}
     ${o.left.length?`<div class="sacts" id="catchOwnActs"><button class="btn ghost" onclick="catchOwnTry()">認字 · try ${Math.min(20,b||a)} of them</button><button class="btn ghost" onclick="catchOwnAsk()">Mark all as known</button></div>`:''}`);
 }
 /* do I know them? a round of 認字 on up to twenty that are not parked, of those asked nowhere where there are any: a miss goes on the hard list, as in every round */
