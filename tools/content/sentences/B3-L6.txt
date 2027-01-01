@@ -111,7 +111,7 @@
 # 照顧
 謝謝你照顧我的貓。 | Xièxie nǐ zhàogù wǒ de māo. | Thank you for looking after my cat. | 照顧
 我出國的時候，室友幫我照顧植物。 | Wǒ chūguó de shíhòu, shìyǒu bāng wǒ zhàogù zhíwù. | When I go abroad, my roommate looks after my plants for me. | 照顧 |  | 我不在台灣的時候，我的植物都是室友在照顧。
-既然不想用農藥，就得(děi)花更多時間照顧這些番茄。 | Jìrán bù xiǎng yòng nóngyào, jiù děi huā gèng duō shíjiān zhàogù zhèxiē fānqié. | Since he doesn't want to use pesticide, he has to spend more time looking after these tomatoes. | 照顧 | g35-7
+既然不想用農藥，就得(děi)花更多時間照顧這些番茄。 | Jìrán bù xiǎng yòng nóngyào, jiù děi huā gèng duō shíjiān zhàogù zhèxiē fānqié. | Since you don't want to use pesticide, you'll have to spend more time looking after these tomatoes. | 照顧 | g35-7
 
 # 敢
 你敢一個人去嗎？ | Nǐ gǎn yí ge rén qù ma? | Do you dare go on your own? | 敢 |  | 你一個人去不怕嗎？
@@ -235,13 +235,13 @@
 
 # 師傅
 師傅，這個能修嗎？ | Shīfù, zhège néng xiū ma? | Excuse me, can this be fixed? | 師傅
-這位師傅做麵包做了三十年。 | Zhè wèi shīfù zuò miànbāo zuò le sānshí nián. | This master baker has been making bread for thirty years. | 師傅 |  | 這位師傅做了三十年的麵包。
+這位師傅做麵包做了三十年了。 | Zhè wèi shīfù zuò miànbāo zuò le sānshí nián le. | This master baker has been making bread for thirty years. | 師傅 |  | 這位師傅做了三十年的麵包。
 我的腳踏車壞了，幸虧巷口的師傅馬上就修好了。 | Wǒ de jiǎotàchē huài le, xìngkuī xiàng kǒu de shīfù mǎshàng jiù xiū hǎo le. | My bike broke down; luckily the repairman at the end of the lane fixed it in no time. | 師傅 | g33-2
 
 # 農村
 我表哥住在農村。 | Wǒ biǎogē zhù zài nóngcūn. | My cousin lives in a farming village. | 農村
 這個農村的年輕人越來越少。 | Zhège nóngcūn de niánqīng rén yuèláiyuè shǎo. | There are fewer and fewer young people in this farming village. | 農村 |  | 這個農村裡，年輕人一年比一年少。
-農村的生活是安靜，可是買東西、看醫生都不太方便。 | Nóngcūn de shēnghuó shì ānjìng, kěshì mǎi dōngxi, kàn yīshēng dōu bútài fāngbiàn. | Life in a farming village is quiet, true, but shopping and seeing a doctor aren't very convenient. | 農村 | g33-4
+農村的生活是很安靜，可是買東西、看醫生都不太方便。 | Nóngcūn de shēnghuó shì hěn ānjìng, kěshì mǎi dōngxi, kàn yīshēng dōu bútài fāngbiàn. | Life in a farming village is quiet, true, but shopping and seeing a doctor aren't very convenient. | 農村 | g33-4
 
 # 長大
 你是在哪裡長大的？ | Nǐ shì zài nǎlǐ zhǎngdà de? | Where did you grow up? | 長大 |  | 你小時候住在哪裡？

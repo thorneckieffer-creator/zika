@@ -318,7 +318,7 @@
 
 # g34-3 不是…而是
 我不是不想去，而是真的沒有時間。 | Wǒ búshì bù xiǎng qù, ér shì zhēnde méiyǒu shíjiān. | It's not that I don't want to go; I really don't have time. | 不是…而是 | g34-3 | 我很想去，只是真的沒空。
-他找的不是房子，而是一個可以養貓的地方。 | Tā zhǎo de búshì fángzi, ér shì yí ge kěyǐ yǎng māo de dìfāng. | What he's looking for isn't just a flat; it's somewhere he can keep a cat. | 不是…而是 | g34-3
+他找的不是房子，而是一個可以養貓的地方。 | Tā zhǎo de búshì fángzi, ér shì yí ge kěyǐ yǎng māo de dìfāng. | What he's looking for isn't a flat; it's somewhere he can keep a cat. | 不是…而是 | g34-3
 這次考不好不是因為太難，而是因為我沒準備。 | Zhè cì kǎo bù hǎo búshì yīnwèi tài nán, ér shì yīnwèi wǒ méi zhǔnbèi. | I did badly this time not because it was too hard but because I didn't prepare. | 不是…而是 | g34-3 | 這次考不好，是我自己沒準備，跟難不難沒關係。
 我搬家不是因為房租太貴，而是因為室友太吵。 | Wǒ bān jiā búshì yīnwèi fángzū tài guì, ér shì yīnwèi shìyǒu tài chǎo. | I'm moving not because the rent's too high but because my roommate's too noisy. | 不是…而是 | g34-3
 那家店不是不營業，而是今天休息。 | Nà jiā diàn búshì bù yíngyè, ér shì jīntiān xiūxí. | That shop hasn't closed down; it's just shut today. | 不是…而是 | g34-3

@@ -9,7 +9,7 @@
 
 # 住院
 我同學昨天住院了。 | Wǒ tóngxué zuótiān zhùyuàn le. | My classmate was admitted to hospital yesterday. | 住院
-住院的時候，每天都有朋友來看她。 | Zhùyuàn de shíhòu, měitiān dōu yǒu péngyǒu lái kàn tā. | While she was in hospital, friends came to see her every day. | 住院
+她住院的時候，每天都有朋友來看她。 | Tā zhùyuàn de shíhòu, měitiān dōu yǒu péngyǒu lái kàn tā. | While she was in hospital, friends came to see her every day. | 住院
 她住了三天院就回家了，可是還得(děi)在家休息一個星期。 | Tā zhù le sān tiān yuàn jiù huí jiā le, kěshì hái děi zài jiā xiūxí yí ge xīngqí. | She went home after three days in hospital, but she still has to rest at home for a week. | 住院 |  | 她住院住了三天，現在回家了，不過還要再休息一個星期。
 
 # 臉

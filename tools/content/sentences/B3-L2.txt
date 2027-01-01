@@ -58,7 +58,7 @@
 我媽說羊毛的東西要用手洗，要不然會變小。 | Wǒ mā shuō yángmáo de dōngxi yào yòng shǒu xǐ, yàobùrán huì biàn xiǎo. | My mum says wool things have to be washed by hand, or they'll shrink. | 羊毛 | 
 
 今天比昨天暖和。 | Jīntiān bǐ zuótiān nuǎnhuo. | Today is warmer than yesterday. | 暖和 | 
-這間房間有太陽，冬天很暖和。 | Zhè jiān fángjiān yǒu tàiyáng, dōngtiān hěn nuǎnhuo. | This room gets the sun, so it's warm in winter. | 暖和 | | 這個房間曬得到太陽，所以冬天不會冷。
+這個房間有太陽，冬天很暖和。 | Zhège fángjiān yǒu tàiyáng, dōngtiān hěn nuǎnhuo. | This room gets the sun, so it's warm in winter. | 暖和 |  | 這個房間曬得到太陽，所以冬天不會冷。
 天氣越來越暖和了，我們週末去陽明山走走吧。 | Tiānqì yuèláiyuè nuǎnhuo le, wǒmen zhōumò qù Yángmíng Shān zǒuzou ba. | It's getting warmer; let's go for a walk on Yangmingshan this weekend. | 暖和 | 
 
 這件有打折嗎？ | Zhè jiàn yǒu dǎzhé ma? | Is this one discounted? | 打折 | 
@@ -200,7 +200,7 @@
 我的電腦每天晚上都會自動更(gēng)新，所以早上開機要等很久。 | Wǒ de diànnǎo měitiān wǎnshàng dōu huì zìdòng gēng xīn, suǒyǐ zǎoshàng kāi jī yào děng hěn jiǔ. | My computer updates itself every night, so in the morning it takes ages to start up. | 自動 | 
 
 上課的時候請關機。 | Shàngkè de shíhòu qǐng guānjī. | Please switch your phones off during class. | 關機 | 
-看電影的時候，大家都要把手機關機。 | Kàn diànyǐng de shíhòu, dàjiā dōu yào bǎ shǒujī guānjī. | Everyone has to switch their phone off during the film. | 關機 | | 看電影時，每個人的手機都得(děi)關機。
+看電影的時候，大家的手機都要關機。 | Kàn diànyǐng de shíhòu, dàjiā de shǒujī dōu yào guānjī. | Everyone has to switch their phone off during the film. | 關機 |  | 看電影時，每個人的手機都得(děi)關機。
 我打了好幾次電話給他，他都關機，只好去他家找他。 | Wǒ dǎ le hǎo jǐ cì diànhuà gěi tā, tā dōu guānjī, zhǐhǎo qù tā jiā zhǎo tā. | I called him several times, but his phone was off the whole time, so I had to go round to his place. | 關機 | 
 
 這支手機還能修理嗎？ | Zhè zhī shǒujī hái néng xiūlǐ ma? | Can this phone still be repaired? | 修理 | 
@@ -266,7 +266,7 @@
 台北的房租都很貴，尤其是捷運站附近。 | Táiběi de fángzū dōu hěn guì, yóuqí shì jiéyùn zhàn fùjìn. | Rents in Taipei are all high, especially near MRT stations. | 尤其是 | g32-6
 夏天的水果我都喜歡，尤其是西瓜。 | Xiàtiān de shuǐguǒ wǒ dōu xǐhuān, yóuqí shì xīguā. | I like all the summer fruit, especially watermelon. | 尤其是 | g32-6 | 夏天的水果我都愛，最愛的是西瓜。
 這個牌子的東西品質都很好，尤其是鞋子。 | Zhège páizi de dōngxi pǐnzhí dōu hěn hǎo, yóuqí shì xiézi. | Everything this brand makes is good quality, especially the shoes. | 尤其是 | g32-6
-上課的時候要把手機關機，尤其是考試的時候。 | Shàngkè de shíhòu yào bǎ shǒujī guānjī, yóuqí shì kǎoshì de shíhòu. | You should switch your phone off in class, especially during exams. | 尤其是 | g32-6
+上課的時候手機要關機，尤其是考試的時候。 | Shàngkè de shíhòu shǒujī yào guānjī, yóuqí shì kǎoshì de shíhòu. | You should switch your phone off in class, especially during exams. | 尤其是 | g32-6
 很多外國人覺得中文很難，尤其是聲調。 | Hěn duō wàiguó rén juéde Zhōngwén hěn nán, yóuqí shì shēngdiào. | Lots of foreigners find Chinese hard, especially the tones. | 尤其是 | g32-6 | 對很多外國人來說，中文最難的是聲調。
 週末夜市人很多，尤其是晚上八點以後。 | Zhōumò yèshì rén hěn duō, yóuqí shì wǎnshàng bā diǎn yǐhòu. | Night markets are crowded at weekends, especially after eight. | 尤其是 | g32-6
 我媽什麼都擔心，尤其是我的身體。 | Wǒ mā shénme dōu dānxīn, yóuqí shì wǒ de shēntǐ. | My mum worries about everything, especially my health. | 尤其是 | g32-6

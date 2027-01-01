@@ -23,6 +23,8 @@ Rules, enforced here:
   * no sentence twice;
   * every word of a covered lesson that is not a name has three sentences, short (6–10 characters), middle (10–16)
     and long (16–24, with a comma: two clauses); every grammar point of a covered lesson has eight;
+  * every other right order of a sentence (tools/content/orders.txt, what 排一排 takes beside the model) is made of
+    exactly the sentence's own words; one that is not any more is left out with a line of report;
   * a word page names a word of the course; its 搭配 chunks each hold the word and use only characters the course
     teaches; its 比一比 has the other word and the test that decides;
     its 台灣 is a plain note on what the word brings with it in Taiwan.
@@ -41,6 +43,7 @@ from check_register import TERMS, ERHUA, LOOK  # noqa: E402
 ROOT = applib.ROOT
 SRC = ROOT / 'tools' / 'content' / 'sentences'
 PAGES = ROOT / 'tools' / 'content' / 'wordpages'
+ORDERS = ROOT / 'tools' / 'content' / 'orders.txt'
 OUT = ROOT / 'data' / 'sentences.js'
 HAN = re.compile(r'[㐀-鿿]')
 BANDS = [(6, 10), (10, 16), (16, 24)]
@@ -65,6 +68,46 @@ def han(s):
 def norm_py(p):
     """pinyin compared without spaces, punctuation, apostrophes or capitals; tone marks count"""
     return re.sub(r"[\s'’,.?!:;“”…—\-]", '', unicodedata.normalize('NFC', p).lower())
+
+
+def order_of(tiles, text):
+    """The places of the tiles in text, as letters 0-9a-z (我/明天/去 written 明天我去 → '102'); None when text is not made of them."""
+    def go(rest, used):
+        if not rest:
+            return [] if len(used) == len(tiles) else None
+        for i, t in enumerate(tiles):
+            if i not in used and rest.startswith(t) and not any(tiles[j] == t and j not in used for j in range(i)):
+                more = go(rest[len(t):], used | {i})
+                if more is not None:
+                    return [i] + more
+        return None
+    at = go(text, frozenset())
+    return None if at is None else ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[i] for i in at)
+
+
+def read_orders(out):
+    """tools/content/orders.txt against the sentences: {number of the sentence: [orders]}, the lines that no longer fit, and the
+    sentences of 排一排 (3 to 12 tiles) that no reader has seen: a line without another order says it was read and has none."""
+    tiles = {}
+    for i, s in enumerate(out):
+        tiles.setdefault(s[0].replace(' ', ''), []).append((i, [t for t in s[0].split(' ') if re.search(r'[㐀-鿿A-Za-z0-9]', t)]))
+    orders, stale, seen = {}, [], set()
+    for n, raw in enumerate(ORDERS.read_text(encoding='utf-8').split('\n'), 1):
+        if not raw.strip() or raw.startswith('#'):
+            continue
+        zh, *others = [x.strip() for x in raw.split('|')]
+        if zh not in tiles:
+            stale.append(f'orders.txt:{n}: no such sentence: {zh}')
+            continue
+        seen.add(zh)
+        for i, ts in tiles[zh]:
+            for o in others:
+                at = order_of(ts, o)
+                if at is None or o == ''.join(ts):
+                    stale.append(f'orders.txt:{n}: not another order of its words ({"/".join(ts)}): {o}')
+                elif at not in orders.setdefault(str(i), []):
+                    orders[str(i)].append(at)
+    return {i: o for i, o in orders.items() if o}, stale, [zh for zh, at in tiles.items() if zh not in seen and any(3 <= len(ts) <= 12 for _, ts in at)]
 
 
 def parse_sentences(files):
@@ -98,6 +141,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--file')
     ap.add_argument('--fill')
+    ap.add_argument('--unread', action='store_true')
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--warn', action='store_true')
@@ -367,6 +411,7 @@ def main():
             warns.append(f'{x["at"]}: its target {tg} is not in it — {zh}')
         out.append([seg, x['py'], x['en'], L, key, x['g'], '', '', 1 if x['src'] == '老師' else 2])
     ncls = sum(1 for r in out if len(r) > 8)
+    orders, stale, unread = read_orders(out) if not a.file else ({}, [], [])
 
     if a.list:
         print('# Every sentence the app shows, numbered: mark the ones a person in Taipei would not say. A marked sentence')
@@ -393,6 +438,14 @@ def main():
               + (f' ({", ".join(lname(l) for l in sorted(have))}: the lesson has its own sentences)' if have else '') + '.'
               + (' Still without sentences until their lesson\'s file is written: '
                  + ' · '.join(f'{lname(l)} {" ".join(ts)}' for l, ts in sorted(wait.items())) if wait else ''))
+    if unread:
+        print(f'{len(unread)} sentences of 排一排 not read for their other right orders (--unread lists them)')
+        if a.unread:
+            print('\n'.join('  ' + z for z in unread))
+    if orders or stale:
+        print(f'{sum(map(len, orders.values()))} other right orders of {len(orders)} sentences' + (f' · {len(stale)} left out:' if stale else ''))
+        for x in stale:
+            print('  ' + x)
     if warns:
         print(f'{len(warns)} class warning(s), kept as she said it (--warn lists them)')
     if a.warn:
@@ -407,7 +460,7 @@ def main():
             if s[5]:
                 gidx[s[5]].append(i)
             idx[s[4]].append(i)
-        data = dict(s=out, w=idx, g=gidx, p=pages, t=traps, x=fixes)
+        data = dict(s=out, w=idx, g=gidx, p=pages, t=traps, x=fixes, o=orders)
         if not OUT.exists():
             OUT.write_text(HEADER + 'const SENTENCES = {};\n', encoding='utf-8')
         applib.write_data('SENTENCES', data)

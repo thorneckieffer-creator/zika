@@ -4,6 +4,18 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v123, 排一排 takes every right order
+
+Prompt 17, part F, item 3. "我明天去" built as "明天我去" was marked wrong, and so taught that it is.
+
+- **The other orders are written down, not worked out by a rule.** A rule (the time word may stand before or after the subject) is right nine times in ten and then lets 今天沒想到會下雨 through. Two readings as a teacher in Taipei marks a paper: the first wrote every other right order of the 3,314 sentences 排一排 asks (2,518 orders), the second, who had not written them, judged each one, struck 165 and added 13. In the file now: 2,369 orders of 1,540 sentences (`tools/content/orders.txt`).
+- **What is doubtful is out.** Told "right", he learns it; the model is always there. So no afterthoughts in talk (好渴 at the end), no halves that change places where the English says so or because, nothing that moves 也 都 只 就 才 to another word.
+- **The data keep an order as letters, one a tile** (`o` in `data/sentences.js`, 43 KB): the sentence is not stored twice, and the tool refuses an order that is not made of exactly its words.
+- **A wrong order is marked against the right one nearest to it,** so a good start in the other order is not struck red.
+- **His right order is followed by the model's**, "It can also be said like this", since the English he was given was made from it.
+- **A sentence nobody has read takes the model's order only, and the tool counts those** (`--unread`): a new class sentence comes in every week, and its orders are written by the session that brings it in.
+- **Nineteen sentences the readers stumbled on were put right** (我穿了三年 for shoes he still wears is 三年了; 把手機關機 says it twice; 不要都不準備 was not Chinese). His class teacher's are never touched.
+
 ## 2027-01-02 — v122, every other drill in the frame
 
 Prompt 17, part F, item 2, the second half. Recognition, tones, dictation, speaking, reading sprint, Phrases, 聽力, TOCFL, Stories, the 聽寫 rehearsal and the mock test, your slips, and the top line of 口試 and the tone coach.
@@ -564,7 +576,7 @@ The brief ([archive/prompts/04-tocfl-core1000-categories.md](archive/prompts/04-
 - **v73: his class's sentences live in `data/sentences.js` as rows with a ninth field** (1 老師, 2 同學), so every screen that shows sentences shows them with no second path; her corrections are `SENTENCES.x`. She is the authority: the tool only warns on her vocabulary and keeps her words; the pinyin was filled from the course's readings and corrected by hand (得 děi, 當 dàng, 重 chóng, 和 hàn as the course reads it), and the doubtful sentences went to him in a list, not to the bin.
 - **v72: one tile, 句子 Sentences, replaces 句子聽寫 Sentence dictation and 造句** (replace, do not layer): its 聽一聽 is the sentence dictation, fed from the new sentences, and 翻一翻 with a model and another way takes the place of writing a free sentence and comparing it with the grammar's examples. The old dictation read the grammar points' examples of any lesson; the new one has Book 3 Lessons 1–4 and the Core 1000 until more lessons are written.
 - **v72: the sentences are a data file fetched on demand, not at start-up**, because they are larger than every other data file but the words (571 KB): start-up loads only the 24 KB drill file. The worker still holds the file with the release, so it is there offline once fetched.
-- **v72: 排一排's tiles are the words as the course's reader cuts them** (stored with spaces in `data/sentences.js`), so a tile is a word the learner knows, not a character; one or two tiles from other sentences of the same lesson do not belong. Only the model's order is accepted.
+- **v72: 排一排's tiles are the words as the course's reader cuts them** (stored with spaces in `data/sentences.js`), so a tile is a word the learner knows, not a character; one or two tiles from other sentences of the same lesson do not belong. Only the model's order is accepted. (Since v123 every other right order is too.)
 - **v72: a sentence moves nothing on the ladder except in 聽一聽**, where writing it counts as a write of its target word (tmWrite, once a day), as the 聽寫 drills do. Every question is logged per day (`S.sn.log`), right first time or not.
 - **Meanings of the Core 1000's gap words are written by hand** (`tools/content/core-glosses.txt`, 488 lines, read by `tools/import_levels.py` before the dictionary): the first CC-CEDICT gloss was too often not the everyday sense (裡 "lining", 月 "moon", 結果 "to bear fruit"), the checker's first pass on v71 found it, and a word copies its meaning into My words when it arrives. So a word also keeps the meaning it came in with (`cm`); while the learner has not edited it, a later release's better meaning replaces it at start-up (`lvCoreFresh`).
 - **Each word counts once in the levels** (v71, the checker's first pass): the list has some words twice (背 bèi and bēi, 得 dé and děi); counting, the level lists and the Core 1000 use the first by level, a course word's row before a gap row.

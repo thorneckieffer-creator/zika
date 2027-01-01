@@ -59,7 +59,7 @@
 你講慢一點好嗎？ | Nǐ jiǎng màn yìdiǎn hǎo ma? | Could you speak a bit slower? | 講 | 
 老師講的話我只聽懂一半。 | Lǎoshī jiǎng de huà wǒ zhǐ tīng dǒng yíbàn. | I only understood half of what the teacher said. | 講 | 
 我室友講電話的聲音很大，我在房間裡都聽得很清楚。 | Wǒ shìyǒu jiǎng diànhuà de shēngyīn hěn dà, wǒ zài fángjiān lǐ dōu tīng de hěn qīngchǔ. | My roommate talks so loudly on the phone that I can hear every word from my room. | 講 | 
-你報名那個課了嗎？ | Nǐ bào míng nàge kè le ma? | Have you signed up for that class? | 名 | 
+你報名那門課了嗎？ | Nǐ bào míng nà mén kè le ma? | Have you signed up for that class? | 名 | 
 這家餐廳很有名，週末都要等很久。 | Zhè jiā cāntīng hěn yǒumíng, zhōumò dōu yào děng hěn jiǔ. | This restaurant is famous; on weekends you have to wait a long time. | 名 | 
 這個中文班只收十名學生，所以你最好早一點報名。 | Zhège Zhōngwén bān zhǐ shōu shí míng xuéshēng, suǒyǐ nǐ zuìhǎo zǎo yìdiǎn bào míng. | This Chinese class only takes ten students, so you'd better sign up early. | 名 | 
 出站後向(xiàng)右走。 | Chū zhàn hòu xiàng yòu zǒu. | Turn right after you leave the station. | 向 | 
@@ -117,7 +117,7 @@
 我今年夏天想出國玩一個星期。 | Wǒ jīnnián xiàtiān xiǎng chūguó wán yí ge xīngqí. | This summer I want to go abroad for a week. | 國 | 
 我在台灣認識了很多不同國家的朋友，大家常常一起吃飯。 | Wǒ zài Táiwān rènshì le hěn duō bùtóng guójiā de péngyǒu, dàjiā chángcháng yìqǐ chīfàn. | In Taiwan I've made friends from lots of different countries, and we often eat together. | 國 | 
 你坐這邊，我坐那邊。 | Nǐ zuò zhè biān, wǒ zuò nàbiān. | You sit here, I'll sit over there. | 邊 | 
-我家旁邊有一家很好喝的咖啡店。 | Wǒ jiā pángbiān yǒu yì jiā hěn hǎohē de kāfēidiàn. | There's a café next to my place with really good coffee. | 邊 | 
+我家旁邊有一家咖啡店，咖啡很好喝。 | Wǒ jiā pángbiān yǒu yì jiā kāfēidiàn, kāfēi hěn hǎohē. | There's a café next to my place, and the coffee's really good. | 邊 | 
 我習慣一邊吃早餐一邊看新聞，可是我媽說這樣不好。 | Wǒ xíguàn yìbiān chī zǎocān yìbiān kàn xīnwén, kěshì wǒ mā shuō zhèyàng bù hǎo. | I'm used to reading the news while I eat breakfast, but my mom says it's a bad habit. | 邊 | 
 這些書其中一本是我的。 | Zhèxiē shū qízhōng yì běn shì wǒ de. | One of these books is mine. | 其中 | 
 我有三個室友，其中一個是日本人。 | Wǒ yǒu sān ge shìyǒu, qízhōng yí ge shì Rìběn rén. | I have three roommates, and one of them is Japanese. | 其中 | 
@@ -148,7 +148,7 @@
 在捷運上講電話要小聲一點，不然會吵到別人。 | Zài jiéyùn shàng jiǎng diànhuà yào xiǎo shēng yìdiǎn, bù rán huì chǎo dào biérén. | Keep your voice down when you're on the phone on the MRT, or you'll bother other people. | 別人 | 
 這條路晚上車很多。 | Zhè tiáo lù wǎnshàng chē hěn duō. | There's a lot of traffic on this road at night. | 路 | 
 你知道怎麼走嗎？我有點迷路了。 | Nǐ zhīdào zěnme zǒu ma? Wǒ yǒu diǎn mílù le. | Do you know the way? I'm a bit lost. | 路 | 
-下班時間路上車很多，坐捷運會比較快一點。 | Xiàbān shíjiān lùshàng chē hěn duō, zuò jiéyùn huì bǐjiào kuài yìdiǎn. | The roads are busy at rush hour, so the MRT is a bit faster. | 路 | 
+下班時間路上車很多，坐捷運會快一點。 | Xiàbān shíjiān lùshàng chē hěn duō, zuò jiéyùn huì kuài yìdiǎn. | The roads are busy at rush hour, so the MRT is a bit faster. | 路 | 
 我家有兩隻(zhī)貓。 | Wǒ jiā yǒu liǎng zhī māo. | We have two cats at home. | 隻 | 
 公園裡有一隻(zhī)小貓一直跟著我。 | Gōngyuán lǐ yǒu yì zhī xiǎo māo yìzhí gēn zhe wǒ. | A little cat in the park kept following me. | 隻 | 
 我昨天打球的時候不小心，一隻(zhī)手到現在還在痛。 | Wǒ zuótiān dǎ qiú de shíhòu bù xiǎoxīn, yì zhī shǒu dào xiànzài hái zài tòng. | I wasn't careful playing ball yesterday, and one of my hands still hurts. | 隻 | 
@@ -188,7 +188,7 @@
 我父親是醫生。 | Wǒ fùqīn shì yīshēng. | My father is a doctor. | 父親 | 
 他的父親在台南開了一家小吃店。 | Tā de fùqīn zài Táinán kāi le yì jiā xiǎochī diàn. | His father runs a little snack shop in Tainan. | 父親 | 
 父親節快到了，我想買一個禮物送給我爸。 | Fùqīn jié kuài dào le, wǒ xiǎng mǎi yí ge lǐwù sòng gěi wǒ bà. | Father's Day is coming up, and I want to buy my dad a present. | 父親 | 
-他剛出去買東西了。 | Tā gāng chūqù mǎi dōngxi le. | He just went out to buy something. | 出 | 
+他剛出去買東西。 | Tā gāng chūqù mǎi dōngxi. | He just went out to buy something. | 出 | 
 每天早上七點出門，晚上很晚才回家。 | Měitiān zǎoshàng qī diǎn chūmén, wǎnshàng hěn wǎn cái huí jiā. | I leave home at seven every morning and don't get back until late at night. | 出 | 
 我從房間裡走出來的時候，室友已經把早餐做好了。 | Wǒ cóng fángjiān lǐ zǒu chūlái de shíhòu, shìyǒu yǐjīng bǎ zǎocān zuò hǎo le. | By the time I came out of my room, my roommate had already made breakfast. | 出 | 
 一百加上五十是多少？ | Yìbǎi jiāshàng wǔshí shì duōshǎo? | What's a hundred plus fifty? | 加上 | 

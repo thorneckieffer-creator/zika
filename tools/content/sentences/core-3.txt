@@ -69,7 +69,7 @@
 我上次出國是三年前去日本。 | Wǒ shàng cì chūguó shì sān nián qián qù Rìběn. | The last time I went abroad was to Japan three years ago. | 出國 | 
 出國以前要先換一點錢，不然到了那邊會很麻煩。 | Chūguó yǐqián yào xiān huàn yìdiǎn qián, bù rán dào le nàbiān huì hěn máfán. | Before you go abroad, change some money first, or it'll be a hassle once you get there. | 出國 | 
 週末我們去爬山吧！ | Zhōumò wǒmen qù páshān ba! | Let's go hiking this weekend! | 爬 | 
-我家住五樓，每天都要爬上去。 | Wǒ jiā zhù wǔ lóu, měitiān dōu yào pá shàng qù. | I live on the fifth floor, so I have to climb up every day. | 爬 | 
+我家在五樓，每天都要爬上去。 | Wǒ jiā zài wǔ lóu, měitiān dōu yào pá shàng qù. | I live on the fifth floor, so I have to climb up every day. | 爬 | 
 我上週末去爬陽明山，回來以後兩天腳都很痛。 | Wǒ shàng zhōumò qù pá Yángmíng Shān, huílái yǐhòu liǎng tiān jiǎo dōu hěn tòng. | I hiked Yangmingshan last weekend, and my legs hurt for two days after. | 爬 | 
 這家書店很大。 | Zhè jiā shūdiàn hěn dà. | This bookstore is huge. | 書店 | 
 我常常在書店看書，可是很少買。 | Wǒ chángcháng zài shūdiàn kànshū, kěshì hěn shǎo mǎi. | I often read in bookstores, but I rarely buy anything. | 書店 | 
@@ -129,7 +129,7 @@
 我室友常常吃我放在冰箱裡的東西。 | Wǒ shìyǒu chángcháng chī wǒ fàng zài bīngxiāng lǐ de dōngxi. | My roommate often eats the stuff I put in the fridge. | 冰箱 | 
 這個冰箱太小了，買了東西回來都放不下。 | Zhège bīngxiāng tài xiǎo le, mǎi le dōngxi huílái dōu fàng bú xià. | This fridge is too small; when I bring groceries home, they don't fit. | 冰箱 | 
 我想要藍色的那件。 | Wǒ xiǎng yào lánsè de nà jiàn. | I'd like the blue one. | 色 | 
-這件衣服有紅色跟白色，你要哪一個？ | Zhè jiàn yīfú yǒu hóngsè gēn báisè, nǐ yào nǎ yí ge? | This top comes in red and white. Which one do you want? | 色 | 
+這件衣服有紅色跟白色，你要哪個顏色？ | Zhè jiàn yīfú yǒu hóngsè gēn báisè, nǐ yào nǎge yánsè? | This top comes in red and white. Which colour do you want? | 色 | 
 我房間的牆是白色的，我想放一些綠色的植物。 | Wǒ fángjiān de qiáng shì báisè de, wǒ xiǎng fàng yìxiē lǜ sè de zhíwù. | The walls in my room are white, so I want to put some green plants in it. | 色 | 
 你會說台語嗎？ | Nǐ huì shuō Táiyǔ ma? | Can you speak Taiwanese? | 語 | 
 市場的老闆常常跟客人說台語。 | Shìchǎng de lǎobǎn chángcháng gēn kèrén shuō Táiyǔ. | The vendors at the market often speak Taiwanese with customers. | 語 | 

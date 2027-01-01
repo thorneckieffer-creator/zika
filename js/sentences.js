@@ -38,13 +38,16 @@ function snLoad(){
 /* every sentence as an object, made once */
 function snIdx(){
   if(SNX)return SNX; if(!snReady())return null;
-  const list=SENTENCES.s.map((r,i)=>{const seg=String(r[0]).split(' ');return {i,seg,zh:seg.join(''),py:r[1],en:r[2],L:r[3],key:r[4],g:r[5]||'',alt:r[6]||'',apy:r[7]||'',src:r[8]===1?'老師':r[8]===2?'同學':''};});
+  const list=SENTENCES.s.map((r,i)=>{const seg=String(r[0]).split(' ');return {i,seg,zh:seg.join(''),py:r[1],en:r[2],L:r[3],key:r[4],g:r[5]||'',alt:r[6]||'',apy:r[7]||'',src:r[8]===1?'老師':r[8]===2?'同學':'',ord:(SENTENCES.o||{})[i]||[]};});
   const fix=(SENTENCES.x||[]).map((x,k)=>({i:'x'+k,fix:true,wrong:x[0],right:x[1],zh:x[1][0],seg:[x[1][0]],py:'',en:'',L:x[2],key:'x:'+x[0],g:x[3]||'',why:x[4]||'',cond:x[5]===1&&x[3]||'',alt:'',apy:'',src:'老師'}));
   SNX={list,fix}; return SNX;
 }
 const SN_WORD=/[㐀-鿿A-Za-z0-9]/;
 /* the tiles of 排一排: the words, without punctuation */
 function snTiles(s){return s.seg.filter(t=>SN_WORD.test(t));}
+/* every right order of them: the model's first, then the others a teacher would also tick (tools/content/orders.txt), each kept as the
+   places of its words */
+function snOrders(s){const t=snTiles(s);return [t].concat(s.ord.map(o=>[...o].map(c=>t[parseInt(c,36)])));}
 /* the word a sentence is for, as written in it ('' for a grammar point's sentence) */
 function snTarget(s){
   if(s.key.startsWith('c:'))return s.key.slice(2);
@@ -210,7 +213,9 @@ function snUntap(j){const q=snCur();if(!q||q.state!=='ask')return;q.picked.splic
 function snBuildCheck(){
   const q=snCur(); if(!q)return;
   const mine=q.picked.map(k=>q.tiles[k]);
-  q.mine=mine; q.marks=snInOrder(mine,q.words); snMark(mine.join('')===q.words.join('')&&mine.length===q.words.length);
+  /* against the right order that is nearest to his, so that what he had right is green whichever way he began */
+  const near=snOrders(q.s).map(o=>({o,m:snInOrder(mine,o)})).sort((a,b)=>b.m.filter(Boolean).length-a.m.filter(Boolean).length)[0];
+  q.mine=mine; q.marks=near.m; q.other=near.o.join('')!==q.words.join(''); snMark(near.m.every(Boolean)&&mine.length===q.words.length);
 }
 /* which of my tiles are in the right order: the longest sequence they share with the sentence (an extra tile is
    wrong alone, and does not make every tile after it wrong) */
@@ -259,7 +264,7 @@ function snRender(){
   if(q.mode==='build'){
     const res=done?q.mine.map((t,j)=>`<span class="zh ${(q.marks?q.marks[j]:t===q.words[j])?'ok':'no'}">${esc(t)}</span>`).join(''):'';
     body=`<div class="qen sn-en">${esc(s.en)}</div>
-      ${done?`<div class="answer-line sn-line">${res||'<span class="no">nothing</span>'}</div>${snSentHtml(s)}${snGramLine(s)}`
+      ${done?`<div class="answer-line sn-line">${res||'<span class="no">nothing</span>'}</div>${q.ok&&q.other?'<div class="small muted">Right. It can also be said like this:</div>':''}${snSentHtml(s)}${snGramLine(s)}`
       :`<div class="answer-line sn-line">${q.picked.map((k,j)=>`<button class="zh" onclick="snUntap(${j})">${esc(q.tiles[k])}</button>`).join('')||'<span class="ph">tap the words in order…</span>'}</div>
       <div class="chunks sn-tiles">${q.tiles.map((t,k)=>`<button class="zh" ${q.picked.includes(k)?'disabled':''} onclick="snTap(${k})">${esc(t)}</button>`).join('')}</div>
       <div class="small muted">${q.tiles.length-q.words.length===1?'One word does not belong.':'Two words do not belong.'}</div>`}`;

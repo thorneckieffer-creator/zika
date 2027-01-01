@@ -212,7 +212,7 @@
 
 # 有道理
 你說的很有道理。 | Nǐ shuō de hěn yǒu dàolǐ. | What you say makes a lot of sense. | 有道理 |  | 你說得很對。
-我覺得你們兩個人的話都有道理。 | Wǒ juéde nǐmen liǎng ge rén de huà dōu yǒu dàolǐ. | I think you both have a point. | 有道理
+我覺得你們兩個人說的都有道理。 | Wǒ juéde nǐmen liǎng ge rén shuō de dōu yǒu dàolǐ. | I think you both have a point. | 有道理
 我媽的話聽起來很煩，可是後來想想，還真有道理。 | Wǒ mā de huà tīng qǐlái hěn fán, kěshì hòulái xiǎng xiǎng, hái zhēn yǒu dàolǐ. | What my mom says sounds annoying, but when I think it over later, she really does have a point. | 有道理
 
 # 候選人

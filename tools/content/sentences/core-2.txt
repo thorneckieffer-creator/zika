@@ -12,7 +12,7 @@
 山上到處都是綠的，空氣也很好。 | Shānshàng dàochù dōu shì lǜ de, kōngqì yě hěn hǎo. | Up in the mountains everything is green, and the air is great too. | 綠 | 
 我房間的牆是綠色的，室友說看起來很舒服。 | Wǒ fángjiān de qiáng shì lǜ sè de, shìyǒu shuō kàn qǐlái hěn shūfú. | The walls in my room are green; my roommate says it looks really relaxing. | 綠 | 
 你不要那樣跟我說話。 | Nǐ búyào nàyàng gēn wǒ shuōhuà. | Don't talk to me like that. | 那樣 | 
-我也想跟他那樣，每天早上去跑步。 | Wǒ yě xiǎng gēn tā nàyàng, měitiān zǎoshàng qù pǎobù. | I want to be like him too and go running every morning. | 那樣 | 
+我也要像他那樣，每天早上去跑步。 | Wǒ yě yào xiàng tā nàyàng, měitiān zǎoshàng qù pǎobù. | I want to be like him too and go running every morning. | 那樣 | 
 如果你那樣做，房東一定會生氣，我們還是先問他吧。 | Rúguǒ nǐ nàyàng zuò, fángdōng yídìng huì shēngqì, wǒmen háishì xiān wèn tā ba. | If you do it like that the landlord will definitely be angry; let's ask him first. | 那樣 | 
 我不太會喝酒。 | Wǒ bútài huì hē jiǔ. | I can't really hold my drink. | 酒 | 
 晚上要騎機車，所以我今天不喝酒。 | Wǎnshàng yào qí jīchē, suǒyǐ wǒ jīntiān bù hē jiǔ. | I'm riding my scooter tonight, so I'm not drinking today. | 酒 | 
@@ -162,7 +162,7 @@
 我拉著行李走了二十分鐘才到。 | Wǒ lā zhe xínglǐ zǒu le èrshí fēnzhōng cái dào. | I dragged my suitcase for twenty minutes to get there. | 拉 | 
 我想早點回家，可是朋友一直拉著我，要我再喝一杯。 | Wǒ xiǎng zǎodiǎn huí jiā, kěshì péngyǒu yìzhí lā zhe wǒ, yào wǒ zài hē yì bēi. | I wanted to go home early, but my friend kept holding me back to have one more drink. | 拉 | 
 我買了一雙(shuāng)新鞋。 | Wǒ mǎi le yì shuāng xīn xié. | I bought a new pair of shoes. | 雙 | 
-這雙(shuāng)鞋子很好穿，我穿了三年。 | Zhè shuāng xiézi hěn hǎo chuān, wǒ chuān le sān nián. | These shoes are really comfortable; I've worn them for three years. | 雙 | 
+這雙(shuāng)鞋子很好穿，我穿了三年了。 | Zhè shuāng xiézi hěn hǎo chuān, wǒ chuān le sān nián le. | These shoes are really comfortable; I've worn them for three years. | 雙 | 
 在台灣去朋友家要先脫鞋，所以我都穿那雙(shuāng)好脫的。 | Zài Táiwān qù péngyǒu jiā yào xiān tuō xié, suǒyǐ wǒ dōu chuān nà shuāng hǎo tuō de. | In Taiwan you take your shoes off at a friend's place, so I wear the pair that slips off easily. | 雙 | 
 這首歌很好聽。 | Zhè shǒu gē hěn hǎotīng. | This song sounds great. | 歌 | 
 我最近每天都在聽這首新歌。 | Wǒ zuìjìn měitiān dōu zài tīng zhè shǒu xīn gē. | Lately I've been listening to this new song every day. | 歌 | 
@@ -201,7 +201,7 @@
 我家的貓每天都睡在我的床上。 | Wǒ jiā de māo měitiān dōu shuì zài wǒ de chuáng shàng. | My cat sleeps on my bed every day. | 貓 | 
 我很想養貓，可是房東說這裡不可以養動物。 | Wǒ hěn xiǎng yǎng māo, kěshì fángdōng shuō zhèlǐ bù kěyǐ yǎng dòng wù. | I really want a cat, but the landlord says no pets here. | 貓 | 
 早上外面有鳥(niǎo)在叫。 | Zǎoshàng wàimiàn yǒu niǎo zài jiào. | There are birds singing outside in the morning. | 鳥 | 
-公園裡有很多鳥(niǎo)，還有人在拍照。 | Gōngyuán lǐ yǒu hěn duō niǎo, háiyǒu rén zài pāizhào. | There are lots of birds in the park, and people taking pictures of them. | 鳥 | 
+公園裡有很多鳥(niǎo)，還有人在拍照。 | Gōngyuán lǐ yǒu hěn duō niǎo, háiyǒu rén zài pāizhào. | There are lots of birds in the park, and people taking pictures. | 鳥 | 
 我爸退休以後開始養鳥(niǎo)，每天都花很多時間照顧。 | Wǒ bà tuì xiū yǐhòu kāishǐ yǎng niǎo, měitiān dōu huā hěn duō shíjiān zhàogù. | My dad started keeping birds after he retired, and he spends a lot of time every day looking after them. | 鳥 | 
 我的背(bèi)好痛喔。 | Wǒ de bèi hǎo tòng ō. | My back really hurts. | 背 | 
 坐了一整天，我的背(bèi)很不舒服。 | Zuò le yì zhěngtiān, wǒ de bèi hěn bù shūfú. | After sitting all day, my back is really uncomfortable. | 背 | 
@@ -217,7 +217,7 @@
 我是在台南出生的，可是六歲就跟家人搬到台北了。 | Wǒ shì zài Táinán chūshēng de, kěshì liù suì jiù gēn jiārén bān dào Táiběi le. | I was born in Tainan, but my family moved to Taipei when I was six. | 出生 | 
 我們班女生比較多。 | Wǒmen bān nǚshēng bǐjiào duō. | There are more girls in our class. | 女生 | 
 那個女生是我室友的妹妹。 | Nàge nǚshēng shì wǒ shìyǒu de mèimei. | That girl is my roommate's younger sister. | 女生 | 
-我們公司女生比男生多，所以中午常常一起去吃飯。 | Wǒmen gōngsī nǚshēng bǐ nánshēng duō, suǒyǐ zhōngwǔ chángcháng yìqǐ qù chīfàn. | There are more women than men at our company, so we often go to lunch together. | 女生 | 
+我們公司女生比男生多，中午常常一起去吃飯。 | Wǒmen gōngsī nǚshēng bǐ nánshēng duō, zhōngwǔ chángcháng yìqǐ qù chīfàn. | There are more women than men at our company; they often go to lunch together. | 女生 | 
 我明天想請假。 | Wǒ míngtiān xiǎng qǐng jià. | I want to take the day off tomorrow. | 假 | 
 放假的時候，我想回家看我爸媽。 | Fàngjià de shíhòu, wǒ xiǎng huí jiā kàn wǒ bàmā. | When I'm on vacation I want to go home and see my parents. | 假 | 
 我這個月請了兩天假，所以下個月不能再請了。 | Wǒ zhège yuè qǐng le liǎng tiān jià, suǒyǐ xià ge yuè bù néng zài qǐng le. | I took two days off this month, so I can't take any more next month. | 假 | 
@@ -288,13 +288,13 @@
 今年很流行穿這種顏色的衣服。 | Jīnnián hěn liúxíng chuān zhè zhǒng yánsè de yīfú. | Clothes in this color are really in this year. | 流行 | 
 最近很流行用手機付錢，很多人出門都不帶錢包了。 | Zuìjìn hěn liúxíng yòng shǒujī fù qián, hěn duō rén chūmén dōu bú dài qiánbāo le. | Paying by phone is really popular now; lots of people don't take a wallet when they go out. | 流行 | 
 我明天要飛去日本。 | Wǒ míngtiān yào fēi qù Rìběn. | I'm flying to Japan tomorrow. | 飛 | 
-從台北飛到香港要不到兩個小時。 | Cóng Táiběi fēi dào Xiānggǎng yào bú dào liǎng ge xiǎoshí. | Flying from Taipei to Hong Kong takes less than two hours. | 飛 | 
+從台北飛到香港不到兩個小時。 | Cóng Táiběi fēi dào Xiānggǎng bú dào liǎng ge xiǎoshí. | Flying from Taipei to Hong Kong takes less than two hours. | 飛 | 
 颱風來的時候飛機常常不能飛，很多人只好改天再走。 | Táifēng lái de shíhòu fēijī chángcháng bù néng fēi, hěn duō rén zhǐhǎo gǎitiān zài zǒu. | When a typhoon comes planes often can't fly, and lots of people have to leave another day. | 飛 | 
 這杯飲料可以減(jiǎn)糖嗎？ | Zhè bēi yǐnliào kěyǐ jiǎn táng ma? | Can I get less sugar in this drink? | 減 | 
 醫生說我要少吃甜的，把糖減(jiǎn)一半。 | Yīshēng shuō wǒ yào shǎo chī tián de, bǎ táng jiǎn yíbàn. | The doctor says I should eat fewer sweets and cut my sugar in half. | 減 | 
 最近生意不好，公司把每個人的薪水都減(jiǎn)了一點。 | Zuìjìn shēngyì bù hǎo, gōngsī bǎ měi ge rén de xīnshuǐ dōu jiǎn le yìdiǎn. | Business has been bad lately, so the company cut everyone's pay a little. | 減 | 
 這條公路車很多。 | Zhè tiáo gōnglù chē hěn duō. | There's a lot of traffic on this highway. | 公路 | 
-颱風天的時候，這條公路常常不能走。 | Táifēng tiān de shíhòu, zhè tiáo gōnglù chángcháng bù néng zǒu. | During typhoons this highway is often closed. | 公路 | 
+颱風天，這條公路常常不能走。 | Táifēng tiān, zhè tiáo gōnglù chángcháng bù néng zǒu. | During typhoons this highway is often closed. | 公路 | 
 從台北到花蓮可以開車走公路，可是要開很久。 | Cóng Táiběi dào Huālián kěyǐ kāichē zǒu gōnglù, kěshì yào kāi hěn jiǔ. | You can drive from Taipei to Hualien on the highway, but it takes a long time. | 公路 | 
 你的手機在桌子底下。 | Nǐ de shǒujī zài zhuōzi dǐxià. | Your phone is under the table. | 底下 | 
 搬家以後，我把行李都放在床底下。 | Bān jiā yǐhòu, wǒ bǎ xínglǐ dōu fàng zài chuáng dǐxià. | After moving, I put all my luggage under the bed. | 底下 | 

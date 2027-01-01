@@ -47,4 +47,7 @@ for (const k in B) {
 if (!any) console.log('The app has all of it already.');
 console.log('\nThe release check:');
 run('node', ['tools/check.mjs'], false);
+/* what 排一排 takes beside the sentence itself is written by hand (tools/content/orders.txt): the ones nobody has read */
+const unread = (spawnSync('python3', ['tools/check_sentences.py', '--unread'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).stdout || '').split('\n'), at = unread.findIndex(l => /not read for their other right orders/.test(l)), n = at < 0 ? 0 : parseInt(unread[at]);
+if (n) console.log('\nTheir other right orders are still to be written in tools/content/orders.txt (docs/content.md), for:\n' + unread.slice(at + 1, at + 1 + n).join('\n'));
 if (any) console.log('\nIt is in. What is left is a release like any other (docs/releasing.md): the next number, verify-app, the commit.');

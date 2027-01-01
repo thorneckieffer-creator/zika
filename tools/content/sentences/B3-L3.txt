@@ -118,7 +118,7 @@
 每年的中秋節都是農曆八月十五。 | Měi nián de Zhōngqiū jié dōu shì nónglì bā yuè shíwǔ. | The Mid-Autumn Festival always falls on the fifteenth day of the eighth lunar month. | 農曆 |  | 農曆的八月十五，就是中秋節。
 我爸媽過生日都過農曆的，所以每年的日子都不一樣。 | Wǒ bàmā guò shēngrì dōu guò nónglì de, suǒyǐ měi nián de rìzi dōu bù yíyàng. | My parents celebrate their birthdays by the lunar calendar, so the date is different every year. | 農曆
 我對農業很有興趣。 | Wǒ duì nóngyè hěn yǒu xìngqù. | I'm really interested in agriculture. | 農業
-現在很少年輕人想做農業。 | Xiànzài hěn shǎo niánqīng rén xiǎng zuò nóngyè. | Few young people want to go into farming these days. | 農業 |  | 現在想當農人的年輕人不多。
+現在很少年輕人對農業有興趣。 | Xiànzài hěn shǎo niánqīngrén duì nóngyè yǒu xìngqù. | Few young people are interested in farming these days. | 農業 |  | 現在想當農人的年輕人不多。
 以前這裡的人都做農業，現在很多人搬到城市去了。 | Yǐqián zhèlǐ de rén dōu zuò nóngyè, xiànzài hěn duō rén bān dào chéngshì qù le. | Everyone here used to farm; now a lot of them have moved to the cities. | 農業
 農人每天都很早起來。 | Nóngrén měitiān dōu hěn zǎo qǐlái. | Farmers get up early every day. | 農人
 今年雨太少，很多農人都很擔心。 | Jīnnián yǔ tài shǎo, hěn duō nóngrén dōu hěn dānxīn. | There's been too little rain this year, and a lot of farmers are worried. | 農人 |  | 今年雨下得不夠，農人都很擔心。
@@ -271,7 +271,7 @@
 你學了一年中文，多少會說一點吧？ | Nǐ xué le yì nián Zhōngwén, duōshǎo huì shuō yìdiǎn ba? | You've studied Chinese for a year; you must be able to say a little at least? | 多少… | g33-8 | 你中文學了一年，應該會說一些吧？
 去別人家吃飯，多少要帶一點東西。 | Qù biérén jiā chīfàn, duōshǎo yào dài yìdiǎn dōngxi. | When you go to someone's home for dinner, you should bring something, even something small. | 多少… | g33-8 | 到別人家吃飯，不要空手去。
 雖然我不喜歡吃辣，可是多少能吃一點。 | Suīrán wǒ bù xǐhuān chī là, kěshì duōshǎo néng chī yìdiǎn. | I don't like spicy food, but I can handle a little. | 多少… | g33-8
-考試前多少看一下書吧，不要都不準備。 | Kǎoshì qián duōshǎo kàn yíxià shū ba, búyào dōu bù zhǔnbèi. | At least look at your books a bit before the exam; don't go in completely unprepared. | 多少… | g33-8 | 快考試了，書總要看一下吧，不能完全不準備。
+考試前多少看一下書吧，不要什麼都不準備。 | Kǎoshì qián duōshǎo kàn yíxià shū ba, búyào shénme dōu bù zhǔnbèi. | At least look at your books a bit before the exam; don't go in completely unprepared. | 多少… | g33-8 | 快考試了，書總要看一下吧，不能完全不準備。
 這次的颱風對交通多少有一點影響。 | Zhè cì de táifēng duì jiāotōng duōshǎo yǒu yìdiǎn yǐngxiǎng. | This typhoon has had some effect on transport, at least. | 多少… | g33-8
 我媽不太信這些，可是過年多少還是會拜一拜。 | Wǒ mā bútài xìn zhèxiē, kěshì guò nián duōshǎo háishì huì bài yí bài. | My mum doesn't really believe in all that, but at New Year she still makes a few offerings. | 多少… | g33-8
 他說話雖然很直，不過多少有一點道理。 | Tā shuōhuà suīrán hěn zhí, búguò duōshǎo yǒu yìdiǎn dào lǐ. | He's blunt, but there's something in what he says. | 多少… | g33-8
