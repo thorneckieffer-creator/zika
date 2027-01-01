@@ -93,15 +93,8 @@ function gqOnce(pts){
 function gqSet(q){if(q.k==='fits')q.opts=q.q.pick?shuf(q.q.opts):(q.q.opts||q.w.opts);return q;}
 
 /* ---------- a round ---------- */
-/* The second tap of two is not an answer to what came under the finger, and opens nothing there (gqTap, on the whole page: js/boot.js), also
-   where the round has just been left: Done, exit, "Look at again". A mouse counts them (detail 2); a phone may not, so a tap within a third of
-   a second of the page changing does not count either: nobody has read it by then. A key, or a click made by code, has no detail */
-let GQ_AT=-1e9;
-function gqTap(e){
-  const ago=performance.now()-GQ_AT, second=e.detail>1&&(ago<700||gq&&view==='gram'&&!!e.target.closest('#vGram'));
-  if(e.detail&&(ago<350||second)){e.stopPropagation();e.preventDefault();}
-}
-function gqDraw(){gq.day=tmToday();gq.at=Date.now();renderGram();if(view==='gram')GQ_AT=performance.now();}   /* not when the questions came after he went to another tab: nothing has changed under his finger there */
+/* the page has turned: the second tap of two does not count (frTap, js/frame.js), also where the round has just been left */
+function gqDraw(){gq.day=tmToday();gq.at=Date.now();renderGram();if(view==='gram')frTurned();}   /* not when the questions came after he went to another tab: nothing has changed under his finger there */
 /* a round of another day, half an hour or more after its last question: it is over. What he answered is saved */
 function gqOld(){if(gq&&gq.at&&gq.day!==tmToday()&&Date.now()-gq.at>1800000)gq=null;}
 function startGramQuiz(scope,o){   /* scope: an array of grammar points; o: {once, from} */
@@ -123,8 +116,8 @@ function gqBegin(pts,o,late){
 }
 function gqTurn(){gqDraw();if(view==='gram')window.scrollTo(0,0);}   /* he may have left the tab while the questions were on their way */
 /* out of the round, to where it was begun: the last screen of a session, another tab, or the Grammar tab itself */
-function gqStop(){const to=gq&&gq.from;gq=null;if(to)shBackTo(to);else renderGram();GQ_AT=performance.now();}
-function gqAgain(l,i){gq=null;gramJump(l,i);GQ_AT=performance.now();}
+function gqStop(){const to=gq&&gq.from;gq=null;if(to)shBackTo(to);else renderGram();frTurned();}
+function gqAgain(l,i){gq=null;gramJump(l,i);frTurned();}
 function gqNext(){gq.i++;gq.state='ask';gq.chosen=null;if(gq.five)gkFeed();gqTurn();}
 /* into the record of study, its seconds into the minutes he chose */
 function gqLog(k,id,g,o){const F=gq.five, L=SD.live, t=L?L.t.g||0:0, name=sdAnswer(k,id,g,o);if(F)F.ms+=Math.max(0,(SD.live.t.g||0)-(SD.live===L?t:0));return name;}
@@ -215,32 +208,22 @@ function gqCard(p){
     <div class="gq-two">${p.s.filter(s=>s.py&&!/[→✗]/.test(s.zh)).slice(0,2).map(s=>gqLine(s.zh,s.py)+`<div class="small muted gq-en">${esc(s.en)}</div>`).join('')}</div>${gqRule(p.id)}`;
 }
 function gqPaint(el){
-  const g=gq, F=g.five, back=g.undo.length?'<span class="link" role="button" tabindex="0" onclick="gqBack()" title="take back the last answer (u)">← back</span>&nbsp;·&nbsp;':'';
-  const top=(t,at)=>`<div class="rev-top gq-top"><span class="qtype">${t}</span><span class="qprog"><span class="gq-x">${back}</span><span class="gq-what">${at}</span><span class="gq-x">&nbsp;· <span class="link" role="button" tabindex="0" onclick="gqStop()">exit</span></span></span></div>`;
-  if(g.state==='load'){el.innerHTML=top('Grammar','')+'<div class="qbox"><div class="qen">Getting the questions…</div></div>';return;}
+  const g=gq, F=g.five, page=o=>{el.innerHTML=frPage(Object.assign({exit:'gqStop()',back:g.undo.length?'gqBack()':''},o));};
+  if(g.state==='load'){page({kind:'Grammar',body:'<div class="qen">Getting the questions…</div>'});return;}
   if(g.i>=g.qs.length){if(F)gkEnd(el);else gqEnd(el);return;}
-  const q=g.qs[g.i], done=g.state==='done', at=F?`${Math.floor(F.ms/60000)}${F.min?' of '+F.min:''} min`:`${g.i+1} / ${g.qs.length}`;
-  if(q.k==='card'){el.innerHTML=top('新句型 New pattern',at)+`<div class="qbox gq">${gqCard(q.p)}</div><div class="qfoot wp-foot"><button class="btn" onclick="gqRead()">Next →</button></div>`;return;}
+  const q=g.qs[g.i], done=g.state==='done', at=F?`${Math.floor(F.ms/60000)}${F.min?' of '+F.min:''} min`:`${g.i+1} / ${g.qs.length}`, p=F?(F.min?F.ms/60000/F.min:null):(g.i+(done?1:0))/g.qs.length;
+  if(q.k==='card'){page({p,at,kind:'新句型 New pattern',cls:'gq',body:gqCard(q.p),foot:frBtn('Next →','gqRead()')});return;}
   const body=q.k==='can'?gqCan(q,done):q.k==='fits'?gqFits(q,done):q.k==='fix'?msAsk(q,g.state==='show'):gqSay(q,g.state==='show');
-  const foot=done?`<button class="btn" onclick="gqNext()">Next →</button>`
-    :!gqOwn(q)?'':g.state==='ask'?`<button class="btn" onclick="gqShow()">Show ${q.k==='fix'?'the right one':q.card?'a good sentence':'two good sentences'}</button>`
+  const foot=done?frBtn('Next →','gqNext()')
+    :!gqOwn(q)?'':g.state==='ask'?frBtn('Show '+(q.k==='fix'?'the right one':q.card?'a good sentence':'two good sentences'),'gqShow()')
     :owIsAsked(q)?''   /* what Claude said is the mark (js/own.js) */
-    :`<button class="btn ghost" data-sw="l" onclick="gqMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="gqMark(true)">Mine works ✓</button>`;
-  el.innerHTML=top(GQ_KIND[q.k],at+(q.again?' · one more':''))+`<div class="qbox gq">${body}</div>${foot?`<div class="qfoot wp-foot">${foot}</div>`:''}`;
+    :frMarks('Not yet','Mine works','gqMark');
+  page({p,at:at+(q.again?' · one more':''),kind:GQ_KIND[q.k],cls:'gq',body,foot});
 }
 /* the patterns that went wrong, with what has to be true for each; a tap opens its card */
 function gqMissed(){
-  const rows=[...new Set(gq.qs.filter(q=>q.bad&&q.p).map(q=>q.p))].map(p=>{const l=GP[p.id].l;return shRow({on:`gqAgain(${l},${GRAMMAR[l].indexOf(p)})`,cls:'gq-again',t:`<span class="zh" lang="zh-Hant">${esc(gqName(p))}</span>`,d:esc(gqCond(p.id)||gramRowText(p).en)});}).join('');
-  return rows?`<div class="lab gq-miss">Look at again</div><div class="rwl">${rows}</div>`:'';
+  return [...new Set(gq.qs.filter(q=>q.bad&&q.p).map(q=>q.p))].map(p=>{const l=GP[p.id].l;return shRow({on:`gqAgain(${l},${GRAMMAR[l].indexOf(p)})`,cls:'gq-again',t:`<span class="zh" lang="zh-Hant">${esc(gqName(p))}</span>`,d:esc(gqCond(p.id)||gramRowText(p).en)});});
 }
 /* the round is over */
-const gqCheer=(ok,n)=>ok>=n*.8?'太好了！':ok>=n*.5?'不錯！':'加油！';
-const gqBackLink=g=>g.undo.length?'<div class="small sd-back"><span class="link" role="button" tabindex="0" onclick="gqBack()" title="take back the last answer (u)">← back</span></div>':'';
-function gqEnd(el){
-  const g=gq, n=g.qs.length;
-  el.innerHTML=`<div class="card done sd-done">${gqBackLink(g)}<div class="zhd zh">${gqCheer(g.ok,n)}</div>
-    <div class="gq-sum">${g.ok} of ${n} right</div>
-    ${gqMissed()}
-    <div class="qfoot">${g.once?'<button class="btn" onclick="gqStop()">Done</button>':'<button class="btn ghost" onclick="gqStop()">Done</button><button class="btn" onclick="startGramQuiz(gq.scope,{from:gq.from})">Another round</button>'}</div></div>`;
-}
+function gqEnd(el){const g=gq;el.innerHTML=frEnd({ok:g.ok,n:g.qs.length,back:g.undo.length?'gqBack()':'',rows:gqMissed(),done:'gqStop()',again:g.once?'':'startGramQuiz(gq.scope,{from:gq.from})'});}
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

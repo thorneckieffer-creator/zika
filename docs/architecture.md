@@ -40,6 +40,7 @@ Because the scope is shared, a function in any file can call a function in any o
 | `sitting.js` | The day's set as a sitting (`tmSit*`): the next word in the fixed order, the card, the front (`tmFront`: pinyin, the meaning one tap away, the homophone hint), the three grades, exact undo, the rung dots (`tmDots`), the end of a session (`tmSitDone`, v92: what was done, Keep going, Done, and what else there is) and its three offers. |
 | `library.js` | Library search and lesson lists, triage, word rows, confidence levels, the dialogue map. |
 | `brain.js` | The Brain views, the time-lapse, word-type categories, phonetic series. |
+| `frame.js` | The one frame of a round (v121, `fr*`): `frPage` a screen, `frEnd` the end, `frBtn` and `frMarks` the foot, the guard against a second tap (`frTap`), the keys of the foot (`frKey`). |
 | `gramquiz.js` | The grammar questions (v115, `gq*`): Drill this lesson, this pattern, the family. Three written kinds (`data/gramq.js`, on demand: `gqLoad`; the pairs), what an answer shows, the end. |
 | `gramknow.js` | How long he has held each pattern, which one comes next, and Grammar · 5 minutes (v116, `gk*`): read from the answers in `S.study`, never stored. |
 | `own.js` | His own sentences (v118, `ow*`): Check mine and what came back, My sentences on a pattern's card, Copy for Notion. |

@@ -167,7 +167,7 @@ What "Drill this lesson" asks ([prompts/17-grammar-that-sticks.md](prompts/17-gr
 
 ## Which pattern? (句型, v66)
 
-**How long a test may be** (v107, scenario `pair-fit`): after an answer "Next" is in sight at 1180 × 796 without scrolling, for every sentence of every pair. That leaves four lines for the test (some 230 letters), two when the pair has three choices, one line for each side, and two for the reason. "Next" itself is held at the bottom edge (as on the phone), so what a longer test costs is that the end of the reason is under it: the scenario allows less than one line.
+**How long a test may be** (v107, scenario `pair-fit`): after an answer "Next" is in sight at 1180 × 796 without scrolling, for every sentence of every pair. That leaves four lines for the test (some 230 letters), two when the pair has three choices, one line for each side, and two for the reason. "Next" itself is held at the foot of the screen, so what a longer test costs is that the end of the explanation is under it: since v121 the scenario allows none of it there, and half a line of "Ask Claude".
 
 Pairs of patterns that both look as if they fit, each with the one-line test that decides between them. The drill shows a sentence with a blank and its English, and the pair as the choices; the answer side gives the right word, why, the test, and the same frame with each choice used correctly.
 

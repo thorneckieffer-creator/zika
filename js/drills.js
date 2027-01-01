@@ -263,7 +263,7 @@ function drillRenderBase(){
     <span>${dq.i+1} / ${dq.qs.length} · ${dq.ok} right · <span class="link" onclick="dq=null;renderDrill()">exit</span></span>
   </div>
   <div class="qbox">${body}</div>
-  ${done?`<div class="qfoot wp-foot" style="margin-top:12px"><button class="btn" onclick="drillNext()">Next →</button></div>`:''}`;
+  ${done?`<div class="qfoot fr-foot" style="margin-top:12px"><button class="btn" onclick="drillNext()">Next →</button></div>`:''}`;
 }
 /* a 聽寫 question: the voice and the pinyin (the same front as the day's set: js/sitting.js, tmFront), the meaning one
    tap away; then the character, and the three grades for a word on the ladder, two for any other */

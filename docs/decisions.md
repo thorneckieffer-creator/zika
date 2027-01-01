@@ -4,6 +4,18 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v121, one frame for a round
+
+Prompt 17, part F, item 2, left from prompt 07. The grammar questions, 句子 and 句型 had three top lines, three places for Next (in the card, under it, and held at the edge), two ends with a percentage and one with "9 of 12", and the way out was once at the top and once a button beside Next.
+
+- **The frame is one file, `js/frame.js` (`fr*`), and a drill only says what goes in it.** `frPage` draws a screen, `frEnd` the end; the drill keeps its questions, its answers and its record. A drill that draws its own top line or its own Next is a drill not moved yet, never a second way to do it.
+- **The button stands at the foot of the screen, and not under the card.** Under the card it moves with the length of every answer, so the eye has to find it again each time. The card takes the height that is left. In a tall window the foot stands no lower than on the iPad, so the hand does not travel.
+- **Once he types, the foot comes up under the card** (`typing`): an iPhone lays its keyboard over whatever stands at the foot of a page.
+- **The guard against a second tap belongs to the frame.** With Next always in one place, the second tap of two would land on the next question's button; the rule written for the grammar questions in v116 now holds in all three.
+- **The end is one screen:** how many were right, the first four of what he missed, the others folded, Done and one more round. No percentage beside the count: it is the same fact twice. "Done" and not "Pairs" or "Back": the same word everywhere for the same thing.
+- **A round that fits the window does not scroll.** On the iPad the line with the version and the room left for the tabs stood under every round, 146 px that moved the page under his hand for nothing; they are gone while a round is on.
+- **The boxes of an explanation are as wide as the choices above them.** They were 100 px narrower, which cost a line in each and pushed the end of long ones under Next on the iPad's side view. Every explanation of every pair now stands above it (`pair-fit`).
+
 ## 2027-01-02 — v120, two weeks lived on a copy of his deck
 
 Prompt 17, part F, item 1: the days from 2 to 15 January on a copy of his deck, at phone size, with the clock moved a day at a time: mornings, two 聽寫, two tests, a lazy Saturday, a day missed. Every place where one waits, reads twice or taps three times for one thing was written down, and these were mended.

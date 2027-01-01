@@ -39,15 +39,15 @@ function exRender(){
   if(EX.step==='pick'){
     const a=shAbout('exam','口試 · Speaking exam','<p>Three minutes on the lesson’s topic, with at least three of its patterns and five of its words: the MTC’s oral format, and good for a 口頭報告, a talk you prepare. Pick what you want to use, tick each off while you talk, then listen to yourself. Press and hold a word for its entry. The recording stays on this device and is gone when you leave the screen.</p>');
     el.innerHTML=top+`<div class="card ex"><div class="row spread"><span>${step(i-1,'before')}</span><span class="ex-l">${name}${a.q}</span><span>${step(i+1,'after')}</span></div>${a.note}
-      ${exRows(false)}</div><div class="qfoot wp-foot"><button class="btn ghost" onclick="exDraw()">Pick for me</button><button class="btn" onclick="exGo()">Start · 3 minutes</button></div>`; return;
+      ${exRows(false)}</div><div class="qfoot fr-foot"><button class="btn ghost" onclick="exDraw()">Pick for me</button><button class="btn" onclick="exGo()">Start · 3 minutes</button></div>`; return;
   }
   if(EX.step==='talk'){
     el.innerHTML=top+`<div class="card ex"><div class="row spread ex-top"><span>${name}</span><span class="clock" id="examClock">${exTime(EX.left)}</span></div>${err}${exRows(true)}</div>
-      <div class="qfoot wp-foot"><button class="btn rec-on" onclick="exStop()">■ Stop</button></div>`; return;
+      <div class="qfoot fr-foot"><button class="btn rec-on" onclick="exStop()">■ Stop</button></div>`; return;
   }
   el.innerHTML=top+`<div class="card ex ex-done"><div class="row spread"><span>${name}</span></div><div class="ex-say">${exSaid()}</div>
     ${recState&&recState.url?`<audio controls src="${recState.url}"></audio>`:err||`<div class="small muted">${recState&&recState.rec?'…':'No recording.'}</div>`}${exRows(true)}</div>
-    <div class="qfoot wp-foot"><button class="btn ghost" onclick="EX.step='pick';renderDrill()">Change the list</button><button class="btn" onclick="exGo()">Again</button></div>`;
+    <div class="qfoot fr-foot"><button class="btn ghost" onclick="EX.step='pick';renderDrill()">Change the list</button><button class="btn" onclick="exGo()">Again</button></div>`;
 }
 DRILL_SCREENS.exam={start:exOpen,render:exRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

@@ -274,7 +274,9 @@ function bootListen(){
   });
   /* the grammar questions (js/gramquiz.js) */
   document.addEventListener('keydown',e=>{if(view==='gram'&&gq&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))gqKey(e);});
-  document.addEventListener('click',gqTap,true);   /* before any button hears of it */
+  document.addEventListener('focusin',e=>{const f=e.target.closest('.fr');if(f&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))f.classList.add('typing');});
+  document.addEventListener('click',frTap,true);   /* before any button hears of it */
+  document.addEventListener('mousedown',frPress,true);
   /* a session is kept as it stands whenever the app goes out of sight (js/study.js) */
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sdHold();});
   window.addEventListener('pagehide',sdHold);

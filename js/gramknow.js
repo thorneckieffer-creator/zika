@@ -215,10 +215,10 @@ function gkEnd(el){
   const g=gq, F=g.five, asked=g.qs.filter(q=>q.k!=='card'), put=asked.filter(q=>q.k==='fix'&&!q.bad).length, ps=[...new Set(asked.filter(q=>q.k!=='fix').map(q=>q.p))], today=tmToday(), m=Math.round(((F.all||0)+F.ms)/60000), s=n=>n===1?'':'s';
   const up=[]; ps.forEach(p=>['w','s'].forEach(x=>{const k=gkGet(p.id,x);if(k&&k.u===today&&!k.x)up.push(`<span><span class="zh">${esc(gqName(p))}</span>: ${x==='w'?'used':'said'} right after ${KN_LV[knLv(k)].replace(/^1 (week|month)$/,'a $1')}</span>`);}));
   const can=gkMis(F).length>0||(F.more?gkVisits(true).some(x=>!F.had.has(x.id)):gkVisits(true).length>0);
-  el.innerHTML=`<div class="card done sd-done">${gqBackLink(g)}
-    <div class="zhd zh">${asked.length?gqCheer(g.ok,asked.length):'做得好'}</div>
+  el.innerHTML=`<div class="card done sd-done fr-end">${frBack(g.undo.length?'gqBack()':'')}
+    <div class="zhd zh">${asked.length?frCheer(g.ok,asked.length):'做得好'}</div>
     <div class="sd-said"><span>${m?m+' minute'+s(m):'less than a minute'}</span>${put?`<span>${put} mistake${s(put)} put right</span>`:''}${ps.length?`<span>${ps.length} pattern${s(ps.length)}</span>`:''}<span>${g.ok} of ${asked.length} right</span></div>
-    ${up.length?`<div class="sd-up">${up.join('')}</div>`:''}${gqMissed()}
-    <div class="row sd-two">${can?'<button class="btn ghost" onclick="gkMore()">Keep going</button>':''}<button class="btn" onclick="gqStop()">Done</button></div></div>`;
+    ${up.length?`<div class="sd-up">${up.join('')}</div>`:''}${frRows('',gqMissed())}
+    <div class="qfoot">${can?frBtn('Keep going','gkMore()',{ghost:1}):''}${frBtn('Done','gqStop()')}</div></div>`;
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

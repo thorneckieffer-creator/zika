@@ -183,9 +183,33 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 .gsent .e{font-size:var(--fs1);color:var(--mut)}
 .qbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .qtype{font-size:var(--fs1);font-weight:700;color:var(--plum)}
-/* the grammar drill's head stays on one line (v82): a long pattern name is cut short, the kind of question and "exit" never are */
+
 /* the grammar questions (js/gramquiz.js): the situation, the sentence, and after the answer the idea, the pattern and the trap */
-.qbox.gq{padding:20px 16px;gap:12px;justify-content:flex-start;min-height:0}
+/* The one frame of a round (js/frame.js). It is as tall as the screen, so the button at its foot is in the same place on every
+   question; the question stays at the top, and an answer comes in under it without moving it. In a tall window the foot stands
+   no lower than it does on the iPad. Once he types, it comes up under the card: the phone's keyboard would lie over it. */
+.fr{display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto;min-height:min(760px,calc(100vh - 112px));min-height:min(760px,calc(100dvh - 112px))}
+.fr.typing{min-height:0}
+.fr-top{gap:12px}
+.fr-top .qtype{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-top .qprog{display:flex;flex:none;white-space:nowrap}
+.qbox.fr-box{width:100%;box-sizing:border-box;padding:20px 16px;gap:12px;justify-content:flex-start;min-height:0}
+@media(min-width:701px){body.quiet:has(.fr) .foot,body:has(.fr-end) .foot{display:none} body.quiet:has(.fr) .wrap,body:has(.fr-end) .wrap{padding-bottom:6px}}   /* a round that fits the window does not scroll, nor does its end */
+.fr-box .why,.fr-box .wp-test,.fr-box .wp-side{box-sizing:border-box;max-width:620px}   /* as wide as the choices */
+.fr-box .ak{margin-top:0}
+@media(min-width:900px) and (max-height:830px){.qbox.fr-box{gap:8px;padding:14px 16px 8px}}   /* the iPad on its side: a long explanation and what can be asked about it stay in sight */
+.qfoot.fr-foot{position:sticky;bottom:0;z-index:5;background:var(--bg);margin-top:auto;padding:12px 0}
+.fr-foot .btn,.sd-done>.qfoot .btn{flex:1 1 0;max-width:420px}
+.card.sd-done>.qfoot{margin-top:16px}
+.fr>:last-child:not(.fr-foot){margin-bottom:12px}   /* a long question with its choices still to come has air under it */
+.fr-end{max-width:720px;margin-left:auto;margin-right:auto}
+.fr-sum{font-weight:600;font-size:var(--fs3)}
+.fr-lab{margin:16px 0 4px;text-align:left}
+.fr-rows .fr-long .rw-b>b{white-space:normal;font-weight:500;line-height:1.5}   /* a sentence is shown whole */
+.fr-long .rw-r svg{display:block;width:16px;height:16px;fill:currentColor}
+.fr-rows .rw-b>.d{white-space:normal;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.fr-more{text-align:left}
+.fr-more>summary{display:inline-block;padding:8px 0;list-style:none}.fr-more>summary::-webkit-details-marker{display:none}
 .gq-sit{font-size:var(--fs2);line-height:1.5;color:var(--ink);max-width:520px;margin:0 auto}
 .gq-new{font-size:var(--fs4)}
 .gq-en{margin:-8px 0 0}
@@ -197,15 +221,8 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 .gq-mine{font-size:var(--fs3);overflow-wrap:anywhere}
 .gq-rule{text-align:left;font-size:var(--fs2);line-height:1.5}
 .gq-rule .patline{margin:8px 0 0;max-width:none}
-.gq-sum{font-weight:600;font-size:var(--fs3)}
-.gq-miss{margin:16px 0 4px;text-align:left}
 .card.done .rwl{text-align:left}
-.gq-again .rw-b>.d{white-space:normal;line-height:1.45}
 .gr-when{font-size:var(--fs2);line-height:1.5;margin-bottom:8px}
-.gq-top{gap:12px}
-.gq-top .qtype,.gq-top .gq-x{flex:none;white-space:nowrap}
-.gq-top .qprog{display:flex;min-width:0}
-.gq-top .gq-what{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qzh{font-size:var(--fs4);line-height:1.6}
 .qzh .blank{display:inline-block;min-width:52px;border-bottom:2px solid var(--ink);margin:0 4px;color:var(--acc);font-weight:700}
 .qen{font-size:var(--fs2);color:var(--mut)}
@@ -520,7 +537,6 @@ html[data-theme="dark"] .chip.warn{border-color:#5a2f28}
 .wp-row b{grid-row:1 / span 2;font-size:var(--fs2);font-weight:600;color:var(--plum);min-width:2.4em}
 .wp-row .z{font-size:var(--fs3);line-height:1.5}
 .wp-row .e{font-size:var(--fs1);color:var(--mut)}
-.qbox.wp{padding:20px 16px;gap:12px}
 .why{font-size:var(--fs2);border-radius:var(--r);padding:8px 12px;max-width:520px;margin:4px auto 0;text-align:left}
 .why.ok{background:var(--accT);color:var(--acc)} .why.bad{background:#f6e3df;color:var(--red)}
 html[data-theme="dark"] .why.bad{background:#3d2420}
@@ -633,7 +649,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}   /* an a
   .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   /* the grade buttons stay in reach just above the tab bar, however long the answer above them is */
   #vRev .grades,.grades.mt3,.us-grades{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 16px;margin-top:4px}
-  .wp-foot{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 12px}
+  .qfoot.fr-foot{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 0 12px}
   #toastHost{bottom:calc(78px + env(safe-area-inset-bottom))}
   /* A card, a round or a run on the phone has the screen to itself (shQuiet, js/shell.js): the header, the tabs and the
      foot step aside while it is open. What is left: the word, a line of progress, Pause and the way out. A .banner stays:
@@ -654,7 +670,8 @@ html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}   /* an a
   body.quiet .srow .link::after{bottom:-2px}
   body.quiet .srow+.rev-top .link::after{top:-2px}
   body.quiet .ts-head .link::after{bottom:-13px}
-  body.quiet .wp-foot{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.quiet .qfoot.fr-foot{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.quiet .fr:not(.typing){min-height:calc(100vh - 12px - var(--bnr,0px) - env(safe-area-inset-top));min-height:calc(100dvh - 12px - var(--bnr,0px) - env(safe-area-inset-top));margin-bottom:calc(-20px - env(safe-area-inset-bottom))}
   body.quiet #toastHost{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 /* ============================================================
@@ -1075,8 +1092,6 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
   .stage.ts .ts-side .us-box{order:-1;max-width:none;margin:0 0 2px;padding-top:0;border-top:0}
   .stage.ts>.lookup{grid-column:1;grid-row:2;margin-top:2px}
   #vRev .grades.g2 button,#vRev .grades.g3 button,#vRev .grades.g1w button{padding-top:8px;padding-bottom:8px}
-  /* and Next is held there too, under a long explanation in a drill (v107) */
-  .wp-foot{position:sticky;bottom:0;z-index:5;background:var(--bg);padding-bottom:8px}
   /* v81: the tightest answer (five characters, three usage rows, a new word, the backup banner) had no pixel to
      spare in WebKit: the card, the usage rows and the gap above the grades each give a little */
   #vRev .grades.g2,#vRev .grades.g3,#vRev .grades.g1w{margin-top:4px}
@@ -1157,7 +1172,6 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .sn-mode>span{display:flex;flex-direction:column;gap:1px;min-width:0}
 .sn-mode.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sn-scope{margin:0}
-.sn-box{max-width:640px;margin-left:auto;margin-right:auto}
 .sn-en{font-size:var(--fs3);color:var(--ink);text-align:center;margin:4px 0 12px}
 .sn-line{min-height:56px;margin-bottom:12px}
 .sn-line .ph{border:0;background:none;color:var(--mut2);font-size:var(--fs2)}

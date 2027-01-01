@@ -279,10 +279,10 @@ function wpPick(i){
   /* a miss comes back once at the end of the round */
   if(!ok&&!it.again)WP.qs.push({p:it.p,q:it.q,opts:it.q.pick?shuf(it.q.opts):it.opts,again:true});
   WP.chosen=i;WP.state='done';if(ok)WP.ok++; else msCatch(msOfPair(it.p,it.q,it.opts[i]));
-  const at=wpPoint(it.p,it.q); sdAnswer('g',at?gkId(at,'f',wpFull(it.q)):'g:'+it.p.k,ok?3:1,{gap:at?knSince(gkGet(at,'w'),tmToday()):-1}); wpMark(it.p,ok);haptic(ok?'good':'again');wpRender();
+  const at=wpPoint(it.p,it.q); sdAnswer('g',at?gkId(at,'f',wpFull(it.q)):'g:'+it.p.k,ok?3:1,{gap:at?knSince(gkGet(at,'w'),tmToday()):-1}); wpMark(it.p,ok);haptic(ok?'good':'again');wpRender();frTurned();
 }
-function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();window.scrollTo(0,0);}
-function wpHome(){WP.qs=null;wpRender();window.scrollTo(0,0);}
+function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();frTurned();window.scrollTo(0,0);}
+function wpHome(){WP.qs=null;wpRender();frTurned();window.scrollTo(0,0);}
 function wpStop(){WP.qs=null;drillMode=null;renderDrill();}
 /* the sentence with its blank filled: what the question is called in the record, here and in js/gramquiz.js */
 const wpFull=q=>q.pick?q.a:q.zh.replace('⬚',q.a===WP_NONE?'':q.a);
@@ -298,11 +298,10 @@ function wpFace(p,q,opts,done,chosen,pick){
 }
 function wpRender(){
   const el=document.getElementById('vDrill');if(!el||drillMode!=='wp')return;
-  const top=(l,r)=>`<div class="rev-top"><span class="qtype">句型 · Which pattern?${l?' · '+l:''}</span><span class="row" style="gap:8px"><span class="qprog">${r}</span></span></div>`;
-  /* ---- the pairs ---- */
+    /* ---- the pairs ---- */
   if(!WP.qs){
     const [lo,hi]=wpRange(), list=wpPairs(), later=PAIRS.filter(p=>p.to>hi).length;
-    el.innerHTML=top('',list.length+' pair'+(list.length===1?'':'s'))+`
+    el.innerHTML=`<div class="rev-top"><span class="qtype">句型 Which pattern?</span><span class="qprog">${list.length} pair${list.length===1?'':'s'}</span></div>
     <div class="segbar"><span class="cap">Lessons</span>
       <button class="${WP.mode==='mine'?'on':''}" onclick="wpSet('mine')">Up to ${esc(lnLabel(S.settings.curLesson||22))}</button>
       ${BOOKS.filter(b=>PAIRS.some(p=>bookOf(p.to)===b.n)).map(b=>`<button class="${WP.mode==='book'&&WP.book===b.n?'on':''}" onclick="wpSet('book',${b.n})">Book ${b.n}</button>`).join('')}
@@ -319,13 +318,9 @@ function wpRender(){
   }
   /* ---- the round is over ---- */
   if(WP.i>=WP.qs.length){
-    const n=WP.qs.length, pct=Math.round(WP.ok/n*100), by={};
-    WP.qs.forEach(it=>{const b=by[it.p.k]=by[it.p.k]||{p:it.p,n:0};b.n++;});
-    const missed=[...new Set(WP.qs.filter(it=>it.again).map(it=>it.p))];
-    el.innerHTML=`<div class="card done"><div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-      <div style="font-weight:600;font-size:var(--fs3)">${WP.ok} / ${n} · ${pct}%</div>
-      ${missed.length?`<div class="wp-side" style="margin-top:12px">${missed.map(p=>`<div class="wp-row"><b class="zh">${esc(p.zh)}</b><span class="e" style="font-size:var(--fs2);color:var(--ink)">${esc(p.test)}</span></div>`).join('')}</div>`:''}
-      <div class="qfoot" style="margin-top:12px"><button class="btn" onclick="wpBegin(WP.ks)">Again</button><button class="btn ghost" onclick="wpHome()">Pairs</button></div></div>`;
+    const n=WP.qs.length;
+    const missed=[...new Set(WP.qs.filter(it=>it.again).map(it=>it.p))];   /* a tap on one is a round of that pair */
+    el.innerHTML=frEnd({ok:WP.ok,n,rows:missed.map(p=>shRow({on:`wpGo('${p.k}')`,cls:'fr-long',t:`<span class="zh" lang="zh-Hant">${esc(p.zh)}</span>`,d:esc(p.test)})),done:'wpHome()',again:'wpBegin(WP.ks)'});
     partyIfDone('#vDrill');
     return;
   }
@@ -334,14 +329,10 @@ function wpRender(){
   /* every choice's line, or with more than three choices the right one, the one picked and one more, in the pair's order */
   let sides=p.side;
   if(done&&sides.length>3){const keep=[...new Set([q.a,it.opts[WP.chosen]])];sides.forEach(x=>{if(keep.length<3&&!keep.includes(x[0]))keep.push(x[0]);});sides=sides.filter(x=>keep.includes(x[0])).slice(0,3);}
-  el.innerHTML=top(esc(p.zh),(WP.i+1)+' / '+WP.qs.length+(it.again?' · again':''))+`
-  <div class="qbox wp">
-    ${wpFace(p,q,it.opts,done,WP.chosen,'wpPick')}
+  el.innerHTML=frPage({p:(WP.i+(done?1:0))/WP.qs.length,kind:'句型 Which pattern?',at:(WP.i+1)+' / '+WP.qs.length+(it.again?' · again':''),exit:'wpHome()',cls:'wp',foot:done?frBtn('Next →','wpNext()'):'',body:`${wpFace(p,q,it.opts,done,WP.chosen,'wpPick')}
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${esc(q.why)}</div>
     <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}${p.pts&&p.pts[q.a]&&GP[p.pts[q.a]]?' '+notionA(notionGram(p.pts[q.a],GP[p.pts[q.a]].l)):''}</div>
     <div class="wp-side">${sides.map(s=>`<div class="wp-row${s[0]===q.a?' on':''}"><b class="zh">${wpOpt(s[0])}</b><span class="z zh">${dcZh(s[1])}</span><span class="e">${esc(s[2])}</span></div>`).join('')}</div>
-    ${akHtml({t:p.zh,m:'which one fits?',l:q.l,in:q.pick?q.en:`${q.zh.replace('⬚','＿')} (${q.en})`,mine:right?'':wpSay(it.opts[WP.chosen]),right:wpSay(q.a)})}`:''}
-  </div>
-  <div class="qfoot wp-foot" style="margin-top:12px">${done?`<button class="btn" onclick="wpNext()">Next →</button>`:''}<button class="btn ghost sm" onclick="wpHome()">Stop</button></div>`;
+    ${akHtml({t:p.zh,m:'which one fits?',l:q.l,in:q.pick?q.en:`${q.zh.replace('⬚','＿')} (${q.en})`,mine:right?'':wpSay(it.opts[WP.chosen]),right:wpSay(q.a)})}`:''}`});
 }
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

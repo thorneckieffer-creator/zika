@@ -197,14 +197,14 @@ function snMark(ok){
   const write=q.mode==='hear'&&!!byId[q.s.key]&&tmOnLadder(q.s.key);
   sdAnswer(write?'w':'s',q.s.key,ok?3:1,write?{b:'s'}:undefined); q.state='done'; q.ok=ok; if(ok)SN.R.ok++; else msCatch(msOfSn(q)); snLog(ok);   /* a write in the record, or an answer taken back on another device would take it along (tmReplay, js/term.js) */
   if(write){const b=JSON.stringify(tmWordSt(q.s.key));tmWrite(q.s.key,ok?3:1);if(ok)slWrote(q.s.key,3);if(JSON.stringify(tmWordSt(q.s.key))!==b)q.wrote=1;}
-  haptic(ok?'good':'again'); renderDrill();
+  haptic(ok?'good':'again'); renderDrill(); frTurned();
   if(q.mode==='build'||q.mode==='fill')setTimeout(()=>{if(snCur()===q)snHearIt();},200);
 }
-function snNext(){recKill();recState=null;ksHush();if(!SN.R)return;SN.R.k++;renderDrill();window.scrollTo(0,0);}
+function snNext(){recKill();recState=null;ksHush();if(!SN.R)return;SN.R.k++;renderDrill();frTurned();window.scrollTo(0,0);}
 /* 排一排 */
 function snTap(k){const q=snCur();if(!q||q.state!=='ask'||q.picked.includes(k))return;q.picked.push(k);renderDrill();
   /* the keyboard goes on to the next free tile, or to Check once the sentence has as many words as it needs */
-  const b=(q.picked.length<q.words.length&&document.querySelector('#vDrill .sn-tiles button:not([disabled])'))||document.querySelector('#vDrill .sn-box .qfoot .btn');if(b)b.focus({preventScroll:true});}
+  const b=(q.picked.length<q.words.length&&document.querySelector('#vDrill .sn-tiles button:not([disabled])'))||document.querySelector('#vDrill .fr-foot .btn');if(b)b.focus({preventScroll:true});}
 function snUntap(j){const q=snCur();if(!q||q.state!=='ask')return;q.picked.splice(j,1);renderDrill();}
 function snBuildCheck(){
   const q=snCur(); if(!q)return;
@@ -228,7 +228,7 @@ function snType(){
   q.chosen=v; snMark(v===q.t);
 }
 /* 聽一聽, 翻一翻: shown, then marked */
-function snShow(){const q=snCur();if(!q||q.state!=='ask')return;const i=document.getElementById('snMine');if(i)q.mine=i.value.trim();q.state='shown';renderDrill();}
+function snShow(){const q=snCur();if(!q||q.state!=='ask')return;const i=document.getElementById('snMine');if(i)q.mine=i.value.trim();q.state='shown';renderDrill();frTurned();window.scrollTo(0,0);}
 /* 說一說: the model, then mine */
 function snBoth(){const q=snCur();if(!q)return;snSpeak(q.s.zh,0.85,()=>setTimeout(recPlay,250));}
 
@@ -253,59 +253,57 @@ function snRender(){
   if(!R){snMenu(el);return;}
   if(R.k>=R.qs.length){snEnd(el);return;}
   const q=R.qs[R.k], s=q.s, M=SN_MODES.find(m=>m[0]===q.mode), done=q.state==='done';
-  let body='';
+  const marks=(no,yes)=>frMarks(no,yes,'snMark');      /* what only he can judge */
+  let body='', foot='';
   if(q.mode==='build'){
     const res=done?q.mine.map((t,j)=>`<span class="zh ${(q.marks?q.marks[j]:t===q.words[j])?'ok':'no'}">${esc(t)}</span>`).join(''):'';
     body=`<div class="qen sn-en">${esc(s.en)}</div>
       ${done?`<div class="answer-line sn-line">${res||'<span class="no">nothing</span>'}</div>${snSentHtml(s)}${snGramLine(s)}`
       :`<div class="answer-line sn-line">${q.picked.map((k,j)=>`<button class="zh" onclick="snUntap(${j})">${esc(q.tiles[k])}</button>`).join('')||'<span class="ph">tap the words in order…</span>'}</div>
       <div class="chunks sn-tiles">${q.tiles.map((t,k)=>`<button class="zh" ${q.picked.includes(k)?'disabled':''} onclick="snTap(${k})">${esc(t)}</button>`).join('')}</div>
-      <div class="small muted" style="text-align:center;margin-top:8px">${q.tiles.length-q.words.length===1?'One word does not belong.':'Two words do not belong.'}</div>
-      <div class="qfoot"><button class="btn big" ${q.picked.length?'':'disabled'} onclick="snBuildCheck()">Check</button></div>`}`;
+      <div class="small muted">${q.tiles.length-q.words.length===1?'One word does not belong.':'Two words do not belong.'}</div>`}`;
+    if(!done)foot=frBtn('Check','snBuildCheck()',{off:!q.picked.length});
   }else if(q.mode==='fill'){
     const blank=done?`<span class="blank ${q.ok?'ok':'no'}">${esc(q.t)}</span>`:'<span class="blank">&nbsp;&nbsp;&nbsp;</span>';
     body=`<div class="qzh zh sn-fill">${esc(q.pre)}${blank}${esc(q.post)}</div>${done?'':`<div class="qen">${esc(s.en)}</div>`}
       ${done?`${q.ok?'':`<div class="small" style="text-align:center;color:var(--red)">yours: <span class="zh">${esc(q.chosen||'')}</span></div>`}${snSentHtml(s)}${snGramLine(s)}`
-      :SN.hard?`<div class="sn-type"><input id="snIn" class="zh" lang="zh-Hant" autocomplete="off" placeholder="type the word" onkeydown="if(event.key==='Enter'&&!event.isComposing)snType()"><button class="btn" onclick="snType()">Check</button></div>`
+      :SN.hard?`<div class="sn-type"><input id="snIn" class="zh" lang="zh-Hant" autocomplete="off" placeholder="type the word" onkeydown="if(event.key==='Enter'&&!event.isComposing)snType()"></div>`
       :`<div class="opts">${q.opts.map((o,k)=>`<button class="zh" title="${k+1}" onclick="snPick(${JSON.stringify(o).replace(/"/g,'&quot;')})">${esc(o)}</button>`).join('')}</div>`}`;
+    if(!done&&SN.hard)foot=frBtn('Check','snType()');
   }else if(q.mode==='hear'){
     const w=byId[s.key], lad=w&&tmOnLadder(s.key), wt=lad&&tmWordSt(s.key), already=!!(wt&&wt.l===tmToday());
     body=`<div class="hint">listen, write the whole sentence on paper, then check</div>
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="snHearIt()" title="hear it again (space)">${SPK_SVG}</button></div>
-      ${q.state==='ask'?`<div class="qfoot"><button class="btn big" onclick="snShow()">Show the sentence</button></div>`
-      :`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${done?(q.wrote?'counted as a write of':'written already today, not counted again:'):already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Missed characters ✗</button><button class="btn" data-sw="r" onclick="snMark(true)">All correct ✓</button></div>`}`}`;
+      ${q.state==='ask'?'':`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${done?(q.wrote?'counted as a write of':'written already today, not counted again:'):already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}`}`;
+    foot=q.state==='ask'?frBtn('Show the sentence','snShow()'):marks('Missed some','All right');
     if(q.state==='ask'&&!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snHearIt();},250);}
   }else if(q.mode==='say'){
     body=`${snSentHtml(s)}
-      <div class="qfoot sn-rec">
+      <div class="row sn-rec">
         <button class="btn ghost" onclick="snSpeak(snCur().s.zh,0.85)">▶ Model</button>
         ${recState&&recState.rec?`<button class="btn rec-on" onclick="recStop()">■ Stop</button>`:`<button class="btn ghost" onclick="recStart()">● Record</button>`}
         ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button><button class="btn ghost" onclick="snBoth()">▶ Both</button>`:''}
       </div>
       ${recState&&recState.err?`<div class="small" style="color:var(--red);text-align:center">${esc(recState.err)}</div>`:''}
-      ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Rough</button><button class="btn" data-sw="r" onclick="snMark(true)">Clean ✓</button></div>`}`;
+`;
+    foot=marks('Rough','Clean');
     if(!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snSpeak(s.zh,0.85);},250);}
   }else if(q.mode==='fix'){
     body=`<div class="hint">said in class · put it right</div><div class="zh sn-wrong">✗ ${esc(s.wrong)}</div>
-      ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it right, or write it…"></textarea>
-        <div class="qfoot"><button class="btn big" onclick="snShow()">Show how she put it</button></div>`
+      ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it right, or write it…"></textarea>`
       :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}
         <div class="sn-right">${s.right.map(r=>`<div class="zh">${snSrc(s)}✓ ${dcZh(r)} <button class="spk" title="hear it" onclick="snSpeak(${JSON.stringify(r).replace(/"/g,'&quot;')})">${SPK_SVG}</button></div>`).join('')}</div>${s.why?`<div class="sn-why">${esc(s.why)}</div>`:''}
-        ${gqCond(s.cond)?`<div class="gr-when"><b>What has to be true:</b> ${esc(gqCond(s.cond))}</div>`:''}${snGramLine(s)}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
+        ${gqCond(s.cond)?`<div class="gr-when"><b>What has to be true:</b> ${esc(gqCond(s.cond))}</div>`:''}${snGramLine(s)}`}`;
+    foot=q.state==='ask'?frBtn('Show how she put it','snShow()'):marks('Not yet','I had it');
   }else{
     body=`<div class="qen sn-en">${esc(s.en)}</div>
-      ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it aloud, or write it…"></textarea>
-        <div class="qfoot"><button class="btn big" onclick="snShow()">Show two ways to say it</button></div>`
+      ${q.state==='ask'?`<textarea id="snMine" class="gtxt zh" lang="zh-Hant" placeholder="say it aloud, or write it…"></textarea>`
       :`${q.mine?`<div class="small muted" style="text-align:center">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}${snSentHtml(s)}
-        ${s.alt?`<div class="sn-alt"><div class="lab">another way</div>${snSentHtml({zh:s.alt,py:s.apy,en:''})}</div>`:''}${snGramLine(s)}
-        ${done?'':`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="snMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="snMark(true)">I had it ✓</button></div>`}`}`;
+        ${s.alt?`<div class="sn-alt"><div class="lab">another way</div>${snSentHtml({zh:s.alt,py:s.apy,en:''})}</div>`:''}${snGramLine(s)}`}`;
+    foot=q.state==='ask'?frBtn('Show two ways to say it','snShow()'):marks('Not yet','I had it');
   }
-  el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*R.k/R.qs.length)}%"></i></div>
-    <div class="rev-top"><span class="mtag rec">${esc(M[1]+' · '+M[2])}</span><span>${R.k+1} / ${R.qs.length} · ${R.ok} right · <span class="link" onclick="snExit()">exit</span></span></div>
-    <div class="qbox sn-box">${R.title?`<div class="small muted" style="text-align:center;margin-bottom:4px">${esc(R.title)}</div>`:''}${body}
-      ${done?`<div class="qfoot"><button class="btn big" onclick="snNext()">${R.k+1<R.qs.length?'Next':'Finish'}</button></div>${snAsk(q)}`:''}</div>`;
+  el.innerHTML=frPage({p:(R.k+(done?1:0))/R.qs.length,kind:esc(M[1]+' '+M[2]),at:`${R.k+1} / ${R.qs.length}`,exit:'snExit()',cls:'sn-box',
+    body:(R.title?`<div class="small muted">${esc(R.title)}</div>`:'')+body+(done?snAsk(q):''),foot:done?frBtn('Next →','snNext()'):foot});
   if(q.mode==='fill'&&SN.hard&&!done){const i=document.getElementById('snIn');if(i&&document.activeElement!==i)i.focus({preventScroll:true});}
 }
 function snMenu(el){
@@ -329,10 +327,10 @@ function snMenu(el){
 }
 function snEnd(el){
   const R=SN.R, t=snLogOf(dkey(new Date())), wrote=R.qs.filter(q=>q.wrote).length;
-  el.innerHTML=`<div class="card done"><div class="zhd zh">${R.ok>=R.qs.length*0.8?'太好了！':R.ok>=R.qs.length/2?'不錯！':'加油！'}</div>
-    <div style="font-weight:600;font-size:var(--fs3)">${R.ok} of ${R.qs.length} right first time</div>
-    <div class="small muted" style="margin-top:4px">Today: ${t.n} sentences · ${t.ok} right first time${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn ghost" onclick="snExit()">Done</button><button class="btn" onclick="${R.mode==='two'?'snTwo()':'snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)'}">${R.mode==='two'?'Two more':'Another round'}</button></div></div>`;
+  /* the sentences that went wrong: a tap says one */
+  const rows=R.qs.filter(q=>q.state==='done'&&!q.ok).map(q=>{const zh=q.mode==='fix'?q.s.right[0]:q.s.zh;return shRow({on:`snSpeak(${JSON.stringify(zh).replace(/"/g,'&quot;')},0.85)`,cls:'fr-long',t:`<span class="zh" lang="zh-Hant">${esc(zh)}</span>`,d:esc(q.s.en||q.s.why||''),r:SPK_SVG});});
+  el.innerHTML=frEnd({ok:R.ok,n:R.qs.length,sub:`Today: ${t.n} sentence${t.n===1?'':'s'}${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}`,rows,done:'snExit()',
+    again:R.mode==='two'?'snTwo()':'snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)',againT:R.mode==='two'?'Two more':''});
   partyIfDone('#vDrill');
 }
 /* keys: space hears it again in 聽一聽 and 說一說; Enter goes on once a question is done */
@@ -342,7 +340,7 @@ function snKey(e){
   const q=snCur(); if(!q)return;
   if(e.code==='Space'&&(q.mode==='hear'||q.mode==='say')){e.preventDefault();e.stopImmediatePropagation();q.mode==='hear'?snHearIt():snSpeak(q.s.zh,0.85);}
   else if(q.mode==='fill'&&!SN.hard&&q.state==='ask'&&/^[1-4]$/.test(e.key)&&q.opts[+e.key-1]){e.preventDefault();e.stopImmediatePropagation();snPick(q.opts[+e.key-1]);}
-  else if(e.key==='Enter'&&q.state==='done'){e.preventDefault();e.stopImmediatePropagation();snNext();}
+  else frKey(e);
 }
 
 /* ---------- the word page, in the dictionary ---------- */

@@ -33,6 +33,7 @@ import tapsSlips from './taps/slips.mjs';
 import tapsAgain from './taps/again.mjs';
 import tapsKept from './taps/kept.mjs';
 import tapsCode from './taps/code.mjs';
+import tapsFrame from './taps/frame.mjs';
 import tapsCalm from './taps/calm.mjs';
 import tapsCopies from './taps/copies.mjs';
 import tapsBackup from './taps/backup.mjs';
@@ -752,12 +753,12 @@ export const scenarios = [
      bottom edge, and what it would hide of the explanation is less than a line (WebKit's lines are a little taller than Chrome's). */
   { name: 'pair-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
     { name: 'next-is-in-sight', js: `const out = [], bad = [], under = []; go('drill');
-        for (const p of PAIRS) { wpGo(p.k); WP.qs = p.q.map(q => ({ p, q, opts: q.pick ? q.opts : (q.opts || p.opts) })); let worst = 0;
+        for (const p of PAIRS) { wpGo(p.k); WP.qs = p.q.map(q => ({ p, q, opts: q.pick ? q.opts : (q.opts || p.opts) })); let worst = -999, ask = 0;
           for (let i = 0; i < WP.qs.length; i++) for (const pick of [0, 1]) { WP.i = i; WP.state = 'ask'; WP.chosen = null; wpRender(); scrollTo(0, 0); wpPick(pick);
-            { const f = document.querySelector('.wp-foot'), held = [...f.querySelectorAll('button')].find(x => /Next/.test(x.textContent)).getBoundingClientRect(); if (held.bottom > innerHeight || held.top < 0) bad.push(p.k + ' ' + Math.round(held.bottom));
-              const ends = f.previousElementSibling.getBoundingClientRect().bottom; worst = Math.max(worst, Math.round(ends - f.getBoundingClientRect().top)); } }
-          out.push(p.k + ' ' + worst); if (worst > 24) under.push(p.k + ' ' + worst); }
-        if (under.length) throw new Error('pair fit: more than a line of the explanation is under Next: ' + under.join(' · '));
+            { const f = document.querySelector('.fr-foot'), held = [...f.querySelectorAll('button')].find(x => /Next/.test(x.textContent)).getBoundingClientRect(); if (held.bottom > innerHeight || held.top < 0) bad.push(p.k + ' ' + Math.round(held.bottom));
+              const ends = [...document.querySelectorAll('.fr-box > :not(.ak)')].pop().getBoundingClientRect().bottom; worst = Math.max(worst, Math.round(ends - f.getBoundingClientRect().top)); ask = Math.max(ask, Math.round(f.previousElementSibling.getBoundingClientRect().bottom - f.getBoundingClientRect().top)); } }
+          out.push(p.k + ' ' + worst + ' ' + ask); if (worst > 0 || ask > 48) under.push(p.k + ' ' + worst + ' ' + ask); }
+        if (under.length) throw new Error('pair fit: the explanation, or more than what can be asked about it, is under Next: ' + under.join(' · '));
         if (bad.length) throw new Error('pair fit: Next is under the edge at ' + innerWidth + ' × ' + innerHeight + ': ' + bad.join(' · '));
         return out;` }] },
   /* v108: an everyday word of a story (EVERYDAY, js/text.js) is one piece in every story, and its tap opens the entry of the word */
@@ -1285,11 +1286,11 @@ export const scenarios = [
     { name: 'build-wrong', js: `snNext(); const q = snCur(); q.words.slice().reverse().forEach(w => { const k = q.tiles.findIndex((t, i) => t === w && !q.picked.includes(i)); snTap(k); }); snBuildCheck();
         C.ok(q.words.length < 2 || q.ok === false, 'a reversed order was marked right'); C.ok(q.words.length < 2 || document.querySelector('#vDrill .sn-line .no'), 'what went wrong is not shown'); return [q.ok, q.mine.join(' ')]` },
     { name: 'build-done', js: `while (SN.R.k < SN.R.qs.length) { if (snCur().state !== 'done') C.answer(); snNext(); }
-        const t = document.getElementById('vDrill').textContent; C.ok(/right first time/.test(t), 'no end of round'); return t.replace(/\\s+/g, ' ').slice(0, 160)` },
+        const t = document.getElementById('vDrill').textContent; C.ok(/\\d+ of \\d+ right/.test(t) && document.querySelector('#vDrill .fr-end'), 'no end of round'); { const e = document.querySelector('#vDrill .fr-end').getBoundingClientRect(); C.ok(e.bottom <= innerHeight + 1, 'the end is longer than the screen: ' + Math.round(e.bottom)); } return t.replace(/\\s+/g, ' ').slice(0, 160)` },
     { name: 'fill-easy', js: `snExit(); startDrill('sn'); SN.hard = false; C.round('fill'); await C.wait(); const q = snCur(); C.ok(q.opts.length === 4 && q.opts.includes(q.t), 'not four choices with the word'); return [q.pre + '＿' + q.post, q.opts]` },
     { name: 'fill-easy-answer', js: `const q = snCur(); snPick(q.t); C.ok(q.ok, 'the right choice was marked wrong'); return q.t` },
     { name: 'fill-hard', js: `snExit(); startDrill('sn'); SN.hard = true; C.round('fill'); await C.wait(); const q = snCur(), i = document.getElementById('snIn'); C.ok(i, 'no box to type in'); C.ok(document.activeElement === i, 'the box is not ready to type in');
-        const bx = document.querySelector('#vDrill .sn-type .btn').getBoundingClientRect(), card = document.querySelector('#vDrill .sn-box').getBoundingClientRect(); C.ok(bx.right <= card.right + 1, 'Check runs off the card: ' + [bx.right, card.right]);
+        const bx = document.querySelector('#vDrill .fr-foot .btn').getBoundingClientRect(); C.ok(bx.right <= innerWidth && bx.bottom <= innerHeight && bx.top > i.getBoundingClientRect().bottom, 'Check is not in sight under the box: ' + [bx.top, bx.bottom, innerHeight]);
         i.value = q.t; snType();
         C.ok(q.ok, 'the typed word was marked wrong'); SN.hard = false; return q.t` },
     { name: 'hear', js: `snExit(); startDrill('sn'); C.round('hear'); await C.wait(); const q = snCur(); C.ok(q.mode === 'hear' && !document.querySelector('#vDrill .sn-model'), 'the sentence shows before it is asked for'); return q.s.en` },
@@ -1630,7 +1631,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
+  ...Object.entries({ frame: tapsFrame, backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */
