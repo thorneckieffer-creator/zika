@@ -25,6 +25,7 @@ His tests are on 4, 8, 15 and 21 January, and he studies from the live app. **Wh
 - **v125, the tone coach may say "not sure"**, and asks for one more take, where it used to guess. On the test recordings it called a right tone wrong half as often. Not tested with his microphone. Changes nothing saved.
 - **v126, the dictionary**: common words first, simplified characters find the word, a tap on a character of an example opens it. Each device fetches the new list once (7 MB), best on Wi-Fi. Changes nothing saved.
 - **v127, the older books' review built in one pass.** Nothing changes on screen; the harness says so at three sizes. Changes nothing saved.
+- **v128, the dead code is out** (prompt 20, part 4), and the harness presses the buttons only a hand had reached. Nothing changes on screen. Changes nothing saved.
 
 ## What is still his to do
 

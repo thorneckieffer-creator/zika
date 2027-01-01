@@ -41,6 +41,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
   const srv = await serve(dir), br = await chrome(), origin = `http://127.0.0.1:${srv.port}`;
   const sizes = Object.keys(SIZES).filter(k => !size || size === k);
   const work = []; for (const sc of scenarios) { if (only ? !sc.name.includes(only) : sc.name.startsWith('__')) continue; for (const sz of sizes) if ((sc.sizes || ['phone', 'tablet']).includes(sz)) work.push([sc, sz]); }
+  if (!work.length) { console.log('no scenario has "' + only + '" in its name at this size: nothing was run'); process.exit(1); }   /* a name typed wrong is not a pass */
   let steps = 0; const threw = [], t0 = Date.now(), seen = new Map();   /* seen: function name -> was it ever called */
 
   async function one(sc, sz) {
@@ -61,6 +62,9 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
       const u = m.params.request.url, local = u.startsWith(origin) || u.startsWith('data:') || u.startsWith('blob:') || u === 'about:blank';
       br.send(local ? 'Fetch.continueRequest' : 'Fetch.failRequest', local ? { requestId: m.params.requestId } : { requestId: m.params.requestId, errorReason: 'InternetDisconnected' }, sessionId).catch(() => { }); });
     if (coverage) { await s('Profiler.enable'); await s('Profiler.startPreciseCoverage', { callCount: false, detailed: false }); }
+    /* what the page has called so far: asked for at the end, and before a step reloads the page, which forgets it */
+    const called = async () => { if (!coverage) return; const { result } = await s('Profiler.takePreciseCoverage');
+      for (const { url, functions } of result) if (url.startsWith(origin) && !/hanzi-writer|vendor/.test(url)) for (const f of functions) if (f.functionName) seen.set(f.functionName, !!seen.get(f.functionName) || f.ranges[0].count > 0); };
     const local = { ...fixtures(sc.fixture), ...(sc.local || {}) };
     /* `cloud.remote` names the fixture whose deck another device has already saved to the room */
     const cloud = sc.cloud && { ...sc.cloud, remote: sc.cloud.remote ? JSON.stringify(JSON.parse(fixtures(sc.cloud.remote).shida_b1_fsrs_v2)) : null };
@@ -79,7 +83,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
     for (let i = 0; i < all.length; i++) {
       const st = all[i], id = `${sc.name}.${sz}.${String(i).padStart(2, '0')}-${st.name}`.replace(/[^\w.\-]+/g, '_');
       await evalJs(`__seed(${1000 + i})`);
-      if (st.reload) { const again = new Promise(ok => { const stop = br.on(m => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { stop(); ok(); } }); }); await s('Page.reload'); await again; }
+      if (st.reload) { await called(); const again = new Promise(ok => { const stop = br.on(m => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { stop(); ok(); } }); }); await s('Page.reload'); await again; }
       const ran = st.js ? await evalJs(`(async()=>{${st.js}\n})()`) : {}; if (ran.threw) threw.push(`${id}: ${ran.threw.slice(0, 200)}`);
       const cap = await evalJs(CAPTURE(160)); steps++;
       if (cap.threw) throw new Error(`the page could not be read after ${st.name}: ${cap.threw}`);
@@ -122,9 +126,7 @@ async function record(dir, out, { only, size, shots = true, coverage = false, de
         const keep = JSON.parse(r.value); delete keep.zika_snap_v1;   /* the in-browser snapshots would double the file */
         writeFileSync(join(here, 'snap', 'fixtures', sc.fixtureOut + '.json'), JSON.stringify(keep)); console.log('\n  fixture written: tools/snap/fixtures/' + sc.fixtureOut + '.json (' + r.value.length + ' bytes)'); }
     }
-    if (coverage) { const { result } = await s('Profiler.takePreciseCoverage');
-      for (const sc2 of result) { if (!sc2.url.startsWith(origin) || /hanzi-writer|vendor/.test(sc2.url)) continue;
-        for (const f of sc2.functions) { if (!f.functionName) continue; seen.set(f.functionName, (seen.get(f.functionName) || false) || f.ranges[0].count > 0); } } }
+    await called();
     off(); await br.send('Target.closeTarget', { targetId }); await br.send('Target.disposeBrowserContext', { browserContextId });
     process.stdout.write('.');
   }

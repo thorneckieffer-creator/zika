@@ -1,12 +1,10 @@
 # Dead code: what nothing uses, and how we know
 
-Written on 1 January 2027 on v114 (prompt 20, part 3). **Nothing here has been taken out.** Part 4 of [the prompt](prompts/20-clean-the-folder.md) takes out what stands under [Dead](#dead), after 4 January, in one release. Line numbers are those of v114: search for the name, not the line.
-
-The whole of it is about 3.5 KB of the 1,257 KB of `js/` and `css/`. Taking it out makes the code easier to read; it does not make the app faster or smaller in any way he would notice.
+Looked for on 1 January 2027 on v114 (prompt 20, part 3), **taken out in v128** (prompt 20, part 4, done with prompt 17's own clean-up of the code). The app is a few KB smaller for it, which nobody will notice; what is gained is that whoever reads the code reads only what runs.
 
 ## How it was checked
 
-1. **By name.** Every name defined at the top of a file in `js/` (2,168), every class (859), colour variable (66), animation (19) and id in the page, and every setting (65) was searched for in `js/`, `index.html`, `voice.html`, `sw.js`, `data/` and `tools/`, comments left out.
+1. **By name** (on v114). Every name defined at the top of a file in `js/` (2,168), every class (859), colour variable (66), animation (19) and id in the page, and every setting (65) was searched for in `js/`, `index.html`, `voice.html`, `sw.js`, `data/` and `tools/`, comments left out.
 2. **By running it.** `node tools/snap.mjs run --coverage` on v114: 6,405 steps of 255 runs. 1,899 of 2,054 named functions were called, 155 were not.
 3. **By following the callers.** Each function that was not called was traced back, caller by caller, to a screen that was recorded. One with no way back to a screen is dead, or only a tool uses it.
 4. **For a class**, the place in the code was read: a name that is also an ordinary word (`rule`, `lesson`, `known`) is found everywhere and proves nothing. Only a class attribute, `className`, `classList` or a `cls:` field counts.
@@ -20,109 +18,33 @@ The whole of it is about 3.5 KB of the 1,257 KB of `js/` and `css/`. Taking it o
 - Functions that run where they stand (`mountSyncUI`, `armOnce`, `linkFromHash`, `showInstallHint`) have a name that appears once.
 - Files asked for by a name put together in code: the three `assets/*-index.json`, `assets/kate-s/*.pack`.
 
-## Dead
+## What went in v128
 
-### Functions and constants
-
-| Name | Where | Bytes | Evidence |
-|---|---|---|---|
-| `tlShort` | `js/brain.js:586` | 148 | No caller anywhere; never called in the run. Came in with v92; its last caller went in v93. |
-| `lvCatBar` | `js/levels.js:238` | 407 | No caller anywhere; never called in the run. Its last caller went in v77. |
-| `KN_GAPS` | `js/know.js:23` | 26 | A constant nobody reads, in the app or the tools. Came in with v93. |
-
-Taking these out leaves no other function without a caller.
-
-### Styles (`css/app.css`)
-
-Whole rules, 2.5 KB together:
-
-| Class | Lines | Evidence |
-|---|---|---|
-| `.seal`, `.mast .eng` | 87, 88, 670 | No element has either; 670 only hides them. Both were last written in the page of v44. |
-| `.fc .bar.t` | 118 | The forecast's bars are written as plain `bar` (`js/home.js:186`) and start tomorrow. This coloured today's. |
-| `.wbtn.kn` | 145, 146 | `wbtn` is used once, alone (`js/my-words.js:589`). `kn` went in v77. |
-| `.compline` | 206, 207 | No element has it since the November restructure. |
-| `.ticker`, `.tchip`, `.wchip` | 259–264 | No element has them: `wchip` went in v65, the other two in v75. |
-| `.hmgrid .hm1`–`.hm4`, the first set | 421, 422 | The classes are in use, but 734 and 735 set the same property on the same selectors further down and win. |
-| `.rule` | 520, 521 | No element has it since v23. The word is found only in comments. |
-| `.cu` | 531 | No element has it since the November restructure. Otherwise found only as a pinyin syllable. |
-| `.lpline`, `.lpline.veil` | 537–539 | No element has them since v73. |
-| `.strat3` | 1107, 1108 | No element has it since v77. |
-| `.my-chips.bar`, `.lvcats` | 785, 1137, 1138, and in 799 | Only `lvCatBar` writes them: they go when it goes. |
-
-Names inside a list whose other names are in use: take out the name, leave the rule.
-
-| Class | Lines | Evidence |
-|---|---|---|
-| `.tag.mat`, `.tag.known` | 140 | No tag is written with either. `mat` is a value `wordStatus` returns, and its callers compare it only with `due`. |
-| `.lesson`, `.gpt` | 461, 462, 717 | No element has them since v77. `.dcard` beside them is in use. |
-| `.tl-scrub` | 728 | No element has it since v75. |
-| `.dcl` | 923 | No element has it since v77. |
-| `--ghost` | 14, 32, 46, 59 | A colour that is set four times and never read. |
-
-### Settings
-
-`S.settings.ghost` is set in `js/core.js:50` and `:73` and read nowhere. What is saved in a deck under that name stays there: it harms nothing, and the deck is not touched for it.
-
-### Files
-
-None. Every file in `js/`, `css/`, `data/` and `assets/` is loaded, listed in `sw.js` or asked for by name.
+- **Functions:** `tlShort` (`js/brain.js`), `lvCatBar` (`js/levels.js`), and the setting `S.settings.ghost` (`js/core.js`), which was set and read nowhere. A deck that has it keeps it: it harms nothing, and no deck is touched for it.
+- **Styles** (3 KB of `css/app.css`): `.seal`, `.mast .eng`, `.fc .bar.t`, `.wbtn.kn`, `.compline`, `.ticker`, `.tchip`, `.wchip`, the first of the two sets `.hm1`–`.hm4`, `.rule`, `.cu`, `.lpline`, `.strat3`, `.my-chips.bar`, `.lvcats`, `.exlist`, the names `.tag.mat`, `.tag.known`, `.lesson`, `.gpt`, `.tl-scrub`, `.dcl` out of lists that stay, and the colour `--ghost`.
+- **Not `KN_GAPS`** (`js/know.js`), which this list called dead: v116 has read it since. A list like this is true of one version; every name was looked up again before it went.
+- **In v127**, with the older books' review: the halves of its card that no word could reach ([decisions.md](decisions.md), v127).
 
 ## Not sure: these stay
 
 | What | Where | Why it stays |
 |---|---|---|
-| `tmForecast` (727 bytes), `knHeld` (63) | `js/term.js:533`, `js/know.js:85` | The app never calls them, but `tools/term_sim.mjs` does (the forecast, and its self-test in the release check). |
-| `dlgWords` (139 bytes) | `js/library.js:276` | The app never calls it; `tools/snap/taps/library.mjs` does. |
+| `tmForecast` (727 bytes), `knHeld` (63) | `js/term.js`, `js/know.js` | The app never calls them, but `tools/term_sim.mjs` does (the forecast, and its self-test in the release check). |
+| `dlgWords` (139 bytes) | `js/library.js` | The app never calls it; `tools/snap/taps/library.mjs` does. |
 | The move from a deck under the old key, `shida_b1_fsrs_v1` | `js/core.js`, about 59–75 | Runs only on a device never opened since. None of his is known to be, and it is small. |
 | The one-time moves behind flags (`_v38`, …) | `js/boot.js` | Each has run on his deck. They run again when an old backup is imported, and that is when they matter. |
-| The clearing of `zika_fb_config` and `zika_moe_v1` | `js/boot.js:419`, `:420` | Two lines that remove what old releases kept. Done on every device by now, most likely. |
-| `VOICE_PACKS.me`, marked `unbuilt` | `js/audio.js:25` | The place of his own voice: parked with the voice work. |
+| The clearing of `zika_fb_config` and `zika_moe_v1` | `js/boot.js` | Two lines that remove what old releases kept. Done on every device by now, most likely. |
+| `VOICE_PACKS.me`, marked `unbuilt` | `js/audio.js` | The place of his own voice: parked with the voice work. |
 
 ## Reached only by hand: not dead
 
-The harness never calls these 112, but each has a caller that leads back to a screen it did record: a tap, an answer or an event no scenario makes. The number is the line that names it (in the same file unless another is given). They are also the list of what the harness could still learn to do; the largest gaps are a recorded take in the tone coach, undo and finger on the pad, and connecting the automatic backup to a folder.
+On v114 the harness never called 155 functions, each with a way back to a screen it did record. v128 has steps for them (`tools/snap/taps/byhand.mjs`, scenario `taps-byhand`), and the count no longer forgets what was called before a scenario reloads the page. **Now 2,231 of 2,268 named functions are called; 37 are not**, and these are what is left of the app's own:
 
-| File | Function ← where it is called |
-|---|---|
-| `audio` | `setVoice` ← settings:120 · `awCopy` ← 189 · `awSheet` ← 198 · `awClear` ← 189 |
-| `backup` | `bkPut` ← 20 · `bkDel` ← 26 · `bkChoose` ← 83 · `bkForget` ← 83 · `bkGrant` ← 85 · `bkAgo` ← 42 |
-| `brain` | `posGroup` ← 366 · `brScopeSet` ← 261 · `brWallSet` ← 342 · `brWallLevel` ← 337 · `tlRise` ← 491 · `tlSay` ← 494 · `tlTap` ← 465 · `tlDaySheet` ← 461 · `tlGo` ← 464 · `tlToggle` ← 461 · `tlSave` ← 460 · `brShelfName` ← 567 · `brWaitOpen` ← 569 · `WCATS` ← 343 · `wordCat` ← 50 · `brTypes` ← 306 · `brFamAll` ← 637 |
-| `catchup` | `catchOwnAsk` ← 102 · `catchPaperSheet` ← 54 |
-| `chars` | `phDrill` ← 183 · `phDrillRender` ← 195 · `phPick` ← 208 |
-| `classwords` | `cwSaySent` ← my-words:363 |
-| `copies` | `cpSound` ← 87 |
-| `core` | `leechUnpark` ← settings:234 |
-| `drills` | `recPlay` ← 288 · (the four of the old 口試 went in v118, and its scenario `taps-own` reaches `recStop`) |
-| `grammar` | `gramChunk` ← 146 · `gramUnchunk` ← 145 · (`trackGramIds` and `wpLesson` went in v116) |
-| `home` | `printPaperSheet` ← catchup:123 |
-| `know` | `knFaded` ← refresh:96 |
-| `library` | `triageBack` ← 246 · `confText` ← 579 · `confCopy` ← 600 · `confDownload` ← 600 |
-| `listen` | `lsRate` ← 164 · `lsNextItem` ← 199 |
-| `marks` | `txLook` ← 59 · `txRest` ← 99 |
-| `merge` | `mgUnAt` ← 293 |
-| `mtest` | `mtRestart` ← 36 · `mtOwnEarly` ← catchup:110 |
-| `my-words` | `myFillMissing` ← 243 · `mySetKind` ← 409 · `myListOnly` ← 239 · `myPick` ← 456 · `myNewTopic` ← 457 · `myUseAlt` ← 518 · `myParse` ← 565 · `mySaveMany` ← 485 · `myTopicRename` ← 588 · `myTopicNew` ← 590 |
-| `pad` | `pdCanvas` ← 131 · `pdFinger` ← 107 · `pdNote` ← 106 · `pdUndo` ← 44 · `pdClear` ← 44 · `pdPaint` ← 144 · `pdTake` ← boot:254 · `pdFixGo` ← boot:251 · `pdFixAgain` ← 231 · `pdCopy` ← settings:109 |
-| `refresh` | `rfToWrite` ← 170 · `rfPick` ← 183 |
-| `rehearse` | `rhMock` ← 59 · `rhPick` ← 180 · `rhRest` ← 185 · `rhMockDone` ← 193 |
-| `say` | `ksBusy` ← listen:86 |
-| `sentences` | `snUntap` ← 260 · `snBoth` ← 283 |
-| `settings` | `importData` ← backup:92 · `tmSetSweep` ← 312 · `tmSetSplit` ← 332 |
-| `shell` | `showInstallHint` ← boot:410 · `swUpdated` ← 225 · `swSettled` ← 249 · `appRefresh` ← boot:346 · `shWelcomeLink` ← 335 · `shAsk` ← sync:331 |
-| `sitting` | `tmCrashStart` ← catchup:50 · `tmSitPick` ← 184 · `tmCrashDone` ← 218 |
-| `slips` | `slPick` ← 179 |
-| `stories` | `rdDone` ← 81 |
-| `study` | `sdName` ← term:696 · `sdIsOut` ← term:743 · `sdPick` ← 437 |
-| `sync` | `fbChangeCode` ← 384 · `fbPasteCode` ← home:329 |
-| `term` | `tmSwHard` ← 239 · `tmSwOwes` ← 368 |
-| `text` | `firstTone` ← brain:371 |
-| `tone` | `tcPlayMine` (the others have steps since v125) |
-| `usage` | `usSetLn` ← 137 · `usShow` ← boot:367 · `usGrade` ← boot:367 · `usAddHard` ← 156 |
+- `appRefresh` (the reload button: the page goes) and `bkPut` (keeps the backup file's handle, which only a real file picker gives). The update itself is in `tools/swtest.mjs`.
+- `sdIsOut` and `sdName` (`js/study.js`): a teacher's mark that is put in again after another answer was taken back, and then taken back itself.
+- `mgUnAt` (`js/merge.js`): run by `tools/merge_deck.mjs selftest` instead. `tmForecast` and `knHeld`: the table above.
 
-The other 34 of the 155 are not functions of their own: event handlers (`onerror`, `onstop`, `ondataavailable`…), one-letter and local helpers, the stand-ins for storage, and parts of the QR library.
-
-Ninety-odd classes were never on a recorded screen either, for the same reason: the tone coach (`tc-*`), the exam, Triage, usage practice (`us-*`), swiping. The code writes each of them, and the line was read.
+The others are not functions of their own: what runs when something fails (`onerror`, `onabort`), one-letter helpers, the stand-ins for storage, and parts of the QR library. To look again: `node tools/snap.mjs run --coverage --size phone --out <folder>`, then `never-called.txt` in it.
 
 ## Tools: none is dead
 

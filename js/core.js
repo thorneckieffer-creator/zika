@@ -1,7 +1,7 @@
 /* The core: the app's version, books and lessons, storage, the state S and how it is saved, FSRS-5, cards and
    modes, the queue of what is ready to study, the hard list and leeches. No screen is painted here. */
 
-const APP_VERSION=127;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
+const APP_VERSION=128;   /* keep in step with VERSION in sw.js — tools/check.mjs verifies it */
 /* ============ DATA ============ */
 const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
 const isName = w => /^a (woman|man) from/.test(w.m)||/name of a (girl|boy|man|woman)|, a (man|woman) from/.test(w.m);
@@ -47,7 +47,7 @@ const DEVICE={
 
 /* ============ STATE ============ */
 let DECK_LEN=0;   /* the stored deck's length in characters (js/copies.js, cpUsed) */
-let S = {cards:{}, settings:{retention:0.9, includeNames:false, ghost:true, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
+let S = {cards:{}, settings:{retention:0.9, includeNames:false, writeTarget:20, autoplayAudio:true, speechRate:0.85, voiceName:'', strokeAnim:true}, log:{}, intro:{}, hist:{d:[],s:[]} };
 /* The saved deck is read here, the moment S exists, and not at start-up: the page's buttons work as soon as their
    script has loaded, so a tap in the gap before js/boot.js runs must never find (and then save) an empty deck.
    Cards are "w123:rec" / "w123:prod" / "g:n22-1" -> {st:'learn'|'rev'|'relearn', S, D, due, last, reps, lapses, days, known, susp}. */
@@ -70,7 +70,6 @@ function deckLoad(){
         const os=p.settings||{};
         S.settings.retention=os.retention||0.9;
         S.settings.includeNames=!!os.includeNames;
-        S.settings.ghost=os.ghost!==false;
         store.setItem(KEY,JSON.stringify(S));   /* stored at once under the current key; nothing else is running yet */
       }
     }

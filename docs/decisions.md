@@ -4,6 +4,16 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v128, what is dead is out, and the harness presses what only a hand had pressed
+
+Prompt 17, part F, item 8, and with it part 4 of prompt 20. No change on screen. The list of what went, and of what stays and why, is [dead-code.md](dead-code.md).
+
+- **Every name was looked up again on the day it went,** not taken from the list of the day before: `KN_GAPS` stood on it as dead and had been in use since v116. Taken out, it failed the release check at once.
+- **Part 4 was to wait until after Monday 4 January and until prompt 17 had its own turn at the code.** This is that turn, and nothing goes out before his yes, so nothing of it reaches a device before then.
+- **The functions no scenario called have a scenario, `taps-byhand`:** one step a place, each pressing what he would press and saying what must come of it. They were the part of the app where a fault would have been seen first by him.
+- **A count of what was called must survive a reload.** The harness asked the page only at the end, and a page that a step had reloaded knew nothing of what came before, so functions with good steps stood on the list of those without.
+- **A setting that nothing reads is left in the decks that have it.** Taking it out of his deck would be a change to his deck for the sake of tidiness.
+
 ## 2027-01-02 — v127, the older books' review is built in one pass
 
 Prompt 17, part F, item 8: "Settings, then Review, then Drill, each built in one pass". No change on screen.

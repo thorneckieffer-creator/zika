@@ -234,12 +234,6 @@ function lvCatHolds(c,cid,forms){
 }
 function lvCatMeter(ws){const o={n:ws.length,w:0,r:0,m:0,s:0,a:0,g:0};ws.forEach(x=>{o[LV_K[x.st]]++;});return o;}
 const LV_CAT_SEG=[['w','can write'],['r','can read'],['m','met'],['s','you said so'],['g','not met']];
-/* the row of category chips, in My words and the Library */
-function lvCatBar(){
-  const cs=lvCats(); if(!cs.length)return '';
-  const row=(cap,list)=>list.length?`<div class="my-chips bar lvcats"><span class="cap">${cap}</span>${list.map(c=>`<button onclick="lvCatOpen('${c.k}')"${c.d?` title="${esc(c.d)}"`:''}>${lvCatHtml(c)}</button>`).join('')}</div>`:'';
-  return row('Kinds of word',cs.filter(c=>c.x!=='pos'))+row('Part of speech',cs.filter(c=>c.x==='pos'));
-}
 /* a category's sheet: its meter, every word with its state and level, and one button */
 function lvCatOpen(k){
   const c=lvCat(k); if(!c)return;

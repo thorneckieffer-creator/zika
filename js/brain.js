@@ -583,7 +583,6 @@ function brWaitOpen(way,all){
   const w=way||knWay(), sh=brShelfBy(w,all), rows=ids=>ids.map(id=>brWordRow(tmW(id),byId[id]?lnLabel(byId[id].l):'My words'));
   brList({t:'Waiting for proof',sub:`${KN_WAY[w]}. A right answer after a gap of days gives a word its level.`,parts:[{k:'h',l:'You said you know it',rows:rows(sh.hand)}].concat(w==='w'?[{k:'o',l:'Written once, in the crash course',rows:rows(sh.once)}]:[])});
 }
-function tlShort(day){const p=day.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
 /* ---- Brain: word-type categories ---- */
 const WCATS=[
