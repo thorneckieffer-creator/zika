@@ -2,6 +2,16 @@
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2026-12-31 — v111, Lessons 7 and 8 against the publisher's volume
+
+Every page of volume 3-2 for the two lessons, beside what the app says ([content.md](content.md#corrections)).
+
+- **The book decides what a card or a trap may call wrong.** Three of ours were stricter than it: 各 V 各的 "with nothing after 的" (a noun may follow), 因為…因此 "never" (the book has it in writing), 不再 "always with 了" (writing may drop it). They now say what the book says, and what to write in a test.
+- **各 V 各的 was described backwards.** The card said the verb comes twice; it is 各 that does.
+- **A gloss is widened where the book's gloss is misread or fits only one use.** 緊張 is "nervous" before it is "tense"; 送 "to take to" read as "to grow fond of"; 煩 is a person's mood as well as a nuisance; 改變 changes other things as well as itself.
+- **Corrections of words are lines in a file, applied by a script**, because `data/words.js` is one line that two sessions rebuild. A difference looked at and kept is a line too, so nobody weighs it twice.
+- **Lessons 5 and 6 (Release A) are not in it.** The checker failed that release three times; it is parked on `prompt-19-wip` and nothing of it was carried over but two tools that are not the app's.
+
 ## 2026-12-31 — v106, Book 3 Lessons 9 to 12: the words and the grammar
 
 - **From the volume, not from photos.** `MBLCECC010` was downloaded that day. Its text was read from a copy; nothing in the publisher's folder was changed.

@@ -1,0 +1,28 @@
+# Book 3 Lessons 1 to 8: every place where the app's words and their sources were found to differ, and what was decided.
+# Sources, in the order they win: his teacher, the publisher's DangDai app (volumes 3-1 and 3-2), the printed book
+# (his photos of Lessons 5 to 8). Applied to data/words.js by tools/fix_words.py, which can be run again at any time.
+#
+#   word id | field | old | new | why        (old = new: looked at and kept, the app stays as it is)
+#
+# fields: t word, p pinyin, pos part of speech, m meaning, s simplified (empty = written like the word)
+
+# Lessons 5 and 6: decided, and parked with Release A on the branch prompt-19-wip until the checker may look again.
+
+# == Lesson 7 (31 December 2026)
+w1625 | s | 它 | 它 | kept: the volume leaves the simplified form out; 牠 is written 它 in China
+w1633 | m | tense | nervous, tense | the printed book's own example is about nerves before an oral report
+w1635 | m | to take to | to take (someone to a place) | "to take to" reads as "to grow fond of"; the book means taking a child to class
+w1649 | m | happiness, blessing | happiness, blessing | kept: "happyiness" is a misprint, in the volume and in the printed book
+w1651 | p | dāng chéng | dāng chéng | kept, the book's reading in both copies; Taiwan's dictionary has dàng chéng: on the list for his teacher
+w1652 | p | rěn bú zhù | rěn bú zhù | kept: only the spaces differ
+w1684 | m | name of a woman | name of a woman | kept: the app knows a person's name by "name of"
+w1685 | m | name of a man | name of a man | kept: the same
+
+# == Lesson 8 (31 December 2026)
+w1697 | p | gōngwùyuán | gōngwùyuán | kept: only the spaces differ
+w1698 | m | a "drag", a pain in the neck | annoyed, fed up; annoying, a pain in the neck | the book's gloss is for things only; its printed example is a person who is annoyed
+w1736 | m | to undergo change | to change (something); to undergo change | the printed book's own example changes other people
+w1765 | m | name of a man, a famous baker from Taiwan | name of a man, a famous baker from Taiwan | kept: the app knows a person's name by "name of"
+w1769 | t | EMBA（高級管理人員工商管理碩士） | EMBA（高級管理人員工商管理碩士） | kept: the printed book has the long form; the volume lists the four letters
+w1769 | p | EMBA (gāojí guǎnlǐ rényuán gōngshāng guǎnlǐ shuòshì) | EMBA (gāojí guǎnlǐ rényuán gōngshāng guǎnlǐ shuòshì) | kept: the reading of the long form
+w1769 | s | EMBA（高级管理人员工商管理硕士） | EMBA（高级管理人员工商管理硕士） | kept: the same

@@ -31,12 +31,17 @@ python3 tools/build_dict.py /path/to/cedict.txt     # writes assets/dict.txt; th
    - `<ISBN>-01-03.syd` is a text container (UTF-16) holding the lesson texts and the grammar section; the grammar titles are lines like `III. 差一點（就）… almost`. Read it for understanding only.
    - **What came from where:** Books 1–2 and Book 3 Lessons 1–4 (`MBLCECC008`) from the volumes; Lessons 5–8 from the printed book (v79, below), before `009` was downloaded; **Lessons 9–12 from `MBLCECC010` (v106, 31 December 2026)**, which Thorne had downloaded with `009` that day.
    - **What volume 010 needed that the older ones did not** (v106, all in `tools/import_dangdai.py` and `tools/add_characters.py`): a person's name has no part of speech there, so the volume's own category "Names" is what lets such a row through (17 names; each is given its label in `tools/content/course-pos.txt`); four slips of the volume are put right in `TYPOS`, `REWORD` and `RIGHT` (a stray "as" in the meaning of 精彩, 愛林 in small letters, the reading of 隊 as "uì", 20％); a word that begins with its bracket, (台)斤, is written 斤（台斤）, because the app takes what stands before the bracket as the word; three names (愛林, 鄭成功, 蔣介石) are glossed as names, so that they are never asked in writing while names are off.
+   - Lessons 5–8, imported from the printed book, were checked against volume 009 afterwards, and Lessons 1–4 against 008 again ([Corrections](#corrections)).
+   - **How the `.syd` file is built** (worked out on 31 December 2026, so that a page cannot be missed): from byte 200 a tree of nodes, each with a name (128 bytes, UTF-16LE) and five 32-bit numbers (0x94, type, count, –, size). Type 0 is a folder with `count` children, 4 is text (UTF-16LE), 10 is a file such as a PNG. For each lesson it holds the two texts (`DIALTASC`), one page a grammar point (`GRAM_HTML…gNN`), the culture page in Chinese and English (`CLT_HTML`) and the pictures; read to its last byte, both volumes parse without a gap. The exercises are in the `.sqlite` files.
+   - Its folder is only ever read. The bin at the top right of the app deletes a volume.
 2. **Zhong Chinese** (app.zhongchinese.com) for cross-checking. The Chrome extension currently blocks that domain for Claude; Thorne has to allow it in the extension's site permissions.
 3. **The printed book, from Thorne's own photos (v79, Book 3 Lessons 5–8).** When a volume is not downloaded in the publisher's app, the words come from a text file typed from the book's word lists and checked against photos of its pages. The file is `tools/content/book3_words_L5-8.txt`:
    - a lesson starts with `== B3 L5 | 中文 title | English title`, and each word is one line, `set.number | word | pinyin | part of speech | meaning | simplified` (`1.12` is the twelfth word of 生詞一). The importer refuses a file whose numbers do not run from 1 without a gap in each set, whose pinyin does not have one syllable for each character, or whose word has neither a part of speech nor a name's gloss.
    - The photos stay in his iCloud Drive and are never moved, renamed or put in the repository. The tools read JPEG copies kept outside it, in `~/.cache/zika-book3/photos/` (made with `sips -s format jpeg`; 102 pages for Lessons 5–8).
    - **The page wins.** Every entry of the four lessons was read against its page on 25 December 2026 (number, word, pinyin, part of speech, meaning); nine glosses and one simplified form were corrected in the file, and its three header lines say so. The simplified column is not printed in the book, so it is checked only for length. The book's one misprint ("happyiness" for 幸福) is not copied.
    - When the publisher's volume is downloaded later, `python3 tools/import_dangdai.py --book 3 --volume "$V" --words FILE --compare` lists every difference between the two and writes nothing. A lesson is imported from one source only: the importer refuses a lesson that both sources offer.
+
+When the sources differ, the order is: his teacher, the publisher's app, the printed book. Each difference is written down ([Corrections](#corrections)).
 
 The app's Books 1–2 word list has been checked against the publisher's table: 1,228 entries on both sides, same order, pinyin identical apart from nine cosmetic differences.
 
@@ -84,6 +89,22 @@ What the importer does by hand, for reference:
 4. Add any new characters to `assets/strokes.json`, `assets/radicals.json` ([the strokes](#the-strokes-v91)) and `COMPONENTS`.
 5. Make the new words' clips and ship the pack under a new file name ([voice.md](voice.md)).
 6. `node tools/check.mjs` reports any lesson without words, character without strokes, or word without a clip.
+
+## Corrections
+
+Lessons that are already in, held against their source again (Book 3 Lessons 1–8 against volumes 3-1 and 3-2, from v111 on).
+
+```bash
+python3 tools/import_dangdai.py --book 3 --volume "$V" --check           # every word of the source beside the app's own; writes nothing
+python3 tools/fix_words.py tools/content/book3_fixes_L1-8.txt            # what the decided lines would change; --write does it
+```
+
+- **`tools/content/book3_fixes_L1-8.txt` is where a word is corrected**, one line a decision: word id, field, old, new, why. A line whose old and new are the same was looked at and kept; `--check` then leaves it out (`--all` shows it). `data/words.js` is never edited by hand for this.
+- **The script can be run again at any time**, after a rebase or a new import. It leaves a word alone that already holds the new value, and stops at one that holds neither the old nor the new. No id changes, no word moves, none is added or taken out.
+- **After a correction, everything built from the words is made again.** A changed grammar card reaches `data/grammar.js` through `check_grammar.py` and then `import_dangdai.py --book 3 --words tools/content/book3_words_L5-8.txt` (it rewrites the cards and leaves the words of lessons already in alone); a changed word goes in with `fix_words.py … --write`. Then run every checker with `--write` (`check_sentences`, `check_pairs`, `check_usage`, `check_listening`, `check_reading`, `import_levels`, `check_categories`, `check_classwords`, `check_notion`), then `node tools/stamp.mjs`.
+- **Kate's clips are found by the exact line** ([voice.md](voice.md)): a changed sentence is said by the device's voice until she has read the new one, so a spoken line is changed only when it is wrong.
+- **A grammar card is held to the book's own account of the point**: its function, structures, negative, question and usage notes. The card says it in our words with our examples. A trap may not be stricter than the book without saying so.
+- **Lessons 5 and 6** are decided too, and parked on the branch `prompt-19-wip` ([handoff.md](handoff.md)); their lines are not in the file on `main` until they land.
 
 ## The strokes (v91)
 

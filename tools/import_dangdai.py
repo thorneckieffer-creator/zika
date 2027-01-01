@@ -4,6 +4,11 @@
     python3 tools/import_dangdai.py --book 3 --volume "<…/SoyongMebook/MBLCECC008>" [--dry-run]
     python3 tools/import_dangdai.py --book 3 --words tools/content/book3_words_L5-8.txt [--dry-run]
     python3 tools/import_dangdai.py --book 3 --words FILE --volume FOLDER --compare      lists the differences, writes nothing
+    python3 tools/import_dangdai.py --book 3 --volume FOLDER --check                     the same, against the app's own words
+
+--check is for lessons that are already in: every word of the source beside the word the app holds in that place (word,
+reading, part of speech, meaning, simplified form), the titles, and which text each word belongs to. A difference that
+tools/content/book<N>_fixes_*.txt has decided is left out; --all shows those too.
 
 --volume reads a downloaded volume of the publisher's 當代中文 (DangDai) app. --words reads a word list typed from the
 printed book (the file's own header describes its lines). Both readers hand the same rows to the same code.
@@ -172,12 +177,73 @@ def compare(a, b, names):
     return out
 
 
+def in_app(book, lessons):
+    """The app's own words of these lessons, as rows like the two readers' (the set comes from DLGMAP), with their ids."""
+    first = next((b['first'] for b in applib.books() if b['n'] == book), None)
+    if first is None:
+        sys.exit(f'Book {book} is not in the app')
+    titles_js, dlg_js = applib.course_line('const LESSON_TITLES = '), applib.course_line('const DLGMAP=')
+    titles, rows, ids = {}, {}, {}
+    for u in lessons:
+        ln = first + u - 1
+        words = [w for w in applib.read_data('WORDS') if w['l'] == ln]
+        m = re.search(rf"[{{,]{ln}:'([12]*)'", dlg_js)
+        if not words or not m or len(m.group(1)) != len(words):
+            continue
+        t = re.search(rf'[{{,]"?{ln}"?:("(?:[^"\\\\]|\\\\.)*")', titles_js)
+        titles[u] = json.loads(t.group(1)) if t else ''
+        rows[u], count = [], {1: 0, 2: 0}
+        for w, k in zip(words, map(int, m.group(1))):
+            count[k] += 1
+            rows[u].append((k, count[k], count[k], {f: w[f] for f in ('t', 'p', 'pos', 'm', 's') if f in w}))
+            ids[u, k, count[k]] = w['id']
+    return titles, rows, ids
+
+
+def decided(book):
+    """{(word id, field): (old, new)} of tools/content/book<N>_fixes_*.txt: what a person has already looked at."""
+    from fix_words import read_fixes
+    out = {}
+    for f in sorted((ROOT / 'tools' / 'content').glob(f'book{book}_fixes_*.txt')):
+        for x in read_fixes(f):
+            out[x['id'], x['field']] = (x['old'], x['new'])
+    return out
+
+
+def straight(src):
+    """A source with its curly quotes made straight: the volume types ’ where the app has ', and that is no difference."""
+    flat = lambda t: t and t.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
+    return ({u: flat(t) for u, t in src[0].items()},
+            {u: [(k, o, n, {f: flat(v) for f, v in w.items()}) for k, o, n, w in rows] for u, rows in src[1].items()})
+
+
+def check_app(book, src, show_all):
+    """The source beside the app, for the lessons both hold. Returns the lines to print and how many were already decided."""
+    app = in_app(book, sorted(src[1]))
+    known, out, quiet = decided(book), [], 0
+    for u in sorted(src[1]):
+        if u not in app[1]:
+            out.append(f'Lesson {u}: not in the app yet'); continue
+        for line in compare(straight(({u: app[0][u]}, {u: app[1][u]})), straight(({u: src[0].get(u)}, {u: src[1][u]})), ('the app', 'the source')):
+            m = re.match(rf'Lesson {u} (\d)\.(\d+) .*? · (\w+): ', line)
+            wid = m and app[2].get((u, int(m.group(1)), int(m.group(2))))
+            if m and (wid, m.group(3)) in known:
+                quiet += 1
+                if not show_all:
+                    continue
+                line += '   (decided)'
+            out.append(f'{wid or "":6} {line}')
+    return out, quiet
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--book', type=int, required=True)
     ap.add_argument('--volume', action='append', default=[], help='volume folder of the DangDai app (repeatable)')
     ap.add_argument('--words', action='append', default=[], help='word list typed from the printed book (repeatable)')
     ap.add_argument('--compare', action='store_true', help='with --words and --volume: list where they differ, write nothing')
+    ap.add_argument('--check', action='store_true', help='list where the source and the app\'s own words differ, write nothing')
+    ap.add_argument('--all', action='store_true', help='with --check: the differences already decided in book<N>_fixes_*.txt too')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     if not a.volume and not a.words:
@@ -190,6 +256,13 @@ def main():
             titles.update(t); lessons.update(l)
         return titles, lessons
     from_words, from_volume = gather(a.words, read_words), gather(a.volume, read_volume)
+    if a.check:
+        if bool(a.volume) == bool(a.words):
+            ap.error('--check wants one source, --volume or --words')
+        lines, quiet = check_app(a.book, from_volume if a.volume else from_words, a.all)
+        print('\n'.join('  ' + x for x in lines) if lines else '  no difference that is not decided')
+        print(f'{len(lines)} line(s), the app | the source; {quiet} decided in the fixes file. Nothing written.')
+        return
     if a.compare:
         if not a.volume or not a.words:
             ap.error('--compare wants both --words and --volume')

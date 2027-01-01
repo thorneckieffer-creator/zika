@@ -4,7 +4,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **The app is built for one learner, Thorne, for this term** (Book 3, 1 December 2026 to 26 February 2027). Other users, the backend and the voice rebuild are parked where they stand.
 
-**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. Nothing else is waiting to be pushed: the branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac. The next push waits for his yes again.
+**Live: v110** (v106 to v110 pushed together on 1 January 2027, on his word of 31 December: "keep going until all five releases are ready to push then push it all"). A device goes from v105 to v110 in one step; the worker's test carries a v105 deck and a sync code across. **On `main` and not pushed: v111** (prompt 19, below); it waits for his yes. The branches `book3-check` and `prompt-19-wip` are prompt 19's and stay on this Mac.
 
 What is still his to do:
 
@@ -16,7 +16,7 @@ What is still his to do:
 
 **Not tested by anyone, for any of these releases:** a real iPhone, iPad or Pencil; the real room; what Safari on a device answers when it is asked to keep the storage. Safari's engine (WebKit, on this Mac) has run every screen at iPhone and iPad sizes since v98.
 
-**Next:** the check of Lessons 1 to 8 (prompt 19, parked on the branch `prompt-19-wip` after three looks of the checker), then prompt 17, and what is open in [roadmap.md](roadmap.md).
+**Next:** the rest of the check of Lessons 1 to 8 (prompt 19, below; its Lessons 5 and 6 are parked on the branch `prompt-19-wip` after three FAILs), then prompt 17, and what is open in [roadmap.md](roadmap.md).
 
 ## v110 (prompt 18, Release E): Lesson 12 in full
 
@@ -64,6 +64,15 @@ What is still his to do:
 - **The checker passed it on its fifth look** (20:04, 31 December). The four FAILs before were about words on screens, one redraw and Brain's length; none about his deck.
 - **Nobody has checked:** the new sentences and traps by a native speaker; sound (289 of these words have no clip of Kate's); a real iPhone or iPad.
 - **Then:** Releases B to E, one lesson each. The writers' briefs, drafts and doubts are in `~/.cache/zika-book3/`.
+
+## Prompt 19: Lessons 1 to 8 against the publisher's volumes
+
+Runs beside prompt 18, each in a worktree of its own (`book3-check`, `book3-new`); the rules for the two are in both prompts. This heading is 19's.
+
+- **Release A, Lessons 5 and 6: parked on the branch `prompt-19-wip`, not on `main`. The checker failed it three times, and after the third it goes round again only on his word.** The three: 像 shown as 象 on every screen; Today's "trad ≠ simp" still counting 像, and a test line that pushed Next out of sight at 1180 × 796; a stray "…" in that same line. Each is put right on the branch, but no checker has seen the last state. What it changes: the meaning of 塞車 (a traffic jam first, the internet second), the simplified form of 想像, 熟 also "cooked through", and …不說 (6.2) for complaints only. **Until it lands, the app still has the old four.** Lesson 5's eight cards agree with the book as they are.
+- **Release B, Lessons 7 and 8: v111.** Built from `main`, without A. Changed: the card of 各 V 各的 (7.2) and its trap, the trap of 不再…了 (7.7), the word page of 因此, and the meanings of 緊張, 送, 煩 and 改變. No reading, no written character and no spoken line changed ([decisions.md](decisions.md), [content.md](content.md#corrections)).
+- **The page list** is `~/.cache/zika-book3/pages-19.md`, outside the repository: a line for every page, picture and grammar point of volumes 3-1 and 3-2, with what it gave and which release carries it.
+- **Next:** Release C (Lessons 1 to 4), then D (what is thin).
 
 ## v105: the automatic backup, a copy a day in the room
 

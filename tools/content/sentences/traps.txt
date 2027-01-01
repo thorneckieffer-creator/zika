@@ -52,12 +52,12 @@ g36-6 | 像你這樣的人 is “people like you”, a kind of person; 他像你
 g36-7 | Two reasons or two sides, not two actions at once: 一邊吃飯一邊看電視, not ✗ 一方面吃飯，一方面看電視.
 g36-8 | What follows 隨著 must itself be changing: 隨著天氣越來越冷, not ✗ 隨著天氣很冷. In everyday talk, 越來越 alone is enough.
 g37-1 | 亂 always blames; when you mean “as you like” it is 隨便: say 隨便坐 to a guest, not ✗ 亂坐.
-g37-2 | The subject is two people or more, the verb is the same both times, and nothing follows 的: 我們各付各的, not ✗ 我各付各的.
+g37-2 | It is 各 that comes twice, the verb only once: 各付各的, not ✗ 各付各付的. The subject is two people or more: 我們各付各的, not ✗ 我各付各的.
 g37-3 | 就算 is “even supposing” (for a plain fact, 雖然) and its second half takes 也, never 可是: ✗ 就算下雨，可是我要去. 不管 would need a question form: 不管下不下雨.
 g37-4 | “Because of” is still 因為, now with a noun where Book 1 had a sentence: 因為颱風的關係. Not ✗ 為了颱風: 為了 gives a purpose, not a cause.
 g37-5 | The statement comes first and the reasons after it, and the count goes on: 一來…，二來…, not ✗ 一來…，一來… (that shape is 一方面…，一方面…).
 g37-6 | Action verbs only, and no object after it; the object moves to the front: 這件事我想來想去, not ✗ 我想來想去這件事.
-g37-7 | It keeps its 了: 我不再去了, not ✗ 我不再去. To tell someone else to stop, say 別再…了: 別再問了.
+g37-7 | 不再 looks back at what used to be, so close it with 了 in a test: 我不再去了. (Written Chinese may leave the 了 out.) To tell someone else to stop, say 別再…了: 別再問了.
 g38-1 | Both halves stay possible: 不是今天，就是明天 is “today or tomorrow”; 不是今天，而是明天 is “not today but tomorrow”.
 g38-2 | 就算了 closes a sentence (“then never mind”); 就算 opens one (“even if”) and needs 也: 你不去就算了, but 就算你不去，我也要去.
 g38-3 | 這樣一來 gives the result of a fact just mentioned, so it cannot start a conversation; for “if this goes on” say 這樣下去: 你天天熬夜，這樣下去會生病.
