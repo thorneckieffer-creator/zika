@@ -197,8 +197,9 @@ function snMark(ok){
   const write=q.mode==='hear'&&!!byId[q.s.key]&&tmOnLadder(q.s.key);
   sdAnswer(write?'w':'s',q.s.key,ok?3:1,write?{b:'s'}:undefined); q.state='done'; q.ok=ok; if(ok)SN.R.ok++; else msCatch(msOfSn(q)); snLog(ok);   /* a write in the record, or an answer taken back on another device would take it along (tmReplay, js/term.js) */
   if(write){const b=JSON.stringify(tmWordSt(q.s.key));tmWrite(q.s.key,ok?3:1);if(ok)slWrote(q.s.key,3);if(JSON.stringify(tmWordSt(q.s.key))!==b)q.wrote=1;}
-  haptic(ok?'good':'again'); renderDrill(); frTurned();
-  if(q.mode==='build'||q.mode==='fill')setTimeout(()=>{if(snCur()===q)snHearIt();},200);
+  haptic(ok?'good':'again');
+  if(q.mode!=='build'&&q.mode!=='fill'){snNext();return;}   /* he has read the sentence and marked it himself: nothing new to show */
+  renderDrill(); frTurned(); setTimeout(()=>{if(snCur()===q)snHearIt();},200);
 }
 function snNext(){recKill();recState=null;ksHush();if(!SN.R)return;SN.R.k++;renderDrill();frTurned();window.scrollTo(0,0);}
 /* 排一排 */
@@ -248,7 +249,7 @@ function snGramLine(s){
 }
 function snRender(){
   const el=document.getElementById('vDrill'); if(!el)return;
-  if(!snReady()){el.innerHTML=`<div class="rev-top"><span class="mtag rec">句子 Sentences</span><span><span class="link" onclick="snExit()">← drills</span></span></div><div class="card"><div class="small muted">Loading the sentences…</div></div>`;return;}
+  if(!snReady()){el.innerHTML=frHead('句子 Sentences','snExit()')+`<div class="card"><div class="small muted">Loading the sentences…</div></div>`;return;}
   const R=SN.R;
   if(!R){snMenu(el);return;}
   if(R.k>=R.qs.length){snEnd(el);return;}
@@ -274,7 +275,7 @@ function snRender(){
     const w=byId[s.key], lad=w&&tmOnLadder(s.key), wt=lad&&tmWordSt(s.key), already=!!(wt&&wt.l===tmToday());
     body=`<div class="hint">listen, write the whole sentence on paper, then check</div>
       <div style="text-align:center;margin:4px 0"><button class="spk lg" onclick="snHearIt()" title="hear it again (space)">${SPK_SVG}</button></div>
-      ${q.state==='ask'?'':`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${done?(q.wrote?'counted as a write of':'written already today, not counted again:'):already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}`}`;
+      ${q.state==='ask'?'':`${snSentHtml(s)}${snGramLine(s)}${lad?`<div class="small muted" style="text-align:center">${already?'written already today, so it will not count again:':'counts as a write of'} <span class="zh">${esc(dcHead(w.t))}</span></div>`:''}`}`;
     foot=q.state==='ask'?frBtn('Show the sentence','snShow()'):marks('Missed some','All right');
     if(q.state==='ask'&&!q.played){q.played=1;setTimeout(()=>{if(snCur()===q&&view==='drill')snHearIt();},250);}
   }else if(q.mode==='say'){
@@ -303,7 +304,7 @@ function snRender(){
     foot=q.state==='ask'?frBtn('Show two ways to say it','snShow()'):marks('Not yet','I had it');
   }
   el.innerHTML=frPage({p:(R.k+(done?1:0))/R.qs.length,kind:esc(M[1]+' '+M[2]),at:`${R.k+1} / ${R.qs.length}`,exit:'snExit()',cls:'sn-box',
-    body:(R.title?`<div class="small muted">${esc(R.title)}</div>`:'')+body+(done?snAsk(q):''),foot:done?frBtn('Next →','snNext()'):foot});
+    body:(R.title?`<div class="small muted">${esc(R.title)}</div>`:'')+body+(q.state==='ask'||q.mode==='say'?'':snAsk(q)),foot:done?frBtn('Next →','snNext()'):foot});
   if(q.mode==='fill'&&SN.hard&&!done){const i=document.getElementById('snIn');if(i&&document.activeElement!==i)i.focus({preventScroll:true});}
 }
 function snMenu(el){
@@ -313,7 +314,7 @@ function snMenu(el){
   const scopes=[['week',SN.mode==='fix'?'All so far':'This week'],...ls.map(l=>[String(l),lnLabel(l)]),...(core?[['core','Core 1000']]:[])];
   if(!scopes.some(x=>x[0]===String(SN.scope)))SN.scope='week';
   const n=snChoose(SN.mode,SN.scope,10).length;
-  el.innerHTML=`<div class="rev-top"><span class="mtag rec">句子 Sentences</span><span><span class="link" onclick="snExit()">← drills</span></span></div>
+  el.innerHTML=frHead('句子 Sentences','snExit()')+`
     <div class="card">
       <div class="lab">${hasFix?'Six':'Five'} ways with a sentence · rounds of ten</div>
       <div class="sn-modes">${SN_MODES.filter(m=>m[0]!=='fix'||hasFix).map(([k,zh,en,d])=>`<button class="sn-mode${SN.mode===k?' on':''}" onclick="SN.mode='${k}';renderDrill()"><b class="zh">${zh}</b><span><b>${en}</b><span class="small muted">${d}</span></span></button>`).join('')}</div>
@@ -327,8 +328,8 @@ function snMenu(el){
 }
 function snEnd(el){
   const R=SN.R, t=snLogOf(dkey(new Date())), wrote=R.qs.filter(q=>q.wrote).length;
-  /* the sentences that went wrong: a tap says one */
-  const rows=R.qs.filter(q=>q.state==='done'&&!q.ok).map(q=>{const zh=q.mode==='fix'?q.s.right[0]:q.s.zh;return shRow({on:`snSpeak(${JSON.stringify(zh).replace(/"/g,'&quot;')},0.85)`,cls:'fr-long',t:`<span class="zh" lang="zh-Hant">${esc(zh)}</span>`,d:esc(q.s.en||q.s.why||''),r:SPK_SVG});});
+  /* the sentences that went wrong */
+  const rows=R.qs.filter(q=>q.state==='done'&&!q.ok).map(q=>frLine(q.mode==='fix'?q.s.right[0]:q.s.zh,q.s.en||q.s.why));
   el.innerHTML=frEnd({ok:R.ok,n:R.qs.length,sub:`Today: ${t.n} sentence${t.n===1?'':'s'}${wrote?` · ${wrote} write${wrote===1?'':'s'} counted on the ladder`:''}`,rows,done:'snExit()',
     again:R.mode==='two'?'snTwo()':'snRun(SN.R.mode,SN.R.scope,SN.R.qs.length,SN.R.title)',againT:R.mode==='two'?'Two more':''});
   partyIfDone('#vDrill');

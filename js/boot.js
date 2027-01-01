@@ -268,8 +268,9 @@ function bootListen(){
     if(view==='drill'&&dq&&dq.i<dq.qs.length){
       const q=dq.qs[dq.i];
       if(dq.state==='ask'&&q.opts&&['1','2','3','4'].includes(e.key)){e.preventDefault();drillPick(+e.key-1);}
-      else if(dq.state==='ask'&&q.mode==='dict'&&e.code==='Space'){e.preventDefault();dq.state='reveal';renderDrill();}
+      else if(dq.state==='ask'&&q.mode==='read'&&e.code==='Space'){e.preventDefault();drillShow();}
       else if(dq.state==='done'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();drillNext();}
+      else frKey(e);
     }
   });
   /* the grammar questions (js/gramquiz.js) */
@@ -299,9 +300,9 @@ function bootListen(){
   document.addEventListener('keydown',e=>{
     if(view!=='drill'||!dq||dq.i>=dq.qs.length||e.metaKey||e.ctrlKey||e.altKey)return; const q=dq.qs[dq.i]; if(q.mode!=='dict')return;
     const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
-    if(e.code==='Space'&&dq.state==='ask'){e.preventDefault();e.stopImmediatePropagation();dq.state='reveal';renderDrill();}
-    else if(e.key==='m'&&dq.state==='ask'&&!q.peek){e.preventDefault();e.stopImmediatePropagation();q.peek=1;renderDrill();}
-    else if(dq.state==='reveal'&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='2'&&!tmOnLadder(q.w.id))return;drillGrade(+e.key);}
+    if(e.code==='Space'&&dq.state==='ask'){e.preventDefault();e.stopImmediatePropagation();drillShow();}
+    else if(e.key==='m'&&dq.state==='ask'&&!q.peek){e.preventDefault();e.stopImmediatePropagation();drillPeek();}
+    else if(dq.state==='reveal'&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();drillGrade(e.key==='2'&&!tmOnLadder(q.w.id)?3:+e.key);}   /* two marks: the right one is 2, as on every foot, and 3 as it always was */
   },true);
   document.addEventListener('keydown',rhKey,true);   /* 聽寫 rehearsal (js/rehearse.js) */
   document.addEventListener('keydown',slKey,true);   /* Your slips (js/slips.js) */

@@ -301,7 +301,7 @@ function wpRender(){
     /* ---- the pairs ---- */
   if(!WP.qs){
     const [lo,hi]=wpRange(), list=wpPairs(), later=PAIRS.filter(p=>p.to>hi).length;
-    el.innerHTML=`<div class="rev-top"><span class="qtype">句型 Which pattern?</span><span class="qprog">${list.length} pair${list.length===1?'':'s'}</span></div>
+    el.innerHTML=frHead('句型 Which pattern?','wpStop()',list.length+' pair'+(list.length===1?'':'s'))+`
     <div class="segbar"><span class="cap">Lessons</span>
       <button class="${WP.mode==='mine'?'on':''}" onclick="wpSet('mine')">Up to ${esc(lnLabel(S.settings.curLesson||22))}</button>
       ${BOOKS.filter(b=>PAIRS.some(p=>bookOf(p.to)===b.n)).map(b=>`<button class="${WP.mode==='book'&&WP.book===b.n?'on':''}" onclick="wpSet('book',${b.n})">Book ${b.n}</button>`).join('')}
@@ -313,7 +313,7 @@ function wpRender(){
         :`<div class="small muted" style="margin-top:8px">No pair becomes a real choice in these lessons. Try a wider range.</div>`}
       ${later&&WP.mode==='mine'?`<div class="small muted" style="margin-top:12px">${later} more pair${later===1?'':'s'} come with later lessons.</div>`:''}
     </div>
-    <div class="qfoot"><button class="btn ghost sm" onclick="wpStop()">← All drills</button></div>`;
+    `;
     return;
   }
   /* ---- the round is over ---- */

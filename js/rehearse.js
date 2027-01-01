@@ -141,11 +141,15 @@ function rhRow(id){
     <div class="rh-w"><span class="zh">${w.mine?esc(w.t):dcZh(w.t)}</span><span class="pyline">${tonePinyin(esc(w.p))}</span><span class="small muted">${esc(w.m)}</span></div>
     <div class="rh-g">${[[1,'✗','g1'],[2,'~','g2'],[3,'✓','g3']].map(([v,t,k])=>`<button class="${k}${g===v?' on':''}"${v===3&&peek?' disabled title="you looked at the meaning: ~ is the best"':''} aria-label="${['','missed','shaky','wrote it'][v]}" onclick="rhMark('${id}',${v})">${t}</button>`).join('')}</div>${RH.ink[id]?`<div class="rh-ink">${pdBoxes(RH.ink[id],'row')}${pdSay(RH.ink[id],1)}</div>`:''}</div>`;
 }
+/* a word of the run, in the frame: what he hears or reads, and Next at the foot; the boxes, when he writes on the screen, take the height that is left */
+function rhPage(sh,body){
+  return frPage({p:RH.i/RH.ids.length,kind:esc(RH.title),at:`${RH.i+1} / ${RH.ids.length}`,back:RH.i?'rhStep(-1)':'',backT:'the word before (←)',exit:'rhExit()',card:sh?'stage rh-stage pd-stage':'',cls:sh?'':'rh-stage',pad:!!sh,body,foot:frBtn(RH.i+1<RH.ids.length?'Next →':'Done · mark them','rhStep(1)')});
+}
 function rhRender(){
   const el=document.getElementById('vDrill'); if(!el)return;
   if(RH.phase==='pick'){
     const kept=pdRunGet(), lesson=drillScope==='lesson', Lm=lesson&&tmM().lessons.find(x=>x.l===drillLesson), n=rhPool(RH.k).length;
-    el.innerHTML=`<div class="rev-top"><span class="mtag prod">聽寫 rehearsal</span><span><span class="link" onclick="rhExit()">← drills</span></span></div>
+    el.innerHTML=frHead('聽寫 rehearsal','rhExit()')+`
     <div class="card"><div class="lab">${lesson?'Book '+bookOf(drillLesson)+' Lesson '+lnInBook(drillLesson)+' · '+esc(LESSON_TITLES[drillLesson]||''):'From '+(drillScope==='hard'?'your hard list':drillScope==='due'?'cards due now':drillScope==='cat'?esc(lvCatName()):'the whole deck')}</div>
       ${Lm?`<div class="seg" style="margin:4px 0 12px">${[[1,tmSetName(1)+' · '+Lm.sets[0].ids.length],[2,tmSetName(2)+' · '+Lm.sets[1].ids.length],[0,'Whole lesson · '+Lm.n]].map(([k,t])=>`<button class="${RH.k===k?'on':''}" onclick="RH.k=${k};rhRender()">${t}</button>`).join('')}</div>`:''}
       <div class="small muted" style="margin-bottom:12px">Each word is only heard, in a random order. Write the whole run on paper or on the screen; ask for the pinyin, then the meaning, only if you need them. At the end you mark each word ✓ ~ ✗ on one screen, and each mark counts as that word’s write for today.</div>
@@ -155,68 +159,48 @@ function rhRender(){
   }
   if(RH.phase==='play'&&RH.mock){
     const id=RH.ids[RH.i], w=tmW(id), sh=rhSheet(id);
-    el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*RH.i/RH.ids.length)}%"></i></div>
-    <div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span>${RH.i+1} / ${RH.ids.length} · <span class="link" onclick="rhExit()">exit</span></span></div>
-    <div class="stage rh-stage${sh?' pd-stage':''}">
+    el.innerHTML=rhPage(sh,`
       <div class="rh-num">${RH.i+1}</div>
       <div class="pyline wfront">${tonePinyin(esc(w.p))}</div>
       <div class="meaning">${esc(w.m)}</div>
       ${sh?'':'<div class="small muted">Write it from memory.</div>'}
-      ${pdSwitch()}${sh?pdBoxes(sh,'write')+pdTools():''}
-    </div>
-    <div class="row pd-go" style="gap:8px;margin-top:16px">${RH.i?`<button class="btn ghost" onclick="rhStep(-1)">←</button>`:''}<button class="btn big" style="flex:1" onclick="rhStep(1)">${RH.i+1<RH.ids.length?'Next':'Done · mark them'}</button></div>
-    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>→</kbd> next · <kbd>←</kbd> back</div>`;
+      ${pdSwitch()}${sh?pdBoxes(sh,'write')+pdTools():''}`);
     pdMount(el); return;
   }
   if(RH.phase==='play'){
     const id=RH.ids[RH.i], w=tmW(id), seen=RH.seen[id]||0, twin=seen?tmHomophone(w):'', sh=rhSheet(id);
-    el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*RH.i/RH.ids.length)}%"></i></div>
-    <div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span>${RH.i+1} / ${RH.ids.length} · <span class="link" onclick="rhExit()">exit</span></span></div>
-    <div class="stage rh-stage${sh?' pd-stage':''}">${sh?'<div class="pd-head">':''}
+    el.innerHTML=rhPage(sh,`${sh?'<div class="pd-head">':''}
       <div class="rh-num">${RH.i+1}</div>
       <div style="text-align:center"><button class="spk lg" onclick="rhSay()" title="hear it again (space)">${SPK_SVG}</button></div>
       ${seen>=1?`<div class="pyline wfront">${tonePinyin(esc(w.p))}</div>${twin&&seen<2?`<div class="twin" title="another word you have met is said the same way: this is the one meant">${esc(twin)}</div>`:''}`:''}
       ${seen>=2?`<div class="meaning peeked">${esc(w.m)}</div>`:''}
       ${seen<2?`<div><span class="link small" onclick="rhShow()">${seen?'meaning':'pinyin'}</span></div>`:''}
-      ${pdSwitch()}${sh?`</div>${pdBoxes(sh,'write')}${pdTools()}`:''}
-    </div>
-    <div class="row pd-go" style="gap:8px;margin-top:16px">${RH.i?`<button class="btn ghost" onclick="rhStep(-1)">←</button>`:''}<button class="btn big" style="flex:1" onclick="rhStep(1)">${RH.i+1<RH.ids.length?'Next':'Done · mark them'}</button></div>
-    <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd> again · <kbd>p</kbd> pinyin, then meaning · <kbd>→</kbd> next · <kbd>←</kbd> back</div>`;
+      ${pdSwitch()}${sh?`</div>${pdBoxes(sh,'write')}${pdTools()}`:''}`);
     if(RH.played!==id+':'+RH.i){RH.played=id+':'+RH.i;setTimeout(()=>{if(RH.phase==='play'&&RH.ids[RH.i]===id&&view==='drill')rhSay();},150);}
     pdMount(el); return;
   }
   if(RH.phase==='ask'){
-    const s=rhAsked(); el.innerHTML=`<div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span><span class="link" onclick="rhExit()">exit</span></span></div>
-    <div class="stage rh-stage pd-stage">${s?pdAskHtml(s,pdAsk(s),'rhPick'):'<div class="small muted">Looking at what you wrote…</div>'}</div>`;
+    const s=rhAsked(); el.innerHTML=frPage({p:1,kind:esc(RH.title),exit:'rhExit()',card:'stage rh-stage pd-stage',body:s?pdAskHtml(s,pdAsk(s),'rhPick'):'<div class="small muted">Looking at what you wrote…</div>'});
     pdMount(el); return;
   }
   if(RH.phase==='mark'){
-    el.innerHTML=`<div class="rev-top"><span class="mtag prod">${esc(RH.title)}</span><span><span class="link" onclick="RH.phase='play';RH.i=RH.ids.length-1;rhRender()">← back to the words</span></span></div>
-    <div class="card"><div class="row spread" style="margin-bottom:4px"><div class="lab" style="margin:0">Mark what you wrote</div><span class="link small" onclick="rhRest()">the rest ✓</span></div>
+    el.innerHTML=frPage({p:1,kind:esc(RH.title),exit:"RH.phase='play';RH.i=RH.ids.length-1;rhRender()",exitT:'← back to the words',card:'card',body:`<div class="row spread" style="margin-bottom:4px"><div class="lab" style="margin:0">Mark what you wrote</div><span class="link small" onclick="rhRest()">the rest ✓</span></div>
       <div class="small muted" style="margin-bottom:8px">✓ wrote it · ~ shaky · ✗ missed. A word left unmarked is not counted.${RH.ids.some(id=>RH.ink[id])?' What you wrote on the screen is marked already, and one tap changes it.':''}</div>
-      <div class="rh-list">${RH.ids.map(rhRow).join('')}</div>
-      <button class="btn big" id="rhSave" style="margin-top:12px" onclick="rhSave()">Save</button></div>`;
+      <div class="rh-list">${RH.ids.map(rhRow).join('')}</div>`,foot:'<button class="btn big" id="rhSave" onclick="rhSave()">Save</button>'});
     rhCount(); pdFit(el);
     return;
   }
-  const s=RH.saved||{c:{1:0,2:0,3:0},n:0,before:0,after:0};
-  if(RH.mock){el.innerHTML=rhMockDone(s);return;}
-  el.innerHTML=`<div class="card done"><div class="zhd zh">${s.c[1]?'加油':'太好了'}</div>
-    <div style="font-weight:600;font-size:var(--fs3);margin-bottom:12px">${s.n} written</div>
-    <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
-    <div class="small muted" style="margin-top:12px">A miss comes back in Review, until it is written right.</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" onclick="rhExit()">Done</button><button class="btn ghost" onclick="rhRun(RH.ids,RH.title,RH.back)">Again</button></div></div>`;
+  el.innerHTML=rhEnd(RH.saved||{c:{1:0,2:0,3:0},n:0,before:0,after:0});
 }
-/* the mock test's result: the score, what was missed and what was shaky, and the lesson's patterns to go on with */
-function rhMockDone(s){
-  const l=RH.mock.l, miss=RH.ids.filter(id=>RH.marks[id]===1), shaky=RH.ids.filter(id=>RH.marks[id]===2), pats=(GRAMMAR[l]||[]).length;
-  const list=(ids,cap)=>ids.length?`<div class="lab" style="margin-top:12px">${cap} · ${ids.length}</div><div class="rh-list">${ids.map(id=>{const w=tmW(id);return `<div class="rh-row"><div class="rh-w"><span class="zh">${w.mine?esc(w.t):dcZh(w.t)}</span><span class="pyline">${tonePinyin(esc(w.p))}</span><span class="small muted">${esc(w.m)}</span></div></div>`;}).join('')}</div>`:'';
-  return `<div class="card"><div class="lab">${esc(RH.title)}</div>
-    <div class="sum"><div><b>${s.c[3]}</b><span>✓ wrote it</span></div><div><b>${s.c[2]}</b><span>~ shaky</span></div><div><b>${s.c[1]}</b><span>✗ missed</span></div></div>
-    ${!miss.length&&!shaky.length?`<div class="small muted" style="margin-top:12px">${s.n?'Nothing missed.':'Nothing was marked.'}</div>`:''}
-    ${list(miss,'Missed')}${list(shaky,'Shaky')}
-    <div class="small muted" style="margin-top:12px">Each mark was that word’s write for today: a miss is back in Review and on the first rungs, as always.</div>
-    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">${pats?`<button class="btn" onclick="rhGrammar(${l})">Grammar · ${pats} pattern${pats===1?'':'s'}</button><button class="btn ghost" onclick="rhExit()">Done</button>`:`<button class="btn" onclick="rhExit()">Done</button>`}</div></div>`;
+/* the end of a run, and of the mock test: how many were written right, then the missed and the shaky ones (a tap opens the entry). After a
+   mock test the lesson's patterns are what comes next */
+function rhEnd(s){
+  const M=RH.mock, pats=M?(GRAMMAR[M.l]||[]).length:0, of=g=>RH.ids.filter(id=>RH.marks[id]===g), miss=of(1), shaky=of(2);
+  const row=(id,m,k)=>{const w=tmW(id), t=esc(w.t.split('（')[0]);return shRow({on:`dcOpen('${t}')`,mark:`<span class="${k}">${m}</span>`,t:`<span class="zh" lang="zh-Hant">${t}</span> <span class="pyline">${tonePinyin(esc(w.p))}</span>`,d:esc(w.m)});};
+  return frEnd({ok:s.c[3],n:s.n||1,sum:s.n?`${s.c[3]} of ${s.n} written right`:'Nothing was marked.',
+    sub:s.n&&!miss.length&&!shaky.length?'Nothing missed.':miss.length?'A miss comes back in Review, until it is written right.':'',
+    label:[[miss,'Missed'],[shaky,'Shaky']].filter(x=>x[0].length).map(x=>x[1]+' · '+x[0].length).join(' · '),rows:miss.map(id=>row(id,'✗','g1')).concat(shaky.map(id=>row(id,'~','g2'))),
+    done:'rhExit()',again:M?(pats?`rhGrammar(${M.l})`:''):'rhRun(RH.ids,RH.title,RH.back)',againT:M?`Grammar · ${pats} pattern${pats===1?'':'s'}`:'Again'});
 }
 /* keys while a run is playing: space hears it again, p shows the pinyin then the meaning, the arrows move */
 function rhKey(e){

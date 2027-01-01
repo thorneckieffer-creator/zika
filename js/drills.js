@@ -101,30 +101,31 @@ function startDrill(mode){
   renderDrill();
 }
 function drillAnswer(ok){
-  /* a miss comes back once at the end of the round */
-  try{const q=dq&&dq.qs[dq.i];if(q&&!ok&&!q._requeued&&q.w){const c=Object.assign({},q,{_requeued:true,_played:0});dq.qs.push(c);}}catch(e){}
   const q=dq.qs[dq.i];
+  if(!ok&&!q._requeued&&q.w)dq.qs.push(Object.assign({},q,{_requeued:true,_played:0}));   /* a miss comes back once at the end of the round */
   if(q.w)sdAnswer(q.mode==='tone'?'t':'r',q.w.id,ok?3:1);
-  if(ok)dq.ok++;
+  if(ok)dq.ok++; else q.bad=true;
   if(!ok&&q.w)drillMiss(q.w.id,'rec');
-  dq.state='done';renderDrill();
+  dq.state='done';renderDrill();frTurned();
 }
+/* how he said a sentence himself: nothing new to read, so the next one */
+function drillSaid(ok){if(ok)dq.ok++;else dq.qs[dq.i].bad=true;haptic(ok?'good':'again');drillNext();}
 /* A 聽寫 question graded: 1 missed, 2 shaky, 3 wrote it. It is a write (tmWrite): a word on the ladder takes it as in
    the day's set. After "meaning" a 3 counts as a 2. A word not on the ladder: a miss goes on the hard list. A miss
-   comes back once at the end of the round. */
+   comes back once at the end of the round. He has seen the character, so the next word follows at once. */
 function drillGrade(g){
   const q=dq&&dq.qs[dq.i]; if(!q||!q.w||dq.state!=='reveal')return;
   if(q.peek&&g===3)g=2;
   if(g===1&&!q._requeued)dq.qs.push(Object.assign({},q,{_requeued:true,_played:0,peek:0}));
-  sdAnswer('w',q.w.id,g); if(g===3)dq.ok++;
+  sdAnswer('w',q.w.id,g); if(g===3)dq.ok++; if(g===1)q.bad=true;
   slWrote(q.w.id,g); if(!tmWrite(q.w.id,g)&&g===1)drillMiss(q.w.id,'prod');
-  dq.state='done';renderDrill();
+  haptic(g===1?'again':'good'); drillNext();
 }
 /* a 聽寫 round over given words, straight to the first: Review's "extra writes", a lesson's "try it first" */
-function drillDictRun(ids,title){
+function drillDictRun(ids,title,back){
   const qs=ids.map(id=>tmW(id)).filter(Boolean).map(w=>({mode:'dict',w}));
   if(!qs.length){toast('No words to write');return;}
-  recKill(); drillMode='dict'; dq={qs,i:0,ok:0,state:'ask',chosen:null,title:title||''}; go('drill');
+  recKill(); drillMode='dict'; dq={qs,i:0,ok:0,state:'ask',chosen:null,title:title||'',back}; go('drill');
 }
 function drillPick(i){
   if(!dq||dq.state!=='ask')return;
@@ -132,7 +133,7 @@ function drillPick(i){
   const ok=q.mode==='tone'?q.opts[i]===q.correct:q.opts[i].id===q.w.id;
   drillAnswer(ok);
 }
-function drillNext(){recKill();dq.i++;dq.state='ask';dq.chosen=null;recState=null;renderDrill();}
+function drillNext(){recDrop();dq.i++;dq.state='ask';dq.chosen=null;renderDrill();frTurned();window.scrollTo(0,0);}
 
 /* recording */
 let REC_ACTIVE=null, REC_N=0;   /* the one live MediaRecorder, tracked apart from recState so it can always be stopped; and how often it was told to stop, because
@@ -158,136 +159,92 @@ async function recStart(){
 function recStop(){if(recState&&recState.rec)recState.rec.stop();}
 function recPlay(){if(recState&&recState.url)new Audio(recState.url).play().catch(()=>{});}
 
+/* The Drill tab: the menu, or the drill that is open. A full-screen one (DRILL_SCREENS), the tone coach and the writing test paint
+   themselves; a round of questions (dq) is drawn here, in the frame every round stands in (js/frame.js). */
 function renderDrill(){
-  /* a full-screen drill mode (DRILL_SCREENS) paints the whole tab itself */
-  const x=DRILL_SCREENS[drillMode];if(x&&!dq){x.render();return;}
-  /* so does the tone coach while it has a list */
-  if(drillMode==='tcoach'&&!dq&&TC.list.length){tcRender();return;}
-  drillRenderInner();
-  /* the drill menu's fold (and only the menu's) ends with the tone summary and the tone-pair map */
-  try{const f=document.querySelector('#vDrill .fold-drills');if(!dq&&f&&!f.querySelector('.tc-panel'))f.insertAdjacentHTML('beforeend','<div class="tc-panel">'+tcPanel()+'</div>');}catch(e){}
+  const el=document.getElementById('vDrill'), x=DRILL_SCREENS[drillMode];
+  if(drillMode&&dq){if(dq.i>=dq.qs.length)drillEnd(el);else drillAsk(el);return;}
+  if(x&&!dq){x.render();return;}
+  if(drillMode==='tcoach'&&TC.list.length){tcRender();return;}
+  if(drillMode==='mtest'){mtRender();return;}
+  drillMenu(el);
 }
-/* renderDrill without the tone coach and the registered full-screen modes: the tab itself followed by the answer
-   flash. Its early return comes back to renderDrill's last step. */
-function drillRenderInner(){
-  drillRenderScreens();
-  drillAnswerFlash();
-}
-/* the writing test paints itself; anything else is the
-   card below followed by the dictation repaint. Its early returns come back to drillRenderInner's last two steps. */
-function drillRenderScreens(){
-  if(drillMode==='mtest'&&!dq){mtRender();return;}
-  drillRenderCard();
-  drillDictCard();
-}
-/* a reading-sprint question paints itself; anything else is the base screen and the confetti on a finished set.
-   Its early return comes back to drillRenderScreens' last step. */
-function drillRenderCard(){
-  const el=document.getElementById('vDrill');
-  if(dq&&dq.i<dq.qs.length){const q=dq.qs[dq.i];if(q.mode==='read'){renderRead(el);return;}}
-  drillRenderBase();
-  if(dq&&!dq.party&&dq.i>=dq.qs.length){dq.party=1;partyIfDone('#vDrill');}   /* once a round: not again each time the tab is opened on its score */
-}
-/* the menu, the score card, or one question of a rec / tone / dict / sent / speak drill */
-function drillRenderBase(){
-  const el=document.getElementById('vDrill');
-  if(!drillMode||!dq){
-    /* the menu: where the words come from, on one line that opens its sheet; the drills themselves are the tiles */
-    const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
-    const a=shAbout('drillMenu','What a drill counts for',
-      `<p>Every word you write and mark counts as its write for today, as in Review; 認字 and the tones never move it.</p>
-       <p>The scope is where a drill takes its words and grammar points from: one lesson, your hard list, the cards due now, or the whole deck. Tap the line to change it.</p>`);
-    el.innerHTML=`
+/* the menu: where the words come from, on one line that opens its sheet; the drills themselves are the tiles. Its fold ends with the
+   tone summary and the map of tone pairs */
+function drillMenu(el){
+  const tile=m=>`<button class="dcard" onclick="startDrill('${m[0]}')"><b>${m[1]}</b><span>${m[2]}</span></button>`;
+  const a=shAbout('drillMenu','What a drill counts for',
+    `<p>Every word you write and mark counts as its write for today, as in Review; 認字 and the tones never move it.</p>
+     <p>The scope is where a drill takes its words and grammar points from: one lesson, your hard list, the cards due now, or the whole deck. Tap the line to change it.</p>`);
+  el.innerHTML=`
     <div class="rwl dr-scope">${shRow({on:'drScopeSheet()',t:'Scope: '+esc(drScopeName(drillScope)),d:drScopeCount(drillScope),ctl:a.q})}</div>${a.note}
     <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div></div>
     <details class="guide fold-drills"${moreDrills?' open':''} ontoggle="moreDrills=this.open"><summary>More drills · one word at a time, tones, the crash course, listening, speaking, stories, 口試 ›</summary>
       <div class="dgrid">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
+      <div class="tc-panel">${tcPanel()}</div>
     </details>`;
-    return;
-  }
-  if(dq.i>=dq.qs.length){
-    const scored=dq.qs.filter(q=>q.mode==='rec'||q.mode==='tone').length||dq.qs.length;
-    const pct=Math.round(dq.ok/dq.qs.length*100);
-    el.innerHTML=`<div class="card done">
-      <div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-      <div style="font-weight:600;font-size:var(--fs3)">${dq.ok} / ${dq.qs.length} · ${pct}%</div>
-      <div class="muted small" style="margin-top:4px">${drillMode==='dict'?'Each write counted as today’s write of its word, as in Review. A missed word outside the term went on your hard list.':'Missed words went on your hard list.'}</div>
-      <div class="qfoot" style="margin-top:16px">
-        <button class="btn ghost" onclick="dq=null;renderDrill()">Back</button>
-        ${drillScope==='cat'&&drillMode==='rec'?`<button class="btn ghost" onclick="startDrill('rec')">Again</button><button class="btn" onclick="dq=null;startDrill('reh')">聽寫 rehearsal · ${esc(lvCatName())}</button>`
-          :dq.title?'':`<button class="btn" onclick="startDrill('${drillMode}')">Again</button>`}
-      </div></div>`;
-    return;
-  }
-  const q=dq.qs[dq.i], done=dq.state==='done';
-  let body='';
-  if(q.mode==='rec'){
-    const w=q.w, mark=(o,i)=>!done?'':o.id===w.id?' right':dq.chosen===i?' wrong':'';   /* after the answer: the right choice, and the one taken if it was wrong */
-    if(q.kind==='c2m'){
-      body=`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">what does it mean?</div>
-      <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="${mark(o,i)}" onclick="drillPick(${i})">${esc(o.m)}</button>`).join('')}</div>`;
-    } else if(q.kind==='m2c'){
-      body=`<div class="meaning" style="font-size:var(--fs3)">${esc(w.m)}</div><div class="hint">which character?</div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh${mark(o,i)}" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
-    } else {
-      body=`<div class="hint">listen — which word is it?</div>
-      <div style="text-align:center"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh${mark(o,i)}" style="font-size:var(--fs4)" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
-    }
-    if(done)body+=`<div class="revealbox"><span class="zh" style="font-size:28px">${dcZh(w.t)}</span> <span class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div class="small muted">${esc(w.m)}</div>${compLines(w.t)}</div>`;
-  } else if(q.mode==='tone'){
-    const w=q.w;
-    body=`<div class="bigzh zh" style="font-size:56px">${esc(w.t)}</div>
-      <div class="small muted">${esc(w.m)}</div><div class="hint">which tone pattern?</div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="tonebtn ${done?(o===q.correct?'right':(dq.chosen===i?'wrong':'')):''}" onclick="drillPick(${i})">${esc(toneLabel(o.split('-').map(Number)))}</button>`).join('')}</div>
-      ${done?`<div class="revealbox"><span class="pyline" style="font-size:var(--fs4)">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}</div>`:''}`;
-  } else if(q.mode==='dict'){
-    body='';                                   /* drillDictCard paints it */
-  } else if(q.mode==='speak'){
-    const s=q.s;
-    body=`<div class="gp-head"><b>${esc(q.p.t)}</b></div>
-      <div class="qzh zh" style="font-size:var(--fs4)">${esc(s.zh)}</div>
-      ${s.py?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}
-      <div class="small muted">${esc(s.en)}</div>
-      <div class="qfoot" style="margin-top:8px">
-        <button class="btn ghost" onclick="playAudio('${esc(s.zh).replace(/'/g,"\\'")}')">▶ Model</button>
-        ${recState&&recState.rec?`<button class="btn rec-on" onclick="recStop()">■ Stop</button>`:`<button class="btn ghost" onclick="recStart()">● Record</button>`}
-        ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button>`:''}
-      </div>
-      ${recState&&recState.err?`<div class="small" style="color:var(--red)">${esc(recState.err)}</div>`:''}
-      ${done?'':`<div class="qfoot" style="margin-top:4px"><button class="btn ghost" onclick="drillAnswer(false)">Rough</button><button class="btn" onclick="drillAnswer(true)">Clean ✓</button></div>`}`;
-  }
-  el.innerHTML=`
-  <div class="rev-top">
-    <span class="mtag ${q.mode==='dict'||q.mode==='speak'?'prod':'rec'}">${esc(dq.title||(DMODES.find(m=>m[0]===drillMode)||['','Drill'])[1])}</span>
-    <span>${dq.i+1} / ${dq.qs.length} · ${dq.ok} right · <span class="link" onclick="dq=null;renderDrill()">exit</span></span>
-  </div>
-  <div class="qbox">${body}</div>
-  ${done?`<div class="qfoot fr-foot" style="margin-top:12px"><button class="btn" onclick="drillNext()">Next →</button></div>`:''}`;
 }
-/* a 聽寫 question: the voice and the pinyin (the same front as the day's set: js/sitting.js, tmFront), the meaning one
-   tap away; then the character, and the three grades for a word on the ladder, two for any other */
-function drillDictCard(){
-  try{
-    if(!dq||dq.i>=dq.qs.length)return; const q=dq.qs[dq.i]; if(q.mode!=='dict')return;
-    const w=q.w, st=dq.state, box=document.querySelector('#vDrill .qbox'); if(!box)return;
-    const shown=st==='reveal'||st==='done', lad=tmOnLadder(w.id);
-    const answer=`<div class="bigzh zh" style="font-size:56px">${w.mine?esc(w.t):dcZh(w.t)}</div>
-      <div class="row" style="justify-content:center;gap:8px"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
-      <div class="meaning">${esc(w.m)}</div>${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}`;
-    const grades=lad
-      ?`<div class="grades ${q.peek?'g2':'g3'}" style="margin-top:12px"><button data-sw="l" onclick="drillGrade(1)"><span class="g1">✗ Missed</span></button><button data-sw="u" onclick="drillGrade(2)"><span class="g2">~ Shaky</span></button>${q.peek?'':`<button data-sw="r" onclick="drillGrade(3)"><span class="g3">✓ Wrote it</span></button>`}</div>
-        <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> shaky${q.peek?'':' · <kbd>3</kbd> wrote it'}</div>`
-      :`<div class="qfoot"><button class="btn ghost" data-sw="l" onclick="drillGrade(1)">Missed it ✗</button><button class="btn" data-sw="r" onclick="drillGrade(3)">Wrote it right ✓</button></div>`;
-    box.innerHTML=`<div class="hint">聽寫 — listen, write it on paper, then check</div>
-      ${shown?answer:tmFront(w,!!q.peek,'dq.qs[dq.i].peek=1;renderDrill()')+`<div class="qfoot"><button class="btn" onclick="dq.state='reveal';renderDrill()">Show the character</button></div>`}
-      ${st==='reveal'?grades+(q.peek&&lad?'<div class="small muted" style="text-align:center;margin-top:4px">You looked at the meaning: ~ Shaky is the best this write can get.</div>':''):''}`;
-    if(st==='ask'&&!q._played){q._played=1;setTimeout(()=>speakWord(w.id),150);}
-  }catch(e){}
+/* out of a round, to where it was begun: the last screen of a session, a lesson in the Library, or the menu */
+function drillExit(){recDrop();const b=dq&&dq.back;dq=null;drillMode=null;shBackTo(b);frTurned();}
+/* one question: what is asked and its answer (body), and the one thing to press (foot) */
+function drillAsk(el){
+  const q=dq.qs[dq.i], done=dq.state==='done', m=DMODES.find(m=>m[0]===drillMode);
+  const c=q.mode==='dict'?drillWrite(q):q.mode==='speak'?drillSpeak(q):q.mode==='read'?drillRead(q):{body:q.mode==='tone'?drillTone(q,done):drillRec(q,done)};
+  el.innerHTML=frPage({p:(dq.i+(done?1:0))/dq.qs.length,kind:esc(dq.title||(m?m[1]:'Drill')),at:`${dq.i+1} / ${dq.qs.length}${q._requeued?' · again':''}`,exit:'drillExit()',cls:c.cls,body:c.body,foot:done?frBtn('Next →','drillNext()'):c.foot||''});
+  if(q.mode==='dict'&&dq.state==='ask'&&!q._played){q._played=1;setTimeout(()=>speakWord(q.w.id),150);}
+  drillAnswerFlash();
+}
+/* 認字: one of four, by the meaning, by the characters or by ear */
+function drillRec(q,done){
+  const w=q.w, mark=(o,i)=>!done?'':o.id===w.id?' right':dq.chosen===i?' wrong':'';   /* after the answer: the right choice, and the one taken if it was wrong */
+  const zh=()=>`<div class="opts">${q.opts.map((o,i)=>`<button class="zh dr-zh${mark(o,i)}" onclick="drillPick(${i})">${esc(o.t)}</button>`).join('')}</div>`;
+  const ask=q.kind==='c2m'?`<div class="bigzh zh">${esc(w.t)}</div><div class="hint">what does it mean?</div>
+      <div class="opts sm dr-one">${q.opts.map((o,i)=>`<button class="${mark(o,i)}" onclick="drillPick(${i})">${esc(o.m)}</button>`).join('')}</div>`
+    :q.kind==='m2c'?`<div class="meaning dr-m">${esc(w.m)}</div><div class="hint">which character?</div>${zh()}`
+    :`<div class="hint">listen — which word is it?</div><div class="dr-spk"><button class="spk lg" onclick="speakWord('${w.id}')">${SPK_SVG}</button></div>${zh()}`;
+  return ask+(done?`<div class="revealbox"><span class="zh dr-back">${dcZh(w.t)}</span> <span class="pyline dr-py">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}<div class="small muted">${esc(w.m)}</div>${compLines(w.t)}</div>`:'');
+}
+function drillTone(q,done){
+  const w=q.w;
+  return `<div class="bigzh zh dr-w">${esc(w.t)}</div><div class="small muted">${esc(w.m)}</div><div class="hint">which tone pattern?</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="tonebtn ${done?(o===q.correct?'right':(dq.chosen===i?'wrong':'')):''}" onclick="drillPick(${i})">${esc(toneLabel(o.split('-').map(Number)))}</button>`).join('')}</div>
+      ${done?`<div class="revealbox"><span class="pyline dr-py">${tonePinyin(esc(w.p))}</span> ${spkBtn(w.id)}</div>`:''}`;
+}
+/* read a sentence of a pattern aloud, hear the model and himself, and say how it was: then the next one */
+function drillSpeak(q){
+  const s=q.s;
+  return {body:`<div class="gp-head"><b>${esc(q.p.t)}</b></div><div class="qzh zh dr-s">${esc(s.zh)}</div>${s.py?`<div class="py2">${tonePinyin(esc(s.py))}</div>`:''}<div class="small muted">${esc(s.en)}</div>
+      <div class="row sn-rec"><button class="btn ghost" onclick="playAudio('${esc(s.zh).replace(/'/g,"\\'")}')">▶ Model</button>
+        ${recState&&recState.rec?`<button class="btn rec-on" onclick="recStop()">■ Stop</button>`:`<button class="btn ghost" onclick="recStart()">● Record</button>`}
+        ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Mine</button>`:''}</div>
+      ${recState&&recState.err?`<div class="small dr-err">${esc(recState.err)}</div>`:''}`,foot:frMarks('Rough','Clean','drillSaid')};
+}
+/* 聽寫, a word: the voice and the pinyin (the same front as the day's set: js/sitting.js, tmFront), the meaning one tap away; then the
+   character and the marks, three for a word on the ladder and two for any other. A mark brings the next word */
+function drillWrite(q){
+  const w=q.w, lad=tmOnLadder(w.id), hint='<div class="hint">聽寫 — listen, write it on paper, then check</div>';
+  if(dq.state==='ask')return {body:hint+tmFront(w,!!q.peek,'drillPeek()'),foot:frBtn('Show the character','drillShow()')};
+  const g=(n,sw,t)=>`<button data-sw="${sw}" onclick="drillGrade(${n})"><span class="g${n}">${t}</span></button>`;
+  return {body:`${hint}<div class="bigzh zh dr-w">${w.mine?esc(w.t):dcZh(w.t)}</div>
+      <div class="row dr-row"><span class="pyline">${tonePinyin(esc(w.p))}</span>${spkBtn(w.id)}${w.mine?'':awBtn(w.t,w.p)}${lvChipW(w)}</div>
+      <div class="meaning">${esc(w.m)}</div>${w.s?`<div class="simpnote">简体 ${esc(w.s)}</div>`:''}${compLines(w.t)}
+      ${q.peek&&lad?'<div class="small muted">You looked at the meaning: ~ Shaky is the best this write can get.</div>':''}`,
+    foot:lad?`<div class="grades ${q.peek?'g2':'g3'}">${g(1,'l','✗ Missed')}${g(2,'u','~ Shaky')}${q.peek?'':g(3,'r','✓ Wrote it')}</div>`
+      :frBtn('Missed it ✗','drillGrade(1)',{ghost:1,sw:'l'})+frBtn('Wrote it right ✓','drillGrade(3)',{sw:'r'})};
+}
+function drillPeek(){dq.qs[dq.i].peek=1;renderDrill();}
+function drillShow(){dq.state='reveal';renderDrill();frTurned();window.scrollTo(0,0);}
+/* the end: what was missed, each once (a tap opens a word's entry and says a sentence), and another round of the same */
+function drillEnd(el){
+  const miss=[...new Map(dq.qs.filter(q=>q.bad&&q.w).map(q=>[q.w.id,q.w])).values()], said=dq.qs.filter(q=>q.bad&&!q.w&&q.s), cat=drillScope==='cat'&&drillMode==='rec'&&!dq.title, n=dq.qs.length;
+  el.innerHTML=frEnd({ok:dq.ok,n,sub:drillMode==='dict'?'Each write counted as today’s write of its word, as in Review.'+(miss.some(w=>!tmOnLadder(w.id))?' A missed word outside the term is on your hard list.':''):miss.length?'The words you missed are on your hard list.':'',
+    rows:miss.map(w=>shRow({on:`dcOpen('${esc(w.t.split('（')[0])}')`,t:`<span class="zh" lang="zh-Hant">${esc(w.t.split('（')[0])}</span> <span class="pyline">${tonePinyin(esc(w.p))}</span>`,d:esc(w.m)})).concat(said.map(q=>frLine(q.s.zh,q.s.en))),
+    done:'drillExit()',again:cat?`dq=null;startDrill('reh')`:dq.title?'':`startDrill('${drillMode}')`,againT:cat?`聽寫 rehearsal · ${esc(lvCatName())}`:''});
+  if(!dq.party){dq.party=1;partyIfDone('#vDrill');}   /* once a round: not again each time the tab is opened on its score */
 }
 /* answer flash, applied after the re-render, where the buttons actually are */
 function drillAnswerFlash(){
-  try{if(!dq||dq.state!=='done'||!animOn())return;const r=document.querySelector('#vDrill .opts button.right');const w=document.querySelector('#vDrill .opts button.wrong');if(r)r.classList.add('pop');if(w)w.classList.add('shake');}catch(e){}
+  if(!dq||dq.state!=='done'||!animOn())return;const r=document.querySelector('#vDrill .opts button.right'), w=document.querySelector('#vDrill .opts button.wrong');if(r)r.classList.add('pop');if(w)w.classList.add('shake');
 }
 
 /* ---- 6. Reading sprint ---- */
@@ -323,17 +280,12 @@ function readPool(){const cl=S.settings.curLesson||22, lo=Math.max(1,cl-4);const
 function startRead(){const pool=readPool();const qs=[];let bag=pool.slice();while(qs.length<10&&bag.length){const tot=bag.reduce((a,x)=>a+x.wt,0);let r=Math.random()*tot,i=0;for(;i<bag.length;i++){r-=bag[i].wt;if(r<=0)break;}const it=bag[i];bag.splice(i,1);qs.push({mode:'read',p:it.p,s:it.s,l:it.l,segs:segZh(it.s.zh),unk:new Set()});}
   drillMode='read';dq={qs,i:0,ok:0,state:'ask',chosen:null};go('drill');}
 function readTap(i){const q=dq.qs[dq.i];if(dq.state!=='ask')return;if(q.unk.has(i))q.unk.delete(i);else q.unk.add(i);renderDrill();}
-function readReveal(){dq.state='reveal';renderDrill();}
-function readMark(ok){const q=dq.qs[dq.i];if(ok)dq.ok++;q.unk.forEach(i=>{const w=WORD_BY_T[q.segs[i]];if(w){addHard(w.id);}});if(q.unk.size)toast(q.unk.size+' word'+(q.unk.size>1?'s':'')+' → hard list');dq.state='done';haptic(ok?'good':'again');drillNext();}
-function renderRead(el){
-  const q=dq.qs[dq.i], ask=dq.state==='ask';
-  el.innerHTML=`<div class="rev-top"><span class="qtype">Reading sprint · ${esc(lnLabel(q.l))}</span><span class="qprog">${dq.i+1} / ${dq.qs.length} · <span class="link" onclick="dq=null;drillMode=null;renderDrill()">exit</span></span></div>
-  <div class="qbox">
-    <div class="readline">${q.segs.map((c,i)=>c==='，'?'<span class="pun">，</span>':`<button class="seg zh ${q.unk.has(i)?'unk':''} ${WORD_BY_T[c]?'':'nw'}" onclick="readTap(${i})">${esc(c)}</button>`).join('')}</div>
-    <div class="qen">${ask?'read it aloud · tap any word you don’t know · then reveal':''}</div>
-    ${!ask?`<div class="qen" style="color:var(--ink);font-size:var(--fs2)">${esc(q.s.en)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))} ${spkBtnText(q.s.zh)}</div>`:''}<div class="small muted" style="margin-top:4px">pattern: <b>${esc(q.p.t)}</b> ${notionLink(q.l)}</div>`:''}
-    <div class="qfoot">${ask?`<button class="btn" onclick="readReveal()">Reveal</button>`:`<button class="btn ghost" onclick="readMark(false)">Didn’t get it</button><button class="btn" onclick="readMark(true)">Understood ✓</button>`}</div>
-  </div>`;
+function readMark(ok){const q=dq.qs[dq.i];if(ok)dq.ok++;else q.bad=true;q.unk.forEach(i=>{const w=WORD_BY_T[q.segs[i]];if(w){addHard(w.id);}});if(q.unk.size)toast(q.unk.size+' word'+(q.unk.size>1?'s':'')+' → hard list');haptic(ok?'good':'again');drillNext();}
+function drillRead(q){
+  const ask=dq.state==='ask';
+  return {body:`<div class="readline">${q.segs.map((c,i)=>c==='，'?'<span class="pun">，</span>':`<button class="seg zh ${q.unk.has(i)?'unk':''} ${WORD_BY_T[c]?'':'nw'}" onclick="readTap(${i})">${esc(c)}</button>`).join('')}</div>
+    ${ask?'<div class="qen">read it aloud · tap any word you don’t know · then reveal</div>':`<div class="qen dr-en">${esc(q.s.en)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))} ${spkBtnText(q.s.zh)}</div>`:''}<div class="small muted">${esc(lnLabel(q.l))} · pattern: <b>${esc(q.p.t)}</b> ${notionLink(q.l)}</div>`}`,
+    foot:ask?frBtn('Reveal','drillShow()'):frMarks('Didn’t get it','Understood','readMark')};
 }
 
 /* the recording too is let go, and not only the microphone */

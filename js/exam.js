@@ -34,7 +34,7 @@ function exRows(on){
 }
 function exRender(){
   const el=document.getElementById('vDrill'), L=Object.keys(GRAMMAR).map(Number).filter(l=>l<=Math.max(shLesson(),EX.ln)).sort((a,b)=>a-b), i=L.indexOf(EX.ln), step=(j,t)=>L[j]?`<button class="btn sm ghost" type="button" onclick="exLesson(${L[j]})" aria-label="${t}: ${esc(lnLabel(L[j]))}">${t==='before'?'‹':'›'}</button>`:'';
-  const top=`<div class="rev-top"><span class="qtype">口試 Speaking exam</span><span class="qprog"><span class="link" role="button" tabindex="0" onclick="exExit()">${EX.step==='talk'?'exit':'← drills'}</span></span></div>`;
+  const top=EX.step==='talk'?frTop({kind:'口試 Speaking exam',exit:'exExit()'}):frHead('口試 Speaking exam','exExit()');
   const err=recState&&recState.err?`<div class="small ex-err">${esc(recState.err)} The clock runs without it.</div>`:'', name=`<b>${esc(lnLabel(EX.ln))}</b> <span class="muted small">${esc(LESSON_TITLES[EX.ln]||'')}</span>`;
   if(EX.step==='pick'){
     const a=shAbout('exam','口試 · Speaking exam','<p>Three minutes on the lesson’s topic, with at least three of its patterns and five of its words: the MTC’s oral format, and good for a 口頭報告, a talk you prepare. Pick what you want to use, tick each off while you talk, then listen to yourself. Press and hold a word for its entry. The recording stays on this device and is gone when you leave the screen.</p>');

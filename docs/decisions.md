@@ -4,12 +4,25 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-02 — v122, every other drill in the frame
+
+Prompt 17, part F, item 2, the second half. Recognition, tones, dictation, speaking, reading sprint, Phrases, 聽力, TOCFL, Stories, the 聽寫 rehearsal and the mock test, your slips, and the top line of 口試 and the tone coach.
+
+- **Where he marks himself, the mark goes on.** He has read the answer before he says Missed or Got it; a Next after it was a tap for nothing. So in 聽寫, speaking, reading, 說一說, 聽一聽 and 翻一翻 the mark is the last tap of a question, as it already was in Phrases and on the cards. Where the app marks (a choice, 排一排, 填一填) the answer is new to him, and Next stays.
+- **A menu has the frame's top line too,** with "← drills" where "exit" stands in a round, and no button "Back to drills" at the foot. Two ways out of one page were one too many.
+- **Leaving leads to where the round came from:** extra writes to the session's last screen, Try it first to the Library, a story or a listening to its list, a listening after a session to the session.
+- **Every end names what was missed** and lets it be opened: a word or a character its entry, a sentence of 口說 or 閱讀 its sound, a question of a story the text (the right answer stands under it). The recognition, tone and dictation rounds only gave a number. The mock test and the rehearsal have one end now, with the missed words before the shaky ones.
+- **The pictures of the boxes on a phone take what is left between the card and the foot** (`pdFit`): measured against the window, as before, they had shrunk to 84 px.
+- **The Drill tab's rounds were written again in one pass** (`js/drills.js`, 140 lines fewer): one function a question (`drillRec`, `drillTone` …) that says what is in the card and what stands at the foot. This is the Drill part of item 8.
+- **Stories is in it too:** the text in the card, **Done ✓** at the foot. A second "Back to drills" at the foot of its list went with the others.
+- **The review card, My words, Catch-up, the crash course and the day's look keep their own shape.** They are cards to grade with three to six buttons, not questions with a Next.
+
 ## 2027-01-02 — v121, one frame for a round
 
 Prompt 17, part F, item 2, left from prompt 07. The grammar questions, 句子 and 句型 had three top lines, three places for Next (in the card, under it, and held at the edge), two ends with a percentage and one with "9 of 12", and the way out was once at the top and once a button beside Next.
 
 - **The frame is one file, `js/frame.js` (`fr*`), and a drill only says what goes in it.** `frPage` draws a screen, `frEnd` the end; the drill keeps its questions, its answers and its record. A drill that draws its own top line or its own Next is a drill not moved yet, never a second way to do it.
-- **The button stands at the foot of the screen, and not under the card.** Under the card it moves with the length of every answer, so the eye has to find it again each time. The card takes the height that is left. In a tall window the foot stands no lower than on the iPad, so the hand does not travel.
+- **The button stands at the foot of the screen, and not under the card.** Under the card it moves with the length of every answer, so the eye has to find it again each time. The card takes the height that is left. In a window taller than the iPad held upright the foot stands no lower than it does there.
 - **Once he types, the foot comes up under the card** (`typing`): an iPhone lays its keyboard over whatever stands at the foot of a page.
 - **The guard against a second tap belongs to the frame.** With Next always in one place, the second tap of two would land on the next question's button; the rule written for the grammar questions in v116 now holds in all three.
 - **The end is one screen:** how many were right, the first four of what he missed, the others folded, Done and one more round. No percentage beside the count: it is the same fact twice. "Done" and not "Pairs" or "Back": the same word everywhere for the same thing.

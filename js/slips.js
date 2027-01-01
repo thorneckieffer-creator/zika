@@ -104,7 +104,7 @@ function slSay(ch){
 /* ============ THE ROUND ============ */
 /* step: 'look', 'write', 'ask' (which of two he wrote), 'seen'. ch: the character and the one he mixes it up with; k: which
    of them is being written */
-const SL={list:[],i:0,ch:[],k:0,step:'',s:null,ok:0,back:''};
+const SL={list:[],i:0,ch:[],k:0,step:'',s:null,ok:0,miss:[],back:''};
 const slN=()=>slList(S.slip,tmToday()).length;
 /* the whole round's time: a look and one or two writes, about 25 seconds a character */
 const slMin=n=>{const m=Math.max(1,Math.round(n*25/60));return m+' minute'+(m===1?'':'s');};
@@ -112,7 +112,7 @@ function slStart(){
   let list=slList(S.slip,tmToday()); if(!list.length)list=slList(S.slip); if(!list.length)   /* asked for from the Drill menu, the same ones again */
    {toast('No slips to go over');if(view==='drill'){drillMode=null;renderDrill();}return;}
   dcLoad().then(()=>{if(drillMode==='slip'&&SL.step==='look')slRender();});   /* the meaning of a character the course does not teach */
-  loadStrokes().then(()=>{Object.assign(SL,{list,i:0,ok:0,back:view==='rev'?'rev':'drill'});drillMode='slip';dq=null;slItem();if(view==='drill')renderDrill();else go('drill');});
+  loadStrokes().then(()=>{Object.assign(SL,{list,i:0,ok:0,miss:[],back:view==='rev'?'rev':'drill'});drillMode='slip';dq=null;slItem();if(view==='drill')renderDrill();else go('drill');});
 }
 function slItem(){
   const c=SL.list[SL.i], r=c&&(S.slip||{})[c], t=r&&slMost(r); SL.ch=c?[c].concat(t&&t.w?[t.w]:[]):[]; SL.k=0; SL.s=null; SL.step=c?'look':'end';
@@ -152,7 +152,7 @@ function slGrade(g){
   if(SL.k===0&&r&&r.id)sdAnswer('q',r.id,g,{b:'w',gap:-1,pad:pdInked(s)});
   const x=s&&pdInked(s)&&s.res&&s.res[0], how=x&&x.ok===false?x.wrote?{w:x.wrote}:x.missing.length?{m:x.missing}:{x:1}:{}, n=g===3?slRight(r,today,at):slWrong(r,how,today,at,(r&&r.id)||(slWord(ch)||{}).id||'');
   if(n&&(g===3||x||SL.k===0))rows[ch]=n; if(SL.k===0&&slOpen(rows[ch]))rows[ch]=Object.assign({},rows[ch],{at,g:today}); if(s&&x)pdKeepInk(Object.assign({},s,{id:(slWord(ch)||{}).id}),g);
-  if(SL.k===0&&g===3)SL.ok++; save(); haptic(g===3?'good':'again'); SL.s=null;
+  if(SL.k===0){if(g===3)SL.ok++;else SL.miss.push(ch);} save(); haptic(g===3?'good':'again'); SL.s=null;
   if(SL.k+1<SL.ch.length){SL.k++;SL.step='write';} else {SL.i++;slItem();}
   slRender(); window.scrollTo(0,0);
 }
@@ -164,27 +164,26 @@ function slRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='slip')return; if(!SL.step){slStart();return;}
   const n=SL.list.length;
   if(SL.step==='end'){
-    const left=Object.values(S.slip||{}).some(slOpen); el.innerHTML=`<div class="card done"><div class="zhd zh">${SL.ok===n?'太好了':'加油'}</div>
-      <div style="font-weight:600;font-size:var(--fs3)">${SL.ok} of ${n} written right</div>
-      <div class="small muted" style="margin-top:4px">A character leaves the list when it is written right on two days${left?'':'. Nothing is left on it'}.</div>
-      <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="slExit()">Done</button></div></div>`; if(SL.ok===n)partyIfDone('#vDrill'); return;
+    const left=Object.values(S.slip||{}).some(slOpen);
+    el.innerHTML=frEnd({ok:SL.ok,n,sum:`${SL.ok} of ${n} written right`,sub:left?'A character leaves the list when it is written right on two days.':'Nothing is left on the list.',
+      rows:SL.miss.map(c=>{const w=slWord(c);return shRow({on:`dcOpen('${c}')`,t:`<span class="zh" lang="zh-Hant">${c}</span>${w&&w.t!==c?` <span class="zh muted" lang="zh-Hant">${esc(w.t.split('（')[0])}</span>`:''}`,d:esc(slSay(c))});}),done:'slExit()'});
+    if(SL.ok===n)partyIfDone('#vDrill'); return;
   }
-  const c=SL.list[SL.i], ch=slCur(), D=STROKES||{}, top=`<div class="sbar"><i style="width:${Math.round(100*SL.i/n)}%"></i></div>
-    <div class="rev-top"><span class="mtag prod">Your slips</span><span>${SL.i+1} / ${n} · <span class="link" role="button" tabindex="0" onclick="slExit()">exit</span></span></div>`;
+  const c=SL.list[SL.i], ch=slCur(), D=STROKES||{};
+  const page=(card,body,foot,pad)=>{el.innerHTML=frPage({p:SL.i/n,kind:'Your slips',at:`${SL.i+1} / ${n}`,exit:'slExit()',card,pad,body,foot});};
   if(SL.step==='look'){
     const r=(S.slip||{})[c]||{}, t=slMost(r), d=SL.ch.length>1&&D[c]&&D[SL.ch[1]]?slDiff(D[c].medians,D[SL.ch[1]].medians):{a:t&&t.m!==undefined?[t.m]:[],b:[]};
-    el.innerHTML=top+`<div class="stage"><div class="hint">${slWhy()}</div><div class="sl-two">${slTile(c,d.a)}${SL.ch.length>1?slTile(SL.ch[1],d.b):''}</div>${SL.ch.length>1||(t&&t.m!==undefined)?'':compLines(c)}</div>
-      <div class="pd-go" style="margin-top:16px"><button class="btn big" type="button" onclick="slGo()">Cover ${SL.ch.length>1?'them':'it'} and write</button></div>`; return;
+    page('',`<div class="hint">${slWhy()}</div><div class="sl-two">${slTile(c,d.a)}${SL.ch.length>1?slTile(SL.ch[1],d.b):''}</div>${SL.ch.length>1||(t&&t.m!==undefined)?'':compLines(c)}`,frBtn(`Cover ${SL.ch.length>1?'them':'it'} and write`,'slGo()')); return;
   }
-  if(SL.step==='ask'){el.innerHTML=top+`<div class="stage pd-stage">${pdAskHtml(SL.s,pdAsk(SL.s),'slPick')}</div>`;pdMount(el);return;}
+  if(SL.step==='ask'){page('stage pd-stage',pdAskHtml(SL.s,pdAsk(SL.s),'slPick'),'',true);pdMount(el);return;}
   const a=slAbout(ch), pad=pdOn()&&!!D[ch], seen=SL.step==='seen', word=a.w&&pdHan(a.w.t).length>1?a.w.t.split('（')[0].split(ch).map(esc).join('＿'):'';
   if(pad&&!SL.s)SL.s={id:'slip',k:'slip',ch:[ch],ink:[[]],res:null,pick:{}};
   const s=pad?SL.s:null, g=s&&seen&&pdInked(s)?pdGrade(s):0, why=s&&seen&&pdInked(s)?pdSay(s):'';
-  el.innerHTML=top+`<div class="stage${pad?' pd-stage':''}">${pad&&!seen?'<div class="pd-head">':''}${seen?'':'<div class="hint">From memory</div>'}<div class="pyline">${tonePinyin(esc(a.p||''))}</div>
+  page(pad?'stage pd-stage':'',`${pad&&!seen?'<div class="pd-head">':''}${seen?'':'<div class="hint">From memory</div>'}<div class="pyline">${tonePinyin(esc(a.p||''))}</div>
       <div class="meaning">${esc(a.m)}</div>${word?`<div class="zh sl-w">${seen?dcZh(a.w.t.split('（')[0]):word}</div>`:''}${seen?'':pdSwitch()}${pad&&!seen?'</div>':''}
-      ${seen?`<div class="sl-two">${s&&pdInked(s)?`<div class="sl-t">${pdBoxes(s,'back')}</div>`:''}${slTile(ch,[],true)}</div>${why}`:s?pdBoxes(s,'write')+pdTools():'<div class="small muted">Write it on paper.</div>'}</div>
-    ${seen?`<div class="grades g2 pd-go"><button data-sw="l" class="${g===1?'on':''}" aria-pressed="${g===1}" onclick="slGrade(1)"><span class="g1">Missed</span></button><button data-sw="r" class="${g===3?'on':''}" aria-pressed="${g===3}" onclick="slGrade(3)"><span class="g3">Right</span></button></div>`
-      :`<div class="pd-go" style="margin-top:16px"><button class="btn big" type="button" data-check="Show it" onclick="slGo()">Show it</button></div>`}`;
+      ${seen?`<div class="sl-two">${s&&pdInked(s)?`<div class="sl-t">${pdBoxes(s,'back')}</div>`:''}${slTile(ch,[],true)}</div>${why}`:s?pdBoxes(s,'write')+pdTools():'<div class="small muted">Write it on paper.</div>'}`,
+    seen?`<div class="grades g2"><button data-sw="l" class="${g===1?'on':''}" aria-pressed="${g===1}" onclick="slGrade(1)"><span class="g1">Missed</span></button><button data-sw="r" class="${g===3?'on':''}" aria-pressed="${g===3}" onclick="slGrade(3)"><span class="g3">Right</span></button></div>`
+      :frBtn('Show it','slGo()',{check:'Show it'}),pad&&!seen);
   pdMount(el);
 }
 /* keys: space or Enter goes on, or takes the mark the pad chose; 1 missed, 3 right */

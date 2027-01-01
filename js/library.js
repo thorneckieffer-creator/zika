@@ -197,7 +197,7 @@ function libTriage(ln,dlg){shClose();startTriage(ln,dlg);}
    write (three days out); otherwise it is met today and written from memory in today's set (tmWrite). */
 function libTryFirst(ln){
   const ids=(LESSON_WORDS[ln]||[]).filter(w=>!tmSkips(w)&&!tmWordSt(w.id)).map(w=>w.id);
-  drillDictRun(ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln));
+  drillDictRun(ids,'Try it first · Book '+bookOf(ln)+' Lesson '+lnInBook(ln),'lib');
 }
 
 /* ---------- TRIAGE (the older books) ---------- */

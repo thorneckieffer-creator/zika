@@ -159,7 +159,7 @@ function lsQsHtml(it,test){
 }
 function lsControls(it){
   return `<div class="ls-ctl">
-    <button class="btn big" onclick="lsToggle()">${LS.playing?'Pause':'▶ Play'}</button>
+    <button class="btn big${LS.ans.every(a=>a>=0)?' ghost':''}" onclick="lsToggle()">${LS.playing?'Pause':'▶ Play'}</button>
     <button class="btn ghost" onclick="lsAgain()" title="the last line again (←)">↺ Line</button>
     <div class="seg ls-rate">${LS_RATES.map(r=>`<button class="${LS.rate===r?'on':''}" onclick="lsRate(${r})">${r===1?'1.0':r}×</button>`).join('')}</div></div>
     <div class="ls-dots">${it.l.map((l,k)=>`<i class="${k===LS.i&&LS.playing?'on':k<LS.i||(!LS.playing&&k<=LS.last&&LS.last)?'past':''}"></i>`).join('')}</div>`;
@@ -178,27 +178,27 @@ function lsPaint(){
 }
 function lsRender(){
   const el=document.getElementById('vDrill'); if(!el)return;
-  const head=`<div class="rev-top"><span class="mtag rec">聽力 Listening</span><span><span class="link" onclick="lsExit()">← drills</span></span></div>`;
+  const head=frHead('聽力 Listening','lsExit()');
   if(!lsReady()){el.innerHTML=head+`<div class="card"><div class="small muted">Loading the listening…</div></div>`;return;}
   const it=LS.mode==='item'&&lsItem(LS.id);
   if(!it){lsMenu(el,head);return;}
   const all=LS.ans.every(a=>a>=0), ok=it.q.filter((q,k)=>LS.ans[k]===q[3]).length;
   const tapped=LS.tapped.filter(t=>!lsCourse(t));
-  el.innerHTML=`<div class="rev-top"><span class="mtag rec">${esc(lnLabel(it.L))} · ${esc(LS_KIND[it.k])}</span><span><span class="link" onclick="lsStop();LS.mode='menu';LS.id=null;renderDrill()">← items</span> · <span class="link" onclick="lsExit()">exit</span></span></div>
-    <div class="qbox ls-box">
+  el.innerHTML=frPage({kind:'聽力 '+esc(lnLabel(it.L))+' · '+esc(LS_KIND[it.k]),exit:'lsOut()',cls:'ls-box',body:`
       <div class="ls-title">${esc(it.t)}</div>
       <div class="ls-ctlhost">${lsControls(it)}</div>
       ${it.n?`<div class="ls-new"><span class="small muted">new word</span> <b class="zh">${esc(it.n[0])}</b> <span class="py2">${tonePinyin(esc(it.n[1]))}</span> <span class="small">${esc(it.n[2])}</span> ${lsInMy(it.n[0])?'<span class="small muted">in My words</span>':`<button class="link small" onclick="lsSave(${JSON.stringify(it.n[0]).replace(/"/g,'&quot;')},this)">+ My words</button>`}</div>`:''}
       ${LS.once?`<div class="hint">once more, without the text</div>`:''}
-      ${all?`<div class="ls-score small">${ok} of ${it.q.length} right</div>`:`<div class="hint">listen, then answer · the text comes after</div>`}
+      <div class="hint${all?' ls-score':''}">${all?`${ok} of ${it.q.length} right`:'listen, then answer · the text comes after'}</div>
       ${lsQsHtml(it,false)}
       ${LS.text&&!LS.once?lsTextHtml(it):''}
       ${all&&!LS.once?`<div class="ls-end">
         <div class="lab">Words you tapped</div>
         ${tapped.length?tapped.map(t=>`<div class="ls-tw"><span class="zh dcc" onclick="dcOpen(${JSON.stringify(t).replace(/"/g,'&quot;')})">${esc(t)}</span>${lsInMy(t)?'<span class="small muted">in My words</span>':`<button class="link small" onclick="lsSave(${JSON.stringify(t).replace(/"/g,'&quot;')},this)">+ My words</button>`}</div>`).join(''):`<div class="small muted">${LS.tapped.length?'Only words of the course so far.':'None. Tap a word in the text for its entry.'}</div>`}
-        <div class="qfoot"><button class="btn ghost" onclick="lsOnce()">Hear it once more without the text</button><button class="btn ghost" onclick="lsNextItem()">Next item ›</button></div></div>`:''}
-    </div>`;
+        </div>`:''}`,foot:all?(LS.once?'':frBtn('Again, no text','lsOnce()',{ghost:1}))+frBtn('Next item →','lsNextItem()'):''});
 }
+/* out of an item: to the list it was chosen from, or back to the end of the session that offered it */
+function lsOut(){if(LS.back){lsExit();return;}lsStop();LS.mode='menu';LS.id=null;renderDrill();frTurned();window.scrollTo(0,0);}
 function lsMenu(el,head){
   const live=shLesson(), done=lsState().done;
   const ls=[...new Set(lsItems().filter(x=>x.L&&x.L<=live).map(x=>x.L))].sort((a,b)=>b-a);
@@ -277,7 +277,7 @@ function tcfFinish(){
 }
 function tcfRender(){
   const el=document.getElementById('vDrill'); if(!el)return;
-  const head=`<div class="rev-top"><span class="mtag rec">TOCFL practice</span><span><span class="link" onclick="tcfExit()">← drills</span></span></div>`;
+  const head=frHead('TOCFL practice','tcfExit()');
   if(!lsReady()){el.innerHTML=head+`<div class="card"><div class="small muted">Loading…</div></div>`;return;}
   const R=T.run;
   if(!R){
@@ -296,25 +296,21 @@ function tcfRender(){
   if(!TCF_TIMER)tcfTick(true);     /* back from another tab: the clock has kept time, its display starts again */
   const it=tcfCur(), x=R.items[R.k], view_={...it,q:it.q.slice(0,x.q)}, left=R.sec-Math.floor((Date.now()-R.t0)/1000);
   const before=R.items.slice(0,R.k).reduce((a,y)=>a+y.q,0), answered=R.ans[R.k].every(a=>a>=0);
-  el.innerHTML=`<div class="sbar"><i style="width:${Math.round(100*before/TCF_N)}%"></i></div>
-    <div class="rev-top"><span class="mtag rec">${R.s==='l'?'聽力 Listening':'閱讀 Reading'} · ${before+1}–${before+x.q} / ${TCF_N}</span><span><b id="tcfClock">${tcfMMSS(Math.max(0,left))}</b> · <span class="link" onclick="tcfFinish()">end now</span></span></div>
-    <div class="qbox ls-box">
-      ${R.s==='l'?`<div class="ls-ctl"><button id="tcfPlay" class="btn ghost" onclick="tcfPlay()">▶ Play</button></div>`
-        :`<div class="tcf-text zh">${it.l.map(l=>esc(lsZh(l))).join('<br>')}</div>`}
-      ${lsQsHtml(view_,true)}
-      <div class="qfoot"><button class="btn big" ${answered?'':'disabled'} onclick="tcfNext()">${R.k<R.items.length-1?'Next':'Finish'}</button></div>
-    </div>`;
+  el.innerHTML=frPage({p:before/TCF_N,kind:R.s==='l'?'聽力 Listening':'閱讀 Reading',at:`<b id="tcfClock">${tcfMMSS(Math.max(0,left))}</b>&nbsp;·&nbsp;${before+1}${x.q>1?'–'+(before+x.q):''} / ${TCF_N}`,exit:'tcfFinish()',exitT:'end now',cls:'ls-box',
+    body:(R.s==='l'?`<div class="ls-ctl"><button id="tcfPlay" class="btn ghost" onclick="tcfPlay()">▶ Play</button></div>`
+        :`<div class="tcf-text zh">${it.l.map(l=>esc(lsZh(l))).join('<br>')}</div>`)+lsQsHtml(view_,true),
+    foot:frBtn(R.k<R.items.length-1?'Next →':'Finish','tcfNext()',{off:!answered})});
   if(R.s==='l')tcfPaintPlay();
 }
 function tcfEnd(el,head){
   const R=T.run;
-  el.innerHTML=head+`<div class="card done"><div class="zhd zh">${R.ok>=R.n*0.8?'太好了！':R.ok>=R.n*0.6?'不錯！':'加油！'}</div>
-    <div style="font-weight:600;font-size:var(--fs3)">${R.ok} of ${R.n} · ${tcfMMSS(Math.min(R.sec,Math.round((R.end-R.t0)/1000)))}</div>
-    ${R.saved?`<div class="small muted" style="margin-top:4px">${R.saved} word${R.saved===1?'':'s'} from what you missed put in My words · from TOCFL practice</div>`:''}
-    <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost" onclick="T.run=null;renderDrill()">Done</button><button class="btn" onclick="tcfStart('${R.s}')">Another set</button></div></div>
-    ${R.missed.length?`<div class="card"><div class="lab">What you missed</div>${R.missed.map(([i,q])=>{const it=lsItem(R.items[i].id),Q=it.q[q],a=R.ans[i][q];
-      return `<div class="tcf-miss"><div class="small muted">${esc(it.t)}</div><div class="zh tcf-mt">${it.l.map(l=>dcZh(lsZh(l))).join('<br>')}</div>
-        <div class="zh">${esc(Q[0])}</div><div class="small"><span class="no">${a>=0?'yours: '+esc(Q[2][a]):'not answered'}</span> · <span class="ok">${esc(Q[2][Q[3]])}</span></div><div class="small muted">${esc(Q[1])}</div></div>`;}).join('')}</div>`:''}`;
+  /* what he missed, each on one line: the question and the right answer; a tap opens what was read or heard, and his own */
+  const miss=R.missed.map(([i,q])=>{const it=lsItem(R.items[i].id),Q=it.q[q],a=R.ans[i][q];
+    return `<details class="tcf-miss"><summary><span class="zh">${esc(Q[0])}</span><span class="ok small">${esc(Q[2][Q[3]])}</span></summary><div class="small muted">${esc(it.t)}</div><div class="zh tcf-mt">${it.l.map(l=>dcZh(lsZh(l))).join('<br>')}</div>
+      <div class="small"><span class="no">${a>=0?'yours: '+esc(Q[2][a]):'not answered'}</span></div><div class="small muted">${esc(Q[1])}</div></details>`;});
+  el.innerHTML=head+frEnd({ok:R.ok,n:R.n,sum:`${R.ok} of ${R.n} right · ${tcfMMSS(Math.min(R.sec,Math.round((R.end-R.t0)/1000)))}`,
+    sub:R.saved?`${R.saved} word${R.saved===1?'':'s'} from what you missed put in My words · from TOCFL practice`:'',label:'What you missed',rows:miss,
+    done:'T.run=null;renderDrill()',again:`tcfStart('${R.s}')`,againT:'Another set'});
   partyIfDone('#vDrill');
 }
 function tcfKey(e){

@@ -101,16 +101,16 @@ function usBegin(src,whole){
   UQ.i=0; UQ.shown=false; UQ.miss=[]; UQ.added=false; UQ.whole=!!whole; UQ.scr='quiz';
   usRender(); window.scrollTo(0,0);
 }
-function usShow(){UQ.shown=true;usRender();const c=UQ.q[UQ.i];if(c&&S.settings.autoplayAudio)setTimeout(()=>usSay(c.w.id,c.k),120);}
+function usShow(){UQ.shown=true;usRender();frTurned();const c=UQ.q[UQ.i];if(c&&S.settings.autoplayAudio)setTimeout(()=>usSay(c.w.id,c.k),120);}
 function usGrade(ok){
   const c=UQ.q&&UQ.q[UQ.i]; if(!c)return;
   sdAnswer('s',c.w.id,ok?3:1); const st=usState(), x=st[c.w.id]||[0,0,0]; x[ok?0:1]++; x[2]=ok?1:0; st[c.w.id]=x; save();
   if(!ok&&!UQ.miss.includes(c.w.id))UQ.miss.push(c.w.id);
-  UQ.i++; UQ.shown=false; usRender(); window.scrollTo(0,0);
+  UQ.i++; UQ.shown=false; haptic(ok?'good':'again'); usRender(); frTurned(); window.scrollTo(0,0);
 }
 function usAddHard(){UQ.miss.forEach(addHard);UQ.added=true;toast(UQ.miss.length+' word'+(UQ.miss.length>1?'s':'')+' → hard list');usRender();}
 function usQuiet(){ksHush();}
-function usHome(){usQuiet();UQ.scr='start';UQ.q=null;usRender();window.scrollTo(0,0);}
+function usHome(){usQuiet();UQ.scr='start';UQ.q=null;usRender();frTurned();window.scrollTo(0,0);}
 function usStop(){usQuiet();UQ.q=null;UQ.scr='start';drillMode=null;renderDrill();}
 function usBrowse(){UQ.src='lesson';UQ.scr='browse';usRender();window.scrollTo(0,0);}
 function usWordCard(w){
@@ -120,7 +120,7 @@ function usWordCard(w){
 }
 function usRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='usage')return;
-  const top=r=>`<div class="rev-top"><span class="qtype">用法 · Phrases</span><span class="qprog">${r}</span></div>`;
+  const top=at=>frHead('用法 Phrases','usStop()',at);
   const ln=UQ.ln, title=LESSON_TITLES[ln]||''; ksOpen(ln);
   if(UQ.scr==='browse'){
     const ws=usLessonWords(ln);
@@ -144,33 +144,27 @@ function usRender(){
       </div>
       ${hard||due?`<div class="card"><div class="us-lab" style="margin-bottom:8px">Or practise the words that need it</div><div class="us-acts" style="margin-top:0">
         ${hard?`<button class="btn ghost" onclick="usBegin('hard',false)">My hard list · ${hard} word${hard>1?'s':''}</button>`:''}${due?`<button class="btn ghost" onclick="usBegin('due',false)">Due now · ${due} word${due>1?'s':''}</button>`:''}</div></div>`:''}
-      <div class="row" style="justify-content:center;margin-top:4px"><button class="btn ghost" onclick="usStop()">Back to drills</button></div>`;
+`;
     return;
   }
   const n=UQ.q.length;
   if(UQ.i>=n){
-    const got=n-UQ.miss.length, miss=UQ.miss.map(id=>byId[id]).filter(Boolean);
-    el.innerHTML=top(esc(usSrcName()))+`<div class="card done"><div class="zhd zh">${got===n?'太棒了':got>=n*0.7?'做得好':'加油'}</div>
-        <div style="font-weight:600;font-size:var(--fs3);margin-bottom:4px">${got} of ${n} phrases</div>
-        ${miss.length?`<div class="small muted" style="margin-bottom:8px">To go over again:</div><div class="us-missed">${miss.map(w=>`<span class="zh" lang="zh-Hant">${esc(w.t.split('（')[0])}</span>`).join('')}</div>
-          <div style="margin-top:12px">${UQ.added?'<span class="small muted">Added to your hard list.</span>':`<button class="btn ghost sm" onclick="usAddHard()">Add ${miss.length===1?'it':'these '+miss.length} to my hard list</button>`}</div>`:'<div class="small muted">Every phrase came back.</div>'}
-        <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" onclick="usBegin(UQ.src,false)">Another round</button><button class="btn ghost" onclick="usHome()">Pick a lesson</button><button class="btn ghost" onclick="usStop()">Back to drills</button></div></div>`;
+    const miss=UQ.miss.map(id=>byId[id]).filter(Boolean);
+    el.innerHTML=frEnd({ok:n-miss.length,n,sub:miss.length?'':'Every phrase came back.',
+      rows:miss.map(w=>{const t=esc(w.t.split('（')[0]);return shRow({on:`dcOpen('${t}')`,t:`<span class="zh" lang="zh-Hant">${t}</span> <span class="pyline">${tonePinyin(esc(w.p))}</span>`,d:esc(w.m)});}),
+      more:miss.length?`<div class="small muted">${UQ.added?'On your hard list.':`<span class="link" role="button" tabindex="0" onclick="usAddHard()">Put ${miss.length===1?'it':'these '+miss.length} on my hard list</span>`}</div>`:'',
+      done:'usHome()',again:'usBegin(UQ.src,false)'});
     return;
   }
   const c=UQ.q[UQ.i], w=c.w, p=usOf(w.id)[c.k], others=usOrder(w).filter(k=>k!==c.k);
-  el.innerHTML=top(`${UQ.i+1} / ${n} · ${esc(usSrcName())} · <span class="link" onclick="usHome()">stop</span>`)+`<div class="sbar"><i style="width:${Math.round(UQ.i/n*100)}%"></i></div>
-    <div class="stage us-stage"><div class="rv-main">
-      <div class="hint">${UQ.shown?'did you say all of it?':'say it in Chinese, then check'}</div>
+  el.innerHTML=frPage({p:UQ.i/n,kind:'用法 '+esc(usSrcName()),at:`${UQ.i+1} / ${n}`,exit:'usHome()',cls:'us',
+    body:`<div class="hint">${UQ.shown?'did you say all of it?':'say it in Chinese, then check'}</div>
       <div class="us-en">${esc(p[2])}</div>
       <div class="us-big zh" lang="zh-Hant">${usMark(p[0],w,!UQ.shown)}</div>
-      ${UQ.shown?`<div class="row" style="justify-content:center;gap:8px"><span class="pyline" style="font-size:var(--fs3)">${tonePinyin(esc(p[1]))}</span><button class="spk" title="pronounce" onclick="usSay('${w.id}',${c.k})">${SPK_SVG}</button></div>
-        <div class="us-word"><b class="zh" lang="zh-Hant">${dcZh(w.t)}</b> <span>${tonePinyin(esc(w.p))}</span> · ${esc(w.m)}</div>`:''}</div>
-      ${UQ.shown&&others.length?`<div class="us-box"><div class="us-h">also</div>${others.map(k=>usRow(w,k)).join('')}</div>`:''}
-    </div>
-    ${UQ.shown?`<div class="grades us-grades"><button data-sw="l" onclick="usGrade(0)"><span class="g1">Missed</span><span class="iv">go over it again</span></button><button data-sw="r" onclick="usGrade(1)"><span class="g3">Got it</span><span class="iv">next phrase</span></button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>1</kbd> missed · <kbd>2</kbd> got it</div>`
-    :`<div style="margin-top:16px"><button class="btn big" onclick="usShow()">Show answer</button></div>
-      <div class="small muted kbh" style="text-align:center;margin-top:8px"><kbd>space</kbd></div>`}`;
+      ${UQ.shown?`<div class="row dr-row"><span class="pyline dr-py">${tonePinyin(esc(p[1]))}</span><button class="spk" title="pronounce" onclick="usSay('${w.id}',${c.k})">${SPK_SVG}</button></div>
+        <div class="us-word"><b class="zh" lang="zh-Hant">${dcZh(w.t)}</b> <span>${tonePinyin(esc(w.p))}</span> · ${esc(w.m)}</div>
+        ${others.length?`<div class="us-box"><div class="us-h">also</div>${others.map(k=>usRow(w,k)).join('')}</div>`:''}`:''}`,
+    foot:UQ.shown?frMarks('Missed','Got it','usGrade'):frBtn('Show answer','usShow()')});
 }
 DRILL_SCREENS.usage={start:usStart,render:usRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

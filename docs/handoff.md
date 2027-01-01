@@ -19,6 +19,7 @@ His tests are on 4, 8, 15 and 21 January, and he studies from the live app. **Wh
 - **v119, class notes in one command** (release E). `node tools/class_in.mjs` brings in a lesson's class files, leaves out a bad line and names it, and asks about anything that looks like a classmate's name (keeping names out stays the writer's job). No files for Lesson 4 or later were there, so he sees no new lesson; under a correction the reason now stands when his notes give one. Changes nothing saved.
 - **v120, two weeks lived on a copy of his deck.** 2 to 15 January, day by day, and what made one wait or read twice was mended: **"ready" no longer falls while he studies** (a word right within three days counts as ready; before, one), the morning of a 聽寫 opens on its look, one sentence where three numbers stood, and it no longer goes against the bar above it. What is asked, and when, is the same. Changes nothing saved.
 - **v121, one frame for a round**: grammar questions, 句子 and 句型 have one top line, one way out, and **Next always in the same place at the foot**; what he missed is shown whole at the end, and on the iPad a round no longer scrolls. Changes nothing saved.
+- **v122, every other drill in the same frame.** Where he marks himself, the mark is the last tap: no Next after it. Every end names what he missed, 口說, 閱讀 and Your slips too. Changes nothing saved.
 
 ## What is still his to do
 

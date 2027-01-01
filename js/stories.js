@@ -40,27 +40,27 @@ function rdStart(){
   RD.ln=have.includes(want)?want:(have.filter(l=>l<=want).pop()||have[0]); RD.i=-1;
   drillMode='story'; dq=null; go('drill');
 }
-function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln,p.own); RD.unk=new Set(); RD.sel=-1; RD.en=false; ksOpen(RD.ln); rdRender(); window.scrollTo(0,0);}
-function rdTap(i){const s=RD.segs[i]; if(!s||s.p)return; RD.sel=i; if(s.w){if(RD.unk.has(i))RD.unk.delete(i);else RD.unk.add(i);} rdRender();}
+function rdOpen(i){const p=READINGS[RD.ln][i]; RD.i=i; RD.segs=rdSegment(p.zh,RD.ln,p.own); RD.unk=new Set(); RD.sel=-1; RD.en=false; ksOpen(RD.ln); rdRender(); frTurned(); window.scrollTo(0,0);}
+function rdTap(i){const s=RD.segs[i]; if(!s||s.p)return; RD.sel=i; if(s.w){if(RD.unk.has(i))RD.unk.delete(i);else RD.unk.add(i);} rdRender();
+  /* the answer stands over the button at the foot (.rd-gloss.on): a word down there is moved up out from under it */
+  const at=q=>document.querySelector('#vDrill '+q).getBoundingClientRect(), by=at('.rd-w.sel').bottom+8-at('.rd-gloss').top; if(by>0)window.scrollBy(0,by);}
 function rdListen(){const p=READINGS[RD.ln][RD.i]; if(p)ksRun(p.zh.match(/[^。！？]+[。！？]+[」』]?/g)||[p.zh]);}   /* sentence by sentence, as they were recorded */
 function rdQuiet(){ksHush();}
 function rdDone(){
   const R=rdState(), k=RD.ln+':'+RD.i; R[k]=(R[k]||0)+1;
   const ids=[...new Set([...RD.unk].map(i=>RD.segs[i].w&&RD.segs[i].w.id).filter(Boolean))]; ids.forEach(addHard);
   save(); if(ids.length)toast(ids.length+' word'+(ids.length>1?'s':'')+' → hard list');
-  rdQuiet(); RD.i=-1; rdRender();
+  rdQuiet(); RD.i=-1; rdRender(); frTurned(); window.scrollTo(0,0);
 }
 function rdRender(){
   const el=document.getElementById('vDrill'); if(!el||drillMode!=='story')return;
   const have=rdLessons(), list=READINGS[RD.ln]||[], R=rdState();
-  const head=`<div class="rev-top"><span class="qtype">短文 · Stories</span><span class="qprog">${esc(lnLabel(RD.ln))}${RD.i>=0?' · <span class="link" onclick="rdQuiet();RD.i=-1;rdRender()">exit</span>':''}</span></div>`;
   if(RD.i<0){
-    el.innerHTML=head+`<div class="card"><div class="lab">Pick a lesson</div>
+    el.innerHTML=frHead('短文 Stories','rdOut()',esc(lnLabel(RD.ln)))+`<div class="card"><div class="lab">Pick a lesson</div>
         <div class="rd-lessons">${have.map(l=>`<button class="${l===RD.ln?'on':''}" onclick="RD.ln=${l};rdRender()">${esc(lnLabel(l))}</button>`).join('')}</div>
         <div class="small muted" style="margin-top:8px">Each story uses only characters you have met by the end of its lesson, so it is all review plus that lesson's new words.</div></div>
       <div class="card"><div class="lab">${esc(lnLabel(RD.ln))} · ${esc(LESSON_TITLES[RD.ln]||'')}</div>
-        ${list.map((p,i)=>`<div class="rd-item" onclick="rdOpen(${i})"><div><b class="zh">${esc(p.t)}</b><div class="small muted">${esc(p.en)} · ${[...p.zh].filter(c=>/[㐀-鿿]/.test(c)).length} characters</div></div><span class="rd-go">${R[RD.ln+':'+i]?'✓ read '+R[RD.ln+':'+i]+'×':'Read →'}</span></div>`).join('')}</div>
-      <div class="row" style="justify-content:center;margin-top:4px"><button class="btn ghost" onclick="drillMode=null;renderDrill()">Back to drills</button></div>`;
+        ${list.map((p,i)=>`<div class="rd-item" onclick="rdOpen(${i})"><div><b class="zh">${esc(p.t)}</b><div class="small muted">${esc(p.en)} · ${[...p.zh].filter(c=>/[㐀-鿿]/.test(c)).length} characters</div></div><span class="rd-go">${R[RD.ln+':'+i]?'✓ read '+R[RD.ln+':'+i]+'×':'Read →'}</span></div>`).join('')}</div>`;
     return;
   }
   const p=list[RD.i], sel=RD.sel>=0?RD.segs[RD.sel]:null;
@@ -73,13 +73,15 @@ function rdRender(){
       :sel.t.length>1?`${entry(sel.t)}${whole(sel.t)} <span class="small muted">an everyday word, not in the course's word lists</span>`
       :`<b class="zh" style="font-size:var(--fs4)">${dcZh(sel.t)}</b> <span class="small muted">a character you know from other words</span>`)
     :'<span class="small muted">tap any word for its reading and meaning · tapped words are marked to review</span>';
-  el.innerHTML=head+`<div class="stage rd-stage">
+  el.innerHTML=frPage({kind:'短文 Stories',at:esc(lnLabel(RD.ln)),exit:'rdOut()',cls:'rd-stage',body:`
       <div class="rd-title zh">${esc(p.t)}</div><div class="small muted" style="margin-bottom:12px">${esc(p.en)}</div>
       <div class="rd-text zh" lang="zh-Hant">${RD.segs.map((s,i)=>s.p?esc(s.t):`<span class="rd-w ${RD.unk.has(i)?'unk':''} ${RD.sel===i?'sel':''} ${s.w&&s.w.l===RD.ln?'new':''}" onclick="rdTap(${i})">${esc(s.t)}</span>`).join('')}</div>
-      <div class="rd-gloss">${gloss}</div>
+      <div class="rd-gloss${sel?' on':''}">${gloss}</div>
       ${RD.en?`<div class="rd-en">${esc(p.tr)}</div>`:''}
-      <div class="row" style="justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" onclick="rdListen()">▶ Listen</button><button class="btn ghost sm" onclick="RD.en=!RD.en;rdRender()">${RD.en?'Hide':'Show'} English</button><button class="btn" onclick="rdDone()">Done ✓${RD.unk.size?' · '+RD.unk.size+' to review':''}</button></div>
-      <div class="small muted" style="text-align:center;margin-top:8px">underlined = this lesson's new words</div></div>`;
+      <div class="row dr-row"><button class="btn ghost sm" onclick="rdListen()">▶ Listen</button><button class="btn ghost sm" onclick="RD.en=!RD.en;rdRender()">${RD.en?'Hide':'Show'} English</button></div>
+      <div class="small muted" style="text-align:center">underlined = this lesson's new words</div>`,foot:frBtn(`Done ✓${RD.unk.size?' · '+RD.unk.size+' to review':''}`,'rdDone()')});
 }
+/* out of a story: to the list; out of the list: to the drills */
+function rdOut(){rdQuiet();if(RD.i<0)drillMode=null;RD.i=-1;renderDrill();frTurned();window.scrollTo(0,0);}
 DRILL_SCREENS.story={start:rdStart,render:rdRender};
 if(typeof zikaWhole==='function')zikaWhole();   /* the last line: this file arrived whole (index.html, js/boot.js) */

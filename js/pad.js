@@ -59,8 +59,9 @@ function pdFit(root){
     else{
       h.style.setProperty('--pd','0px'); h.style.setProperty('--pdc',cols);
       const tabs=document.querySelector('.tabs'), foot=tabs&&getComputedStyle(tabs).position==='fixed'?tabs.offsetHeight:0;
-      const go=pdAll('.pd-go')[0], end=go?go.getBoundingClientRect().bottom+scrollY:h.getBoundingClientRect().bottom+scrollY;
-      size=Math.max(84,Math.min(W,(innerHeight-foot-end-12)/rows-gap*(rows-1)/rows,340));
+      const go=pdAll('.pd-go')[0], fr=go&&h.closest('.fr'), end=go?go.getBoundingClientRect().bottom+scrollY:h.getBoundingClientRect().bottom+scrollY;
+      const free=fr?go.getBoundingClientRect().top-h.closest('.stage').getBoundingClientRect().bottom:innerHeight-foot-end-12;   /* in the frame the button stands at the foot already: what is left is between it and the card */
+      size=Math.max(84,Math.min(W,free/rows-gap*(rows-1)/rows,340));
     }
     size=Math.floor(size); h.style.setProperty('--pd',size+'px'); h.style.setProperty('--pdc',cols);
     const dpr=Math.min(3,window.devicePixelRatio||1);

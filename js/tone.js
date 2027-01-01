@@ -241,7 +241,7 @@ function tcRender(){
     return;
   }
   const w=tcItem(TC.list[TC.i]), chars=[...audioKey(w.t)], want=tcExpected(w.p), res=TC.res, st=TC.state;
-  const head=TC.host?'':`<div class="rev-top"><span class="qtype">聲調教練 · Tone coach${TC.kind==='phr'?' · phrases':''} <span class="tc-beta">beta</span></span><span class="qprog">${TC.i+1} / ${TC.list.length} · <span class="link" onclick="tcExit()">exit</span></span></div>`;
+  const head=TC.host?'':frTop({p:TC.i/TC.list.length,kind:`聲調教練 Tone coach${TC.kind==='phr'?' · phrases':''} <span class="tc-beta">beta</span>`,at:`${TC.i+1} / ${TC.list.length}`,exit:'tcExit()'});
   if(st==='cal'||(TC.cal&&(st==='rec'||st==='think'))){
     el.innerHTML=head+`<div class="stage" style="min-height:300px"><div class="hint">first, let the coach hear your voice</div>
       <div class="zh" style="font-size:var(--fs4);line-height:1.7;margin:8px 0 4px">${esc(TC_CAL)}</div>

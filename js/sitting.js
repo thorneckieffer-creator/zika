@@ -300,7 +300,7 @@ function tmSitDone(el,p){
     ev?(ev.kind==='test'&&rhMockOn(ev.day,today,ev.l)
       ?offer('Mock test',`${evName} · ${tmWhen(ev.day,today)} · ${(n=>n===1?'its one written word':'the '+n+' weakest words')(rhMockIds(ev.l).length)}${(GRAMMAR[ev.l]||[]).length?', then the lesson’s patterns':''}`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)
       :offer('聽寫 rehearsal',`${evName} · ${tmWhen(ev.day,today)} · ${ev.ids.length} words`,`rhStartEvent('${ev.day}','${ev.kind}',${ev.l})`)):'',
-    weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}')`):'',
+    weak.length?offer('Extra writes',`the ${weak.length} weakest words of the term, written once more`,`drillDictRun(tmWeakest(20),'Extra writes · the weakest ${weak.length}','rev')`):'',
     old?offer('Older books',`${old} flashcard${old===1?'':'s'} from before this term, the most forgotten first`,'revOld()'):'',tmSitNewWords()].filter(Boolean);
   if(la)offers.splice(read&&left?1:0,0,offer('Learn again',`the words of ${la.k?'聽寫 '+la.k+' · ':''}Lesson ${lnInBook(la.l)}, as often as you like`,'homeAgain()','Choose'));
   const reh=ev?offers.findIndex(x=>/>(Mock test|聽寫 rehearsal)</.test(x)):-1, did1=reh>=0&&rhDid(rhTitle(ev)); if(did1)offers.push(offers.splice(reh,1)[0]); else if(reh>0&&tmNum(ev.day)-tmNum(today)<=1)offers.unshift(offers.splice(reh,1)[0]);   /* the day before, its rehearsal is the first of them; done today already, the last */

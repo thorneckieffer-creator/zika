@@ -158,7 +158,7 @@ details.guide .gd p{margin-bottom:8px}
 .grades button{border:1px solid var(--line2);background:var(--panel);border-radius:var(--r);padding:8px 4px 8px;cursor:pointer;font-weight:700;font-size:var(--fs2)}
 .grades button:hover{background:var(--tint)}
 .grades .iv{display:block;font-weight:500;font-size:var(--fs1);color:var(--mut);margin-top:1px;font-variant-numeric:tabular-nums}
-.grades .g1{color:var(--red)}.grades .g2{color:var(--amber)}.grades .g3{color:var(--acc)}.grades .g4{color:var(--blue)}
+.grades .g1,.fr-rows .g1{color:var(--red)}.grades .g2,.fr-rows .g2{color:var(--amber)}.grades .g3{color:var(--acc)}.grades .g4{color:var(--blue)}
 .done{padding:44px 8px;text-align:center}
 .done .zhd{font-size:40px;margin-bottom:8px}
 kbd{background:var(--tint);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--rs);padding:0 4px;font-size:var(--fs1);color:var(--mut)}
@@ -186,22 +186,27 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 
 /* the grammar questions (js/gramquiz.js): the situation, the sentence, and after the answer the idea, the pattern and the trap */
 /* The one frame of a round (js/frame.js). It is as tall as the screen, so the button at its foot is in the same place on every
-   question; the question stays at the top, and an answer comes in under it without moving it. In a tall window the foot stands
-   no lower than it does on the iPad. Once he types, it comes up under the card: the phone's keyboard would lie over it. */
-.fr{display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto;min-height:min(760px,calc(100vh - 112px));min-height:min(760px,calc(100dvh - 112px))}
+   question; the question stays at the top, and an answer comes in under it without moving it. In a window taller than
+   the iPad held upright the foot stands no lower than it does there. Once he types, it comes up under the card: the phone's keyboard would lie over it. */
+.fr{display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto;min-height:min(1068px,calc(100vh - 114px));min-height:min(1068px,calc(100dvh - 114px))}
 .fr.typing{min-height:0}
-.fr-top{gap:12px}
+.fr-top{gap:12px} .sbar.fr-none{visibility:hidden}
 .fr-top .qtype{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fr-top .qprog{display:flex;flex:none;white-space:nowrap}
 .qbox.fr-box{width:100%;box-sizing:border-box;padding:20px 16px;gap:12px;justify-content:flex-start;min-height:0}
-@media(min-width:701px){body.quiet:has(.fr) .foot,body:has(.fr-end) .foot{display:none} body.quiet:has(.fr) .wrap,body:has(.fr-end) .wrap{padding-bottom:6px}}   /* a round that fits the window does not scroll, nor does its end */
+@media(min-width:701px){body.quiet:has(.fr) .foot,body:has(.fr-end) .foot{display:none} body.quiet:has(.fr) .wrap,body:has(.fr-end) .wrap{padding-bottom:0}}   /* a round that fits the window does not scroll, nor does its end */
 .fr-box .why,.fr-box .wp-test,.fr-box .wp-side{box-sizing:border-box;max-width:620px}   /* as wide as the choices */
 .fr-box .ak{margin-top:0}
-@media(min-width:900px) and (max-height:830px){.qbox.fr-box{gap:8px;padding:14px 16px 8px}}   /* the iPad on its side: a long explanation and what can be asked about it stay in sight */
+@media(min-width:900px) and (max-height:830px){.fr{min-height:calc(100vh - 106px);min-height:calc(100dvh - 106px)} .qbox.fr-box{gap:8px;padding:14px 16px 8px}}   /* the iPad on its side: a long explanation and what can be asked about it stay in sight */
 .qfoot.fr-foot{position:sticky;bottom:0;z-index:5;background:var(--bg);margin-top:auto;padding:12px 0}
 .fr-foot .btn,.sd-done>.qfoot .btn{flex:1 1 0;max-width:420px}
 .card.sd-done>.qfoot{margin-top:16px}
+.fr>.stage{min-height:0}
 .fr>:last-child:not(.fr-foot){margin-bottom:12px}   /* a long question with its choices still to come has air under it */
+.fr-foot .grades{flex:1 1 0;margin:0} .fr-foot .grades button{min-height:54px}
+/* the words of the Drill tab's own rounds (js/drills.js) */
+.fr-box .bigzh{font-size:56px;line-height:1.2} .dr-back{font-size:28px} .dr-m,.revealbox .dr-py{font-size:var(--fs3)} .dr-s,.opts button.dr-zh{font-size:var(--fs4)}
+.opts.dr-one{grid-template-columns:1fr} .dr-spk{text-align:center} .dr-row{justify-content:center;gap:8px} .dr-en{color:var(--ink);font-size:var(--fs2)} .dr-err{color:var(--red)}
 .fr-end{max-width:720px;margin-left:auto;margin-right:auto}
 .fr-sum{font-weight:600;font-size:var(--fs3)}
 .fr-lab{margin:16px 0 4px;text-align:left}
@@ -648,7 +653,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}   /* an a
   .tabs.more button.t2.on{background:var(--tint)}
   .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   /* the grade buttons stay in reach just above the tab bar, however long the answer above them is */
-  #vRev .grades,.grades.mt3,.us-grades{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 16px;margin-top:4px}
+  #vRev .grades,.grades.mt3{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 16px;margin-top:4px}
   .qfoot.fr-foot{bottom:calc(60px + env(safe-area-inset-bottom));padding:8px 0 12px}
   #toastHost{bottom:calc(78px + env(safe-area-inset-bottom))}
   /* A card, a round or a run on the phone has the screen to itself (shQuiet, js/shell.js): the header, the tabs and the
@@ -660,8 +665,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}   /* an a
   body.quiet .ts-head{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;min-height:36px;margin-bottom:4px}
   body.quiet .ts-head>div{margin:0}
   body.quiet #vRev .stage:not(.ts):not(.pd-stage){min-height:calc(100vh - 176px - var(--bnr,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 176px - var(--bnr,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-  body.quiet .rh-stage:not(.pd-stage){min-height:calc(100vh - 150px - var(--bnr,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 150px - var(--bnr,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-  body.quiet #vRev .grades,body.quiet .grades.mt3,body.quiet .us-grades{bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  body.quiet #vRev .grades,body.quiet .grades.mt3{bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   /* the way out is the only one there: it is tapped a finger wide, whatever its letters take */
   body.quiet .rev-top .link,body.quiet .ts-head .link,body.quiet .srow .link,body.quiet .my-top .link{position:relative}
   body.quiet .rev-top .link::after,body.quiet .ts-head .link::after,body.quiet .srow .link::after,body.quiet .my-top .link::after{content:'';position:absolute;inset:-13px -6px}
@@ -874,7 +878,7 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .rd-item:first-of-type{border-top:0}
 .rd-item b{font-size:var(--fs3)}
 .rd-go{font-size:var(--fs1);font-weight:700;color:var(--brandInk,var(--acc));white-space:nowrap}
-.rd-stage{text-align:left;min-height:300px}
+.rd-stage{text-align:left}
 .rd-title{font-size:var(--fs4);text-align:center}
 .rd-stage>.small{text-align:center}
 .rd-text{font-size:var(--fs4);line-height:2.05;letter-spacing:.02em;text-align:justify}
@@ -883,6 +887,7 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .rd-w.unk{background:var(--tint);color:var(--red)}
 .rd-w.sel{outline:2px solid var(--brandInk,var(--acc));outline-offset:1px}
 .rd-gloss{margin-top:12px;padding:12px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:var(--fs2);min-height:54px}
+.rd-gloss.on{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2}   /* in sight over the button, however long the text is */
 .rd-gloss .rd-entry{float:right;padding:12px 6px;margin:-8px -6px 0 10px;white-space:nowrap}   /* in the corner, a finger high, with room of its own: over the line it lay on the speaker */
 .rd-en{margin-top:12px;font-size:var(--fs2);line-height:1.65;color:var(--mut)}
 @media(max-width:560px){.rd-text{font-size:var(--fs4);line-height:1.95}}
@@ -899,15 +904,11 @@ textarea.myin{min-height:120px;resize:vertical;line-height:1.5}
 .us-more{padding:2px 8px 0;font-size:var(--fs1)}
 .us-hint{margin:2px auto;padding:8px 16px;border:1px dashed var(--line2);border-radius:var(--r);max-width:520px}
 .us-hint .zh{font-size:var(--fs4);line-height:1.5}
-.us-stage{gap:12px;min-height:300px}
-.us-stage .rv-main{gap:12px}
 .us-en{font-size:var(--fs3);font-weight:600;max-width:520px;margin:0 auto;line-height:1.4}
 .us-big{font-size:32px;line-height:1.5}
 .us-gap i{display:inline-block;width:.86em;height:1.05em;margin:0 .07em;border-bottom:2px solid var(--mut);vertical-align:-.14em}
 .us-word{font-size:var(--fs2);color:var(--mut)}
 .us-word b{font-size:var(--fs3);font-weight:500;color:var(--ink)}
-.us-grades{grid-template-columns:1fr 1fr}
-.us-missed{display:flex;gap:8px 12px;flex-wrap:wrap;justify-content:center;font-size:var(--fs4)}
 .us-lab{font-size:var(--fs1);font-weight:600;color:var(--mut)}
 .us-pickrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .us-ltitle{font-size:var(--fs3);font-weight:650;line-height:1.3;margin-bottom:2px}
@@ -1192,7 +1193,7 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .sn-alt .lab{text-align:center;margin:0}
 .sn-g{text-align:center;margin-top:4px}
 .sn-why,.sn-box .gr-when{text-align:center;font-size:var(--fs2);line-height:1.5;margin:0 0 6px;overflow-wrap:anywhere}
-.sn-rec{flex-wrap:wrap}
+.sn-rec{flex-wrap:wrap;justify-content:center}
 .sn-col{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs3);padding:2px 8px}
 /* an entry with a page for each of two words: whose page it is, then the page without a second rule */
 .sn-whose{font-weight:600}
@@ -1221,7 +1222,7 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .ls-dots i.past{background:var(--mut2)}
 .ls-dots i.on{background:var(--acc)}
 .ls-new{margin:8px auto 0;max-width:460px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
-.ls-score{text-align:center;font-weight:600;margin:12px 0 0}
+.ls-box .hint{font-size:var(--fs1);color:var(--mut)}.ls-box .ls-score{font-weight:600;color:var(--ink)}   /* in the same place, so an answer moves nothing */
 .ls-q{margin:16px 0 0}
 .ls-qzh{font-size:var(--fs3)}
 .ls-opts{grid-template-columns:1fr;max-width:none;margin-top:8px}
@@ -1256,8 +1257,8 @@ input.tsd{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line2);b
 .tcf-note{margin-top:12px}
 .tcf-past{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
 .tcf-text{font-size:var(--fs3);line-height:1.8;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-bottom:4px}
-.tcf-miss{padding:8px 0;border-bottom:1px solid var(--line)}
-.tcf-miss:last-child{border-bottom:0}
+.tcf-miss{padding:0 12px 0} .tcf-miss+.tcf-miss{border-top:1px solid var(--line)} .tcf-miss[open]{padding-bottom:12px}
+.tcf-miss summary{display:flex;flex-direction:column;gap:4px;padding:8px 0;cursor:pointer;list-style:none} .tcf-miss summary::-webkit-details-marker{display:none}
 .tcf-mt{font-size:var(--fs3);line-height:1.7;margin:4px 0 4px;color:var(--mut)}
 .tcf-miss .ok{color:var(--acc)} .tcf-miss .no{color:var(--red)}
 .sn-src{display:inline-block;font-size:var(--fs1);font-weight:600;color:var(--plum);border:1px solid var(--plum);border-radius:var(--rs);padding:0 4px;margin-right:4px;vertical-align:middle;line-height:16px}
