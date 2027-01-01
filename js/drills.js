@@ -27,6 +27,7 @@ const DMODES=[
   ['tocfl','TOCFL practice','listening and reading · timed sets of twenty · what you missed'],
   ['read','閱讀 Reading sprint','ten sentences, tap what you don’t know'],
   ['speak','口說 Speaking','say it · record it'],
+  ['exam','口試 Speaking exam','three minutes on the lesson · pick patterns and words, tick them off, hear yourself'],
   ['tcoach','聲調教練 Tone coach','record yourself · see your tones drawn and judged'],
   ['story','短文 Stories','short readings from the words you know · tap for meanings'],
   ['usage','用法 Phrases','pick a lesson · say the phrase each word lives in']];
@@ -134,11 +135,13 @@ function drillPick(i){
 function drillNext(){recKill();dq.i++;dq.state='ask';dq.chosen=null;recState=null;renderDrill();}
 
 /* recording */
-let REC_ACTIVE=null;   /* the one live MediaRecorder, tracked apart from recState so it can always be stopped */
+let REC_ACTIVE=null, REC_N=0;   /* the one live MediaRecorder, tracked apart from recState so it can always be stopped; and how often it was told to stop, because
+   the microphone may come long after it was asked for (the permission), when he has left */
 async function recStart(){
-  recKill();
+  recKill(); const n=REC_N; let stream=null;
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(n!==REC_N){stream.getTracks().forEach(t=>t.stop());return;}
     const mr=new MediaRecorder(stream);const chunks=[];
     if(recState&&recState.url)URL.revokeObjectURL(recState.url);
     const mine={rec:mr,url:null};
@@ -150,41 +153,10 @@ async function recStart(){
       recState={url:URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'})),rec:null};
       if(view==='drill')renderDrill();};
     recState=mine;REC_ACTIVE=mr;mr.start();renderDrill();
-  }catch(e){recState={err:'Mic unavailable — check the browser permission.'};renderDrill();}
+  }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(n!==REC_N)return;recState={err:'Mic unavailable — check the browser permission.'};renderDrill();}
 }
 function recStop(){if(recState&&recState.rec)recState.rec.stop();}
 function recPlay(){if(recState&&recState.url)new Audio(recState.url).play().catch(()=>{});}
-
-/* 口試 exam prompt */
-let examP=null, examT=null;
-function makeExam(){
-  recKill();
-  const ln=drillLesson;
-  const pts=(GRAMMAR[ln]||[]);
-  const ws=WORDS.filter(w=>w.l===ln&&!isName(w));
-  examP={title:LESSON_TITLES[ln]||'',ln,
-    g:shuf(pts).slice(0,3),v:shuf(ws).slice(0,5),
-    left:180,started:false,spoke:null};
-  if(examT){clearInterval(examT);examT=null;}
-  renderDrill();
-}
-/* The clock and the recording are one thing: they start together (every take gets its own three minutes),
-   and they stop together — on Stop, when the time is up, and when the card is no longer on screen. */
-function examStart(){
-  if(!examP)return;examP.started=true;examP.left=180;examP.spoke=null;
-  if(examT)clearInterval(examT);
-  examT=setInterval(()=>{if(!examP){clearInterval(examT);examT=null;return;}
-    examP.left--;
-    const el=document.getElementById('examClock');
-    if(el)el.textContent=String(Math.floor(examP.left/60))+':'+String(examP.left%60).padStart(2,'0');
-    if(examP.left<=0||!el||view!=='drill'){examP.left=Math.max(0,examP.left);examStop();}},1000);
-  recStart();renderDrill();
-}
-function examStop(){
-  if(examT){clearInterval(examT);examT=null;}
-  if(examP&&examP.started&&examP.spoke==null)examP.spoke=180-examP.left;
-  if(recState&&recState.rec)recStop(); else if(view==='drill')renderDrill();
-}
 
 function renderDrill(){
   /* a full-screen drill mode (DRILL_SCREENS) paints the whole tab itself */
@@ -225,16 +197,11 @@ function drillRenderBase(){
     const a=shAbout('drillMenu','What a drill counts for',
       `<p>Every word you write and mark counts as its write for today, as in Review; 認字 and the tones never move it.</p>
        <p>The scope is where a drill takes its words and grammar points from: one lesson, your hard list, the cards due now, or the whole deck. Tap the line to change it.</p>`);
-    const ex=shAbout('drillExam','口試 · Exam simulator','<p>Three minutes on the lesson topic, using at least 3 grammar points and 5 vocabulary words — the MTC oral format.</p>');
     el.innerHTML=`
     <div class="rwl dr-scope">${shRow({on:'drScopeSheet()',t:'Scope: '+esc(drScopeName(drillScope)),d:drScopeCount(drillScope),ctl:a.q})}</div>${a.note}
     <div class="card"><div class="dgrid top4">${DMODES.filter(m=>DRILL_TOP.includes(m[0])).map(tile).join('')}</div></div>
     <details class="guide fold-drills"${moreDrills?' open':''} ontoggle="moreDrills=this.open"><summary>More drills · one word at a time, tones, the crash course, listening, speaking, stories, 口試 ›</summary>
       <div class="dgrid">${DMODES.filter(m=>!DRILL_TOP.includes(m[0])).map(tile).join('')}</div>
-      <div class="card dr-exam"><div class="lab">口試 · Exam simulator${ex.q}</div>${ex.note}
-        <button class="btn ghost" onclick="makeExam()">Generate a prompt</button>
-        ${examP?examCard():''}
-      </div>
     </details>`;
     return;
   }
@@ -322,23 +289,6 @@ function drillDictCard(){
 function drillAnswerFlash(){
   try{if(!dq||dq.state!=='done'||!animOn())return;const r=document.querySelector('#vDrill .opts button.right');const w=document.querySelector('#vDrill .opts button.wrong');if(r)r.classList.add('pop');if(w)w.classList.add('shake');}catch(e){}
 }
-function examCard(){
-  const p=examP;if(!p)return'';
-  return `<div class="examcard">
-    <div class="row spread"><div><b>${esc(lnLabel(p.ln))} · ${esc(p.title)}</b><div class="small muted">${p.spoke!=null&&!examT?`You spoke for ${Math.floor(p.spoke/60)}:${String(p.spoke%60).padStart(2,'0')}${p.spoke>=180?' — the full three minutes':''}.`:'Talk for three minutes.'}</div></div>
-      <div class="clock" id="examClock">${Math.floor(p.left/60)}:${String(p.left%60).padStart(2,'0')}</div></div>
-    <div class="small" style="margin-top:8px"><b>Use these grammar points:</b></div>
-    <ul class="exlist">${p.g.map(g=>`<li>${esc(g.t)}${g.tgt&&g.tgt.length?` <span class="zh">「${esc(g.tgt[0])}」</span>`:''}</li>`).join('')}</ul>
-    <div class="small"><b>Use these words:</b> <span class="zh">${p.v.map(w=>esc(w.t)).join('、')}</span></div>
-    <div class="qfoot" style="margin-top:12px">
-      ${p.started?(examT?`<button class="btn rec-on" onclick="examStop()">■ Stop</button>`:`<button class="btn ghost" onclick="examStart()">● Record again</button>`)
-        :`<button class="btn" onclick="examStart()">Start · record</button>`}
-      ${recState&&recState.url?`<button class="btn ghost" onclick="recPlay()">▶ Play mine</button>`:''}
-      <button class="btn ghost" onclick="makeExam()">New prompt</button>
-    </div>
-    ${recState&&recState.err?`<div class="small" style="color:var(--red)">${esc(recState.err)}</div>`:''}
-  </div>`;
-}
 
 /* ---- 6. Reading sprint ---- */
 /* A sentence in the pieces he taps: the longest word he has, else single characters run together. Small words that are no entry of their own are named here. */
@@ -386,7 +336,9 @@ function renderRead(el){
   </div>`;
 }
 
-function recKill(){try{if(REC_ACTIVE&&REC_ACTIVE.state!=='inactive')REC_ACTIVE.stop();}catch(e){}}
+/* the recording too is let go, and not only the microphone */
+function recDrop(){recKill();if(recState&&recState.url)URL.revokeObjectURL(recState.url);recState=null;}
+function recKill(){REC_N++;try{if(REC_ACTIVE&&REC_ACTIVE.state!=='inactive')REC_ACTIVE.stop();}catch(e){}}
 /* ---- the menu: four drills on top, the rest in one fold ---- */
 const DRILL_TOP=['reh','sn','rec','wp'];
 let moreDrills=false;

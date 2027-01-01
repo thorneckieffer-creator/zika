@@ -81,7 +81,7 @@ None. Every file in `js/`, `css/`, `data/` and `assets/` is loaded, listed in `s
 
 ## Reached only by hand: not dead
 
-The harness never calls these 117, but each has a caller that leads back to a screen it did record: a tap, an answer or an event no scenario makes. The number is the line that names it (in the same file unless another is given). They are also the list of what the harness could still learn to do; the largest gaps are the 口試 exam, a recorded take in the tone coach, undo and finger on the pad, and connecting the automatic backup to a folder.
+The harness never calls these 112, but each has a caller that leads back to a screen it did record: a tap, an answer or an event no scenario makes. The number is the line that names it (in the same file unless another is given). They are also the list of what the harness could still learn to do; the largest gaps are a recorded take in the tone coach, undo and finger on the pad, and connecting the automatic backup to a folder.
 
 | File | Function ← where it is called |
 |---|---|
@@ -93,7 +93,7 @@ The harness never calls these 117, but each has a caller that leads back to a sc
 | `classwords` | `cwSaySent` ← my-words:363 |
 | `copies` | `cpSound` ← 87 |
 | `core` | `leechUnpark` ← settings:234 |
-| `drills` | `recStop` ← 186 · `recPlay` ← 288 · `makeExam` ← 235 · `examStart` ← 334 · `examStop` ← 180 · `examCard` ← 236 |
+| `drills` | `recPlay` ← 288 · (the four of the old 口試 went in v118, and its scenario `taps-own` reaches `recStop`) |
 | `grammar` | `gramChunk` ← 146 · `gramUnchunk` ← 145 · (`trackGramIds` and `wpLesson` went in v116) |
 | `home` | `printPaperSheet` ← catchup:123 |
 | `know` | `knFaded` ← refresh:96 |
@@ -152,7 +152,7 @@ His decision, one by one. Nothing here is broken and nothing is touched without 
 | **The third voice, 雲哲** (`assets/audio-tw-m.pack`) | 24 MB in the repository. A device holds it only if he has chosen it there | The one male voice in Settings → Audio & strokes. It has 2,044 clips, up to Book 3 Lesson 4, and was built because he asked for a male voice on 14 November | Take it out if he never chooses it. A device set to it would speak with 曉臻 |
 | **`voice.html`** and its link, "Record your own voice" | 8 KB | The page that records the sentence a cloned voice is made from | Keep while the voice work is parked; it costs nothing |
 | **The second voice, 曉臻** (`assets/audio-tw.pack`) | 19 MB | What a device speaks with when Kate's pack cannot be loaded | Keep |
-| **口試, the exam simulator** (Drill → More drills) | 2.5 KB | Three minutes of speaking on a lesson with its points and words drawn for him. It records, it does not judge | Keep: it is small, and the only drill for a whole answer aloud |
+| **口試, the exam simulator** (Drill → More drills) | 4 KB | Three minutes of speaking on a lesson with the patterns and words he chooses. It records, it does not judge | Rebuilt in v118 (`js/exam.js`): in use |
 | **The tone coach** | 36 KB | Recording himself and seeing his tones | Keep; his verdict with a real microphone is still open |
 | **The Clean palette** (Settings → Palette) | 1.7 KB | The white and grey look beside Paper | Out only if he is sure of Paper: every change of colour is checked twice because of it |
 | **Print 田字格** (Home, Catch-up) | 0.8 KB | The printed sheet for writing on paper | Keep while he writes on paper |

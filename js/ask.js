@@ -15,7 +15,7 @@ function akText(o){
   if(o.mine){const t=`I answered ${bare(o.mine)}, and that was wrong${o.right?`: it is ${bare(o.right)}`:''}`;w.push(t+dot(t));}
   return w.join(' ')+' '+AK_HOW;
 }
-const akUrl=o=>'https://claude.ai/new?q='+encodeURIComponent(akText(o)).replace(/'/g,'%27');
+const akHref=t=>'https://claude.ai/new?q='+encodeURIComponent(t).replace(/'/g,'%27'), akUrl=o=>akHref(akText(o));   /* his own sentences have a question of their own (js/own.js) */
 function akHtml(o){
   return `<div class="ak"><a class="link small" href="${akUrl(o)}" target="_blank" rel="noopener noreferrer" title="opens claude.ai with the question written out; you press send">Ask Claude ↗</a><button type="button" class="link small" onclick="akCopy(this)">Copy the question</button></div>`;
 }

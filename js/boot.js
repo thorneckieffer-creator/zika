@@ -186,6 +186,7 @@ function bootBusy(){
     case 'mtest':{const T=mtGet();return T.i<T.order.length;}
     case 'wp':return !!(WP.qs&&WP.i<WP.qs.length);
     case 'sn':return !!(SN.R&&SN.R.k<SN.R.qs.length);
+    case 'exam':return EX.step==='talk';
     case 'listen':return LS.mode==='item';
     case 'tocfl':return !!(T.run&&!T.run.end);
     case 'usage':return UQ.scr==='quiz'&&!!UQ.q&&UQ.i<UQ.q.length;
@@ -394,8 +395,8 @@ function bootStart(){
   setInterval(()=>{if(SYNC.dirty&&SYNC.fb&&SYNC.code&&!SYNC.pushing)fbSchedulePush();},30000);
   applyTheme(S.settings.theme||'auto');
   /* 口試 exam clock fades green → amber → red as the three minutes run out */
-  setInterval(()=>{const el=document.getElementById('examClock');if(!el||!examP)return;const f=Math.max(0,Math.min(1,examP.left/180));
-    const hue=Math.round(f*120); el.style.color=`hsl(${hue} 60% ${curTheme()==='dark'?'62%':'36%'})`; el.classList.toggle('urgent',examP.started&&examP.left<=15&&examP.left>0);},250);
+  setInterval(()=>{const el=document.getElementById('examClock');if(!el)return;const f=Math.max(0,Math.min(1,EX.left/EX_TIME));
+    const hue=Math.round(f*120); el.style.color=`hsl(${hue} 60% ${curTheme()==='dark'?'62%':'36%'})`; el.classList.toggle('urgent',!!EX.clock&&EX.left<=15&&EX.left>0);},250);
   /* boot */
   fbLoad();
   /* ---- 1. #sync=<code> on load ---- */

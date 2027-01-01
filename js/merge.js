@@ -23,6 +23,7 @@
      devices        the union of both copies' rows (js/devices.js), keyed by device id: the row written later wins
      slips          (v96) the same for the characters he writes wrong (js/slips.js), keyed by character
      mis            (v117) the same for his mistakes in sentences (js/mistakes.js), keyed by the mistake
+     own            (v118) the same for his own sentences (js/own.js)
      settings, the term schedule  (v102) each setting and each lesson's dates by itself: the one changed later wins (`setAt`,
                     js/core.js); where neither copy knows when, this side's stays
      taken out      (v102) a word or a topic of My words deleted on either side is out of both (`my.gone`)
@@ -117,7 +118,7 @@ function mgShares(a,ab,b,bb,dev,aseen,bseen){
 /* `live` is this side (kept, its own fields first), `other` the copy merged into it; neither is changed. `dev` is the id of
    the device doing it, whose own share of a day is taken from its own copy (an undo here stays undone). */
 function mgDecks(liveIn,other,dev){
-  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],back:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],study:[],mis:0,spread:0,settings:[]};
+  const live=mgClone(liveIn), old=other||{}, R={cardsAdded:[],cardsNewer:[],back:[],cardsKept:0,days:{},marks:[],tallies:{},hard:[],hist:[],myWords:[],termDays:[],study:[],rows:0,spread:0,settings:[]};
   delete live._app; delete live._savedAt;
   const un=mgUns(live.un,old.un); if(un)live.un=un;
   R.cardsKept=mgKept(live.cards,old.cards,un)+mgKept(live.my&&live.my.c,old.my&&old.my.c,un);
@@ -192,7 +193,7 @@ function mgDecks(liveIn,other,dev){
   mgAlts(live,R); mgSettings(live,old,R);
   if(live.devs||old.devs)live.devs=mgDevs(live.devs,old.devs);
   if(live.slip||old.slip)live.slip=mgDevs(live.slip,old.slip);   /* a row a character, the later one wins */
-  R.mis=mgMis(live,old.mis);   /* and a row a mistake */
+  R.rows=mgRows(live,old);   /* a row a mistake, a row a sentence of his own */
   return {deck:live,report:R};
 }
 /* how many studied cards this side holds that the other lacks, or has studied later: what this side brings */
@@ -209,13 +210,14 @@ function mgDevs(a,b){
     for(const id in src){const r=src[id]; if(!r||typeof r!=='object')continue; if(!out[id]||(r.at||0)>(out[id].at||0))out[id]=mgClone(r);}}
   return out;
 }
-/* His mistakes (js/mistakes.js): what he typed is nowhere else. Every row of `mis` that the deck lacks, or holds an older form of, goes
-   into it, but one that left his list so long ago that it may have been cleared away there. How many went in? */
-const MG_MIS=60;
-function mgMis(deck,mis){
-  let n=0; for(const id in (mis||{})){
-    const r=mis[id], y=(deck.mis||{})[id]; if(!r||typeof r!=='object'||y&&(y.at||0)>=(r.at||0)||r.x&&tmNum(tmToday())-tmNum(r.x)>MG_MIS)continue;
-    (deck.mis=deck.mis||{})[id]=mgClone(r);n++;}
+/* His mistakes (js/mistakes.js) and his own sentences (js/own.js): what he typed is nowhere else. Every row of `other` that the deck
+   lacks, or holds an older form of, goes into it, but one that was taken off so long ago that it may have been cleared away there. How
+   many went in? */
+const MG_TYPED=['mis','own'], MG_MIS=60;
+function mgRows(deck,other){
+  let n=0; for(const k of MG_TYPED)for(const id in (other[k]||{})){
+    const r=other[k][id], y=(deck[k]||{})[id]; if(!r||typeof r!=='object'||y&&(y.at||0)>=(r.at||0)||k==='mis'&&r.x&&tmNum(tmToday())-tmNum(r.x)>MG_MIS)continue;
+    (deck[k]=deck[k]||{})[id]=mgClone(r);n++;}
   return n;
 }
 /* ---- the record of his study ---- */
@@ -291,7 +293,7 @@ function mgSince(mine,late,day,dev){
   for(const id in (my.w||{}))if(late(my.w[id].at||0,'w:'+id)||held.has(id))out.my.w[id]=my.w[id];
   for(const d in (my.by||{})){const s=my.by[d][dev];if(d>=day&&s){out.my.log[d]=s[0]||0;out.my.by[d]={[dev]:s};}}
   for(const id in (my.gone||{}))if(late(Math.abs(my.gone[id]),'gone:'+id))(out.my.gone=out.my.gone||{})[id]=my.gone[id];
-  for(const k of ['slip','mis']){const o={}, m=mine[k]||{};for(const c in m)if(late(m[c].at||0,''))o[c]=m[c];if(Object.keys(o).length)out[k]=o;}
+  for(const k of ['slip',...MG_TYPED]){const o={}, m=mine[k]||{};for(const c in m)if(late(m[c].at||0,''))o[c]=m[c];if(Object.keys(o).length)out[k]=o;}
   /* an answer's line holds its second, its card the millisecond: of the second in which `late` begins, the card says */
   const at_=Object.values(out.cards).concat(Object.values(out.my.c)).map(mgDone), after=at=>late(at,'')||late(at+999,'')&&at_.some(t=>t>=at&&t<at+1100);
   const st=((mine.study||{}).days)||{}, own={};

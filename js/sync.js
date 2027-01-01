@@ -153,11 +153,11 @@ function fbAdopt(r,how){
        this one has: work the other device knew, and took out, stays out however fast a clock runs */
     const rep=r.replace>1&&mgLacks(S,p)?r.replace:Infinity, clk=SYNC.clk||0, ahead=SYNC.ahead||{};
     const m=mgDecks(p,mgSince(S,(t,id)=>t>rep||(t>clk&&ahead[id]!==t),dkey(new Date(Math.min(rep,clk))),DEVICE.id),''), R=m.report;
-    if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length+R.study.length+R.mis){p=m.deck;kept=true;}
+    if(R.cardsAdded.length+R.cardsNewer.length+R.myWords.length+R.study.length+R.rows){p=m.deck;kept=true;}
   }
   /* the record of his study is only ever added to, so what this device holds of it and the room's copy lacks goes in: a
      copy made by a device that did not know the record yet (before v92) has dropped it */
-  if(how!=='manual'&&!replaced&&!localEmpty()){const st=mgStudy(p.study,S.study);if(st&&st!==p.study){p.study=st;kept=true;} if(mgMis(p,S.mis))kept=true;}   /* and his mistakes the same: a release before v117 that merges drops the ones it gets */
+  if(how!=='manual'&&!replaced&&!localEmpty()){const st=mgStudy(p.study,S.study);if(st&&st!==p.study){p.study=st;kept=true;} if(mgRows(p,S))kept=true;}   /* and his mistakes and sentences the same: a release that does not know them drops the ones it gets in a merge */
   const before=JSON.stringify(S), devs0=S.devs, keep=voiceKeep(p), prevFlags={}; for(const k in (S.settings||{}))if(/^_/.test(k))prevFlags[k]=S.settings[k];
   delete prevFlags._oldSpread;   /* the older books' spread is a fact about the cards that came, not about this device: a copy that has not had it gets it below */
   LOCAL_SETTINGS.forEach(k=>{if(S.settings&&k in S.settings)keep[k]=S.settings[k];});

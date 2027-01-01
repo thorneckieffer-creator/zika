@@ -44,12 +44,12 @@ export default {
     { name: 'row-more', js: `
         const b = document.querySelector('#vGram .gr-morel'), p = GRAMMAR[31][0]; TG.ok(b, 'the rest of the sentences are not behind more'); b.click();
         const n = document.querySelectorAll('#vGram .gr-open .gsent').length; const zh = [...document.querySelectorAll('#vGram .gr-open .gsent .z')].map(e => e.textContent);
-        TG.ok(n === p.s.length + snFromClass(p.id).length && new Set(zh).size === n && !document.querySelector('#vGram .gr-morel'), 'more did not show every sentence once: ' + n);
+        TG.ok(n === p.s.length + snFromClass(p.id).length && new Set(zh).size === n && ![...document.querySelectorAll('#vGram .gr-morel')].some(e => /more/.test(e.textContent)), 'more did not show every sentence once: ' + n);
         TG.ok(TG.rows()[0].classList.contains('open'), 'more closed the row'); return [b.textContent.trim(), n]` },
     { name: 'row-enter', js: `
         const y = TG.rows()[1]; __key('Enter', y); const r = TG.rows();
         TG.ok(document.querySelectorAll('#vGram .gr-open').length === 1 && r[1].classList.contains('open') && !r[0].classList.contains('open'), 'Enter did not open the second row and close the first');
-        TG.ok(document.activeElement === r[1], 'the focus did not stay on the row'); TG.ok(!!document.querySelector('#vGram .gr-open .gr-morel'), 'more carried over to the next row');
+        TG.ok(document.activeElement === r[1], 'the focus did not stay on the row'); TG.ok([...document.querySelectorAll('#vGram .gr-open .gr-morel')].some(e => /more/.test(e.textContent)), 'more carried over to the next row');
         return [JSON.stringify(gramOpen), r[1].querySelector('.rw-b').textContent.trim()]` },
     { name: 'row-space-closes', js: `
         __key(' ', TG.rows()[1]); TG.ok(!document.querySelector('#vGram .gr-open') && TG.rows().every(r => r.getAttribute('aria-expanded') === 'false'), 'space did not close the open row');
@@ -161,7 +161,7 @@ export default {
         TG.ok(/counts as its write for today/.test(TG.sheet().textContent), 'the words that stood under the tiles are not behind the ?'); const t = TG.title(); __key('Escape'); return t` },
     { name: 'more-drills', js: `
         const f = document.querySelector('#vDrill .fold-drills'); f.open = true; TG.ok(f.querySelectorAll('.dgrid .dcard').length === DMODES.length - 4, 'the fold does not hold the other drills');
-        f.querySelector('.dr-exam .qm').click(); TG.ok(/Exam simulator/.test(TG.title()), 'the exam’s ? did not open'); __key('Escape'); TG.ok([...f.querySelectorAll('.dr-exam .btn')].some(b => /Generate a prompt/.test(b.textContent)), 'no Generate a prompt');
+        TG.ok([...f.querySelectorAll('.dcard')].some(b => /口試/.test(b.textContent)), 'no 口試 in the fold');
         f.scrollIntoView(); return [f.querySelectorAll('.dcard').length, TG.h()]` },
     { name: 'a-tile-starts', js: `
         drillScope = 'lesson'; drillLesson = shLesson(); document.querySelector('#vDrill .dgrid.top4 [onclick*="rec"]').click(); TG.ok(drillMode === 'rec' && dq && dq.qs.length, 'Recognition did not start from its tile'); const n = dq.qs.length; dq = null; drillMode = null; renderDrill();

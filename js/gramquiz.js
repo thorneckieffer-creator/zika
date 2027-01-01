@@ -136,6 +136,7 @@ function gqAnswer(ok){
   if(q.k==='fix')u.sd=gqLog('g','m:'+q.id,ok?3:1);   /* one of his mistakes (js/mistakes.js) */
   else{u.sd=gqLog('g',gkAns(q),ok?3:1,{gap:knSince(gkGet(q.p.id,q.k==='say'?'s':'w'),tmToday())});if(!ok)u.mis=msCatch(msOfGq(q,g.chosen));}
   if(q.k==='fits'){wpMark(q.w,ok);const at=wpPoint(q.w,q.q);if(at&&at!==q.p.id)u.op=gkOpened(at);}   /* the rule under the answer may be another pattern's: he has read it */
+  if(q.k==='say')u.own=owMark(q,ok);   /* what he wrote is kept (js/own.js) */
   if(ok)g.ok++; else q.bad=true;
   if(!ok&&q.k!=='fix'&&!q.again&&!g.once){
     if(F){if(q.k!=='say'&&!g.wait.some(x=>x.p===q.p))g.wait.push({p:q.p,at:g.qs.length+2,again:true});}
@@ -148,7 +149,7 @@ function gqBack(){
   const g=gq, u=g&&g.undo.pop(); if(!u)return; delete u.q.bad;
   Object.assign(g,{i:u.i,ok:u.ok,qs:u.qs,said:u.said,state:gqOwn(u.q)?'show':'ask',chosen:null}); if(g.five){g.wait=u.wait;Object.assign(g.five,{ms:u.ms,all:u.all,had:u.had,more:u.more,mis:u.fmis});}
   if(u.cf){if(u.cf.n)S.cf[u.q.w.k]=u.cf;else delete S.cf[u.q.w.k];}
-  msDrop(u.mis); sdUndo(u.sd); if(u.op)sdUndo(u.op); gqTurn();
+  msDrop(u.mis); owBack(u.own); delete u.q.res; delete u.q.fix; sdUndo(u.sd); if(u.op)sdUndo(u.op); gqTurn();
 }
 /* a new pattern's card, read */
 function gqRead(){const q=gq&&gq.qs[gq.i];if(!q||q.k!=='card')return;gqLog('o',gkId(q.p.id,'v'),0);gqNext();}
@@ -158,7 +159,7 @@ function gqPick(i){
   gq.chosen=i; gqAnswer(q.k==='fits'?q.opts[i]===q.q.a:(i===0)===q.yes); gqDraw();
 }
 /* 說說看: what he wrote, if he wrote, stays beside the two good sentences; he marks it, and the next question comes */
-function gqShow(){const q=gq&&gq.qs[gq.i];if(!q||gq.state!=='ask')return;const el=document.getElementById('gqInp');q.mine=el?el.value.trim():'';gq.state='show';if(q.k==='fix'&&q.p)gkOpened(q.p.id);gqDraw();window.scrollTo(0,0);}   /* under his mistake stands the rule: what he answers on it after that proves no gap */
+function gqShow(){const q=gq&&gq.qs[gq.i];if(!q||gq.state!=='ask')return;const el=document.getElementById('gqInp');q.mine=el?el.value.trim():'';q.late=q.k==='say'&&!q.mine;gq.state='show';if(q.k==='fix'&&q.p)gkOpened(q.p.id);gqDraw();window.scrollTo(0,0);}   /* under his mistake stands the rule: what he answers on it after that proves no gap */
 function gqMark(ok){if(!gq||gq.state!=='show')return;gqAnswer(ok);gqNext();}
 /* the keys: 1 to 4 choose, space or Enter goes on; on a sentence of his own 1 is "not yet" and 2 "mine works" */
 function gqKey(e){
@@ -169,7 +170,7 @@ function gqKey(e){
   else if(q.k==='card'){if(go){e.preventDefault();gqRead();}}
   else if(gq.state==='ask'&&!gqOwn(q)&&n>=0&&n<(q.k==='can'?2:q.opts.length)){e.preventDefault();gqPick(n);}
   else if(gq.state==='ask'&&gqOwn(q)&&go){e.preventDefault();gqShow();}
-  else if(gq.state==='show'&&(n===0||n===1)){e.preventDefault();gqMark(n===1);}
+  else if(gq.state==='show'&&(n===0||n===1)&&!owIsAsked(q)){e.preventDefault();gqMark(n===1);}
   else if(gq.state==='done'&&go){e.preventDefault();gqNext();}
 }
 
@@ -204,9 +205,9 @@ function gqSay(q,show){
   return `<div class="gq-sit">${q.card?'“'+esc(q.sit)+'”':esc(q.sit)}</div>
     ${!show?`<div class="qen">Say it with ${name}</div>
       ${gqBox(q)}`
-    :`${gqMine(q)}
+    :`${q.late&&!owIsAsked(q)?'':gqMine(q)}${owQuiz(q)}
       <div class="gq-two">${gqLine(q.zh,q.py)}${q.zh2?gqLine(q.zh2,q.py2):''}</div>${gqRule(q.p.id)}
-      ${akGram(q.p.id,{in:q.zh})}`}`;
+      ${q.mine?'':akGram(q.p.id,{in:q.zh})}`}`;
 }
 /* a pattern of this week's lesson, the first time it comes: what has to be true, its form, two sentences, the trap */
 function gqCard(p){
@@ -223,6 +224,7 @@ function gqPaint(el){
   const body=q.k==='can'?gqCan(q,done):q.k==='fits'?gqFits(q,done):q.k==='fix'?msAsk(q,g.state==='show'):gqSay(q,g.state==='show');
   const foot=done?`<button class="btn" onclick="gqNext()">Next →</button>`
     :!gqOwn(q)?'':g.state==='ask'?`<button class="btn" onclick="gqShow()">Show ${q.k==='fix'?'the right one':q.card?'a good sentence':'two good sentences'}</button>`
+    :owIsAsked(q)?''   /* what Claude said is the mark (js/own.js) */
     :`<button class="btn ghost" data-sw="l" onclick="gqMark(false)">Not yet</button><button class="btn" data-sw="r" onclick="gqMark(true)">Mine works ✓</button>`;
   el.innerHTML=top(GQ_KIND[q.k],at+(q.again?' · one more':''))+`<div class="qbox gq">${body}</div>${foot?`<div class="qfoot wp-foot">${foot}</div>`:''}`;
 }

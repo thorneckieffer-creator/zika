@@ -334,8 +334,7 @@ select.vsel{max-width:230px;padding:8px 8px;border:1px solid var(--line);border-
 .notebox.ov{background:var(--tint);color:var(--mut)}
 .tag.mtc{color:var(--gold);border:1px solid var(--line2);border-radius:99px;padding:1px 8px;font-size:var(--fs1)}
 .rec-on{background:var(--lant)!important;border-color:var(--lant)!important;color:#fff!important}
-.examcard{border:1px solid var(--line2);border-radius:var(--r);padding:16px;margin-top:12px;background:var(--tint)}
-.examcard .clock{font-size:var(--fs4);font-weight:700;font-variant-numeric:tabular-nums}
+.clock{font-size:var(--fs4);font-weight:700;font-variant-numeric:tabular-nums}
 .exlist{margin:4px 0 8px 16px;font-size:var(--fs1)}
 .exlist li{margin-bottom:4px}
 
@@ -1611,6 +1610,35 @@ button.shchip{border:0;font:inherit;color:inherit}
 .ms-who{margin:16px 0 4px}
 .ms-who button{white-space:normal;line-height:1.2}
 .qbox .sn-wrong{overflow-wrap:anywhere}
+/* v118: his own sentences (js/own.js), 口試 (js/exam.js) */
+.ow{width:100%}
+.ow .gtxt,.ow-box .gtxt{min-height:48px;max-width:none;display:block;font-size:var(--fs3)}
+.qbox .ow,.qbox .ow-box{max-width:520px;margin:0 auto}
+.ow-ak[hidden],.ow-keep[hidden]{display:none}
+.ow-two{gap:8px;margin-top:8px;align-items:center}
+.ow-box{display:grid;gap:4px;width:100%}
+.qbox .ow-two{justify-content:center}
+.ow-card{margin:8px 0}
+.ow-card .ow .ak{margin:0 0 8px}
+.ow-q{font-size:var(--fs3);margin:4px 0 8px;overflow-wrap:anywhere}
+.ow-sheet{align-items:center}
+.ow-box .small{margin-top:8px} .ow-box .small .link,.ow-card .e .link{display:inline-block;padding:8px 4px;margin:-4px 0}
+.ow-card .z,.gq-mine .zh{overflow-wrap:anywhere}
+.ex-top{position:sticky;top:0;z-index:1;background:var(--panel);padding:8px 0;margin-top:-8px}
+.ex .lab{margin:12px 0 4px}
+.ex-l{text-align:center;flex:1}
+.ex-g{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:700px){.ex-g{grid-template-columns:1fr 1fr}}
+.ex-g.ex-v{display:flex;flex-wrap:wrap}
+.ex-v .ex-i{padding:8px 12px;justify-content:center}
+.ex-v .ex-i .zh{font-weight:500}
+.ex-i{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer;min-height:44px;overflow-wrap:anywhere}
+.ex-i .zh{font-size:var(--fs3);font-weight:600}
+.ex-i small{color:var(--mut);font-size:var(--fs1)}
+.ex-i.on{border-color:var(--acc);background:var(--accT)}
+.ex-err{color:var(--red);margin-top:8px}
+.ex-say{margin:8px 0}
+.ex audio{width:100%;margin:4px 0}
 @media(min-width:700px){.gr-head{padding-bottom:8px}.gr-go{flex:0 0 auto}.gr-go .btn.big{flex:none;width:auto;padding:12px 24px}.gr-drill{flex:0 0 auto;width:auto}}
 .gr-more{flex:none;min-width:44px;min-height:36px;font-size:var(--fs3);line-height:1}
 .gr-lab{display:flex;align-items:center;margin:16px 0 8px}
@@ -1652,7 +1680,7 @@ button.shchip{border:0;font:inherit;color:inherit}
 .dr-pick{padding-bottom:12px}
 .dr-pick .lpick{display:flex;flex-wrap:nowrap;gap:8px}
 .dr-pick select.vsel{flex:1;min-width:0;max-width:none;padding:12px 8px;font-size:var(--fs2)}
-.dr-exam{margin-top:12px}
+.tc-panel{margin-top:12px}
 
 
 /* ---- v77 · My words ---- */

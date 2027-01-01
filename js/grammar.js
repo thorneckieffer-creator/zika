@@ -7,9 +7,11 @@ function gStat(id){return S.gram&&S.gram[id]||{n:0,ok:0};}
 function tgtIn(p,zh){return p.tgt.find(t=>zh.includes(t));}
 function gramPaint(){
   const el=document.getElementById('vGram');
+  const top=owTop();   /* what he asked Claude about a moment ago (js/own.js) */
   if(gq)gqPaint(el);   /* a round of questions (js/gramquiz.js) */
   else if(gramView==='mis')msView(el);   /* what he got wrong (js/mistakes.js) */
   else if(gramView==='fam')gramFamView(el); else gramLessonView(el);   /* every pattern by family, or a lesson's patterns */
+  if(top)el.insertAdjacentHTML('afterbegin',top);
 }
 let gramDay='';
 function renderGram(){
@@ -119,6 +121,7 @@ function gramCard(p,i,x){
     ${pat}
     ${kinds?'':p.s.slice(0,gramMore?p.s.length:first).map(sent).join('')}
     ${rest>0&&!gramMore?`<button class="link gr-morel" type="button" onclick="gramShowMore(${i})">${first?rest+' more':rest+' more example'+(rest>1?'s':'')} ›</button>`:''}
+    ${owCard(p)}
     ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
     ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
     ${p.fw?`<div class="notebox ov"><b>Later</b> ${esc(p.fw)}</div>`:''}
@@ -162,6 +165,7 @@ function gramLessonSheet(){
     <div class="small muted gr-sub">${esc(LESSON_TITLES[ln]||'')} · ${pts.length} pattern${s(pts.length)}</div>
     <div class="lab gr-sec">句型 Which pattern? · the pairs this lesson touches</div>
     <div data-peek>${pairs}</div>
+    ${owSheet(ln)}
     ${nl?`<div class="gr-nl">${nl}</div>`:''}`);
 }
 

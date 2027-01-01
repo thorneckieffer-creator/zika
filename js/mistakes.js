@@ -7,9 +7,9 @@
    S.mis[id] = { at, la, l, d, n, k, w, r, e, y, o, p, g, t, v, x }
      at  when the row last changed (ms): of two copies of a deck the later row wins (js/merge.js)
      la  when the mistake was last made (ms) · l  that day · d  the first day · n  how often
-     k   s 句子 · f which pattern · g a grammar question · x Fix it · m typed by him
+     k   s 句子 · f which pattern · g a grammar question · x Fix it · o a sentence of his own (js/own.js) · m typed by him
      w   what he said ('' when the app does not know) · r  the right way, several with ／ between · e  the situation, or the English
-     y   why · o  who said so: c his class teacher, t his tutor, o somebody else · v [{o, r}]  what others of them said instead
+     y   why · o  who said so: c his class teacher, t his tutor, o somebody else, a Claude · v [{o, r}]  what others of them said instead
      h   1 when he has changed the row himself: a drill that catches the same one again counts it and leaves his words alone
      p   the pattern it belongs to ('' none) · g  1 while that is only the app's guess · t  u used where it does not go, m left out ('' neither, or not known)
      x   the day it left the list; a row with nothing but at and x was taken off by him, and stays a while so that an older copy does
@@ -27,7 +27,7 @@
 const MS_APART=7, MS_FRESH=3;       /* days between the two right ones; how long a mistake is fresh. One that has left is kept MG_MIS days (js/merge.js) */
 const MS_ID=/^m:([0-9a-z]+)$/;
 const msBare=s=>String(s||'').replace(/[^\p{L}\p{N}]/gu,'');
-const msRights=r=>String(r.r||'').split(/\s*／\s*|\s+\/\s+/).filter(Boolean);   /* 他/她 and 24/7 are one */
+const msRights=r=>r.k==='o'?[r.r]:String(r.r||'').split(/\s*／\s*|\s+\/\s+/).filter(Boolean);   /* 他/她 and 24/7 are one, and so is what he pasted from Claude */
 const msOpen=r=>!!r&&!r.x&&!!r.r;
 /* every time a mistake was asked as it was: {id: [[ms, right]]} */
 function msPuts(days){
@@ -160,6 +160,7 @@ function msPut(w,r,y,o,p){
 /* a grammar question: what he said is the sentence he let pass or chose */
 function msOfGq(q,chosen){
   if(q.k==='can')return q.yes?{k:'g',p:q.p.id,t:'m',r:q.zh,e:q.sit,y:q.why}:{k:'g',p:q.p.id,t:'u',w:q.zh,r:q.zh2,e:q.sit,y:q.why};
+  if(q.k==='say'&&q.fix)return owMis({w:q.mine,p:q.p.id,e:q.card?'':q.sit},q.fix);
   if(q.k==='say')return {k:'g',p:q.p.id,t:'m',w:q.mine,r:[q.zh,q.zh2].filter(Boolean).join(' ／ '),e:q.sit};
   return msOfPair(q.w,q.q,q.opts[chosen]);
 }
@@ -181,7 +182,8 @@ function msOfSn(q){
 /* ============ THE PAGE ============ */
 /* Grammar → Mistakes. open: the row that is open; all: a part shown whole; the sheet keeps what he has typed until it is saved */
 let MS={open:'',all:{},who:''};
-const MS_WHO={c:'class teacher',t:'tutor',o:'somebody else'}, MS_SAYS={c:'Your class teacher says',t:'Your tutor says',o:'Somebody else says'}, MS_SRC={s:'句子',f:'句型',g:'grammar',x:'改一改',m:''};
+const MS_ASK=['c','t','o'];   /* whom he can name himself */
+const MS_WHO={c:'class teacher',t:'tutor',o:'somebody else',a:'Claude'}, MS_SAYS={c:'Your class teacher says',t:'Your tutor says',o:'Somebody else says',a:'Claude says'}, MS_SRC={s:'句子',f:'句型',g:'grammar',x:'改一改',o:'說說看',m:''};
 const msDayTxt=d=>new Date(tmMs(d)).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 /* "只好 when there was a choice · 3 times": the pattern that goes wrong most, in plain words. The words are about using it where it does not go, so
    only those are counted with them */
@@ -211,7 +213,7 @@ function msView(el){
     <div class="ms-most">${most||(L.length?'What you got wrong, until you have it.':'Nothing here yet. What you get wrong in a sentence comes here by itself; what was said in class you add.')}${a.q}</div>${a.note}
     <div class="row next-go gr-go">${L.length?'<button class="btn big" onclick="msStart()">Put them right</button><button class="btn ghost" onclick="msAddSheet()">+ Add a mistake</button>':'<button class="btn big" onclick="msAddSheet()">+ Add a mistake</button>'}</div>
   </div>
-  ${part('own','From class and your tutor',own)}${part('app','From the drills',app)}
+  ${part('own','From class and your tutor',own)}${part('app','From practice',app)}
   ${gone.length?(MS.all.gone?`<div class="lab gr-lab">Had for good</div><div class="rwl">${gone.sort((x,y)=>S.mis[y].at-S.mis[x].at).map(id=>shRow({t:`<span class="zh" lang="zh-Hant">${esc(S.mis[id].r)}</span>`,d:S.mis[id].w?`✗ <span class="zh">${esc(S.mis[id].w)}</span>`:''})).join('')}</div>`:`<button class="link gr-morel" type="button" onclick="MS.all.gone=1;renderGram()">Had for good ›</button>`):''}`;
 }
 function msRow({id,r,st}){
@@ -251,12 +253,12 @@ function msAddSheet(id){
     <label class="lab" for="msW">What I said</label><textarea id="msW" class="gtxt zh" lang="zh-Hant" rows="2" oninput="msTyped()">${esc(x.w||'')}</textarea>
     <div id="msTwo"><label class="lab" for="msR">What they said</label><textarea id="msR" class="gtxt zh" lang="zh-Hant" rows="2" oninput="msTyped()">${esc(x.r||'')}</textarea>
     <label class="lab" for="msY">Why <span class="muted">· may stay empty</span></label><input id="msY" class="gtxt" type="text" autocomplete="off" value="${esc(x.y||'')}" oninput="msTyped()"></div>
-    <div class="seg wide ms-who">${Object.keys(MS_WHO).map(k=>`<button type="button" class="${k===MS.who?'on':''}" aria-pressed="${k===MS.who}" onclick="msWho('${k}')">${k==='c'?'Class teacher':k==='t'?'Tutor':'Other'}</button>`).join('')}</div>
+    <div class="seg wide ms-who">${MS_ASK.map(k=>`<button type="button" class="${k===MS.who?'on':''}" aria-pressed="${k===MS.who}" onclick="msWho('${k}')">${k==='c'?'Class teacher':k==='t'?'Tutor':'Other'}</button>`).join('')}</div>
     <div class="small muted" id="msSay"></div>
     <div class="sacts"><button class="btn big" id="msSave" onclick="msSave()">Save</button></div>`);
   msTyped(1); const w=document.getElementById('msW'); if(w&&!r)w.focus({preventScroll:true});
 }
-function msWho(k){MS.who=k;document.querySelectorAll('.ms-who button').forEach((b,i)=>{const on=Object.keys(MS_WHO)[i]===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});msTyped();}
+function msWho(k){MS.who=k;document.querySelectorAll('.ms-who button').forEach((b,i)=>{const on=MS_ASK[i]===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});msTyped();}
 const msField=i=>{const e=document.getElementById(i);return e?e.value.trim():'';};
 /* lines of several in the first box, when nothing is in the others */
 const msMany=(w,r,y)=>!MS.edit&&!r&&!y&&/[|｜\t→]|->/.test(w)?msParse(w):null;
@@ -311,7 +313,7 @@ function msStart(ids,from){
 const msQ=({id,r})=>({k:'fix',id,r,p:r.p&&GP[r.p]?GP[r.p].p:null});
 /* the question, drawn by gqPaint (js/gramquiz.js): what he said, then how it is said */
 function msAsk(q,show){
-  const r=q.r, who=r.o?(r.o==='c'?'Your teacher':r.o==='t'?'Your tutor':'They'):'';
+  const r=q.r, who=r.o?(r.o==='c'?'Your teacher':r.o==='t'?'Your tutor':r.o==='a'?'Claude':'They'):'';
   return `${r.e?`<div class="gq-sit">${esc(r.e)}</div>`:''}${r.w?`<div class="zh sn-wrong" lang="zh-Hant">✗ ${esc(r.w)}</div>`:''}
     ${!show?`<div class="qen">${r.w?'Put it right':q.p?`Say it with <b class="zh" lang="zh-Hant">${esc(gqName(q.p))}</b>`:'Say it'}</div>${gqBox(q)}`
     :`${gqMine(q)}<div class="gq-two">${who?`<div class="lab">${who} said</div>`:''}${msRights(r).map(x=>gqLine(x,'')).join('')}</div>

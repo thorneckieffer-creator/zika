@@ -24,7 +24,7 @@ function go(v){
   if(from!==v)shHelpLeave();   /* what the screen being left explained for the first time has now been read */
   if(from==='set'&&v!=='set'){SET.g=null;SET.q='';}   /* Settings opens at its list the next time */
   if(from!==v&&!shAsking())shClose();   /* a sheet belongs to the tab it was opened on (a key or a link can change the tab under it); a question stays until answered */
-  if(v!=='drill'){tcRelease();recKill();}
+  if(v!=='drill'){if(view==='drill'&&drillMode==='exam')exLeave();tcRelease();recKill();}
   if(v!=='rev')document.body.classList.remove('focus');
   if(from!==v)sdLeave();   /* the study clock stands still until another study screen is touched (js/study.js) */
   if(view==='drill'&&v!=='drill'&&(drillMode==='listen'||drillMode==='tocfl'))lsStop();

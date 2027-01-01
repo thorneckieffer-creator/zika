@@ -4,6 +4,23 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-01 — v118, his own sentences
+
+Prompt 17, release D ([feature-map.md](feature-map.md), [study-data.md](study-data.md#his-own-sentences), [costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). He made a sentence under every pattern and nobody ever said whether it was right.
+
+- **Claude checks it, in Claude's own app.** *Check mine* is a link with the question written out (his sentence, the pattern, its condition, the lesson), as Ask Claude is; he presses send. No key, no server, no cost. What the same thing inside the app would take is half a page in [costs.md](costs.md); he decides.
+- **His sentence is saved before the link opens.** A phone may close the app while he is with Claude. For twelve hours the page asks what came back, wherever he opens Grammar; *not now* ends it.
+- **One box, or one tap.** He pastes the fixed sentence or says it was right. The same sentence pasted back counts as right. A whole answer of Claude's is not read by the app: it would have to guess which line is the fix.
+- **A fix goes on the list of his mistakes, and the pattern on it is a guess ("?").** What was wrong may have been something else than the pattern he was practising.
+- **A sentence he marked "Not yet" himself is not kept.** Under the pattern it would stand beside the models, wrong, with nothing to say what is wrong with it. Checked and fixed, it is kept: the right one large, his in red.
+- **"It was right" proves no more than "Mine works" did.** The pattern's record counts days and what he had seen first (v116), not who said so.
+- **They are a row each in the deck, merged like the mistakes** (`S.own`, the later row wins), and put back into a copy from an older release. Nothing of them goes into the repository.
+- **A fix is never lost by a later tap.** Writing the same sentence again, *not now* and "Not yet" all leave a checked or fixed sentence as it was; only *take it off* removes it, with Undo.
+- **Leaving 口試 stops everything.** The clock, the recording and a microphone that is granted after he has left: each recording has a number, and one that comes late to another number is closed at once. When nothing was recorded the screen says "No recording."
+- **Save the fix is filled only inside a round.** There it is the answer to the question. At the top of Grammar and on a pattern's card it is a quiet button, because the page already has its one filled button (the checker found two).
+- **The recording of the speaking exam is never saved.** It is in the page's memory until he leaves the screen: three minutes of sound would be a megabyte in a deck that is sent between devices, and he asked that it stay on the device.
+- **口試 and 口頭報告 are one screen.** It was three patterns and five words drawn for him; now he chooses them as well, and ticks each off while he talks. It takes the old one's place.
+
 ## 2027-01-01 — v117, one list of his mistakes
 
 Prompt 17, release C ([feature-map.md](feature-map.md), [study-data.md](study-data.md#his-mistakes)). What he got wrong was in four drills that each forgot it, and what his teacher said was in his notebook.
@@ -13,7 +30,7 @@ Prompt 17, release C ([feature-map.md](feature-map.md), [study-data.md](study-da
 - **First as it was, then in a new situation.** Putting the same sentence right twice would show that he remembers the sentence. So the second time, a week later, his pattern is asked with other sentences (two different questions, by v116's own rule), and only when the mistake has no pattern is the sentence itself asked again.
 - **Two right days a week or more apart, and nothing wrong between, take it off the list.** It is kept sixty days more, so that a copy of the deck from before does not bring it back.
 - **The answers are in the record of study** (`m:<id>`), like those of the patterns: two devices that put the same one right both count. The list itself is a row a mistake, and of two copies the later row wins. The id of one the app caught is made from the question, so two devices that caught the same one hold one row.
-- **A device still on an older release drops the rows it gets in a merge.** So a device on this release puts its own rows back into any copy it takes (`mgMis`), as it does with the record of study.
+- **A device still on an older release drops the rows it gets in a merge.** So a device on this release puts its own rows back into any copy it takes (`mgRows`, `mgMis` in v117), as it does with the record of study.
 - **His class teacher's version is the right one,** whoever typed first; what the tutor says instead stands beside it. His tutor's never takes the place of hers.
 - **The app guesses the pattern only when it is fairly sure.** The words of a pattern's name have to stand in a sentence in their order (對, then 來說), and a character alone (才, 把, 上) counts half, because it is in too many sentences. The first version took any word a pattern drills: on the 324 questions whose pattern is known it was right 240 times and wrong 53, and on things he would type it found 上 in 桌子上 and 才 in 剛才. Now: 203 right, 23 wrong, 98 with no guess. A wrong rule under a mistake costs more than none. A guess shows a "?" and he can change it; the sheet to change it puts the likely ones first.
 - **The first right day is the mistake itself, put right.** Its pattern right twice in the minutes took a mistake off the list that he had never been asked.
