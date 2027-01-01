@@ -8,7 +8,7 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 **v114**, since 1 January 2027. All twelve lessons of Book 3 are in it in full, and Lessons 1 to 8 are checked against the publisher's volumes. Nothing of the app waits to be pushed.
 
-**The clean-up (prompt 20, parts 1 to 3) is committed on `main` and not pushed:** only notes, `.gitignore` and the list of dead code ([dead-code.md](dead-code.md)). No file a device loads has changed, so it needs no version number and no checker. Everything taken out of the folder is in `~/Desktop/zika-archive/cleanup-2027-01/`: `keep/` has the bundle of every branch and its `README.txt` with the commands to bring one back; `trash/` is his to empty.
+**The clean-up (prompt 20, parts 1 to 3) was pushed on 1 January 2027, on his word:** only notes, `.gitignore` and the list of dead code ([dead-code.md](dead-code.md)). No file a device loads has changed, so it needs no version number and no checker. Everything taken out of the folder is in `~/Desktop/zika-archive/cleanup-2027-01/`: `keep/` has the bundle of every branch and its `README.txt` with the commands to bring one back; `trash/` is his to empty.
 
 He has the Lesson 5 test on Monday 4 January and studies from the live app. **Anything that changes the saved deck waits until after it**; prompt 17's Release A, which changes none, may be offered before.
 
@@ -28,7 +28,7 @@ This list is the current one; "Waiting on Thorne" in the master plan is from Nov
 6. **The pinyin corrected in v104** under the grammar examples: [archive/grammar-pinyin-v104.md](archive/grammar-pinyin-v104.md). Nobody has read the list yet. For him to know besides: in v81 the tone of 一 and 不 was put right in 33 lines he had already seen (一半, 一塊, 一切, 不見了, 一兩 now read yíbàn, yíkuài, yíqiè, bújiànle, yìliǎng).
 7. **The final exam's date**, once his teacher has said: Settings → Term schedule.
 8. **After a week of writing on the screen:** Settings → Study → Writing on the screen → Copy for tuning; the limits in `js/marker.js` are set from that.
-9. **A yes to push the clean-up**, then the two old branches on GitHub, and the things in [dead-code.md](dead-code.md) that work but that he may not want.
+9. **Empty `trash`** in `~/Desktop/zika-archive/cleanup-2027-01/` (27 GB), and decide on the things in [dead-code.md](dead-code.md) that work but that he may not want.
 
 ## Not tested by anyone
 
