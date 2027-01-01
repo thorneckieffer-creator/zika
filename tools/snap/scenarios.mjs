@@ -14,6 +14,7 @@ import tapsSettings from './taps/settings.mjs';
 import tapsBrain from './taps/brain.mjs';
 import tapsLibrary from './taps/library.mjs';
 import tapsGrammar from './taps/grammar.mjs';
+import tapsGramquiz from './taps/gramquiz.mjs';
 import tapsMyWords from './taps/mywords.mjs';
 import tapsPos from './taps/pos.mjs';
 import tapsKnownBugs from './taps/knownbugs.mjs';
@@ -736,14 +737,14 @@ export const scenarios = [
         go('my'); return document.querySelector('.my-srcs').innerText.replace(/\\s+/g, ' ').trim();` }] },
   /* v80, v81: the practice material of Book 3 Lessons 5 and 6, each on the day its first set opens (lessonPractice, above).
      Each screen is opened on the lesson and worked once; nothing is wider than its window. */
-  lessonPractice(5, '2026-12-26T09:30:00+08:00', 8, 'buru diaozou jiran xiangchu zaibu', '流行', '撞衫'),
-  lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
-  lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'jiusuan jiusuanguan luan', '孤單', '寵物'),
-  lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi que zaojiu', '學徒', '夢想'),
-  lessonPractice(9, '2027-01-19T09:30:00+08:00', 7, 'jieguo kao yinei', '訂購', '貨比三家不吃虧'),
-  lessonPractice(10, '2027-01-25T09:30:00+08:00', 6, 'naduilai shoubei yixiang', '危險', '整型'),
-  lessonPractice(11, '2027-02-12T09:30:00+08:00', 6, 'budebu shenzhi zhemeshuo', '貿易', '各種各樣'),
-  lessonPractice(12, '2027-02-19T09:30:00+08:00', 6, 'daodi fangmian weiweile youbei zhibuguo', '投票', '中間選民'),
+  lessonPractice(5, '2026-12-26T09:30:00+08:00', 8, 'buru diaozou gebuting jiran juran manzhe xiangchu zaibu', '流行', '撞衫'),
+  lessonPractice(6, '2027-01-02T09:30:00+08:00', 8, 'bushuo jianshao ningke shenmejiushi suizhe xiangde yifangmian yinweicai zaijiashang', '辛苦', '番茄'),
+  lessonPractice(7, '2027-01-09T09:30:00+08:00', 7, 'buzaibiezai geyiqi jiusuan jiusuanguan laiqubuting luan yilaixian yinweinoun', '孤單', '寵物'),
+  lessonPractice(8, '2027-01-15T09:30:00+08:00', 8, 'bushijiushi congqi que suanle tongguo zaojiu', '學徒', '夢想'),
+  lessonPractice(9, '2027-01-19T09:30:00+08:00', 7, 'daishou jieguo jiyou kao yinei zhanduole', '訂購', '貨比三家不吃虧'),
+  lessonPractice(10, '2027-01-25T09:30:00+08:00', 6, 'dongbudong naduilai shoubei yaokan yixiang', '危險', '整型'),
+  lessonPractice(11, '2027-02-12T09:30:00+08:00', 6, 'budebu shenzhi yiji youguan zhemeshuo', '貿易', '各種各樣'),
+  lessonPractice(12, '2027-02-19T09:30:00+08:00', 6, 'daodi fangmian manbudao weiweile youbei zhibuguo', '投票', '中間選民'),
   /* v107: after an answer, "Next" is in sight at his iPad's size without scrolling, for every sentence of every pair: it is held at the
      bottom edge, and what it would hide of the explanation is less than a line (WebKit's lines are a little taller than Chrome's). */
   { name: 'pair-fit', fixture: 'deck', local: unlinked, sizes: ['side'], at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
@@ -1618,7 +1619,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
+  ...Object.entries({ backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

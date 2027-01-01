@@ -6,11 +6,13 @@ Read [master-plan.md](master-plan.md) first, above all its "Change of direction"
 
 ## What is live
 
-**v114**, since 1 January 2027. All twelve lessons of Book 3 are in it in full, and Lessons 1 to 8 are checked against the publisher's volumes. Nothing of the app waits to be pushed.
+**v114**, since 1 January 2027. All twelve lessons of Book 3 are in it in full, and Lessons 1 to 8 are checked against the publisher's volumes. The clean-up (prompt 20, parts 1 to 3) went out the same day; what it took out of the folder is in `~/Desktop/zika-archive/cleanup-2027-01/` (`keep/` has the bundle of every branch and how to bring one back; `trash/` is his to empty).
 
-**The clean-up (prompt 20, parts 1 to 3) was pushed on 1 January 2027, on his word:** only notes, `.gitignore` and the list of dead code ([dead-code.md](dead-code.md)). No file a device loads has changed, so it needs no version number and no checker. Everything taken out of the folder is in `~/Desktop/zika-archive/cleanup-2027-01/`: `keep/` has the bundle of every branch and its `README.txt` with the commands to bring one back; `trash/` is his to empty.
+## Ready to push, waiting for his yes
 
-He has the Lesson 5 test on Monday 4 January and studies from the live app. **Anything that changes the saved deck waits until after it**; prompt 17's Release A, which changes none, may be offered before.
+His tests are on 4, 8, 15 and 21 January, and he studies from the live app. **What changes the saved deck goes out on the evening after a test, never the evening before one.**
+
+- **v115, grammar questions that test the rule** (prompt 17, release A). 1,508 written questions for 114 patterns in place of the ones the app made up; each pattern of Book 3 says in one line what has to be true before it can be said. It changes nothing in the saved deck, so it may go out before Monday 4 January. Tested: every screen at three sizes against v114, Safari's engine, two readers who did not write it, the checker. Not tested: a real device; no native speaker has read the questions.
 
 ## What is still his to do
 
@@ -40,7 +42,7 @@ This list is the current one; "Waiting on Thorne" in the master plan is from Nov
 
 ## Next
 
-1. **Prompt 17**, grammar that sticks ([prompts/17-grammar-that-sticks.md](prompts/17-grammar-that-sticks.md)), and with it the small things the checker of v113 and v114 left for it ([roadmap.md](roadmap.md#content)). It starts by making a fresh harness recording: the one in `~/.cache/zika-snap/zika/golden` is v105's.
+1. **Prompt 17**, grammar that sticks ([prompts/17-grammar-that-sticks.md](prompts/17-grammar-that-sticks.md)): release B (grammar that comes back by itself) is next, then C to F. Item 7 of F is not done there: prompt 21 does it, in a session of its own (`.claude/worktrees/readings`). The small things the checker of v113 and v114 left are in [roadmap.md](roadmap.md#content).
 2. **Prompt 20, part 4**, after 4 January: the dead code taken out.
 3. **From 18 January**, Kate's credits are refilled (3,068 left until then, `tools/voice_say.py report`). **First the words of Lessons 9 to 12**, Lesson 9 before the others: 289 words and 118 characters have no clip of hers, and Lesson 9 is asked from 19 January ([voice.md](voice.md#sentences-in-her-voice-v104)). Then the rest of Lesson 5's sentences, then 6, 7 and 8 ([prompts/16-kate-says-everything.md](prompts/16-kate-says-everything.md)). The sentences v113 added are not in her voice yet.
 4. **The forecast to 26 February**, looked at again once he has studied a few weeks with Lessons 9 to 12 in ([term-system.md](term-system.md)).

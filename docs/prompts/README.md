@@ -4,7 +4,7 @@ Written with his consulting session. Each file is one piece of work, mostly one 
 
 ## Order
 
-1. `17-grammar-that-sticks.md` (31 December): grammar asked and remembered the way words are. It waited for `18` and `19`, which are on `main` (v106 to v114), and for the clean-up, which is done. **Next.**
+1. `17-grammar-that-sticks.md` (31 December): grammar asked and remembered the way words are. It waited for `18` and `19`, which are on `main` (v106 to v114), and for the clean-up, which is done. **Under way:** release A is v115; B to F are left.
 2. `20-clean-the-folder.md` (1 January 2027): parts 1 to 3 are done. **Left: part 4**, taking the dead code out, from the list in [../dead-code.md](../dead-code.md). Only after Monday 4 January, and as a release like any other.
 3. `16-kate-says-everything.md` (29 December): sentences in Kate's voice, a lesson at a time. Her words are cleaned (v103) and Book 3 Lesson 5 has its first sentences (v104). **From 18 January**, when the credits are refilled: first her words for Lessons 9 to 12 (they are newer than the prompt), then the rest of Lesson 5, then 6, 7 and 8. Several nights: each goes on from where the last one stopped ([../voice.md](../voice.md#sentences-in-her-voice-v104)).
 

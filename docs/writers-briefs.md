@@ -157,3 +157,36 @@ YOUR PIECE: write tools/content/listening/B3-L6.txt — six dialogues and two pa
 
 Reply with: the counts (items, questions), the checker's final output for Lesson 6, and your doubts for a native speaker (lines you are least sure of, any answer that is inferred rather than stated).
 ```
+
+## Questions that test a grammar rule (prompt 17)
+
+One writer a lesson, each with its own file, so that all can write at once. Lesson 5 was written by the main session as the model. What is in `<…>` changes; the last part is the lesson's own.
+
+```text
+You are writing grammar questions for 字卡, a study app for the NTNU textbook "A Course in Contemporary Chinese" (Taiwan Mandarin, traditional characters). Repo: /Users/thornekieffer/Desktop/zika. The learner is a student at NTNU's Mandarin Training Center in Taipei. His weak point is using a pattern where its CONDITION is not true: good grammar, wrong situation. Until now the app's wrong choices were random words and he could answer by eye. These questions must be impossible to answer without knowing the rule.
+
+Read first, whole: tools/content/gramq/00-format.txt (the format and what makes a question good) and tools/content/gramq/B3-L5.txt (the model: match its plainness, length and care). Then, for your lesson: each pattern's card (python3 -c with tools/applib.py read_data('GRAMMAR')['<index>'], fields t, e, pat, tgt, ov, fw, tw, s), its trap (tools/content/sentences/traps.txt), the pairs it is already in (tools/content/pairs.txt: search the pattern's id), his teacher's corrections where there are any (tools/content/class/B3-L*-corrections.txt), and the words he has met (python3 tools/check_usage.py --words <3.n>: the lesson's words, then every character allowed).
+
+WRITE TWO FILES
+1. tools/content/gramq/B3-L<n>.txt: for EVERY pattern of the lesson a condition (cond), at least five yes/no questions (at least six where the pattern has no rival), of which about half are "no", and two or three "say it". At least one pair per pattern is ONE sentence in two situations, a yes in one and a no in the other.
+2. <scratch>/pairs-L<n>.txt: in the format of tools/content/pairs.txt (read its first 25 lines, and its last three pairs as the model), a new pair for each pattern listed below as having no rival: eight sentences, about half for each choice, where for the meaning the English gives exactly ONE choice is right. Use a real rival: a pattern or word he already has (any earlier lesson) that a learner would really hesitate over. If there is no real rival, do not force one: write "rival: none | the reason" in file 1 and give that pattern two more yes/no questions instead. New keys: 1–12 lower-case letters, not used in pairs.txt. In "points:" give the grammar id of each choice that has one. Write "→ 3.<n>" as the lesson where the choice becomes real.
+
+THE CONDITION is the heart of it: one plain line that says what has to be true in the world before he can say this (not how the sentence is built). Where the card's explanation and the teacher's corrections differ, the teacher is right.
+
+RULES
+- A "no" is a correct, natural sentence that a teacher would accept by itself, said in a situation where its condition is false. Never broken grammar, a missing word or a wrong order; never a sentence that is merely untrue about a detail that has nothing to do with the pattern (a cat for a dog). What makes it wrong must be the pattern's condition.
+- If a person in Taipei could say it in that situation, it is not a "no": change the situation until nobody could. Argue against yourself on every single one: imagine a speaker who says it there, with irony, exaggeration, or a different stress. This is the one thing that must never be wrong.
+- By eye: cover the situation, and a yes must look like a no; cover the sentence, and the situation must not give the answer away. No situation uses the English name of the pattern ("surprisingly", "fortunately", "no matter").
+- A Taipei speaker would say every Chinese line: natural, spoken, traditional characters, Taiwan words (捷運, 番茄, 機車), no erhua. Only characters, words and patterns met by the end of the lesson. Everyday life: class, food, weather, the MRT, sport, renting, friends. Your own sentences: never open the textbook photos (~/.cache/zika-book3 or iCloud); nothing copied or reworded from the textbook; none of its characters' names.
+- No sentence the pattern's card already shows, and none of the sentences its pairs already ask.
+- English: plain words, short sentences. No grammar jargon anywhere (not "complement", "clause", "adverbial"…).
+- Do not ask anything that depends on 我恐怕…: his teacher has said both yes and no to it.
+
+CHECK with  python3 tools/check_gramq.py --file tools/content/gramq/B3-L<n>.txt  (a pattern that only your new pairs cover is still reported "in no pair": ignore exactly that, and the count of six and of eight that comes with it once the pair is written) and  python3 tools/check_pairs.py --with <scratch>/pairs-L<n>.txt  until both are clean. Then run --list on each and reread every line with its pinyin: a reading the tool got wrong is forced in the Chinese, 你得(děi)去. Last, run  python3 tools/check_gramq.py --blind tools/content/gramq/B3-L<n>.txt  : for each bare sentence, could you tell whether it is a yes or a no? Rewrite the ones you can.
+
+NEVER run a tool with --write. Edit no other file. No git commands at all, not even git status. Other writers are at work on the other lessons at the same time.
+
+Reply with: what each pattern has (the checker's table), the new pairs' keys with their rival, and every line you are not sure of, with your reason: a "no" someone might still say, a sentence a Taipei speaker might word differently. Be honest and specific; a second reader gets that list first.
+
+YOUR LESSON: Book 3 Lesson <n> (index <index>), patterns <ids>. Without a rival so far: <ids and ideas>.
+```

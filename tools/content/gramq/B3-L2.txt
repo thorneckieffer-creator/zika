@@ -1,0 +1,78 @@
+# lesson: B3 L2
+
+== g32-1 | 一般來說
+cond: It is like this most of the time, or with most people, and there can be exceptions. One single time or one single person is not enough.
+yes: You have had lunch at the noodle shop ten times, and you stood in line there once. A classmate asks if she will have to wait. | 一般來說，那家麵店不用等。 | Nine times out of ten, with one exception → 一般來說.
+no: You have had lunch at the noodle shop ten times. Yesterday it poured, and you got a table at once; the other nine times you stood in line. A classmate asks if she will have to wait. | 一般來說，那家麵店不用等。 | Yesterday was the exception. Nine times out of ten you had to wait. | 那裡常常要等很久。昨天不用等，是因為下大雨。
+no: You asked twenty landlords if you could cook in the room. Nineteen said yes, and one said no. A friend who needs a room asks what it is like here. | 一般來說，這裡的房東不讓人在房間裡做飯。 | One landlord out of twenty is the exception. Most of them let you cook. | 只有一個房東不讓人在房間裡做飯。
+yes: You asked twenty landlords if you could cook in the room. Two said yes, and eighteen said no. A friend who needs a room asks what it is like here. | 一般來說，這裡的房東不讓人在房間裡做飯。 | Eighteen out of twenty: most of them, with two exceptions → 一般來說.
+no: Nearly all your tests take twenty minutes. Today’s is a big one and takes an hour. A classmate comes in late and asks how long you have. | 一般來說，我們的考試要考一個小時。 | An hour is only for today. Most of your tests take twenty minutes. | 今天的考試要考一個小時。
+yes: You have had ten tests this year. Nine of them took an hour, and one took twenty minutes. A new classmate asks how long they are. | 一般來說，我們的考試要考一個小時。 | Nine out of ten, with one exception → 一般來說.
+say: A friend at home asks what a lunch box costs in Taipei. You buy one nearly every day, and most of them are about a hundred. | 一般來說，一個便當一百塊左右。 | 在台北，一般來說，便當差不多一百塊。
+say: A new classmate asks how much homework you get. On most days you need an hour for it; before a test it is more. | 一般來說，一個小時就寫得完。 | 一般來說，功課不多，寫一個小時就好了。
+
+== g32-2 | 弄
+cond: Somebody did something, by accident or on purpose, and this is how the thing ended up because of it. What exactly he did does not matter.
+no: On the day you moved in, the window in your room was already broken: it did not close. The landlord comes by and asks you about it. | 我把窗戶弄壞了。 | It was like that before you came. Nothing you did made it that way. | 我搬進來的時候，窗戶就已經壞了。
+yes: The window in your room was hard to open. You pulled at it with both hands, and now it does not close any more. The landlord asks you about it. | 我把窗戶弄壞了。 | It closed until you pulled at it; what you did ended like this → 弄壞.
+yes: You had your phone at lunch. It is not in your bag and not at the restaurant, and you don’t know where you left it. | 我把手機弄丟了。 | You left it somewhere yourself, and nobody can say how → 弄丟.
+no: On the MRT, somebody took the phone out of your bag. The woman next to you saw him do it. Tell your roommate about it. | 我把手機弄丟了。 | You did not lose it. Somebody took it from you. | 我的手機被偷走了。
+no: Your computer would not start last night, so you went to bed. This morning the screen was on again, and you had not touched it. | 我把電腦弄好了。 | It works again, but nothing you did made it work. | 我的電腦自己好了。
+yes: Your computer would not start. You tried this and that all evening, and now you can write your report on it. | 我把電腦弄好了。 | It works because of something you tried, no matter what → 弄好.
+say: You borrowed your friend’s umbrella. You pulled too hard, and now it does not open. Say sorry to him. | 對不起，我把你的雨傘弄壞了。 | 真不好意思，我不小心把你的雨傘弄壞了。
+say: You have a form in front of you. Your teacher has explained it once, and you still don’t know what goes where. Ask her for help. | 老師，這張表怎麼填，我還是弄不清楚。 | 老師，我想弄清楚這張表要怎麼填。
+
+== g32-3 | 再說
+cond: You have already given one reason for what you want or think. Now you add a second one for the same thing: not the first reason, and not one against it.
+yes: Your class is going out for dinner, and you don’t want to go. There is a test tomorrow, and the classmate you can’t stand will be there. | 我不去了，明天要考試，再說，他也會去。 | The test is one reason to stay at home, and he is the second → 再說.
+no: Your class is going out for dinner, and your best friend will be there. You have a test tomorrow morning, so you tell them that you will stay at home. | 我不去了，明天要考試，再說，他也會去。 | The test is a reason to stay at home. That your best friend goes is not one more; it is a reason to go. | 他也會去，可是我明天要考試，不能去。
+no: Your friend asks if you want to see a film tonight. You would love to, but you have to work. This is the first thing you say. | 再說，我今天晚上也沒空(kòng)。 | You have not given any reason yet, so there is nothing to add a second one to. | 對不起，我今天晚上沒空(kòng)。
+yes: Your friend asks if you want to see a film tonight. You have just told him that you don’t like films like that, and you go on. | 再說，我今天晚上也沒空(kòng)。 | One reason is given, and here comes the second → 再說.
+no: You can’t sleep when there is noise. This room is round the corner from the night market, and the rent is low. Tell your father why you did not take it. | 這個房間離夜市很近，再說，房租也不貴。 | The night market is why you said no. The low rent is a reason for the room, not one more against it. | 這個房間離夜市太近了，不過房租不貴。
+yes: You like to eat late at night. Tell your father why you want this room: the night market is round the corner, and the rent is low. | 這個房間離夜市很近，再說，房租也不貴。 | Two reasons, and both of them are for taking the room → 再說.
+say: It is Sunday, and your friend wants to go to the department store. You don’t: too many people, and you have no money left. | 我不想去，星期天人太多了，再說，我也沒錢了。 | 今天別去了吧，人那麼多，再說，我也沒錢買東西。
+say: Your roommate asks why you always buy your fruit at the same shop. Give her two reasons: the fruit, and the owner. | 那家店的水果很好吃，再說，老闆人也很好。 | 我喜歡去那裡買，水果很甜，再說，老闆也很客氣。
+
+== g32-4 | V 成
+cond: It turned into something else, or somebody took it for something else. What it really is comes first; what it became, or seemed to be, comes after 成.
+yes: Your friend said one o’clock. You came at seven, and he had gone home long ago. Tell him what went wrong. | 我把「一(yì)點」聽成「七點」了。 | He said one, and in your ears it became seven → 聽成七點.
+no: Your friend said seven o’clock. You came at one and waited for six hours. Tell him what went wrong. | 我把「一(yì)點」聽成「七點」了。 | What he really said was seven, so seven comes first. What you heard comes after 成. | 我把「七點」聽成「一(yì)點」了。
+no: You buy four pieces of cake at the shop, one for each of your friends, and put them on the table. | 我把蛋糕分成四塊了。 | They were four pieces before you bought them. You did not turn one thing into four. | 我買了四塊蛋糕。
+yes: Your friends are here, and there is only one small cake. There are four of you, and now everybody can have some. | 我把蛋糕分成四塊了。 | It was one cake, and now it is four pieces → 分成.
+no: On the MRT you waved to a man, because you thought he was your friend. It was your friend’s older brother. In the evening you tell your friend about it. | 我把你看成你哥哥了。 | The one you really saw was his brother, so the brother comes first. | 我把你哥哥看成你了。
+yes: You called out to a man, because you thought he was your friend’s older brother. He turned round, and it was your friend. You tell him why. | 我把你看成你哥哥了。 | It was your friend, and you took him for his brother → 看成你哥哥.
+say: Your friend can’t read Chinese. His landlord has sent him a long message in Chinese. Offer to put it into English for him. | 我可以幫你翻譯成英文。 | 我幫你把房東寫的話翻譯成英文吧。
+say: Yesterday you bought a blue coat. At home you saw that you like the white one better. Go back and ask the clerk. | 我想把這件藍色的換成白色的。 | 請問，這件外套可以換成白色的嗎？
+
+== g32-5 | 並不／並沒
+cond: Somebody thinks that it is so, or has just said it. It can also be what you thought yourself. Now you say that it is not so.
+yes: You come home with your school bag. Your roommate asks what you learned in class today. You were at the doctor’s all morning. | 我今天並沒有去上課。 | She thinks that you were in class, and you were not → 並沒.
+no: You are ill, and this morning your mother told you to stay in bed. She calls in the evening, and you tell her that you did what she said. | 我今天並沒有去上課。 | Your mother never thought that you went, so there is nothing to put right. | 我今天沒去上課。
+no: Your friend says how cheap the new restaurant is. You had dinner there yesterday, and you think so too. | 那家餐廳並不貴。 | You both think the same. 並 is for telling somebody that he is wrong. | 對啊，那家餐廳真的不貴。
+yes: Your friend does not want to go to the new restaurant, because he has too little money with him. You had dinner there for a hundred. | 那家餐廳並不貴。 | He thinks that it costs a lot, and it does not → 並不.
+yes: A woman asks you the way, and the two of you laugh about your Chinese. A classmate sees it and asks how long you have been friends. | 我們並不認識。 | He takes you for friends, and you are not → 並不.
+no: It is the first day of class. Your teacher says that you are all new and can’t know each other yet. You say that she is right. | 我們並不認識。 | You say the same as she does, so there is nothing to put right. | 對，我們還不認識。
+say: Your roommate is hungry and asks where dinner is. He says that you promised to cook today. You never said that. | 我並沒說今天要做飯啊。 | 我並沒有答應你今天要做晚飯。
+say: At home everybody told you that it is warm in Taipei in winter. Now it is January, and you are cold all day. Tell a friend at home. | 大家都說台北的冬天很暖和，可是我覺得並不暖和。 | 台北的冬天並不暖和，我每天都要穿外套。
+
+== g32-6 | 尤其是
+cond: What you have just said is true of the whole group. This one belongs to the group, and it is even more true of this one than of the others.
+no: It was 35 degrees on every day of this week, and Wednesday was just like the others. Tell your family about the week. | 這個星期每天都很熱，尤其是星期三。 | Wednesday was no hotter than the other days, so there is no reason to name it. | 這個星期每天都一樣熱。
+yes: It was 34 degrees every day this week, and on Wednesday it was 38. Tell your family about the week. | 這個星期每天都很熱，尤其是星期三。 | All the days were hot, and Wednesday was hotter than the rest → 尤其是.
+yes: Your roommate cooks every evening, and you never leave anything. When she makes beef soup, you have three bowls. | 她做的菜我都喜歡，尤其是牛肉湯。 | You like all of it, and the soup even more → 尤其是.
+no: Your roommate cooks every evening, and you never leave anything. Only her beef soup you can’t eat: it is far too salty for you. | 她做的菜我都喜歡，尤其是牛肉湯。 | You like everything but the soup. It is the exception, not the best of them. | 除了牛肉湯以外，她做的菜我都喜歡。
+no: Your friend’s parents and his sister are all quite small. His little brother hits his head on every door. | 他們家的人都很高，尤其是弟弟。 | The others are not tall, so the first half is not true of the family. | 他們家只有弟弟很高。
+yes: Your friend’s parents and his sister are all over 180. His little brother hits his head on every door. | 他們家的人都很高，尤其是弟弟。 | The whole family is tall, and he is taller than all of them → 尤其是.
+say: A classmate asks what you find hard about Chinese. It is all hard for you, and nothing is as hard as writing the characters. | 我覺得中文很難，尤其是寫字。 | 什麼都很難，尤其是寫字，我每天都要寫很久。
+say: A friend wants to visit your home town and asks about the weather. It rains a lot all year, and in May it rains every day. | 我們那裡常常下雨，尤其是五月。 | 那裡的雨很多，尤其是五月，每天都要帶傘。
+
+== g32-7 | 只好
+cond: There was no other choice, and the reason has been said first. You would rather have done something else: if you wanted to do it, it is not 只好.
+yes: You and your friends wanted to climb a mountain today, and then it began to pour. Your mother calls and asks what you are doing. | 外面下大雨，我只好在家看電影。 | You wanted to be on the mountain, and the rain left you only this → 只好.
+no: You have looked forward all week to a whole day at home with your films. It is pouring outside. Your mother calls and asks what you are doing. | 外面下大雨，我只好在家看電影。 | This is just what you wanted to do all week. 只好 says that you wanted something else. | 外面下大雨，我正好可以在家看電影。
+no: You have just told your roommate about breakfast at the hotel: eggs, rice, soup, bread, as much as you wanted. You love bread. You go on and tell her what you had. | 我只好吃麵包。 | You could have anything, and you took what you love. | 我吃了我最喜歡的麵包。
+yes: You have just told your roommate that the eggs, the rice and the fruit were all gone this morning. You go on and tell her what you had. | 我只好吃麵包。 | The reason has been said, and bread was all there was → 只好.
+yes: You tried on two coats and loved the wool one, but you did not have that much money. Your sister asks about the one you bought. | 那件太貴了，我只好買這件。 | You wanted the other one and could not pay for it → 只好.
+no: You tried on two coats. The wool one cost too much, and you looked terrible in it. You loved the other one at once. Your sister asks about it. | 那件太貴了，我只好買這件。 | This is the coat you wanted. 只好 tells her that you wanted the other one. | 那件太貴了，再說，我比較喜歡這件。
+say: You ran down with the rubbish, and the truck was just driving off. Your roommate asks why the bags are back in the kitchen. | 垃圾車已經走了，我只好把垃圾拿回來。 | 我下樓的時候，垃圾車已經走了，我只好明天再丟。
+say: You had tickets for a concert with two friends. Both of them got ill, and you don’t like going alone. Tell a classmate how it went. | 他們兩個都生病了，我只好自己去。 | 朋友都生病了，沒有人可以跟我去，我只好一個人去。

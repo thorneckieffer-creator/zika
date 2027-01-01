@@ -1,0 +1,84 @@
+# lesson: B3 L5
+
+== g35-1 | V 滿
+cond: The place has no room left, or feels that way: it is full of the thing, or covered with it.
+yes: You look for a free chair in the café and find not even one. People are standing with their cups in their hands. | 咖啡店裡坐滿了人。 | Not one free chair: the place is full → 坐滿.
+no: It is a quiet morning in a big café. Three people are reading, each at their own table. | 咖啡店裡坐滿了人。 | Three people do not fill a big café. 滿 needs a place with no room left. | 咖啡店裡坐著三個人。
+yes: You come home with your dinner. Your roommate’s things are everywhere on the table, and you can’t put your bowl down. | 桌子上放滿了她的東西。 | No room even for a bowl: the table is covered → 放滿.
+no: You come home and sit down to eat at the table. Your roommate left her phone and a pen at the other end. | 桌子上放滿了她的東西。 | A phone and a pen leave plenty of room. 放滿 says the table is covered. | 桌子上放著她的手機跟筆。
+no: Your little sister loves a band. She put one photo of them on her wall, over the bed. | 她的牆上貼滿了那個樂團的照片。 | One photo does not cover a wall. | 她的牆上貼了一張那個樂團的照片。
+say: You were late today. Tell your teacher what the MRT was like: there was no room to move. | 捷運上擠滿了人，我差一點上不去。 | 今天早上捷運上擠滿了人，所以我遲到了。
+say: Your friend asks why you bring such a heavy bag to school. Every bit of space in it is books. | 我的包包裡裝滿了書。 | 因為我的包包裡裝滿了書，所以很重。
+say: It is the weekend. Tell a friend on the phone why you can’t have lunch at the noodle shop: no free tables. | 那家麵店坐滿了人，我們去別的地方吃吧。 | 店裡坐滿了人，要等半個小時。
+
+== g35-2 | V 出
+cond: Something is there now that was not there before: somebody thought of it, wrote it or made it.
+no: On Monday you told your roommate what you were going to cook for your friends. Today she asks you what it was, and it has gone right out of your head. | 我想不出來要做什麼菜。 | You had the plan already and lost it. That is 想不起來; 出來 is for something new. | 我想不起來要做什麼菜了。
+yes: Friends are coming for dinner. You have been thinking for an hour, and there is still no plan. | 我想不出來要做什麼菜。 | There never was a plan; you have to make one up → 想不出來.
+yes: A band of students had no songs of their own in January. By March they had three. | 他們兩個月就寫出了三首歌。 | The songs did not exist before they wrote them → 寫出.
+no: You met a neighbour on the stairs and could not remember his name. In the shower this morning it came back to you. | 我想出來了！ | You knew the name before, and it came back: 想起來. 想出來 is for something new. | 我想起來了！
+yes: At lunch your friend gave you a riddle. You have been thinking about it all day, and in the shower you suddenly have the answer. | 我想出來了！ | Nobody told you; the answer is new, and you found it yourself → 想出來.
+say: Your class needs a name for its team. Tell the others you have been thinking all evening and still have nothing. | 我想了一個晚上，還是想不出好名字。 | 好名字太難想了，我想了一個晚上都想不出來。
+say: You can read a character, but when you pick up the pen nothing comes. Tell your teacher. | 這個字我看得懂，可是寫不出來。 | 老師，這個字我會念，可是我寫不出來。
+
+== g35-3 | 不如
+cond: The second thing is the better one. Say A 不如 B only when you would choose B.
+yes: It is an hour on foot to your school, and ten minutes by bus. A classmate asks how he should go. | 走路去不如坐公車去。 | The bus is the better choice, and it comes second → 不如.
+no: You and your classmate have seen each other’s rooms. Both are small, and yours is a little bigger. You compare the two. | 我的房間不如你的大。 | That says his is the bigger one. Yours is, so the two have to change places. | 你的房間不如我的大。
+no: Two shops sell beef noodles. You have tried both, and you could not say which is better. | 這家的牛肉麵不如那家的。 | 不如 says the second one is better. You think they are the same. | 這家的牛肉麵跟那家的一樣好吃。
+yes: Last week you had great beef noodles at a shop near your house. Now you are eating some at another shop, and they are just all right. Tell your friend at the table. | 這家的牛肉麵不如那家的。 | The ones from last week are better, and that shop comes second → 不如.
+no: You can walk to school in five minutes. The bus takes fifteen. A classmate asks how he should go. | 走路去不如坐公車去。 | That tells him to take the bus. Walking is the better choice, so it comes second. | 坐公車去不如走路去。
+say: Your friend wants to take a taxi at six in the evening, when all the roads are jammed. You think the MRT is better. | 現在坐計程車不如坐捷運。 | 坐計程車不如坐捷運快，現在到處都塞車。
+say: You tried to cook your mother’s dish. It was all right, but hers is better. | 我做的菜不如我媽媽做的。 | 我做的不如媽媽做的好吃。
+
+== g35-4 | 再不…就…了
+cond: It has not happened yet and there is still time. If it stays that way, something bad follows soon, and the bad thing goes after 就.
+yes: The last MRT leaves in ten minutes. You are still at the restaurant, and your friend is ordering tea. | 再不走就來不及了。 | There are ten minutes left, and trouble if you stay → 再不.
+no: You run to the MRT station. The lights are off and the last train left half an hour ago. | 再不走就來不及了。 | The train is gone. 再不 is a warning while there is still time. | 來不及了，最後一班車已經走了。
+no: It is nine in the evening. Your roommate has slept ten hours every night this week, and she goes to bed at ten today too. | 你再不睡覺就要生病了。 | She sleeps enough, so nothing bad is on its way. 再不 warns of trouble. | 你今天也早一點睡吧。
+yes: Your roommate has slept three hours a night this week. It is two in the morning and she is still on her phone. | 你再不睡覺就要生病了。 | Three hours a night cannot go on; the trouble comes after 就 → 再不.
+yes: Two tickets are left for the concert. Your friend has been looking at the page for twenty minutes. | 你再不買，票就要賣光了。 | He can still buy, and they will be gone soon → 再不.
+say: Your classmate has a report for tomorrow and has not started. It is already eight in the evening. Warn him. | 你再不寫報告，明天就來不及了。 | 你再不開始寫，今天晚上就不能睡了。
+say: You have been waiting for your friend for half an hour. Tell him on the phone what you will do if he is not here soon. | 你再不來，我就要走了。 | 你再不來，我就自己先去吃飯了。
+
+== g35-5 | V 掉
+cond: It is gone: thrown out, eaten up, sold, washed out. Or it is off, like a light or the AC. If some of it is left, or it still runs, it is not 掉. (壞掉 is another use: a change for the worse.)
+no: There was a lunch box for you. You ate half of it, and the other half is for tonight. | 我把便當吃掉了。 | Half of it is still there. 吃掉 says it is all gone. | 這個便當我只吃了一半。
+yes: There were two lunch boxes on the table. Your brother asks where his is. You were very hungry. | 我把便當吃掉了。 | Nothing of it is left → 吃掉.
+no: The AC was too cold. You turned it from high to low, and it is still running. | 我把冷氣關掉了。 | It is still running. 關掉 says it is off. | 我把冷氣關小了。
+yes: You had coffee on your white shirt. You washed it twice, and now the shirt is as white as before. | 衣服上的咖啡洗掉了。 | The coffee is gone from the shirt → 洗掉.
+no: You had coffee on your white shirt. You washed it twice, and everybody can still see where it was. | 衣服上的咖啡洗掉了。 | You washed it, but the coffee is still there. 洗掉 says it is gone. | 衣服上的咖啡洗不掉。
+say: Your mother asks where your old shoes are. They were broken, so they went out with the rubbish yesterday. | 鞋子壞了，我昨天把它丟掉了。 | 那些舊鞋子，我昨天都丟掉了。
+say: You are the last one to leave the classroom. Your teacher reminds you about the lights and the AC; say you did it. | 老師，電燈跟冷氣我都關掉了。 | 我已經把電燈跟冷氣都關掉了。
+
+== g35-6 | 居然
+cond: You did not expect it. What you knew before made you think the opposite.
+yes: Your classmate skips half the classes and never opens a book. Today he got full marks in the test. | 他居然考了一百分。 | From what you knew of him, nobody would have guessed it → 居然.
+no: Your classmate studies six hours a day and has had full marks in every test so far. Today he has them again. | 他居然考了一百分。 | From him this is just what everybody expects. 居然 is for what you did not expect. | 他又考了一百分。
+no: It is August in Taipei. It was 36 degrees yesterday, and it is 36 degrees today. | 今天居然這麼熱。 | August in Taipei is always like this, so there is nothing to be surprised about. | 今天還是這麼熱。
+yes: It is January in Taipei. Yesterday you needed your thick coat, and today you are sweating in a T-shirt. | 今天居然這麼熱。 | After yesterday you thought it would be cold → 居然.
+yes: That shop is open day and night, every day of the year. Tonight you go down to buy milk, and the door is locked. | 那家店居然關門了。 | It never closes, so you never thought of it → 居然.
+no: That shop closes at nine every evening, and you have known it for years. You walk past at ten, and it is dark inside. | 那家店居然關門了。 | It is just what you knew before. 居然 is for what you did not expect. | 那家店已經關門了。
+say: Your friend told everybody he can’t sing. At KTV he sang better than all of you. Tell another friend about it. | 他說他不會唱歌，居然唱得比大家都好。 | 沒想到他居然唱得那麼好！
+say: You told your roommate three times about your exam today. She had loud friends over until two in the morning. Tell a classmate. | 我今天有考試，我室友昨天晚上居然請朋友來聊天，聊到兩點。 | 她知道我今天要考試，昨天晚上居然還請朋友來家裡。
+
+== g35-7 | 既然…就…
+cond: You both know the fact already. What follows is what to do about it: a decision, advice, or a question. It is not the reason why something happened.
+yes: You and two friends have your shoes on to go and play ball. You all look out of the window, and it is pouring. | 既然下雨了，我們就不去打球了。 | All of you can see the rain, and a decision follows → 既然.
+no: On Monday your teacher asks why you were not at the ball game on Saturday. She was not in Taipei that day. | 既然下雨了，我們就不去打球了。 | She asks for the reason of something that is over. 既然 goes on to a decision. | 因為下雨，所以我們沒去打球。
+no: It is Monday, ten o’clock. Your little brother is still in bed, because he lay awake until five. His teacher phones and asks why he is not in class. | 既然他昨天晚上沒睡好，就讓他多睡一點吧。 | She asks why. That sentence says what to do, not the reason. | 因為他昨天晚上沒睡好，所以今天沒去上課。
+yes: It is Sunday, ten o’clock. You and your mother both know that your little brother lay awake until five. She asks if she should get him up. | 既然他昨天晚上沒睡好，就讓他多睡一點吧。 | You both know about his night, and then comes what to do → 既然.
+yes: You are both looking at the drinks. Your friend has just told you that she never drinks coffee. | 既然你不喝咖啡，我們就喝茶吧。 | Her own words, then a suggestion → 既然.
+say: Your friend has walked all the way to your house to return a book, and wants to leave at once. Invite her for dinner. | 既然來了，就在我家吃飯吧。 | 你既然來了，就吃了飯再走吧。
+say: Your classmate has said three times that he hates his new phone. He bought it yesterday and can still return it. Advise him. | 你既然那麼不喜歡，就拿去退吧。 | 既然你不喜歡這支手機，為什麼不拿去退？
+
+== g35-8 | V 個不停
+cond: It goes on and on without a break, and often people have had enough of it. It is something that can go on, like talking, laughing or raining. It is not a wish or a request.
+yes: It has been raining since Tuesday. Today is Saturday, and none of your clothes are dry. | 雨下個不停，真麻煩。 | Five days without a break, and you are tired of it → 下個不停.
+no: At noon it rained for ten minutes. You waited in a shop, and then the sun came out. | 雨下個不停，真麻煩。 | It stopped after ten minutes. 個不停 says that it does not stop. | 剛剛下了十分鐘的雨。
+no: Your phone rang once in the library. You picked it up at once, and it was quiet again. | 我的手機響個不停。 | It rang once. 個不停 needs it to go on and on. | 我的手機響了一下。
+yes: You are in class. Your family has called five times in a row, and everybody is looking at you. | 我的手機響個不停。 | Again and again, and everybody has had enough → 響個不停.
+no: Your friend tells you about her trip, and you love it. She stops and asks if you want to hear the rest. | 你一直說個不停。 | That says she talks and talks, and you have had enough. You want her to go on: 說下去. | 你說下去吧，我想聽。
+yes: Your roommate has been on the phone next to you for two hours. You have a test tomorrow and can’t read one page, so you tell him. | 你一直說個不停。 | Two hours without a break, and you have had enough → 說個不停.
+say: Two people next to you at the cinema talked through the whole film. Tell your friend afterwards. | 旁邊那兩個人說個不停，我都聽不到電影在說什麼。 | 看電影的時候，旁邊的人說個不停，真討厭。
+say: Your cousin has found a new game. He sits down after dinner, and at two in the morning he is still at it. | 他玩遊戲玩個不停，兩點了還不睡覺。 | 他一玩遊戲就玩個不停，半夜兩點了還在玩。

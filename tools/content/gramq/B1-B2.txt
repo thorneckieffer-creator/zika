@@ -1,0 +1,263 @@
+# lesson: older
+
+== n15-2 | 把…了
+cond: You both know which thing it is, and you tell what was done to it, or will be, so that it ends up gone or different.
+yes: There was one bowl of noodles left, and it was for your brother. He comes home hungry and asks where it is. | 我把牛肉麵吃了。 | He knows which bowl, and now it is gone → 把.
+no: It is two in the afternoon. A classmate asks what you had for lunch. | 我把牛肉麵吃了。 | He has not heard of any noodles. 把 is for a thing you both have in mind. | 我吃了牛肉麵。
+yes: You are going home for good next month. A friend points at the bike in front of your house and asks about it. | 我想把腳踏車賣了。 | You both see the bike, and soon it will be gone → 把.
+no: You want to open a shop next year. A friend asks what you are going to sell. | 我想把腳踏車賣了。 | There is no bike that you both have in mind, and 把 needs one. | 我想賣腳踏車。
+yes: You made a birthday card for a friend. She laughs and shows you her name: one of the characters is not hers. | 對不起，我把你的名字寫錯了。 | You both look at her name, and you say what happened to it: written wrong → 把.
+say: Your roommate asks where your old computer is. Somebody gave you NT$3,000 for it yesterday. | 我昨天把舊電腦賣了。 | 我已經把那台舊電腦賣了。
+say: Your roommate’s tea was on the table. You were not thinking, and now the cup is empty. Tell her before she asks. | 對不起，我把你的茶喝了。 | 不好意思，我把你的茶喝完了。
+
+== n21-4 | 把…到／在／給
+cond: You both know which thing it is. Somebody moves it or gives it away, and you say where it ends up, or who gets it.
+yes: Your roommate left her phone in the bathroom. You took it out of there, and now she asks where it is. | 我把你的手機放在桌子上了。 | You moved it, and you say where it is now → 把…放在.
+no: Your roommate can’t find her phone. You see it lying on the table, and you have not touched it. | 我把你的手機放在桌子上了。 | It was there already. That sentence says you are the one who put it there. | 你的手機在桌子上。
+yes: There was a cake in the kitchen this morning. Your roommate comes home and asks where it went. | 我把蛋糕送給房東了。 | You both know the cake, and you say who has it now → 把…給.
+no: It was your landlord’s birthday last week. A classmate asks if you gave her anything. | 我把蛋糕送給房東了。 | Your classmate knows of no cake. 把 is for a thing you both have in mind. | 我送了她一個蛋糕。
+say: A friend helps you move. He is holding your chair and asks where you want it. It should go next to the door. | 請你把椅子放在門旁邊。 | 麻煩你把那張椅子放在門旁邊，謝謝。
+say: Your classmate was ill, and your teacher gave you a book for her. She has it now. Tell your teacher. | 老師，我把書拿給她了。 | 我昨天晚上就把那本書拿給她了。
+
+== g8-3 | 比較
+cond: There is something to compare with, and this one has more of it.
+yes: There are two noodle shops by your school, and you have eaten in both. A friend asks where to go. | 那家麵店比較好吃。 | Two shops, and one of them is better → 比較.
+no: Your grandmother’s village has one noodle shop and no other place to eat. A visitor asks where he can have lunch. | 那家麵店比較好吃。 | There is only one place, so there is nothing to compare it with. | 那裡有一家麵店，很好吃。
+yes: You look at two rooms with your roommate. One has space for two beds, the other for one. She asks about the first. | 這個房間比較大。 | It has more space than the other one → 比較.
+no: You look at two rooms with your roommate. They are the same size, and only the windows are different. | 這個房間比較大。 | Neither is bigger than the other. 比較 needs one that has more. | 這兩個房間一樣大。
+yes: A friend makes tea and coffee, and asks which you want. You drink both, but you would take the tea. | 我比較喜歡喝茶。 | You have two to compare, and you like one of them more → 比較.
+say: A friend asks if he should take the bus or the MRT to the night market. Tell him what you think. | 坐捷運比較快。 | 我覺得坐捷運比較好，公車太慢了。
+say: Your teacher asks what is harder for you, reading or writing. | 我覺得寫字比較難。 | 看書還可以，寫字比較難。
+
+== g27-3 | 變
+cond: It was not like this before, and now it is. The quality comes right after 變; if 很, 非常 or 越來越 comes first, it is 變得.
+yes: You have not seen your cousin for two years. He used to come up to your shoulder, and now you look up at him. | 他變高了。 | He was short before, and you see the change → 變.
+no: Your classmate brings his brother, and you have never met him. His head nearly touches the top of the door. | 他變高了。 | You did not know him before, so you can’t speak of a change. | 他很高。
+yes: You have eaten here for years. A bowl of noodles was NT$80 last month, and now it is NT$200. | 這家店的麵變得很貴。 | It was cheap before, and now it is not → 變得很貴.
+no: You are in this shop for the first time. A small bowl of noodles is NT$400. | 這家店的麵變得很貴。 | You don’t know what it was before. You only know that it is a lot. | 這家店的麵很貴。
+no: Your classmate sang and danced in the first hour of school, and she has done it in every class since. | 她變得很活潑。 | She was like this from the first day, so nothing has changed. | 她一直很活潑。
+say: A friend has been running every day. You meet again after three months, and all her clothes are too big for her. | 你變瘦了！ | 三個月不見，你變得很瘦。
+say: When you moved in, there was one old shop on your street. Now there are six, and people come every evening. | 這條路變熱鬧了。 | 我家附近變得越來越熱鬧。
+
+== n19-4 | 算
+cond: It comes close enough to be called that: cheap, cold, one of us. You are not saying which of two has more of it. For “not really”, 不 goes in front, and no 是 after it.
+yes: Most rooms near your school are about NT$12,000 a month. A friend shows you one for NT$7,000. | 這個房間算便宜。 | For that part of town, anybody would call it cheap → 算便宜.
+no: Two rooms are free on your street. Both cost twice what everybody else there pays, and the second is a little less than the first. | 這個房間算便宜。 | It costs less than the other one, but nobody would call it cheap. | 這個房間比較便宜，可是還是太貴了。
+yes: He never signed up and pays nothing, but he sits in on every class and does all the homework. Someone asks who he is. | 他也算我們班的同學。 | He is not on the list, but he comes close enough → 算.
+no: He signed up in August, paid for the term, and has been in class every day. Someone asks who he is. | 他也算我們班的同學。 | He simply is one. 算 is for somebody who comes close to it. | 他是我們班的同學。
+yes: He can order food and ask the way, but he stops to think after every three words. His new boss asks you about his Chinese. | 他(Tā)的中文不(bú)~算流利。 | It is not enough to be called fluent; 不 goes in front, with no 是 → 算.
+say: It is 20 degrees in January. A friend asks on the phone if Taipei is cold now, and you don’t really think so. | 我(Wǒ)覺得今天不(bú)~算冷。 | 不(Bú)~算冷，穿兩件衣服就好了。
+say: A bowl of noodles is NT$100 nearly everywhere. At your shop it is NT$60. A friend asks what you think of the price. | 六十塊算便宜。 | 我覺得六十塊算很便宜。
+
+== g26-1 | 被
+cond: Somebody or something else did it, and the one it happened to had no say in it. You tell it from the side of that one. Mostly it is bad news.
+yes: You kept your last piece of bread for breakfast. In the morning it is gone, and your roommate says sorry. | 我的麵包被室友吃了。 | She did it, and it is bad luck for you → 被.
+no: Your roommate came home late and hungry. You gave her your bread and were glad to help. Tell your mother about it. | 我的麵包被室友吃了。 | You gave it to her yourself. 被 makes it sound like something she did to you. | 我把麵包給室友吃了。
+yes: You leave your phone on the table in a café and go to get some water. You come back, and the table is empty. | 我的手機被人拿走了。 | Somebody did that to you → 被.
+no: On the MRT you find two phones in your bag: your own, and one that looks just like it. You took it off a café table by mistake. Tell your friend. | 我的手機被人拿走了。 | You are the one who took something. The one who lost it has to stand before 被. | 別人的手機被我拿走了。
+say: You were on the phone with a friend and said bad things about your landlord. Then you saw her behind you. Tell your roommate. | 我說的話都被房東聽到了。 | 我在電話裡說房東的壞話，被她聽到了。
+say: You came twenty minutes late for the third time this week, and your teacher was angry. Tell your roommate about it. | 我今天被老師罵了。 | 我又遲到了，所以被老師罵了。
+
+== n11-2 | 就
+cond: It came sooner, or took less time, than one would think. The time goes before 就.
+yes: You asked your friend to come at seven. At half past six somebody is at the door, and it is him. | 他六點半就到了。 | That is half an hour early → 就.
+no: You asked your friend to come at six. You have been waiting for half an hour when he walks in. | 他六點半就到了。 | He is late. 就 makes it sound early. | 他六點半才到。
+yes: Your teacher gives the class an hour to write a page of characters. You put down your pen long before the others. | 我十分鐘就寫完了。 | Ten minutes is short for that → 就.
+no: The class had to write one line of characters. The others needed a minute, and everybody had to wait for you. | 我十分鐘就寫完了。 | Here ten minutes was long. 就 makes it sound short. | 我寫了十分鐘才寫完。
+say: A friend thinks you live far from the school. It is one stop on the MRT. | 很近，坐捷運一站就到了。 | 不遠，坐捷運兩分鐘就到我家了。
+say: Class is at nine. Your classmate was in the room at six this morning. Tell a friend about it. | 他今天早上六點就來了。 | 我們九點上課，可是她六點就到教室了。
+
+== n18-4 | 才
+cond: It came later, or took longer, than one would think. Before a number: it is less than one would think.
+yes: Your roommate is always in bed by nine. Last night a friend called, and she turned off the light at midnight. | 她昨天十二點才睡覺。 | For her that is very late → 才.
+no: Your roommate never goes to bed before three. Last night she had a cold and turned off the light at midnight. | 她昨天十二點才睡覺。 | For her that is early. 才 makes it sound late. | 她昨天十二點就睡覺了。
+yes: A bowl of noodles is NT$120 everywhere near your school. Today you found a shop where you pay half. | 這碗麵才六十塊。 | It is less than you would think → 才.
+no: Last week this bowl of noodles was NT$40. Today they want NT$60, and you are not happy about it. | 這碗麵才六十塊。 | You find it a lot. 才 makes it sound like little. | 這碗麵要六十塊。
+say: Class is at nine. Your classmate walked in at ten. Tell a friend about it. | 他今天十點才到教室。 | 我們九點上課，他十點才來。
+say: A shop owner thinks you have been learning Chinese for years. It has been three months. | 沒有，我才學了三個月。 | 謝謝！我學中文才三個月。
+
+== n10-5 | 因為…所以…
+cond: The first thing is so, and it is what made the second one happen.
+yes: You tried on a coat and loved it. Then you saw the price, and you put it back. | 因為太貴，所以我沒買。 | The price is what stopped you → 因為…所以.
+no: The coat was NT$20,000, and your father was happy to pay for it. You could not close it, and you put it back. | 因為太貴，所以我沒買。 | It did cost a lot, but that is not what stopped you. The size is. | 因為太小，所以我沒買。
+yes: Your bus to the mountain leaves in an hour. It is pouring, and everybody has just said no. | 因為下雨，所以我們不去爬山了。 | It is raining, and that is what stopped you → 因為…所以.
+no: You want to go to the mountain on Saturday. Today is Monday, and nobody knows about the weather yet. | 因為下雨，所以我們不去爬山了。 | There is no rain yet; it may never come. 因為 needs something that is so. | 如果下雨，我們就不去爬山。
+say: Your teacher asks why you were not in class on Monday. You had a cold. | 因為我感冒了，所以星期一沒來。 | 老師，因為我生病了，所以沒來上課。
+say: A friend asks why you have dinner at the night market every day. Your place has no kitchen. | 因為我家沒有廚房，所以我每天都去夜市吃飯。 | 因為我不能在家做飯，所以晚飯都在夜市吃。
+
+== n22-3 | 為了
+cond: It is a goal: something you want, and you do the other thing to get it. What was there before and made you do it is 因為.
+yes: There is a bus, and it is faster. But your doctor wants you to move more, and so do you. | 為了健康，我每天走路去學校。 | Being healthy is what you are after → 為了.
+no: No bus and no MRT goes to your school. You hate walking, and your feet hurt every evening. | 為了健康，我每天走路去學校。 | You walk because there is no bus, not to be healthy. | 因為沒有公車，所以我每天走路去學校。
+yes: You want a scooter next year. Eating out costs a lot, and you put away every dollar you can. | 為了買機車，我每天自己做飯。 | The scooter is what you are after → 為了.
+no: You bought a scooter last month and paid for all of it. Now there is no money left for eating out. | 為了買機車，我每天自己做飯。 | You have the scooter already, so it is no goal any more. It is the reason: 因為. | 因為買了機車，沒有錢了，所以我每天自己做飯。
+no: His company sent him to Taipei. He did not know one word of Chinese, and he took his first class a year later. | 為了學中文，他搬到台北了。 | He moved because of his job. Chinese was not what he was after. | 他搬到台北以後才開始學中文。
+say: Your friends are going to KTV tonight. You have an exam tomorrow, and you want to do well. Say no to them. | 為了明天的考試，我今天晚上不能去唱歌。 | 為了考一百分，我今天晚上要在家念書。
+say: Your parents work until late every evening and send you the money for your school. Say what they do it for. | 為了我的學費，我爸媽每天都工作到很晚。 | 為了讓我念書，我爸爸媽媽每天都很晚才回家。
+
+== n22-1 | 以為
+cond: Somebody believed it, and it was not so. The one who says it knows that now.
+yes: For a month you have ordered only vegetables for your friend. Today he orders beef and asks why you never do. | 我以為你不吃肉。 | He does eat meat, and now you know → 以為.
+no: Your friend never eats meat, and he told you so long ago. He sees that there is only tofu on the table and thanks you. | 我以為你不吃肉。 | You were right: he eats none. 以為 says that you were wrong. | 我知道你不吃肉。
+yes: You were up until three with your books. In the morning your teacher tells you that it is next week. | 我以為今天要考試。 | It is not today, and now you know → 以為.
+no: Your teacher has told you three times, and it is on the board. A classmate who was away all week asks what is on today. | 我以為今天要考試。 | There is an exam, and you know it. 以為 says that you were wrong. | 今天要考試。
+yes: A new student walks up to you, calls you “teacher” and gives you his homework. You are a student too. Tell a friend. | 他以為我是老師。 | He believed it, and it is not so → 以為.
+say: You and a friend stand in front of a dark shop at eight in the evening. You were sure it was open until nine. | 我以為這家店九點才關門。 | 我以為他們開到九點。
+say: Your friend told you that she was going back to Japan last week. Now she is standing in front of you. | 你怎麼在這裡？我以為你回日本了。 | 我以為你已經回國了！
+
+== n22-2 | 要不然
+cond: First you say what has to be done. What follows is the bad thing that comes if it is not done. (要不然 in front of another idea, 要不然我們明天去吧, is a different use.)
+yes: It is ten in the evening. Your roommate wants to sleep early, and she is making her third cup. | 你別再喝咖啡了，要不然會睡不著(zháo)。 | If she goes on drinking, she lies awake: a bad thing → 要不然.
+no: Your roommate has to work all night and must not fall asleep. At ten she makes her third cup. | 你別再喝咖啡了，要不然會睡不著(zháo)。 | Tonight she wants to stay awake, so nothing bad follows. | 你多喝一點咖啡，今天晚上不能睡覺。
+yes: Class starts in ten minutes. The bus takes half an hour. | 我們坐計程車去吧，要不然會遲到。 | If you take the bus, you are late: a bad thing → 要不然.
+no: Class starts in fifteen minutes. Nothing is moving on the road, and the MRT is right in front of you. | 我們坐計程車去吧，要不然會遲到。 | The taxi is what makes you late. What you say first has to be the way out. | 我們坐捷運去吧，要不然會遲到。
+say: The noodle shop closes at two. It is ten to two, and your friend is still looking at his phone. | 快一點，要不然麵店就關門了。 | 我們快走吧，要不然就吃不到麵了。
+say: It is midnight, and your roommate is singing. Your landlord lives upstairs, and she gets angry easily. | 你小聲一點，要不然房東會生氣。 | 別唱了，要不然房東會來罵我們。
+
+== n18-3 | 想起來
+cond: You knew it once, and it went out of your head. Now it is back, or it will not come back.
+yes: You ate somewhere very good last year. All morning you have tried to tell a friend what it was called. On the MRT you have it. | 店的名字，我想起來了！ | You knew it last year, and now it is back → 想起來.
+no: You and two friends are going to open a tea shop, and you have no name for it yet. In the shower you have a good idea. | 店的名字，我想起來了！ | There was no name before. 想起來 brings back something you once knew. | 我想到一個很好的名字！
+yes: You wrote this character ten times last week. In the exam your hand stopped. On the MRT home you see it in front of you again. | 那個字怎麼寫，我想起來了。 | You knew it last week, and now it is back → 想起來.
+no: There was a character in the exam that you had never seen. After class your teacher shows you how to write it. | 那個字怎麼寫，我想起來了。 | You never knew it before, so there was nothing to bring back. | 那個字怎麼寫，我現在知道了。
+yes: A man says hello to you, and you don’t know who he is. Then he laughs, and you see last summer in Tainan again. | 我想起來了，我們在台南見過。 | You had met him, and now it is back → 想起來.
+say: You have been looking for your umbrella all day. Now you know: you left it at the noodle shop. | 我想起來了，雨傘在麵店！ | 我想起來了！我把雨傘忘在麵店了。
+say: This morning you could not tell a friend what your first Chinese teacher was called. In the evening you have it. Call your friend. | 我想起來了，她姓王！ | 老師的名字，我想起來了！
+
+== n16-3 | V 著
+cond: It is so already and goes on without a change: he is sitting, it is open, it is in his hand, a smile is on his face. Sitting down, opening and putting on come before that.
+yes: He came to class straight from the shop. Everybody is looking at his back, where the price is still hanging. | 他穿著一件新衣服。 | It is on him, and it stays on → 穿著.
+no: You are waiting for him in the shop. One of his arms is in, and he can’t find the hole for the other one. | 他穿著一件新衣服。 | He is still putting it on. 著 is for when it is on. | 他還在穿衣服。
+yes: He could not keep his face straight from the first word to the last. | 他笑著告訴我這件事。 | The smile was there the whole time → 笑著.
+no: He told you everything with a very long face. Ten minutes later you both had to laugh about it. | 他笑著告訴我這件事。 | The laugh came later. 著 says it was there while he talked. | 他說完以後，我們都笑了。
+no: You are running for the MRT. The doors are moving, and there is still just enough space to jump in. | 門關著。 | They are still moving. 著 is for when they are shut and stay that way. | 門要關了！
+say: There are no chairs at a food stall in the night market. Tell your mother how everybody eats there. | 大家都站著吃。 | 那裡沒有椅子，所以我們都站著吃麵。
+say: A friend is going to meet your sister at the café and asks how he will know her. She will have a red umbrella in her hand. | 她手裡拿著一把紅色的雨傘。 | 你找一個拿著紅色雨傘的人。
+
+== n23-7 | V 下去
+cond: It has begun already, and it goes on from here.
+yes: You have had Chinese class for a year. Your parents ask if that is enough for you, and it is not. | 我想學下去。 | You are in the middle of it, and you go on → 學下去.
+no: You have never had a Chinese class. You would like to have your first one in September. | 我想學下去。 | You have not begun yet, so there is nothing to go on with. | 我想開始學中文。
+yes: You are half an hour into it. It is so bad that you pick up your bag and walk to the door. | 這部電影我看不下去了。 | You had begun, and you could not go on → 看不下去.
+no: You have been waiting for this film all week. You get to the cinema, and every ticket is sold. | 這部電影我看不下去了。 | You have not seen one minute of it. 看不下去 is stopping in the middle. | 今天看不到這部電影了。
+no: You and a friend have just walked up to the bus stop. The sign says forty minutes, and class starts in twenty. | 我們不能再等下去了。 | You have only just come, so you have not been waiting yet. | 我們別等公車了，坐計程車去吧。
+say: You work in a café. The money is not much, but you like it. Your mother asks if you want to stop. | 我喜歡這個工作，想做下去。 | 雖然錢不多，可是我還想做下去。
+say: Your friend is in the middle of a good story. She stops and asks if you are tired. You want to hear the rest. | 我不累，你說下去。 | 很有意思，我想聽下去！
+
+== n16-4 | 一邊…一邊…
+cond: One person does two things at the same time. It can be one evening, or the same few years, like work and school.
+yes: You are in the kitchen. There is soup on the stove, and your favourite band is on the radio. | 我一邊做飯，一邊聽音樂。 | The two go on together → 一邊…一邊.
+no: You cook in a quiet kitchen. After dinner you lie down on your bed and put on your favourite band. | 我一邊做飯，一邊聽音樂。 | One comes first and the other later, not together. | 我先做飯，再聽音樂。
+yes: He has class every morning. In the afternoon he works in a shop. | 他一邊念書，一邊打工。 | In the same months he does both → 一邊…一邊.
+no: He finished school in June. In July he found work in a shop. | 他一邊念書，一邊打工。 | School was over when the work began. | 他念完書才去工作。
+no: Your parents are at home. Your mother is having dinner in the kitchen, and your father is in front of the TV. | 他們一邊吃飯，一邊看電視。 | Each of them does one thing. 一邊…一邊 is the same person doing both. | 媽媽在吃飯，爸爸在看電視。
+say: Your roommate walks across the road with her eyes on her phone. Say something to her. | 你別一邊走路，一邊看手機。 | 不要一邊走路一邊看手機！
+say: Your teacher asks what dinner is like in your family. Nobody is quiet for a minute. | 我們一邊吃飯，一邊聊天。 | 我們家的人都喜歡一邊吃飯一邊說話。
+
+== n19-1 | 除了…都／還…
+cond: With 都 after it, that one is out and all the others are in. With 也 or 還 after it, that one is in, and there is more.
+yes: The whole class went to KTV on Friday. Your teacher had no time and went home. | 除了老師以外，大家都去了。 | She is out, and all the others are in → 除了…都.
+no: The whole class went to KTV on Friday. Your teacher came along, and she sang better than all of you. | 除了老師以外，大家都去了。 | She was there. With 都 after it, 除了 leaves her out. | 大家都去了，老師也去了。
+yes: He is in the water every morning, and in the evening he plays ball. He loves it all. | 除了游泳以外，他還喜歡打籃球。 | He likes the first, and there is more → 除了…還.
+no: He plays ball every evening. He is afraid of water and has never been in a pool. | 除了游泳以外，他還喜歡打籃球。 | That says he likes swimming, and ball games on top of it. | 他喜歡打籃球，不喜歡游泳。
+no: He orders beef noodles every day. He has been here for a year and has never tried anything else. | 除了牛肉麵以外，他什麼都吃。 | It is just the other way round: beef noodles are the one thing he eats. | 他只吃牛肉麵。
+say: Everybody in your class can ride a scooter. You can’t. | 除了我以外，大家都會騎機車。 | 我們班除了我，每個人都會騎機車。
+say: You went to the market for fruit, and you came home with fruit and a new shirt. Tell your roommate. | 除了水果，我還買了一件衣服。 | 除了水果以外，我也買了新衣服。
+
+== g27-2 | 只要…就…
+cond: This one thing is enough. Nothing more is needed.
+yes: Students pay nothing. They show their card at the door and walk in. | 只要是學生，就可以進去。 | Being a student is enough → 只要.
+no: Students have to buy a ticket, and they have to come with their teacher. | 只要是學生，就可以進去。 | Being a student is not enough here. It takes two more things. | 學生得(děi)買票，還得(děi)跟老師一起去。
+yes: You have a car and a free evening. Your friend does not know yet when his train gets in. | 只要你打電話來，我就去接你。 | His call is enough, and you are on your way → 只要.
+no: Your car is broken. Your brother has one, but he often needs it himself. Your friend wants you to pick him up. | 只要你打電話來，我就去接你。 | His call is not enough. You need your brother’s car as well. | 我得(děi)先問我哥哥能不能借我車。
+yes: The bags are packed, and everyone has the day off. You look at the sky. | 只要不下雨，我們就去爬山。 | All the rest is ready, and a dry day is enough → 只要.
+say: A classmate is afraid of the exam. Everybody with 60 points passes, and he always has more. Calm him down. | 別擔心，只要有六十分就可以了。 | 你只要考六十分就過了。
+say: Your mother asks what you want for your birthday. You want her beef noodles, and no present. | 只要有你做的牛肉麵就好了。 | 你只要做牛肉麵給我吃，我就很高興。
+
+== g28-3 | 比方說
+cond: You have said something general. Now you name one or two out of several, not the only one and not all of them.
+yes: You swim on Monday, run on Wednesday and play tennis on Sunday. Someone asks what you like. | 我喜歡運動，比方說游泳。 | Swimming is one of several → 比方說.
+no: You go to the pool every day. You have tried all the other sports, and you can’t stand any of them. | 我喜歡運動，比方說游泳。 | It is the only one you like, so it can’t stand for others. | 我只喜歡游泳。
+yes: You have two free weeks in July and some money. A friend asks about your plans, and you have not decided. | 我想去別的國家玩，比方說日本。 | Japan is one of several places → 比方說.
+no: Your plane leaves tomorrow morning, and the ticket is in your bag. A friend asks where you are going. | 我想去別的國家玩，比方說日本。 | It is Japan and no other place. There is nothing left to choose from. | 我明天要去日本玩。
+say: A friend comes to Taipei in the rainy months. He asks what one can do there when it is wet. | 下雨的時候也可以去很多地方，比方說故宮。 | 你可以做很多事，比方說看電影、喝咖啡。
+say: Someone asks if you like the food in Taiwan. You like nearly all of it. Name one or two things. | 我喜歡台灣的小吃，比方說臭豆腐。 | 台灣有很多好吃的東西，比方說牛肉麵跟小籠包。
+
+== n19-6 | 沒想到
+cond: You thought it would go another way, and then this happened.
+yes: He can’t stand parties and has never come to one. At nine in the evening he is at your door. | 沒想到他來了。 | You were sure he would stay at home → 沒想到.
+no: He told you yesterday that he would be there at nine. At nine he is at your door. | 沒想到他來了。 | He told you, so you knew. | 他來了。
+yes: The sky was blue when you went into the cinema. Two hours later everybody outside is running. | 沒想到下雨了。 | With that blue sky you did not think of rain → 沒想到.
+no: The sky has been black all morning, and you took your umbrella. At noon you need it. | 沒想到下雨了。 | You took an umbrella, so you were waiting for it. | 真的下雨了。
+yes: You see a coat in a very good shop. It looks like NT$10,000, and then you find the price on it: NT$500. | 沒想到這麼便宜！ | From the look of it you thought of a lot more → 沒想到.
+say: You were sure that you had failed the exam. Today you got it back: 95 points. | 沒想到我考了九十五分！ | 沒想到我考得這麼好！
+say: You were always afraid of stinky tofu. Today you tried it, and now you want some every day. | 沒想到臭豆腐這麼好吃！ | 我以前很怕臭豆腐，沒想到那麼好吃。
+
+== g24-4 | 越來越
+cond: It has been changing for some time, step by step, and each time there is more of it. You are not comparing two things.
+yes: It was 25 degrees on Monday, 20 on Wednesday, and it is 14 today. | 天氣越來越冷。 | Every time you look it is colder → 越來越.
+no: It was 14 degrees on Monday, 14 on Wednesday, and it is 14 today. | 天氣越來越冷。 | It is cold, but it is not getting colder. | 這個星期都很冷。
+yes: You paid NT$9,000 for your room the first year, NT$11,000 the second, and now it is NT$14,000. | 台北的房租越來越貴。 | It goes up year after year → 越來越.
+no: A room is NT$9,000 in Tainan and NT$14,000 in Taipei. It has been the same for five years. | 台北的房租越來越貴。 | These are two cities side by side, and nothing is going up. | 台北的房租比台南貴。
+no: He spoke good Chinese when you met him in May. It is July now, and you hear no difference. | 他的中文越來越好。 | It was good and it is still good. 越來越 needs a change that goes on. | 他的中文跟以前一樣好。
+say: Three people came to your ball game in May, eight in June and twenty in July. Tell a friend. | 來打球的人越來越多。 | 跟我們一起打球的人越來越多了。
+say: In your first month here you understood nobody. Each month it has been a little easier. Tell your mother. | 我的中文越來越好了。 | 大家說的話，我越來越聽得懂了。
+
+== g29-2 | 不但…而且…
+cond: Both are true, and both point the same way: both good, or both bad. The second adds to the first.
+yes: You love hot food. Your mouth is burning, and you order a second bowl. | 這碗麵不但很辣，而且很好吃。 | You like it hot, so these are two good things → 不但…而且.
+no: You can’t eat hot food. After three bites your eyes are full of tears and you have to stop. The taste is very good. | 這碗麵不但很辣，而且很好吃。 | For you hot is bad and the taste is good. They point two ways. | 這碗麵很好吃，可是太辣了。
+yes: You want a coat that goes over three sweaters. You find one for NT$500, and it does. | 這件大衣不但很大，而且很便宜。 | You wanted a big one, so these are two good things → 不但…而且.
+no: The coat is NT$500, and nobody can see your hands in it any more. | 這件大衣不但很大，而且很便宜。 | The price is good, and the size is bad for you. They point two ways. | 這件大衣很便宜，可是太大了。
+yes: You sat on the bus for an hour to get there, and then you left half of your food. | 那家餐廳不但很遠，而且不好吃。 | Two bad things, one on top of the other → 不但…而且.
+say: A friend asks about your teacher. She is friendly, and nobody ever falls asleep in her class. | 我們老師不但人很好，而且上課很有意思。 | 她不但很客氣，而且說的話都很有意思。
+say: A friend comes to Taipei and is not sure about the MRT. Tell him two good things about it. | 捷運不但很快，而且很乾淨。 | 坐捷運不但方便，而且很便宜。
+
+== g29-1 | 連…都…
+cond: It is the last one you would expect it of. If it is so with that one, it is so with all the others.
+yes: The new phone is very easy. Your mother has never liked computers, and it took her five minutes. | 連我媽媽都會用。 | She is the last one you would expect it of → 連.
+no: Your mother makes phones. She is the one who explains the new ones to everybody in the company. | 連我媽媽都會用。 | She is the first one you would expect it of, not the last. | 我媽媽當然會用。
+yes: He has lived in Taipei for forty years and drives a taxi. You ask him where a street is, and he shakes his head. | 連他都不知道。 | If he does not know it, nobody will → 連.
+no: He came to Taipei yesterday. You ask him where a street is, and he shakes his head. | 連他都不知道。 | He is new here, so nobody would expect him to know. | 他也不知道。
+no: All of you were in the room at eight. Your teacher came at half past, as she does most days. | 連老師都遲到了。 | Nobody else was late, and from her you expect it. | 老師又遲到了。
+say: You ran from one thing to the next all day: no lunch, no break, not one cup of water. | 我今天連水都沒喝。 | 我太忙了，連喝水的時間都沒有。
+say: Nobody did well in the exam. The best student of your class always gets 100. This time he got 50. | 這次考試很難，連他都沒考好。 | 連我們班最用功的同學都考得不好。
+
+== n14-5 | 沒有…那麼…
+cond: The first has less of it than the second. And the second really has it: 沒有昨天那麼熱 means that yesterday was hot.
+yes: It was 37 degrees yesterday, and you could not sleep. Today it is 29. | 今天沒有昨天那麼熱。 | Yesterday was hot, and today is less so → 沒有…那麼.
+no: It was 12 degrees yesterday, and you wore two coats. Today it is 9. | 今天沒有昨天那麼熱。 | Yesterday was not hot at all. 那麼熱 says that it was. | 今天比昨天冷。
+yes: A cup of coffee is NT$90 here. In the shop next door you paid NT$180. | 這家店沒有那家那麼貴。 | Here it costs less, and the other one is expensive → 沒有…那麼.
+no: A cup of coffee is NT$180 here. In the shop next door you paid NT$180. | 這家店沒有那家那麼貴。 | It is the same price, not less. | 這家店跟那家一樣貴。
+no: You have to look down when you talk to your big brother. | 我沒有我哥哥那麼高。 | He is the one who has less. The two have to change places. | 我哥哥沒有我那麼高。
+say: A friend thinks that riding a scooter is very hard. You learned it in one afternoon. | 騎機車沒有你想的那麼難。 | 沒有那麼難，我一個下午就學會了。
+say: Someone says your Chinese is the best in the class. You know that your classmate’s is better. | 我的中文沒有他那麼好。 | 我說中文說得沒有他那麼好。
+
+== n13-1 | 一…就…
+cond: The second thing comes right after the first, with nothing in between. Or it follows every time the first one happens.
+yes: A friend has dinner at your place. He puts the empty bowl down, and the door shuts behind him. | 他一吃完飯就走了。 | Nothing came in between → 一…就.
+no: A friend had dinner at your place. The bowls were empty at seven. He told you stories about his family, and at nine he put on his coat. | 他一吃完飯就走了。 | There were two hours in between. | 他吃完飯以後，聊了兩個小時才走。
+yes: It is the same every time: one cup in the afternoon, and at four in the morning you are still awake. | 我一喝咖啡就睡不著(zháo)。 | It follows every time → 一…就.
+no: You have a cup after dinner every day, and you sleep very well. Only last night you lay awake. | 我一喝咖啡就睡不著(zháo)。 | It happened once. That sentence says it happens every time. | 我昨天晚上睡不著(zháo)。
+say: You are at the airport, and your mother is worried. Tell her when you will call: with your first step off the plane. | 我一(yí)下飛機就打電話給你。 | 別擔心，我一到台灣就打電話給你。
+say: Your roommate sits down on the MRT, and her eyes are shut. It is like that every day. | 她一坐捷運就想睡覺。 | 我室友一上捷運就睡著了。
+
+== g8-4 | 又…又…
+cond: The same thing is both at once, and the two go together: not one good and one bad.
+yes: There is space for a bed and nothing else, and you pay NT$15,000 a month. | 我的房間又小又貴。 | Two bad things about one room → 又…又.
+no: You paid NT$3,000 for this phone, and you can’t read the characters on it without your glasses. A friend asks about it. | 這支手機又小又便宜。 | The price is good, and small is bad for you: one of each. | 這支手機很便宜，可是太小了。
+yes: You are holding two shirts. Each was NT$100, and everybody says how well they look on you. | 這兩件衣服又便宜又好看。 | Each of them is both → 又…又.
+no: You are holding two shirts. One was NT$100, and you look terrible in it. The other looks great and was NT$5,000. | 這兩件衣服又便宜又好看。 | Neither shirt is both. Each has only one of the two. | 一件很便宜，一件很好看。
+yes: You want a phone that goes into your shirt pocket, and you have NT$3,000. You find one, and a friend asks about it. | 這支手機又小又便宜。 | You wanted a small one, so these are two good things → 又…又.
+say: A friend asks about the new noodle shop. You paid too much, and you could not finish your bowl. | 那家店的麵又貴又難吃。 | 又貴又不好吃，你別去。
+say: You walked up a mountain for five hours with nothing to eat. Tell your friend how you feel. | 我又累又餓。 | 走了五個小時，我現在又累又餓。
+
+== n15-4 | 一點／有一點
+cond: 有一點 before the quality: it is more than you like. 一點 after the quality: more than another one, or more than it is now.
+yes: You try on a coat, and nobody can see your hands any more. The shop asks how it is. | 這件衣服有一點大。 | It is bigger than you like → 有一點 in front.
+no: You need a coat that goes over two sweaters. You hold up two coats, and this one has more space. | 這件衣服有一點大。 | It is bigger than the other one, and you like that. 有一點大 says it is too big for you. | 這件衣服大一點，我要這件。
+yes: Two phones look nearly the same. Your friend is holding one for NT$9,000. You are holding the other one, and it is NT$9,500. | 這支手機貴一點。 | It is more than another one → 一點 after 貴.
+no: The shop has only one phone left. It is NT$9,000, and that is a lot of money for you. | 這支手機貴一點。 | There is no second phone to compare it with. It is just more than you like. | 這支手機有一點貴。
+yes: You slept five hours. Your friend wants to go dancing tonight, and you would like to stay at home. | 我今天有一點累。 | More tired than you like → 有一點 in front.
+say: You are in a taxi. The driver goes very fast, and you are afraid. | 請你開慢一點。 | 不好意思，可以開慢一點嗎？
+say: You asked for tea with no sugar, and you taste sugar. Your friend asks how it is. | 這杯茶有一點甜。 | 還可以，可是有一點甜。

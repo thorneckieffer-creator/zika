@@ -1,0 +1,68 @@
+# lesson: B3 L10
+
+== g40-1 | 至於
+cond: You have just said something about one matter. Now you turn to another one that goes with it, and you say something about that.
+yes: Your landlord asks you two things on the phone: is the AC working again, and when will he get his money? You have just answered the first. | 至於房租，我下個星期再給您。 | The AC is done, and now comes the other matter → 至於.
+no: You call your landlord about the money for this month. He picks up, you say hello, and this is the first thing you tell him. | 至於房租，我下個星期再給您。 | Nothing was said before it. 至於 turns from one matter to the next. | 我想跟您說，房租我下個星期再給您。
+no: For ten minutes you have told your mother about the person you live with now: where he is from, what he studies, what he eats. You add one more thing. | 至於我的新室友，他很安靜，也很客氣。 | You are still on the same person. 至於 needs a turn to something else. | 還有，他很安靜，也很客氣。
+yes: You have told your mother all about your new room: the size, the window, the bed. Now comes the person you share the kitchen with. | 至於我的新室友，他很安靜，也很客氣。 | You leave the room and turn to the person → 至於.
+no: Your mother calls on Sunday morning. The first thing she asks is what you are going to do today. | 至於我，我想在家看書。 | She asks only about you, and nobody else has come up. 至於我 needs somebody before it. | 我想在家看書。
+yes: Your friend is in the hospital. A classmate asked you which one, and you have told him. You go on to what he will want to know next. | 至於她什麼時候能回家，醫生還沒說。 | From where she is to when she can leave: the next matter → 至於.
+say: You have told your teacher that your first report is finished. Go on to the second one: you have not started yet. | 至於第二個報告，我還沒開始寫。 | 第一個報告我寫完了，至於第二個，我還在想要寫什麼。
+say: A friend asks about the new restaurant. You have said that the food is good. Go on to the price: you don’t know it, because your classmate paid. | 至於多少錢，我不知道，是我同學付的。 | 菜很好吃，至於貴不貴，我就不知道了，那天是同學請客。
+
+== g40-2 | 看
+cond: The answer is still open, or it is not the same every time. After 看 comes the thing that settles it.
+yes: There is a ball game on Saturday, and your foot hurts. If it is fine by then, you play. If not, you stay at home. | 我星期六去不去打球，要看我的腳好了沒有。 | It is still open, and the foot settles it → 要看.
+no: There is a ball game on Saturday, and your foot hurts. You have promised everybody that you will play, with or without the pain. | 我星期六去不去打球，要看我的腳好了沒有。 | You have decided already, and the foot changes nothing. 要看 needs something still open. | 我的腳還在痛，可是星期六我一定會去打球。
+no: You are selling cakes at school. Every cake costs 50, also for people who take ten. Somebody asks what one costs. | 一個多少錢，要看你買幾個。 | The price is fixed: the number changes nothing. | 一個五十塊，買幾個都一樣。
+yes: You are selling cakes at school. One costs 60, but for people who take ten they are 50 each. Somebody asks what one costs. | 一個多少錢，要看你買幾個。 | There are two prices, and the number settles which one → 要看.
+yes: You and your friends want to ride to the beach. It is pouring, and nobody wants to go out in this. | 我們幾點走，要看雨什麼時候停。 | There is no time yet; the rain settles it → 要看.
+no: Your friend has forgotten where you two are having dinner tonight. It was her own idea: hot pot, and the table is booked for seven. | 去哪裡吃，要看你想吃什麼。 | The place is booked, so there is nothing left to settle. | 我們去吃火鍋，位子都訂好了。
+say: A friend asks if you can come to her birthday dinner on Friday. You may have to work that evening, and you will only hear on Thursday. | 我能不能去，要看星期五晚上要不要上班。 | 我現在還不知道，得(děi)看老闆要不要我加班。
+say: A friend who has never been here asks if Taipei is hot. In July it is terribly hot, and in January you need a coat. | 台北熱不熱，要看你什麼時候來。 | 要看季節，夏天熱得要命，冬天就得(děi)穿外套。
+
+== g40-3 | 一向
+cond: It has been this way all the time until now: a habit, or how somebody is. Not just one evening or one week, and not something still to come.
+yes: He has been your boss for five years. In all that time you have not heard one rude word from him. | 他對人一向很客氣。 | Five years, and never any other way → 一向.
+no: Yesterday you met your friend’s boss for the first time. He smiled and gave you some tea. You know nothing else about him. | 他對人一向很客氣。 | You have seen one afternoon, not how he has been all along. | 他昨天對我很客氣。
+no: Your sister has three cups of coffee a day. The doctor told her to stop for one week, and today is the second day. | 我姐姐一向不喝咖啡。 | It is only for this week. Until two days ago she had three cups a day. | 我姐姐這個星期不喝咖啡。
+yes: Your friend is buying drinks for everybody. He wants to get a coffee for your sister, and she has never liked it. | 我姐姐一向不喝咖啡。 | It has been like that all her life → 一向.
+no: Your roommate slept until ten every day for years. Two weeks ago he started to run, and he has not missed a morning since. | 我室友一向有早上跑步的習慣。 | It is only two weeks old. 一向 is how it has been all along. | 我室友最近每天早上都去跑步。
+yes: In two years your classmate has not come late to class once. Today he walks in when the class is half over. | 小林一向很準時，今天卻遲到了。 | Two years on time, and then one day that is different → 一向.
+say: You are at a friend’s house, and there is beef for dinner. In your family nobody has ever eaten it. Tell her. | 不好意思，我們家一向不吃牛肉。 | 我一向不吃牛肉，給我一點青菜就好了。
+say: A friend needs somebody to write a report with. You know a classmate who has worked hard for as long as you have known him. | 你可以找小林，他做報告一向很認真。 | 小林一向很認真，你去問問他吧。
+
+== g40-4 | 拿…來說
+cond: You have just said something general. After 拿 comes one case of it, and what you say about that case shows that it is true.
+yes: You have just told your mother that the students in your class don’t get enough sleep. | 拿我來說，我一天只睡五個小時。 | You are one of those students, and your five hours show it → 拿我來說.
+no: You feel tired all day, so you see a doctor. The first thing she asks is how many hours you sleep. | 拿我來說，我一天只睡五個小時。 | She asks about you alone. Nothing general was said that you could be one case of. | 我一天只睡五個小時。
+no: You have just told a friend that the restaurants near your school are terribly expensive. Then you two walk past the one that is not. | 拿這家麵店來說，一碗牛肉麵才九十塊。 | This shop shows the opposite of what you said. After 拿 comes a case that fits. | 可是這家麵店很便宜，一碗牛肉麵才九十塊。
+yes: You are walking past the shops near your school with a friend. You have just told her that you can eat here without spending much. | 拿這家麵店來說，一碗牛肉麵才九十塊。 | One shop, and its price shows that you are right → 拿…來說.
+no: Your mother was in Taipei for a week in August. A friend asks you what the weather was like for her. | 拿我媽媽來說，她覺得台北的夏天太熱了。 | He asks how it was for her, and nothing general came before. For how she sees it, say 對…來說. | 對我媽媽來說，台北的夏天太熱了。
+yes: You have just told a visitor that it is easy to get around Taipei without a car. | 拿捷運來說，五分鐘就有一班車。 | The MRT is one way to get around, and it shows how easy it is → 拿…來說.
+say: A friend at home asks if Chinese is hard. Say that it is, and then show it with one thing. | 中文很難學。拿寫字來說，有的字我寫了二十次還是記不住。 | 學中文真的不容易。拿寫字來說，我每天都要練習一個小時。
+say: Tell your mother that the people in your class are interesting. Then pick one of them, so that she can see what you mean. | 我們班的同學都很有意思。拿小林來說，他會說五種語言。 | 我們班什麼樣的人都有。拿王先生來說，他已經六十歲了，還在學中文。
+
+== g40-5 | 受
+cond: The one you name first is the one who gets it: people like him, respect him or take him seriously, or something has an effect on him.
+yes: You began to learn Chinese last year. Your little brother saw how much fun you had, and now he goes to a class too. | 我弟弟受我的影響，也開始學中文了。 | It went from you to him, and he is named first → 受.
+no: Your little brother was the first to learn Chinese. He talked about it so much that last month you went to a class too. | 我弟弟受我的影響，也開始學中文了。 | It went the other way: you got it from him, so you are named first. | 我受弟弟的影響，也開始學中文了。
+no: The owner of the new coffee shop stands at the door, smiles at everybody and asks them to come in. They all walk past. | 那家新開的咖啡店很受歡迎。 | The shop welcomes people, and they don’t want to go in. 受歡迎 says that people like the shop. | 那家新開的咖啡店沒什麼客人。
+yes: There is a new coffee shop next to your school. At noon you have to wait for a table, and people bring their friends. | 那家新開的咖啡店很受歡迎。 | People like it and come back → 受歡迎.
+no: Your classmate thinks his teacher is wonderful, and he tells everybody so. She still can’t remember his name. | 小王很受老師喜愛。 | He is the one who likes her. The one before 受 is the one who is liked. | 小王很喜歡他的老師。
+yes: Yesterday’s game was planned for two o’clock. It was pouring until half past three, and everybody had to wait. | 昨天的比賽受天氣的影響，四點才開始。 | The rain had an effect on the game → 受.
+say: A friend asks if she should see a film. Everybody in your class has seen it, and they all liked it. | 這部電影很受歡迎，我們班的人都看過了。 | 這部電影很受學生歡迎，你也去看吧。
+say: Your grandfather was the only doctor in a small place for forty years. Tell a friend how the people there feel about him. | 我爺爺在那裡很受尊敬。 | 我爺爺當了四十年的醫生，很受大家尊敬。
+
+== g40-6 | 動不動就
+cond: It happens again and again, for little or no reason, and you have had enough of it.
+yes: Your roommate shouts when a cup is in the wrong place, when a light is on, when the phone rings. It was five times this week. | 我室友動不動就罵人。 | Five times in a week, each time for nothing → 動不動就.
+no: You have lived with your roommate for two years. He has shouted once, on the day you broke his new computer. | 我室友動不動就罵人。 | Once in two years, and he had a reason. 動不動就 is again and again, for nothing. | 我室友很少罵人。
+no: Your classmate has a bad stomach, and he has to see his doctor every Wednesday morning. You take notes for him and hope that he gets well soon. | 小王動不動就請假。 | It is every week, but always for a good reason, and you are not tired of it. | 小王的胃不好，每個星期三早上都得請假去看醫生。
+yes: Your classmate stays at home when he is a little tired, when it rains, when it is too hot. You have to do his part of the work. | 小王動不動就請假。 | Every little thing is enough, and it makes work for you → 動不動就.
+no: You were in the hospital for a month, and Xiao Lin came every few days with fruit and a good story. At dinner you thank him in front of your friends. | 小林動不動就來看我。 | You are thankful. 動不動就 sounds as if you wished he would stop coming. | 小林常常來看我，我真的很謝謝他。
+yes: You broke your leg and have to stay at home. Xiao Lin comes over when he is bored, when he is hungry, when it rains, and he talks for hours. You want to sleep. | 小林動不動就來看我。 | Any little reason is enough for him, and you want to be left alone → 動不動就.
+yes: Somebody came to repair the AC in your classroom in May, in June, and twice in July. Today you are all sweating again. | 教室的冷氣動不動就壞。 | It breaks again and again, and everybody has had enough → 動不動就.
+say: Your boss calls you in the evening, at the weekend, in the middle of dinner, and it is never about anything important. Complain to a friend. | 我老闆動不動就打電話給我，真受不了。 | 我們老闆動不動就打電話來，連吃飯的時候也打。
+say: Your friend tells her boyfriend that it is over every time he comes five minutes late. Tell her to stop that. | 你別動不動就說要分手。 | 不要動不動就說分手，好好跟他談一談吧。

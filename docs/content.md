@@ -152,6 +152,19 @@ For each word, a few short collocations and then one or two short sentences, so 
 - **Coverage:** every lesson of Books 1–3 that the app holds. `node tools/check.mjs` prints the totals.
 - **Who wrote them:** Claude, lesson by lesson; nobody who speaks Mandarin natively has reviewed them. If Thorne or a teacher flags a phrase, fix it in the source file and rerun `--write`.
 
+## Questions that test a grammar rule (v115)
+
+What "Drill this lesson" asks ([prompts/17-grammar-that-sticks.md](prompts/17-grammar-that-sticks.md), release A). Before it, the wrong choices were put together by the app (random words, the sentence shuffled), and could be told by eye. Now every question is written, and asks whether what has to be true **is** true.
+
+- **The source is `tools/content/gramq/`**: a file a lesson of Book 3 and `B1-B2.txt` for the older patterns they compete with. `00-format.txt` is the format and says what makes a question good. Nothing else has to change for a new one.
+- **For each pattern:** `cond`, what has to be true before it can be said, in one plain line (also on the pattern's card, and under every answer); `yes` and `no`, a situation in English and a sentence, with the reason, and for a no what to say there instead; `say`, a situation and two good sentences. The third kind of question, which of two patterns fits, is not written here: it is the pairs of `pairs.txt` (below) that the pattern is in.
+- **A no is good Chinese in the wrong situation**, never broken Chinese. The best questions use the same sentence twice, a yes in one situation and a no in the other: then the sentence tells him nothing. The app never asks both in one round.
+- **`python3 tools/check_gramq.py`** holds every pattern of Book 3 to: a condition; at least two yes and two no (six together when it has no rival), at least two "say it", eight questions in all with its pairs; nothing in a sentence from a later lesson; the pattern really in the sentence; no sentence twice, none that its card shows; no reason that says the other way is right too; no grammar jargon, no mainland word. `--list` prints everything with its pinyin, `--blind FILE` the sentences alone, `--write` installs `data/gramq.js`.
+- **His class teacher is the authority** on the conditions she has given (the table in prompt 17). Nothing is asked about 我恐怕…, where she said no once and allowed one the next day; nor is 只好 asked in front of the person (只好我去), which she corrected (只好我買 → 我只好買): three sentences of the pair 不得不／只好 that taught it were replaced.
+- **Read twice by others than the writers** (1 January 2027): every line as a Taiwanese teacher would, and by one who tried to answer them without knowing the rule. About 330 lines changed. Then 120 questions drawn by chance were played as Thorne would: one more could be answered by reading alone, and was replaced. Nobody who grew up with the language has read them yet; if Thorne's teacher says otherwise about a line, the file is changed and `--write` run again.
+- **The older patterns without questions of their own** (Books 1 and 2, all but 27) are asked only as "say it", with the whole sentences on their card that hold the pattern (`gqAskable` in `js/gramquiz.js`).
+- **A brief for writing more** is in [writers-briefs.md](writers-briefs.md).
+
 ## Which pattern? (句型, v66)
 
 **How long a test may be** (v107, scenario `pair-fit`): after an answer "Next" is in sight at 1180 × 796 without scrolling, for every sentence of every pair. That leaves four lines for the test (some 230 letters), two when the pair has three choices, one line for each side, and two for the reason. "Next" itself is held at the bottom edge (as on the phone), so what a longer test costs is that the end of the reason is under it: the scenario allows less than one line.

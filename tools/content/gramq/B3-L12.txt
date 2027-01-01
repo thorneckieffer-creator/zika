@@ -1,0 +1,72 @@
+# lesson: B3 L12
+
+== g42-1 | 只不過…（而已）
+cond: It is this and no more. You want it to sound small, because somebody makes too much of it, or might.
+yes: You have a cold. Your roommate hears you cough and wants to take you to the hospital in a taxi at once. | 我只不過是感冒而已。 | A cold is a small thing, and she is making too much of it → 只不過.
+no: You have a bad cold and can’t get out of bed. You phone your boss because you want the day off. | 我只不過是感冒而已。 | That tells him it is nothing. You want the day off because it is something. | 我感冒了，很不舒服，今天想請假。
+no: You saw an umbrella you liked, but it cost too much and you left it in the shop. Your sister asks why you didn’t buy it. | 那把雨傘只不過三百塊而已。 | You thought it was a lot of money. 只不過 makes it sound like very little. | 那把雨傘要三百塊，太貴了。
+yes: Your friend left her umbrella on a bus, and she has been sad about it all day. You have the same one and know the price. | 那把雨傘只不過三百塊而已。 | You want the loss to sound small, so that she feels better → 只不過.
+no: A hotel wants somebody who knows some Japanese. You tell the owner something good about your friend, so that he gets the job. | 他只不過會說一點日文而已。 | You want his Japanese to count. 只不過 says it is not worth much. | 他會說一點日文，應該可以幫忙。
+yes: There are boxes all over your new room, and a classmate is carrying them in. Your aunt thinks he is your boyfriend. | 他只不過是來幫我搬東西而已。 | He is there to carry boxes, and she sees more in it than there is → 只不過.
+say: You are going to Tainan for two days. Your roommate sees your big bag and thinks you are leaving Taiwan. | 我只不過去台南玩兩天而已。 | 我只不過是去台南玩，星期一就回來了。
+say: You drank one glass of your roommate’s milk. She has not said a word to you all day. Tell her what you think of that. | 我只不過喝了你一杯牛奶而已，你不必這麼生氣吧？ | 只不過是一杯牛奶而已，我再買給你就好了。
+
+== g42-2 | 由
+cond: You are saying whose job it is, or was, to do something, or who has the right to decide it. It does not say what somebody did to you or to your things.
+no: You come home late. Your roommate has washed all your dirty bowls, and you want to thank her. | 碗由你來洗。 | That gives her the job. She has done it already, and it was not her job at all. | 謝謝你幫我洗碗。
+yes: You and your roommate are sharing out the housework. You will do all the cooking, and she has to do something too. | 碗由你來洗。 | You are saying whose job it is → 由.
+yes: It is your friend’s birthday on Sunday. You have the whole day free, and any place he likes is fine with you. | 要去哪裡玩由你決定。 | It is his birthday, and the choice is his → 由.
+no: Your class is going to Tainan on Friday, and the bus is booked. A new classmate asks you about the trip. | 要去哪裡玩由你決定。 | The place is fixed already, so it is not his to decide. | 老師已經決定要去台南了。
+no: Your bike is gone this morning. Your little brother took it to school and didn’t ask you. You tell your mother. | 我的腳踏車由弟弟騎。 | Nobody gave it to him to ride. You are telling her what happened to the bike: 被. | 我的腳踏車被弟弟騎走了。
+yes: Three of you give a report tomorrow. You are working out who does which part, and one of you has to begin. | 明天由你先說。 | You are giving each person a part to do → 由.
+say: Your class is having a party. Tell everybody the plan: Xiao Lin (小林) gets the drinks, and you get the food. | 飲料由小林準備，吃的東西由我來買。 | 吃的由我來準備，飲料由小林去買。
+say: Your parents and your uncle all have a different idea of what you should study. Tell a friend whose choice you think it is. | 我要念什麼，應該由我自己決定。 | 念什麼系應該由我自己來決定，不是由我爸媽決定。
+say: Your teacher asks who is cleaning the classroom this week. You have the list: it is the Japanese students. | 這個星期由日本同學打掃教室。 | 老師，這個星期的教室由日本同學來打掃。
+
+== g42-3 | 難道
+cond: Something makes you think so, and you can hardly believe it, or you are sure the answer is no. You are not simply asking because you want to know.
+yes: Your roommate has often told you that she can’t read one word of Japanese. Now she is lying on her bed with a thick Japanese book, and she is laughing. | 難道你看得懂日文嗎？ | She said that she can’t, and now it looks as if she can: you can hardly believe it → 難道.
+no: You have a letter in Japanese and need help with it. You ask a new classmate; you know nothing about her yet. | 難道你看得懂日文嗎？ | Nothing makes you think so; you just want to know. With 難道 it sounds as if you don’t believe she can. | 請問你看得懂日文嗎？
+no: You want to study in the library this afternoon. Before you leave home, you phone them to find out if you can come. | 難道圖書館今天休息嗎？ | You have seen nothing strange; you just need to know. | 請問圖書館今天有沒有開？
+yes: You visit a good friend. Her walls are empty and there are boxes everywhere, and she has not told you anything. | 難道你要搬家了嗎？ | The boxes make you think so, and you can’t believe she didn’t tell you → 難道.
+no: A month ago your friend asked you to help her move out today. You come in, and she gives you the first box. | 難道你要搬家了嗎？ | You have known it for a month, so there is nothing hard to believe. | 這個箱子要放在哪裡？
+yes: Five of you had dinner together. The other four get up, sit down in front of the TV, and leave everything on the table. | 難道這些碗都要我一個人洗嗎？ | You are sure the answer should be no → 難道.
+say: Your friend is never late. Today you have waited an hour, and his phone is off. Tell the others what you are starting to think. | 他從來不遲到，難道他忘了嗎？ | 難道他忘了今天要跟我們見面？
+say: Your roommate asks you to go out and buy her dinner, for the fifth time this week. There is nothing wrong with her legs. Answer her. | 難道你不能自己去買嗎？ | 你難道不會自己去買嗎？
+say: The bus comes every ten minutes, but you have stood here for forty. Tell your friend what you are starting to think. | 等了四十分鐘都沒有車，難道我們等錯地方了？ | 難道今天沒有公車嗎？
+
+== g42-4 | 滿 (an amount)
+cond: The number is complete: all of it is there, not a day, a step or a dollar short.
+no: Next Monday it will be one year since your first Chinese class. Your mother asks how long you have been learning. | 我學中文滿一年了。 | A few days are still missing. 滿 needs the whole year. | 我學中文快一年了。
+yes: You had your first Chinese class on the third of May last year. Today is the fifth of May. | 我學中文滿一年了。 | All twelve months are over → 滿一年.
+yes: A shop gives a bag to everybody who spends a thousand dollars. You have just paid one thousand and forty. | 我買滿一千塊了。 | The whole thousand is there → 買滿.
+no: Your sister’s eighteenth birthday is next month. She is standing next to your scooter, and a friend asks how old she is. | 我妹妹滿十八歲了。 | Her birthday is next month, so a month is still missing. | 我妹妹下個月才滿十八歲。
+no: You try to walk ten thousand steps a day. It is eleven in the evening, you are in bed, and your phone says 9,900. | 我今天走滿一萬步了。 | A hundred steps are still missing. 走滿 says that you have done them all. | 我今天還沒走滿一萬步。
+yes: The teacher wants five people in every group. Yours has you and four others, and one more classmate asks if he can join. | 我們這一組已經滿五個人了。 | All five are there → 滿五個人.
+say: You moved into your room on the first of September last year. Today is the first of September again. Tell your roommate. | 我在這裡住滿一年了。 | 今天我就住滿一年了，我們去吃飯吧！
+say: Your brother is sixteen and wants to ride your scooter. Tell him when he can. | 你滿十八歲才能騎。 | 等你滿十八歲，我就讓你騎。
+say: You and a classmate wanted to study for two hours. After an hour and a half he wants to stop. You don’t. | 我要念滿兩個小時才休息。 | 我們還沒念滿兩個小時，再念一下吧。
+
+== g42-5 | 為
+cond: You name the one who gets the good of what somebody does. Or, with a feeling, you name the one you feel it for: the good or bad thing happens to them, not to you.
+no: It is your first week at a new school. At lunch nobody looks at you. Then Xiao Lin (小林) sits down and asks where you are from. | 只有小林為我說話。 | He talks with you: 跟. 為我說話 is to speak up for me when others are against me. | 只有小林跟我說話。
+yes: The whole office says the mistake was yours. Xiao Lin (小林) stands up and says that this is not fair to you. | 只有小林為我說話。 | He speaks, and you get the good of it → 為.
+yes: Your old classmate is getting married next month. He has found a really nice girl. | 我真為他高興。 | The good thing happens to him, and you feel it for him → 為.
+no: Your old classmate phoned you last night, for the first time in two years. You tell your mother how good it felt. | 我真為他高興。 | Nothing good has happened to him. The good thing is yours. | 他打電話給我，我真高興。
+no: Your neighbour’s dog is big, and it runs at you every time you go past. You tell your roommate why you take another road now. | 我很為那隻狗擔心。 | That says something bad may happen to the dog. You are afraid of it. | 我很怕那隻狗。
+yes: You are having dinner, and it starts to pour. By the door there are twenty umbrellas that anybody who eats there can borrow. | 這家餐廳為客人準備了雨傘。 | The guests get the good of it → 為.
+say: Your friend failed the same exam twice. Today she passed it. Tell her how you feel. | 你終於考過了，我真為你高興！ | 恭喜你！我們都為你高興。
+say: It is the last day of class. The others want you to say a few words to your teacher, who has done so much this year. | 老師，謝謝您為我們做了這麼多。 | 謝謝老師這一年為我們準備了那麼多有意思的課。
+say: You work in a good restaurant. Two guests sit down, and they have never eaten this kind of food. Offer to tell them about it. | 我來為兩位介紹一下我們的菜。 | 讓我先為兩位介紹一下今天的菜單。
+
+== g42-6 | （在）…方面
+cond: The matter has several sides or parts, and you speak about one of them, or about all of them with 各. It is never one single thing you can point at.
+yes: You have a new job, and you have just told a friend that the hours are too long. The work, the people and the pay are all good. | 其他方面都很好。 | The work, the people and the pay are sides of one job → 方面.
+no: You bought four apples, and one of them is bad. Your roommate asks about the three that are still in the bag. | 其他方面都很好。 | Three apples are things, not sides of one matter. | 其他的都很好。
+no: Your teacher told everybody to buy one certain book. You show its picture in the bookshop; no other book will do. | 請問你們有這方面的書嗎？ | That asks for any book on the subject. You need this one. | 請問你們有這本書嗎？
+yes: You have to write a report on the history of tea, and you have no books yet. You show your topic to the man in the bookshop. | 請問你們有這方面的書嗎？ | Any book in that area will help you → 這方面.
+no: The room is cheap, quiet and two minutes from the MRT. It has no window, and it is dark all day. Your friend may rent it, and asks you what it was like. | 這個房間各方面都很好。 | One side of it is bad: it is dark. 各方面 says that every side is good. | 這個房間很便宜，交通也很方便，可是沒有窗戶。
+yes: Your roommate can’t sing, can’t swim and never finds her keys. But everything she cooks is wonderful. | 我室友在做菜方面很有天分。 | There are many things to say about her, and you speak about one → 方面.
+say: Your mother phones and asks how life in Taiwan is. School, food and friends are all fine; the weather is too hot for you. | 我在台灣各方面都很好，就是天氣太熱了。 | 我各方面都習慣了，只有天氣方面還不習慣。
+say: Your teacher asks what she can help you with. You read and write well, but people often don’t understand what you say. | 老師，我在發音方面的問題最大。 | 我在發音方面最需要您幫忙。
+say: You are choosing between two phones. Both take good photos, but one costs twice as much. Tell your friend. | 這兩支手機在拍照方面差不多，可是價錢差很多。 | 在拍照方面，這兩支手機都很好，可是這支便宜多了。

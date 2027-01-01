@@ -67,7 +67,7 @@ EXTRA = {'星期': 'xīngqí', '電腦': 'diànnǎo', '第一': 'dìyī', '一�
          '小時候': 'xiǎoshíhòu', '麻辣': 'málà', '預報': 'yùbào', '手套': 'shǒutào', '合理': 'hélǐ', '晚會': 'wǎnhuì',
          '晚餐': 'wǎncān', '節目': 'jiémù', '博物館': 'bówùguǎn', '教育': 'jiàoyù', '各地': 'gèdì', '太陽': 'tàiyáng',
          '心情': 'xīnqíng', '室內': 'shìnèi', '照顧': 'zhàogù', '相信': 'xiāngxìn', '愛情': 'àiqíng', '台語': 'Táiyǔ',
-         '雨水': 'yǔshuǐ', '日出': 'rìchū', '祖父': 'zǔfù',
+         '雨水': 'yǔshuǐ', '日出': 'rìchū', '祖父': 'zǔfù', '雞蛋': 'jīdàn', '韓文': 'Hánwén', '下面': 'xiàmiàn',
          # written as separate syllables until v83: found by the writers of Book 3 Lessons 7 and 8
          '流浪': 'liúlàng', '動物': 'dòngwù', '代替': 'dàitì', '購買': 'gòumǎi', '作文': 'zuòwén', '句子': 'jùzi',
          '觀念': 'guānniàn', '整理': 'zhěnglǐ', '回答': 'huídá', '減肥': 'jiǎnféi', '跑步': 'pǎobù', '年度': 'niándù',

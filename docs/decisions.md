@@ -4,6 +4,19 @@ Decisions about something since replaced are in [archive/decisions.md](archive/d
 
 Decisions with consequences, newest first, each with its reason. Thorne asked on 15 November 2026 that Claude decide without asking and write the decisions down ([CLAUDE.md](../CLAUDE.md#the-commitment)); this is where they are written. A decision here can be changed, but change it here, with the new reason, in the same commit as the code.
 
+## 2027-01-01 — v115, grammar is asked by whether its condition holds
+
+Prompt 17, release A ([content.md](content.md#questions-that-test-a-grammar-rule-v115)). Until now "Drill this lesson" took a sentence from a card and made the wrong choices itself: random words, the sentence shuffled. He answered those by eye.
+
+- **Every question is written, none is made by the app.** 1,508 for 114 patterns: the 87 of Book 3 and 27 older ones they compete with. The old builder is taken out whole.
+- **A "no" is good Chinese in the wrong situation.** A broken sentence teaches him to spot broken sentences; what he gets wrong in class is a right sentence where its condition is not met. Most sentences are asked twice, a yes in one situation and a no in the other, so the sentence by itself says nothing.
+- **Three kinds and no more:** 能不能說, which one fits (the pairs of Which pattern?, so that a pair is written once), and 說說看, which he marks himself. The last stands at the end of a round, when the patterns have been seen.
+- **A miss brings one more question on the same pattern, never the same question.** The same one again would ask whether he remembers the answer.
+- **Form is asked where form is the rule** (減少／變少, 變／變得, 不得不／只好, 以內／不到), and those pairs can be told by eye. Where the rule is a meaning, ten readers covered the English and the sentences that still gave the answer away were written again.
+- **His class teacher decides what is right**, above the book and the readers. 變少了五個 and 變很貴 are heard in the street; she corrected both, and the test lines say so.
+- **Nothing in the deck changed.** An answer moves the same two tallies as before (`S.gram`, `S.cf`) and is logged. Remembering grammar over days is release B.
+- **The release check now finds a call to a function that is gone.** The Reading sprint used the word splitter of the old quiz, and only the screen run found that it broke. `tools/check.mjs` lists every name that is called and defined nowhere.
+
 ## 2027-01-01 — v114, Lessons 5 and 6 against the publisher's volume
 
 Every page of volume 3-2 for the two lessons, beside what the app says ([content.md](content.md#corrections)).

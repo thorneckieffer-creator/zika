@@ -341,6 +341,33 @@ function examCard(){
 }
 
 /* ---- 6. Reading sprint ---- */
+/* A sentence in the pieces he taps: the longest word he has, else single characters run together. Small words that are no entry of their own are named here. */
+const SEG_SMALL=['嗎','呢','吧','的','得','都','也','很','不','沒','了','還是','或是','可以','會','能','想','要','先','再','就','比','跟','給','把','別','最','更','太','常','剛','已經','應該','打算','因為','所以','可是','不過','要是','一樣','每','只','又','從','到','在','離','當然','好像','需要','希望','一直','最好'];
+const SEG_WORDS=(()=>{const s=new Set(SEG_SMALL);WORDS.forEach(w=>{const h=w.t.split('（')[0].replace(/[^㐀-鿿]/g,'');if(h)s.add(h);});return s;})();
+function segZh(zh){
+  const clean=zh.replace(/[。？！]/g,'');
+  const parts=clean.split(/(，)/).filter(Boolean);
+  const out=[];
+  for(const part of parts){
+    if(part==='，'){out.push('，');continue;}
+    let i=0;
+    while(i<part.length){
+      let hit=null;
+      for(let L=Math.min(5,part.length-i);L>=2;L--){
+        if(SEG_WORDS.has(part.substr(i,L))){hit=part.substr(i,L);break;}
+      }
+      if(hit){out.push(hit);i+=hit.length;}
+      else{out.push(part[i]);i++;}
+    }
+  }
+  // merge lone singles with a neighbor to keep chips meaningful
+  const merged=[];
+  for(const c of out){
+    if(c.length===1&&c!=='，'&&merged.length&&merged[merged.length-1].length===1&&merged[merged.length-1]!=='，')merged[merged.length-1]+=c;
+    else merged.push(c);
+  }
+  return merged;
+}
 const WORD_BY_T=(()=>{const m={};WORDS.forEach(w=>{const k=w.t.split('（')[0];if(!m[k]||w.l<m[k].l)m[k]=w;});return m;})();
 function readPool(){const cl=S.settings.curLesson||22, lo=Math.max(1,cl-4);const out=[];for(let l=lo;l<=cl;l++)(GRAMMAR[l]||[]).forEach(p=>p.s.forEach(s=>{if(s.zh.length>=8)out.push({p,s,l,wt:l===cl?3:l===cl-1?2:1});}));return out;}
 function startRead(){const pool=readPool();const qs=[];let bag=pool.slice();while(qs.length<10&&bag.length){const tot=bag.reduce((a,x)=>a+x.wt,0);let r=Math.random()*tot,i=0;for(;i<bag.length;i++){r-=bag[i].wt;if(r<=0)break;}const it=bag[i];bag.splice(i,1);qs.push({mode:'read',p:it.p,s:it.s,l:it.l,segs:segZh(it.s.zh),unk:new Set()});}

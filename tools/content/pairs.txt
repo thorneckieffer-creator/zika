@@ -982,22 +982,22 @@ side: 對 | 對小王來說，有三份工作很平常。 | To Xiao Wang, having
 # between two questions (問清楚一個小時多少錢和哪一天發薪水), so there is no sentence where 以及 is right and 和 is wrong.
 == budebu | 不得不／只好 | 3.2 → 3.11
 choices: 不得不 / 只好
-test: A 不, or the person who will do it, comes right after → 只好. After 是因為 or 不是因為, in front of 的 + a thing or a time (不得不做的事), or 不得不說 ("I have to admit") → 不得不. In a plain "had to" sentence both are said (只好坐計程車, 不得不坐計程車), so that is not asked here.
+test: A 不 comes right after → 只好. After 是因為 or 不是因為, in front of 的 + a thing or a time (不得不做的事), or 不得不說 ("I have to admit") → 不得不. In a plain "had to" sentence both are said (只好坐計程車, 不得不坐計程車), so that is not asked here.
 points: 不得不=g41-5 只好=g32-7
 side: 不得不 | 我去不是因為想去，是因為不得不去。 | I'm going not because I want to but because I have to: it comes after 是因為.
-side: 只好 | 大家都沒空，只好我去。 | Nobody else was free, so it had to be me: 我 comes right after it.
+side: 只好 | 雨太大了，我只好不去。 | The rain was too heavy, so I had to stay away: 不 comes right after it.
 星期六忽然下起大雨來，我們___不去淡水了。 | 只好 | It suddenly started pouring on Saturday, so we had to give up on going to Tamsui. | 不 comes right after → 只好不去. ✗ 不得不不去.
-___說，阿嬤做的蘿蔔糕比外面賣的好吃多了。 | 不得不 | I have to admit, Grandma's daikon cake is far better than anything you can buy. | "I have to admit" is a set phrase → 不得不說. 只好說 would be "had no choice but to say".
-室友都說沒空，___我一個人去看房子了。 | 只好 | My roommates all said they were busy, so I just had to go and look at the place on my own. | The person who does it, 我, comes right after → 只好. ✗ 不得不我.
+___說，阿嬤做的蘿蔔糕比外面賣的好吃多了。 | 不得不 | I have to admit, Grandma's daikon cake is far better than anything you can buy. | "I have to admit" is always 不得不說. 只好說 would mean that somebody made you say it.
+等了一個小時他都沒來，我們___不等他了。 | 只好 | We waited an hour and he never came, so we had to stop waiting for him. | 不 comes right after → 只好不等. ✗ 不得不不等.
 我學中文是因為有興趣，不是因為___學。 | 不得不 | I'm learning Chinese because I'm interested, not because I have to. | After 不是因為 → 不得不. 只好 tells what you do in the end, never the reason.
 他打球的時候腳受傷了，下個星期的比賽___不參加了。 | 只好 | He hurt his foot playing ball, so he has had to drop out of next week's game. | 不 comes right after → 只好不參加. ✗ 不得不不參加.
 我弟弟每次都等到___寫的時候，才開始寫功課。 | 不得不 | My little brother always waits until he absolutely has to before he starts his homework. | In front of 寫的時候, saying which time → 不得不寫的時候. ✗ 只好寫的時候.
-爸爸媽媽都要加班，今天___阿嬤去學校接孫子。 | 只好 | Mum and Dad both have to work late, so today it has to be Grandma who picks her grandson up from school. | The person who does it, 阿嬤, comes right after → 只好.
-開始上班以後，每個人都會有一些___做的事。 | 不得不 | Once you start working, there are always some things you simply have to do. | In front of 做的事, describing a noun → 不得不做的事. ✗ 只好做的事.
+醫生說咖啡對我的胃不好，我___不喝咖啡了。 | 只好 | The doctor says coffee is bad for my stomach, so I have had to stop drinking it. | 不 comes right after → 只好不喝. ✗ 不得不不喝.
+開始上班以後，每個人都會有一些___做的事。 | 不得不 | Once you start working, there are always some things you simply have to do. | It says which things: the ones you can't get out of → 不得不做的事. ✗ 只好做的事.
 那件大衣很好看，可是太貴了，我___不買了。 | 只好 | That coat is lovely, but it's too expensive, so I'll just have to do without it. | 不 comes right after → 只好不買. ✗ 不得不不買.
 他們一家人常常搬家，不是因為喜歡，是因為___搬。 | 不得不 | That family moves house a lot, not because they like it but because they have to. | After 是因為, the reason itself → 不得不.
-沒有人願意洗碗，___我來洗。 | 只好 | Nobody is willing to wash the dishes, so I'm the one who has to do it. | The person who does it, 我, comes right after → 只好.
-那時候到處都在打仗，離開家鄉是他們___做的決定。 | 不得不 | There was fighting everywhere at the time; leaving home was a decision they had no choice but to make. | In front of 做的決定, describing a noun → 不得不做的決定.
+這個月的薪水還沒發，這個週末我___不出門了。 | 只好 | I haven't been paid yet this month, so this weekend I'll just have to stay in. | 不 comes right after → 只好不出門. ✗ 不得不不出門.
+那時候到處都在打仗，離開家鄉是他們___做的決定。 | 不得不 | There was fighting everywhere at the time; leaving home was a decision they had no choice but to make. | It says which decision: one they could not avoid → 不得不做的決定. ✗ 只好做的決定.
 
 == shenzhi | 甚至／至於 | 3.10 → 3.11
 choices: 甚至 / 至於
@@ -1139,3 +1139,545 @@ side: 才 | 你怎麼才看了一本？ | How come you've only read one? Fewer t
 報告這麼難寫，老師為什麼___給我們三天？ | 才 | The paper is so hard to write. Why has the teacher given us only three days? | Less than it should be, asked with 為什麼 → 才.
 他沒有生病，___是太累了而已。 | 只不過 | He isn't ill; he's just too tired. | That is all it is, with 而已 → 只不過.
 你怎麼___吃了兩個餃子？是不是不舒服？ | 才 | How come you've only eaten two dumplings? Aren't you feeling well? | Fewer than you should have, asked with 怎麼 → 才.
+
+# Rivals for the patterns of Book 3 that had none (prompt 17, 1 January 2027); not yet read by Thorne or his teacher.
+
+== manzhe | 滿了／著 | 2.1 → 3.5
+choices: 滿了 / 著
+test: No room left, the place is full of it or covered with it → 滿了. It is simply there, and there is room for more → 著.
+points: 滿了=g35-1 著=n16-3
+side: 滿了 | 車上坐滿了人。 | The bus is full of people: no seat left.
+side: 著 | 車上坐著兩個人。 | Two people are sitting on the bus.
+桌子上放___書，不過還有地方放你的東西。 | 著 | There are some books on the table, but there's still room for your things. | There is room for more → 放著.
+圖書館裡坐___人，我找不到位子。 | 滿了 | The library is full of people; I can't find a seat. | Not one seat left → 坐滿了.
+門口站___一個人，好像在等你。 | 著 | Somebody is standing at the door; I think they're waiting for you. | One person at the door → 站著.
+他的房間裡放___書，連走路的地方都沒有。 | 滿了 | His room is so full of books that there's nowhere to walk. | No room left even to walk → 放滿了.
+這張紙上寫___字，你再拿一張吧。 | 滿了 | This sheet is covered in writing; take another one. | No room for one more character → 寫滿了.
+這張紙上寫___他的名字跟電話。 | 著 | His name and phone number are written on this sheet. | A name and a number do not cover a sheet → 寫著.
+牆上貼___照片，旁邊還可以再貼幾張。 | 著 | There are photos on the wall, and there's room for a few more next to them. | Room for a few more → 貼著.
+演唱會還有半個小時才開始，現場就坐___人。 | 滿了 | The concert doesn't start for half an hour, and every seat is already taken. | Every seat is taken → 坐滿了.
+
+== juran | 居然／並 | 3.2 → 3.5
+choices: 居然 / 並
+test: You did not expect it → 居然. Somebody thinks so, and you tell them it is not like that → 並, always with 不 or 沒 right after it.
+points: 居然=g35-6 並=g32-5
+side: 居然 | 他居然沒來！ | He didn't even come! I was sure he would.
+side: 並 | 我並沒生氣。 | I'm not angry, whatever you may think.
+票都買好了，他___不想去！ | 居然 | We already have the tickets, and now he doesn't want to go! Who would have thought? | Nobody could expect that → 居然. Nobody has said that he wants to, so there is nobody to correct with 並.
+大家都以為我昨天去了夜市，我___沒去！ | 並 | Everybody thinks I went to the night market yesterday. I didn't! | 以為 says what they think, and it is not so → 並沒.
+大家都說中文很難，我覺得___不難。 | 並 | Everybody says Chinese is hard; I don't think it is. | You put right what everybody says → 並不.
+這麼重要的考試，他___沒準備！ | 居然 | An exam this important, and he hadn't prepared at all! | Nobody would expect that → 居然.
+你說我喜歡他？我___不喜歡他。 | 並 | You say I like him? I don't. | Putting right what you said → 並不.
+他在台灣住了十年，___沒吃過臭豆腐。 | 居然 | Ten years in Taiwan, and he has never had stinky tofu. Can you believe it? | After ten years you would think he had → 居然.
+老師以為我們都準備好了，可是我們___沒準備。 | 並 | The teacher thinks we are all prepared, but we aren't. | 以為, then how it really is → 並沒.
+外面下大雨，他___沒帶雨傘就出去了。 | 居然 | It's pouring, and he went out without an umbrella. I couldn't believe it. | In that rain anyone would take one → 居然.
+
+== gebuting | 個不停／下去 | 2.8 → 3.5
+choices: 個不停 / 下去
+test: Somebody wants it to go on, or decides to go on → 下去. It will not stop, and often people have had enough → 個不停.
+points: 個不停=g35-8 下去=n23-7
+side: 個不停 | 他說個不停，我都不能睡覺。 | He talks and talks; I can't sleep.
+side: 下去 | 請你說下去。 | Please go on.
+他從早上就說___，我的頭都痛了。 | 個不停 | He's been talking since this morning, and my head hurts. | No break, and you have had enough → 說個不停.
+他的故事還沒說完，大家都想聽他說___。 | 下去 | His story isn't over yet, and everybody wants to hear him go on. | They want him to continue → 說下去.
+這本書很有意思，我想看___。 | 下去 | This book is interesting; I want to read on. | You want to continue → 看下去.
+雨下___，我們只好在家玩遊戲。 | 個不停 | It won't stop raining, so there's nothing for it but to play games at home. | It does not stop, and nobody wants it → 下個不停.
+不管中文多難，我都要學___。 | 下去 | However hard Chinese is, I'm going to keep learning it. | You decide to continue → 學下去.
+你的手機響___，你怎麼不接？ | 個不停 | Your phone keeps ringing and ringing. Why don't you answer it? | Again and again, and it is annoying → 響個不停.
+這樣等___也不是辦法，我們走吧。 | 下去 | It's no use going on waiting like this. Let's go. | To continue waiting, or not → 等下去.
+妹妹看到那個歌手，興奮得叫___。 | 個不停 | When my sister saw that singer, she was so excited she couldn't stop screaming. | She could not stop → 叫個不停.
+
+== kongpa | 恐怕／怕 | 1.5 → 3.1
+choices: 恐怕 / 怕
+test: You guess that something bad is likely → 恐怕. Somebody is scared of it, or worried about it → 怕.
+points: 恐怕=g31-4
+side: 恐怕 | 這個工作恐怕會很難。 | This job will probably be hard: my guess about the job.
+side: 怕 | 我怕這個工作很難。 | I'm worried that this job is hard: how I feel.
+他___考不上，他最近都沒念書。 | 恐怕 | He probably won't get in; he hasn't been studying lately. | Your guess about him, and a bad one → 恐怕.
+他___考不上，每天都念書念到半夜。 | 怕 | He's worried he won't get in, so he studies until midnight every day. | He is the one who worries → 怕.
+弟弟___要去看醫生，所以感冒了也不告訴媽媽。 | 怕 | My little brother is scared he'll have to see the doctor, so he doesn't tell Mum when he has a cold. | He is scared → 怕.
+我們___趕不上那班火車了，坐下一班吧。 | 恐怕 | We probably won't catch that train any more; let's take the next one. | Your guess, and not a good one → 恐怕.
+她___睡不著，所以下午都不喝咖啡。 | 怕 | She's worried she won't be able to sleep, so she never drinks coffee in the afternoon. | She is the one who worries → 怕.
+他感冒很嚴重，明天___不能來上課。 | 恐怕 | He has a bad cold and probably won't be able to come to class tomorrow. | Your guess about tomorrow, and a bad one → 恐怕.
+他___吃不飽，每次都買兩個便當。 | 怕 | He worries that he won't get enough to eat, so he always buys two lunch boxes. | He is the one who worries → 怕.
+他___不能用這張成績單，上面沒有他的名字。 | 恐怕 | He probably can't use this transcript; his name isn't on it. | Your guess, and not a good one → 恐怕.
+
+== shuojiu | 說…就…／一…就… | 1.13 → 3.1
+choices: 說 / 一
+test: The same word before and after 就: it happens just like that, with no warning → 說. First one thing, and right after it another → 一.
+points: 說=g31-6 一=n13-1
+side: 說 | 他說走就走。 | He just left, like that: no warning.
+side: 一 | 他一下課就走。 | He leaves as soon as class is over: first the one, then the other.
+我室友___生氣就生氣，我都不知道為什麼。 | 說 | My roommate gets angry just like that, and I never know why. | 生氣 on both sides of 就, and no warning → 說.
+我室友___生氣就不跟我說話。 | 一 | As soon as my roommate gets angry, she stops talking to me. | First she is angry, then she is silent: two things → 一.
+這首歌不難，我___聽就會唱了。 | 一 | This song isn't hard; I could sing it as soon as I heard it. | First 聽, then 會唱: two things → 一.
+出國念書要準備很久，不可能___去就去。 | 說 | It takes a long time to get ready to study abroad; you can't just go, like that. | 去 on both sides of 就, with nothing made ready → 說.
+他身體不好，___感冒就感冒。 | 說 | His health isn't good; he catches a cold just like that. | 感冒 on both sides of 就, and no warning → 說.
+他___感冒就發燒，得去看醫生。 | 一 | As soon as he catches a cold he gets a fever, and has to see the doctor. | First the cold, then the fever: two things → 一.
+我們___放假就去海邊玩。 | 一 | As soon as the holidays start, we're going to the seaside. | First the holidays, then the trip: two things → 一.
+昨天老師還說要考試，今天___不考就不考了。 | 說 | Yesterday the teacher still said there would be a test; today she dropped it, just like that. | 不考 on both sides of 就, and no warning → 說.
+
+== nongzuo | 弄／做 | 1.12 → 3.2
+choices: 弄 / 做
+test: Do a job, or make something that was not there before → 做. A thing that was there ends up broken, lost, clear or working again, no matter how → 弄.
+points: 弄=g32-2
+side: 弄 | 他把椅子弄壞了。 | He broke the chair: it was all right before.
+side: 做 | 他做了一張椅子。 | He made a chair: it was not there before.
+我外套上的破洞是誰___的？ | 弄 | Who made this hole in my coat? | The coat was there, and it ended up with a hole → 弄.
+這件外套是羊毛___的，很暖和。 | 做 | This coat is made of wool; it's very warm. | Somebody made a coat out of wool → 做的.
+不好意思，我把考試的時間___錯了，所以現在才來。 | 弄 | Sorry, I got the time of the test wrong; that's why I'm only here now. | You mixed up the time, no matter how → 弄錯.
+我姐姐在銀行___了十年，上個月才換工作。 | 做 | My sister worked at a bank for ten years and only changed jobs last month. | Doing a job → 做.
+電視昨天壞了，不過爸爸今天早上就___好了。 | 弄 | The TV broke yesterday, but this morning Dad already got it working again. | The TV was there, and it works again → 弄好. 做好 would be "finished making it".
+要不要轉系？我還沒___決定。 | 做 | Should I change my major? I haven't made a decision yet. | The decision is not there yet; you have to make it → 做決定.
+這輛腳踏車我___了一個下午，還是不能騎。 | 弄 | I spent the whole afternoon on this bike, and you still can't ride it. | You tried this and that on a thing that was there → 弄.
+弟弟知道自己___錯事了，馬上跟媽媽說對不起。 | 做 | My little brother knew he had done something wrong, and told Mum at once that he was sorry. | He did a bad thing: 做錯事 → 做.
+
+== youqishi | 尤其是／比方說 | 2.13 → 3.2
+choices: 尤其是 / 比方說
+test: It is true of all of them, and of this one even more → 尤其是. It is only one or two out of many, and you could have named others → 比方說.
+points: 尤其是=g32-6 比方說=g28-3
+side: 尤其是 | 他喜歡運動，尤其是游泳。 | He likes sport, and swimming more than anything.
+side: 比方說 | 他喜歡運動，比方說游泳、打網球。 | He likes sport: swimming, tennis and so on.
+謝謝大家來幫我搬家，___小林，他早上六點就來了。 | 尤其是 | Thank you all for helping me move, and Xiao Lin more than anyone: he was here at six in the morning. | Thanks to all, and to him even more → 尤其是.
+你可以送她一個小東西，___一本書、一張卡片。 | 比方說 | You could give her some little thing: a book, a card. | Two ideas out of many; something else would do as well → 比方說.
+這家店的蛋糕都很好吃，___水果蛋糕。 | 尤其是 | All the cakes in this shop are good, and the fruit cake most of all. | All of them are good, and this one even more → 尤其是.
+我們找一個大家都有空的時間吧，___星期六下午。 | 比方說 | Let's find a time when everybody is free: Saturday afternoon, maybe. | One idea; another day would do as well → 比方說.
+這個星期的考試都很難，___今天的口試，老師的問題我都聽不懂。 | 尤其是 | All the tests this week were hard, and today's oral test was the worst: I didn't understand a single question. | All of them were hard, and this one even harder → 尤其是.
+夏天有很多好吃的水果，___芒果。 | 比方說 | There is a lot of good fruit in summer: mangoes, to name just one. | One out of many; you could have named another → 比方說.
+我不喜歡買衣服，___跟姐姐一起去，她每一件都要試穿。 | 尤其是 | I don't like shopping for clothes, and with my sister I like it even less: she has to try on every single thing. | Never nice, and with her even less → 尤其是.
+下雨的時候可以做的事很多，___看電影，我也可以跟你去。 | 比方說 | There is a lot you can do when it rains: see a film, say. I could come with you. | One idea; something else would do as well → 比方說.
+
+== feibuke | 非…不可／只好 | 3.2 → 3.4
+choices: 非走不可 / 只好走了
+test: Somebody will not hear of anything else, or nothing else will do → 非…不可. You wanted something else, it did not work out, and this is all that is left → 只好.
+points: 非走不可=g34-6 只好走了=g32-7
+side: 非走不可 | 我們請他再坐一下，可是他非走不可。 | We asked him to sit a little longer, but he insisted on leaving.
+side: 只好走了 | 他不在家，我只好走了。 | He wasn't at home, so I had to leave: I had wanted to see him.
+大家都叫我再坐一下，可是我___，我看到他就生氣。 | 非走不可 | They all told me to sit a little longer, but I insisted on leaving: just looking at him makes me angry. | You want to leave, and you will not hear of staying → 非走不可.
+他等了你一個半小時，你沒來，也不接電話，他___。 | 只好走了 | He waited an hour and a half for you. You didn't come and didn't answer your phone, so in the end he gave up and left. | He wanted to meet you, and it did not work out → 只好走了.
+那家店連一個位子都沒有，我們___。 | 只好走了 | There wasn't a single free seat in that place, so all we could do was leave. | You wanted to eat there, and leaving was all that was left → 只好走了.
+你為什麼現在___？你的飯還沒吃完呢。 | 非走不可 | Why do you absolutely have to leave right now? You haven't finished your dinner. | He will not hear of leaving later, and you ask why → 非走不可.
+我想跟她多聊一下，可是她說她很累，我___。 | 只好走了 | I wanted to talk with her a bit longer, but she said she was very tired, so I left, though I'd rather have stayed. | You wanted to stay, and it did not work out → 只好走了.
+外面雨那麼大，你又不是___，再坐一下吧。 | 非走不可 | It's pouring out there, and it's not as if you absolutely have to leave. Stay a little longer. | 不是非…不可: something else will do, you can stay → 非走不可.
+他一聽到以前的女朋友也要來，就___，我們怎麼說都沒用。 | 非走不可 | As soon as he heard that his ex-girlfriend was coming too, he insisted on leaving, and nothing we said was any use. | He will not hear of staying → 非走不可.
+小林跟他女朋友等了兩個小時，票還是賣光了，他們___。 | 只好走了 | Xiao Lin and his girlfriend waited two hours, and the tickets still sold out, so there was nothing left for them to do but leave. | They wanted tickets, and it did not work out → 只好走了.
+
+== jiangjiu | 講究／重視 | 3.4 → 3.4
+choices: 講究 / 重視
+test: Something you choose, like food, clothes or tea, and only the good kind will do → 講究. Something that matters a lot to you, like grades, an exam or your friends → 重視.
+points: 講究=g34-8
+side: 講究 | 他對吃很講究，便當他都不吃。 | He's very particular about food; he won't touch a lunch box.
+side: 重視 | 他對成績很重視，每天都念書。 | His grades matter a lot to him; he studies every day.
+他對喝茶很___，水不夠熱他就不喝。 | 講究 | He's very particular about his tea: if the water isn't hot enough, he won't drink it. | He chooses his tea, and only the right kind will do → 講究.
+他對這次的口試很___，已經準備了一個月了。 | 重視 | This oral exam matters a lot to him; he has been preparing for a month. | You do not choose an exam the way you choose food. It matters to him → 重視.
+我姐姐很___穿，顏色不對就不出門。 | 講究 | My sister is very particular about clothes; if the colours are wrong, she won't leave the house. | Clothes are something you choose, and only the right ones will do → 講究.
+他很___朋友，朋友有事，他一定去幫忙。 | 重視 | His friends mean a lot to him; if one of them is in trouble, he always goes and helps. | It is how much they matter to him, not how he picks them → 重視.
+我們家很___一起吃晚飯的時間，再忙也要回家。 | 重視 | Dinner together means a lot to our family; however busy we are, we come home for it. | It is the time together that matters, not what is on the table → 重視.
+那家咖啡店對杯子也很___，每一種咖啡都用不一樣的杯子。 | 講究 | That café is particular even about its cups: every kind of coffee gets a different one. | They choose the cups, and not just any cup will do → 講究.
+我室友很___吃，不新鮮的菜他都不買。 | 講究 | My roommate is very particular about food; if the vegetables aren't fresh, he won't buy them. | Food is something you choose, and only the good kind will do → 講究.
+我們家很___早餐，吃什麼都可以，可是一定要吃。 | 重視 | Breakfast matters a lot in our family: you can have anything you like, but you have to eat. | Any food will do for them, so they are not choosy. It matters to them → 重視.
+
+== geyiqi | 各…各的／一起 | 1.3 → 3.7
+choices: 各…各的 / 一起
+test: One thing that people do with each other or share → 一起. Everybody has his own, even at the same table or at the same time → 各 V 各的.
+points: *=g37-2
+side: 各…各的 | 我們各付各的。 | I pay for mine, and you pay for yours.
+side: 一起 | 我們一起付。 | We pay as one: there is one bill for both of us.
+pick: 中午我跟室友各吃各的。 | 中午我跟室友一起吃。 || At noon my roommate has her lunch at the office, and I have mine at school. || Two lunches in two places → 各吃各的.
+pick: 蛋糕我們五個人一起買吧。 | 蛋糕我們五個人各買各的吧。 || That cake costs too much for one person. Let's buy it between the five of us. || One cake, and five people pay for it → 一起買.
+pick: 晚上我們坐在客廳各看各的電影。 | 晚上我們坐在客廳一起看電影。 || In the evening we sit in the living room. He has a film on his phone, and I have another one on mine. || The room is shared, the film is not → 各看各的.
+pick: 考試以前，我們每天一起念書。 | 考試以前，我們每天各念各的書。 || Before the exam we studied every day, asking one another questions. || They need one another for it → 一起念書.
+pick: 飲料我們各買各的吧。 | 飲料我們一起買吧。 || The tea you want and the coffee I want are from different shops. You get yours and I'll get mine. || Two drinks from two shops → 各買各的.
+pick: 這些桌子，我們一起搬吧。 | 這些桌子，我們各搬各的吧。 || These tables are heavy. You take one end of each, and I'll take the other. || Four hands on every table → 一起搬.
+pick: 到了捷運站，我們就各走各的了。 | 到了捷運站，我們就一起走了。 || At the MRT station he went left and I went right, and that was the end of our evening. || He goes his way and I go mine → 各走各的.
+pick: 報告我們三個人要一起寫。 | 報告我們三個人要各寫各的。 || The three of us have to hand in one report, and we write it as a team. || One report by three people → 一起寫.
+
+== yinweinoun | 因為 N／為了 N | 1.10 → 3.7
+choices: 因為 / 為了
+test: With just a thing after it: it was there first and made the rest happen → 因為. You don't have it yet, or you want to keep it, and you do the rest to get it → 為了.
+points: 因為=g37-4 為了=n22-3
+side: 因為 | 因為這場雨，我今天沒去運動。 | This rain kept me from exercising today: the rain came first.
+side: 為了 | 為了健康，我每天運動。 | I exercise every day for my health: it is what I want to keep.
+___颱風，飛機晚了兩個小時才到。 | 因為 | The typhoon made the plane two hours late. | The typhoon came first, and the late plane came of it → 因為.
+___孩子的將來，他們決定搬到台北。 | 為了 | They decided to move to Taipei to give their children a better future. | The future is still to come; it is what they want → 為了.
+___安全，晚上最好別一個人走那條路。 | 為了 | To stay safe, you had better not walk down that road alone at night. | Safe is what you want to be → 為了.
+___你的幫忙，我們很快就搬完了。 | 因為 | With you to help us, we had everything moved in no time. | The help was there first, and the quick move came of it → 因為.
+___好成績，她每天都念書念到半夜。 | 為了 | She wants good marks, so she studies until midnight every day. | She does not have the marks yet; she is working for them → 為了.
+___那場比賽，她開始喜歡看棒球了。 | 因為 | That one game turned her into a baseball fan. | The game was there first, and it changed her → 因為.
+___更好的生活，他離開鄉下，到台北找工作。 | 為了 | He left the countryside and looked for work in Taipei, hoping for a better life. | The better life is what he hopes to get → 為了.
+___感冒，我一個星期沒去上課。 | 因為 | A cold kept me out of class for a week. | The cold came first, and nobody wants one → 因為.
+
+== yilaixian | 一來…，二來…／先…，再… | 1.12 → 3.7
+choices: 一來…，二來… / 先…，再…
+test: Two reasons for one thing: you could change their places → 一來…，二來…. Two steps, one before the other in time → 先…，再….
+points: *=g37-5
+side: 一來…，二來… | 我去夜市，一來吃東西，二來買衣服。 | I go to the night market for two reasons: the food and the clothes.
+side: 先…，再… | 我到了夜市，先吃東西，再買衣服。 | At the night market I eat, and after that I buy clothes.
+pick: 我這個週末要去台南，一來看朋友，二來吃小吃。 | 我這個週末要去台南，先看朋友，再吃小吃。 || Why am I going to Tainan this weekend? I have a friend to see there, and I love the street food. || Two reasons for one trip → 一來…，二來….
+pick: 我們去台南，先看朋友，再去夜市吃小吃。 | 我們去台南，一來看朋友，二來去夜市吃小吃。 || In Tainan we'll see our friend, and after that we'll eat at the night market. || What comes earlier and what comes later → 先…，再….
+pick: 我想去日本，一來學日文，二來找工作。 | 我想去日本，先學日文，再找工作。 || Why Japan? I want to learn the language there, and there is work for me too. || Two reasons for one plan → 一來…，二來….
+pick: 我下午去學校，先還書，再找老師。 | 我下午去學校，一來還書，二來找老師。 || This afternoon at school I'll take the book back, and then I'll go and see my teacher. || The book is earlier, the teacher later → 先…，再….
+pick: 他要回台中，一來看醫生，二來看父母。 | 他要回台中，先看醫生，再看父母。 || Why is he going home to Taichung? His doctor is there, and so are his parents. || Two reasons for one trip → 一來…，二來….
+pick: 我明天去那裡，先看房間，再談房租。 | 我明天去那裡，一來看房間，二來談房租。 || I'm going there tomorrow. I want to see the room before I talk about the rent. || The order matters → 先…，再….
+pick: 我想去咖啡店打工，一來賺錢，二來練習中文。 | 我想去咖啡店打工，先賺錢，再練習中文。 || I'd like a job in a café: it pays, and I could practise my Chinese with the customers. || Two reasons for one wish → 一來…，二來….
+pick: 我們去百貨公司，先吃飯，再買衣服。 | 我們去百貨公司，一來吃飯，二來買衣服。 || At the department store we'll have something to eat, and look for clothes after that. || Two steps, the food earlier → 先…，再….
+
+== laiqubuting | V 來 V 去／V 個不停 | 3.5 → 3.7
+choices: V 來 V 去 / V 個不停
+test: This way and that, or one try after another → V 來 V 去. One and the same thing that will not stop → V 個不停.
+points: *=g37-6
+side: V 來 V 去 | 他說來說去，我還是不懂。 | He explained it this way and that way, and I still don't get it.
+side: V 個不停 | 他說個不停，我什麼都不能做。 | He talks without a break, and I can't do anything.
+pick: 這附近的麵店我吃來吃去，還是這家最好吃。 | 這附近的麵店我吃個不停，還是這家最好吃。 || I've tried one noodle shop after another round here, and this one is still the best. || One shop, then the next, then the next → 吃來吃去.
+pick: 我室友一緊張就吃個不停，三包餅乾都吃光了。 | 我室友一緊張就吃來吃去，三包餅乾都吃光了。 || When my roommate is nervous she can't stop eating; three packs of biscuits are gone. || She eats and eats, with no break → 吃個不停.
+pick: 這三家餐廳我們選來選去，最後還是去了第一家。 | 這三家餐廳我們選個不停，最後還是去了第一家。 || We went back and forth between the three restaurants, and in the end we went to the first one. || This one, then that one, then this one again → 選來選去.
+pick: 我吃了藥，鼻水還是流個不停。 | 我吃了藥，鼻水還是流來流去。 || I've taken my medicine, and my nose still won't stop running. || It only runs one way, but it does not stop → 流個不停.
+pick: 我在房間裡找來找去，就是找不到我的手機。 | 我在房間裡找個不停，就是找不到我的手機。 || I looked here, there and everywhere in my room, and I just can't find my phone. || One place, then another → 找來找去.
+pick: 鄰居的狗就是叫個不停，真討厭。 | 鄰居的狗就是叫來叫去，真討厭。 || The neighbour's dog just won't stop barking. I'm sick of it. || The same noise, hour after hour → 叫個不停.
+pick: 這件外套我看來看去，還是不知道要不要買。 | 這件外套我看個不停，還是不知道要不要買。 || I've looked at this jacket from every side, and I still don't know whether to buy it. || One look after another, and no answer → 看來看去.
+pick: 他走個不停，到了海邊才休息。 | 他走來走去，到了海邊才休息。 || He walked straight on without a break, and only rested when he got to the sea. || Always one way, and no break → 走個不停.
+
+== buzaibiezai | 不再…了／別再…了 | 1.15 → 3.7
+choices: 不再 / 別再
+test: It has already stopped, and you say so → 不再. Somebody is told to stop, or not to do it again → 別再.
+points: 不再=g37-7
+side: 不再 | 他不再問了。 | He used to ask, and now he has stopped.
+side: 別再 | 你別再問了。 | Stop asking! You are still at it.
+他搬到公司旁邊，___騎車上班了。 | 不再 | He moved next door to his office, and he has stopped riding to work. | He used to ride, and that is over → 不再.
+已經十二點了，你___看電視了，快去睡覺。 | 別再 | It's already midnight. Turn the TV off and go to bed. | The TV is still on, and you want it to stop → 別再.
+他說他___喝酒了，我真替他高興。 | 不再 | He says he has given up drinking, and I'm so happy for him. | He has stopped already → 不再.
+醫生叫他___喝酒了，可是他不聽。 | 別再 | The doctor told him to give up drinking, but he won't listen. | He is still drinking, and the doctor wants him to stop → 別再.
+我們___吵了。 | 別再 | Let's stop arguing. We have been at it all evening. | You are still arguing, and you want it to stop → 別再.
+我們___每天買飲料了。 | 不再 | We used to buy a drink every day. Those days are over. | You used to do it, and now you have stopped → 不再.
+那家店___賣早餐了，我們去別家吧。 | 不再 | That shop has stopped doing breakfast. Let's go somewhere else. | It used to sell breakfast, and that is over → 不再.
+你的錢快花光了，___買衣服了！ | 別再 | Your money is nearly gone. Stop buying clothes! | She is still buying, and you want it to stop → 別再.
+
+== suanle | 算了／沒關係 | 1.11 → 3.8
+choices: 算了 / 沒關係
+test: You stop waiting, trying or arguing, because it is not worth it → 算了. You tell somebody that it is no problem → 沒關係.
+points: 算了=g38-2
+side: 算了 | 算了，我不等他了。 | Forget it, I’m not waiting for him any longer: I give up.
+side: 沒關係 | 沒關係，我可以等他。 | That’s all right, I can wait for him: it is no problem.
+這支手機每天都有問題，我真想把它丟了___！ | 算了 | This phone has something wrong with it every day. I feel like just throwing it out and being done with it! | Not worth keeping any longer → 丟了算了.
+___，你慢慢寫，還有二十分鐘。 | 沒關係 | It’s all right, take your time writing; there are still twenty minutes. | You tell him there is no problem, and nobody gives up → 沒關係.
+___，別問他了。 | 算了 | He won't tell us, and I've had enough. Don't ask him any more. | You stop asking, because it gets you nowhere → 算了.
+你晚幾天還我___，這本書我已經看完了。 | 沒關係 | It’s no problem if you give it back a few days late; I’ve already finished this book. | A few days late does no harm → 沒關係.
+___，別等了，公車不會來了。 | 算了 | Forget it, stop waiting. The bus isn’t coming any more. | You give up waiting → 算了.
+___，我可以一個人去。 | 沒關係 | You have to work on Saturday? Don't worry about it, I can go on my own. | You tell her that it does no harm → 沒關係.
+___，我自己去。 | 算了 | I've asked you three times, and you still can't make up your mind. I'm going on my own. | You stop waiting for him → 算了.
+「對不起，我來晚了。」「___，我們也剛到。」 | 沒關係 | “Sorry I’m late.” “That’s all right, we only just got here ourselves.” | He did no harm, and you tell him so → 沒關係.
+
+== congqi | 從…起／從…到 | 1.7 → 3.8
+choices: 起 / 到
+test: You say only when it starts, and it goes on from then → 起, after that time. You say when it starts and when it ends → 到, between the two times.
+points: 起=g38-5 到=g7-2
+side: 起 | 從三月起，我們星期六也上課。 | From March on we have class on Saturdays too: no end is named.
+side: 到 | 從三月到六月，我們星期六也上課。 | From March to June we have class on Saturdays too: it ends in June.
+從明天___星期天不能洗衣服。 | 起 | Tomorrow a new rule begins: no washing clothes on Sundays. | Tomorrow is when the rule begins, and no end is named → 起.
+從晚上十點___早上七點不能洗衣服。 | 到 | No washing clothes from ten at night until seven in the morning. | It starts at ten and ends at seven → 到.
+從七月___九月我每天都要打工。 | 到 | I have to work at my part-time job every day from July to September. | It starts in July and ends in September → 到.
+從這個月___每個星期六都要上班。 | 起 | From this month on, we have to work every Saturday. | This month is the start, and it goes on → 起.
+從這個星期一___，星期五不上課。 | 起 | The new plan begins on Monday: no more class on Fridays. | Monday is when it begins, and no end is named → 起.
+從星期二___星期天不營業。 | 到 | The shop is closed for six days: Tuesday is the first, and Sunday is the last. | It has a first day and a last day → 到.
+從今年___每年七月都有中文密集班。 | 起 | From this year on, there is an intensive Chinese course every July. | This year is the first, and it goes on every year → 起.
+從三月___六月有中文密集班。 | 到 | There is an intensive Chinese course from March to June. | It starts in March and ends in June → 到.
+
+== tongguo | 經過／通過 | 3.8 → 3.8
+choices: 經過 / 通過
+test: Somebody went through it, it took time or work, and then the result came → 經過. The answer was yes: a test or an interview was passed, a rule was accepted → 通過.
+points: 經過=g38-8
+side: 經過 | 經過半年的努力，她會說中文了。 | After half a year of hard work she can speak Chinese: that is what it took.
+side: 通過 | 她通過了中文考試。 | She passed the Chinese test: the answer was yes.
+他準備了半年，終於___了考試。 | 通過 | He prepared for half a year and finally passed the test. | The test said yes → 通過.
+___三個月的練習，她現在什麼菜都會做了。 | 經過 | After three months of practice she can cook anything now. | Three months of practice, and then the result → 經過.
+大家討論了很久，新的規定終於___了。 | 通過 | Everybody talked about it for a long time, and the new rule was finally passed. | The rule was accepted → 通過.
+他們___了兩個小時的討論，還是沒有決定。 | 經過 | They talked for two hours, and they still had not decided. | They went through the talks, and that was the result → 經過.
+___一個星期的休息，他的腳已經不痛了。 | 經過 | After a week of rest his foot has stopped hurting. | A week of rest, and then the result → 經過.
+___這次考試的人不多。 | 通過 | Everybody in the class took this test, and only a few passed it. | Only a few heard a yes → 通過.
+沒___這次考試的人，下個月可以再考一次。 | 通過 | Those who did not pass this test can take it again next month. | For them the answer was no: 沒通過.
+他___兩個星期的考慮，決定換工作。 | 經過 | He thought it over for two weeks and decided to change jobs. | Two weeks of thinking, and then the result → 經過.
+
+== jiyou | 既…又／不是…就是 | 3.8 → 3.9
+choices: 既…又 / 不是…就是
+test: The one is true and the other is true as well → 既…又. Only one of the two is true, and you don't know which, or it changes from day to day → 不是…就是.
+points: *=g39-2
+side: 既…又 | 他既會說日文，又會說英文。 | He speaks Japanese, and he speaks English as well.
+side: 不是…就是 | 他不是會說日文，就是會說英文。 | He speaks Japanese or English: one of the two, and I forget which.
+pick: 那個人既是他的老闆，又是他的朋友。 | 那個人不是他的老闆，就是他的朋友。 || That man runs the company where he works, and the two of them are good friends. || The one is true and so is the other → 既…又.
+pick: 她下個月不是要搬家，就是要換工作。 | 她下個月既要搬家，又要換工作。 || Next month she is moving or changing jobs; I forget which. || Only one of the two is true, and you don't know which → 不是…就是.
+pick: 那家店既賣咖啡，又賣鳳梨酥。 | 那家店不是賣咖啡，就是賣鳳梨酥。 || That shop sells coffee, and it sells pineapple cakes too. || You can buy the one and the other there → 既…又.
+pick: 那個人不是他的同事，就是他的鄰居。 | 那個人既是他的同事，又是他的鄰居。 || I've seen that man with him before. He works with him, or else he lives next door. I'm not sure. || He is one of the two, and you are guessing → 不是…就是.
+pick: 他晚上不是看球賽，就是玩遊戲。 | 他晚上既看球賽，又玩遊戲。 || If there's a ball game on in the evening he watches it; if there isn't, he plays video games. || One evening the one, another evening the other → 不是…就是.
+pick: 她昨天既沒吃午飯，又沒吃晚飯。 | 她昨天不是沒吃午飯，就是沒吃晚飯。 || She had no lunch yesterday, and no dinner. || Two meals missed, one on top of the other → 既…又.
+pick: 在網路上買東西既省錢，又省時間。 | 在網路上買東西不是省錢，就是省時間。 || Buying things online saves you money, and it saves you time as well. || One good point and a second added to it → 既…又.
+pick: 我們今天晚上不是吃餃子，就是吃麵。 | 我們今天晚上既吃餃子，又吃麵。 || There's nothing else in the refrigerator, so tonight it will be dumplings or noodles. || It will be one of the two → 不是…就是.
+
+
+== zhanduole | 占／多了 | 1.15 → 3.9
+choices: 占 / 多了
+test: A part of a whole: how much of all of it this is → 占. More than there was before, and by how much → 多了.
+points: 占=g39-4
+side: 占 | 今年的學生，日本人占三成。 | Thirty percent of this year's students are Japanese: a part of all of them.
+side: 多了 | 今年的學生多了三成。 | There are thirty percent more students this year than last year.
+我們學校的日本學生___三成。 | 多了 | There are thirty percent more Japanese students at our school than last year. | More than before → 多了.
+我們學校有很多外國學生，日本學生___三成。 | 占 | Our school has a lot of foreign students, and thirty percent of them are Japanese. | A part of all the foreign students → 占.
+這家店的訂單，網路上的___六成。 | 占 | Sixty percent of this shop's orders come in online. | A part of all the orders → 占.
+這家店網路上的訂單___六成。 | 多了 | Sixty percent more orders come in online than a year ago. | More than before → 多了.
+天氣太熱，這個月買飲料的錢___一半。 | 多了 | It's been so hot that I spent fifty percent more on drinks this month. | More than last month → 多了.
+我一個月的生活費，吃飯的錢就___一半。 | 占 | Of everything I live on in a month, food alone takes half. | A part of all the money → 占.
+會騎機車的同學，男生___七成。 | 占 | Of the classmates who can ride a scooter, seventy percent are men. | A part of all who can ride → 占.
+政府舉辦活動那幾天，店裡的客人___兩成。 | 多了 | On the days of the government's event, the shop had twenty percent more customers than usual. | More than on other days → 多了.
+
+
+== daishou | 給…帶來／受到…影響 | 3.3 → 3.9
+choices: 給…帶來 / 受到…影響
+test: Look at who stands first. The one who does it, and somebody else feels it → 給…帶來. The one who feels what somebody else does → 受到…影響.
+points: *=g39-6
+side: 給…帶來 | 颱風給農夫帶來很大的影響。 | The typhoon did it, and the farmers felt it.
+side: 受到…影響 | 農夫受到颱風很大的影響。 | The farmers felt it, and the typhoon did it.
+pick: 我弟弟給同學帶來很不好的影響。 | 我弟弟受到同學很不好的影響。 || Since my brother joined that class, half of his classmates have started skipping lessons. || He does it and they feel it → 給同學帶來.
+pick: 我妹妹受到朋友很不好的影響。 | 我妹妹給朋友帶來很不好的影響。 || My sister never skipped a lesson until she met those friends. || They do it and she feels it → 受到朋友的影響.
+pick: 網購給小店帶來很大的影響。 | 網購受到小店很大的影響。 || Since people began to buy everything online, a lot of small shops have closed. || Online shopping does it and the shops feel it → 給小店帶來.
+pick: 他受到女朋友很大的影響。 | 他給女朋友帶來很大的影響。 || His girlfriend gets up at six and eats no meat. Since he met her, he does the same. || She does it and he changes → 受到女朋友的影響.
+pick: 新老師給我們班帶來很好的影響。 | 新老師受到我們班很好的影響。 || Since the new teacher came, everyone in our class has been doing the homework. || The teacher does it and the class feels it → 給我們班帶來.
+pick: 我室友受到我很大的影響。 | 我室友給我帶來很大的影響。 || I run every morning. My roommate never did any sport, and now she runs too. || You do it and she changes → 受到我的影響.
+pick: 我的生活受到新工作很大的影響。 | 我的生活給新工作帶來很大的影響。 || Since I started my new job, I eat at ten at night and never see my friends. || The job does it and your life feels it → 受到新工作的影響.
+pick: 他說的話給我帶來很大的影響。 | 他說的話受到我很大的影響。 || After what he said to me that day, I decided to stay in Taiwan. || His words do it and you feel it → 給我帶來.
+
+== yaokan | 要看／要靠 | 3.9 → 3.10
+choices: 要看 / 要靠
+test: English says "depend on" for both. It is still open, and this settles it one way or the other → 要看. It can only be done with this person, this work or this money → 要靠.
+points: 要看=g40-2 要靠=g39-1
+side: 要看 | 去不去日本，要看我媽媽。 | Whether I go to Japan depends on my mother: she says yes or no.
+side: 要靠 | 去日本的錢，要靠我媽媽。 | For the money to go to Japan I depend on my mother: she pays.
+水果的價格___季節。 | 要看 | The price of fruit depends on the season. | Cheap or expensive: the season settles it → 要看.
+我們家五個人，都___爸爸一個人的薪水生活。 | 要靠 | There are five of us at home, and we all depend on my father's pay to live. | Without his pay they could not live → 要靠.
+爺爺走路不方便，出門___我哥哥。 | 要靠 | Grandpa has trouble walking; to go out, he depends on my brother's help. | He cannot go out without my brother → 要靠.
+晚上幾點吃飯，都___我媽媽。 | 要看 | What time we have dinner always depends on my mother: we eat when she gets home. | The time is open, and it is settled by when she comes home → 要看.
+這件外套能不能退，___店長。 | 要看 | Whether this coat can be returned depends on the store manager: she can say yes or no. | Yes or no: the manager settles it → 要看.
+電腦壞了，我自己不會修，___我室友。 | 要靠 | My computer is broken and I can't repair it myself; I depend on my roommate to do it. | Only the roommate can do it → 要靠.
+他要住院幾天，___傷口的情況。 | 要看 | How many days he stays in hospital depends on how the wound is doing. | The number of days is open, and the wound settles it → 要看.
+這個報告想寫得好，___大家一起努力。 | 要靠 | If we want this report to be good, we depend on everybody working hard together. | It can only be good with everybody's work → 要靠.
+
+== dongbudong | 一向／動不動就 | 3.10 → 3.10
+choices: 一向 / 動不動就
+test: It keeps happening, over little or nothing, and you have had enough → 動不動就. It is simply how somebody has lived or been all along → 一向.
+points: 一向=g40-3 動不動就=g40-6
+side: 一向 | 他一向自己做飯。 | He has always cooked for himself: that is how he lives.
+side: 動不動就 | 他動不動就叫我做飯。 | He is forever telling me to cook, and I've had enough.
+他___生氣，所以沒有人敢跟他開玩笑。 | 動不動就 | He gets angry over every little thing, so nobody dares to joke with him. | Again and again, over nothing → 動不動就.
+我爸爸___走路去上班，他覺得這樣對身體好。 | 一向 | My father has always walked to work; he thinks it is good for him. | How he has lived all along, and nobody complains → 一向.
+我___用現金買東西，不喜歡刷卡。 | 一向 | I have always paid in cash; I don't like using a card. | The way I have done it all along → 一向.
+我們宿舍___停水，今天晚上又不能洗澡了。 | 動不動就 | The water in our dorm goes off all the time; tonight we can't take a shower again. | It keeps happening, and you have had enough → 動不動就.
+妹妹___不吃飯，媽媽很擔心。 | 動不動就 | Any little thing, and my sister won't eat her dinner; Mum is worried. | Any little thing is enough → 動不動就. 一向不吃飯 would be somebody who never eats at all.
+我們老師___早上七點到學校，今天怎麼還沒來？ | 一向 | Our teacher has always got to school at seven. Why isn't she here yet today? | How she has been all along → 一向.
+房東___跑來看我的房間，真討厭。 | 動不動就 | The landlord keeps turning up to look at my room, for no reason at all. It's so annoying. | Again and again, for no reason → 動不動就.
+阿嬤___自己做麵包，外面賣的她都不買。 | 一向 | Grandma has always made her own bread; she never buys any. | How she has done it all along → 一向.
+
+== youguan | 跟…有關／受到…影響 | 3.3 → 3.11
+test: One is about the other, or linked to it, and nobody says that anything changed → 跟…有關. Something acted on it, and now it is different: late, worse, a new habit → 受到…影響.
+points: *=g41-4
+side: 跟…有關 | 這首歌跟戰爭有關。 | This song is about war: war is its subject.
+side: 受到…影響 | 比賽受到大雨的影響，不辦了。 | The heavy rain hit the game, and it was called off: the rain did something to it.
+pick: 他寫的歌跟台灣文化有關。 | 他寫的歌受到台灣文化的影響。 || He writes songs about Taiwanese culture. || That is what the songs are about → 跟…有關. Nobody says that they changed.
+pick: 他的報告受到颱風的影響，晚了三天才寫完。 | 他的報告跟颱風有關，晚了三天才寫完。 || The typhoon held up his paper, and he finished it three days late. || The typhoon did something to the paper: it was late → 受到…影響.
+pick: 這部電影跟戰爭有關，我爺爺不想看。 | 這部電影受到戰爭的影響，我爺爺不想看。 || This film is about the war, and my grandfather doesn’t want to see it. || War is what the film is about → 跟…有關.
+pick: 他畫的畫受到日本文化的影響。 | 他畫的畫跟日本文化有關。 || Japanese culture has changed the way he paints. || It did something to his pictures: they look different now → 受到…影響.
+pick: 老師等一下要說的事跟明天的考試有關。 | 老師等一下要說的事受到明天考試的影響。 || What the teacher is going to tell us in a moment is about tomorrow’s test. || The test is the subject of it → 跟…有關.
+pick: 那部電影受到戰爭的影響，晚了兩年才拍完。 | 那部電影跟戰爭有關，晚了兩年才拍完。 || The war held up that film, and it was finished two years late. || The war did something to the film: it was late → 受到…影響.
+pick: 他的工作跟電腦有關，可是他不會修電腦。 | 他的工作受到電腦的影響，可是他不會修電腦。 || His job has to do with computers, but he can’t fix one. || That is the kind of job it is; nothing happened to it → 跟…有關.
+pick: 他的工作受到電腦的影響，以前五個人做的事，現在他一個人做。 | 他的工作跟電腦有關，以前五個人做的事，現在他一個人做。 || Computers have changed his job: what five people used to do, he now does alone. || The job is different now because of them → 受到…影響.
+
+== yiji | 以及／而且 | 2.6 → 3.11
+choices: 以及 / 而且
+test: One more thing on a list: another person, thing or place, or another question somebody has to answer → 以及. One more thing you say about somebody or something: what it is like, what he does → 而且.
+points: 以及=g41-6 而且=n21-5
+side: 以及 | 桌上有麵包、牛奶以及水果。 | There is bread, milk and fruit on the table: a list of things.
+side: 而且 | 這種麵包很便宜，而且很好吃。 | This bread is cheap, and it tastes good: a second thing said about it.
+報名的時候，請寫上你的名字___電話。 | 以及 | When you sign up, please write down your name and your phone number. | Two things to write down → 以及.
+這個房間很小，___沒有窗戶。 | 而且 | This room is small, and it has no window. | A second thing you say about the room → 而且.
+上個月我們去了台南___花蓮。 | 以及 | Last month we went to Tainan and Hualien. | Two places on a list → 以及.
+她會做蘿蔔糕，___做得很好吃。 | 而且 | She can make daikon cake, and hers is very good. | A second thing you say about her → 而且.
+搬家以前，你應該先問清楚房租是多少，___水電費怎麼算。 | 以及 | Before you move, you should find out how much the rent is and how the water and electricity are charged. | Two questions on a list of things to find out → 以及.
+他昨天遲到了，___還忘了帶課本。 | 而且 | He was late yesterday, and he forgot his textbook as well. | A second thing he did wrong → 而且.
+那家店賣衣服、鞋子___各種各樣的包包。 | 以及 | That shop sells clothes, shoes and all kinds of bags. | Three things on a list → 以及.
+這件外套很輕，___穿起來很暖和。 | 而且 | This jacket is light, and it keeps you warm. | A second thing you say about the jacket → 而且.
+
+== manbudao | 滿／不到 | 3.1 → 3.12
+choices: 滿 / 不到
+test: The whole number is there, nothing is missing → 滿. The number is not reached, something is still missing → 不到.
+points: 滿=g42-4 不到=g31-2
+side: 滿 | 他住滿一年才搬走。 | He lived there a full year before he moved out.
+side: 不到 | 他住不到一年就搬走了。 | He moved out after less than a year.
+我昨天睡___四個小時，今天上課的時候差一點睡著。 | 不到 | I slept less than four hours last night, and I almost fell asleep in class today. | Four hours are not reached → 睡不到.
+醫生說，我每天都要睡___八個小時，少一個小時都不行。 | 滿 | The doctor says I have to sleep a full eight hours every day; even one hour less won't do. | All eight hours, nothing missing → 睡滿.
+這個孩子___六歲，坐捷運不用買票。 | 不到 | This child is under six, so he doesn't need a ticket for the MRT. | His sixth birthday is still to come → 不到.
+___六歲的孩子，坐捷運要買票。 | 滿 | Children who have turned six need a ticket for the MRT. | The six years are complete → 滿.
+他工作___三個月就不做了，老闆很生氣。 | 不到 | He quit before three months were up, and the boss was very angry. | Three months are not reached → 工作不到三個月.
+老闆說，做___三個月，薪水就會多兩千塊。 | 滿 | The boss says that once you've worked three full months, you get two thousand more a month. | The three months have to be complete → 做滿.
+買___十杯咖啡，老闆就送你一杯。 | 滿 | Once you've bought ten coffees, the owner gives you one free. | All ten, not nine → 買滿.
+我買的東西___一千塊，所以不能打折。 | 不到 | What I bought came to less than a thousand NT dollars, so I couldn't get a discount. | The thousand is not reached → 不到.
+
+== yingxiang | 受到／對 | 1.13 → 3.3
+choices: 受到 / 對
+test: Who changes whom? What stands in front is what gets changed → 受到. What stands in front does the changing → 對.
+points: 受到=g33-1
+side: 受到 | 生意受到天氣的影響。 | The weather affects business: 生意 gets changed, and it stands in front.
+side: 對 | 天氣對生意有影響。 | The weather affects business: 天氣 does the changing, and it stands in front.
+父母___孩子的影響很大，父母愛看書，孩子也會愛看書。 | 對 | Parents have a big influence on their children: if the parents love reading, the children will too. | The parents stand in front, and they do the changing → 對.
+我___姐姐的影響很大，她喜歡的音樂我都喜歡。 | 受到 | My older sister has had a big influence on me: I like all the music she likes. | 我 stands in front, and I am the one who was changed → 受到.
+這次的颱風___我們學校的影響不大，明天還是要上課。 | 對 | This typhoon has had little effect on our school; there are still classes tomorrow. | The typhoon stands in front, and it does the changing → 對.
+今年的芒果___天氣的影響很大，又少又貴。 | 受到 | The weather has had a big effect on this year's mangoes: they are few and expensive. | The mangoes stand in front, and the weather changed them → 受到.
+睡得太少___身體的影響很大，你今天早一點睡吧。 | 對 | Sleeping too little has a big effect on your health. Go to bed a bit earlier today. | Too little sleep stands in front, and it does the changing → 對.
+火鍋店的生意___天氣的影響很大，夏天客人比較少。 | 受到 | The weather has a big effect on a hotpot shop's business: in summer there are fewer customers. | The business stands in front, and the weather changes it → 受到.
+他的功課___打工的影響不小，這次考得不太好。 | 受到 | His job has had quite an effect on his schoolwork, and he didn't do very well in the test this time. | The schoolwork stands in front, and the job changed it → 受到.
+手機___我弟弟的影響太大了，他連吃飯的時候都在看。 | 對 | His phone has too big an influence on my little brother: he looks at it even while he's eating. | The phone stands in front, and it does the changing → 對.
+
+== xingkui | 幸虧／難怪 | 3.3 → 3.3
+choices: 幸虧 / 難怪
+test: What follows kept you out of trouble → 幸虧. What follows seemed strange, and now you know the reason → 難怪.
+points: 幸虧=g33-2 難怪=g33-5
+side: 幸虧 | 外面很冷，幸虧你穿了外套。 | It's cold outside. Good thing you've got a coat on: it keeps you out of trouble.
+side: 難怪 | 外面很冷，難怪你穿了外套。 | It's cold outside. No wonder you've got a coat on: now I know why.
+___我的手機還有電，我們可以看地圖。 | 幸虧 | Good thing my phone still has some battery: we can look at the map. | The phone keeps you from getting lost → 幸虧.
+他昨天才從美國回來，___今天看起來很累。 | 難怪 | He only got back from America yesterday; no wonder he looks tired today. | The trip is the reason why he looks tired → 難怪.
+今天路上車這麼多，___我們六點就出門了。 | 幸虧 | There are so many cars on the road today. Good thing we left at six. | Leaving at six kept you from being late → 幸虧.
+這家店不能刷卡，___我帶了現金。 | 幸虧 | This shop doesn't take cards. Good thing I brought cash. | The cash keeps you out of trouble → 幸虧.
+這家店不能刷卡，___你帶了那麼多現金。 | 難怪 | This shop doesn't take cards. So that's why you brought so much cash! | All that cash seemed strange, and now you know the reason → 難怪.
+今天是他的生日，___他請我們吃蛋糕。 | 難怪 | It's his birthday today. No wonder he's giving us cake. | His birthday is the reason for the cake → 難怪.
+外面下大雨了，___我們今天沒去爬山。 | 幸虧 | It's pouring outside. Good thing we didn't go hiking today. | Staying at home kept you out of the rain → 幸虧.
+你們昨天去爬山了？___今天大家都這麼累。 | 難怪 | You went hiking yesterday? No wonder everybody is so tired today. | The hike is the reason why they are tired → 難怪.
+
+== suanbijiao | 算／比較 | 1.8 → 3.3
+choices: 算 / 比較
+test: There are two things, and one is more than the other → 比較. There is only this one, and you judge if it is enough to be called that → 算 (不算 for "not enough").
+points: 算=g33-3 比較=g8-3
+side: 算 | 這家店算便宜。 | This shop is cheap, as shops go: only this one, and you judge it.
+side: 比較 | 這家店比較便宜。 | This shop is cheaper: there is another one beside it.
+九千塊的房租在台北___便宜了，你快租吧。 | 算 | For Taipei, a rent of nine thousand can be called cheap. Take it, quick. | Only this one room, judged by what is usual in Taipei → 算.
+這兩件外套，你覺得哪一件___好看？ | 比較 | Of these two coats, which one do you think looks better? | Two coats, and one looks better than the other → 比較.
+他學了一年，可是中文說得還不___流利。 | 算 | He's been studying for a year, but his Chinese can't be called fluent yet. | Only his Chinese, and it is not enough to be called fluent → 不算.
+今天三十三度，昨天三十六度，昨天___熱。 | 比較 | It is 33 degrees today and it was 36 yesterday, so yesterday was hotter. | Two days, and one is hotter than the other → 比較.
+十八度___冷嗎？我覺得很舒服。 | 算 | Does 18 degrees count as cold? I find it very pleasant. | Only this one temperature, and you judge if it is enough to be called cold → 算.
+這兩家店我都去過，這家的海鮮___新鮮。 | 比較 | I've been to both shops, and the seafood at this one is fresher. | Two shops, and one is better than the other → 比較.
+才學兩個月，他的字___漂亮了。 | 算 | For only two months of study, his handwriting can be called beautiful. | Only his handwriting, judged by what is usual after two months → 算.
+我___喜歡喝茶，咖啡我很少喝。 | 比較 | I like tea better; I rarely drink coffee. | Tea and coffee, and you like one of them more → 比較.
+
+== duoshao | 多少／大概 | 1.9 → 3.3
+choices: 多少 / 大概
+test: You are sure there is some, and only do not say how much → 多少. You are not sure, you are guessing → 大概.
+points: 多少=g33-8
+side: 多少 | 他多少會說一點中文。 | He does speak at least a little Chinese: that is sure.
+side: 大概 | 他大概會說一點中文。 | He probably speaks a little Chinese: I'm guessing.
+這次考試我___準備了一點，不會考得太差。 | 多少 | I did prepare at least a little for this test, so it won't go too badly. | You know that you did something, only not much → 多少.
+他今天沒來上課，___是生病了。 | 大概 | He isn't in class today; he's probably ill. | You are guessing the reason → 大概.
+你不喜歡運動沒關係，可是___要走一點路。 | 多少 | It's all right if you don't like sport, but you do have to walk at least a little. | More than zero, that is sure → 多少.
+家裡___還有一點飲料，你去看看。 | 大概 | There's probably still something to drink at home. Go and have a look. | You are not sure, so somebody has to look → 大概.
+每次搬家，___會弄丟一點東西。 | 多少 | Every time you move, you're sure to lose at least a thing or two. | Something is lost every time, only not much → 多少.
+她今天很忙，___會晚一點來。 | 大概 | She is busy today; she will probably come a bit later. | You do not know, and you are guessing → 大概.
+每個工作___都會有壓力，別太擔心。 | 多少 | Every job comes with at least some stress; don't worry too much. | There is always some, a little or more → 多少.
+這件外套你先別買，下個禮拜___會便宜一點。 | 大概 | Don't buy this coat yet; next week it will probably be a bit cheaper. | You are guessing what the price will be → 大概.
+
+== shenmejiushi | 就是／而且 | 2.6 → 3.6
+choices: 就是 / 而且
+test: After 什麼都…: the one exception, which goes against what you just said → 就是. One more thing that goes the same way → 而且.
+points: 就是=g36-4 而且=n21-5
+side: 就是 | 這家店什麼都有，就是沒有咖啡。 | This shop has everything, except coffee: the one exception.
+side: 而且 | 這家店什麼都有，而且很便宜。 | This shop has everything, and it is cheap too: one more good thing.
+這個市集什麼菜都有，___沒有番茄。 | 就是 | This market has every kind of vegetable, except tomatoes. | Tomatoes are the one exception → 就是.
+這個市集什麼菜都有，___都很新鮮。 | 而且 | This market has every kind of vegetable, and what's more, they are all fresh. | One more good thing about it → 而且.
+我室友什麼東西都會修，___不用錢。 | 而且 | My roommate can repair anything, and what's more, it costs you nothing. | 不用錢 is one more good thing, not an exception → 而且.
+中文我什麼都聽得懂，___不敢說。 | 就是 | I understand everything in Chinese; I just don't dare to speak it. | Speaking is the one thing that is missing → 就是.
+我妹妹什麼蔬菜都不愛吃，___愛吃番茄。 | 就是 | My little sister does not like any vegetables, except tomatoes. | Tomatoes are the one exception → 就是.
+他什麼菜都不會做，___也不想學。 | 而且 | He can't cook anything, and he doesn't want to learn, either. | It goes the same way as the first half → 而且.
+她什麼運動都喜歡，___每天都去健身房。 | 而且 | She likes every kind of sport, and what's more, she goes to the gym every day. | It goes the same way as the first half → 而且.
+這間套房什麼都好，___房東太愛說話了。 | 就是 | Everything about this studio is good, except that the landlord talks too much. | The landlord is the one thing wrong with it → 就是.
+
+== ningke | 寧可／只好 | 3.2 → 3.6
+choices: 寧可 / 只好
+test: There is another way, and you turn it down because something matters more to you → 寧可. There is no other way left → 只好.
+points: 寧可=g36-5 只好=g32-7
+side: 寧可 | 我寧可走路，也不坐他的車。 | I would rather walk than ride with him: I could ride, but I don't want to.
+side: 只好 | 公車都沒了，我只好走路。 | There are no more buses, so I have to walk: no other way is left.
+計程車就停在門口，他___自己走回家。 | 寧可 | A taxi is standing right at the door, and he would rather walk home. | The taxi is there, and he turns it down → 寧可.
+外面在下大雨，又沒有計程車，我們___在店裡等。 | 只好 | It's pouring and there are no taxis, so we have to wait in the shop. | No taxis, so there is no other way → 只好.
+我的錢快花完了，這個禮拜___天天吃麵包。 | 只好 | My money is nearly gone, so this week I have no choice but to eat bread every day. | There is no money for anything else → 只好.
+我妹妹___天天吃麵包，也要去看那個樂團的演唱會。 | 寧可 | My little sister would rather eat bread every day than miss that band's concert. | She could eat well, but the concert matters more to her → 寧可.
+他有冷氣不開，___開著窗戶睡覺。 | 寧可 | He has AC but doesn't turn it on; he would rather sleep with the windows open. | The AC is there, and he turns it down → 寧可.
+冷氣壞了，今天晚上___開著窗戶睡覺。 | 只好 | The AC is broken, so tonight we have to sleep with the windows open. | Without the AC no other way is left → 只好.
+那場比賽的票都賣完了，我們___在家看。 | 只好 | The tickets for that match were sold out, so we had to watch it at home. | No tickets, so no other way to see it is left → 只好.
+樓上的房間又大又便宜，我___住樓下這間小的，比較安靜。 | 寧可 | The room upstairs is big and cheap; I would rather live in this small one downstairs, where it is quieter. | You could take the big room, and you turn it down for the quiet → 寧可.
+
+== xiangde | 像…這樣的／像…一樣 | 2.9 → 3.6
+choices: 這樣的 / 一樣
+test: He is one himself, and you mean all the people of his kind → 像他這樣的 + noun. He is not one, he is only like one → 像 + noun + 一樣.
+points: *=g36-6
+side: 這樣的 | 像他這樣的學生，天天都來上課。 | Students like him come to class every day: he is a student, and you mean all of that kind.
+side: 一樣 | 他像學生一樣，天天都來上課。 | He is like a student, he comes to class every day: he isn't one.
+pick: 像他這樣的小孩，看到什麼都想玩。 | 他像小孩一樣，看到什麼都想玩。 || He is one of those children who want to play with everything they see. || He is a child, and you mean all children of his kind → 像他這樣的小孩.
+pick: 他像小孩一樣，看到什麼都想玩。 | 像他這樣的小孩，看到什麼都想玩。 || He is forty, and you would think he was five: he wants to play with everything he sees. || At forty he is not a child, he is only like one → 像小孩一樣.
+pick: 他們像兄弟一樣，什麼事都一起做。 | 像他們這樣的兄弟，什麼事都一起做。 || They only met last year, and you would think they had the same parents: they do everything together. || They are not brothers, only like brothers → 像兄弟一樣.
+pick: 像他們這樣的兄弟，什麼事都一起做。 | 他們像兄弟一樣，什麼事都一起做。 || They are the kind of brothers who do everything together. || They are brothers, and you mean all brothers of that kind → 像他們這樣的兄弟.
+pick: 她像歌手一樣，唱什麼都好聽。 | 像她這樣的歌手，唱什麼都好聽。 || She works in a bank, and you would think singing was her job: whatever she sings sounds good. || She works in a bank, so she is only like a singer → 像歌手一樣.
+pick: 像她這樣的老師，什麼問題都願意回答。 | 她像老師一樣，什麼問題都願意回答。 || She is one of those teachers who are happy to answer any question. || She is a teacher, and you mean all teachers of her kind → 像她這樣的老師.
+pick: 像他這樣的農夫，每天很早就起床。 | 他像農夫一樣，每天很早就起床。 || He is the kind of farmer who gets up very early every day. || He is a farmer, and you mean all farmers of his kind → 像他這樣的農夫.
+pick: 他像台灣人一樣，天天去逛夜市。 | 像他這樣的台灣人，天天去逛夜市。 || Our American classmate goes to the night market every day, and you would think he was born here. || He is American, so he is only like a Taiwanese person → 像台灣人一樣.
+
+== suizhe | 隨著／按照 | 2.4 → 3.6
+choices: 隨著 / 按照
+test: Something is changing, and something else changes along with it → 隨著. There is a rule, a plan or a way to do it, and you go by that → 按照.
+points: 隨著=g36-8 按照=n19-3
+side: 隨著 | 隨著年紀越來越大，他也睡得越來越少。 | As he gets older, he sleeps less and less: one change brings another.
+side: 按照 | 請按照老師說的做。 | Please do as the teacher said: you go by her words.
+___年級越來越高，功課也越來越難了。 | 隨著 | As we move up from year to year, the homework gets harder too. | The year changes, and the homework changes with it → 隨著.
+學校___年級分教室，一年級的在一樓。 | 按照 | The school gives out the classrooms by year: first years are on the ground floor. | Nothing changes; the year is what the school goes by → 按照.
+___老師教的方法練習，聲調就會越來越準。 | 按照 | Practise the way your teacher showed you, and your tones will get better and better. | The way to practise does not change; you go by it → 按照.
+___老師說得越來越快，聽得懂的人也越來越少了。 | 隨著 | As the teacher spoke faster and faster, fewer and fewer people could follow. | Her speed changes, and the number changes with it → 隨著.
+來海邊玩的人___天氣變熱，也越來越多了。 | 隨著 | As the weather gets hotter, more and more people come to the beach. | The weather changes, and the number of people changes with it → 隨著.
+這裡的農夫還是___農曆種菜。 | 按照 | The farmers here still plant their vegetables by the lunar calendar. | The calendar tells them when; they go by it → 按照.
+___表哥畫的地圖，市集應該就在前面。 | 按照 | By the map my cousin drew, the market should be right in front of us. | A map is something you go by → 按照.
+這個市集___客人變多，也越來越熱鬧了。 | 隨著 | This market has got livelier and livelier as more customers came. | The number of customers changes, and the market changes with it → 隨著.
+
+== jianshao | 減少／變少 | 3.6 → 3.6
+choices: 減少 / 變少
+test: How many, or what you cut down on, can come after 減少: 減少了三個. Nothing like that comes after 變少: it ends the sentence, with 了.
+side: 減少 | 學生減少了三個。 | There are three students fewer: the number comes after it.
+side: 變少 | 學生變少了。 | There are fewer students now: nothing comes after it.
+pick: 這個月的客人減少了三十個。 | 這個月的客人變少了三十個。 || There are thirty fewer customers this month. || The number comes after it → 減少.
+pick: 下雨的時候，市集的客人變少了。 | 下雨的時候，市集變少了客人。 || When it rained, there were fewer customers at the market. || 客人 goes in front, and 變少 ends the sentence → 變少了.
+pick: 為了保護環境，我們得減少垃圾。 | 為了保護環境，我們得變少垃圾。 || To protect the environment we have to cut down on rubbish. || 垃圾 is what you cut down on, and it comes after → 減少.
+pick: 搬到鄉下以後，我的朋友變少了。 | 搬到鄉下以後，我變少了朋友。 || Since I moved to the countryside I have fewer friends. || 朋友 goes in front, and 變少 ends the sentence → 變少了.
+pick: 老師減少了我們的功課。 | 老師變少了我們的功課。 || Our teacher has cut down on our homework. || 功課 is what is cut down on, and it comes after → 減少.
+pick: 種菜的農夫變少了，蔬菜就貴了。 | 變少了種菜的農夫，蔬菜就貴了。 || There are fewer farmers growing vegetables now, so vegetables cost more. || 農夫 goes in front, and nothing comes after → 變少了.
+pick: 我們班的同學這個學期減少了兩個。 | 我們班的同學這個學期變少了兩個。 || Our class has two students fewer this term. || The number comes after it → 減少.
+pick: 有了捷運以後，路上的車變少了。 | 有了捷運以後，路上變少了車。 || Since the MRT opened, there are fewer cars on the road. || 車 goes in front, and 變少 ends the sentence → 變少了.
+
+== budao | 不到／將近 | 3.1 → 3.1
+choices: 不到 / 將近
+test: The real number is a little lower both times. You want it to sound small (so cheap, so quick, so few) → 不到. You want it to sound big (so expensive, so long, so many) → 將近.
+points: 不到=g31-2
+side: 不到 | 我等了不到一個小時。 | I waited less than an hour: it was not long.
+side: 將近 | 我等了將近一個小時。 | I waited nearly an hour: that is long.
+坐捷運去你家___二十分鐘，真快！ | 不到 | Nineteen minutes to your place by MRT. That's fast! | You want it to sound short → 不到.
+今天的公車太慢了，我等了___四十分鐘。 | 將近 | The bus was so slow today. I waited thirty-nine minutes. | You want it to sound long → 將近.
+我在夜市買了三件衣服，___五百塊，真便宜！ | 不到 | NT$490 for three shirts at the night market. So cheap! | You want it to sound like little → 不到.
+一張票___三千塊，太貴了，我不買。 | 將近 | NT$2,950 for one ticket! That's too expensive; I'm not buying it. | You want it to sound like a lot → 將近.
+來聽他報告的人真少，___十個。 | 不到 | So few people came to hear his report: nine. | You want it to sound like few → 不到.
+那家店很有名，每天都有___一千個人去吃。 | 將近 | That place is famous: 980 people eat there every day. | You want it to sound like many → 將近.
+他一點都不用功，一個星期念___一個小時的書。 | 不到 | He doesn't work hard at all: fifty-five minutes of study a week. | You want it to sound like little → 不到.
+她真用功，每天都念___十個小時的書。 | 將近 | She works so hard: nine hours and fifty minutes of study every day. | You want it to sound like a lot → 將近.
+
+== biande | 變／變得 | 2.12 → 2.12
+choices: 變 / 變得
+test: Look at what comes next. The quality by itself (貴) → 變. 很, 非常 or 越來越 and then the quality (很貴) → 變得. (You will hear 變很貴 in the street; in class and in writing it is 變得很貴.)
+points: *=g27-3
+side: 變 | 東西變貴了。 | Things have got more expensive: 貴 by itself.
+side: 變得 | 東西變得很貴。 | Things have become very expensive: 很 comes before 貴.
+弟弟___高了，以前的衣服都太小了。 | 變 | My little brother has got taller; all his old clothes are too small. | 高 by itself → 變.
+這個地方___越來越熱鬧，我都不認識了。 | 變得 | This place has become livelier and livelier; I hardly know it any more. | 越來越 comes before 熱鬧 → 變得.
+我最近吃太多甜點，___胖了。 | 變 | I've been eating too many desserts lately, and I've put on weight. | 胖 by itself → 變.
+你的房間___很乾淨，你媽媽是不是要來？ | 變得 | Your room has become very clean. Is your mother coming? | 很 comes before 乾淨 → 變得.
+天氣___冷了，你出去的時候多穿一點。 | 變 | It has turned cold; put more on when you go out. | 冷 by itself → 變.
+她以前都不說話，現在___非常有意思。 | 變得 | She never used to talk, and now she has become great fun. | 非常 comes before 有意思 → 變得.
+他每天都去游泳，___瘦了。 | 變 | He goes swimming every day, and he has got thinner. | 瘦 by itself → 變.
+這家餐廳有名以後，東西___很貴。 | 變得 | Since this restaurant got famous, the food has become very expensive. | 很 comes before 貴 → 變得.

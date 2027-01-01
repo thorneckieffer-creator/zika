@@ -4,6 +4,7 @@
 
     python3 tools/check_pairs.py            # report only
     python3 tools/check_pairs.py --list     # every sentence with its answer filled in, to read through
+    python3 tools/check_pairs.py --with FILE   # the file and FILE after it, before FILE's pairs are added to it (--list: FILE's only)
     python3 tools/check_pairs.py --write    # also (re)write the PAIRS line of data/pairs.js
 
 The pairs live in tools/content/pairs.txt; the format is described at the top of that file.
@@ -58,11 +59,11 @@ def label(books, idx):
     return f'lesson {idx}'
 
 
-def parse(books):
+def parse(books, src=SRC):
     pairs, cur, errors = [], None, []
-    for n, raw in enumerate(SRC.read_text(encoding='utf-8').split('\n'), 1):
+    for n, raw in enumerate(Path(src).read_text(encoding='utf-8').split('\n'), 1):
         line = raw.strip()
-        where = f'pairs.txt:{n}'
+        where = f'{Path(src).name}:{n}'
         if not line or line.startswith('#'):
             continue
         if line.startswith('=='):
@@ -119,6 +120,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--with', dest='extra')
     args = ap.parse_args()
 
     books = applib.books()
@@ -141,6 +143,11 @@ def main():
         return worst
 
     pairs, errors = parse(books)
+    if args.extra:
+        if args.write:
+            sys.exit('--write installs pairs.txt: add the new pairs to it first')
+        more, bad = parse(books, args.extra)
+        pairs, errors = pairs + more, errors + bad
     notes, seen_keys, every = [], set(), {}
     for p in pairs:
         w = f"pairs.txt:{p['line']} ({p['k']})"
@@ -228,7 +235,7 @@ def main():
             errors.append(f'pairs.txt:{qs[0]["line"]} ({k}): the same blanked sentence twice with the same English')
 
     if args.list:
-        for p in pairs:
+        for p in (more if args.extra else pairs):
             print(f"\n{p['zh']}   {label(books, p['from'])} → {label(books, p['to'])}   [{p['k']}]")
             print(f"  The test: {p['test']}")
             for s in p['side']:

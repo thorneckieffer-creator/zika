@@ -52,6 +52,21 @@ for (const f of code) for (const m of read(f).matchAll(/^(?:async )?(?:function\
   if (tops.has(m[1])) fail(tops.get(m[1]) === f ? `${m[1]} is defined twice at the top of ${f}: the second silently replaces the first` : `${m[1]} is defined at the top of both ${tops.get(m[1])} and ${f}`);
   tops.set(m[1], f);
 }
+/* a function that was taken out while something still calls it: the page loads, and the screen that calls it breaks. Every name that is called and is
+   defined nowhere (not in the app, the page or the browser) is reported. What the browser gives and node does not is listed here; so are the words of CSS
+   that stand in front of a bracket inside a template. */
+{ const known = new Set([...Object.getOwnPropertyNames(globalThis), ...`if for while switch catch function return typeof async await else super
+  Audio SpeechSynthesisUtterance MediaRecorder FileReader MutationObserver IntersectionObserver ResizeObserver Path2D Image alert confirm prompt matchMedia
+  getComputedStyle requestAnimationFrame cancelAnimationFrame requestIdleCallback
+  var calc min max clamp env url rgb rgba hsl hsla translate translateX translateY rotate scale repeat minmax`.split(/\s+/)]);
+  const names = (t, re) => { for (const m of t.matchAll(re)) for (const n of (m[1] || '').matchAll(/[A-Za-z_$][\w$]*/g)) known.add(n[0]); };
+  const texts = [...srcs.filter(f => existsSync(join(root, f))).map(f => [f, read(f).replace(/\/\*[\s\S]*?\*\//g, ' ')]), ['index.html', html]];
+  for (const [, t] of texts) for (const re of [/(?:function|class)\s*\*?\s*([A-Za-z_$][\w$]*)/g, /(?:const|let|var|,)\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g, /window\.([A-Za-z_$][\w$]*)\s*=(?!=)/g,
+    /function[^(]*\(([^)]*)\)/g, /\(([^()]*)\)\s*=>/g, /([A-Za-z_$][\w$]*)\s*=>/g, /(?:const|let|var)\s+([A-Za-z_$][\w$]*)/g]) names(t, re);
+  for (const [f, t] of texts) { if (!f.startsWith('js/')) continue;
+    const seen = new Set();
+    for (const m of t.matchAll(/(?:^|[^.\w$#-])([A-Za-z_$][\w$]*)\(/g)) if (!known.has(m[1]) && !seen.has(m[1])) { seen.add(m[1]); fail(`${f} calls ${m[1]}(), which is defined nowhere`); } }
+}
 
 /* 2. versions agree */
 const core = read('js/core.js'), course = read('data/course.js');
@@ -119,6 +134,18 @@ if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no storie
     for (const id in SN.p || {}) if (!ids.has(id)) fail(`data/sentences.js: a word page for ${id}, which is not a course word`);
     (SN.s || []).forEach((r, i) => { if (r.length > 8 && r[8] !== 1 && r[8] !== 2) fail(`data/sentences.js: class sentence ${i} has no source (1 老師, 2 同學)`); });
     (SN.x || []).forEach((x, i) => { if (!Array.isArray(x) || !x[0] || !Array.isArray(x[1]) || !x[1].length || !(x[2] > 0) || (x[3] && !gids.has(x[3]))) fail(`data/sentences.js: correction ${i} is not [said, [her version], lesson, grammar id]`); });
+  }
+}
+/* the grammar questions (v115): loaded on demand; every Book 3 point has its condition and its questions, and each question is whole.
+   What they say is checked where they are written (tools/check_gramq.py) */
+{ const GQ = data('GRAMQ'), pts = Object.entries(GRAMMAR || {}).flatMap(([l, a]) => a.map(p => [p.id, +l])), at = new Map(pts);
+  if (srcs.includes('data/gramq.js')) fail('index.html: data/gramq.js is loaded on demand (js/gramquiz.js: gqLoad), never at start-up');
+  if (!GQ || !GQ.c || !GQ.q) fail('data/gramq.js: GRAMQ is missing (python3 tools/check_gramq.py --write)');
+  else {
+    for (const id of new Set([...Object.keys(GQ.c), ...Object.keys(GQ.q)])) if (!at.has(id) || !GQ.c[id] || !GQ.q[id]) fail(`data/gramq.js: ${id} is not a grammar point with a condition and questions`);
+    for (const [id, l] of pts) if (l >= 31 && !GQ.q[id]) fail(`data/gramq.js: no questions for ${id}`);
+    for (const id in GQ.q) GQ.q[id].forEach((x, i) => { const [k, sit, zh, py, why, zh2, py2, l] = x;
+      if (x.length !== 8 || !'yns'.includes(k) || !sit || !zh || !py || !(l > 0) || (k !== 's' && !why) || (k !== 'y' && (!zh2 || !py2))) fail(`data/gramq.js: question ${i} of ${id} is not [y|n|s, situation, sentence, pinyin, why, other sentence, its pinyin, lesson]`); });
   }
 }
 /* the class words (v74): loaded on demand; ids unique and of the form the app gives them, every course word real,

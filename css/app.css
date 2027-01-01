@@ -187,6 +187,22 @@ input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-ra
 .qbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .qtype{font-size:var(--fs1);font-weight:700;color:var(--plum)}
 /* the grammar drill's head stays on one line (v82): a long pattern name is cut short, the kind of question and "exit" never are */
+/* the grammar questions (js/gramquiz.js): the situation, the sentence, and after the answer the idea, the pattern and the trap */
+.qbox.gq{padding:20px 16px;gap:12px;justify-content:flex-start;min-height:0}
+.gq-sit{font-size:var(--fs2);line-height:1.5;color:var(--ink);max-width:520px;margin:0 auto}
+.gq-yn{grid-template-columns:1fr 1fr}
+.gq-yn .zh{font-weight:600;margin-right:4px}
+.gq-inst,.gq-two,.gq-rule{width:100%;max-width:520px;margin:0 auto}
+.gq-inst .lab{margin:0 0 4px}
+.gq-two{display:flex;flex-direction:column;gap:12px}
+.gq-mine{font-size:var(--fs3);overflow-wrap:anywhere}
+.gq-rule{text-align:left;font-size:var(--fs2);line-height:1.5}
+.gq-rule .patline{margin:8px 0 0;max-width:none}
+.gq-sum{font-weight:600;font-size:var(--fs3)}
+.gq-miss{margin:16px 0 4px;text-align:left}
+.card.done .rwl{text-align:left}
+.gq-again .rw-b>.d{white-space:normal;line-height:1.45}
+.gr-when{font-size:var(--fs2);line-height:1.5;margin-bottom:8px}
 .gq-top{gap:12px}
 .gq-top .qtype,.gq-top .gq-x{flex:none;white-space:nowrap}
 .gq-top .qprog{display:flex;min-width:0}

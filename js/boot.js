@@ -273,6 +273,8 @@ function bootListen(){
       else if(dq.state==='done'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();drillNext();}
     }
   });
+  /* the grammar questions (js/gramquiz.js) */
+  document.addEventListener('keydown',e=>{if(view==='gram'&&gq&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))gqKey(e);});
   /* a session is kept as it stands whenever the app goes out of sight (js/study.js) */
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sdHold();});
   window.addEventListener('pagehide',sdHold);

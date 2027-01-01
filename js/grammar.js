@@ -1,176 +1,16 @@
-/* Grammar: the Grammar tab (a lesson's patterns as rows that open in place, the lesson's sheet, the families) and its
-   quiz, grammar points as cards in the review queue, and 句型 Which pattern?. */
+/* Grammar: the Grammar tab (a lesson's patterns as rows that open in place, the lesson's sheet, the families), grammar
+   points as cards in the review queue, and 句型 Which pattern?. The questions of "Drill this lesson" are in js/gramquiz.js. */
 
-/* ============ GRAMMAR DRILLS ============ */
-let gramLesson=1, gq=null, gramOpen={};
-const GPOOL=['嗎','呢','吧','的','得','都','也','很','不','沒','了','還是','或是','可以','會','能','想','要','先','再','就','比','跟','給','把','別','最','更','太','常','剛','已經','應該','打算','因為','所以','可是','不過','要是','一樣','每','只','又','從','到','在','離','當然','好像','需要','希望','一直','最好'];
-const DICT=(()=>{const s=new Set(GPOOL);WORDS.forEach(w=>{const h=w.t.split('（')[0].replace(/[^㐀-鿿]/g,'');if(h)s.add(h);});return s;})();
-function segZh(zh){
-  const clean=zh.replace(/[。？！]/g,'');
-  const parts=clean.split(/(，)/).filter(Boolean);
-  const out=[];
-  for(const part of parts){
-    if(part==='，'){out.push('，');continue;}
-    let i=0;
-    while(i<part.length){
-      let hit=null;
-      for(let L=Math.min(5,part.length-i);L>=2;L--){
-        if(DICT.has(part.substr(i,L))){hit=part.substr(i,L);break;}
-      }
-      if(hit){out.push(hit);i+=hit.length;}
-      else{out.push(part[i]);i++;}
-    }
-  }
-  // merge lone singles with a neighbor to keep chips meaningful
-  const merged=[];
-  for(const c of out){
-    if(c.length===1&&c!=='，'&&merged.length&&merged[merged.length-1].length===1&&merged[merged.length-1]!=='，')merged[merged.length-1]+=c;
-    else merged.push(c);
-  }
-  return merged;
-}
-/* The tiles of "Build the sentence": whole words, never two words run together. A comma stays on the word before it, and so
-   does a particle; a number and its measure word are one tile. */
-function gramTiles(zh){
-  const out=[]; let i=0; const t=zh.replace(/[。？！]$/,'');
-  while(i<t.length){
-    let hit=t[i]; for(let L=Math.min(5,t.length-i);L>=2;L--)if(DICT.has(t.substr(i,L))||EVERYDAY.includes(t.substr(i,L))){hit=t.substr(i,L);break;}
-    if(/[A-Za-z0-9]/.test(hit))hit=t.slice(i).match(/^[A-Za-z0-9]+/)[0];
-    i+=hit.length; const last=out[out.length-1]||'';
-    if(out.length&&(/^[，、：；。？！」』”]$/.test(hit)||(/^[的了著過得地嗎呢吧們]$/.test(hit)&&!/[，、：；。？！]$/.test(last))
-      ||(/^[個張塊杯支種輛件位本次天年號點分碗家句條隻]$/.test(hit)&&/[一二兩三四五六七八九十百千幾半這那每哪]$/.test(last))
-      ||/[「『“]$/.test(last)))out[out.length-1]+=hit;
-    else out.push(hit);
-  }
-  return out;
-}
+/* ============ THE TALLIES ============ */
+let gramLesson=1, gramOpen={};
 function gStat(id){return S.gram&&S.gram[id]?S.gram[id]:{n:0,ok:0};}
 function gMark(id,ok){S.gram=S.gram||{};const g=S.gram[id]=S.gram[id]||{n:0,ok:0};g.n++;if(ok)g.ok++;save();}
 function gDots(id){const g=gStat(id);const d=g.n===0?0:(g.ok/g.n>=0.8&&g.n>=6)?3:(g.ok/g.n>=0.6&&g.n>=3)?2:1;return '<span class="gdots">'+[1,2,3].map(i=>'<span class="gdot'+(i<=d?' on':'')+'"></span>').join('')+'</span>';}
 function tgtIn(p,zh){return p.tgt.find(t=>zh.includes(t));}
-/* question builders — each returns {type,p,html-parts...} */
-function buildQuestion(p,type){
-  const hasT=p.tgt&&p.tgt.length&&p.s.some(x=>tgtIn(p,x.zh));
-  if(!hasT&&(type==='fib'||type==='mc'))type=(p.s.length>1?'build':'create');
-  const sents=p.s.filter(s=>tgtIn(p,s.zh));
-  let s=(type==='fib'||type==='mc')&&sents.length?sents[Math.floor(Math.random()*sents.length)]:p.s[Math.floor(Math.random()*p.s.length)];
-  if(type==='fib'){
-    const t=tgtIn(p,s.zh)||p.tgt[0];
-    const opts=shuf([t,...sample(p.alt.concat(GPOOL),3,[t,...p.tgt])]);
-    return {type,p,s,t,opts,blanked:s.zh.replace(t,'⬚')};
-  }
-  if(type==='mc'){
-    const t=tgtIn(p,s.zh)||p.tgt[0];
-    const altTok=(p.alt[0]&&!s.zh.includes(p.alt[0]))?p.alt[0]:sample(GPOOL,1,[t])[0];
-    const c1=s.zh.replace(t,altTok);
-    const c2=s.zh.replace(t,'');
-    const segs=segZh(s.zh);
-    let c3=s.zh;
-    if(segs.length>2){const sw=shuf(segs.slice());c3=sw.join('')+(s.zh.match(/[。？！]$/)||[''])[0];if(c3===s.zh)c3=segs.slice().reverse().join('');}
-    const opts=shuf([...new Set([s.zh,c1,c2,c3])].slice(0,4));
-    return {type,p,s,opts,correct:s.zh};
-  }
-  if(type==='build'){
-    const plain=p.s.filter(x=>!/[→✗（）()／　]/.test(x.zh));   /* a card's "A → B" or "A／B" is two forms side by side, not a sentence to put in order */
-    if(!plain.length)return {type:'create',p,s};
-    if(!plain.includes(s))s=plain[Math.floor(Math.random()*plain.length)];
-    let chunks=gramTiles(s.zh);
-    let sh=shuf(chunks);
-    let guard=0; while(sh.join('')===chunks.join('')&&guard++<5)sh=shuf(chunks);
-    return {type,p,s,chunks,shuffled:sh,picked:[]};
-  }
-  if(type==='finish'){
-    const cut=Math.max(2,Math.floor(s.zh.length*0.45));
-    return {type,p,s,head:s.zh.slice(0,cut)};
-  }
-  return {type:'create',p,s};
-}
-const GTYPES=[['fib','Fill in the blank'],['mc','Multiple choice'],['build','Build the sentence'],['finish','Finish the sentence'],['create','Create your own']];
-function startGramQuiz(scope){ // scope: array of points
-  const pts=(scope||[]).filter(p=>p.s&&p.s.length);
-  if(!pts.length){toast('No grammar points for this lesson yet');return;}
-  const qs=[];
-  const types=GTYPES.map(t=>t[0]);
-  const n=Math.min(12,Math.max(6,pts.length*2));
-  for(let i=0;i<n;i++){
-    const p=pts[i%pts.length];
-    qs.push(buildQuestion(p,types[Math.floor(Math.random()*types.length)]));
-  }
-  gq={qs:shuf(qs),i:0,ok:0,state:'ask',chosen:null};
-  renderGram();
-}
-function gramAnswer(ok){const q=gq.qs[gq.i];sdAnswer('g','g:'+q.p.id,ok?3:1);gMark(q.p.id,ok);if(ok)gq.ok++;gq.state='done';renderGram();}
-function gramPick(idx){ // fib / mc click
-  const q=gq.qs[gq.i];
-  if(gq.state!=='ask')return;
-  gq.chosen=idx;
-  const ok=q.type==='fib'?q.opts[idx]===q.t:q.opts[idx]===q.correct;
-  gramAnswer(ok);
-}
-function gramChunk(i){
-  const q=gq.qs[gq.i]; if(gq.state!=='ask')return;
-  if(q.picked.includes(i))return;
-  q.picked.push(i);
-  if(q.picked.length===q.shuffled.length){
-    const built=q.picked.map(x=>q.shuffled[x]).join('');
-    gramAnswer(built===q.chunks.join(''));
-  } else renderGram();
-}
-function gramUnchunk(k){const q=gq.qs[gq.i];if(gq.state!=='ask')return;q.picked.splice(k,1);renderGram();}
-function gramNext(){gq.i++;gq.state='ask';gq.chosen=null;renderGram();}
 function gramPaint(){
   const el=document.getElementById('vGram');
-  window.AUDS=window.AUDS||[];
-  const aud=t=>{const i=AUDS.push(t)-1;return '<button class="spk" title="listen" onclick="event.stopPropagation();playAudio(AUDS['+i+'])">'+SPK_SVG+'</button>';};
-  if(gq){ /* ---- quiz runner ---- */
-    if(gq.i>=gq.qs.length){
-      const pct=Math.round(gq.ok/gq.qs.length*100);
-      el.innerHTML=`<div class="card done"><div class="zhd zh">${pct>=80?'太好了！':pct>=50?'不錯！':'加油！'}</div>
-        <div style="font-weight:600;font-size:var(--fs3)">${gq.ok} / ${gq.qs.length} correct · ${pct}%</div>
-        <div class="muted small" style="margin-top:4px">every answer moves the dots on the grammar points</div>
-        <div class="qfoot" style="margin-top:16px"><button class="btn ghost" onclick="gq=null;renderGram()">Back to points</button><button class="btn" onclick="startGramQuiz(GRAMMAR[gramLesson]||[])">Drill again</button></div></div>`;
-      return;
-    }
-    const q=gq.qs[gq.i], p=q.p, done=gq.state==='done';
-    let body='';
-    if(q.type==='fib'){
-      body=`<div class="qzh zh">${esc(q.blanked).replace('⬚','<span class="blank">'+(done?esc(q.t):'&nbsp;&nbsp;')+'</span>')}</div>
-      <div class="qen">${esc(q.s.en)}</div>
-      <div class="opts">${q.opts.map((o,i)=>`<button class="zh ${done?(o===q.t?'right':(gq.chosen===i?'wrong':'')):''}" onclick="gramPick(${i})">${esc(o)}</button>`).join('')}</div>`;
-    } else if(q.type==='mc'){
-      body=`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one says: “${esc(q.s.en)}”</div>
-      <div class="opts sm" style="grid-template-columns:1fr">${q.opts.map((o,i)=>`<button class="zh ${done?(o===q.correct?'right':(gq.chosen===i?'wrong':'')):''}" onclick="gramPick(${i})">${esc(o)}</button>`).join('')}</div>`;
-    } else if(q.type==='build'){
-      body=`<div class="qen">Build: “${esc(q.s.en)}”</div>
-      <div class="answer-line">${q.picked.map((x,k)=>`<span class="zh" onclick="gramUnchunk(${k})">${esc(q.shuffled[x])}</span>`).join('')||'<span style="border:0;background:none;color:var(--mut2)">tap the pieces in order…</span>'}</div>
-      <div class="chunks">${q.shuffled.map((c,i)=>`<button class="zh" ${q.picked.includes(i)?'disabled':''} onclick="gramChunk(${i})">${esc(c)}</button>`).join('')}</div>
-      ${done?`<div class="qzh zh" style="font-size:var(--fs4)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>${q.s.py?`<div class="py2">${tonePinyin(esc(q.s.py))}</div>`:''}`:''}`;
-    } else if(q.type==='finish'){
-      body=`<div class="qen">Finish it: “${esc(q.s.en)}”</div>
-      <div class="qzh zh">${esc(q.head)}<span class="blank">…</span></div>
-      ${done?`<div class="qzh zh" style="color:var(--acc)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>`
-      :gq.state==='reveal'?(q.mine?`<div class="small muted" style="text-align:center;margin:4px 0">yours: <span class="zh">${esc(q.head+q.mine)}</span></div>`:'')
-      :`<textarea class="gtxt zh" id="gramInp" placeholder="say it aloud or type the rest…"></textarea>
-        <div class="qfoot"><button class="btn" onclick="gq.qs[gq.i].mine=(document.getElementById('gramInp')||{}).value||'';gq.state='reveal';renderGram()">Reveal</button></div>`}
-      ${gq.state==='reveal'?`<div class="qzh zh" style="color:var(--acc)">${esc(q.s.zh)} ${aud(q.s.zh)}</div>
-        <div class="qfoot"><button class="btn ghost" onclick="gramAnswer(false)">Missed it</button><button class="btn" onclick="gramAnswer(true)">Got it ✓</button></div>`:''}`;
-    } else { // create
-      body=`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">${esc(p.cy||(p.tgt&&p.tgt.length?'Write your own sentence using 「'+p.tgt[0]+'」':'Write your own sentence with this pattern'))}</div>
-      ${p.tgt&&p.tgt.length?`<div class="qen">pattern: <b class="zh" style="color:var(--acc)">${p.tgt.map(esc).join(' / ')}</b></div>`:''}
-      ${gq.state==='ask'?`<textarea class="gtxt zh" id="gramInp" placeholder="寫你自己的句子…"></textarea>
-        <div class="qfoot"><button class="btn" onclick="gq.qs[gq.i].mine=(document.getElementById('gramInp')||{}).value||'';gq.state='reveal';renderGram()">Compare with model</button></div>`:''}
-      ${gq.state==='reveal'?`${q.mine?`<div class="small muted" style="text-align:center;margin:4px 0">yours: <span class="zh">${esc(q.mine)}</span></div>`:''}<div class="gsent" style="justify-content:center"><span class="z zh">${esc(q.s.zh)}</span>${aud(q.s.zh)}</div><div class="qen">${esc(q.s.en)}</div>
-        <div class="qfoot"><button class="btn ghost" onclick="gramAnswer(false)">Needs work</button><button class="btn" onclick="gramAnswer(true)">Mine works ✓</button></div>`:''}`;
-    }
-    el.innerHTML=`
-    <div class="rev-top gq-top"><span class="qtype">${GTYPES.find(t=>t[0]===q.type)[1]}</span><span class="qprog"><span class="gq-what">${gq.i+1} / ${gq.qs.length} · ${esc(p.t)}</span><span class="gq-x">&nbsp;· <span class="link" onclick="gq=null;renderGram()">exit</span></span></span></div>
-    <div class="qbox">${body}</div>
-    ${done?`${(q.type==='fib'||q.type==='mc')&&q.s.py?`<div class="py2" style="text-align:center;margin-top:8px">${tonePinyin(esc(q.s.py))} ${aud(q.s.zh)}</div>`:''}<div class="qfoot wp-foot" style="margin-top:12px"><button class="btn" onclick="gramNext()">Next →</button></div>
-    <div class="small muted" style="text-align:center;margin-top:8px">${esc(p.e)}</div>`:''}`;
-    return;
-  }
-  /* ---- no quiz: a lesson's patterns, or every pattern by family ---- */
-  if(gramView==='fam')gramFamView(el); else gramLessonView(el);
+  if(gq)gqPaint(el);   /* a round of questions (js/gramquiz.js) */
+  else if(gramView==='fam')gramFamView(el); else gramLessonView(el);   /* every pattern by family, or a lesson's patterns */
 }
 function renderGram(){
   if(window.AUDS&&AUDS.length>1500)window.AUDS=[];
@@ -227,12 +67,12 @@ function gramJump(ln,i){
 function gramUnpark(id){const c=S.cards[gramCid(id)];if(c)delete c.susp;save();renderGram();}
 
 function gramLessonView(el){
-  ksOpen(gramLesson);
+  ksOpen(gramLesson); if(!gqReady())gqLoad().then(ok=>{if(ok&&view==='gram'&&!gq&&document.querySelector('#vGram .gr-open'))renderGram();});   /* a pattern's condition, and the questions for the first tap */
   const ln=gramLesson, pts=GRAMMAR[ln]||[], open=pts.findIndex((p,i)=>gramOpen[i]);
   const a=shAbout('gramLesson','Grammar, lesson by lesson',
     `<p>One row for each pattern of the lesson: its Chinese, a few words of English, and a dot that darkens as you hold it better (not started, shaky, getting there, holding, holding well). The dot comes from the pattern’s cloze card and from your answers in the drills and in Which pattern?.</p>
-     <p>Tap a row to open it where it is: the explanation, the pattern, the trap, model sentences, what the teacher corrected in class, Build 5, Notion, and a drill of that one pattern. One row is open at a time. Press and hold a Chinese word for its meaning.</p>
-     <p>“Drill this lesson” mixes five kinds of exercise (fill in the blank, multiple choice, build, finish, create your own); every answer counts toward the pattern’s three dots. The “…” beside the lesson holds the rest: cloze cards for the review queue, its Which pattern? pairs, its Notion page.</p>`);
+     <p>Tap a row to open it where it is: what has to be true before you can say it, the explanation, the pattern, the trap, model sentences, what the teacher corrected in class, Build 5, Notion, and a drill of that one pattern. One row is open at a time. Press and hold a Chinese word for its meaning.</p>
+     <p>“Drill this lesson” asks about the rule in three ways: can you say it here, which of two patterns fits, and say it yourself. Every answer counts toward the pattern’s three dots. The “…” beside the lesson holds the rest: cloze cards for the review queue, its Which pattern? pairs, its Notion page.</p>`);
   el.innerHTML=gramViews()+`
   <div class="card gr-head">
     ${shRow({on:'gramPickSheet()',t:'Book '+bookOf(ln)+' · Lesson '+lnInBook(ln),d:pts.length+' pattern'+(pts.length===1?'':'s')+' · '+esc(LESSON_TITLES[ln]||''),
@@ -273,6 +113,7 @@ function gramCard(p,i,x){
   const first=kinds?p.s.length:/class="gsent"/.test(pat)?0:3, rest=kinds?p.s.length-shown+Math.max(0,snFromClass(p.id).length-1):p.s.length-first;
   return `<div class="gr-open">
     ${x.whole?'':`<div class="gr-t">${esc(p.t)}</div>`}
+    ${gqCond(p.id)?`<div class="gr-when"><b>What has to be true:</b> ${esc(gqCond(p.id))}</div>`:''}
     <div class="gr-e">${esc(p.e)}</div>
     <div class="gr-st"><span class="grasp s${lv}">${GRASP_T[lv]}</span><span class="small muted">${c?(c.susp?'cloze card parked':'cloze card in the queue'):'no cloze card'}${g.n?` · drills ${g.ok} of ${g.n} right`:''}</span>${gDots(p.id)}${p.src?'<span class="tag mtc">MTC</span>':''}
       ${c&&c.susp?`<button class="btn sm ghost" onclick="gramUnpark('${p.id}')">Un-park</button>`:''}</div>
@@ -283,7 +124,7 @@ function gramCard(p,i,x){
     ${p.tw?`<div class="notebox tw"><b>Taiwan</b> ${esc(p.tw)}</div>`:''}
     ${p.ov?`<div class="notebox ov"><b>Overlap</b> ${esc(p.ov)}</div>`:''}
     ${p.fw?`<div class="notebox ov"><b>Later</b> ${esc(p.fw)}</div>`:''}
-    <div class="gr-acts"><button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),notionSay(ln,p.id))}</span>`:''}</div>
+    <div class="gr-acts">${Object.values(gqPool(p)).some(a=>a.length)?`<button class="btn sm ghost" onclick="startGramQuiz([GP['${p.id}'].p])">Drill this pattern</button>`:''}${bookOf(ln)===3?`<span class="gnl">${notionA(notionGram(p.id,ln),notionSay(ln,p.id))}</span>`:''}</div>
     ${akGram(p.id)}
   </div>`;
 }
@@ -450,9 +291,11 @@ const WP={mode:'mine',book:1,lo:1,hi:1,qs:null,i:0,ok:0,state:'ask',chosen:null,
 const WP_NONE='∅';      /* the choice "nothing goes here" */
 function wpStat(k){return (S.cf||{})[k]||{n:0,ok:0};}
 function wpLevel(k){const s=wpStat(k);if(!s.n)return 0;const r=s.ok/s.n;return s.n<4?1:r>=0.9?4:r>=0.75?3:r>=0.6?2:1;}
+/* the grammar point a sentence's right answer belongs to */
+function wpPoint(p,q){return p.pts&&(p.pts[q.a]||p.pts['*'])||'';}
 function wpMark(p,q,ok){
   S.cf=S.cf||{};const s=S.cf[p.k]=S.cf[p.k]||{n:0,ok:0};s.n++;if(ok)s.ok++;s.last=Date.now();
-  const id=p.pts&&(p.pts[q.a]||p.pts['*']);
+  const id=wpPoint(p,q);
   if(id&&GP[id])gMark(id,ok);else save();
 }
 /* the lessons in scope: up to the learner's own, one book, or a range chosen book by book */
@@ -501,13 +344,21 @@ function wpPick(i){
   /* a miss comes back once at the end of the round */
   if(!ok&&!it.again)WP.qs.push({p:it.p,q:it.q,opts:it.q.pick?shuf(it.q.opts):it.opts,again:true});
   WP.chosen=i;WP.state='done';if(ok)WP.ok++;
-  sdAnswer('g','g:'+((it.p.pts||{})[it.q.a]||it.p.k),ok?3:1); wpMark(it.p,it.q,ok);haptic(ok?'good':'again');wpRender();
+  sdAnswer('g','g:'+(wpPoint(it.p,it.q)||it.p.k),ok?3:1); wpMark(it.p,it.q,ok);haptic(ok?'good':'again');wpRender();
 }
 function wpNext(){if(!WP.qs||WP.state!=='done')return;WP.i++;WP.state='ask';WP.chosen=null;wpRender();window.scrollTo(0,0);}
 function wpHome(){WP.qs=null;wpRender();window.scrollTo(0,0);}
 function wpStop(){WP.qs=null;drillMode=null;renderDrill();}
 const wpSay=o=>o===WP_NONE?'nothing, no word goes there':o;   /* the same, for the question to Claude */
 function wpOpt(o){return o===WP_NONE?'∅ nothing':esc(o);}
+/* One sentence and its choices, before and after the answer: this drill's and the grammar questions' (js/gramquiz.js). `pick`:
+   the name of the function a choice calls with its place. */
+function wpFace(p,q,opts,done,chosen,pick){
+  const ans=q.a===WP_NONE?'':q.a; let zh='';
+  if(!q.pick){const [a,b]=q.zh.split('⬚');zh=done?dcZh(a)+(ans?'<span class="blank">'+dcZh(ans)+'</span>':'')+dcZh(b||''):esc(a)+'<span class="blank">&nbsp;&nbsp;&nbsp;</span>'+esc(b||'');}
+  return `${q.pick?`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one fits: “${esc(q.en)}”${done?' '+spkBtnText(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+spkBtnText(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
+    <div class="opts ${q.pick?'sm':''}" ${q.pick?'style="grid-template-columns:1fr"':''}>${opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(chosen===i?'wrong':'')):''}" onclick="${pick}(${i})">${done&&q.pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>`;
+}
 function wpRender(){
   const el=document.getElementById('vDrill');if(!el||drillMode!=='wp')return;
   const top=(l,r)=>`<div class="rev-top"><span class="qtype">句型 · Which pattern?${l?' · '+l:''}</span><span class="row" style="gap:8px"><span class="qprog">${r}</span></span></div>`;
@@ -542,23 +393,17 @@ function wpRender(){
     return;
   }
   /* ---- one sentence ---- */
-  const it=WP.qs[WP.i], p=it.p, q=it.q, done=WP.state==='done', pick=!!q.pick, right=done&&it.opts[WP.chosen]===q.a;
-  window.AUDS=window.AUDS||[];
-  const aud=t=>{const i=AUDS.push(t)-1;return '<button class="spk" title="listen" onclick="event.stopPropagation();playAudio(AUDS['+i+'])">'+SPK_SVG+'</button>';};
-  const ans=q.a===WP_NONE?'':q.a;
+  const it=WP.qs[WP.i], p=it.p, q=it.q, done=WP.state==='done', right=done&&it.opts[WP.chosen]===q.a;
   /* every choice's line, or with more than three choices the right one, the one picked and one more, in the pair's order */
   let sides=p.side;
   if(done&&sides.length>3){const keep=[...new Set([q.a,it.opts[WP.chosen]])];sides.forEach(x=>{if(keep.length<3&&!keep.includes(x[0]))keep.push(x[0]);});sides=sides.filter(x=>keep.includes(x[0])).slice(0,3);}
-  let zh='';
-  if(!pick){const [a,b]=q.zh.split('⬚');zh=done?dcZh(a)+(ans?'<span class="blank">'+dcZh(ans)+'</span>':'')+dcZh(b||''):esc(a)+'<span class="blank">&nbsp;&nbsp;&nbsp;</span>'+esc(b||'');}
   el.innerHTML=top(esc(p.zh),(WP.i+1)+' / '+WP.qs.length+(it.again?' · again':''))+`
   <div class="qbox wp">
-    ${pick?`<div class="qen" style="font-size:var(--fs2);color:var(--ink)">Which one says: “${esc(q.en)}”${done?' '+aud(q.a):''}</div>`:`<div class="qzh zh">${zh}${done?' '+aud(q.zh.replace('⬚',ans)):''}</div><div class="qen">${esc(q.en)}</div>`}
-    <div class="opts ${pick?'sm':''}" ${pick?'style="grid-template-columns:1fr"':''}>${it.opts.map((o,i)=>`<button class="zh ${done?(o===q.a?'right':(WP.chosen===i?'wrong':'')):''}" onclick="wpPick(${i})">${done&&pick?dcZh(o):wpOpt(o)}</button>`).join('')}</div>
+    ${wpFace(p,q,it.opts,done,WP.chosen,'wpPick')}
     ${done?`<div class="why ${right?'ok':'bad'}"><b>${right?'✓':'✗'}</b> ${esc(q.why)}</div>
     <div class="wp-test"><div class="lab">The test</div>${esc(p.test)}${p.pts&&p.pts[q.a]&&GP[p.pts[q.a]]?' '+notionA(notionGram(p.pts[q.a],GP[p.pts[q.a]].l)):''}</div>
     <div class="wp-side">${sides.map(s=>`<div class="wp-row${s[0]===q.a?' on':''}"><b class="zh">${wpOpt(s[0])}</b><span class="z zh">${dcZh(s[1])}</span><span class="e">${esc(s[2])}</span></div>`).join('')}</div>
-    ${akHtml({t:p.zh,m:'which one fits?',l:q.l,in:pick?q.en:`${q.zh.replace('⬚','＿')} (${q.en})`,mine:right?'':wpSay(it.opts[WP.chosen]),right:wpSay(q.a)})}`:''}
+    ${akHtml({t:p.zh,m:'which one fits?',l:q.l,in:q.pick?q.en:`${q.zh.replace('⬚','＿')} (${q.en})`,mine:right?'':wpSay(it.opts[WP.chosen]),right:wpSay(q.a)})}`:''}
   </div>
   <div class="qfoot wp-foot" style="margin-top:12px">${done?`<button class="btn" onclick="wpNext()">Next →</button>`:''}<button class="btn ghost sm" onclick="wpHome()">Stop</button></div>`;
 }

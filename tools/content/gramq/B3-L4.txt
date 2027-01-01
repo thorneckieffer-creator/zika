@@ -1,0 +1,94 @@
+# lesson: B3 L4
+
+== g34-1 | 不但…，還…
+cond: Both things are true, and they point the same way: both good, or both bad. The second is one more on top of the first.
+yes: You love spicy food, and you have little money left this month. You tell your roommate about a shop you found. | 那家店的牛肉麵不但很辣，還很便宜。 | For you both are good points, and the second goes on top of the first → 不但…還.
+no: You can’t eat spicy food, and your mouth still hurts from lunch. Your roommate asks how the noodles were and what they cost. | 那家店的牛肉麵不但很辣，還很便宜。 | For you 辣 is bad and 便宜 is good, so they do not point the same way. | 那家店的牛肉麵很便宜，可是太辣了。
+no: Your friend works in a café. People think he makes the coffee. He has not touched the machine yet; all day he washes cups. | 他不但要煮咖啡，還要洗杯子。 | Only one of the two is true. 不但…還 says he does both. | 他的工作不是煮咖啡，而是洗杯子。
+yes: Your friend works in a café. At first he only made the coffee. Now his boss gives him all the cups to wash as well, for the same money. | 他不但要煮咖啡，還要洗杯子。 | He does both, and the second came on top of the first → 不但…還.
+yes: Your classmate came half an hour late today. Then the teacher asked for the homework, and he had nothing to give her. | 他今天不但遲到，還沒寫功課。 | Both are true and both are bad, one on top of the other → 不但…還.
+no: You need a quiet room. This one is five minutes from class, and under the window people eat and shout until one at night. Tell your mother why you said no. | 那間套房不但離學校很近，還在夜市旁邊。 | Near school is good for you and the noise is bad, so they do not point the same way. | 那間套房離學校很近，可是在夜市旁邊，太吵了。
+yes: You like to eat late, and noise is no problem for you. This room is five minutes from class, and the night market is under its window. Tell your mother why you want it. | 那間套房不但離學校很近，還在夜市旁邊。 | For you both are good, and the night market goes on top of the short way to class → 不但…還.
+say: A friend asks why you always have breakfast at the same shop. Give two good things about it, one on top of the other. | 那家店的水煎包不但好吃，還很便宜。 | 那家店不但離我家很近，還很便宜。
+say: Your roommate borrowed your umbrella and lost it. Then he did not even say sorry. Tell a friend about both. | 我室友不但把我的雨傘弄丟了，還不跟我說對不起。 | 他不但弄丟了我的雨傘，還什麼都沒說。
+
+== g34-2 | 說 vs 談
+cond: 談: two or more people go over a matter together, and both sides have something to say about it. If the words go one way (news, a message, an order), it is 說.
+no: Your sister asks if your mother knows about tonight. You sent your mother one line: home at ten. She has not answered. | 我跟媽媽談過了。 | One line, and only from you. 談 needs the two of you to go over it. | 我跟媽媽說過了。
+yes: Your sister asks about your plan to leave school for a year. Last night you and your mother sat in the kitchen with it for two hours. | 我跟媽媽談過了。 | Two hours, and both of you had a lot to say → 談.
+yes: Your roommate brings friends home every night, and you can’t sleep. You want to find a way that is all right for both of you. | 我有一件事想跟你談。 | You want to work it out together, so she has to speak too → 談.
+no: You meet your neighbour on the stairs. He is on his way out, and you see that his door is still open. | 我有一件事想跟你談。 | There is nothing to work out. You only let him know → 說. | 我跟你說，你家的門沒關。
+no: Your teacher puts her head in at the door. “Nine o’clock tomorrow, not eight,” she says, and she is gone. | 老師剛剛跟我們談了明天的課。 | One line from her, and nobody answered. That is 說. | 老師剛剛說，明天九點上課。
+yes: Your teacher asks what you all want to do in class tomorrow. For ten minutes everybody says what they like, and she says what she thinks. | 老師剛剛跟我們談了明天的課。 | She and the class went over it together → 談.
+say: You and your roommate both want the big room. Ask him to sit down with you this evening, so that you can work it out. | 今天晚上我們談一談房間的事，好不好？ | 我想跟你談一下房間的事，你晚上有空嗎？
+say: You can’t work on Fridays any more. Tell a colleague what you will do tomorrow: sit down with your boss and look for another day. | 我明天想跟老闆談一談上班時間的事。 | 星期五的事，我打算明天跟老闆談。
+
+== g34-3 | 不是…，而是…
+cond: Somebody has the wrong idea, or could easily have it, and you put it right. The first thing is not true; the second one is.
+yes: You ordered one coffee and nothing else. The waiter puts a cup of black tea in front of you. | 我點的不是紅茶，而是咖啡。 | The tea is wrong, and coffee is right → 不是…而是.
+no: You ordered a black tea and a coffee. The tea is here. You are still waiting for the coffee, so you call the waiter. | 我點的不是紅茶，而是咖啡。 | You did order the tea, so it is not wrong. 不是…而是 throws the first thing out. | 我還點了一杯咖啡。
+no: Your friend stays away from your Friday dinners. He told you why: he finds them dull, and he works on Fridays. You pass it on as he said it. | 他不是不想來，而是沒有時間。 | He does not want to come, and he has no time. Both are true, so nothing is thrown out. | 他不想來，而且也沒有時間。
+yes: Your friend stays away from your Friday dinners, and the others think he is angry. You know he would love to come; he works until eleven. | 他不是不想來，而是沒有時間。 | What the others think is wrong, and you give them the real reason → 不是…而是.
+no: Your wallet is not in your bag. Maybe somebody took it on the MRT, maybe it is still on your bed; you can’t say. You are on your way home to look. | 我的錢包不是被偷了，而是忘在家裡了。 | You do not know yet which one is true. 不是…而是 says you know. | 我的錢包可能被偷了，也可能忘在家裡了。
+yes: You told a friend that somebody took your wallet on the MRT. You come home, and there it is on your bed. You call him again. | 我的錢包不是被偷了，而是忘在家裡了。 | The first idea was wrong, and now you know what is true → 不是…而是.
+say: Your friends think you don’t like the new restaurant, because you don’t come along. In fact you have no money left. Put them right. | 我不是不喜歡那家餐廳，而是沒錢了。 | 我不去，不是因為不喜歡，而是因為這個月沒錢了。
+say: The woman in the shop brings you the big shirt. You asked for the small one. | 不好意思，我要的不是大的，而是小的。 | 我要試穿的不是這件大的，而是那件小的。
+
+== g34-4 | 從來不／從來沒
+cond: 從來沒…過: not one time in your life up to now. 從來不…: that is how you always live. It is not about one day, one week, or a thing you have done once.
+no: You drink three coffees a day. Your doctor wants you to have none this week, and a friend puts one in front of you. | 謝謝，我從來不喝咖啡。 | It is only for this week. 從來不 is how you live all the time. | 謝謝，我這個星期不喝咖啡。
+yes: A friend puts a coffee in front of you. You have hated the smell since you were small, and you always drink tea. | 謝謝，我從來不喝咖啡。 | It has always been so, and not only today → 從來不.
+yes: Next week you fly to Japan, and you are nervous. All the trips in your life so far were by train or by bus. | 我從來沒坐過飛機。 | Not one time in your life up to now → 從來沒…過.
+no: A classmate asks if you know what it is like to fly. Last month you came to Taipei by plane; before that you only took trains. | 我從來沒坐過飛機。 | Last month was one time, and one time is enough to make 從來沒 wrong. | 我只坐過一次飛機。
+yes: Your neighbour has lived next door for three years. You say good morning every day, and he looks the other way every time. | 他從來不跟我說話。 | Three years, and it is the same every day → 從來不.
+no: You and your best friend talked for hours every evening, until last Saturday. Since then he has been angry, and for three days he has not said a word to you. | 他從來不跟我說話。 | Three days are not always; before that you talked every evening. | 他這三天都不跟我說話。
+say: Your classmates want to go to a hot spring on Saturday. In all your life you have not been in one. Tell them. | 我從來沒泡過溫泉。 | 我從來沒泡過溫泉，所以很想去。
+say: Your roommate wants to order food again. You have always cooked for yourself. Tell him how you do it. | 我從來不叫外送，我都自己做飯。 | 我從來不買便當，都是自己做飯。
+
+== g34-5 | 上
+cond: 上 a bus: you get on. 上 class or work: you are there for the lesson or the job. 上網: you go online. The food 上: it comes to your table. 上 TV: people see you on it.
+yes: Your bus is at the stop, and its door is open. It leaves in five minutes, and the two of you are standing in the cold. | 我們上車吧。 | The bus is there, and you can get on → 上車.
+no: You two are in a café, ten minutes’ walk from the stop. The bus comes in half an hour. You think it is time to pay and leave. | 我們上車吧。 | There is no bus yet to get on. 上車 is the step from the street into the bus. | 我們去等車吧。
+no: Your friend is still on his way to the restaurant. You have told the waiter what you two want, and he has gone to the kitchen. | 我們的菜已經上了。 | The food is still in the kitchen. 菜上了 says it is on the table. | 我們的菜已經點好了。
+yes: Your friend went outside to take a call. The waiter has just put the fish and the soup in front of you. You send your friend a message. | 我們的菜已經上了。 | The food is on your table → 菜上了.
+no: You have a big test soon, so you will sit at home with your books all day. A friend asks if you want to go to the beach. | 我今天要上課。 | You study at home, and nobody teaches you. 上課 is for the lesson. | 我今天要在家念書。
+yes: Your teacher was ill on Monday, so the lesson is today, on Saturday. A friend asks if you want to go to the beach. | 我今天要上課。 | You are going for a lesson → 上課.
+yes: Last night the eight o’clock news had a story about your neighbour’s noodle shop. The whole street saw him cook. | 他昨天上電視了。 | People saw him on TV → 上電視.
+no: Your neighbour came over last night. For four hours he sat on your sofa with his eyes on the news and did not say a word. | 他昨天上電視了。 | He looked at the TV; nobody saw him on it. 上電視 is to be on the programme. | 他昨天一直在看電視。
+say: The bus is at the stop and the driver is about to close the door. Your friend is still looking at his phone. | 別看手機了，快上車！ | 快一點上車，車要開了！
+say: Your mother calls in the afternoon. You are at your job in the shop, so you can’t talk. Tell her, and say when you will call. | 我現在在上班，晚上再打電話給你。 | 媽，我正在上班，不能說太久，我六點再打給你。
+say: A friend asks what time the museum closes. You don’t know, and your phone is in your hand. Say what you will do. | 我上網查一下。 | 等一下，我上網看看。
+rival: none | 上 and 去 are often both said (上台北, 去台北), and with 車, 課, 菜 or 電視 the noun alone gives the answer, so a choice would test nothing.
+
+== g34-6 | 非…不可
+cond: Nothing else will do: somebody will not hear of anything else, or the thing itself demands it. It is not for a nice idea, or when another way is just as good.
+yes: Your brother wants a phone that costs a month’s pay. You show him three cheaper ones, and he does not even look at them. | 他非買那支手機不可。 | He will not hear of any other phone → 非…不可.
+no: Your brother needs a phone. He says all ten in the shop look fine to him, and then he points to the one by the door. | 他非買那支手機不可。 | Any of the ten would do for him. 非…不可 says no other one will. | 他想買那支手機。
+no: Your roommate slept badly and has a small headache. He asks what you think. You are sure one good night will make him well. | 你非去看醫生不可。 | You think sleep is enough, so there is another way. 非…不可 leaves no other. | 你今天早一點睡就好了。
+yes: Your roommate has been burning hot for four days, and now he can hardly stand. He says he will just sleep a little more. | 你非去看醫生不可。 | After four days sleep is no help. Only a doctor will do → 非…不可.
+yes: Your exam is in Tainan tomorrow at nine. Only one train gets you there in time, and it leaves at six. | 我明天非早一點起床不可。 | There is no other train, so nothing else will do → 非…不可.
+no: Tomorrow is Sunday, and you have no plans. A walk in the park before breakfast would be nice. If you sleep until ten, that is fine too. | 我明天非早一點起床不可。 | You can just as well sleep until ten. It is only a nice idea. | 我明天想早一點起床。
+say: Your mother has cooked, but your little brother wants fried chicken and will not touch anything else. Tell your father on the phone. | 弟弟今天非吃雞排不可。 | 媽媽已經做好飯了，可是弟弟非吃雞排不可。
+say: Friends ask you out tonight. Your report is for tomorrow at eight, and the teacher takes no late ones. Tell them about tonight. | 不行，我今天晚上非寫完報告不可。 | 我今天晚上非把報告寫完不可，你們去吧。
+
+== g34-7 | 對…來說
+cond: The person in the middle is the one who sees it that way, or the one it is true for. For other people it can be different. It is not what that person said.
+no: Your teacher writes a new character on the board, and she has to look it up first herself. You know it from the sign of your favourite shop. | 對老師來說，這個字很簡單。 | It is easy for you, and not for her. The person in the middle has to be you. | 對我來說，這個字很簡單。
+yes: Your teacher writes a long character in three seconds. You have all practised it for a week, and you still get it wrong. | 對老師來說，這個字很簡單。 | Easy for her and hard for all of you → 對…來說.
+yes: Your classmate has no job and lives on two hundred a day. Friends want him to come to a concert; a ticket is one thousand. | 對他來說，一千塊很多。 | For somebody with two hundred a day it is a lot; for others it may not be → 對…來說.
+no: Your classmate pays a thousand for lunch and does not look at the bill. You eat for a hundred, and you could not pay that. | 對他來說，一千塊很多。 | You are the one who finds it a lot. The person in the middle has to be you. | 對我來說，一千塊很多。
+no: Your brother has not seen the new film. Somebody told him that it is dull, and now he tells you. | 對我弟弟來說，這部電影很無聊。 | He has not seen it, so he can’t find it dull himself. He only tells you what he heard → 說. | 我弟弟說這部電影很無聊。
+yes: Everybody in the cinema laughed and cried. Your brother is seven; after ten minutes he looked at his shoes and asked when it was over. | 對我弟弟來說，這部電影很無聊。 | The others loved it, and he saw it in his own way → 對…來說.
+say: Your classmates all say that characters are the hard part of Chinese. You find the tones much harder. Say how it is for you. | 對我來說，聲調比漢字難多了。 | 對我來說，漢字不難，最難的是聲調。
+say: A friend with a good job says eight thousand a month for a room is cheap. Tell him how it is for students. | 對學生來說，一個月八千塊太貴了。 | 對沒有工作的學生來說，八千塊不便宜。
+
+== g34-8 | 對…講究
+cond: It is something you choose, like food, clothes or tea, and only the good kind, done the right way, will do for you. It is not for grades.
+yes: Your friend makes tea only with water from the mountains, in a small old pot, and he counts the seconds. You have just watched him. | 他真講究！ | Tea is something he chooses, and every detail has to be right → 講究.
+no: Your classmate got 98 points and could not eat all evening. Now he studies until two every night. You tell a friend about him. | 他真講究！ | Grades are not something you choose, like food or clothes. For grades it is 重視. | 他很重視成績。
+no: Your father drinks six coffees a day. From a can, from the convenience store, cold from yesterday: he likes them all. | 我爸爸對咖啡很講究。 | He takes any coffee he can get. 講究 is for somebody who wants only the good kind. | 我爸爸很喜歡喝咖啡。
+yes: Your father buys his coffee in one small shop an hour away. If it has stood for ten minutes, he pours it out and makes a new one. | 我爸爸對咖啡很講究。 | He chooses it with care, and only a good cup will do → 講究.
+yes: Your friend drinks tea only from thin white cups. She went to five shops before she found the right ones. | 她對杯子很講究。 | She chooses her cups, and not just any cup will do → 講究.
+no: Your friend washes your grandmother’s old cups. She holds each one in both hands, so that nothing breaks. At home she drinks from anything. | 她對杯子很講究。 | She takes care not to break them, and any cup will do for her. That is 小心. | 她洗杯子的時候很小心。
+say: Tell a friend about your mother and fish: it has to be from the same morning, and she goes to three markets to find it. | 我媽媽對魚很講究，不新鮮的她不買。 | 我媽媽買魚很講究，一定要買最新鮮的。
+say: Your friend can’t decide where to take you for dinner. You eat anything, as long as there is enough of it. Tell him. | 我對吃的不講究，吃得飽就好。 | 沒關係，我吃東西不太講究，什麼都可以。

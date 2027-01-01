@@ -1,0 +1,30 @@
+# Questions that test a grammar rule (prompt 17). Checked and installed by tools/check_gramq.py into data/gramq.js.
+#
+# One file a lesson. A file starts with "# lesson: B3 L5": every Chinese line in it uses only characters, words and
+# patterns met by the end of that lesson. B1-B2.txt starts with "# lesson: older": the patterns of Books 1 and 2 that
+# compete with those of Book 3; its lines use what is met by the end of Book 2, or, where the line says so, later.
+#
+#     == g35-6 | 居然                 the pattern's id, and its short name
+#     cond: …                         WHAT HAS TO BE TRUE before he can say this. One plain line of English, no jargon.
+#     yes: situation | 中文。 | why              能不能說？ The sentence can be said in that situation.
+#     no:  situation | 中文。 | why | 中文。     It cannot. The last field is what one says there instead.
+#     say: situation | 中文。 | 中文。           說說看 He writes or says it himself; two good versions, both with the pattern.
+#     rival: none | the reason        only where the pattern has no real rival; it then needs six yes/no questions
+#
+# "Which one fits?" is not here: those are the pairs in tools/content/pairs.txt, and they count toward the eight.
+#
+# What makes a question good
+#   * A "no" is GOOD CHINESE IN THE WRONG SITUATION: a teacher would find nothing wrong with the sentence by itself.
+#     Never a word left out, never a wrong order, never a pattern broken.
+#   * It cannot be answered by eye. Cover the situation: nobody should be able to tell a yes from a no. Cover the
+#     sentence: the situation should not say "yes" or "no" by itself. Both must be needed, and the condition decides.
+#   * The best pairs are ONE sentence in two situations: a yes in one, a no in the other. Each pattern has at least one.
+#   * Never mark good Chinese wrong. If someone in Taipei could say it there, it is a yes, or the situation is changed
+#     until nobody could.
+#   * The situation is told plainly, in English (one or two short sentences), and it holds the fact that decides. It does
+#     not translate the sentence and does not use the pattern's English name (no "surprisingly" for 居然).
+#   * `why` is one line: the fact that decides, in plain words, at most about 20 words.
+#   * Everyday life: class, food, weather, the MRT, sport, renting, friends. Original; nothing from the textbook.
+#
+# A reading can be forced in place: 你得(děi)去. "~" between two characters says they belong to two words, where the
+# checker takes them for one (好~吃飯). It is taken out.

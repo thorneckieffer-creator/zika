@@ -1,0 +1,72 @@
+# lesson: B3 L11
+
+== g41-1 | 到底
+cond: Something is not clear, and it has begun to bother you: people disagree, somebody keeps changing his mind, or you just can’t make it out. Now you want the real answer.
+yes: Your friend said tea, then coffee, then tea again. Five people are waiting behind you, and the girl in the shop is looking at you both. | 你到底要喝什麼？ | Three answers so far, and not one you can use → 到底.
+no: You work in a tea shop. A man comes in, walks straight up to you and says hello. | 你到底要喝什麼？ | It is your first question to him. 到底 says that you have waited too long for a clear answer. | 請問您要喝什麼？
+no: You visit a friend. A small boy you have never seen before opens the door and smiles at you. | 你到底幾歲？ | He has not told you anything yet, so there is nothing unclear. | 小朋友，你幾歲？
+yes: A small boy tells you that he is five. A minute later he is seven, and now he is holding up four fingers. | 你到底幾歲？ | Five, seven, four: you want the true one → 到底.
+yes: Your roommate reads a character one way, and your neighbour reads it another way. In class you ask your teacher. | 老師，這個字到底怎麼念？ | Two people, two answers, and you want the right one → 到底.
+no: Your teacher writes a new character on the board. You have never seen it, and you put your hand up at once. | 老師，這個字到底怎麼念？ | Nobody has said anything about it yet; you are only asking. | 老師，這個字怎麼念？
+say: You are meeting your friends at a big MRT station. One says exit 2, one says exit 5, and one says exit 8. Write to all of them. | 我們到底在幾號出口見面？ | 你們說的都不一樣，到底是幾號出口？
+say: Somebody has called you three times tonight. Each time you said hello and heard nothing. Now the phone rings again. | 喂，你到底是誰？ | 請問你到底要找誰？
+say: Your roommate has been in the bathroom for an hour. You have asked twice, and both times she said “soon”. Ask again. | 你到底還要洗多久？ | 你到底什麼時候才會洗好？
+
+== g41-2 | 甚至
+cond: You are saying how far something goes, and this goes one step further the same way: it is the strongest case, often the one people would expect least.
+yes: Your brother puts chilli on everything, from his breakfast to his fruit. At this restaurant he took one look at the red soup and ate only rice. | 這個火鍋太辣了，甚至連我哥哥都不敢吃。 | He is the last person anybody would expect to stop → 甚至.
+no: Your brother cries when there is one drop of chilli in his soup. At this restaurant he took one look at the red soup and ate only rice. | 這個火鍋太辣了，甚至連我哥哥都不敢吃。 | He is the first person anybody would expect to stop, not the last. | 這個火鍋太辣了，我哥哥當然不敢吃。
+no: Your roommate has exams, and she has hardly slept since Monday. Last night was her best night this week: three hours. | 我室友這個星期都睡得很少，昨天甚至只睡了三個小時。 | Last night was better than the other nights. 甚至 needs one that was even worse. | 我室友這個星期都睡得很少，昨天算是睡得比較久了。
+yes: Your roommate has exams. From Monday to Wednesday she slept five hours a night, and last night three. | 我室友這個星期都睡得很少，昨天甚至只睡了三個小時。 | Five hours is little, and three goes further the same way → 甚至.
+yes: Your classmate is from Brazil. He speaks English, Japanese and Chinese, and today he talked with an old man at the market in Taiwanese. | 他會說很多語言，甚至會說台語。 | Of all his languages, this is the one you would expect least → 甚至.
+no: Your friend’s grandfather was born in Tainan, and he has spoken Taiwanese at home all his life. For his job he learnt English, Japanese and French. | 他會說很多語言，甚至會說台語。 | It is the language he grew up with, so it is the one everybody expects. | 他會說很多語言，台語是他的母語。
+say: Your friend loves a band from Korea. He knows all their songs, and last month he started Korean classes because of them. Tell somebody how much he likes them. | 他太喜歡那個樂團了，甚至為了他們去學韓文。 | 他每天都聽他們的歌，甚至開始學韓文了。
+say: You looked at a room today. There is a bed and a desk in it, and no space left for a chair. Tell your roommate how small it is. | 那個房間太小了，甚至連一張椅子都放不下。 | 那個房間真小，甚至沒有地方放椅子。
+say: Your classmate has a big test on Friday. He listens to Chinese on the bus and at lunch, and today you heard it from the shower. Tell a friend. | 他整天都在聽中文，甚至連洗澡的時候都在聽。 | 他非常用功，甚至洗澡的時候也在聽中文。
+
+== g41-3 | 這麼說
+cond: Somebody has just told you something, and from those words you work out what must be so too. What you only see, or your own news, does not count.
+no: You are in a room with no windows. Your roommate opens the door. She has not said a word yet, but her hair and her shoes are wet. | 這麼說，外面在下雨嘍？ | You see it; nobody has told you anything. 這麼說 starts from somebody’s words. | 你的頭髮都濕了，外面在下雨嗎？
+yes: You are in a room with no windows. Your roommate calls from the street: she will be late, because she has to buy an umbrella first. | 這麼說，外面在下雨嘍？ | She talked about an umbrella, and you work out the rest → 這麼說.
+yes: You love basketball. Your new neighbour tells you that he is in the park with his ball every Saturday at seven, and that he is always the last to go home. | 這麼說，你也喜歡打籃球嘍？ | You work it out from what he told you → 這麼說.
+no: You love basketball. Your new neighbour gets into the lift with a basketball under his arm. You have never talked before, and you want to be friendly. | 這麼說，你也喜歡打籃球嘍？ | These are the first words between you. There is nothing he said that you could start from. | 你也喜歡打籃球嗎？
+yes: Your roommate comes home and says that she forgot to go to the market. There is nothing but bread in the kitchen. You answer her. | 這麼說，我們今天只能吃麵包嘍。 | Her news, and what you work out from it → 這麼說.
+no: You come home and tell your roommate that you forgot to go to the market. There is nothing but bread in the kitchen. You go on talking. | 這麼說，我們今天只能吃麵包嘍。 | The news is your own. 這麼說 answers what the other person said. | 所以我們今天只能吃麵包了。
+say: A new classmate tells you that she turned twenty last Friday. Last Friday was your birthday too. | 這麼說，我們的生日是同一天嘍！ | 真的嗎？這麼說，你跟我同一天生日嘍！
+say: On Saturday you and a friend want to ride to Tamsui on his scooter. He has just told you that he sold it yesterday. | 這麼說，我們得(děi)坐捷運去淡水嘍？ | 這麼說，我們星期六不能騎機車去了，是不是？
+
+== g41-4 | 跟…有關
+cond: There is a real link between the two: one is about the other, or one is a reason for the other. To be near it or to like it is not enough.
+yes: Your paper tells how farmers in Taiwan began to grow tea. A classmate asks what you are writing about. | 我的報告跟茶有關。 | Tea is what the paper is about → 跟茶有關.
+no: Your paper tells how the Taipei MRT was built. You write it in a tea shop, with a hot cup next to you. A classmate asks what you are writing about. | 我的報告跟茶有關。 | The tea is next to the paper, not in it. | 我的報告跟捷運有關。
+no: Your friend lies awake until three every night. His office is quiet and he likes it there, but the baby upstairs cries and cries. | 他最近睡不好，跟工作有關。 | His work is not what keeps him awake. The baby is. | 他最近睡不好，跟樓上的孩子有關。
+yes: Your friend lies awake until three every night. His boss calls at eleven with something new for the next day, and then he can’t stop thinking. | 他最近睡不好，跟工作有關。 | The calls from his boss keep him awake → 跟工作有關.
+yes: The landlord has told you and Anna that he needs Tom’s room back next month. Tom lives with you, and he has not heard yet. You talk to Anna. | 這件事跟他有關，我們應該告訴他。 | It is his room, so it touches him more than anybody → 跟他有關.
+no: You and Anna are planning a dinner in a restaurant for a friend from her old school. Tom lives with you, but he does not know this friend and is not coming. | 這件事跟他有關，我們應該告訴他。 | He does not know her and will not be there, so there is no link. | 這件事跟他沒有關係，我們不必告訴他。
+say: Your class is giving a party, and every song has to be about the sea. Ask a friend for ideas. | 你知道哪些跟海有關的歌？ | 你可以介紹幾首跟海有關的歌給我嗎？
+say: A new friend asks what your father does. He buys coffee in other countries and sells it here, but you don’t know the word for that job. | 我爸爸的工作跟咖啡有關。 | 他做的是跟咖啡有關的工作。
+say: You come into the classroom. Two classmates stop talking and look at you. Ask them if it was about you. | 你們剛剛說的事跟我有關嗎？ | 你們在說什麼？是不是跟我有關？
+
+== g41-5 | 不得不
+cond: There is no other way left, and as a rule you would rather not do it: it is not your own wish. Only 不得不說, “I have to admit”, can bring in something you are glad to say.
+yes: You love your bike and ride it every day. But the rent is due tomorrow, you have no money, and nobody can lend you any. | 我不得不把腳踏車賣掉。 | You want to keep it, and there is no other way to pay → 不得不.
+no: You have just bought a better bike. A friend would love to have the old one, and you are glad about the money. | 我不得不把腳踏車賣掉。 | You are happy to sell it, and nothing forces you. | 我想把舊的腳踏車賣掉。
+no: Your paper is due in three weeks. It is about your favourite band, and tonight you feel like writing. | 今天晚上我不得不在家寫報告。 | There is plenty of time. You write because you want to. | 今天晚上我想在家寫報告。
+yes: All your friends are going to KTV tonight, and you would love to go too. Your paper is due at eight tomorrow morning, and you have written one page. | 今天晚上我不得不在家寫報告。 | You want to go out, and the paper leaves you no choice → 不得不.
+no: Your friend has nothing to do at weekends, and he likes his work. His boss asked him to come in on Saturday, and that made him happy. | 老闆要他星期六上班，他不得不答應。 | He was glad to say yes. 不得不 says that he would rather have said no. | 老闆要他星期六上班，他馬上就答應了。
+yes: Your friend wanted to go to the beach on Saturday. His boss told him to come to work that day or look for another job, and he needs this one. | 老闆要他星期六上班，他不得不答應。 | He wanted to say no, and he could not → 不得不.
+say: You come home at three in the morning, and your feet hurt. The last bus was gone and you saw no taxi. Tell your roommate why you are so late. | 最後一班公車走了，也沒有計程車，我不得不走路回家。 | 路上一輛計程車也沒有，所以我不得不走回來。
+say: You love coffee, and your doctor says that you can’t have it any more. A friend asks why there is tea in your cup. | 醫生說我不能再喝咖啡了，我不得不改喝茶。 | 我也想喝咖啡，可是醫生不讓我喝，我不得不喝茶。
+say: Your computer broke last night, and your paper is due today. Tell your teacher why it is written by hand. | 老師，我的電腦昨天晚上壞了，我不得不用手寫。 | 因為電腦壞了，所以我不得不用手寫報告。
+
+== g41-6 | 以及
+cond: Every thing on the list counts, not just one of them. And you are writing, or speaking in a careful way; when you chat with friends, you say 跟.
+yes: A bank’s website tells foreign students what they need to open an account. If one of the two is missing, they can’t open it. | 請帶學生證以及護照。 | They need the one and the other → 以及.
+no: A library’s website tells foreign students what they need to get a card. They can choose which of the two they bring. | 請帶學生證以及護照。 | One of them is enough. 以及 asks for both. | 請帶學生證或是護照。
+no: Your teacher writes on the class website. Friday’s test will be on one lesson only, and on Thursday she will say which of the two it is. | 星期五考第十課以及第十一課。 | Only one of the two will be in the test. 以及 says that both are. | 星期五考第十課或是第十一課。
+yes: Your teacher writes on the class website. Friday’s test will have ten questions from one lesson and ten from the next. | 星期五考第十課以及第十一課。 | Both lessons are in the test, and it is a written notice → 以及.
+yes: You want to work for a company in Taipei. You write them a letter, and you tell them why you hope to stay here for a long time. | 我以及我的家人都很喜歡台灣。 | A letter to people you don’t know, and it is true of all of you → 以及.
+no: You and your best friend are sitting on the floor, eating chips. She asks why your parents come to Taipei every year. | 我以及我的家人都很喜歡台灣。 | You are chatting with a close friend. 以及 is for a letter or a notice. | 我跟我的家人都很喜歡台灣。
+say: Your class is selling food at school on Saturday: sandwiches, fruit and coffee. Write the line for the school website. | 我們賣三明治、水果以及咖啡。 | 星期六我們班賣咖啡、水果以及三明治。
+say: You write an email to a landlord. You want to know two things: what the rent is, and when you can move in. | 我想請問房租一個月多少錢，以及什麼時候可以搬進去。 | 我想知道房租是多少，以及哪一天可以搬進去。
+say: Your school is going to the mountains tomorrow. Write on the board what everybody has to bring: water, an umbrella and a warm jacket. | 請大家帶水、雨傘以及外套。 | 明天要帶外套、雨傘以及一瓶水。

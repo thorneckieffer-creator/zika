@@ -239,7 +239,7 @@ function homeHow(){
       <p><b>Your study is timed.</b> The clock runs while you study, on paper too, and stops when you do; “+ Time on paper” adds study away from the app. Your pace and where your time went are in Brain → Progress, and Settings → Backup exports all of it.</p>
       <p><b>Paper.</b> New characters follow a taper on real paper: the day you learn them ×${S.settings.writeTarget||20}, the next day ×5, the third day once. “Tonight's paper list” collects which characters are at which day and prints a 田字格 sheet with the right number of boxes.</p>
       <p><b>The older books.</b> Words from before this term, and the grammar cards, stay on the old timing (FSRS), at most ${oldCap()} a day, the most-forgotten first. They are in Catch-up, and offered at the end of a session. The crash course’s words you could not write join the writing ladder there, at most ${S.settings.crashIntake??5} a day, when you write there.</p>
-      <p><b>Grammar.</b> The Grammar tab holds the patterns for every lesson, each drilled five ways: fill-in-the-blank, multiple choice, build-the-sentence, finish-the-sentence, and create-your-own.</p>`};
+      <p><b>Grammar.</b> The Grammar tab holds the patterns of every lesson: when to use each one, its trap, and models. Its drill asks three things. Can you say it in this situation? Which of two patterns fits? Then say one of your own.</p>`};
   shHelpOpen('homeHow');
 }
 /* what is coming due over the next week, day by day (0: today and whatever is overdue): how many, and of what. A term
