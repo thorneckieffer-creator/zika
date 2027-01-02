@@ -1,0 +1,418 @@
+# lesson: B3 L6
+# status: ready
+
+== 第七洞 | The seventh hole | story
+zh:
+謝先生退休以後，每個星期三都上山打高爾夫球。他打得不好不說，球也是打一個少一個：十八洞打下來，常常少七、八個。球是謝太太趁特價買的，少了幾個，他從來不敢說。
+第七洞右邊拉著一道網子，外面是一片西瓜田。謝先生的球老是往右飛，飛到網子那邊，就消失了。這個星期三，因為太太說這個月不能再買球了，他才走到網子外面去找。
+田裡有個曬得很黑的老農夫，正在把網子上的球一個一個摘下來，腳邊的桶子裡裝滿了球。「找球嗎？一個十塊。」「你開玩笑吧？那是我的球！」謝先生拿起一個，上面寫著「謝」字。農夫說：「既然掉在我的田裡，就是我的田出產的。」
+他說，二十年前，山上都是田。後來球場的老闆來買土地，許多人賣了，田一片一片變成了球場。「種田是看天吃飯，賣球是看你吃飯。」農夫說，「種西瓜要買農藥、買堆肥，球什麼都不用，利潤高多了。可是我寧可讓你們的球天天打在我頭上，也不賣這片田。」
+他又說：「我什麼人都看過，就是沒看過像你這樣照顧我生意的人。不過我看不下去了：你的頭動得太早。看著球，不要急。」桶子裡有二十幾個球，其中八個是謝先生的。這八個，他都買回來了。
+謝先生的球越打越直，飛進田裡的球就減少了。一個月以後，謝先生剛走到第七洞，農夫就跑到網子旁邊說：「你害我少賺了一半！」謝先生很不好意思。他故意不看球，用力一打。球居然還是直直地往前飛，停在洞邊。那天回家，謝太太發現球一個也沒少，西瓜倒多了兩個。
+tr:
+Since he retired, Mr Xiè has gone up into the hills every Wednesday to play golf. Not only does he play badly, every ball he hits is also one ball fewer: by the end of eighteen holes he is often seven or eight short. The balls are ones Mrs Xiè buys when they are on special offer, and he has never dared to say how many are missing.
+Along the right of the seventh hole a net is stretched, and on the other side is a field of watermelons. Mr Xiè's ball always flies off to the right, over by the net, and disappears. This Wednesday, only because his wife had said that no more balls could be bought this month, he walked round to the other side of the net to look for them.
+In the field was an old farmer, tanned very dark, picking the balls off the net one by one; the bucket at his feet was full of balls. "Looking for balls? Ten dollars each." "You're joking, aren't you? Those are my balls!" Mr Xiè picked one up, and on it was written the character 謝. The farmer said, "Since it fell in my field, it is produce of my field."
+He said that twenty years ago the hill was all fields. Then the owner of the golf course came to buy land, many people sold, and field after field turned into golf course. "Farming, you live at the mercy of the sky; selling balls, I live at the mercy of you," the farmer said. "To grow watermelons you have to buy pesticide and buy compost; balls need nothing at all, and the profit is far higher. But I would rather have your balls land on my head every day than sell this field."
+He went on: "I have seen every kind of person, but never anyone who looks after my business the way you do. Still, I can't bear to watch any longer: your head moves too early. Keep looking at the ball, and don't rush." There were twenty-odd balls in the bucket, and eight of them were Mr Xiè's. Those eight he bought back, every one.
+Mr Xiè's shots got straighter and straighter, and fewer balls flew into the field. A month later, Mr Xiè had only just reached the seventh hole when the farmer ran over to the net and said, "Because of you I'm making half what I did!" Mr Xiè felt very bad about it. On purpose he did not look at the ball, and hit as hard as he could. Of all things, the ball still flew dead straight ahead and stopped beside the hole. When he got home that day, Mrs Xiè found that not one ball was missing, and there were two watermelons that had not been there before.
+g: g36-2 | 他打得不好[不說]，球[也]是打一個少一個
+g: g36-1 | [因為]太太說這個月不能再買球了，他[才]走到網子外面去找
+g: g36-5 | 我[寧可]讓你們的球天天打在我頭上，[也不]賣這片田
+g: g36-4 | 我[什麼]人[都]看過，[就是]沒看過
+g: g36-6 | [像]你[這樣]照顧我生意[的]人
+g: g25-1 | 謝太太[趁]特價買的
+g: g34-4 | 他[從來不]敢說
+g: g35-1 | 桶子裡[裝滿了]球
+g: g35-7 | [既然]掉在我的田裡，[就]是我的田出產的
+g: n23-7 | 我[看不下去]了
+g: g27-4 | 球[越]打[越]直
+g: g35-6 | 球[居然]還是直直地往前飛
+w: 敢 | 從來不[敢]說
+w: 片 | 一[片]西瓜田
+w: 田 | 一片西瓜[田]
+w: 黑 | 曬得很[黑]
+w: 種 | [種]田是
+w: 種 | 農夫說，「[種]西瓜
+w: 跑 | 農夫就[跑]到
+tap: 以後 | yǐhòu | after, … later
+tap: 打[得]不好 | de | (after a verb) what comes next says how well
+tap: 不好[不說] | bù shuō | not only that, to say nothing of that (…不說，…也…)
+tap: [球]也是 | qiú | ball
+tap: 是[打]一個 | dǎ | to hit
+tap: 個[少]一個 | shǎo | to be one fewer, to be one short
+tap: 洞 | dòng | hole (of a golf course)
+tap: 打下來 | dǎ xiàlái | to play through to the end (下來 after a verb: all the way down to the end)
+tap: 常常[少] | shǎo | to be short of, to have lost
+tap: [球]是謝太太 | qiú | ball
+tap: 買[的]，少 | de | (是…的) stresses who, when or how: she buys them on special offer
+tap: [少]了幾個 | shǎo | to be missing
+tap: 少[了]幾個 | le | after a verb: it has happened
+tap: [拉]著 | lā | to stretch, to string up (a net)
+tap: 一[道]網子 | dào | (counts long things: a net, a wall)
+tap: 的[球] | qiú | ball
+tap: 往[右]飛 | yòu | the right
+tap: 飛 | fēi | to fly
+tap: 網子[那邊] | nàbiān | (after a thing) over where it is, over on its side
+tap: 不能[再]買 | zài | any more, again
+tap: 買[球]了 | qiú | ball
+tap: 他[才]走到 | cái | only then, only for that reason (因為…才…)
+tap: 走到 | zǒu dào | to walk to, to get to
+tap: 找 | zhǎo | to look for
+tap: 裡 | lǐ | in, inside
+tap: 田裡[有]個 | yǒu | there is, there was
+tap: [曬]得 | shài | to be out in the sun, to get tanned
+tap: 曬[得]很黑 | de | (after a verb) what comes next says with what result
+tap: 網子[上] | shàng | on
+tap: 腳邊 | jiǎo biān | at his feet, beside his feet
+tap: 裝滿[了] | le | after a verb: it has come to be so (裝滿了: is full of)
+tap: 滿了[球] | qiú | ball
+tap: 找[球]嗎 | qiú | ball
+tap: 開玩笑[吧] | ba | (at the end) surely …, aren't you?
+tap: 上面 | shàngmiàn | on it
+tap: 「[謝]」 | Xiè | Xie (the family name)
+tap: [掉]在 | diào | to fall, to land
+tap: 出產[的] | de | (是…的) what …: it is what my field produced
+tap: 年[前] | qián | ago
+tap: 變成[了] | le | after a verb: it has happened
+tap: 賣[球] | qiú | ball
+tap: 看你吃飯 | kàn nǐ chīfàn | to depend on you for a living (看天吃飯, with 你 in the place of 天)
+tap: 西瓜[要]買 | yào | to have to, to need to
+tap: [球]什麼 | qiú | ball
+tap: 球[什麼都]不用 | shénme dōu | anything at all (什麼都不…: nothing at all)
+tap: 不用 | bú yòng | to need none, not to use
+tap: 利潤[高] | gāo | high
+tap: 高[多了] | duō le | by far, much (after a quality: 高多了, far higher)
+tap: 天天[打]在 | dǎ | to hit, to land
+tap: 頭上 | tóu shàng | on (my) head | no entry
+tap: 頭上，[也]不賣 | yě | (寧可…也不…) and still (not), rather than
+tap: 他[又]說 | yòu | and then, also (he went on to say)
+tap: 我[什麼]人 | shénme | any, every kind of (什麼…都…)
+tap: 看過 | kàn guò | have seen (過 after a verb: have done at some time)
+tap: [就是]沒 | jiùshì | only, it is just that (什麼…都…，就是…)
+tap: 頭[動]得 | dòng | to move
+tap: 動[得]太早 | de | (after a verb) what comes next says how
+tap: 太[早] | zǎo | early
+tap: 看著[球] | qiú | ball
+tap: 不要 | bú yào | don't
+tap: 急 | jí | to hurry, to be in a rush
+tap: 桶子裡[有]二十 | yǒu | there is, there were
+tap: 二十幾 | èrshí jǐ | twenty-odd, twenty and a few more
+tap: 幾個[球] | qiú | ball
+tap: 謝先生[的]。這八個 | de | 's: his, the ones that are his (的 with no noun after it)
+tap: 越[打]越 | dǎ | to hit
+tap: 越[直] | zhí | straight
+tap: 飛[進]田 | jìn | (after a verb) into
+tap: 一個月 | yí ge yuè | one month, a month
+tap: 少賺 | shǎo zhuàn | to earn less
+tap: 少賺[了] | le | after a verb: it has happened
+tap: 不好意思 | bùhǎo yìsi | embarrassed, to feel bad about it
+tap: 不看[球] | qiú | ball
+tap: 一打 | yì dǎ | to take one swing, to give it one hit | no entry
+tap: [球]居然 | qiú | ball
+tap: 還是 | háishì | still, all the same
+tap: 洞[邊] | biān | the side of, beside
+tap: 發現[球] | qiú | ball
+tap: 一個[也]沒 | yě | (一… 也 + not) not even (one)
+tap: 也沒[少] | shǎo | to be missing
+tap: 西瓜[倒]多 | dào | instead, on the other hand
+tap: 倒[多]了 | duō | to be more, to have gained
+tap: 多[了]兩個 | le | after a verb: it has happened
+tap: 球場 | qiúchǎng | golf course (a ground for a ball game)
+q: 謝先生為什麼走到網子外面去找球？ | Why did Mr Xiè walk round to the other side of the net to look for his balls? | *太太說這個月不能再買球了 | 他想跟農夫買西瓜 | 農夫說謝先生害他少賺了一半 | 球場的老闆想買那片西瓜田
+q: 最後在第七洞，謝先生為什麼故意不看球？ | At the end, why did Mr Xiè deliberately not look at the ball at the seventh hole? | *他害農夫少賺了錢，覺得不好意思 | 他忘了農夫說的話，頭還是動得太早 | 他想把寫著「謝」字的球找回來 | 太太要他多買幾個西瓜回家
+turn: g36-1 | Something you did for one reason only (moved house, changed jobs, started learning Chinese): what was the reason? 因為…才…
+
+== 兩種安靜 | Two kinds of quiet | essay
+zh:
+安靜有兩種：一種是沒有聲音，一種是沒有人問你。第一種，農村只有晚上有；第二種，台北天天都有。
+我在南部的農村長大。隨著到農村觀光的人越來越多，「到休閒農場住一晚，接近自然，找回安靜」這種文章也越來越多。上個月，我同事看了，就說想去我老家住兩天。我說：「你不要怪我。」
+第一天，天一黑，村裡一點聲音也沒有，她高興得不得了。早上四點，安靜消失了，公雞叫個不停。賣菜的車來了，喇叭放著歌，再加上廟裡的鞭炮，她只好起床了。
+村裡白天家家都不關門，誰都可以隨便走進屋子來。七點，對面的簡媽媽來了。她很熱情，對待客人跟對待自己的女兒一樣，一坐下就問：來觀光的？幾歲？結婚了沒？一個月賺多少？然後推銷她的兒子：條件很好，有一片田，什麼都會，就是還沒有太太。我同事不敢不回答。不到中午，她的收入已經變成全村的新聞。
+因為受不了大家什麼都知道，我才搬到台北來的。可是前年爸爸生病，兩個月不能下田。村裡的人沒等我們開口，就把田裡的事都做了，讓媽媽放心照顧爸爸，簡媽媽還天天送蔬菜來。愛問的是他們，幫我們的也是他們。我說不清喜不喜歡那裡，一方面受不了他們，一方面也明白，要是我在台北生病了，樓上的人不會知道。
+我同事下個月還要再去。簡媽媽的兒子她見到了，條件真的不錯。我呢？我一個人住，晚上十一點還有機車聲和樓上的電視聲，吵死了。可是我寧可吵一點，也要住在沒有人知道我姓什麼的地方。
+tr:
+There are two kinds of quiet: one is no sound, the other is nobody asking you anything. The first kind a farming village has only at night; the second kind Taipei has every day.
+I grew up in a farming village in the south. As more and more people go sightseeing in farming villages, there are also more and more articles of the kind that say "Spend a night on a leisure farm, get close to nature, find quiet again". Last month a colleague of mine read one and promptly said she would like to go and stay at my old home for two days. I said, "Don't blame me."
+On the first day, as soon as it got dark, there was not a sound in the village, and she was delighted. At four in the morning the quiet disappeared; the cock crowed and crowed. The vegetable seller's truck came, with a song playing from its loudspeaker, and on top of that came the firecrackers at the temple, so she had no choice but to get up.
+In the village no family shuts its door in the daytime, and anybody can walk into the house as they please. At seven Mrs Jiǎn from across the road came. She is very warm and treats a guest just as she treats her own daughter, and the moment she sat down she asked: Here to see the sights? How old? Married yet? How much do you make a month? Then she set about selling her son: a good catch, he has a field, he can do everything, the only thing is that he has no wife yet. My colleague did not dare not to answer. Before noon her income had become the news of the whole village.
+It was only because I could not stand everybody knowing everything that I moved to Taipei. But the year before last my father was ill and could not go out to the field for two months. Without waiting for us to open our mouths, the people of the village did everything there was to do in the field, so that my mother could look after my father with her mind at rest, and Mrs Jiǎn even brought vegetables over every day. The ones who love to ask are they, and the ones who helped us are they too. I cannot really say whether I like it there or not: for one thing I cannot stand them, and for another I understand that if I fell ill in Taipei, the person upstairs would not know.
+My colleague is going again next month. She got to meet Mrs Jiǎn's son, and he really is quite a catch. And me? I live on my own; at eleven at night there is still the noise of scooters and of the television upstairs, and it is unbearably noisy. But I would rather have it a bit noisy and live in a place where nobody knows what my surname is.
+g: g36-8 | [隨著]到農村觀光的人越來越多，「到休閒農場住一晚，接近自然，找回安靜」這種文章[也]越來越多
+g: g36-3 | 喇叭放著歌，[再加上]廟裡的鞭炮
+g: g36-4 | [什麼都]會，[就是]還沒有太太
+g: g36-1 | [因為]受不了大家什麼都知道，我[才]搬到台北來[的]
+g: g36-7 | [一方面]受不了他們，[一方面]也明白
+g: g36-5 | 我[寧可]吵一點，[也要]住在
+g: n20-1 | 高興[得不得了]
+g: g35-8 | 公雞[叫個不停]
+g: g32-7 | 她[只好]起床了
+g: n13-3 | [誰都]可以隨便走進
+g: g33-6 | 吵[死了]
+w: 黑 | 天一[黑]
+w: 片 | 有一[片]田
+w: 田 | 有一片[田]
+w: 敢 | 不[敢]不回答
+tap: 種 | zhǒng | kind, sort
+tap: 是[沒有]聲音 | méiyǒu | there is no
+tap: 只有 | zhǐyǒu | only (只有晚上有: has it only at night)
+tap: 一晚 | yì wǎn | one night
+tap: 同事[看]了 | kàn | to read
+tap: 看[了]，就 | le | after a verb: it has happened
+tap: 不要 | bú yào | don't
+tap: 怪 | guài | to blame
+tap: [天]一黑 | tiān | the sky (天黑: it gets dark)
+tap: 天[一]黑 | yì | (一 before a verb) as soon as
+tap: 聲音[也]沒有 | yě | (一點… 也 + not) not even (the slightest)
+tap: 也[沒有]，她 | méiyǒu | there is none, there is not
+tap: 高興[得] | de | (after a quality) what comes next says how much
+tap: 四[點] | diǎn | o'clock
+tap: 公雞[叫] | jiào | to crow, to call
+tap: 賣[菜]的 | cài | vegetables
+tap: 的[車]來 | chē | vehicle: here a small truck
+tap: [放]著歌 | fàng | to play (music)
+tap: 歌 | gē | song
+tap: 廟[裡] | lǐ | in, at
+tap: 屋子[來] | lái | (after a verb and its place) towards the speaker: in here
+tap: 七[點] | diǎn | o'clock
+tap: 簡媽媽 | Jiǎn māma | Mrs Jian (媽媽 after a family name: a neighbour's or a friend's mother)
+tap: 客人[跟]對待 | gēn | as (跟…一樣: the same as)
+tap: [一]坐下 | yí | (一…就…) as soon as
+tap: 觀光[的]？ | de | (是…的, 是 left out) stresses what for: here to see the sights?
+tap: 了沒 | le méi | (at the end) … yet, or not?
+tap: 一個月 | yí ge yuè | a month
+tap: 什麼都 | shénme dōu | everything, anything at all
+tap: ，[就是]還 | jiùshì | only, the one thing is that (什麼都…，就是…)
+tap: 不到 | bú dào | before it is even (noon), not yet
+tap: 我[才]搬 | cái | only then, only for that reason (因為…才…)
+tap: 台北[來]的 | lái | (after a verb and its place) towards where the speaker is: here
+tap: 來[的]。可是 | de | (是…的) stresses why or how it happened
+tap: 兩個月 | liǎng ge yuè | two months
+tap: [下]田 | xià | to go down into (下田: to go out to work in the field)
+tap: 開口，[就]把 | jiù | already, straight away
+tap: 田[裡]的事 | lǐ | in
+tap: [送]蔬菜 | sòng | to bring, to deliver
+tap: 蔬菜[來] | lái | (after a verb and its thing) towards the speaker: over, round
+tap: 問[的]是 | de | the ones who (的 with no noun after it)
+tap: [幫]我們 | bāng | to help
+tap: 我們[的]也是 | de | the ones who (的 with no noun after it)
+tap: 不[會]知道 | huì | will, would
+tap: 還[要]再去 | yào | to be going to
+tap: 要[再]去 | zài | again
+tap: 我[呢]？ | ne | (at the end) and what about …?
+tap: 一個人 | yí ge rén | alone, on one's own
+tap: 一個人[住] | zhù | to live
+tap: 十一點 | shíyī diǎn | eleven o'clock
+tap: 還[有]機車 | yǒu | there is, there are
+tap: 機車[聲] | shēng | sound, noise (of)
+tap: 電視[聲] | shēng | sound, noise (of)
+tap: 死了 | sǐ le | (after a quality) to death, unbearably
+tap: ，[也]要住 | yě | (寧可…也要…) and still, all the same
+tap: 要[住]在 | zhù | to live
+tap: 姓[什麼] | shénme | what
+q: 「我」為什麼搬到台北來？ | Why did the writer move to Taipei? | *受不了村裡的人什麼都知道 | 受不了早上的公雞和鞭炮 | 台北晚上比較安靜 | 爸爸生病，不能下田了
+q: 「我」覺得台北有哪一種安靜？ | Which kind of quiet does the writer think Taipei has? | *沒有人來問你的事 | 晚上一點聲音也沒有 | 生了病，樓上的人會來照顧你 | 晚上沒有機車和電視的聲音
+turn: g36-7 | A place you have lived (a town, a flat, a dormitory): give two sides of it, one you liked and one you could not stand. 一方面…，一方面…
+
+== 表哥，這次是真的 | Cousin, this time it's real | message
+zh:
+表哥，好久不見！銀行最近忙嗎？上次在夜市賣檸檬茶，出了一點問題，那五千塊我沒忘。這次是真的。
+我看了很多文章，都說隨著生活越來越忙，台北人也越來越想接近自然。這些人願意消費，可是買菜要看產地，只信任自己認識的農夫。所以我要在台北附近租塊地，當小農，種番茄。我不賣番茄，我賣「你的番茄」：客人先付一千二，我每個星期傳照片給他，等番茄熟了，他自己來摘，連摘都不用我摘。對他來說，這是休閒。
+你一定想問我會不會種。我看過兩支影片了。品種不用選，紅的就好；台北雨多，番茄自己會長；堆肥用室友大山上班的麵店不要的菜葉。農藥我不用，一方面可以省錢，一方面還可以寫上像「天然」、「對土地友善」這樣的字，價錢再加兩百。大山每天五點起床，上班以前可以順便去看一下、拍幾張照片（只要他不迷路）。另一個室友小雨回客人的訊息（兩個人我都還沒問）。我寫文章，週末到市集推銷，也會盡量每個月到田裡看一次，一定忙得過來。
+颱風來了也沒關係：番茄是客人的，錢已經是我的。五十個客人就是六萬，一年的租金只要八千，我算過三遍了。我什麼都想好了，就是沒有錢。只要兩萬（八千租田）。你敢借，我就敢種，條件你開。銀行不是最喜歡幫助像我這樣有計畫的年輕人嗎？媽媽說她不會再支持我了。因為別的銀行不借錢給學生，我才來找你的。
+葉明
+對了，計畫你慢慢考慮，不過能不能先借我三千？今天十二號了，我已經吃了三天白飯了。
+tr:
+Cousin, long time no see! Is the bank busy these days? Last time, selling lemon tea at the night market, there was a bit of a problem; I haven't forgotten that five thousand. This time it's for real.
+I have read a lot of articles, and they all say that as life gets busier and busier, people in Taipei also want more and more to get close to nature. These people are willing to spend, but when they buy vegetables they look at where they come from, and they only trust a farmer they know themselves. So I am going to rent a plot near Taipei, be a small farmer and grow tomatoes. I won't sell tomatoes; I'll sell "your tomatoes": the customer pays 1,200 up front, I send him photos every week, and when the tomatoes are ripe he comes and picks them himself. I don't even have to do the picking. For him, this is leisure.
+You are bound to ask whether I know how to grow things. I have watched two videos. There is no need to choose a variety, red will do; it rains a lot in Taipei, so the tomatoes will grow by themselves; for compost I'll use the vegetable leaves that the noodle shop where my flatmate Dàshān works doesn't want. Pesticide I won't use: for one thing it saves money, and for another I can write words like "natural" and "friendly to the land" on them and add two hundred to the price. Dàshān gets up at five every day and can look in on his way to work and take a few photos (as long as he doesn't get lost). My other flatmate, Xiǎoyǔ, answers the customers' messages (I haven't asked either of them yet). I write articles and go to the markets at weekends to promote it, and I'll also do my best to go and look at the field once a month, so I can certainly manage it all.
+If a typhoon comes it doesn't matter either: the tomatoes are the customers' and the money is already mine. Fifty customers makes sixty thousand, a year's rent is only eight thousand, and I have worked it out three times over. I have thought of everything; the only thing missing is money. Just twenty thousand (eight thousand is the rent for the field). If you dare to lend, I dare to grow, and you name the terms. Isn't helping young people with a plan, like me, what a bank likes best? Mum says she won't support me any more. It is only because the other banks don't lend money to students that I've come to you.
+Yè Míng
+Oh, and take your time thinking the plan over, but could you lend me three thousand first? It's the twelfth today, and I have been eating plain rice for three days.
+g: g36-8 | [隨著]生活越來越忙，台北人[也]越來越想接近自然
+g: g36-7 | [一方面]可以省錢，[一方面]還可以寫上
+g: g36-4 | 我[什麼都]想好了，[就是]沒有錢
+g: g36-6 | [像]「天然」、「對土地友善」[這樣的]字
+g: g36-6 | [像]我[這樣]有計畫[的]年輕人
+g: g36-1 | [因為]別的銀行不借錢給學生，我[才]來找你[的]
+g: g34-7 | [對]他[來說]，這是休閒
+g: g24-4 | 生活[越來越]忙
+g: g29-1 | [連]摘[都]不用我摘
+g: n18-2 | 我[看過]兩支影片了
+g: g26-2 | 上班以前可以[順便]去看一下
+g: g27-2 | [只要]他不迷路
+g: g26-5 | 我算過三[遍]了
+g: g24-1 | 我什麼都[想好]了
+g: n14-2 | 吃[了]三天白飯[了]
+w: 出問題 | [出]了一點[問題]
+w: 田 | 到[田]裡看一次
+w: 種 | 當小農，[種]番茄
+w: 種 | 會不會[種]。
+w: 種 | 我就敢[種]，
+w: 熟 | 等番茄[熟]了
+w: 長 | 番茄自己會[長]
+w: 幫助 | 最喜歡[幫助]像我
+w: 敢 | 你[敢]借
+tap: [出]了一點 | chū | to come up, to happen (出問題: something goes wrong)
+tap: 出[了]一點 | le | after a verb: it has happened
+tap: 沒[忘] | wàng | to forget
+tap: 這次是[真的] | zhēn de | real, for real
+tap: 我[看]了很多 | kàn | to read
+tap: 看[了]很多 | le | after a verb: it has happened
+tap: 買[菜]要 | cài | vegetables
+tap: 菜[要]看 | yào | to have to, to insist on
+tap: 所以我[要]在 | yào | to be going to, to mean to
+tap: 租[塊]地 | kuài | piece (here it counts: a plot of)
+tap: 租塊[地] | dì | land, ground
+tap: [當]小農 | dāng | to be, to work as
+tap: 客人 | kèrén | customer
+tap: 一千二 | yì qiān èr | one thousand two hundred (1,200)
+tap: 照片[給]他 | gěi | to (the one it is sent to)
+tap: [等]番茄 | děng | to wait until: when, once
+tap: 摘 | zhāi | to pick
+tap: 連摘[都]不用 | dōu | (連…都…) even
+tap: 都[不用]我 | búyòng | no need (for me) to
+tap: [對]他來說 | duì | for (對…來說: as far as … is concerned)
+tap: 他[來說] | lái shuō | (對…來說) as far as … is concerned, as … sees it
+tap: 看過 | kàn guò | have watched (過 after a verb: have done at some time)
+tap: 兩[支]影片 | zhī | (counts videos, films and songs)
+tap: [不用]選 | búyòng | no need to
+tap: 紅 | hóng | red
+tap: 紅[的]就好 | de | one, ones (的 with no noun after it: a red one)
+tap: 就好 | jiù hǎo | will do, is all that is needed
+tap: 自己[會]長 | huì | will
+tap: 室友[大山]上班 | Dàshān | Dashan (a man's name) | no entry
+tap: 「[對]土地 | duì | to, towards
+tap: 價錢[再]加 | zài | further, on top of that: another
+tap: 五[點] | diǎn | o'clock
+tap: 一下 | yíxià | (after a verb) for a moment, just: to have a look
+tap: 拍[幾]張 | jǐ | a few
+tap: [回]客人 | huí | to answer, to reply to
+tap: 也[會]盡量 | huì | will
+tap: 田[裡]看 | lǐ | in (到田裡: out to the field)
+tap: 來了[也]沒關係 | yě | even so, still (even if a typhoon comes)
+tap: 客人[的]，錢 | de | 's: theirs, the customers' (的 with no noun after it)
+tap: 是我[的]。五十 | de | 's: mine (的 with no noun after it)
+tap: 客人[就是]六萬 | jiùshì | is exactly, comes to
+tap: 租金[只要] | zhǐ yào | to need only, to cost only | no entry
+tap: 算過 | suàn guò | have worked out (過 after a verb: have done at some time)
+tap: [什麼都]想好 | shénme dōu | everything
+tap: ，[就是]沒有錢 | jiùshì | only, the one thing is that (什麼都…，就是…)
+tap: 。[只要]兩萬 | zhǐ yào | to need only | no entry
+tap: 借 | jiè | to lend
+tap: [條件]你開 | tiáojiàn | terms, conditions
+tap: 你[開]。 | kāi | to name, to set (one's terms)
+tap: 計畫 | jìhuà | plan
+tap: 不[會]再 | huì | will
+tap: 會[再]支持 | zài | any more, again (不會再: will not … any more)
+tap: 錢[給]學生 | gěi | to (the one who gets it)
+tap: 我[才]來找 | cái | only then, only for that reason (因為…才…)
+tap: 找你[的] | de | (是…的) stresses why or how it happened
+tap: 十二號 | shí'èr hào | the 12th (of the month)
+tap: 吃[了]三天 | le | after a verb: it has happened (with the 了 at the end of the sentence: and it is still going on)
+tap: 白飯[了] | le | (a second 了, at the end, after a length of time) up to now, and it is still going on
+tap: 想好 | xiǎng hǎo | to think through, to have worked out (好 after a verb: done, ready)
+q: 葉明為什麼說颱風來了也沒關係？ | Why does Yè Míng say it doesn't matter if a typhoon comes? | *客人已經先付了錢，番茄是客人的 | 台北雨多，番茄自己會長 | 他不用農藥，價錢可以再加兩百 | 大山上班以前會去田裡看一下
+q: 葉明傳這個訊息，現在最想要的是什麼？ | What does Yè Míng want most right now in sending this message? | *先借三千塊，他沒錢吃飯了 | 借兩萬塊去租田、種番茄 | 把上次的五千塊還給表哥 | 請表哥替他寫文章推銷番茄
+turn: g36-4 | A plan of yours that was ready except for one thing (a trip, a party, moving house): what was missing? 什麼都…，就是…
+
+== 半夜兩點的豆腐 | Tofu at two in the morning | profile
+zh:
+半夜兩點，市場裡還是黑的，只有許師傅的豆腐店亮著燈。我去拜訪他的那天，他坐在塑膠椅上，看著一個年輕女生把泡了一晚的黃豆倒進機器裡，店裡都是豆子的香味。他七十一歲，做了五十三年豆腐。
+他的食材很簡單：黃豆、水，還有一樣他不告訴我。台灣用的黃豆大部分是從美國來的，許多是基因改造的。許師傅對黃豆的產地和品種很講究，只用花蓮小農種的。由於這種豆子貴得多，一塊豆腐賣三十五元，利潤不到五元。店裡沒掛寫著「天然」、「非基因改造」的牌子，老客人信任的是他這個人。
+這幾年氣候變了，夏天越來越長，再加上市場裡沒有冷氣，接近中午，豆腐就酸了。隨著超市一家一家地開，到市場買豆腐的人也越來越少。這裡原來有四家豆腐店，其中三家已經收掉了。
+他兒子是在店裡長大的，現在在電腦公司上班；他說兒子地位比他高。兒子家的豆腐是在超市買的。
+三年前，那個女生大學剛畢業，問他能不能跟他學做豆腐。他以為她在開玩笑，說太辛苦，女孩子做不動。因為她連續一個月，每天兩點就站在門口，他才讓她進來的。
+去年許師傅的手出了問題，現在重的桶子都是她提的。他說自己做不動了，可是還是每天兩點到，坐著看。他話少不說，說的也沒有一句好聽的：「水太多了。」「還沒煮熟。」她一句話也不敢說。第三樣食材，他到現在還沒告訴她。那天六點，第一鍋豆花好了。他吃了一口，放下碗：「還可以。」她說，三年來，這是他說過最好聽的話。
+tr:
+At two in the morning the market is still dark, and only Master Xǔ's tofu shop has its light on. The day I went to call on him, he was sitting on a plastic chair, watching a young woman tip soybeans that had soaked all night into the machine, and the shop was full of the smell of beans. He is seventy-one and made tofu for fifty-three years.
+His ingredients are very simple: soybeans, water, and one more thing that he won't tell me. Most of the soybeans used in Taiwan come from America; many are genetically modified. Master Xǔ is particular about where his soybeans come from and what variety they are, and uses only ones grown by small farmers in Huālián. Because these beans cost far more, a block of tofu sells for thirty-five dollars and the profit is less than five. There is no sign hanging in the shop that says "natural" or "not genetically modified"; what his old customers trust is the man himself.
+The climate has changed these last few years and the summers get longer and longer, and on top of that the market has no air-conditioning, so by the time it is getting on for noon the tofu has gone sour. As the supermarkets open one after another, fewer and fewer people buy their tofu at the market. There used to be four tofu shops here; three of them have already closed down.
+His son grew up in the shop and now works at a computer company; his standing, the old man says, is higher than his own. The tofu in the son's home is bought at the supermarket.
+Three years ago that young woman, just out of university, asked him whether she could learn tofu-making from him. He thought she was joking and said it was too hard, a girl was not strong enough for the work. It was only because she stood at the door at two o'clock every day for a month on end that he let her in.
+Last year something went wrong with Master Xǔ's hands, and now it is she who carries all the heavy buckets. He says he can't do the work any more, but he still arrives at two every day and sits watching. Not only does he say little, what he does say has not one pleasant word in it: "Too much water." "Not cooked through yet." She doesn't dare say a word. The third ingredient he still has not told her to this day. At six that day the first pot of tofu pudding was ready. He ate a mouthful and put the bowl down: "It'll do." She says that in three years this is the nicest thing he has ever said.
+g: g36-2 | 他話少[不說]，說的[也]沒有一句好聽的
+g: g36-3 | 夏天越來越長，[再加上]市場裡沒有冷氣
+g: g36-8 | [隨著]超市一家一家地開，到市場買豆腐的人[也]越來越少
+g: g36-1 | [因為]她連續一個月，每天兩點就站在門口，他[才]讓她進來[的]
+g: g34-8 | 許師傅[對]黃豆的產地和品種很[講究]
+g: g31-2 | 利潤[不到]五元
+g: g24-4 | 夏天[越來越]長
+g: g35-5 | 其中三家已經[收掉]了
+g: n22-1 | 他[以為]她在開玩笑
+w: 黑 | 還是[黑]的
+w: 種 | 小農[種]的
+w: 熟 | 還沒煮[熟]
+w: 敢 | 不[敢]說
+w: 出問題 | [出]了[問題]
+tap: 點 | diǎn | o'clock
+tap: 市場[裡] | lǐ | in, inside
+tap: 還是 | háishì | still
+tap: 黑[的]，只有 | de | (after a quality, at the end) that is how it is: is dark
+tap: 只有 | zhǐyǒu | only, nothing but
+tap: [許]師傅 | Xǔ | Xu (a family name)
+tap: [亮]著 | liàng | to be lit, to shine
+tap: 燈 | dēng | light, lamp
+tap: 椅上 | yǐ shàng | on a chair
+tap: 泡[了]一晚 | le | after a verb: it has happened
+tap: 一晚 | yì wǎn | one night, all night
+tap: 機器[裡] | lǐ | in, inside
+tap: 店[裡] | lǐ | in, inside
+tap: [做]了五十三 | zuò | to make
+tap: 做[了]五十三 | le | after a verb: it has happened
+tap: 還有 | háiyǒu | and also, and then there is
+tap: [一樣]他不 | yí yàng | one thing (樣 counts kinds of thing: one more) | no entry
+tap: 來[的]，許多 | de | (是…的) stresses where from
+tap: 基因改造[的]。許 | de | ones (的 with no noun after it: genetically modified ones)
+tap: 師傅[對]黃豆 | duì | about, towards (對…很講究: particular about)
+tap: 種[的]。由於 | de | the ones that (的 with no noun after it)
+tap: 這[種]豆子 | zhǒng | kind, sort
+tap: 得多 | de duō | by far, much (after a quality: 貴得多, far dearer)
+tap: 一[塊]豆腐 | kuài | piece, block (here it counts: a block of)
+tap: 元 | yuán | dollar (Taiwan's money)
+tap: 不到 | bú dào | less than
+tap: 非 | fēi | not, non-
+tap: 牌子 | páizi | sign, board
+tap: 信任[的]是 | de | the one that, what (的 with no noun after it)
+tap: 氣候[變]了 | biàn | to change
+tap: 越來越[長] | cháng | long
+tap: 豆腐[就]酸 | jiù | already, by then
+tap: 地[開] | kāi | to open (of a shop)
+tap: 原來[有]四家 | yǒu | there is, there were
+tap: 四[家] | jiā | (counts shops and companies)
+tap: 三[家] | jiā | (counts shops and companies)
+tap: 長大[的] | de | (是…的) stresses where
+tap: 比他[高] | gāo | high
+tap: 超市買[的] | de | (是…的) stresses where
+tap: 年[前] | qián | ago
+tap: [跟]他學 | gēn | from (the one you learn from)
+tap: 學[做]豆腐 | zuò | to make
+tap: 她[在]開玩笑 | zài | (before a verb) in the middle of doing: is …ing
+tap: 女孩子[做不動] | zuò bú dòng | not to have the strength for the work
+tap: 一個月 | yí ge yuè | a month
+tap: 兩點[就]站 | jiù | already, as early as that
+tap: [站]在門口 | zhàn | to stand
+tap: 他[才]讓 | cái | only then, only for that reason (因為…才…)
+tap: 進來[的] | de | (是…的) stresses why or how it happened
+tap: 手[出]了 | chū | to come up, to happen (出問題: something goes wrong)
+tap: 出[了]問題 | le | after a verb: it has happened
+tap: 重 | zhòng | heavy
+tap: 她[提]的 | tí | to carry (hanging from the hand)
+tap: 提[的]。 | de | (是…的) stresses who does it
+tap: 兩點[到] | dào | to arrive, to get there
+tap: 少[不說] | bù shuō | not only that, to say nothing of that (…不說，…也…)
+tap: 說[的]也 | de | what (he does say) (的 with no noun after it)
+tap: 好聽[的]：「水 | de | one (的 with no noun after it: a pleasant one)
+tap: 話[也]不敢 | yě | (一… 也 + not) not even (one word)
+tap: 鍋 | guō | pot (here it counts: a pot of)
+tap: 豆花[好了] | hǎo le | was ready, was done | no entry
+tap: 吃[了]一口 | le | after a verb: it has happened
+tap: 放下[碗] | wǎn | bowl
+tap: 還可以 | hái kěyǐ | it will do, not bad
+tap: 三年[來] | lái | (after a length of time) over the past …
+tap: 說過 | shuō guò | has said (過 after a verb: have done at some time)
+tap: 說過[最]好聽 | zuì | most
+tap: 好聽 | hǎotīng | pleasant to hear, nice
+q: 許師傅賣豆腐為什麼賺得那麼少？ | Why does Master Xǔ make so little on his tofu? | *他只用花蓮小農種的黃豆，貴得多 | 他的店裡沒掛「天然」的牌子 | 他的手出了問題，做不動了 | 他兒子在電腦公司上班，不來幫忙
+q: 那個女生後來為什麼能跟許師傅學做豆腐？ | How did the young woman come to learn tofu-making from Master Xǔ after all? | *她連續一個月，每天兩點就站在門口 | 許師傅的兒子不想做豆腐，請她來 | 她說自己提得動重的桶子 | 她做的豆花，許師傅說「還可以」
+turn: g36-3 | A day when two things together spoiled something (the heat and no air-conditioning, rain and a late bus): what were they, and what came of it? 再加上

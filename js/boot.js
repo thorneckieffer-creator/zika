@@ -308,6 +308,7 @@ function bootListen(){
   document.addEventListener('keydown',slKey,true);   /* Your slips (js/slips.js) */
   document.addEventListener('keydown',snKey,true);   /* 句子 Sentences (js/sentences.js) */
   document.addEventListener('keydown',lsKey,true);   /* 聽力 Listening, TOCFL practice (js/listen.js) */
+  document.addEventListener('keydown',rdKey,true);   /* 短文 Stories: the questions after a piece (js/stories.js) */
   document.addEventListener('visibilitychange',lsWake);   /* the voice stopped while the screen was locked */
   document.addEventListener('keydown',e=>{if(view!=='drill'||drillMode!=='mtest'||dq)return;const T=mtGet();if(!T.order[T.i])return;
     if(e.code==='Space'&&!MT.revealed){e.preventDefault();e.stopImmediatePropagation();MT.revealed=true;mtRender();}
@@ -442,7 +443,7 @@ function bootLost(){
   const got=window.zikaGot||{};
   for(const s of document.scripts){const src=s.getAttribute('src')||''; if(/^js\//.test(src)&&!/^js\/boot\.js/.test(src)&&!got[src])return src.split('?')[0];}
   const data=[['data/course.js',typeof BOOKS!=='undefined'&&typeof LESSON_TITLES!=='undefined'&&typeof DLGMAP!=='undefined'],['data/words.js',typeof WORDS!=='undefined'],
-    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/readings.js',typeof READINGS!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined'],['data/levels.js',typeof LEVELS!=='undefined'],['data/categories.js',typeof CATEGORIES!=='undefined']];
+    ['data/grammar.js',typeof GRAMMAR!=='undefined'],['data/components.js',typeof COMPONENTS!=='undefined'],['data/pairs.js',typeof PAIRS!=='undefined'],['data/levels.js',typeof LEVELS!=='undefined'],['data/categories.js',typeof CATEGORIES!=='undefined']];
   for(const [f,whole] of data)if(!whole)return f;
   if(typeof qrcode==='undefined')return 'assets/qrcode.min.js';
   /* the stylesheet's last rule sets this; a stylesheet that arrived empty or cut short has not got that far. Where

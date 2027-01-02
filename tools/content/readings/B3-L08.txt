@@ -1,0 +1,377 @@
+# lesson: B3 L8
+# status: ready
+
+== 第二個人免費 | The second person is free | story
+zh:
+謝太太在市場門口拿到一張傳單：「日文基礎密集班！多學習一種語言，就能改變人生。兩個人報名，第二個人免費！」她從來沒去過日本，可是看到「免費」兩個字就走不動了。問題是，第二個人呢？
+她上了三樓。大山不在。葉明一聽就拒絕了：主系、輔系一共修了九門課，二十五個學分，再加上下星期又是期中考。他房間的燈整夜開著，其實他是在打電玩。小雨剛下班，想說「我很累」，說出來的卻是「好」。
+密集班從五十音開始，謝太太比誰都認真。星期二半夜，謝先生抱著被子上樓來了。「怎麼回事？」葉明問。「我快瘋了！我早就睡了，她又把燈打開，用日文大喊大叫：『這個多少錢？太貴了！』沙發借我睡。」小雨白天站九個小時，上課不能專心，老師一開口，她就想睡。
+期中考，謝太太九十八分，是全班的狀元；小雨四十分。小雨這才看到傳單上的小字：「第二個人考兩次都沒通過，得付三個人的學費。」小雨說：「算了，我付吧。」謝太太差一點站不住：「這樣一來，免費的課就變成全台北最貴的課了！」從那天起，她每天早上六點端著粥上樓，一邊看小雨吃，一邊考她。連謝先生都說她太誇張了。
+經過一個月的努力，小雨終於通過了。日本老師鼓勵她：「妳的發音是全班最好的。謝太太什麼都記得住，就是她說的日文，我常常聽不懂。」那天晚上，謝太太又拿著傳單上樓了：「高級班！兩個人報名，打對折！」小雨想明白了：再說一次「好」，就沒完沒了了。她說了「不」，是用日文說的。謝太太沒聽懂，高興地下樓報名去了。
+tr:
+At the entrance to the market Mrs Xiè was handed a leaflet: "Basic intensive Japanese class! Learn one more language and you can change your life. Two people sign up, and the second person is free!" She had never been to Japan, but once she had seen the word "free" she could not move from the spot. The question was: what about the second person?
+She went up to the third floor. Dàshān was not in. Yè Míng refused as soon as he heard: between his major and his minor he was taking nine courses, twenty-five credits, and on top of that it was mid-terms again next week. The light in his room was on all night; in fact he was playing video games. Xiǎoyǔ had just come home from work; she meant to say "I'm very tired", but what came out was "All right".
+The intensive class began with the fifty sounds of Japanese, and Mrs Xiè was more serious about it than anybody. In the middle of Tuesday night Mr Xiè came upstairs carrying his quilt. "What's going on?" asked Yè Míng. "I'm about to go mad! I had been asleep for ages, and she turned the light on again and was shouting and yelling in Japanese: 'How much is this? Too expensive!' Let me sleep on your sofa." Xiǎoyǔ stood for nine hours during the day and could not concentrate in class; as soon as the teacher opened his mouth, she wanted to sleep.
+In the mid-term Mrs Xiè got ninety-eight and was top of the whole class; Xiǎoyǔ got forty. Only now did Xiǎoyǔ see the small print on the leaflet: "A second person who has not passed after two attempts must pay the fees of three people." Xiǎoyǔ said, "Never mind, I'll pay." Mrs Xiè could hardly stay on her feet: "That way the free class turns into the most expensive class in all Taipei!" From that day on she came upstairs at six every morning carrying congee, and tested Xiǎoyǔ while she watched her eat. Even Mr Xiè said she was going over the top.
+After a month of hard work Xiǎoyǔ finally passed. The Japanese teacher encouraged her: "Your pronunciation is the best in the whole class. Mrs Xiè can remember everything; it's just that the Japanese she speaks, I often can't understand." That evening Mrs Xiè came upstairs with a leaflet in her hand again: "Advanced class! Two people sign up, half price!" Xiǎoyǔ had thought it through: if she said "all right" one more time, there would be no end to it. She said "no"; she said it in Japanese. Mrs Xiè did not understand, and went happily downstairs to sign up.
+g: g38-6 | 說出來的[卻]是「好」
+g: g38-4 | 我[早就]睡[了]
+g: g38-2 | 「[算了]，我付吧。」
+g: g38-3 | [這樣一來]，免費的課
+g: g38-5 | [從]那天[起]
+g: g38-8 | [經過]一個月的努力，小雨[終於]通過了
+g: g34-4 | 她[從來沒]去[過]日本
+g: g36-3 | [再加上]下星期又是期中考
+g: g31-3 | 謝太太[差一點]站不住
+g: n13-1 | 老師[一]開口，她[就]想睡
+g: n18-4 | 小雨這[才]看到
+g: n16-4 | [一邊]看小雨吃，[一邊]考她
+g: g29-1 | [連]謝先生[都]說她太誇張了
+g: g36-4 | 謝太太[什麼都]記得住，[就是]她說的日文
+w: 修 | 一共[修]了九門課
+w: 門 | 九[門]課
+w: 燈 | 他房間的[燈]
+w: 開 | 整夜[開]著
+w: 卻 | 說出來的[卻]是
+w: 瘋 | 我快[瘋]了
+w: 經過 | [經過]一個月的努力
+tap: [多]學習 | duō | (before a verb) more: one more
+tap: 沒去[過]日本 | guò | after a verb: have done at some time
+tap: 第二個人[呢] | ne | (at the end) and what about …?
+tap: 她[上]了三樓 | shàng | to go up to | word B3 L4
+tap: 上[了]三樓 | le | after a verb: it has happened
+tap: 葉明[一]聽 | yì | (一…就…) as soon as
+tap: 修[了]九 | le | after a verb: it has happened
+tap: 下星期[又]是 | yòu | again
+tap: 是[在]打電玩 | zài | (before a verb) in the middle of doing: is …ing
+tap: 在[打]電玩 | dǎ | to play (video games)
+tap: 說出來[的]卻 | de | (with nothing after it) what …: what came out
+tap: 卻是「[好]」 | hǎo | all right, OK (said to agree)
+tap: 五十音 | wǔshí yīn | the fifty sounds (the Japanese syllables, learned first)
+tap: [抱]著被子 | bào | to carry in one's arms
+tap: 我[快]瘋 | kuài | about to, nearly (快…了: soon)
+tap: 她[又]把燈 | yòu | again
+tap: 打開 | dǎkāi | to turn on, to switch on
+tap: 沙發[借]我 | jiè | to lend
+tap: 白天[站]九 | zhàn | to stand
+tap: 老師[一]開口 | yì | (一…就…) as soon as
+tap: 九十八[分] | fēn | marks, points | word B3 L1
+tap: 四十[分] | fēn | marks, points | word B3 L1
+tap: 這才 | zhè cái | only now, only then (not before)
+tap: 傳單[上]的小字 | shàng | on
+tap: [得]付三個人 | děi | to have to, must
+tap: [全]台北 | quán | the whole of, all of
+tap: 六[點] | diǎn | o'clock
+tap: [端]著粥 | duān | to carry (held level in both hands)
+tap: 一邊[考]她 | kǎo | to test (someone)
+tap: 謝先生[都]說 | dōu | (連…都…) even
+tap: 一個月 | yí ge yuè | one month, a month
+tap: 一個月的[努力] | nǔlì | hard work, effort
+tap: 全班[最好]的 | zuì hǎo | best, the best | no entry
+tap: 全班最好[的] | de | (with nothing after it) the … one: the best one
+tap: 什麼都 | shénme dōu | everything, anything at all
+tap: 記得住，[就是]她說 | jiùshì | only, it is just that (the one thing that is not so)
+tap: 謝太太[又]拿著 | yòu | again
+tap: [拿]著傳單 | ná | to hold
+tap: 高級[班] | bān | class, course
+tap: [再]說一次 | zài | again, once more
+tap: 一次「[好]」 | hǎo | all right, OK (said to agree)
+tap: 她說[了]「不」 | le | after a verb: it has happened
+tap: 說了「[不]」 | bù | no
+tap: 日文說[的] | de | (是…的) stresses how it was done
+tap: 開口 | kāikǒu | to open one's mouth, to start to speak
+q: 小雨為什麼去上日文密集班？ | Why did Xiǎoyǔ go to the intensive Japanese class? | *謝太太需要第二個人，小雨不會拒絕 | 她想多學習一種語言，改變人生 | 葉明下星期有期中考，請她替他去 | 日本老師說她的發音是全班最好的
+q: 期中考以後，謝太太為什麼每天早上上樓考小雨？ | After the mid-term, why did Mrs Xiè come upstairs every morning to test Xiǎoyǔ? | *小雨再考不過，就得付三個人的學費 | 謝太太是全班的狀元，老師請她幫小雨 | 謝先生說她半夜大喊大叫，她只好改在早上念 | 老師說小雨的發音不好，請謝太太教她
+turn: g38-2 | Something you agreed to do and then wanted to drop (a class, a sport, a plan with a friend): what happened, and who said "forget it"? 算了
+
+== 我不想當狀元 | I don't want to be number one | essay
+zh:
+「你不努力讀書，以後考不上醫學系，連公務員都當不了，就只能像他那樣，每天站在鍋子旁邊煮麵。」這個「他」是我：高大山，在麵店煮麵的。說話的是一位母親，上星期四晚上坐在靠牆那桌。她念國中的兒子看球賽看得忘了吃麵，還站起來喊「加油」。她的聲音不小。
+老闆也聽到了。客人走了，他說：「別理她，行行出狀元。」我明白他是想鼓勵我，聽了卻更煩。這句話我早就聽過了：小時候成績不好，老師這麼說；當完兵來這家店當學徒，父親也這麼說。
+那位母親說，不讀書的人只能煮麵；老闆說，煮麵沒關係，只要成為狀元就好。兩句話其實是一個意思：煮麵的人不是狀元，就是書讀不好的人。台北有幾千家麵店，牛肉麵大賽的冠軍每年只有一個。這樣說，對我們這些當不上狀元的人公平嗎？我們也是每天五點起床的。
+有位客人念過EMBA，自己是企業家，常教我：先去比賽，得了冠軍就開分店，十年賺一億，這樣才算成功。我說，就算拿了冠軍，我也找不到去分店的路。我當了三年學徒，吃了不少苦，老闆才讓我站到鍋子前面。現在我一天煮兩百碗，誰不吃辣，誰的麵要多煮一分鐘，我都記得。這是我的技術，可是沒有人因為這個而拿到冠軍。我的夢想不是冠軍，而是每天晚上六點十分來的老先生不必開口，麵就上桌了。
+那天收碗的時候，我看了看那位母親的碗：乾乾淨淨，連一口湯都沒留。這個星期四，她又帶兒子來了。他們還沒開口，麵已經下鍋了：一碗不辣，一碗多煮一分鐘。
+tr:
+"If you don't study hard, you won't get into medical school later, you won't even be able to become a civil servant, and all you will be able to do is what he does: stand beside a pot every day cooking noodles." That "he" is me: Gāo Dàshān, who cooks noodles in a noodle shop. The speaker was a mother who was sitting at the table by the wall last Thursday evening. Her son, who is in junior high, was so taken up with watching the ball game that he forgot to eat his noodles, and even stood up and shouted "Come on!" Her voice was not low.
+The boss had heard it too. After the customers had left he said, "Take no notice of her. Every trade has its number one." I understand that he meant to encourage me, yet hearing it annoyed me even more. I heard that sentence long ago: when my marks were bad as a child, my teacher said it; when I had finished my military service and came to this shop as an apprentice, my father said it too.
+That mother says that people who don't study can only cook noodles; the boss says there is nothing wrong with cooking noodles, as long as you become number one. The two sentences in fact mean one thing: somebody who cooks noodles is either number one or a person who did not do well at school. Taipei has several thousand noodle shops, and the beef-noodle contest has only one champion a year. To talk like that: is it fair to those of us who cannot make number one? We get up at five every day as well.
+One customer has done an EMBA and is an entrepreneur himself, and often teaches me: first go in for a competition, open branches as soon as I have won a championship, make a hundred million in ten years; only that counts as successful. I said that even if I did win the championship, I would not be able to find the way to the branch. I was an apprentice for three years and went through a good deal of hardship before the boss let me stand in front of the pot. Now I cook two hundred bowls a day, and who does not eat spicy food, whose noodles want one more minute in the pot, I remember it all. That is my skill, but nobody wins a championship because of that. My dream is not a championship, but that the old gentleman who comes at ten past six every evening need not open his mouth, and his noodles are on the table.
+When I was collecting the bowls that day I had a look at that mother's bowl: perfectly clean, with not even a mouthful of soup left. This Thursday she came again with her son. They had not yet opened their mouths and the noodles were already in the pot: one bowl not spicy, one bowl cooked a minute longer.
+g: g38-6 | 聽了[卻]更煩
+g: g38-4 | 這句話我[早就]聽過[了]
+g: g38-1 | 煮麵的人[不是]狀元，[就是]書讀不好的人
+g: g38-7 | 沒有人[因為]這個[而]拿到冠軍
+g: g29-1 | [連]公務員[都]當不了
+g: n23-5 | 連公務員都當不[了]
+g: g27-2 | [只要]成為狀元就好
+g: g37-3 | [就算]拿了冠軍，我[也]找不到
+g: g34-3 | 我的夢想[不是]冠軍，[而是]每天晚上六點十分來的老先生
+g: n18-4 | 老闆[才]讓我站到鍋子前面
+g: g29-1 | [連]一口湯[都]沒留
+w: 喊 | 站起來[喊]「加油」
+w: 卻 | 聽了[卻]更煩
+w: 煩 | 卻更[煩]
+w: 當兵 | [當]完[兵]
+w: 億 | 十年賺一[億]
+w: 成功 | 這樣才算[成功]
+w: 吃苦 | [吃]了不少[苦]
+tap: 公務員[都]當 | dōu | (連…都…) even
+tap: 那樣 | nàyàng | like that, that way
+tap: 每天[站]在 | zhàn | to stand
+tap: 麵店煮麵[的] | de | (with nothing after it) the one who …
+tap: 說話[的]是 | de | (with nothing after it) the one who …
+tap: 上星期四 | shàng xīngqísì | last Thursday
+tap: [靠]牆 | kào | next to, against
+tap: 那[桌] | zhuō | table (here it counts: that table)
+tap: 看[得]忘了 | de | so … that (what comes next says how much)
+tap: 加油 | jiāyóu | Come on! (shouted to cheer a side on)
+tap: 她的[聲音] | shēngyīn | voice
+tap: 客人 | kèrén | customer
+tap: 客人[走]了 | zǒu | to leave
+tap: 別[理]她 | lǐ | to take notice of
+tap: 聽[了]卻 | le | after a verb: it has happened
+tap: 早就聽[過]了 | guò | after a verb: have done at some time
+tap: 這麼 | zhème | like this, this way
+tap: 當完兵 | dāng wán bīng | to finish one's military service (當兵, with 完 in the middle)
+tap: 店[當]學徒 | dāng | to work as, to be
+tap: 煮麵的人[不是]狀元 | búshì | either (不是…就是…: either … or …) | no entry
+tap: 狀元，[就是]書 | jiùshì | or else (不是…就是…: either … or …) | no entry
+tap: 書[讀]不好 | dú | to study (書讀不好: to do badly at school)
+tap: [幾]千家 | jǐ | several, a few
+tap: 幾千[家] | jiā | (counts shops and companies)
+tap: 這樣 | zhèyàng | like this, this way
+tap: [對]我們這些 | duì | to, towards
+tap: 五[點] | diǎn | o'clock
+tap: 起床[的] | de | (是…的) stresses when it is done
+tap: [有]位客人 | yǒu | there is: a certain, one
+tap: 客人念[過] | guò | after a verb: have done at some time
+tap: 先去[比賽] | bǐsài | to compete, to go in for a contest
+tap: [得]了冠軍 | dé | to win, to get
+tap: 得[了]冠軍 | le | after a verb: once it is done
+tap: [開]分店 | kāi | to open (a shop)
+tap: 這樣[才]算 | cái | only then, only so
+tap: 才[算]成功 | suàn | to count as
+tap: 拿[了]冠軍 | le | after a verb: it is done
+tap: 我[也]找不到 | yě | (就算…也…) still, all the same
+tap: 分店的[路] | lù | the way, the road
+tap: 我[當]了三年 | dāng | to work as, to be
+tap: 當[了]三年 | le | after a verb: it has happened
+tap: 吃了不少苦 | chī le bùshǎo kǔ | went through a good deal of hardship (吃苦, with 了不少 in the middle)
+tap: 老闆[才]讓 | cái | only then, not until then
+tap: 讓我[站]到 | zhàn | to stand
+tap: 麵[要]多煮 | yào | to need to, to have to
+tap: [多]煮一分鐘 | duō | (before a verb) more, longer
+tap: 這個[而]拿到 | ér | (因為…而…) and so: joins the reason to what comes of it
+tap: 而是 | érshì | but (不是…而是…: not … but …)
+tap: 六[點] | diǎn | o'clock
+tap: 麵[就]上桌 | jiù | already, at once
+tap: 收[碗] | wǎn | bowl
+tap: 母親的[碗] | wǎn | bowl
+tap: 湯[都]沒留 | dōu | (連…都…) even
+tap: 這個[星期四] | xīngqísì | Thursday
+tap: 她[又]帶 | yòu | again
+tap: 開口 | kāikǒu | to open one's mouth, to start to speak
+q: 老闆說「行行出狀元」，大山聽了為什麼更煩？ | Why was Dàshān even more annoyed when the boss said "every trade has its number one"? | *因為這句話是說，煮麵的要當上狀元才算成功 | 因為老闆說話的聲音不小，客人都聽到了 | 因為他當完兵就想開分店，老闆不答應 | 因為老闆要他去參加牛肉麵大賽，拿冠軍
+q: 大山說，他的技術是什麼？ | What does Dàshān say his skill is? | *記得每位客人的麵要怎麼煮 | 拿過牛肉麵大賽的冠軍 | 當了三年學徒，吃了不少苦 | 知道怎麼開分店，十年賺一億
+turn: g38-4 | A piece of advice or a saying you have heard far too often (from a parent, a teacher, a boss): who says it, and what do you think of it? 早就…了
+
+== 父親的公文 | My father's official document | letter
+zh:
+兒子：從你出生那年起，我寫了三十五年的公文，不會寫別的。這些話，你就當公文看吧。
+一、我是鄉下孩子，家裡很窮。十五歲那年想去西裝店當學徒，你爺爺沒答應：他自己不認字，非要我讀書不可。你小時候很聽話。十八歲那年，你說你想學服裝設計。我一直以為只有公職才穩定，再加上那年失業率超過百分之五，我因為怕你找不到工作而拒絕了你的要求。你什麼也沒說，就去考了公務員。這件事你早就不提了，我卻一直記得，也一直覺得很遺憾。
+二、退休以後，我每天晚上到大學修課，念的就是服裝設計。我修的每一門課都拿到了學分，只差這個學期的十八個。以前我晚上不是看球賽，就是看報紙；現在期中考一到，我就整夜做衣服。你母親說我瘋了。
+三、畢業展五月十二日在學校舉行。我的作品是一套西裝，用的是我那三十五年寫的公文：每一張我都多印了一份。左邊口袋是第一張，右邊是最後一張。這套西裝引起了不少討論：同學說這是藝術，老師說，藝術也不必這麼誇張。按照學校的規定，每個畢業生都得自己找模特兒。我沒問你，就照你房間裡那套舊西裝的大小做了。這樣一來，除了你以外，誰穿都不合身。
+四、請你那天下午兩點以前到。我以前對你有太多期望，現在只有這一個。你要是覺得煩，覺得不公平，可以拒絕；你不來就算了，我自己穿，雖然穿不下。這一次，你不必聽話。
+父親　四月三日。附件：西裝一套，怕水。你母親還不知道西裝是紙做的。
+tr:
+Son: from the year you were born I wrote official documents for thirty-five years, and I cannot write anything else. Just read these words as an official document.
+1. I am a child of the countryside, and my family was very poor. The year I was fifteen I wanted to go to a tailor's shop as an apprentice, and your grandfather did not agree: he could not read himself, and insisted that I must study. When you were small you did as you were told. The year you were eighteen you said you wanted to study fashion design. I had always believed that only a government post was stable, and on top of that the unemployment rate was over five per cent that year, so, being afraid that you would not find work, I refused your request. You said nothing at all and went and sat the civil-service exam. You stopped mentioning this long ago, yet I have always remembered it, and have always regretted it.
+2. Since I retired I have gone to the university every evening to take classes, and what I study is precisely fashion design. For every course I took I have got the credits, and only this term's eighteen are still missing. In the evenings I used either to watch a ball game or to read the paper; now, as soon as the mid-terms come, I make clothes all night. Your mother says I have gone mad.
+3. The graduation show will be held at the university on the twelfth of May. My piece is a suit, and what I used for it is the official documents I wrote in those thirty-five years: I printed one extra copy of every sheet. The left pocket is the first one, the right is the last. This suit has caused quite a lot of discussion: my classmates say it is art, and my teacher says that even art need not be this over the top. According to the university's rules, every graduating student has to find his own model. I did not ask you; I simply made it to the size of that old suit in your room. That being so, apart from you it will fit nobody, whoever puts it on.
+4. Please be there before two o'clock that afternoon. I used to have too many expectations of you; now there is only this one. If you find it a nuisance, or find it unfair, you may refuse; if you don't come, never mind, I will wear it myself, although I cannot get into it. This time you need not do as you are told.
+Father, 3 April. Attachment: one suit, to be kept away from water. Your mother does not yet know that the suit is made of paper.
+g: g38-7 | 我[因為]怕你找不到工作[而]拒絕了你的要求
+g: g38-4 | 這件事你[早就]不提[了]
+g: g38-6 | 我[卻]一直記得
+g: g38-5 | [從]你出生那年[起]
+g: g38-1 | 我晚上[不是]看球賽，[就是]看報紙
+g: g38-3 | [這樣一來]，除了你以外
+g: g38-2 | 你不來[就算了]
+g: n22-1 | 一直[以為]只有公職才穩定
+g: g36-3 | [再加上]那年失業率
+g: g34-6 | [非]要我讀書[不可]
+g: n13-1 | 期中考[一]到，我[就]整夜做衣服
+g: n19-3 | [按照]學校的規定
+g: n19-1 | [除了]你[以外]，誰穿都不合身
+g: g25-2 | 雖然穿不[下]
+w: 聽話 | 你不必[聽話]
+w: 窮 | 家裡很[窮]
+w: 卻 | 我[卻]一直記得
+w: 修 | 我[修]的每一門課
+w: 門 | 每一[門]課
+w: 瘋 | 說我[瘋]了
+w: 煩 | 覺得[煩]
+w: X分之Y | 超過[百分之五]
+tap: 寫[了]三十五年 | le | after a verb: it has happened
+tap: 你[就]當公文 | jiù | just, simply
+tap: [當]公文看 | dàng | to take as, to treat as (當…看: to read it as …)
+tap: 公文[看]吧 | kàn | to read (當…看: to read it as …)
+tap: 西裝店[當]學徒 | dāng | to work as, to be
+tap: 不[認字] | rènzì | to know one's characters, to be able to read
+tap: [非]要我 | fēi | (非…不可) must, nothing else will do: he insisted
+tap: 非[要]我 | yào | to want (someone) to
+tap: 讀書[不可] | bùkě | (非…不可) must: it will not do not to | no entry
+tap: [只有]公職 | zhǐyǒu | only (只有…才…: only … is)
+tap: 公職[才]穩定 | cái | (只有…才…) only that, and nothing else
+tap: 超過 | chāoguò | to go over, to be more than
+tap: 百分之五 | bǎi fēn zhī wǔ | five per cent (X分之Y: Y parts in X)
+tap: 因為[怕]你 | pà | to be afraid that
+tap: 找不到[工作] | gōngzuò | work, a job
+tap: 工作[而]拒絕 | ér | (因為…而…) and so: joins the reason to what comes of it
+tap: 拒絕[了]你的 | le | after a verb: it has happened
+tap: 要求 | yāoqiú | request
+tap: 什麼也 | shénme yě | (with 沒 or 不) anything at all: nothing
+tap: 考[了]公務員 | le | after a verb: it has happened
+tap: 這[件]事 | jiàn | (counts matters, things that happen)
+tap: 不[提]了 | tí | to mention, to bring up
+tap: 退休[以後] | yǐhòu | after
+tap: 念[的]就是 | de | (with nothing after it) what …: what I study
+tap: 念的[就是] | jiùshì | is precisely, is none other than
+tap: 拿到[了]學分 | le | after a verb: it has happened
+tap: 只[差]這個 | chā | to be short by, to lack
+tap: 晚上[不是]看 | búshì | either (不是…就是…: either … or …) | no entry
+tap: [就是]看報紙 | jiùshì | or else (不是…就是…: either … or …) | no entry
+tap: 就是[看]報紙 | kàn | to read
+tap: 期中考[一到] | yí dào | as soon as (they) come (一…就…)
+tap: 做 | zuò | to make
+tap: 十二[日] | rì | day of the month (十二日: the 12th, as it is written)
+tap: 套 | tào | set (counts things that come as a set: a suit)
+tap: 用[的]是 | de | (with nothing after it) what …: what I used
+tap: 都[多]印 | duō | (before a verb) more, extra
+tap: 多[印]了 | yìn | to print
+tap: 印[了]一份 | le | after a verb: it has happened
+tap: 一[份] | fèn | copy (counts copies of papers)
+tap: [最後]一張 | zuìhòu | last, the last
+tap: 引起[了]不少 | le | after a verb: it has happened
+tap: 不少[討論] | tǎolùn | discussion, talk
+tap: 藝術[也]不必 | yě | even (art), all the same
+tap: 都[得]自己 | děi | to have to, must
+tap: 自己[找]模特兒 | zhǎo | to find, to look for
+tap: 你，[就]照 | jiù | just, simply
+tap: [照]你房間 | zhào | according to, going by
+tap: 房間[裡] | lǐ | in
+tap: 大小 | dàxiǎo | size
+tap: [誰]穿都 | shéi | whoever, no matter who (誰…都…)
+tap: 誰穿[都]不 | dōu | (誰…都…) in every case, still
+tap: 兩[點] | diǎn | o'clock
+tap: 兩點以前[到] | dào | to arrive, to be there
+tap: 以前[對]你 | duì | of, towards
+tap: 可以 | kěyǐ | may, to be free to
+tap: 三[日] | rì | day of the month (三日: the 3rd, as it is written)
+tap: [怕]水 | pà | cannot stand, is spoilt by
+tap: 紙做[的] | de | (是…的) stresses what it is made of
+q: 父親當年為什麼不讓兒子念服裝設計？ | Why did the father not let his son study fashion design back then? | *他以為只有公職才穩定，怕兒子找不到工作 | 他自己想去西裝店當學徒，爺爺沒答應 | 兒子小時候不聽話，成績也不好 | 老師說做衣服太誇張，不是藝術
+q: 為什麼那套西裝只有兒子穿才合身？ | Why does the suit fit nobody but the son? | *父親是照兒子舊西裝的大小做的 | 學校規定模特兒得是畢業生的家人 | 西裝是紙做的，怕水，別人不敢穿 | 母親說父親瘋了，不願意替他穿
+turn: g38-5 | A day or a year from which something has been true of you (you moved, started a job, gave something up): what, and since when? 從…起
+
+== 冠軍以後 | After the championship | interview
+zh:
+下午三點，麵包店門口。阿樂坐在塑膠桶上。他二十六歲，是這家店的烘焙學徒，每天半夜三點起床。七年前，在新加坡舉行的世界電玩大賽上，他拿過冠軍。
+問：電玩選手過的是什麼樣的生活？答：我從國中開始，不是在網咖，就是在房間裡，高中沒念完。十七歲，一家電玩公司跟我簽了約。每天練十二個小時，同一個基礎動作練幾千次，非專心不可。公司的制度沒有彈性：從第二個月起，每個月比一次，最後一名回家。留下來的不到十分之一。
+問：拿了冠軍，生活有什麼改變？答：到了新加坡，我大開眼界，現場有一萬人，網路上有一億人在看。最後一場打完，全場大喊大叫，同伴激動得抱在一起。老實說，我卻只想睡覺。第二天，還是得練十二個小時。
+問：後來不打了，是什麼原因？答：當了四個月的兵，回來手就慢了一點點。在那一行，慢一點點就是老了，公司不再跟我簽約了。經過十一次面試，還是沒有一家錄取我，每一家都說我學歷太低。有位老闆問：「冠軍？什麼冠軍？」
+問：這家店為什麼要你？答：師傅自己是碩士，卻只問了一句：「同一件事，你能做一萬次嗎？」我說我早就做過了。他說，打電玩的技術這裡用不到，念書不算吃苦，半夜三點起床才算。學了一年，我才通過他的考試。前半年，我每天打三百個蛋。
+問：世界麵包大賽，你師傅參加過。你也想成為世界冠軍嗎？答：冠軍我當過了。那是我最成功的一天，可是只有一天。師傅五十歲才去參加大賽。在這一行，手慢一點點不算老。
+tr:
+Three in the afternoon, the front door of a bakery. Ā-Lè is sitting on a plastic bucket. He is twenty-six and is this shop's apprentice baker, and he gets up at three in the morning every day. Seven years ago, at the world video-game championship held in Singapore, he won the championship.
+Q: What kind of life does a competitive video-game player lead? A: Starting in junior high, if I was not in an internet café I was in my room, and I did not finish senior high. At seventeen a video-game company signed a contract with me. Twelve hours of practice every day, the same basic movement practised several thousand times; you had no choice but to concentrate. The company's system had no flexibility: from the second month on, once a month we were ranked against each other, and whoever came last went home. Fewer than one in ten stayed.
+Q: Once you had won the championship, what changed in your life? A: When I got to Singapore my eyes were opened, with ten thousand people in the hall and a hundred million watching online. When the last game was over the whole hall was shouting and yelling and my teammates were so excited that they hugged each other. To be honest, though, all I wanted was to sleep. The next day it was twelve hours of practice all the same.
+Q: Later you stopped playing; what was the reason? A: I did four months of military service, and when I came back my hands were a tiny bit slower. In that trade, a tiny bit slower means old, and the company no longer signed a contract with me. After eleven interviews there was still not one place that took me on; every one of them said my schooling was too low. One boss asked, "Champion? What champion?"
+Q: Why did this shop want you? A: The master has a master's degree himself, yet he asked only one thing: "Can you do the same thing ten thousand times?" I said I had done that long ago. He said that skill at video games was of no use here, and that studying does not count as hardship; getting up at three in the morning does. Only after a year of learning did I pass his test. For the first half-year, I cracked three hundred eggs a day.
+Q: The Bakery World Cup: your master has taken part in it. Do you want to become a world champion too? A: I have been a champion. That was my most successful day, but it was only one day. My master was fifty before he went in for the contest. In this trade, hands that are a tiny bit slower do not count as old.
+g: g38-1 | [不是]在網咖，[就是]在房間裡
+g: g38-5 | [從]第二個月[起]
+g: g38-6 | 我[卻]只想睡覺
+g: g38-4 | 我說我[早就]做過[了]
+g: g38-8 | [經過]十一次面試
+g: n18-2 | 他拿[過]冠軍
+g: g34-6 | [非]專心[不可]
+g: g31-2 | [不到]十分之一
+g: n23-6 | 同伴激動[得]抱在一起
+g: g37-7 | 公司[不再]跟我簽約[了]
+g: n18-4 | 我[才]通過他的考試
+w: 卻 | 我[卻]只想睡覺
+w: 億 | 有一[億]人在看
+w: 當兵 | [當]了四個月的[兵]
+w: 經過 | [經過]十一次面試
+w: 成功 | 我最[成功]的一天
+w: 世界麵包大賽 | [世界][麵包][大賽]
+w: X分之Y | 不到[十分之一]
+tap: 三[點] | diǎn | o'clock
+tap: 阿樂 | Ālè | A-Le (a man's nickname; 阿 before a name is friendly)
+tap: 塑膠[桶]上 | tǒng | bucket
+tap: 塑膠桶[上] | shàng | on
+tap: 七年[前] | qián | ago
+tap: 大賽[上] | shàng | at, in (an event)
+tap: 他拿[過]冠軍 | guò | after a verb: have done at some time
+tap: 答 | dá | answer (marks what he answers; 問 marks the question)
+tap: 選手[過]的是 | guò | to live (a life), to lead
+tap: 過[的]是 | de | (with nothing after it) what …: what they lead
+tap: [不是]在網咖 | búshì | either (不是…就是…: either … or …) | no entry
+tap: [就是]在房間 | jiùshì | or else (不是…就是…: either … or …) | no entry
+tap: 房間[裡] | lǐ | in
+tap: 一家 | yì jiā | one, a (家 counts companies and shops) | no entry
+tap: 簽了約 | qiān le yuē | signed a contract (簽約, with 了 in the middle)
+tap: [幾]千次 | jǐ | several, a few
+tap: [非]專心 | fēi | (非…不可) must, nothing else will do
+tap: 專心[不可] | bùkě | (非…不可) must: it will not do not to | no entry
+tap: 第二個月 | dì èr ge yuè | the second month
+tap: 每個月[比]一次 | bǐ | to compete, to be ranked against each other
+tap: 最後 | zuìhòu | last, the last
+tap: 一[名]回家 | míng | place (in a ranking: 最後一名 is the one who comes last)
+tap: 留下來 | liú xià lái | to stay on, to be kept
+tap: 留下來[的] | de | (with nothing after it) those who …
+tap: 的[不到]十分 | bú dào | less than, under
+tap: 十分之一 | shí fēn zhī yī | one tenth, one in ten (X分之Y: Y parts in X)
+tap: 拿[了]冠軍 | le | after a verb: it has happened
+tap: [到了]新加坡 | dào le | got to, arrived in
+tap: 現場 | xiànchǎng | the place itself, the hall
+tap: 現場[有]一萬 | yǒu | there is, there are
+tap: 網路上[有]一億 | yǒu | there is, there are
+tap: 人[在]看 | zài | (before a verb) in the middle of doing: is …ing
+tap: 一[場]打完 | chǎng | (counts games, matches, shows)
+tap: 一場[打]完 | dǎ | to play (a game, a match)
+tap: 激動[得]抱 | de | so … that (what comes next says how much)
+tap: [抱]在一起 | bào | to hug, to hold in one's arms
+tap: 第二天 | dì èr tiān | the next day
+tap: 還是 | háishì | still, all the same
+tap: 還是[得]練 | děi | to have to, must
+tap: 不[打]了 | dǎ | to play (video games)
+tap: 當了四個月的兵 | dāng le sì ge yuè de bīng | did four months of military service (當兵, with 了四個月的 in the middle)
+tap: 慢[了]一點點 | le | (after a state) it has come to be so
+tap: 那一行 | nà yì háng | that trade, that line of work | no voice
+tap: 一點點[就是]老 | jiùshì | simply is, means
+tap: 不再 | bú zài | no longer, not any more
+tap: [有]位老闆 | yǒu | there is: a certain, one
+tap: 還是[沒有]一家 | méiyǒu | there is not, there was not
+tap: 為什麼[要]你 | yào | to want, to take on (someone)
+tap: 問[了]一句 | le | after a verb: it has happened
+tap: 同一件 | tóng yí jiàn | one and the same (件 counts matters)
+tap: 做[過]了 | guò | after a verb: have done at some time
+tap: [打]電玩的技術 | dǎ | to play (video games)
+tap: 算 | suàn | to count as
+tap: 起床[才]算 | cái | only that, and nothing less
+tap: 學[了]一年 | le | after a verb: it has happened
+tap: 我[才]通過 | cái | only then, not until then
+tap: [前]半年 | qián | the first (前半年: the first half-year)
+tap: 每天[打]三百 | dǎ | to beat, to crack (eggs)
+tap: 世界麵包大賽 | shìjiè miànbāo dàsài | the Bakery World Cup (a bread-baking contest between countries)
+tap: 參加 | cānjiā | to take part in, to enter (a contest)
+tap: 師傅參加[過] | guò | after a verb: have done at some time
+tap: 我[當]過了 | dāng | to be (in a role)
+tap: 當[過]了 | guò | after a verb: have done at some time
+tap: 歲[才]去 | cái | only then, not until then
+tap: 這一行 | zhè yì háng | this trade, this line of work | no voice
+q: 阿樂後來為什麼不打電玩了？ | Why did Ā-Lè stop playing video games later on? | *當兵回來手慢了，公司不再跟他簽約 | 他每個月都是最後一名 | 他高中沒念完，公司沒錄取他 | 拿到冠軍以後他只想睡覺，不想再練了
+q: 麵包店的師傅為什麼要阿樂？ | Why did the master at the bakery want Ā-Lè? | *同一件事，他早就做過一萬次了 | 他拿過世界電玩大賽的冠軍 | 師傅說店裡用得到他打電玩的技術 | 他跟師傅一樣是碩士，又能吃苦
+turn: g38-8 | Something you had to try many times (a driving test, job interviews, a dish): how many times, and what came of it? 經過…，才／終於／還是…

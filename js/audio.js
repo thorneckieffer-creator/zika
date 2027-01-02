@@ -127,16 +127,20 @@ function pickVoice(){
   return VOICES.slice().sort((a,b)=>rankVoice(b)-rankVoice(a))[0]||null;
 }
 function audioSpeed(){return S.settings.audioSpeed||0.9;}
-function speakText(text){
-  if(!window.speechSynthesis||!text)return;
+/* `end` (v130, ksRead): called once when the line has been said, or cannot be */
+function speakText(text,end){
+  const over=()=>{const f=end;end=null;if(f)f();};
+  if(!window.speechSynthesis||!text){over();return;}
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     const v=pickVoice(); if(v){u.voice=v;u.lang=v.lang;}else u.lang='zh-TW';
     u.rate=audioSpeed();
+    if(end){u.onend=u.onerror=over;SPEAK_U=u;}   /* kept, or some browsers drop it and never say it has ended */
     speechSynthesis.speak(u);
-  }catch(e){}
+  }catch(e){over();}
 }
+let SPEAK_U=null;
 function speakWord(wid){
   const w=tmW(wid); if(!w)return;              /* a course word, or one of My words on the ladder */
   playAudio(w.t,w.p);

@@ -1,0 +1,431 @@
+# lesson: B3 L5
+# status: ready
+
+== 知音 | The one who knows the song | story
+zh:
+葉明的樂團叫「月底」，因為一到月底，團員的口袋都是空的。兩年來他們寫出了六首歌，寄給唱片公司，沒有一家回信。葉明從高中就迷五月天這個樂團，常想像「月底」成功的那一天：開演唱會，台下擠滿了又唱又跳的歌迷。可是上個月在漫畫展門口表演，沒有一個人停下來聽。
+葉明在一樓門口貼了一張星期六表演的海報，每天晚上在小房間裡練新歌，音響一開，整棟樓都在震動。星期三，謝太太端著一鍋湯上樓來了。「唉，你唱個不停，害我連電話響都聽不見。」她放下湯，又說：「歌詞也不對。『月底了，口袋空了，房東又來了』？我從來沒在月底收過房租，都是五號才來的。」
+星期六的現場表演在一家咖啡店的地下室。葉明又遲到了，主唱傳訊息來：「你再不來，就來不及了！」他到了才知道，「月底」還是那麼倒楣：主唱感冒了，喉嚨痛得發不出聲音。台下只有十幾個人。主唱在手機上打了一行字：「既然歌詞是你寫的，就你來唱。」
+葉明只好自己唱。第一段還好。他剛放鬆下來，到了第二段，居然把自己寫的歌詞忘了，一句也想不起來。後面有人大聲接著唱了下去：「月底了，口袋空了，房東又來了……」大家回頭看。是謝太太。她化了妝，手上提著兩個便當，聲音並不甜美，可是一個字都沒唱錯。
+唱完了，台下又笑又拍手。謝太太把便當塞給葉明：「聽了四十個晚上，想不會唱也難。不過那一句要改。不是月底，是五號。下個月別忘了。」主唱又打了一行字：「原來我們的知音住在你家樓下。」
+tr:
+Yè Míng's band is called "End of the Month", because as soon as the end of the month comes, the members' pockets are empty. In two years they have written six songs and sent them to record companies, and not one has written back. Yè Míng has been mad about the band Mayday since senior high, and he often imagines the day "End of the Month" makes it: giving a concert, the floor in front of the stage packed with fans singing and jumping. But when they played at the entrance to a comics fair last month, not one person stopped to listen.
+Yè Míng has stuck up a poster for Saturday's show by the first-floor entrance, and every evening he practises the new song in his little room; as soon as the speakers are on, the whole building shakes. On Wednesday Mrs Xiè came upstairs carrying a pot of soup. "Oh dear. You sing and sing, and because of you I can't even hear the phone ring." She put the soup down and went on: "The lyrics are wrong too. 'It's the end of the month, my pockets are empty, the landlady is here again'? I have never once collected the rent at the end of the month. I never come before the fifth."
+Saturday's live show was in the basement of a café. Yè Míng was late again, and the lead singer sent him a message: "If you don't get here now, it will be too late!" Only when he arrived did he find out that "End of the Month" was as unlucky as ever: the lead singer had a cold, and his throat hurt so much that he could not get a sound out. There were only a dozen or so people in front of the stage. The lead singer typed a line on his phone: "Since you wrote the lyrics, you sing."
+Yè Míng had no choice but to sing himself. The first verse was all right. He had only just relaxed when he came to the second verse and had, of all things, forgotten the lyrics he himself had written; he could not think of one line. Somebody at the back carried on singing, loudly: "It's the end of the month, my pockets are empty, the landlady is here again…" Everybody turned round to look. It was Mrs Xiè. She had put on make-up, she was carrying two lunch boxes in her hand, and her voice was not at all sweet, but she did not get one word wrong.
+When the song was over, the people in front of the stage laughed and clapped. Mrs Xiè pushed the lunch boxes into Yè Míng's hands: "After listening for forty evenings, it would be hard not to know how to sing it. But that one line has to change. Not the end of the month: the fifth. Don't forget next month." The lead singer typed another line: "So the one person who understands our music lives downstairs from you."
+g: g35-2 | 他們[寫出]了六首歌
+g: g35-1 | 台下[擠滿了]又唱又跳的歌迷
+g: g35-8 | 你[唱個不停]
+g: g35-4 | 你[再不]來，[就]來不及[了]
+g: g35-2 | 痛得[發不出]聲音
+g: g35-7 | [既然]歌詞是你寫的，[就]你來唱
+g: g35-6 | [居然]把自己寫的歌詞忘了
+g: g29-1 | 害我[連]電話響[都]聽不見
+g: g34-4 | 我[從來沒]在月底收[過]房租
+g: n18-4 | 他到了[才]知道
+g: g32-7 | 葉明[只好]自己唱
+g: n18-3 | 一句也[想不起來]
+g: n23-7 | 接著唱了[下去]
+g: g32-5 | 聲音[並不]甜美
+w: 寄 | [寄]給唱片公司
+w: 迷 | 就[迷]五月天
+w: 唱 | 又[唱]又跳
+w: 跳 | 又唱又[跳]
+w: 整 | [整]棟樓
+w: 唉 | 「[唉]，你唱個不停
+w: 害 | [害]我連電話
+w: 化妝 | 她[化]了[妝]
+w: 塞 | 把便當[塞]給葉明
+tap: 因為[一到]月底 | yí dào | as soon as it gets to
+tap: 團員 | tuányuán | member (of a band)
+tap: 口袋 | kǒudài | pocket
+tap: 兩年[來] | lái | (after a length of time) over the past …
+tap: 寫出 | xiě chū | to write, to turn out (出 after a verb: out, so that it is there)
+tap: 寫出[了] | le | after a verb: it has happened
+tap: 六[首]歌 | shǒu | (counts songs)
+tap: 六首[歌] | gē | song
+tap: 寄[給]唱片 | gěi | to (the one it is sent to)
+tap: 唱片 | chàngpiàn | record, album
+tap: 一家 | yì jiā | one, a (家 counts companies and shops) | no entry
+tap: 回信 | huíxìn | to write back
+tap: 高中[就]迷 | jiù | already, as early as
+tap: [開]演唱會 | kāi | to hold, to give (a concert)
+tap: 台下 | táixià | in front of the stage, where the audience is
+tap: 擠滿[了] | le | after a verb: it has come to be so (擠滿了: is packed)
+tap: 歌迷 | gēmí | fan (of a singer or a band)
+tap: 表演 | biǎoyǎn | to perform; a show
+tap: 停下來 | tíng xiàlái | to stop, to come to a stop
+tap: [貼]了一張 | tiē | to stick up, to put up
+tap: 貼[了]一張 | le | after a verb: it has happened
+tap: 海報 | hǎibào | poster
+tap: 小房間[裡] | lǐ | in, inside
+tap: 練新[歌] | gē | song
+tap: 音響 | yīnxiǎng | speakers, sound system
+tap: 音響[一開] | yì kāi | as soon as (they) are switched on
+tap: 整棟[樓] | lóu | building
+tap: 都[在]震動 | zài | (before a verb) in the middle of doing: is …ing
+tap: [端]著 | duān | to carry (held level in both hands)
+tap: 一[鍋]湯 | guō | pot (here it counts: a pot of)
+tap: 上樓 | shànglóu | to come or go upstairs
+tap: 唱[個不停] | ge bù tíng | without stopping, on and on
+tap: 電話[響] | xiǎng | to ring
+tap: 響[都]聽 | dōu | (連…都…) even
+tap: 聽不見 | tīng bú jiàn | cannot hear
+tap: 湯，[又]說 | yòu | and then, also (she went on to say)
+tap: 房東[又]來 | yòu | again
+tap: 從來 | cónglái | ever, at any time (從來沒…過: have never …)
+tap: 收[過] | guò | after a verb: have done at some time
+tap: 五[號] | hào | day of the month (五號: the 5th)
+tap: 五號[才]來 | cái | only then, not before
+tap: 才來[的] | de | (是…的) stresses when or how something happened
+tap: 地下室 | dìxiàshì | basement
+tap: 葉明[又]遲到 | yòu | again
+tap: 主唱 | zhǔchàng | lead singer
+tap: 訊息 | xùnxí | message
+tap: 再不 | zài bù | if (you) still don't | no entry
+tap: 他[到了]才 | dào le | got there, arrived
+tap: 到了[才]知道 | cái | only then
+tap: 還是 | háishì | still, as ever
+tap: 那麼 | nàme | so, that (unlucky)
+tap: 痛[得]發 | de | so … that (what comes next says how much)
+tap: 發不出 | fā bù chū | cannot get out, cannot produce (a sound)
+tap: 十幾 | shí jǐ | ten and a few more, a dozen or so
+tap: 手機[上] | shàng | on
+tap: [打]了一行 | dǎ | to type
+tap: 打[了]一行 | le | after a verb: it has happened
+tap: 一[行]字 | háng | line (here it counts: a line of writing)
+tap: 你[來]唱 | lái | (before a verb) to be the one to do it
+tap: 只好 | zhǐhǎo | to have no choice but to
+tap: 還好 | háihǎo | all right, not bad
+tap: 放鬆[下來] | xiàlái | (after a verb) settling into it: had relaxed
+tap: [到了]第二段 | dào le | got to, reached
+tap: 忘了 | wàngle | to forget
+tap: 一句[也]想 | yě | (一… 也 + not) not even (one line)
+tap: 想不起來 | xiǎng bù qǐlái | cannot recall
+tap: 有人 | yǒu rén | someone
+tap: 大聲 | dàshēng | loudly
+tap: 接著 | jiēzhe | carrying on from there, taking over
+tap: 唱[了]下去 | le | after a verb: it has happened
+tap: 回頭 | huítóu | to turn one's head, to look round
+tap: 化了妝 | huà le zhuāng | had put on make-up (化妝, with 了 in the middle)
+tap: 手上 | shǒu shàng | in her hand
+tap: [提]著 | tí | to carry (hanging from the hand)
+tap: 便當 | biàndāng | boxed meal, lunch box
+tap: [聲音]並不 | shēngyīn | voice
+tap: 一個字[都]沒 | dōu | (一… 都 + not) not even (one word)
+tap: 拍手 | pāishǒu | to clap
+tap: 塞[給]葉明 | gěi | to (the one who gets it)
+tap: 聽[了]四十 | le | after a verb: it has happened
+tap: 唱[也]難 | yě | even so, still (想不…也難: hard not to, even if one wanted)
+tap: 一句[要]改 | yào | to have to, to need to
+tap: 要[改] | gǎi | to change, to put right
+tap: 下個月 | xià ge yuè | next month
+tap: 主唱[又]打 | yòu | again
+tap: 原來 | yuánlái | so, as it turns out
+tap: [住]在你家 | zhù | to live
+q: 謝太太星期三為什麼上樓找葉明？ | Why did Mrs Xiè come upstairs to Yè Míng on Wednesday? | *他唱歌太吵，歌詞也寫得不對 | 她來收這個月的房租 | 她想請他到咖啡店表演 | 她要他吃她帶來的便當
+q: 葉明把歌詞忘了以後，那首歌是怎麼唱完的？ | After Yè Míng forgot the lyrics, how did the song get finished? | *謝太太在後面接著唱了下去 | 主唱的喉嚨好了，上台來唱 | 他看了主唱手機上的那行字 | 台下的十幾個人一起唱
+turn: g35-6 | Somebody did something you never expected of them (a neighbour, a teacher, one of your parents). What was it, and what did you think? 居然
+
+== 它還能用 | It still works | essay
+zh:
+我在手機店上班，門口寫著「智慧型手機專賣店」。每年秋天，手機公司一推出新型手機，媒體就報個不停，店裡也貼滿了廣告。老闆說：「小雨，全店你賣得最少。」因為客人問「我這支還能用吧？」的時候，我就是說不出「不能」兩個字。
+上星期，一位媽媽帶著念國中的兒子來。兒子說，全班只有他還在用舊手機，再不換，同學就要笑他了。媽媽問我，新的到底好在哪裡。我把兩支放在一起：款式幾乎沒變，新的多了一個淺藍色，拍照好一點，他那支才用了一年半。我說：「既然沒壞，就不用換。」
+媽媽又問：「那平板電腦呢？他說全班都用它寫功課，只有他沒有。可是我怕他天天上線跟同學玩遊戲，玩個不停。我是不是太小題大作了？」我說不是，這是可以避免的，我先幫她弄好：遊戲一天只能玩一個小時，色情的內容也看不到。她馬上說：「這種我要！」那天我居然賣了一台平板電腦。
+那位媽媽沒問寫功課是不是真的要用它，我也沒說。她只聽到「只有他沒有」。衣服不是這樣的：跟別人撞衫，誰都不高興；手機跟別人一模一樣，我們倒覺得放心。服裝的流行還會回來，我媽三十年前的喇叭褲，今年又有人穿了；電子產品不會，舊手機只會越來越舊。我不怪手機公司，商人有商人賺錢的方式。廣告賣的不是手機，而是怕落伍的心理。那天我賣的也是。
+我的手機是五年前的款式，背面破了，貼著膠帶。客人看到都笑：「賣手機的人用這個？」它還能打電話，還能拍照，每天早上六點準時震動，叫我起床。
+tr:
+I work in a phone shop; the sign at the door says "Smartphone Specialists". Every autumn, as soon as the phone companies bring out new-model phones, the media report on them without stopping, and the shop, too, is covered in advertisements. My boss says, "Xiǎoyǔ, you sell the least in the whole shop." That is because when a customer asks "This one still works, doesn't it?", I simply cannot get the two words "it doesn't" out.
+Last week a mother came in with her son, who is in junior high. The son said he was the only one in his whole class still using an old phone, and that if he didn't change it soon his classmates would start laughing at him. The mother asked me what exactly was better about the new one. I put the two side by side: the style had hardly changed, the new one came in one more colour, a light blue, and took slightly better photos, and he had only had his for a year and a half. I said, "Since it isn't broken, there is no need to change it."
+The mother asked another question: "What about a tablet, then? He says the whole class uses one for homework and he is the only one without. But I'm afraid he will log on every day to play games with his classmates and never stop. Am I making too much of a fuss over nothing?" I said she wasn't, that this could be avoided, and that I would set it up for her first: games could only be played for one hour a day, and pornographic content could not be seen either. She said at once, "That's the kind I want!" That day, to my own surprise, I sold a tablet.
+That mother did not ask whether homework really needs one, and I did not say. All she heard was "he is the only one without". Clothes are not like that: nobody is pleased to be wearing the same thing as somebody else, but when our phone is identical to everybody else's, we feel reassured instead. Fashions in clothes, besides, come back: the bell-bottoms my mother wore thirty years ago are being worn again this year. Electronic products don't; an old phone only gets older and older. I don't blame the phone companies: businesspeople have their own ways of making money. What the advertisements sell is not phones, but the fear of falling behind. What I sold that day was the same.
+My phone is a model from five years ago; the back is broken and has tape stuck over it. Customers all laugh when they see it: "Someone who sells phones uses this?" It can still make calls, it can still take photos, and at six o'clock every morning it vibrates on time and gets me out of bed.
+g: g35-1 | 店裡也[貼滿了]廣告
+g: g35-8 | 媒體就[報個不停]
+g: g35-4 | [再不]換，同學[就]要笑他[了]
+g: g35-2 | 就是[說不出]「不能」兩個字
+g: g35-7 | [既然]沒壞，[就]不用換
+g: g35-8 | 玩遊戲，[玩個不停]
+g: g35-6 | 那天我[居然]賣了
+g: n13-1 | 手機公司[一]推出新型手機，媒體[就]報個不停
+g: g33-7 | 款式[幾乎]沒變
+g: n18-4 | 他那支[才]用了一年半
+g: g32-2 | 先幫她[弄]好
+g: n13-3 | [誰都]不高興
+g: g30-2 | 今年[又]有人穿了
+g: g24-4 | 舊手機只會[越來越]舊
+g: g34-3 | 廣告賣的[不是]手機，[而是]怕落伍的心理
+w: 它 | [它]還能打電話
+tap: 專賣店 | zhuānmàidiàn | shop that sells one kind of thing only
+tap: 公司[一]推出 | yì | (一…就…) as soon as
+tap: [報]個不停 | bào | to report
+tap: 個不停 | ge bù tíng | without stopping, on and on
+tap: 店[裡]也 | lǐ | in, inside
+tap: 貼滿 | tiē mǎn | to stick all over, to cover with (滿 after a verb: full)
+tap: 貼滿[了] | le | after a verb: it has come to be so
+tap: 全 | quán | the whole, all of
+tap: 賣[得]最少 | de | (after a verb) what comes next says how or how much
+tap: 客人 | kèrén | customer
+tap: 能用[吧] | ba | (at the end) …, isn't it? …, I suppose
+tap: [我]就是 | wǒ | I
+tap: 我[就是]說 | jiùshì | simply, just (cannot)
+tap: 說不出 | shuō bù chū | cannot get out, cannot bring oneself to say
+tap: 上星期 | shàng xīngqí | last week
+tap: 國中 | guózhōng | junior high school
+tap: 兒子 | érzi | son
+tap: 還[在]用 | zài | (before a verb) in the middle of doing: is …ing
+tap: 再不 | zài bú | if (he) doesn't … soon
+tap: 換 | huàn | to change it for another one
+tap: 就[要]笑 | yào | will, to be going to
+tap: 到底 | dàodǐ | (in a question) exactly, on earth
+tap: [放]在一起 | fàng | to put
+tap: 款式 | kuǎnshì | style, design (here: of a phone)
+tap: 沒[變] | biàn | to change
+tap: 新的[多]了 | duō | to have … more, to have gained
+tap: 多[了]一個 | le | after a verb: it has happened
+tap: 拍照 | pāizhào | to take photos
+tap: 才用[了] | le | after a verb: it has happened
+tap: 就[不用]換 | búyòng | no need to
+tap: 媽媽[又]問 | yòu | and then, also (she went on to ask)
+tap: [那]平板電腦呢 | nà | then, in that case
+tap: 平板電腦[呢] | ne | (at the end) and what about …?
+tap: 怕 | pà | to be afraid (of, that)
+tap: 玩 | wán | to play
+tap: 弄[好] | hǎo | (after a verb) done, ready
+tap: 看不到 | kàn bú dào | cannot see, cannot get to see
+tap: 賣[了]一台 | le | after a verb: it has happened
+tap: 一[台]平板 | tái | (counts machines)
+tap: 真的[要]用 | yào | to need to, to have to
+tap: 聽到 | tīngdào | to hear
+tap: 不是[這樣]的 | zhèyàng | like this, this way
+tap: 別人 | biérén | other people
+tap: 誰都 | shéi dōu | everyone, anyone at all (誰都不: nobody)
+tap: [倒]覺得 | dào | instead, on the contrary
+tap: 服裝的[流行] | liúxíng | fashion, what is in fashion
+tap: 會 | huì | will
+tap: 我[媽]三十 | mā | mum, mother
+tap: 年[前] | qián | ago
+tap: 今年[又]有人 | yòu | again
+tap: 有人 | yǒu rén | someone, some people
+tap: 不[怪]手機 | guài | to blame
+tap: 心理 | xīnlǐ | state of mind, psychology
+tap: 背面 | bèimiàn | the back
+tap: [貼]著膠帶 | tiē | to stick on
+tap: 膠帶 | jiāodài | sticky tape
+tap: 看到 | kàndào | to see
+tap: 六[點] | diǎn | o'clock
+tap: 準時 | zhǔnshí | on time
+tap: [叫]我起床 | jiào | to call, to wake (someone)
+q: 小雨為什麼說那個國中生不用換手機？ | Why did Xiǎoyǔ say that the junior-high boy did not need a new phone? | *他的手機沒壞，跟新的也差不多 | 新的只有淺藍色一種顏色 | 他媽媽怕他玩遊戲玩個不停 | 老闆說她賣得太少了
+q: 小雨覺得，那位媽媽為什麼買了平板電腦？ | In Xiǎoyǔ's view, why did the mother buy the tablet? | *她聽到全班都有，只有兒子沒有，怕他落伍 | 她問了，寫功課真的要用平板電腦 | 電子產品舊了，以後還會再流行 | 小雨告訴她，平板電腦上不能玩遊戲
+turn: g35-7 | Something of yours that is old but still works (a phone, a bicycle, a bag): a friend says you should buy a new one. What do you answer? 既然…，就…
+
+== 連續劇裡的那碗麵 | The noodles from the TV series | review
+zh:
+店名：福記牛肉麵。我點了：「主角牛肉麵」一百八十元，乾麵四十元，當季青菜三十元。等了五十分鐘。
+有一部連續劇很受年輕人歡迎，甜美的女主角每次難過，就到這家店吃一碗牛肉麵。媒體一介紹，主角的服裝就流行起來了，這家店也出名了，老闆還推出了「主角牛肉麵」。我室友迷這部連續劇迷得不得了，可是她這個月週末都要上班，只好叫我替她來吃。
+星期六上午十一點半到現場，門口已經站滿了人。印象中，連續劇裡的店很大，其實只有六張桌子。等了二十分鐘，我本來想算了。幸虧門口的桌上放滿了舊漫畫，可以殺時間。老闆說，那是旁邊的租書店收掉的時候送的，隨便看。我拿了一本，內容是一個高中生學做菜，居然很吸引人，叫到我的時候還捨不得放下。
+店裡很熱，我脫掉外套才坐下。前面兩個女生都穿著主角那種喇叭褲，連化的妝都一樣，撞衫了也很高興。麵來了，她們不吃，拿著手機拍個不停，拍到麵都涼了。牛肉麵：肉不少，湯有一點鹹，算是不錯，可是並沒有什麼特別。旁邊的小學生說：「既然來了，就點乾麵吧。」我就加點了一碗。一百八十元的牛肉麵，居然不如四十元的乾麵香。
+付錢的時候，我問老闆，主角真的在這裡吃過麵嗎？他說：「她在這裡拍了一整天，一口都沒吃，吃的是自己帶的沙拉，難怪那麼瘦。那鍋湯我可是天還沒亮就來熬的。」滿分五分，牛肉麵三分，乾麵五分，青菜四分。連續劇下個月就演完了，到時候應該不用等了。記得帶現金。
+tr:
+Name of the shop: Fújì Beef Noodles. I ordered: the "Leading Lady Beef Noodles", NT$180; dry noodles, NT$40; greens in season, NT$30. Waited fifty minutes.
+There is a TV series that is very popular with young people: every time its sweet leading lady is sad, she goes to this shop and eats a bowl of beef noodles. As soon as the media wrote about it, the leading lady's clothes came into fashion, this shop became famous too, and the owner even brought out a "Leading Lady Beef Noodles". My flatmate is crazy about this series, but she has to work every weekend this month, so she had no choice but to tell me to come and eat in her place.
+I got to the spot at half past eleven on Saturday morning, and the doorway was already full of people standing. As I remembered it, the shop in the series was big; in fact it has only six tables. After waiting twenty minutes I was ready to say forget it. Luckily the table by the door was covered with old comics to kill time with. The owner said the book rental shop next door had given them to him when it closed down, and to read whatever I liked. I picked one up. It was about a senior-high student learning to cook and, to my surprise, it drew me right in; when my turn was called I still could not bear to put it down.
+It was hot inside, and I took my jacket off before I sat down. The two girls in front of me were both wearing the kind of bell-bottoms the leading lady wears, even the make-up they had on was the same, and they were quite happy to be wearing the same thing as each other. When their noodles came they did not eat; they held up their phones and took picture after picture, until the noodles had gone cold. The beef noodles: plenty of meat, the soup a little salty; it counts as not bad, but there was really nothing special about it. The primary-school child beside me said, "Since you are here anyway, order the dry noodles." So I added a bowl to my order. The NT$180 beef noodles, would you believe it, had less flavour than the NT$40 dry noodles.
+When I paid, I asked the owner whether the leading lady had really eaten noodles here. He said, "She filmed here for a whole day and did not eat one mouthful; what she ate was a salad she had brought herself. No wonder she is so thin. And that pot of soup, mind you, I came in before it was light to simmer." Out of five points: beef noodles three, dry noodles five, greens four. The series ends next month, and by then you probably won't have to wait any more. Remember to bring cash.
+g: g35-1 | 門口已經[站滿了]人
+g: g35-1 | 桌上[放滿了]舊漫畫
+g: g35-5 | 租書店[收掉]的時候
+g: g35-6 | [居然]很吸引人
+g: g35-6 | 牛肉麵，[居然]不如
+g: g35-5 | 我[脫掉]外套才坐下
+g: g35-8 | 拿著手機[拍個不停]
+g: g35-7 | [既然]來了，[就]點乾麵吧
+g: g35-3 | 牛肉麵，居然[不如]四十元的乾麵香
+g: n13-1 | 媒體[一]介紹，主角的服裝[就]流行起來了
+g: g30-1 | 流行[起來]了
+g: n20-1 | 迷[得不得了]
+g: g32-7 | [只好]叫我替她來吃
+g: g33-2 | [幸虧]門口的桌上
+g: g29-3 | 還[捨不得]放下
+g: g33-3 | [算是]不錯
+g: g32-5 | [並沒有]什麼特別
+g: g29-1 | [連]化的妝[都]一樣
+g: g33-5 | [難怪]那麼瘦
+w: 迷 | 我室友[迷]這部連續劇
+w: 化妝 | 連[化]的[妝]都一樣
+w: 受歡迎 | 很[受]年輕人[歡迎]
+tap: 店名 | diànmíng | name of the shop
+tap: 福記 | Fújì | Fuji (the shop's name; 記 after a name marks a shop)
+tap: 點[了] | le | after a verb: it has happened
+tap: 元 | yuán | dollar (Taiwan's money)
+tap: 等[了]五十 | le | after a verb: it has happened
+tap: 部 | bù | (counts films and series)
+tap: [受]年輕人 | shòu | to get, to be given (受…歡迎: to be popular with …)
+tap: 年輕人 | niánqīngrén | young people
+tap: 這家 | zhè jiā | this (家 counts shops and companies)
+tap: 媒體[一]介紹 | yí | (一…就…) as soon as
+tap: 流行[起來] | qǐlái | (after a verb) to start to, to begin …ing
+tap: 出名 | chūmíng | to become famous
+tap: 推出[了] | le | after a verb: it has happened
+tap: 迷[得]不得了 | de | (after a verb) what comes next says how much
+tap: 這個月 | zhè ge yuè | this month
+tap: 都[要]上班 | yào | to have to
+tap: 只好 | zhǐhǎo | to have no choice but to
+tap: [叫]我替她 | jiào | to tell (someone to do something)
+tap: 十一點半 | shíyī diǎn bàn | half past eleven
+tap: 半[到]現場 | dào | to get to, to arrive at
+tap: 半到[現場] | xiànchǎng | the place itself, the spot
+tap: 站滿 | zhàn mǎn | to stand filling the place (滿 after a verb: full)
+tap: 站滿[了] | le | after a verb: it has come to be so
+tap: 印象[中] | zhōng | in (印象中: as I remembered it)
+tap: 連續劇[裡] | lǐ | in
+tap: 其實 | qíshí | in fact, actually
+tap: 等[了]二十 | le | after a verb: it has happened
+tap: 桌上 | zhuō shàng | on the table
+tap: 放滿 | fàng mǎn | to cover with, to lay all over (滿 after a verb: full)
+tap: 放滿[了] | le | after a verb: it has come to be so
+tap: 收掉 | shōu diào | to close down (a shop) (掉 after a verb: away, gone)
+tap: 隨便 | suíbiàn | as you like, freely
+tap: 拿[了]一本 | le | after a verb: it has happened
+tap: 高中生 | gāozhōngshēng | senior high school student
+tap: 叫到 | jiào dào | to call out as far as: when (my turn) was called
+tap: 店[裡]很熱 | lǐ | in, inside
+tap: 外套[才]坐下 | cái | only then, not until then
+tap: 坐下 | zuòxià | to sit down
+tap: 女生 | nǚshēng | girl, young woman
+tap: 化的妝 | huà de zhuāng | the make-up (they) had put on (化妝: to put on make-up)
+tap: 妝[都]一樣 | dōu | (連…都…) even
+tap: 撞衫了[也]很 | yě | even so, still
+tap: 她們 | tāmen | they (women)
+tap: [拿]著手機 | ná | to hold
+tap: 個不停 | ge bù tíng | without stopping, on and on
+tap: 拍[到]麵 | dào | until, to the point that
+tap: 麵[都]涼 | dōu | already, even
+tap: 都[涼]了 | liáng | cold
+tap: 算是 | suànshì | to count as, can be called
+tap: 沒有[什麼]特別 | shénme | anything (much)
+tap: 小學生 | xiǎoxuéshēng | primary school pupil
+tap: 吃[過]麵 | guò | after a verb: have done at some time
+tap: [拍]了一整天 | pāi | to film, to shoot
+tap: 拍[了]一整天 | le | after a verb: it has happened
+tap: 一口[都]沒 | dōu | (一… 都 + not) not even (one mouthful)
+tap: 那麼 | nàme | so, that (thin)
+tap: 那[鍋]湯 | guō | pot (here it counts: that pot of)
+tap: 我[可是]天 | kěshì | (for stress) mind you, really
+tap: [天]還沒亮 | tiān | the sky (天亮: it gets light)
+tap: 沒[亮] | liàng | to get light
+tap: 亮[就]來 | jiù | already, as early as that
+tap: 熬 | áo | to simmer for a long time
+tap: 熬[的] | de | (是…的) stresses when or how something was done
+tap: 滿分 | mǎnfēn | full marks
+tap: 五[分] | fēn | point, mark | word B3 L1
+tap: 三[分] | fēn | point, mark | word B3 L1
+tap: 四[分] | fēn | point, mark | word B3 L1
+tap: 下個月 | xià ge yuè | next month
+tap: 下個月[就]演完 | jiù | already, as soon as that
+tap: 演完 | yǎn wán | to come to an end, to finish being shown
+tap: 到時候 | dào shíhòu | by then, when that time comes
+tap: 不用 | búyòng | no need to
+q: 「我」為什麼到這家麵店來？ | Why did the writer come to this noodle shop? | *室友很迷那部連續劇，叫「我」替她來吃 | 「我」自己很迷連續劇裡甜美的主角 | 旁邊的小學生告訴「我」這裡的乾麵很香 | 「我」想看租書店送的舊漫畫
+q: 老闆說，主角來拍連續劇的那一天吃了什麼？ | According to the owner, what did the leading lady eat on the day she came to film the series? | *自己帶的沙拉 | 一碗「主角牛肉麵」 | 一碗四十元的乾麵 | 當季青菜
+turn: g35-3 | Two things you have eaten, or two places you have been: one famous, one not. Which was better? 不如
+
+== 田伯伯的魚 | Uncle Tián's fish | scene
+zh:
+早上五點半，花蓮港擠滿了剛回來的大船，魚市場裡都是人；田伯伯那條淺藍色的舊船才要出海，整條船只有三個人。小雨第一次出海，拿著跟店裡借來的最貴的手機，興奮得問個不停。會不會下雨，田伯伯不問手機，看看天就知道；大山說這種方式落伍了。
+「田伯伯，現在當季的是什麼魚？」「飛魚。你看，跳出來了！」小雨來不及拍，魚已經跑掉了。田伯伯說：「五十年前，就在這裡，有一條魚，你想像一下，比你還高，我拉了三個鐘頭才拉上來。」大山小聲說：「去年他說跟椅子一樣高。」小雨笑了：「那條魚像連續劇的主角，怎麼演都不會死，還越來越大。」「你們不懂。大山，你來開，一直往前就好，不知道就問，我要好好講。放鬆一點，它不是你的機車。」
+故事還沒講完，小雨看了看手機：「奇怪，這裡沒訊號，地圖打不開。大山，港口在哪邊？」「我知道。」「從海上看，山下哪裡都一模一樣，你真的知道？」大山不回答。
+田伯伯看了看太陽。「唉，太陽應該在前面，現在在右邊。你往日本開了二十分鐘。」「你害我們差一點出國！既然不知道，為什麼不問？」小雨說。大山臉紅了：「才二十分鐘，別小題大作。」田伯伯說：「海上沒有紅綠燈，也不塞車，你居然還能開錯。算了，我來開。」他看了看天：「再貴的手機，到了海上也不如太陽。再不回去，就要下雨了。」大山說：「手機說今天不會下雨。」「手機沒出過海。」
+船剛進港，雨真的下起來了。小雨看看手機，又看看天，把手機塞進了包包裡。田伯伯心情很好：「剛才講到哪裡？對了，那條魚，比這條船還長……」
+tr:
+At half past five in the morning Huālián harbour was packed with big boats that had just come back, and the fish market was full of people; Uncle Tián's old light-blue boat was only now about to put out to sea, with just three people on the whole boat. It was Xiǎoyǔ's first time out at sea, and, holding the most expensive phone, which she had borrowed from her shop, she was so excited that she asked question after question. Whether it is going to rain Uncle Tián does not ask a phone; he knows it from one look at the sky. Dàshān says this way of doing it is behind the times.
+"Uncle Tián, which fish is in season now?" "Flying fish. Look, one's jumped out!" Before Xiǎoyǔ could film it, the fish had got away. Uncle Tián said, "Fifty years ago, right here, there was a fish. Just imagine: taller than you. I pulled for three hours before I got it up." Dàshān said under his breath, "Last year he said it was as tall as a chair." Xiǎoyǔ laughed: "That fish is like the star of a TV series: however long it runs it never dies, and it keeps getting bigger." "You two don't understand. Dàshān, you steer, just keep going straight ahead, and if you don't know, ask; I want to tell this properly. Relax a little. It's not your scooter."
+The story was still not finished when Xiǎoyǔ had a look at her phone: "That's odd. There's no signal here, and the map won't open. Dàshān, which way is the harbour?" "I know." "Seen from the sea, everywhere under the mountains is identical. Do you really know?" Dàshān did not answer.
+Uncle Tián had a look at the sun. "Oh dear. The sun should be in front of us, and now it's on the right. You have been steering for Japan for twenty minutes." "You nearly had us leaving the country! Since you didn't know, why didn't you ask?" said Xiǎoyǔ. Dàshān went red: "It's only twenty minutes. Don't make a fuss over nothing." Uncle Tián said, "There are no traffic lights at sea and no traffic jams either, and you still manage, of all things, to go wrong. Forget it, I'll steer." He had a look at the sky: "However expensive it is, a phone at sea is no match for the sun. If we don't go back now, it's going to rain." Dàshān said, "The phone says it won't rain today." "The phone has never been out to sea."
+The boat had only just come into harbour when it really did start to rain. Xiǎoyǔ looked at her phone, then looked at the sky, and stuffed the phone into her bag. Uncle Tián was in a very good mood: "Where had I got to? Ah yes, that fish. Longer than this boat…"
+g: g35-1 | 花蓮港[擠滿了]剛回來的大船
+g: g35-8 | 興奮得[問個不停]
+g: g35-5 | 魚已經[跑掉]了
+g: g35-3 | 到了海上也[不如]太陽
+g: g35-4 | [再不]回去，[就]要下雨[了]
+g: g35-6 | 你[居然]還能開錯
+g: g35-7 | [既然]不知道，為什麼不問
+g: n22-4 | 你看，[跳出來]了
+g: n18-4 | 我拉了三個鐘頭[才]拉上來
+g: n13-6 | [跟]椅子[一樣]高
+g: n13-3 | 山下[哪裡都]一模一樣
+g: g24-4 | 還[越來越]大
+g: g31-3 | 你害我們[差一點]出國
+g: g33-9 | [再]貴的手機，到了海上[也]不如太陽
+w: 整 | [整]條船
+w: 跳 | [跳]出來了
+w: 它 | [它]不是你的機車
+w: 唉 | 「[唉]，太陽
+w: 害 | 你[害]我們
+w: 塞 | 把手機[塞]進了包包裡
+tap: 五[點]半 | diǎn | o'clock
+tap: 花蓮[港] | gǎng | harbour
+tap: 擠滿[了] | le | after a verb: it has come to be so (擠滿了: is packed)
+tap: 市場[裡] | lǐ | in, inside
+tap: 條 | tiáo | (counts long things: here boats and fish)
+tap: 舊船[才]要 | cái | only now, only then
+tap: 才[要]出海 | yào | to be about to
+tap: 出海 | chūhǎi | to put out to sea
+tap: [拿]著跟 | ná | to hold
+tap: [跟]店裡借 | gēn | from (the one you borrow from)
+tap: 店[裡]借 | lǐ | in, inside (店裡: the shop and its people)
+tap: 興奮[得]問 | de | so … that (what comes next says how much)
+tap: 個不停 | ge bù tíng | without stopping, on and on
+tap: 會 | huì | will
+tap: 看[天] | tiān | the sky
+tap: 飛魚 | fēiyú | flying fish
+tap: 跳[出來] | chūlái | (after a verb) out, into view
+tap: 跑掉 | pǎodiào | to get away (掉 after a verb: away, gone)
+tap: 年[前] | qián | ago
+tap: 前，[就]在這裡 | jiù | right, exactly (here)
+tap: 一下 | yíxià | (after a verb) for a moment, just
+tap: 比你[還]高 | hái | even (more)
+tap: [拉]了三個 | lā | to pull
+tap: 拉[了]三個 | le | after a verb: it has happened
+tap: 鐘頭[才]拉 | cái | only then, not until then
+tap: 拉上來 | lā shànglái | to pull up (out of the water)
+tap: 小聲 | xiǎoshēng | in a low voice
+tap: [怎麼]演都 | zěnme | however, no matter how (怎麼…都…)
+tap: 怎麼[演]都 | yǎn | to act; (of a series) to run
+tap: 演[都]不會 | dōu | (怎麼…都…) still, every time
+tap: 死 | sǐ | to die
+tap: [來]開 | lái | (before a verb) to be the one to do it
+tap: 好好 | hǎohǎo | properly, well
+tap: 講 | jiǎng | to tell, to talk
+tap: 看了看 | kàn le kàn | to have a look at
+tap: 打不開 | dǎ bù kāi | will not open
+tap: 港口 | gǎngkǒu | harbour
+tap: 哪邊 | nǎbiān | which side, which way
+tap: 海上 | hǎi shàng | at sea, on the sea | no entry
+tap: 山下 | shān xià | at the foot of the mountains
+tap: 哪裡都 | nǎlǐ dōu | everywhere
+tap: 回答 | huídá | to answer
+tap: 太陽 | tàiyáng | the sun
+tap: 開[了]二十 | le | after a verb: it has happened
+tap: 出國 | chūguó | to leave the country, to go abroad
+tap: 臉紅 | liǎnhóng | to go red in the face
+tap: [再]貴的 | zài | (再…也…) however, no matter how
+tap: 到了 | dào le | once it gets to, having reached
+tap: 海上[也]不如 | yě | (再…也…) still, even so
+tap: 再不 | zài bù | if (we) still don't | no entry
+tap: 就[要]下雨 | yào | to be about to, going to
+tap: 出過海 | chū guò hǎi | has been out to sea (出海, with 過 in the middle)
+tap: 進港 | jìn gǎng | to come into harbour
+tap: 下起來 | xià qǐlái | to start to fall (of rain)
+tap: 手機，[又]看看 | yòu | then, and also
+tap: 塞[進]了 | jìn | (after a verb) into
+tap: 塞進[了]包包 | le | after a verb: it has happened
+tap: 包包[裡] | lǐ | in, inside
+tap: 剛才 | gāngcái | just now, a moment ago
+tap: 對了 | duìle | ah yes, that's it
+tap: 船[還]長 | hái | even (more)
+q: 船為什麼往日本開了二十分鐘？ | Why did the boat head for Japan for twenty minutes? | *大山不知道船該往哪邊開，又不願意問 | 田伯伯叫大山往右邊開 | 小雨手機上的地圖是錯的 | 小雨要大山看手機上的地圖
+q: 田伯伯為什麼急著回港？ | Why was Uncle Tián in a hurry to get back to harbour? | *他看了看天，知道快要下雨了 | 小雨的手機說今天會下雨 | 他的故事已經講完了 | 魚市場快要關門了
+turn: g35-4 | A time you were nearly too late (a train, a shop about to close, homework): what did somebody say to hurry you up? 再不…，就…了

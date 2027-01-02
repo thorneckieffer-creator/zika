@@ -31,7 +31,7 @@ for (const f of styles.filter(f => existsSync(join(root, f)))) { const css = rea
   if (srcs[firstJs] !== 'js/core.js') fail('index.html: js/core.js must be the first script of the app (it defines the deck and reads the saved one)'); }
 /* what the worker fetches into its long-lived cache exists */
 for (const m of (read('sw.js').match(/const ASSET_FILES = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'\.\/([^'?]+)/g)) if (!onDiskExactly(m[1])) fail(`sw.js: ASSET_FILES names ${m[1]}, which does not exist`);
-for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/readings.js', 'data/pairs.js', 'data/levels.js', 'data/categories.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
+for (const f of ['data/course.js', 'data/words.js', 'data/grammar.js', 'data/components.js', 'data/pairs.js', 'data/levels.js', 'data/categories.js']) if (!srcs.includes(f)) fail(`index.html does not load ${f}`);
 if (!/window\.zikaStarted=true/.test(read('js/boot.js'))) fail('js/boot.js: the last line must set window.zikaStarted (index.html reports a failed start by its absence)');
 for (const f of onDisk) if (!code.includes(f)) fail(`${f} is not loaded by index.html`);
 if (code[code.length - 1] !== 'js/boot.js') fail('index.html: js/boot.js must be the last script (it starts the app once everything is defined)');
@@ -100,6 +100,18 @@ const data = name => {
 };
 const WORDS = data('WORDS'), GRAMMAR = data('GRAMMAR'), COMPONENTS = data('COMPONENTS'), READINGS = data('READINGS');
 if (READINGS && !Object.keys(READINGS).length) fail('data/readings.js: no stories');
+/* Stories (v130, js/stories.js): the texts are fetched when the screen is first opened, and a longer piece has its
+   paragraphs, its patterns inside the text, two questions with one right answer each and a line of his own to say */
+if (srcs.includes('data/readings.js')) fail('index.html: data/readings.js is loaded on demand (js/stories.js), never at start-up');
+if (READINGS && GRAMMAR) { const gids = new Set(Object.values(GRAMMAR).flat().map(g => g.id));
+  for (const l in READINGS) READINGS[l].forEach((p, i) => { const at = `data/readings.js: ${l}:${i}`;
+    if (!p.t || !p.en || !p.zh || !p.tr) fail(`${at} is not {t, en, zh, tr}`);
+    if (!p.k) { if (/\n/.test(p.zh + p.tr)) fail(`${at}: a short story is one paragraph`); return; }
+    if (p.zh.split('\n').length !== p.tr.split('\n').length) fail(`${at}: the Chinese and the English have different numbers of paragraphs`);
+    for (const g of p.g || []) if (!gids.has(g[0]) || !g[1].every(x => x[0] >= 0 && x[0] + x[1] <= p.zh.length)) fail(`${at}: a pattern (${g[0]}) that is no grammar point, or stands outside the text`);
+    for (const q of p.q || []) if (!q[0] || !q[1] || !Array.isArray(q[2]) || q[2].length !== 4 || !(q[3] >= 0 && q[3] < 4)) fail(`${at}: a question is not [question, English, four choices, the right one]`);
+    if ((p.q || []).length !== 2 || !p.y || !gids.has(p.y[0]) || !p.y[1]) fail(`${at}: a longer piece has two questions and a line of his own to say`);
+    for (const o of p.own || []) if (o[0] + o[1] > p.zh.length) fail(`${at}: what a tap says stands outside the text`); }); }
 /* the word levels and the categories (v71): every id they name is a course word, every place they name is in the list */
 { const LEVELS = data('LEVELS'), CATEGORIES = data('CATEGORIES'), ids = new Set((WORDS || []).map(w => w.id));
   if (LEVELS) {
@@ -278,10 +290,10 @@ if (WORDS && BOOKS) {
       bytes += b.length; lines += keys.length;
     }
     note(`Kate's sentences: ${lines} lines in ${Object.keys(KL || {}).length} lessons, ${(bytes / 1e6).toFixed(1)} MB (python tools/voice_say.py report says what is left)`);
-    /* a new speaker goes through playAudio, ksSay, ksRun or lsSay; only those may ask for the device's voice */
+    /* a new speaker goes through playAudio, ksSay, ksRead or lsSay; only those may ask for the device's voice */
     const may = { 'js/audio.js': /./, 'js/say.js': /./, 'js/listen.js': /^function lsDevice/, 'js/settings.js': /speakText\('歡迎你來臺灣'\)/ };
     for (const f of code) { const L = read(f).split('\n'); L.forEach((x, i) => { if (!/speakText\(|SpeechSynthesisUtterance|speechSynthesis\.(speak|cancel)\(/.test(x.replace(/\/\*.*?\*\//g, ''))) return;
-      let fn = i; while (fn > 0 && !/^(async )?function |^const \w+=/.test(L[fn])) fn--; if (!may[f] || !(may[f].test(x) || may[f].test(L[fn]))) fail(`${f}:${i + 1} asks for the device's voice itself: play a line with playAudio, ksSay, ksRun or lsSay (js/say.js)`); }); }
+      let fn = i; while (fn > 0 && !/^(async )?function |^const \w+=/.test(L[fn])) fn--; if (!may[f] || !(may[f].test(x) || may[f].test(L[fn]))) fail(`${f}:${i + 1} asks for the device's voice itself: play a line with playAudio, ksSay, ksRead or lsSay (js/say.js)`); }); }
   }
   /* coverage: strokes, components, voice packs — gaps degrade gracefully, so they are notes, not failures */
   const strokes = existsSync(join(root, 'assets/strokes.json')) ? JSON.parse(read('assets/strokes.json')) : null;

@@ -226,3 +226,269 @@
 「[放]在我家 | fàng | to put, to leave
 放[在]我家 | zài | at
 多[留] | liú | to keep
+
+## everywhere
+# A piece of two characters or more that means the same wherever it stands in the longer pieces (v130). It is used
+# where it stands on the app's own word boundaries, where no "tap:" line of the piece covers the place, and never
+# around a word of the piece's own lesson. The people who come back (tools/content/readings/00-cast.txt):
+方小雨 | Fāng Xiǎoyǔ | Fang Xiaoyu (a woman's name) | no entry
+小雨 | Xiǎoyǔ | Xiaoyu (a woman's name) | no entry
+高大山 | Gāo Dàshān | Gao Dashan (a man's name) | no entry
+大山 | Dàshān | Dashan (a man's name) | no entry
+葉明 | Yè Míng | Ye Ming (a man's name) | no entry
+謝太太 | Xiè tàitai | Mrs Xie
+謝先生 | Xiè xiānshēng | Mr Xie
+田伯伯 | Tián bóbo | Uncle Tian
+田海 | Tián Hǎi | Tian Hai (a man's name) | no entry
+# Everyday words and pieces, from the tap reader of each lesson (Book 3 Lesson 5 on). A piece that can mean
+# something else in another sentence (有人 inside 沒有人, 一下 inside 一下子, 不用, 一家) is NOT here: it gets its line in the lesson.
+團員 | tuányuán | member (of a band, a group)
+口袋 | kǒudài | pocket
+唱片 | chàngpiàn | record, album
+回信 | huíxìn | to write back
+台下 | táixià | in front of the stage, where the audience is
+歌迷 | gēmí | fan (of a singer or a band)
+表演 | biǎoyǎn | to perform; a show
+停下來 | tíng xiàlái | to stop, to come to a stop
+海報 | hǎibào | poster
+音響 | yīnxiǎng | speakers, sound system
+上樓 | shànglóu | to come or go upstairs
+聽不見 | tīng bú jiàn | cannot hear
+從來 | cónglái | ever, at any time (從來沒…過: have never …)
+地下室 | dìxiàshì | basement
+主唱 | zhǔchàng | lead singer
+訊息 | xùnxí | message
+十幾 | shí jǐ | ten and a few more, a dozen or so
+只好 | zhǐhǎo | to have no choice but to
+忘了 | wàngle | to forget
+想不起來 | xiǎng bù qǐlái | cannot recall
+說不出 | shuō bù chū | cannot get out, cannot bring oneself to say
+看不到 | kàn bú dào | cannot see, cannot get to see
+打不開 | dǎ bù kāi | will not open
+大聲 | dàshēng | loudly
+小聲 | xiǎoshēng | in a low voice
+回頭 | huítóu | to turn one's head, to look round
+便當 | biàndāng | boxed meal, lunch box
+拍手 | pāishǒu | to clap
+拍照 | pāizhào | to take photos
+下個月 | xià ge yuè | next month
+這個月 | zhè ge yuè | this month
+上星期 | shàng xīngqí | last week
+個不停 | ge bù tíng | without stopping, on and on
+專賣店 | zhuānmàidiàn | shop that sells one kind of thing only
+國中 | guózhōng | junior high school
+兒子 | érzi | son
+聽到 | tīngdào | to hear
+看到 | kàndào | to see
+別人 | biérén | other people
+誰都 | shéi dōu | everyone, anyone at all (誰都不: nobody)
+哪裡都 | nǎlǐ dōu | everywhere
+心理 | xīnlǐ | state of mind, psychology
+背面 | bèimiàn | the back
+膠帶 | jiāodài | sticky tape
+準時 | zhǔnshí | on time
+店名 | diànmíng | name of the shop
+年輕人 | niánqīngrén | young people
+這家 | zhè jiā | this (家 counts shops and companies)
+出名 | chūmíng | to become famous
+其實 | qíshí | in fact, actually
+桌上 | zhuō shàng | on the table
+高中生 | gāozhōngshēng | senior high school student
+小學生 | xiǎoxuéshēng | primary school pupil
+女生 | nǚshēng | girl, young woman
+她們 | tāmen | they (women)
+坐下 | zuòxià | to sit down
+算是 | suànshì | to count as, can be called
+滿分 | mǎnfēn | full marks
+到時候 | dào shíhòu | by then, when that time comes
+出海 | chūhǎi | to put out to sea
+飛魚 | fēiyú | flying fish
+跑掉 | pǎodiào | to get away (掉 after a verb: away, gone)
+好好 | hǎohǎo | properly, well
+看了看 | kàn le kàn | to have a look at
+港口 | gǎngkǒu | harbour
+哪邊 | nǎbiān | which side, which way
+海上 | hǎi shàng | at sea, on the sea | no entry
+回答 | huídá | to answer
+太陽 | tàiyáng | the sun
+出國 | chūguó | to leave the country, to go abroad
+臉紅 | liǎnhóng | to go red in the face
+剛才 | gāngcái | just now, a moment ago
+手上 | shǒu shàng | in the hand
+山下 | shān xià | at the foot of the mountains
+進港 | jìn gǎng | to come into harbour
+下起來 | xià qǐlái | to start to fall (of rain)
+拉上來 | lā shànglái | to pull up
+站滿 | zhàn mǎn | to stand filling the place (滿 after a verb: full)
+放滿 | fàng mǎn | to cover with, to lay all over (滿 after a verb: full)
+貼滿 | tiē mǎn | to stick all over, to cover with (滿 after a verb: full)
+演完 | yǎn wán | to come to an end, to finish being shown
+# From Book 3 Lesson 6:
+退休 | tuìxiū | to retire
+星期三 | xīngqísān | Wednesday
+上山 | shàngshān | to go up into the hills
+高爾夫球 | gāo'ěrfūqiú | golf
+特價 | tèjià | special offer, sale price
+網子 | wǎngzi | net
+老是 | lǎoshì | always, all the time
+一個一個 | yí ge yí ge | one by one
+桶子 | tǒngzi | bucket
+裝滿 | zhuāng mǎn | to fill up (滿 after a verb: full)
+拿起 | ná qǐ | to pick up
+球場 | qiúchǎng | ground, court or course for a ball game
+看不下去 | kàn bú xiàqù | cannot bear to watch any longer
+買回來 | mǎi huílái | to buy back
+每個月 | měi ge yuè | every month
+故意 | gùyì | on purpose
+用力 | yònglì | hard, with all one's strength
+直直 | zhízhí | dead straight
+農場 | nóngchǎng | farm
+找回 | zhǎo huí | to find again, to get back
+老家 | lǎojiā | the family home, where one grew up
+村裡 | cūn lǐ | in the village
+全村 | quán cūn | the whole village
+公雞 | gōngjī | cock, rooster
+喇叭 | lǎbā | loudspeaker, horn
+再加上 | zài jiāshàng | and on top of that
+鞭炮 | biānpào | firecrackers
+家家 | jiājiā | every family, every house
+走進 | zǒujìn | to walk into
+前年 | qiánnián | the year before last
+開口 | kāikǒu | to open one's mouth: to speak, to ask
+說不清 | shuō bù qīng | cannot say clearly, cannot really say
+喜不喜歡 | xǐ bù xǐhuān | to like or not (喜歡不喜歡, said short)
+明白 | míngbái | to understand, to see
+樓上 | lóushàng | upstairs
+見到 | jiàndào | to meet, to get to see
+菜葉 | cài yè | vegetable leaves
+另一個 | lìng yí ge | the other, another
+租金 | zūjīn | rent
+慢慢 | mànmàn | slowly, taking one's time
+白飯 | báifàn | plain rice, rice with nothing on it
+豆腐 | dòufǔ | tofu
+黃豆 | huángdòu | soybean
+豆子 | dòuzi | beans
+豆花 | dòuhuā | tofu pudding
+倒進 | dào jìn | to tip into, to pour into
+機器 | jīqì | machine
+香味 | xiāngwèi | smell, fragrance
+老客人 | lǎo kèrén | regular customer, customer of many years
+這幾年 | zhè jǐ nián | these last few years
+一家一家 | yì jiā yì jiā | one after another (家 counts shops and companies)
+收掉 | shōu diào | to close down (a shop) (掉 after a verb: away, gone)
+電腦 | diànnǎo | computer
+女孩子 | nǚháizi | girl
+連續 | liánxù | in a row, on end
+進來 | jìnlái | to come in
+好聽 | hǎotīng | pleasant to hear, nice
+常常 | chángcháng | often
+沒有人 | méiyǒu rén | nobody, there is no one who
+台灣 | Táiwān | Taiwan
+寫上 | xiě shàng | to write on (it), to put (words) on
+# From Book 3 Lesson 7:
+就算 | jiùsuàn | even if
+二來 | èr lái | for another, second (of two reasons)
+煮飯 | zhǔfàn | to cook (the meals)
+放學 | fàngxué | to come out of school (at the end of the day)
+早就 | zǎojiù | long since, for a long time already
+誰也 | shéi yě | anybody at all (誰也不…: nobody)
+那就 | nà jiù | then, in that case
+後門 | hòumén | back door
+下大雨 | xià dà yǔ | to rain hard, to pour
+巷口 | xiàngkǒu | the mouth of the lane, where it meets the street
+走來走去 | zǒu lái zǒu qù | to walk up and down, to wander about
+早餐店 | zǎocāndiàn | breakfast shop
+看看 | kànkan | to have a look at
+洗完澡 | xǐ wán zǎo | to finish the bath (洗澡, with 完 in the middle)
+走過來 | zǒu guòlái | to walk over, to come over
+另一頭 | lìng yì tóu | the other end
+花店 | huādiàn | flower shop
+不少 | bùshǎo | quite a lot of
+加班 | jiābān | to work overtime
+家裡 | jiālǐ | at home; the family, the household
+買菜 | mǎicài | to shop for food
+上星期天 | shàng xīngqítiān | last Sunday
+結過婚 | jié guò hūn | to have been married (結婚 with 過 in the middle: have done before)
+萬一 | wànyī | if by any chance, in case
+想來想去 | xiǎng lái xiǎng qù | to think it over and over
+上個週末 | shàng ge zhōumò | last weekend
+餐桌上 | cānzhuō shàng | at the dining table
+作文 | zuòwén | composition (a piece of writing set at school)
+題目 | tímù | topic, title (set for a piece of writing)
+九月 | jiǔyuè | September
+參考書 | cānkǎoshū | reference book, study guide
+同一個 | tóng yí ge | one and the same
+男生 | nánshēng | boy
+沒得選 | méi dé xuǎn | to have no choice (沒得 + verb: there is no … to be had)
+星期一 | xīngqíyī | Monday
+重寫 | chóng xiě | to write again
+那種 | nà zhǒng | that kind, the kind
+看來看去 | kàn lái kàn qù | to look through again and again
+給分 | gěi fēn | to give a mark, to mark
+課本 | kèběn | textbook
+不一定 | bù yídìng | not necessarily
+一種 | yì zhǒng | one kind
+誠實 | chéngshí | honest
+校門口 | xiàoménkǒu | the school gate
+各位 | gèwèi | everybody (said to the people one is speaking to)
+上台 | shàngtái | to go up on the stage, to get up and speak
+不太 | bú tài | not very, not really
+筆記本 | bǐjìběn | notebook
+照著 | zhàozhe | following, keeping to (what is written)
+站不起來 | zhàn bù qǐlái | cannot stand up
+動物 | dòngwù | animal
+天亮 | tiānliàng | daybreak, when it gets light
+問來問去 | wèn lái wèn qù | to ask again and again
+高跟鞋 | gāogēnxié | high-heeled shoes
+拉住 | lā zhù | to catch hold of (住 after a verb: fast, so that it holds)
+乾杯 | gānbēi | cheers! (to drink a toast)
+女朋友 | nǚpéngyǒu | girlfriend
+男朋友 | nánpéngyǒu | boyfriend
+# From Book 3 Lesson 8:
+拿到 | nádào | to get
+找不到 | zhǎo bú dào | cannot find
+聽不懂 | tīng bù dǒng | cannot understand (what one hears)
+聽懂 | tīng dǒng | to understand (what one hears)
+記得住 | jì de zhù | can remember, can keep in one's head
+走不動 | zǒu bú dòng | cannot walk on, cannot move from the spot
+站不住 | zhàn bú zhù | cannot stay on one's feet
+考不上 | kǎo bú shàng | cannot get into (a school, by its exam)
+當不了 | dāng bù liǎo | cannot be, cannot become
+當不上 | dāng bú shàng | cannot get to be, cannot make it as
+穿不下 | chuān bú xià | cannot get into (it is too small)
+用不到 | yòng bú dào | to have no use for, is not needed
+站起來 | zhàn qǐlái | to stand up
+說出來 | shuō chūlái | to say out loud; (of words) to come out
+下樓 | xiàlóu | to go downstairs
+上桌 | shàng zhuō | to be put on the table, to be served
+下鍋 | xià guō | to go into the pot
+打對折 | dǎ duìzhé | to give half off, at half price
+沒完沒了 | méi wán méi liǎo | to go on and on, there is no end to it
+乾乾淨淨 | gāngān jìngjìng | perfectly clean (乾淨, each half said twice)
+老實說 | lǎoshí shuō | to be honest, honestly
+這樣一來 | zhèyàng yì lái | that way, that being so (what follows is what comes of it)
+一點點 | yì diǎndiǎn | a tiny bit
+傳單 | chuándān | leaflet, flyer
+報名 | bàomíng | to sign up
+免費 | miǎnfèi | free, at no cost
+人生 | rénshēng | life (the whole of a person's life)
+主系 | zhǔxì | major (the main subject at university)
+被子 | bèizi | quilt
+沙發 | shāfā | sofa
+全班 | quánbān | the whole class
+星期二 | xīngqí'èr | Tuesday
+星期四 | xīngqísì | Thursday
+五月 | wǔyuè | May
+四月 | sìyuè | April
+老先生 | lǎo xiānshēng | old gentleman
+公文 | gōngwén | official document
+作品 | zuòpǐn | piece of work (what an artist or a student has made)
+畢業生 | bìyèshēng | graduating student
+模特兒 | mótè'ér | model (someone who shows clothes)
+合身 | héshēn | to fit (of clothes)
+附件 | fùjiàn | attachment, what is sent with a letter
+選手 | xuǎnshǒu | player, competitor
+網咖 | wǎngkā | internet café
+全場 | quánchǎng | the whole hall, everyone there
+同伴 | tóngbàn | teammate, companion
+簽約 | qiānyuē | to sign a contract

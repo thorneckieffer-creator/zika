@@ -1,0 +1,71 @@
+# The people who come back in the longer pieces of Books 2 and 3 (settled on 1 January 2027, before the first writer).
+# Invented: not the textbook's people, and nobody real. Their names use only characters met by Book 2 Lesson 1.
+# They share one old building in Taipei, so that any two of them can meet in any lesson. A piece need not have
+# them: about half do. Never contradict a fact here; add none that a later lesson would have to know.
+#
+# 方小雨  Fāng Xiǎoyǔ, she, 26, from 台南. Works behind the counter of a phone shop. Rents a room in the flat on the
+#         third floor (no lift). HABIT: writes everything into lists in a small notebook. WEAKNESS: cannot say no, so
+#         she ends up doing other people's things.
+# 高大山  Gāo Dàshān, he, 29, from 花蓮. Cook in a small noodle shop; her flatmate. HABIT: up at five every day, also
+#         on his day off; rides an old scooter. WEAKNESS: no sense of direction, and too proud to ask the way.
+# 葉明    Yè Míng, he, 20, a university student; has the smallest room in the same flat. Plays guitar in a band
+#         nobody has heard of. HABIT: always late, always on his phone. WEAKNESS: his money is gone by the tenth of
+#         the month, and he always has a new plan for getting rich.
+# 謝太太  Mrs Xiè, 63, the landlady; lives on the first floor with 謝先生, who has retired and plays golf badly.
+#         HABIT: brings food upstairs without being asked and knows everybody's business. WEAKNESS: cannot walk past
+#         a bargain, and is afraid of anything with a screen.
+# 田伯伯  "Uncle Tián" (田海 Tián Hǎi), 68, 高大山's uncle in 花蓮. Had a fishing boat all his life and now takes
+#         visitors out to sea in it. HABIT: reads tomorrow's weather from the sky and is usually right. WEAKNESS:
+#         stubborn; will not change how he does anything, and his stories grow each time he tells them.
+#
+# How they are called: 小雨, 大山, 葉明 (never 小葉), 謝太太 (房東 once 房東 is a word, Book 2 Lesson 6), 田伯伯.
+# "我" in a piece may be one of them (say who in the first lines, or sign the letter) or nobody in particular.
+# A tap on a name says who it is: the names have their lines under "## everywhere" in tools/content/story-words.txt.
+
+## What the pieces have said so far (a writer keeps to it and adds nothing that contradicts it)
+
+- 葉明's band is 「月底」 (Book 3 Lesson 5). It has a lead singer (主唱) besides him; its one known lyric is
+  「月底了，口袋空了，房東又來了」. It has played at the door of a comics fair and in the basement of a café.
+- 謝太太 collects the rent on the fifth of the month, and knows that song by heart (Book 3 Lesson 5).
+- 小雨's own phone is five years old, broken at the back and taped; she sells the least in her shop (Book 3 Lesson 5).
+- 田伯伯's boat is old and light blue and goes out from 花蓮港; his fish is bigger every time he tells it
+  (Book 3 Lesson 5).
+- 大山 once steered that boat towards Japan for twenty minutes without asking (Book 3 Lesson 5).
+- 「月底」 has existed for two years and has six songs, sent to record companies with no answer; 葉明 has been mad
+  about 五月天 since senior high, and put a poster for the café show at the first-floor door (Book 3 Lesson 5).
+- 謝太太 came to that show in make-up with two 便當 in her hand, so she does go out for 葉明's sake (Book 3 Lesson 5).
+- 小雨's phone wakes her at six (大山 is up at five); her mother wore 喇叭褲 thirty years ago; the shop lent her
+  its most expensive phone for the boat; she has been to 花蓮 and out to sea once; the shop's sign says
+  「智慧型手機專賣店」 (Book 3 Lesson 5).
+- 大山 had heard the fish story the year before, on the boat or off it (Book 3 Lesson 5).
+- 田伯伯's fish: fifty years ago, three hours' pulling; "as tall as a chair" last year, taller than 小雨 this
+  year, longer than the boat by the end of the trip (Book 3 Lesson 5).
+- The beef-noodle shop 福記牛肉麵 of the Lesson 5 review is NOT 大山's shop: its owner takes the money and makes
+  the soup himself before it is light.
+- "The elder is right after all" is spent for a while: 謝太太 and 田伯伯 should next be wrong about something.
+- 謝先生 goes up to a golf course in the hills every Wednesday; his ball always goes right, into a farmer's
+  field, and he writes 「謝」 on his balls. After the farmer's advice his shots were straighter for a month and one
+  stopped beside the hole. 謝太太 buys his balls on special offer (Book 3 Lesson 6).
+- 葉明 has a 表哥 in a bank who lent him 5,000 for a lemon-tea stand at a night market that went wrong; it is not
+  repaid. His mother no longer supports his plans. His latest plan: tomatoes paid for in advance ("your tomatoes"),
+  still only a plan. He calls 大山 and 小雨 室友 (Book 3 Lesson 6).
+- The noodle shop where 大山 works throws away vegetable leaves (Book 3 Lesson 6).
+- 大山 feeds a black stray at the back door of the noodle shop every day at two and calls it 小黑; the fruit
+  shop's 林太太 calls it 阿福, the breakfast shop's owner 蛋餅, and a flower shop has a fourth name for it. The three
+  share the cost of its bath and see to it together if it is ill; nobody adopted it. The shop's owner grumbles about
+  the dog and has never hit it (Book 3 Lesson 7).
+- 小雨 spoke at the wedding of her colleague 心怡, reading the bride's points from her notebook, the one she was
+  told not to read included; she "cannot say no" (Book 3 Lesson 7).
+- 小雨 stands nine hours a day at work. She went to a basic Japanese class as 謝太太's "second person, free",
+  failed the mid-term with 40, passed at the second try, has the best pronunciation in the class, and at last said
+  "no" to 謝太太, in Japanese (Book 3 Lesson 8). Her not being able to say no is now used twice: enough.
+- 謝太太 got 98 in that class and remembers everything, but the Japanese teacher often cannot understand her; she
+  has signed up for the advanced class. 謝先生 slept on the third-floor sofa one Tuesday night (Book 3 Lesson 8).
+- 葉明 has a major and a minor (主系, 輔系), nine courses and twenty-five credits, and plays video games all night
+  with the light on (Book 3 Lesson 8).
+- 大山 had bad marks at school, came to the noodle shop as an apprentice after military service, and was three
+  years off the pot; he cooks two hundred bowls a day and knows each regular's order. His father and his old teacher
+  both told him 行行出狀元. He says he could not find the way to a branch shop (Book 3 Lesson 8).
+- The noodle shop's owner has a daughter who set up its own delivery, and 大山 is the rider (Book 3 Lesson 9, being
+  written: see plots.md).
+- Not yet used: 小雨's notebook as a keeper of lists of her own (Lesson 9 has one page of it).

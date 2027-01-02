@@ -130,11 +130,18 @@ function ksSay(text){
   if(audioKey(k)===k){playAudio(k);ksHeard(k);return;}
   ksHush(); ksHeard(k); if(!ksPlay(k,{fail:()=>speakText(text)}))speakText(text);
 }
-/* several lines one after another, if Kate says all of them; else the device's voice says the whole */
-function ksRun(lines){
-  ksHush(); const all=()=>speakText(lines.join(''));
-  if(!lines.length||!lines.every(ksHas)){all();return;}
-  const step=i=>{if(i<lines.length)ksPlay(lines[i],{fail:()=>speakText(lines.slice(i).join('')),end:()=>{const t=KS.tok;setTimeout(()=>{if(t===KS.tok)step(i+1);},300);}});};
+/* a long text, a sentence at a time (v130, Stories): in her voice if Kate says every line of it; else the device's voice,
+   which never gets more than a sentence, because in some browsers it stops by itself in a long text. If one of her
+   clips does not come, the device's voice goes on from there. `done` when the last line has been said; not when
+   something else, or ksHush, took its place. */
+function ksRead(lines,done){
+  ksHush(); let hers=lines.length>0&&lines.every(ksHas);
+  const step=i=>{
+    if(i>=lines.length){if(done)done();return;}
+    let t=0; const next=()=>{if(t!==KS.tok)return;setTimeout(()=>{if(t===KS.tok)step(i+1);},300);};
+    const dev=()=>{hers=false;t=KS.tok;speakText(lines[i],next);};
+    if(!hers||!ksPlay(lines[i],{fail:dev,end:()=>{t=KS.tok;next();}}))dev();
+  };
   step(0);
 }
 const ksBusy=()=>KS.on&&!!KS.a&&!KS.a.paused;

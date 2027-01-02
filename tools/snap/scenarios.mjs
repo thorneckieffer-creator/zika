@@ -39,6 +39,7 @@ import tapsByhand from './taps/byhand.mjs';
 import tapsCalm from './taps/calm.mjs';
 import tapsCopies from './taps/copies.mjs';
 import tapsBackup from './taps/backup.mjs';
+import tapsStories from './taps/stories.mjs';
 
 const DAY = 86400000;
 const T0 = Date.parse('2026-11-20T09:30:00+08:00');
@@ -123,8 +124,8 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
         P5.ok(pool.every(x => x.qs.length >= 4), 'a pair of Lesson ${n} has fewer than four sentences to ask at Lesson ${n}');
         wpBegin(pool.map(x => x.p.k)); await P5.wait(); P5.ok(drillMode === 'wp' && view === 'drill', 'Which pattern? did not start on Lesson ${n}'); P5.fits('Which pattern?, the question');
         wpPick(0); await P5.wait(); P5.fits('Which pattern?, the answer'); const t = document.getElementById('vDrill').innerText.replace(/\\s+/g, ' ').slice(0, 90); wpStop(); return t;` },
-    { name: 'stories', js: `P5.ok(READINGS[P5.l] && READINGS[P5.l].length === 2, 'Lesson ${n} does not have two stories');
-        drillScope = 'lesson'; drillLesson = P5.l; rdStart(); await P5.wait(); P5.ok(RD.ln === P5.l, 'Stories did not open on Lesson ${n}'); P5.fits('Stories, the list');
+    { name: 'stories', js: `if (typeof rdLoad === 'function') await rdLoad(); P5.ok(READINGS[P5.l] && READINGS[P5.l].length >= 2, 'Lesson ${n} does not have two stories');
+        drillScope = 'lesson'; drillLesson = P5.l; rdStart(); await P5.wait(); rdRender(); P5.ok(RD.ln === P5.l, 'Stories did not open on Lesson ${n}'); P5.fits('Stories, the list');
         const out = []; for (const i of [0, 1]) { rdOpen(i); await P5.wait(); P5.fits('story ' + (i + 1)); const odd = RD.segs.filter(s => !s.p && !s.w && /[\\u3400-\\u9fff]/.test(s.t || '')).map(s => s.t);
           out.push(READINGS[P5.l][i].t + ' ' + RD.segs.filter(s => s.w).length + (odd.length ? ' · no word for: ' + odd.join('') : '')); }
         drillMode = null; go('drill'); return out;` },
@@ -138,7 +139,7 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
     { name: 'kept', js: `const d = (S.ls && S.ls.done) || lsState().done; if (!Object.keys(d).length) throw new Error('lesson ${n} practice: the listening result was not kept'); return Object.keys(d).length;`, noShot: true },
     /* v81: a word of a story that two course words are written as and read differently (種 zhǒng a kind and 種 zhòng to
        grow; 了 le and liǎo) shows one word for each reading when tapped, the one its own lesson teaches first. */
-    { name: 'a-word-written-two-ways', js: `const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = () => new Promise(r => __realSetTimeout(r, 80)), out = [];
+    { name: 'a-word-written-two-ways', js: `if (typeof rdLoad === 'function') await rdLoad(); const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = () => new Promise(r => __realSetTimeout(r, 80)), out = [];
         drillScope = 'lesson'; drillLesson = l; rdStart(); await wait();
         for (const i of [0, 1]) { rdOpen(i); await wait(); const two = x => x.ws && new Set(x.ws.map(w => w.p)).size === x.ws.length, zhong = RD.segs.findIndex(x => two(x) && x.t === '種'), k = zhong >= 0 ? zhong : RD.segs.findIndex(two); if (k < 0) continue; const x = RD.segs[k]; rdTap(k); await wait();
           const g = document.querySelector('#vDrill .rd-gloss').innerText.replace(/\\s+/g, ' ');
@@ -156,7 +157,7 @@ const lessonPractice = (n, at, points, pairs, w1, w2) => ({ name: 'lesson-' + n 
         return out;` },
     /* v82: a written form the lesson lists twice (亂 in Lesson 7) has a page for each word in its entry, each under its own
        part of speech and meaning, and a story of the lesson glosses both; before, the entry showed the later word's page only */
-    { name: 'a-word-listed-twice', js: `const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = ms => new Promise(r => __realSetTimeout(r, ms || 120)), by = {}, out = [];
+    { name: 'a-word-listed-twice', js: `if (typeof rdLoad === 'function') await rdLoad(); const l = BOOKS.find(b => b.n === 3).first + ${n - 1}, wait = ms => new Promise(r => __realSetTimeout(r, ms || 120)), by = {}, out = [];
         const bad = m => { throw new Error('lesson ${n} practice: ' + m); };
         WORDS.filter(w => w.l === l).forEach(w => (by[w.t] = by[w.t] || []).push(w)); await snLoad();
         for (const [t, ws] of Object.entries(by)) { if (ws.length < 2) continue;
@@ -782,13 +783,13 @@ export const scenarios = [
         return out;` }] },
   /* v108: an everyday word of a story (EVERYDAY, js/text.js) is one piece in every story, and its tap opens the entry of the word */
   { name: 'story-everyday', fixture: 'deck', local: unlinked, at: Date.parse('2027-02-19T09:30:00+08:00'), steps: [
-    { name: 'every-one-has-an-entry', js: `const seen = new Map(), bad = []; startDrill('story');
+    { name: 'every-one-has-an-entry', js: `const seen = new Map(), bad = []; startDrill('story'); if (typeof rdLoad === 'function') await rdLoad(); 
         for (const l of rdLessons()) READINGS[l].forEach((p, i) => { for (const s of rdSegment(p.zh, l, p.own)) if (!s.p && !s.w && !s.o && s.t.length > 1) seen.set(s.t, [l, i]); });
         for (const [t, [l, i]] of seen) { RD.ln = l; rdOpen(i); const k = RD.segs.findIndex(s => s.t === t); rdTap(k); const g = document.querySelector('.rd-gloss'); g.querySelector('.link').click(); await new Promise(r => __realSetTimeout(r, 60));
           if (dcTop() !== t || !dcIsOpen()) bad.push(t + ' opens ' + dcTop()); dcClose(); }
         if (bad.length) throw new Error('everyday words: ' + bad.join(' · ')); if (seen.size < 5) throw new Error('everyday words: only ' + [...seen.keys()]); return [...seen.keys()].join(' ')` },
     /* tools/content/story-words.txt: every place it names is a piece of its own, a tap says what it means there, and only the lesson's own words go to the hard list */
-    { name: 'said-as-it-is-meant', js: `const bad = [], out = []; let n = 0, links = 0; go('drill'); startDrill('story');
+    { name: 'said-as-it-is-meant', js: `const bad = [], out = []; let n = 0, links = 0; go('drill'); startDrill('story'); if (typeof rdLoad === 'function') await rdLoad(); 
         /* the card's three targets (the word, its speaker, its entry) lie apart, whole and in the card: at first the entry's lay over the speaker's lower third */
         const apart = t => { const g = document.querySelector('.rd-gloss'), G = g.getBoundingClientRect(), hit = [...g.querySelectorAll('.spk,.rd-entry,b')].map(e => [e, e.getBoundingClientRect()]);
           for (const [e, r] of hit) { if (r.left < G.left || r.right > G.right || r.top < G.top || r.bottom > G.bottom + 1) bad.push(t + ': ' + e.className + ' leaves the card');
@@ -797,7 +798,7 @@ export const scenarios = [
         for (const l of rdLessons()) READINGS[l].forEach((p, i) => { RD.ln = l; rdOpen(i); RD.segs.forEach((s, k) => { if (!s.p && !s.w && !s.o && s.t.length > 1) { rdTap(k); apart(s.t); } }); });
         for (const l of rdLessons()) READINGS[l].forEach((p, i) => { const own = p.own || []; if (!own.length) return; RD.ln = l; rdOpen(i); const at = RD.segs.map((s, k) => k).filter(k => RD.segs[k].o);
           if (at.length !== own.length) bad.push(p.t + ': ' + at.length + ' of ' + own.length + ' stand'); out.push(p.t + ' ' + at.length);
-          for (const k of at) { n++; const s = RD.segs[k]; rdTap(k); const g = document.querySelector('.rd-gloss').innerText; if (!g.includes(s.o.m) || !g.includes(s.t)) bad.push(s.t + ' says ' + g); apart(s.t); if (s.o.q && document.querySelector('.rd-gloss .spk')) bad.push(s.t + ' has a speaker'); if (!s.o.e && document.querySelector('.rd-gloss .rd-entry')) bad.push(s.t + ' has a link'); if (s.o.e) { document.querySelector('.rd-gloss b.dcc').click(); if (dcTop() !== s.t) bad.push(s.t + ' opens ' + dcTop()); dcClose(); } if (RD.unk.has(k) !== !!s.w || (s.w && s.w.l !== l)) bad.push(s.t + ' and the hard list'); }
+          for (const k of at) { n++; const s = RD.segs[k]; rdTap(k); const g = document.querySelector('.rd-gloss').innerText; if (!g.includes(s.o.m) || !g.includes(s.t)) bad.push(s.t + ' says ' + g); apart(s.t); if (s.o.q && document.querySelector('.rd-gloss .spk')) bad.push(s.t + ' has a speaker'); if (!s.o.e && document.querySelector('.rd-gloss .rd-entry')) bad.push(s.t + ' has a link'); if (s.o.e) { document.querySelector('.rd-gloss b.dcc').click(); if (dcTop() !== s.t) bad.push(s.t + ' opens ' + dcTop()); dcClose(); } /* a piece said as it is meant is a word of this lesson, or (a line that names it) the course word of an earlier one */ if (rdTapped().includes(s.w) !== !!s.w || (s.w && s.w.l > l)) bad.push(s.t + ' and the words he tapped'); }
           if (document.documentElement.scrollWidth > innerWidth) bad.push(p.t + ' is wider than the window'); });
         if (bad.length) throw new Error('story words: ' + bad.slice(0, 8).join(' · ')); if (n < 60 || links < 20) throw new Error('story words: only ' + n + ', ' + links + ' links'); return [out, links]` }] },
   /* v107: 填一填 on Easy always has four choices, the word among them and none twice, for every sentence there is (貨比三家不吃虧
@@ -898,7 +899,7 @@ export const scenarios = [
     { name: 'the-map-and-the-pack', js: `window.K = { ok(c, m) { if (!c) throw new Error('kate-lines: ' + m); return c; }, wait: ms => new Promise(r => __realSetTimeout(r, ms || 60)), clips: [], dev: [] };
         window.Audio = function () { const a = { paused: true, src: '', play() { a.paused = false; if (/^blob/.test(a.src)) K.clips.push(a); return Promise.resolve(); }, pause() { a.paused = true; } }; return a; };
         window.speakText = t => K.dev.push(t); window.lsDevice = (t, o, cb) => { K.dev.push((o.spk || '') + t); if (cb) cb(); };
-        KS.a = null; await Promise.all([usLoad(), snLoad(), lsLoad()]); K.ok(voiceId() === 'k' && ksOn(), 'Kate is not the voice'); await loadPack();
+        KS.a = null; await Promise.all([usLoad(), snLoad(), lsLoad()]); if (typeof rdLoad === 'function') await rdLoad(); K.ok(voiceId() === 'k' && ksOn(), 'Kate is not the voice'); await loadPack();
         K.l5 = BOOKS.find(b => b.n === 3).first + 4; const m = await ksLoad('B3-L05'), lines = Object.keys(m.ix); K.ok(lines.length === KATELINES['B3-L05'].n, 'the index and the list differ');
         K.ok(lines.every(k => ksMap().get(ksHash(k)).includes('B3-L05')), 'a line of the pack is not found by its 32 bits'); K.ok(!lines.some(k => AIDX[k]), 'a line is a word that has its own clip');
         /* press something: the voice that said the line, and nothing else did */
@@ -1663,7 +1664,7 @@ export const scenarios = [
   /* v77: every sheet, view, filter, hold and swipe the pages gained, area by area (tools/snap/taps/<area>.mjs: each
      exports {steps} and may name its own fixture, clock or storage), at the three sizes. A step taps by touch
      (__swipe, __hold) or by key (__key), as tools/snap.mjs gives them to the page. */
-  ...Object.entries({ byhand: tapsByhand, tone: tapsTone, frame: tapsFrame, backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
+  ...Object.entries({ stories: tapsStories, byhand: tapsByhand, tone: tapsTone, frame: tapsFrame, backup: tapsBackup, copies: tapsCopies, calm: tapsCalm, slips: tapsSlips, again: tapsAgain, kept: tapsKept, code: tapsCode, today: tapsToday, settings: tapsSettings, brain: tapsBrain, library: tapsLibrary, grammar: tapsGrammar, gramquiz: tapsGramquiz, mistakes: tapsMistakes, own: tapsOwn, gramknow: tapsGramknow, 'my-words': tapsMyWords, pos: tapsPos, 'known-bugs': tapsKnownBugs, spread: tapsSpread, devices: tapsDevices, pace: tapsPace, clock: tapsClock, refresh: tapsRefresh, marks: tapsMarks, fortnight: tapsFortnight, pad: tapsPad })
     .filter(([, t]) => t.steps && t.steps.length).map(([k, t]) => ({ name: 'taps-' + k, fixture: 'deck', sizes: ['phone', 'tablet', 'upright'], ...t })),
   /* scenarios from a file of one's own, to look at a screen while building it: ZIKA_SCEN=/path/to/file.mjs (its default
      export is a list of scenarios) node tools/snap.mjs run --only <name> --out <folder> */

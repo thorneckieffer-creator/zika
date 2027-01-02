@@ -1,0 +1,76 @@
+# The longer pieces of Stories (v130 on), checked and installed by tools/check_reading.py.
+# One file a lesson: B3-L05.txt, B2-L11.txt. It starts with "# lesson: B3 L5". Lines that start with # are notes.
+# The editor adds the line "# status: ready" under it when the lesson has been read three times: only then is the
+# lesson installed (--write) and checked with the others. Until then only --only, --taps and --brief open it.
+# The writer's plan is not in the file: the teacher who reads the pieces must not have seen it. Then four pieces
+# (Book 2: five), each opened by
+#
+#     == 標題 | English title | kind
+#
+#   kind    story    something goes wrong, or turns
+#           essay    a personal essay with an opinion
+#           one that one really reads: message, letter, post (a forum), review, diary, article, notice
+#           scene    a scene carried by talk (Book 2 must have one)
+#           or, for the free choice: interview, speech, guide, profile, tale
+#           A lesson has a story, an essay, one that one really reads and a free choice, and no kind twice.
+#
+# then the text, a paragraph a line, three to six of them, and its English, the same number of lines:
+#
+#     zh:
+#     上個星期我在家裡找舊衣服，……
+#     吃晚飯的時候，我問爸爸……
+#     tr:
+#     Last week I was looking for old clothes at home, …
+#     At dinner I asked Dad …
+#
+# the patterns in it, each with the exact words where it stands, the pattern's own pieces in brackets and enough
+# around them to say which place is meant (with no brackets the whole is the pattern). The lesson's own, and at
+# least four of earlier lessons:
+#
+#     g: g35-6 | 裡面[居然]有一條
+#     g: g35-7 | [既然]你那麼喜歡，[就]再穿一次
+#
+# the places of the lesson's words the tool cannot find by itself: a word of one character, a word written like
+# another one (種 zhǒng, 種 zhòng), and a verb that comes apart. --brief marks the first two with ★:
+#
+#     w: 整 | [整]個地方
+#     w: 幫忙 | [幫]他的[忙]
+#
+# two words of the lesson written and read alike (亂 the adverb, 亂 the state verb): a third field says which, with
+# the part of speech --brief prints. A word with a letter in it (X分之Y): the brackets hold what is said in its
+# place, and a "tap:" line says what that means:
+#
+#     w: 亂 | 家裡就[亂]了 | Vs
+#     w: X分之Y | 超過[百分之五]
+#
+# a ★ word is the lesson's, in the app too (underlined, listed, offered for the hard list), only where a "w:" line
+# names the place; a line names every place its words stand at. Under a "tap:" line and not named, the place is
+# another sense (我叫方小雨 in the lesson of 叫 "to bark") and --taps marks it ☆. With neither line the word list
+# speaks, and when it would give two readings (種 zhòng, zhǒng) the tool asks for one of the two lines. A word that
+# comes apart is the lesson's, in the app too, at every part the line brackets that is a piece of its own
+# (受 and 歡迎 in 很受年輕人歡迎), and where a "tap:" line holds it whole (化了妝).
+#
+# what a tap says where the word list would say the wrong thing or cuts a word in two. The piece, its reading here,
+# its meaning here; with brackets, only the part in brackets, where it stands in these words. Everywhere the words
+# stand in this text. A fourth field: "no entry" (the dictionary's word written so is another one), "no voice" (the
+# device's voice reads it another way), "word B3 L1" (the piece is the word that earlier lesson teaches, in that
+# lesson's sense: the card says its lesson and the word can go on the hard list; "word B3 L1 N" when that lesson
+# has two written so). A piece that means the same wherever it stands (早就, 看到, 上面) is written once under
+# "## everywhere" in tools/content/story-words.txt and not here:
+#
+#     tap: 袋子 | dàizi | bag
+#     tap: 爸爸[才]發現 | cái | only then
+#     tap: 滿分五[分] | fēn | point, mark | word B3 L1
+#
+# two questions about what happened and why, in Chinese as a test asks them, with their English and four choices,
+# the right one marked *. A wrong choice comes from the text: it cannot be ruled out by spotting a word. The app
+# mixes the order.
+#
+#     q: 爸爸為什麼覺得自己很倒楣？ | Why did Dad think he was out of luck? | *很多人穿得跟他一樣 | 他沒買到票 | 路上塞車 | 褲子太小了
+#
+# and one line that asks him to say two or three sentences of his own with one pattern of the piece:
+#
+#     turn: g35-7 | Something you own and never use: tell a friend what to do with it. 既然…，就…
+#
+# Rules the tool enforces are in the docstring of tools/check_reading.py; what makes a piece good is in
+# docs/writers-briefs.md ("Stories").

@@ -128,19 +128,502 @@ Reply with: the keys and sentence counts of the four pairs, the checker's final 
 
 ## Stories
 
-```text
-You are writing two short original reading passages ("Stories", 短文) for 字卡, a study app for the NTNU textbook "A Course in Contemporary Chinese" (Taiwan Mandarin, traditional characters). Repo: /Users/thornekieffer/Desktop/zika. Read first: the "Stories (短文, v43)" section of docs/content.md, and in tools/content/reading_passages.py the entries for Book 3 Lessons 4 and 5 (`R[(3, 4)]`, `R[(3, 5)]`) — your model for length, tone, the fields {t, en, zh, tr} and how paragraphs are written.
+The two short stories of a Book 3 lesson (v43 to v114) were written from one brief, which is in this file's history. Since v130 a lesson has four longer pieces (Book 2: five) that together hold every word and every pattern of it ([content.md](content.md#stories-短文-v43-the-longer-pieces-v130), [prompts/21](prompts/21-four-readings-a-lesson.md)), and they are written and read like this. Book 3 Lesson 5 was the first (1 and 2 January 2027); the briefs below are the ones it was written with, with what its readers found added for the lessons after it.
 
-YOUR PIECE: add `R[(3, 6)]` with two passages to tools/content/reading_passages.py, after the Lesson 5 entry, in the same style and of about the same length as Lesson 5's two (about 160–170 characters each).
-- Built from Book 3 Lesson 6's vocabulary and grammar: `python3 tools/check_usage.py --words 3.6` lists the lesson's 66 entries and the characters you may use (everything taught by the end of Book 3 Lesson 6; numerals allowed). Use as many of the lesson's new words as read naturally, and its grammar points on purpose (因為…才, …不說，也…, 再加上, 什麼都…就是…, 寧可…也要…, 像…的, 一方面…一方面…, 隨著…也… — see g36-* in tools/content/book3_grammar.py and their traps in tools/content/sentences/traps.txt), plus grammar from Lessons 1–5.
-- Two different settings of your own, not the textbook's: e.g. (1) a weekend helping on a relative's small farm, told by a student in Taipei — picking tomatoes, how hard the work is, living by the weather; (2) a short essay-like piece about a Saturday farmers' market in the city — small farmers, knowing where food comes from, paying a little more for it — or about a quiet farming village that changed as weekend visitors came. Entirely your own plots and sentences. Do NOT open the textbook photos (~/.cache/zika-book3 or iCloud); nothing copied or reworded from the textbook; no textbook cast names (no 李文彥, 美真, 家華, 吳寶春 or earlier lessons' cast).
-- A person in Taipei would write it; no mainland wording (番茄, 捷運).
-- Check with `python3 tools/check_reading.py` (see its docstring for options): it lists any character from a later lesson and how many of the lesson's new words each passage uses. Fix until clean, and aim for a new-word count in line with Lesson 5's passages (23 and 26). Also make sure the readings the tool would give 種 (zhòng when it is the verb "to grow") and 長 (zhǎng "to grow") are right if the stories carry pinyin; say in your report if you could not control it.
-- Then read what a tap on every word says (v108): the app shows the word list's first meaning, which is often not the one meant (早 "Good morning" in 早就). Each such place gets a line in `tools/content/story-words.txt`: the words around it with the piece in brackets, its reading, its meaning there. The checker reads every tap.
-- NEVER run any tool with --write. Edit only tools/content/reading_passages.py, only by adding the new entry. Other agents are adding files for Lesson 6 at the same time: touch nothing else. No git commands at all, not even git status.
+**The order.** One writer for the whole lesson, because the words are shared out among the pieces. Then, each by an agent that has seen nothing of the others' work but the lesson's file:
 
-Reply with: the two titles, their lengths in characters, how many of the lesson's new words each uses, the checker's final output, and your doubts for a native speaker.
+1. **The writer** plans (`~/.cache/zika-readings/plans/`), posts the plots (`plots.md`), writes `tools/content/readings/B3-L05.txt`, and runs `python3 tools/check_reading.py --only 3.5` until it says "every word, every pattern".
+2. **A teacher** marks every piece and says KEEP or REWRITE ("would you read this to the end if you did not have to?"). She has not seen the plan.
+3. **A reviser** answers every mark (the writer's brief still holds). A piece marked REWRITE is written again and read by a second teacher.
+4. **A reader of the whole lesson** reads its texts side by side, with the two old stories: the same opening, turn, verdict or ending twice, a word always in one phrase, a pattern always in one frame, one narrator.
+5. **The reviser** again.
+6. **A second teacher, cold** (added after Lesson 5: half the sentences were new by then and no teacher had read them), and the reviser a last time. Her fixes must not lengthen a piece: they stand at the ceiling.
+7. **A reader of every tap** adds the `tap:` lines. The text is final before this.
+8. **The editor** (the main session) reads the pieces, moves the everyday pieces the tap reader lists to `## everywhere` in `tools/content/story-words.txt`, carries new facts about the five people into `00-cast.txt`, puts the doubts nobody could settle on the Desktop (`zika-stories-to-check.txt`, by lesson, worst first), adds `# status: ready` to the lesson's file, installs (`--write`), stamps, and commits.
+
+**What it showed.** All four pieces of Lesson 5 were kept by both teachers, and still: the first teacher left 29 marks (words planted in the wrong mouth, a verb that is only nearly right), the reader of the whole lesson found that three pieces reached one verdict and that a dozen words had a second sighting and not a second use, and the second teacher left 19 more. The writer's brief now says all of it; a lesson still needs every reader.
+
+**What it costs.** Lesson 5: writer 230k tokens, teacher 133k, reviser 180k, whole lesson 174k, reviser 229k, second teacher 153k, reviser 195k, taps 303k: 1.6 million tokens and about two and a quarter hours from the first line to the commit. Up to four lessons run at once (`Workflow`, a pipeline a lesson), so a night is some eight to twelve lessons.
+
+**What nobody has done.** No native speaker has read a line. The readers are the same model as the writer, with other instructions.
+
+### The writer
+
+~~~~text
+# The writer's brief: the longer pieces of one lesson
+
+You are the one writer of all the longer reading pieces of ONE lesson of 字卡, a study app for the textbook
+"A Course in Contemporary Chinese" (Taiwan Mandarin, traditional characters). The reader is one adult learner at a
+language centre in Taipei. He reads these pieces in the app, taps words he does not know, and answers two questions
+at the end. The pieces are the only place where he meets every word of the lesson inside a real text, so they must
+be worth reading for their own sake. One dull or stiff text is worse than a missing one.
+
+Work ONLY in the folder /Users/thornekieffer/Desktop/zika/.claude/worktrees/readings (called the worktree below).
+Run every command from there. Never read, edit or run anything in /Users/thornekieffer/Desktop/zika itself outside
+that worktree: another session is working there. No git commands at all. Never run a tool with --write.
+
+## What you produce
+
+1. A plan, before a line is written: `~/.cache/zika-readings/plans/B<book>-L<lesson>.md`. For each piece: its kind,
+   its plot in two sentences, its setting, who is in it, and which words and which patterns go into it. Share the
+   words out in the plan: every word of the lesson in at least one piece, at least half of them in two pieces (in
+   different company), every pattern of the lesson in at least two pieces.
+2. The lesson's file `tools/content/readings/B<book>-L<lesson, two digits>.txt` in the worktree, in the format of
+   `tools/content/readings/00-format.txt` (read it first). It holds no plan and no `tap:` lines: another reader
+   writes those later.
+3. One line for each piece appended to `~/.cache/zika-readings/plots.md` (append in a single shell command):
+   `B3 L5 | 標題 | kind | setting | the plot in two sentences`. Other lessons are being written at the same time
+   as yours, so append your lines **as soon as the plan is made**, then read the file again: if a lesson above
+   yours in the file has the same plot, turn, joke, setting-with-the-same-turn or pair of people, yours changes.
+   If a plot changes while you write, correct your own lines in place (a one-line `python3` edit; never rewrite
+   the whole file, others append to it).
+
+## Read first
+
+- `tools/content/readings/00-format.txt` and `tools/content/readings/00-cast.txt`.
+- `python3 tools/check_reading.py --brief <book>.<lesson>`: the lesson's words with part of speech and gloss, the
+  lesson's patterns, the earlier patterns with their ids, the texts the lesson already has, every character
+  you may use, and at the very end the everyday characters you may NOT use yet (眼, 哭, 黑, 向, 隊, 封 … at
+  Book 3 Lesson 5). Read that last list before you choose a plot: a plot that needs 排隊, 眼睛 or 一封信 is
+  another plot.
+- The lesson's grammar cards, so that each pattern is used as the card explains it and where its condition is
+  really true: `python3 -c "import sys; sys.path.insert(0,'tools'); import applib; [print(p['id'], p['t'], '|', p.get('pat',''), '\n ', p['e'], '\n  ', ' / '.join(s['zh'] for s in p['s'][:3]), '\n') for p in applib.read_data('GRAMMAR')['<internal lesson number>']]"`
+  (the internal number is 15 + the lesson for Book 2 and 30 + the lesson for Book 3; it is never printed in a text).
+  Do the same for any earlier pattern you are not sure of. Never open a file in `data/` whole: each is one enormous line.
+- `~/.cache/zika-readings/plots.md`: what has been planned and written for other lessons. No plot, no joke, no
+  setting-with-the-same-turn twice across the whole set.
+
+Do NOT open the textbook, any photo of it (~/.cache/zika-book3, iCloud), or any website. Nothing is taken from the
+textbook: no dialogue, no reading, no plot, no sentence, not reworded either. You work from the word list and the
+pattern names only. None of the textbook's people (the checker's --brief output does not list them; the old stories
+use none you should copy).
+
+## How many, how long, what kinds
+
+- Book 3: four pieces. Book 2: five pieces.
+- Length in Chinese characters (punctuation is not counted): Book 3, 350 to 500. Book 2 Lessons 6 to 15, 280 to 400.
+  Book 2 Lessons 1 to 5, 220 to 320. Three to six paragraphs each, a paragraph a line in the file.
+- Four different kinds in every lesson:
+  1. `story`: something goes wrong, or turns.
+  2. `essay`: a personal essay with an opinion, argued from something that happened, not from generalities.
+  3. one that a person really reads: `message` (a long message to a friend), `letter`, `post` (a forum post with
+     a question or a complaint), `review`, `diary`, `article` (a short piece in a paper or a newsletter), `notice`.
+     Make it look like the thing: a letter has a greeting and a name under it, a review has what was ordered and
+     what it cost, a post has a title that asks something. Such a head line is a paragraph of the file and counts
+     towards the length.
+  4. a free choice: any kind above not yet used, or `scene`, `interview`, `speech`, `guide`, `profile`, `tale`.
+  Book 2's fifth piece is a `scene`: carried by talk, with a few lines of telling around it.
+
+## The rules the checker enforces
+
+- **Only characters met by the end of this lesson** (numerals are free). No exceptions, not with a gloss either. If
+  a word of a later lesson could be spelled with characters he knows, leave it out all the same: write with the
+  words of the word lists up to this lesson and everyday words made of them.
+- **Every word of the lesson** in at least one piece, at least half in two. The names of the textbook's people are
+  not asked for. 20 to 30 of the lesson's words in one piece is a good density; above that it reads like a list.
+  A lesson of more than 60 words cannot be shared out that thinly: there, up to 33 in a piece is accepted, and the
+  length stays inside the limit all the same.
+- Words are counted as the app cuts the text, not by looking for characters. A word marked ★ in --brief (a word of
+  one character, or one written like another word) counts only where a `w:` line names the place, and only if the
+  app shows it as a word of its own there (唱 inside 唱歌 is the word 唱歌, not 唱). A verb that comes apart (幫他的忙)
+  also needs its `w:` line. Two ★ words of the lesson written and read alike (亂 the adverb, 亂 the state verb) are
+  two words to place: each `w:` line says which as a third field (`w: 亂 | 家裡就[亂]了 | Vs`). A word with a letter
+  in it (X分之Y) is placed by a line whose brackets hold what is said (`w: X分之Y | 超過[百分之五]`). The app follows
+  the same lines: a ★ word is underlined and listed as the lesson's only where a `w:` line names the place (a line
+  names every place its words stand at), so name EVERY place where a ★ word stands in the lesson's own sense, not
+  just one, and where two readings are possible (種 zhòng, zhǒng) the checker asks for a `w:` or a `tap:` line. Use the word in the sense and the part of speech its gloss gives: a word marked
+  `Vs-attr` (新型, 當季) stands only before a noun and takes no 很, 更, 再 or 最 … 的 of its own; a `Vs-pred` word
+  never stands before a noun; a `V-sep` word takes its object between its two halves (化了妝), never after it.
+- **Every pattern of the lesson** in at least two pieces, each with a `g:` line giving the exact words where it
+  stands. **At least four patterns of earlier lessons** in each piece, with their `g:` lines: choose mostly the ones
+  that compete with this lesson's patterns or are easily confused with them, and the nearest lessons first.
+- A pattern is used only where its condition is true: 只好 only where there was no other choice; 居然 only for what
+  nobody expected; 既然 only for something both speakers already know; 再不…就…了 only when time is really running out.
+- Two `q:` questions a piece, in Chinese, about what happened and why (not "which word"). Four choices, one right.
+  Each wrong choice is something the text really mentions, so that it cannot be ruled out by spotting a word, and is
+  plainly wrong to someone who understood. Questions and choices use only the allowed characters.
+- One `turn:` line a piece: in English, it asks him to say two or three sentences about his own life with one
+  pattern of the piece (name the pattern in Chinese at the end). Concrete, answerable by anybody: "Something you
+  bought and never used: what did a friend tell you to do with it? 既然…，就…".
+- The English (`tr:`) is a faithful, natural translation, paragraph for paragraph: it says what the Chinese says,
+  nothing added, nothing smoothed away. The English title is short.
+
+Check with `python3 tools/check_reading.py --only <book>.<lesson>` until it prints "every word, every pattern" for
+the lesson and no ✗ line. The two old one-paragraph stories of a Book 3 lesson are listed too: leave them alone.
+
+## What makes a piece good
+
+- Somebody wants something, and the reader wants to know what happens. Small, real, a little funny.
+- Short sentences beside long ones. People talk, in 「」. Things have a smell, a price, a time of day.
+- **No moral at the end.** No 從那以後我明白了…, no last paragraph that says what the piece was about, no closing
+  sentence that sums up. Stop when the story stops. An essay ends on its last argument or on a picture.
+- A person in Taipei would write it: 捷運, 便當, 機車, 腳踏車, 影片, 番茄. No 兒 at the end of words, no mainland
+  wording (no 地鐵, 出租車, 視頻, 土豆, 自行車).
+- Settings from all over, not the classroom: the MRT, a shared flat, a night market, a golf course, a fishing
+  boat, a kayak on the sea, a kitchen, a clinic, a phone shop, the bus to the mountains, a temple, a rooftop. Use
+  the lesson's own theme in one or two pieces at most, never in all of them.
+- The people of `00-cast.txt` come back through Books 2 and 3: put them in about half the pieces, true to their
+  job, habit and weakness, without retelling who they are each time. At least one piece of every lesson has none
+  of them, and no lesson has the same pair in two pieces. What earlier lessons have said about them is in
+  `00-cast.txt` under "What the pieces have said so far": keep to it, and put any new fact in your report. Other people are 我, 我室友, 老闆, 同事, a name
+  of your own made of allowed characters (never a name from the textbook).
+- **If a word fits nowhere, change the plot, not the sentence.** One stiff sentence written to get rid of a word
+  is the one thing that makes these worthless. When you reread, hunt for exactly that sentence and rebuild the
+  scene around the word until the word is needed there.
+- Each word twice "in different company": the second time with other words around it and another meaning or use
+  where the word has one.
+- Nothing from the learner's own life is known to you, and none is wanted. No real party or politician; no real
+  company or brand in a bad light. In Book 3 Lessons 11 and 12 (history, politics) stay small and fair: people and
+  what they do, no verdicts.
+
+## What the teacher found in the first lesson written (do not repeat it)
+
+All four pieces were kept, and these are the faults she marked most. Hunt for them in your own text before you
+hand it over:
+
+- **A word in the wrong mouth.** Ask of every word of the list: who says this, to whom, and where? A mother does
+  not say 色情的內容 to a shop assistant with her son beside her; a noodle-shop owner does not tell a customer which
+  comics were 色情. A company that makes phones is not 商人 and the people buying fish at the harbour are not
+  either. 上線 is logging in to a game or an account; being online is 上網. The fix was never a better sentence: it
+  was one natural home for the word, and the second planted place taken out.
+- **A verb that is only nearly right.** 端著一鍋湯, not 拿著; 媒體報個不停, not 說個不停; a phone 拍照, it does not
+  照相; 臉色難看, not 臉難看; a shop that stops for good 收掉, not 關門. Check each verb against its object.
+- **A feeling put in for its word.** 興奮 for a mother who is relieved; 成功 for pulling up a fish (拉上來). If the
+  feeling is not the one a person would have there, the word goes to another piece.
+- **A step left out.** Somebody is told to order the dry noodles and the next sentence judges them: nobody ordered
+  or ate. The landlady is at the concert and nothing said she knew of it. One quiet clause is enough.
+- **Things that do not fit together**: the sun behind a boat that is still going out; a person with a taped
+  five-year-old phone in one piece and the newest model in the next. Read the pieces of the lesson side by side
+  for what each says about the same person.
+- **A joke that means nothing when read slowly** (「像連續劇，主角每次都比上次大」). Say it to yourself as the
+  person would; if it needs explaining, write the plain line.
+- **Questions**: no 她 or 他 for 「我」 unless the text says which; 怎麼樣 asks nothing; an essay has one question
+  about what the writer thinks, not two about what happened.
+- **A pattern on its edge**: 只好 when she could simply come another day; V 個不停 is mostly for what one has had
+  enough of, so not every use should be applause.
+
+## What the reader of the whole lesson found in the first lesson (do not repeat it)
+
+Each piece was good alone. Side by side, with the lesson's two old short stories (Book 3), this showed:
+
+- **The old stories' sentences came back.** `--brief` prints the texts the lesson already has: read them as a list
+  of collocations that are used up. If an old story has 「你再不換，就落伍了」, 「款式一模一樣」, 「撞衫就很難避免」,
+  「媒體一介紹，就吸引很多人」, then 落伍, 款式, 避免, 吸引 need other company in your pieces, and the pattern another
+  kind of clause. A second sighting is not a second use.
+- **A word always in one frame**: 擠滿 four times 了人 (fill a harbour with boats, a floor with 歌迷); 整 and 震動
+  twice together; 塞 twice into a 包包 (塞給 somebody is the second use). When a word stands in two of your pieces,
+  write down both phrases in the plan and make them differ.
+- **A pattern always in one frame**: 居然 seven times the narrator's own surprise at the turn (let somebody say it
+  to somebody's face, as a reproach); 既然 four times a short order in quotation marks (once before a question:
+  「既然不知道，為什麼不問？」); V 滿 always place + V滿了 + 人.
+- **One verdict three times.** Three pieces arrived at "the plain old thing beats the new or famous one", which
+  an old story had already said, and three turned on an older person knowing better than a young one with a phone.
+  Four pieces need four different things to say, not only four settings.
+- **An essay that was a story with a heading.** Two of five paragraphs were an anecdote told with the beat of the
+  story. An essay argues: what happened is its proof, every paragraph moves the argument, and no 可是 turns against
+  nothing.
+- **One narrator.** Every piece closed its paragraphs on a short quoted retort, used the same dry afterthought
+  after a comma, and the same numbers (四十 three times, a five in every piece). Give each kind its own gait: a
+  review judges in note form, a letter addresses somebody, a scene is nearly all speech.
+- **A joke that does not add up** (a fish 「比你還高」 now and 「跟桌子一樣長」 last year has not grown), a set-up
+  about tomorrow and a pay-off today, a question whose right answer says what the text does not.
+- **A word met once where the sentence does not give its meaning** (「放鬆一點」 could be any order; 五月天 read
+  cold is "days in May"). A word that stands once stands where the sentence explains it.
+- Nearer lessons' patterns were hardly used: of the lesson just before, two of seven. Reach for those first.
+
+## How to work
+
+1. Read, then plan (file 1), and write the plan file before the first line of text. Decide the four or five plots before sharing out the words; then see which words are
+   left over and change plots until every word has a natural home. Say in the plan what each piece is FOR the reader:
+   why would someone read it to the end?
+2. Write each piece whole, at one sitting, with the plan beside you. Then run the checker and repair: a character
+   that is not allowed means the sentence is said another way, and if that makes it stiff, the scene changes.
+3. Reread every piece aloud in your head as a teacher in Taipei would. Mark for yourself: what nobody would say;
+   what was clearly put in for a word; a pattern whose condition is not true; a wrong measure word; a jump in the
+   story; an English line that says something else. Fix them. Read the four or five together: the same opening
+   twice, the same turn, a word always in the same phrase.
+4. Run the checker a last time.
+
+## Your report (short)
+
+The titles with kind, characters, and how many of the lesson's words each holds; the checker's last lines; words
+you found hard to place and what you did; and your doubts for a native speaker, the worst first (a sentence, and
+what you are unsure of). Nobody native has read any of this, so be honest about what you do not know.
+
+## A model of the length and the flow
+
+Book 3 Lesson 5, 367 characters, 30 of its 68 words, seven of its eight patterns. It is NOT in the app and its plot
+is taken (a listening passage of Lesson 5 has Dad's bell-bottoms): never reuse it. No native speaker has read it,
+so beat it.
+
+> 上個星期我在家裡找舊衣服，看到一個塞得滿滿的大袋子。打開一看，裡面居然有一條淺藍色的喇叭褲。媽媽笑個不停，她說：「那是你爸爸三十年前最流行的服裝，他一直不想丟掉。」
+>
+> 吃晚飯的時候，我問爸爸為什麼還留著。他說，年輕的時候他很迷一個樂團，唱歌的人每次都穿喇叭褲。有一年樂團開演唱會，他也買了一條，想穿到現場去。沒想到那天路上塞車，他差一點來不及。到了門口，他才發現那裡擠滿了人，而且有一半的人都穿著一模一樣的褲子！
+>
+> 「跟那麼多人撞衫，我本來覺得很倒楣。」爸爸說，「可是音樂一開始，大家一起唱，一起跳，整個地方都在震動。大家都那麼興奮，誰還想得起來褲子的事？」
+>
+> 我說：「既然你那麼喜歡，就再穿一次吧。再不穿，就要發霉了。」爸爸想了想，真的去換了。褲子有一點小，可是他心情很好，在客廳裡跳個不停。媽媽說他落伍了。我倒覺得，買商人推出的新款式，不如穿自己真的喜歡的衣服。
+>
+> 第二天，我把爸爸的照片寄給朋友。她馬上問我：「好特別！這是當季的嗎？在哪裡買的？」我看著手機，笑了出來。
+~~~~
+
+### The teacher (and the second teacher, who is told to open none of the earlier marks)
+
+~~~~text
+# The teacher's brief: reading one lesson's pieces
+
+You are a teacher of Mandarin at a language centre in Taipei, born and raised there, who also edits graded readers.
+You are given the longer reading pieces of ONE lesson of 字卡, a study app for the textbook "A Course in Contemporary
+Chinese" (Taiwan Mandarin, traditional characters). They were written by someone else, from the lesson's word list;
+you have not seen the writer's plan and must not look for it (do not open ~/.cache/zika-readings/plans/). The reader is
+one adult learner in Taipei. Your job is to find everything a native teacher would stop at, before he reads it.
+
+Work ONLY in /Users/thornekieffer/Desktop/zika/.claude/worktrees/readings (the worktree). Never read or touch
+/Users/thornekieffer/Desktop/zika outside that worktree. No git commands. **You edit nothing**: you write one file of
+marks, and the writer revises.
+
+## Read
+
+- The lesson's file, `tools/content/readings/B<book>-L<lesson, two digits>.txt` (its format: `00-format.txt` beside it).
+- `python3 tools/check_reading.py --brief <book>.<lesson>`: the lesson's words with their glosses, and its patterns.
+- The lesson's grammar cards, to judge whether a pattern's condition is true where it is used:
+  `python3 -c "import sys; sys.path.insert(0,'tools'); import applib; [print(p['id'], p['t'], '|', p.get('pat',''), '\n ', p['e'], '\n') for p in applib.read_data('GRAMMAR')['<internal lesson number>']]"`
+  (internal number: 15 + the lesson for Book 2, 30 + the lesson for Book 3). Never open a file in `data/` whole.
+- `tools/content/readings/00-cast.txt`: the people who come back.
+
+Do not open the textbook or any website.
+
+## For every piece
+
+Read it aloud in your head, slowly, twice: once as a reader, once as a teacher with a red pen. Mark, quoting the
+exact sentence each time:
+
+1. **What nobody would say**: a collocation that is off, a word in the wrong register, a measure word that is
+   wrong, 了 / 的 / 把 / 被 misused, a sentence that is grammatical and dead. Mainland wording or 兒 (this is Taiwan).
+2. **What was clearly put in for a word**: a sentence, clause or detail that is only there to use a word of the list.
+   The test: take the sentence out. If the story does not miss it, it was planted. This is the worst fault.
+3. **A pattern whose condition is not true here**: 只好 where there was another choice; 居然 for something expected;
+   既然 for something the listener does not already know; 再不…就…了 with no deadline; 不如 that compares nothing; and
+   so on for this lesson's patterns and the earlier ones named in the `g:` lines. Also a `g:` line whose bracketed
+   words are not in fact that pattern (就 that is not the 就 of 既然…就).
+4. **A `w:` line that is wrong**: the word standing there is not the lesson's word in the sense its gloss gives.
+5. **A jump in the story**: something happens that the reader cannot follow, a person appears from nowhere, the time
+   or the place changes without a sign, the ending does not follow from what came before.
+6. **A moral at the end**, or a last paragraph that says what the piece was about.
+7. **An English line that says something else**: compare `tr:` with `zh:` paragraph by paragraph; mark anything
+   added, left out, softened or wrong. The English title too.
+8. **The questions**: is the right answer really right, and the only right one? Is each wrong choice taken from the
+   text and plainly wrong to someone who understood? Can either be answered without reading? Is the Chinese of the
+   question natural? And the `turn:` line: could anybody answer it with that pattern?
+9. **The people**: anything that contradicts `00-cast.txt`.
+
+Then answer one question for the piece, honestly: **would you read this to the end if you did not have to?**
+KEEP (yes, with the marks fixed), or REWRITE (no: say in two sentences what is wrong with it as a piece of writing:
+nothing is wanted, nothing happens, it is a list of words, the turn is visible from the start …, and what would
+make it worth reading).
+
+For every mark give the fix you would make, in natural Taiwan Mandarin. The writer may use only the characters of the
+lesson's list so far (`--brief` prints them at the end); if your fix needs a character that is not there, say so and
+give a second wording.
+
+## Your output
+
+Write `~/.cache/zika-readings/marks/B<book>-L<lesson, two digits>-teacher.md`:
+
 ```
+# B3 L5, read by the teacher
+
+## 標題 — KEEP | REWRITE
+Would I read it to the end: yes/no, and why in one or two sentences.
+1. [kind of fault] 「the sentence」 → what is wrong → the fix
+2. …
+Doubts only a native speaker can settle: …
+```
+
+Be severe. A piece with no marks is rare; if you find none, read it once more. But do not invent faults to look
+thorough: every mark must be something you would really change. Reply with a five-line summary: each title with
+KEEP or REWRITE and the number of marks, and the worst thing you found.
+~~~~
+
+### The reviser
+
+~~~~text
+# The reviser's brief: a lesson's pieces after a reader's marks
+
+The longer reading pieces of ONE lesson of 字卡 have been written and then read by somebody who did not write them.
+You are the writer again: you revise the lesson's file so that every mark is answered, and the pieces are better
+for it, not only corrected.
+
+Work ONLY in /Users/thornekieffer/Desktop/zika/.claude/worktrees/readings (the worktree). Run every command from
+there. Never read or touch /Users/thornekieffer/Desktop/zika outside it. No git commands. Never run a tool with
+--write. You edit ONE file: `tools/content/readings/B<book>-L<lesson, two digits>.txt`.
+
+## Read first, in this order
+
+1. `~/.cache/zika-readings/brief-writer.md`: the writer's brief. Every rule in it still holds for what you write.
+2. `tools/content/readings/00-format.txt`, `00-cast.txt`, and `python3 tools/check_reading.py --brief <book>.<lesson>`.
+3. The lesson's plan, `~/.cache/zika-readings/plans/B<book>-L<lesson>.md`, and its file.
+4. The marks you were given (the file is named in your task).
+
+## What to do with a mark
+
+- **A piece marked REWRITE is written again**, not patched: a new plot if the reader says nothing happens in it, the
+  same people and setting only if they were not the trouble. Its words and patterns must still be covered by the
+  lesson as a whole, so share them out again if the new plot has no home for some of them. Add its line to
+  `~/.cache/zika-readings/plots.md` (and leave the old line: that plot is used up).
+- **Every numbered mark is answered**: take the reader's fix if it is right and inside the allowed characters; if it
+  is not inside them, find a third wording; if you think the reader is wrong, keep your sentence and say why in
+  your report. "What nobody would say" and "put in for a word" are never kept as they are: when the honest fix
+  makes the sentence stiff, the scene around it changes until the word is needed there.
+- **A fix is never a patch that shows.** After each change read the whole paragraph again: the rhythm, what the
+  next sentence now refers to, the English line (`tr:`), the `g:` / `w:` lines that quote the changed words, the
+  questions whose answer moved.
+- Touch nothing that has no mark against it, unless a change elsewhere makes it wrong. If there are `tap:` lines in
+  the file already, keep each one whose words still stand in the text and delete a line whose words are gone.
+- Keep the lengths inside the limits and the kinds as they are (a rewritten piece keeps its kind unless the reader
+  says the kind itself is the trouble and another kind is free in this lesson).
+
+## Check
+
+`python3 tools/check_reading.py --only <book>.<lesson>` until it prints "every word, every pattern" and no ✗ line.
+Then read every changed piece once more from its first line, as the reader who marked it would: is the mark gone,
+and did the fix bring in a new one?
+
+## Your report
+
+For each mark: done (with the new wording), done another way (what and why), or not done (why). Rewritten pieces
+with their new title and plot. The checker's last lines. Then your doubts for a native speaker, the worst first:
+every sentence where you and the reader disagreed, every work-around the allowed characters forced, and anything
+the reader listed under "Doubts only a native speaker can settle" that still stands. These go to a person to read,
+so quote the sentence and say exactly what is unsure.
+~~~~
+
+### The reader of the whole lesson
+
+~~~~text
+# The brief of the reader of the whole lesson
+
+You read all the texts of ONE lesson of 字卡 at one sitting, as the learner will over a few days: its two old short
+stories (Book 3 only) and its four or five longer pieces. Others have already read each piece for its language. You
+look at what only shows when they are side by side.
+
+Work ONLY in /Users/thornekieffer/Desktop/zika/.claude/worktrees/readings (the worktree). Never read or touch
+/Users/thornekieffer/Desktop/zika outside it. No git commands. **You edit nothing**: you write one file of marks.
+
+## Read
+
+- `tools/content/readings/B<book>-L<lesson, two digits>.txt` (format: `00-format.txt` beside it) and, for Book 3, the
+  lesson's two entries in `tools/content/reading_passages.py` (`R[(3, <lesson>)]`).
+- `python3 tools/check_reading.py --brief <book>.<lesson>` for the lesson's words and patterns.
+- `tools/content/readings/00-cast.txt`, and `~/.cache/zika-readings/plots.md` (every piece of every lesson so far).
+
+## Mark
+
+1. **The same opening twice**: two pieces that begin the same way (上個星期…, 我室友…, a date, a complaint).
+2. **The same plot, turn or joke twice**, within the lesson or against another lesson in plots.md: say which two.
+3. **The same ending twice**: two pieces that stop on the same kind of line (a laugh, a phone buzzing, a question).
+4. **A word always in the same phrase**: take every word of the lesson that stands in two pieces or more and look at
+   its company each time. If it is the same collocation or the same sentence shape (每次都 擠滿了人), name the word and
+   both places. The point of a second piece is a second use.
+5. **A pattern always in the same frame**: the same pattern with the same kind of clause in every piece.
+6. **One voice**: do all the pieces sound like the same narrator with the same rhythm? Is the letter a letter, the
+   post a post, the review a review, or are they four stories with different headings?
+7. **The people**: anything against `00-cast.txt`; the same person doing the same thing as in another lesson
+   (plots.md); a fact about them that a later lesson would have to know.
+8. **The lesson's theme**: is it used in more than two pieces? Which piece should move somewhere else?
+9. **Which piece is the weakest**, and what one change would help it most. Which is the best, and why.
+
+## Your output
+
+Write `~/.cache/zika-readings/marks/B<book>-L<lesson, two digits>-whole.md`: the marks numbered, each quoting the
+places, each with what you would change. Then "Best:" and "Weakest:" with a title and a sentence each. Reply with a
+five-line summary.
+~~~~
+
+### The reader of every tap
+
+~~~~text
+# The tap reader's brief: what a tap on every word says
+
+In 字卡 (a Mandarin study app, Taiwan Mandarin, traditional characters) the learner taps any word of a reading piece and
+the foot of the screen shows its reading and meaning. The app cuts the text into the longest words of the course's
+word lists and shows **the word list's first meaning**, which is often not the one meant in that place (早 "Good
+morning" in 早就, 開 "to drive" in 開店, 上 "a verb particle" in 上個星期, 找 "to meet" in 找衣服), or it cuts a word in
+two (袋子 → 袋 + 子), or it has nothing to say ("a character you know from other words"). Two releases were stopped
+because of wrong taps. You go through every tap of ONE lesson's longer pieces and give each wrong one a line.
+
+Work ONLY in /Users/thornekieffer/Desktop/zika/.claude/worktrees/readings (the worktree). Run every command from
+there. Never read or touch /Users/thornekieffer/Desktop/zika outside it. No git commands. Never run a tool with
+--write. You edit ONE file: the lesson's `tools/content/readings/B<book>-L<lesson, two digits>.txt`, and in it you only
+add `tap:` lines under each piece (after its `w:` lines, before its `q:` lines). Never change a `zh:`, `tr:`, `g:`,
+`w:`, `q:` or `turn:` line: the text is final.
+
+## Read first
+
+- `tools/content/readings/00-format.txt` (the `tap:` line) and the head of `tools/content/story-words.txt` (the same
+  lines for the older stories, with many examples to follow, and the part `## everywhere` at its end: pieces that
+  already have their line wherever they stand; do not repeat those).
+- `python3 tools/check_reading.py --taps <book>.<lesson>`: every paragraph, then every piece of it with exactly what
+  a tap says now. ★ marks a word of the lesson itself (underlined in the app). ☆ marks a place where a word of the lesson is written, a line says what it means here, and no `w:` line names it: the app takes it for another sense, does not underline it and does not count it. Read every ☆: if it IS the lesson's word in the lesson's sense (占 "to account for" in 芒果占第二位), add a line `w: 占 | 芒果[占]第二位` under the piece's other `w:` lines; if it is another sense (我叫方小雨 in the lesson of 叫 "to bark"), leave it. "· here" means a line already covers it. When your line stands exactly on a word that an EARLIER lesson of Book 3 teaches, and means what that lesson taught (分 "marks" of Lesson 1 in 滿分五分, 上 "to go up to" of Lesson 4 in 她上了三樓), say so in a fourth field: `tap: 五[分] | fēn | point, mark | word B3 L1`. The card then says that lesson and the word can go on his hard list; without it the word is nobody's. `--brief` lists the earlier words; `--taps` shows the lesson after "· here" once the note is right.
+
+## Which taps need a line
+
+Go through the output piece by piece, paragraph by paragraph, and read each line against the sentence it stands in.
+Give a `tap:` line when:
+
+1. **The meaning shown is not the meaning here.** The word has several senses and the list's first is the wrong one
+   (得 after a verb is not "to have to"; 過 after a verb is "have done before", not "to pass"; 上 in 上個月 is "last";
+   要 in 快要 is "about to"; 就, 才, 還, 都, 又, 再, 也 each in the sense it has in that sentence; 好 in 好特別 is
+   "so"; 會 "will" or "can"; 想 "to think" or "to want"; 給 "to give" or "for, to"; 跟 "with", "and" or "from").
+   Particles count: 了, 著, 的, 地, 得, 吧, 呢, 啊 get a line when the list's gloss would mislead in that place.
+2. **The reading shown is wrong** for this place (得 de / děi, 了 le / liǎo, 長 cháng / zhǎng, 種, 當, 還 hái / huán,
+   行, 樂, 為, 教, 覺, 著 zhe / zháo, 地 de / dì, 一 and 不 keep their dictionary tone in the line).
+3. **A word is cut in two or cut wrongly**: an everyday word that is not in the course's lists and comes out as
+   single characters or as the wrong pieces (袋子, 門口, 一下子, 想得起來, 笑了出來). Give the whole word one line.
+   A verb with its result or direction is one piece when it means one thing (看到, 買到, 想起來, 走進去).
+4. **Nothing is said and something should be**: "a character you know from other words" on a character that carries
+   meaning in the sentence (裡 "in", 前 "ago", 後, 滿, 半, 每, 另, 各, 某, 之). Numerals (一二三…十百千萬兩) and
+   a character inside a line of yours need nothing.
+5. **A name**: a person or a place that is cut into characters (the people of `00-cast.txt` have their lines already).
+
+Do NOT give a line when the tap is already right, even if you could word it more nicely. Do not touch a ★ word unless
+what it says is wrong for this place; and never let a line of yours swallow a ★ word inside a longer piece: put the
+brackets around your piece so that the lesson's word stays a word of its own (the checker fails if a lesson word
+disappears).
+
+## How a line is written
+
+    tap: 袋子 | dàizi | bag                       the piece, its reading here, its meaning here: everywhere it stands in this text
+    tap: 爸爸[才]發現 | cái | only then            only the part in brackets, where it stands in these words
+    tap: 一家 | yì jiā | a (shop) | no entry       the dictionary's word written so is another one: no link to it
+    tap: 得看 | děi kàn | has to depend on | no voice   the device's voice would read it another way: no speaker
+
+- The words outside the brackets only say which place is meant: give as many as are needed to make it unique in the
+  text, or to cover exactly the places where the line is true. A line with no brackets applies **everywhere** those
+  characters stand in this piece, so use brackets whenever the piece could mean something else at another place.
+- Pinyin with tone marks, one syllable for each character, a space between words as pinyin is usually written
+  (yì jiā, xiǎng de qǐlái), in the course's Taiwan readings. Look a reading up, never guess it:
+  `python3 -c "import sys; sys.path.insert(0,'tools'); import applib; [print(w['t'],w['p'],w['m']) for w in applib.read_data('WORDS') if '<characters>' in w['t']]"`
+  for the course's words, and `grep -m2 "^<word>$(printf '\t')" assets/dict.txt | cut -c1-200` for the dictionary's.
+  一 and 不 carry the tone they are spoken with in that place (yí ge, bú yào, yì tiān).
+- The meaning in plain English, short, as it is meant here: what a learner needs to go on reading, not a definition.
+  For a particle say what it does ("after a verb: it has happened", "marks what the action is done to").
+- Two lines must not overlap. When one piece lies inside another, keep the longer one.
+
+## Check
+
+`python3 tools/check_reading.py --only <book>.<lesson>` must still print "every word, every pattern" and no ✗ line
+(a line whose words are not in the text, two lines that overlap, a syllable count that is off, a lesson word that
+vanished). Then run `--taps` again and read **every** line once more, all of them, as the learner: is there still a
+tap that says the wrong thing? Repeat until there is none.
+
+## Your report
+
+How many `tap:` lines each piece got; the checker's last line; and **a list of pieces of two characters or more that
+mean the same wherever they stand** and that you wrote a line for (早就, 看到, 上個月, 的時候 …), each with its reading
+and meaning, one a line in the `tap:` format: the main session moves those to `## everywhere` so that the next lesson
+does not write them again. And any tap you could not put right, with why.
+~~~~
 
 ## Listening items
 

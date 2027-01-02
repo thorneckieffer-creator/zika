@@ -69,6 +69,9 @@ try {
   ok('the app opens with the server stopped', st.painted && st.version === V);
   const errs = await js(`return performance.getEntriesByType('resource').filter(r => /\\/(js|css|data)\\//.test(r.name) && r.responseStatus && r.responseStatus !== 200).map(r => r.name)`);
   ok('every script and style came from the store', errs.length === 0, errs.join(' '));
+  /* Stories (v130): the texts are fetched when the screen is first opened, so they must be in the store too */
+  { const rd = await js(`if (typeof rdLoad !== 'function') return 'none'; const was = typeof READINGS === 'undefined'; const got = await rdLoad(); let n = 0; if (got) for (const l of rdLessons()) for (let i = 0; i < READINGS[l].length; i++) { RD.ln = l; drillMode = 'story'; rdOpen(i); if (RD.segs.length) n++; } drillMode = null; return { was, got, n, all: got ? Object.values(READINGS).reduce((a, b) => a + b.length, 0) : 0 }`);
+    if (rd !== 'none') ok('with no connection the stories load on demand and every piece opens', rd.was && rd.got && rd.n === rd.all && rd.n > 0, `${rd.n} of ${rd.all}`); }
 
   console.log('3. a release');
   srv = await serve(dir, { port, log, hold });

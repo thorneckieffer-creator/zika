@@ -39,7 +39,8 @@ LOOK = {'咱們': 'northern; Taiwan says 我們', '早上好': 'Taiwan says 早�
         '挺': 'northern for 很／蠻 (挺好的)', '甭': 'northern for 不用', '倍兒': 'northern', '啥': 'northern for 什麼', '咋': 'northern for 怎麼',
         '立馬': 'mainland for 馬上', '給力': 'mainland slang'}
 # 兒 that is the word, not the north's suffix
-ER_OK = ('兒子', '女兒', '兒童', '嬰兒', '孤兒', '幼兒', '兒女', '兒時', '兒歌', '小兒', '健兒', '兒科')
+ER_OK = ('兒子', '女兒', '兒童', '嬰兒', '孤兒', '幼兒', '兒女', '兒時', '兒歌', '小兒', '健兒', '兒科',
+         '模特兒')     # the word itself in Taiwan (a model), not a suffix
 
 
 def sources(which):

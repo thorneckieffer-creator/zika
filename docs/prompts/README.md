@@ -4,7 +4,7 @@ Written with his consulting session. Each file is one piece of work, mostly one 
 
 ## Order
 
-1. Prompt 21, four readings a lesson (2 January 2027): **under way in a worktree of its own** (`.claude/worktrees/readings`). The prompt and its place in this list come with its first release.
+1. `21-four-readings-a-lesson.md` (1 January 2027): four longer pieces to read for every lesson of Book 3 and five for every lesson of Book 2, with every word and every pattern of the lesson in them, and a screen for reading them. **Under way in its own worktree** (`.claude/worktrees/readings`, branch `readings`); it lands a release at a time when the main folder is clean. Where it stands: `~/.cache/zika-readings/progress.md`. Prompt 17's Release F, item 7 ("Short original essays, one a lesson") is this prompt and was not built there.
 2. `16-kate-says-everything.md` (29 December): sentences in Kate's voice, a lesson at a time. Her words are cleaned (v103) and Book 3 Lesson 5 has its first sentences (v104). **From 18 January**, when the credits are refilled: first her words for Lessons 9 to 12 (they are newer than the prompt), then the rest of Lesson 5, then 6, 7 and 8. Several nights: each goes on from where the last one stopped ([../voice.md](../voice.md#sentences-in-her-voice-v104)).
 
 ## Running them one after another, with Thorne away

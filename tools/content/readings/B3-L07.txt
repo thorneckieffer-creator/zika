@@ -1,0 +1,358 @@
+# lesson: B3 L7
+# status: ready
+
+== 三個名字的狗 | The dog with three names | story
+zh:
+每天下午兩點，就有一隻黑狗來到麵店的後門。牠很髒，可是一點也不瘦。因為衛生的關係，老闆不讓牠進店裡，牠就在門外等，從來不亂叫，也不咬人。大山叫牠「小黑」，留兩塊牛肉給牠。老闆很有意見：「髒死了！牠再來，我就打牠。」他說了一年，一次也沒打過。
+大山以為小黑沒有主人，一天只靠他這兩塊肉；就算下大雨，牠也準時來。他想了幾天，下決心領養牠，一來牠洗乾淨了，老闆就不會再說牠髒；二來牠有了主人，誰也不能打牠。
+星期三下午兩點，牠一來，大山就帶牠去巷口的寵物美容院洗澡。店裡的小姐看到小黑就笑了：「阿福，你又來了？上星期才洗過，怎麼又這麼髒？」
+大山說：「牠叫小黑，我是牠的主人。你認識牠？」「嗯，牠每天在巷子裡走來走去，誰不認識？水果店的林太太也說牠是她的，叫牠阿福，早上帶牠去散步。早餐店的老闆叫牠蛋餅。你是第三個。」大山看看小黑的肚子。原來牠一天吃三家，過的是貴族的生活。
+洗完澡，大山去水果店問。林太太說：「阿福當然是我養的！」早餐店在對面，老闆聽到了，也走過來。三個人在巷子裡吵了起來：誰才是真正的主人？吵到一半，狗居然自己走了。林太太說：「既然牠有三個家，又自由慣了，那就誰也不用領養牠了。」大家說好：洗澡的錢三個人分，牠生病了，三個人一起負責。
+三個人還是各叫各的，牠都回頭。昨天牠吃完牛肉，往巷子另一頭走了。大山忍不住跟了上去。牠走進一家花店，裡面有人高興地叫牠。那個名字，大山沒聽過。
+tr:
+Every day at two in the afternoon a black dog would come to the back door of the noodle shop. It was very dirty, but not thin at all. For reasons of hygiene the boss would not let it into the shop, so it waited outside the door; it never barked for no reason and did not bite. Dàshān called it "Xiǎohēi" (Blackie) and kept two pieces of beef for it. The boss had plenty to say about that: "It's filthy! If it comes again, I'll hit it." He said so for a year and did not hit it once.
+Dàshān thought that Xiǎohēi had no owner and had nothing but these two pieces of meat of his to depend on in a day; even if it was pouring with rain, it came on time. He thought for a few days and made up his mind to adopt it: for one thing, once it had been washed clean the boss would stop calling it dirty; for another, once it had an owner nobody could hit it.
+On Wednesday at two in the afternoon, as soon as it came, Dàshān took it to the pet groomer's at the corner of the lane for a bath. When the young woman in the shop saw Xiǎohēi she laughed: "Āfú, you again? You were washed only last week. How are you this dirty again?"
+Dàshān said, "Its name is Xiǎohēi, and I am its owner. You know it?" "Mm. It walks up and down the lane every day; who doesn't? Mrs Lín from the fruit shop says it is hers too. She calls it Āfú and takes it for a walk in the morning. The man who has the breakfast shop calls it Dànbǐng (Egg Pancake). You are the third." Dàshān looked at Xiǎohēi's belly. So it ate at three houses a day, and the life it led was an aristocrat's.
+After the bath Dàshān went to the fruit shop to ask. Mrs Lín said, "Of course I am the one who keeps Āfú!" The breakfast shop was opposite; its owner heard and came over too. The three of them started arguing in the lane: who was the real owner? Halfway through the argument the dog, of all things, walked off by itself. Mrs Lín said, "Since it has three homes, and is used to being free besides, then nobody needs to adopt it." They all agreed: the cost of the baths would be split three ways, and if it fell ill, the three of them would see to it together.
+The three of them still call it each by their own name, and it turns its head to every one. Yesterday, when it had finished its beef, it set off towards the other end of the lane. Dàshān could not help going after it. It walked into a flower shop, and somebody inside called to it happily. It was a name Dàshān had never heard.
+g: g37-4 | [因為]衛生[的關係]
+g: g37-1 | 從來不[亂叫]
+g: g37-3 | [就算]下大雨，牠[也]準時來
+g: g37-5 | [一來]牠洗乾淨了，老闆就不會再說牠髒；[二來]牠有了主人
+g: g37-6 | 在巷子裡[走來走去]
+g: g37-2 | 三個人還是[各叫各的]
+g: g34-4 | [從來不]亂叫
+g: n17-1 | [一點也不]瘦
+g: g33-6 | [髒死了]
+g: n22-1 | 大山[以為]小黑沒有主人
+g: n13-1 | 牠[一]來，大山[就]帶牠去
+g: g35-6 | 狗[居然]自己走了
+g: g35-7 | [既然]牠有三個家，又自由慣了，那[就]誰也不用領養牠了
+w: 隻 | 一[隻]黑狗
+w: 狗 | 一隻黑[狗]
+w: 牠 | [牠]很髒
+w: 髒 | 牠很[髒]
+w: 亂 | 從來不[亂]叫 | Adv
+w: 叫 | 從來不亂[叫]
+w: 咬 | 也不[咬]人
+w: 打 | 我就[打]牠
+w: 靠 | 一天只[靠]他這兩塊肉
+w: 嗯 | 「[嗯]，牠每天
+w: 養 | 阿福當然是我[養]的
+tap: 兩[點] | diǎn | o'clock
+tap: 就[有]一隻 | yǒu | there is, there was
+tap: 一點[也]不瘦 | yě | (一點也不…) not even a little: not … at all
+tap: 衛生的[關係] | guānxi | (因為…的關係) because of, for reasons of
+tap: [進]店裡 | jìn | to go into, to enter
+tap: 店[裡] | lǐ | in, inside
+tap: 門[外] | wài | outside
+tap: 大山[叫]牠 | jiào | to call (by a name)
+tap: 小黑 | Xiǎohēi | Xiaohei, "Blackie" (Dashan's name for the dog)
+tap: [留]兩塊 | liú | to keep back, to save (for someone)
+tap: 兩[塊] | kuài | piece (counts pieces of meat, cake)
+tap: 牛肉[給]牠 | gěi | for (the one who gets it)
+tap: 髒[死了] | sǐ le | (after a state) extremely, "to death"
+tap: 牠[再]來 | zài | again
+tap: 說[了]一年 | le | after a verb: it has happened
+tap: 一次[也]沒 | yě | (一… 也 + not) not even (once)
+tap: 沒打[過] | guò | after a verb: have done at some time
+tap: 牠[也]準時 | yě | (就算…也…) still, all the same
+tap: 想[了]幾天 | le | after a verb: it has happened
+tap: 了[幾]天 | jǐ | a few, several
+tap: [一來]牠洗 | yì lái | for one thing, first (of two reasons)
+tap: 不[會]再說 | huì | will
+tap: 不會[再]說 | zài | again, any more
+tap: 牠有[了]主人 | le | after a verb: it has come to be so (有了: now has)
+tap: 牠[一來]，大山 | yì lái | as soon as it came (一…就…) | no entry
+tap: 阿福 | Āfú | Afu (a pet's name; 福: good fortune)
+tap: 你[又]來了 | yòu | again
+tap: 洗[過]，怎麼 | guò | after a verb: it has been done
+tap: 怎麼[又]這麼 | yòu | again
+tap: 牠[叫]小黑 | jiào | to be called
+tap: 巷子[裡] | lǐ | in
+tap: 林太太 | Lín tàitai | Mrs Lin
+tap: 是她[的] | de | 's: hers (的 with no noun after it)
+tap: [叫]牠阿福 | jiào | to call (by a name)
+tap: 老闆[叫]牠蛋餅 | jiào | to call (by a name)
+tap: 蛋餅 | Dànbǐng | "Egg Pancake" (his name for the dog; a 蛋餅 is a rolled egg pancake)
+tap: 原來 | yuánlái | so (it turned out that)
+tap: [過]的是 | guò | to live (a life), to spend (one's days)
+tap: 過[的]是 | de | what, the one that (的 with no noun after it: the life it leads)
+tap: 我養[的] | de | (是…的) stresses who does it
+tap: 吵了起來 | chǎo le qǐlái | started to quarrel (起來 after a verb: to begin to)
+tap: 誰[才]是 | cái | (stresses which one) really, truly
+tap: [吵]到一半 | chǎo | to quarrel, to argue
+tap: 自己[走]了 | zǒu | to leave, to walk off
+tap: [又]自由 | yòu | and besides, on top of that
+tap: 自由[慣了] | guàn le | (after a state) to have got used to it
+tap: [那就]誰也 | nà jiù | then, in that case
+tap: 誰也[不用] | búyòng | no need to
+tap: 說好 | shuō hǎo | to agree, to settle it between them
+tap: 三個人[分] | fēn | to split, to share (the cost)
+tap: 負責 | fùzé | to take charge of it, to see to it
+tap: 還是 | háishì | still, as before
+tap: [各]叫各的 | gè | each
+tap: 各[叫]各的 | jiào | to call (it by a name)
+tap: 各叫[各的] | gè de | each their own (各 V 各的: each does it their own way)
+tap: 牠[都]回頭 | dōu | every time, to each one (of the three names)
+tap: 另一頭[走]了 | zǒu | to walk, to go off
+tap: 跟了上去 | gēn le shàngqù | went after it (跟: to follow; 上去 after a verb: up to it)
+tap: 一家 | yì jiā | a (家 counts shops and companies) | no entry
+tap: 有人 | yǒu rén | somebody
+tap: 高興地[叫]牠 | jiào | to call (out to)
+tap: 沒聽[過] | guò | after a verb: have done at some time
+q: 美容院的小姐為什麼叫那隻狗「阿福」？ | Why did the young woman at the groomer's call the dog "Āfú"? | *林太太叫牠阿福，也說自己是牠的主人 | 早餐店的老闆叫牠阿福，每天帶牠去散步 | 麵店的老闆叫牠阿福，說牠再來就打牠 | 大山想給牠換一個名字
+q: 最後為什麼沒有人領養那隻狗？ | Why did nobody adopt the dog in the end? | *牠已經有三個家，又自由慣了 | 麵店的老闆說牠太髒，再來就要打牠 | 洗澡的錢太貴，三個人都付不起 | 牠走進一家花店，不回來了
+turn: g37-2 | You and the people you live or work with: something each of you does in your own way (what you eat, when you get up, what you call somebody). 各 V 各的
+
+== 公公要搬出去了 | My father-in-law is moving out | post
+zh:
+請問大家：公公七十二歲，要搬出去跟女朋友同居，我們可以有意見嗎？
+先說我們家。孩子的奶奶六年前過世以後，公公搬來跟我們住，幫我們帶孩子，減輕了我們不少壓力。我在醫院工作，常常加班，我先生九點才下班，家裡全靠公公：買菜，煮飯，接老大放學，推著推車帶兩歲的老二去公園，幫他洗澡。我們以為，有孩子陪著，公公就不孤單了。
+上星期天吃晚飯的時候，公公放下筷子說，他下個月要搬去跟陳小姐同居。陳小姐六十八歲，沒結過婚，在公園旁邊開了三十年的美容院。我先生臉都白了：「爸，你們那個時代的人，怎麼可以……」公公說：「她單身，我也單身。你們這個時代的人可以，我就不可以？再說，是她追我的。」
+我先生不能接受，一來覺得沒結婚就同居不道德，二來怕鄰居笑話。公公說，他們不結婚，生活費他自己負擔，兩個人的錢各花各的。「你們白天都不在，我萬一跌倒了，身邊一個大人也沒有。我只是想有個老伴，享受幾年自己的生活。我七十二了，再不搬，就來不及了。就算你們不同意，我也要搬。」
+我想來想去：我們真的是怕別人說不道德嗎？恐怕不是。我們怕的不是別人怎麼說，而是下個月的日子怎麼過。六年來，他每天的時間都是我們安排的，我們把這當成應該的；教養孩子本來是我們兩個人的責任。才一個星期，家裡就亂了：我先生不再跟他說話了，孩子問爺爺是不是不要他們了。現在我只有一個問題：我怎麼告訴我先生，他其實是怕沒有晚飯吃？
+tr:
+A question for everybody: my father-in-law is seventy-two and wants to move out and live with his girlfriend. Do we get a say?
+First, our household. After the children's grandmother passed away six years ago, my father-in-law moved in with us and helped us look after the children, which took a good deal of pressure off us. I work in a hospital and often work overtime, and my husband does not get off work until nine, so the household depends entirely on my father-in-law: shopping for food, cooking, fetching the elder one from school, pushing the stroller to take the younger one, who is two, to the park, and giving him his bath. We thought that with the children for company my father-in-law was no longer lonely.
+Last Sunday at dinner my father-in-law put down his chopsticks and said that next month he was moving out to live with Miss Chén. Miss Chén is sixty-eight, has never been married, and has kept a beauty salon beside the park for thirty years. My husband went white in the face: "Dad, people of your generation, how can you…" My father-in-law said, "She is single, and I am single too. People of your generation can, and I can't? Besides, it was she who went after me."
+My husband cannot accept it: for one thing he thinks that living together without being married is immoral, and for another he is afraid the neighbours will laugh at us. My father-in-law said that they are not getting married, that he will bear his own living costs, and that the two of them will each spend their own money. "You are all out in the daytime. If I should fall over, there is not one grown-up at my side. I only want a companion for my old age, and to enjoy a few years of a life of my own. I am seventy-two. If I don't move now, it will be too late. Even if you do not agree, I am moving."
+I have thought it over and over: are we really afraid that other people will call it immoral? I'm afraid not. What we are afraid of is not what other people say, but how we are going to get through the days next month. For six years it is we who have arranged his time every day, and we took that as only right; bringing up the children was the responsibility of the two of us all along. It has been only a week, and already the household is in turmoil: my husband no longer speaks to him, and the children ask whether Grandpa doesn't want them any more. Now I have only one question: how do I tell my husband that what he is really afraid of is having no dinner to eat?
+g: g37-5 | [一來]覺得沒結婚就同居不道德，[二來]怕鄰居笑話
+g: g37-2 | 錢[各花各的]
+g: g37-3 | [就算]你們不同意，我[也]要搬
+g: g37-6 | 我[想來想去]
+g: g37-7 | 我先生[不再]跟他說話[了]
+g: n18-4 | 我先生九點[才]下班
+g: n22-1 | 我們[以為]，有孩子陪著
+g: g32-3 | [再說]，是她追我的
+g: n12-2 | [是]她追我[的]
+g: g35-4 | [再不]搬，[就]來不及[了]
+g: g31-4 | [恐怕]不是
+g: g34-3 | 我們怕的[不是]別人怎麼說，[而是]下個月的日子怎麼過
+w: 先生 | 我[先生]九點才下班
+w: 全 | 家裡[全]靠公公
+w: 靠 | 家裡全[靠]公公
+w: 追 | 是她[追]我的
+w: 亂 | 家裡就[亂]了 | Vs
+w: 伴 | 有個老[伴]
+tap: 可以 | kěyǐ | may, to be allowed to
+tap: 六年[前] | qián | ago
+tap: 過世[以後] | yǐhòu | after
+tap: 跟我們[住] | zhù | to live
+tap: 幫我們[帶]孩子 | dài | to look after, to mind (children)
+tap: 減輕[了] | le | after a verb: it has happened
+tap: 九[點] | diǎn | o'clock
+tap: 九點[才] | cái | not until, only then
+tap: 老大 | lǎodà | the eldest child
+tap: 老二 | lǎo'èr | the second child
+tap: 下個月[要]搬 | yào | to be going to, will
+tap: 陳小姐 | Chén xiǎojiě | Miss Chen
+tap: 旁邊[開]了 | kāi | to run, to keep (a shop)
+tap: 開[了]三十年 | le | after a verb: it has happened
+tap: [臉]都白 | liǎn | face
+tap: 臉[都]白 | dōu | even, so much so (臉都白了: went quite white in the face)
+tap: [爸]，你們 | bà | Dad
+tap: 再說 | zàishuō | besides, what is more
+tap: 追我[的] | de | (是…的) stresses who did it
+tap: 一來 | yì lái | for one thing, first (of two reasons)
+tap: 笑話 | xiàohuà | to laugh at
+tap: 怕 | pà | to be afraid (of, that)
+tap: [各]花各的 | gè | each
+tap: 各花[各的] | gè de | each their own (各 V 各的: each does it their own way)
+tap: 一個大人[也]沒有 | yě | (一… 也 + not) not even (one grown-up)
+tap: 享受[幾]年 | jǐ | a few
+tap: 再不 | zài bù | if (I) don't … now, if (I) still don't | no entry
+tap: [不]同意 | bù | not
+tap: 不[同意] | tóngyì | to agree
+tap: 我[也]要搬 | yě | (就算…也…) still, all the same
+tap: 也[要]搬 | yào | will, to be going to
+tap: 我們怕[的] | de | what (的 with no noun after it: what we are afraid of)
+tap: 日子 | rìzi | the days, life from day to day
+tap: 怎麼[過] | guò | to get through, to live (one's days)
+tap: 六年[來] | lái | (after a length of time) over the past …, for … now
+tap: 安排[的] | de | (是…的) stresses who did it
+tap: 應該的 | yīnggāi de | only right, as it should be | no entry
+tap: 家裡[就]亂了 | jiù | already (so soon)
+tap: 不再 | bú zài | no longer, not any more
+q: 公公為什麼要搬出去？ | Why does the father-in-law want to move out? | *他想跟陳小姐一起住，有個老伴 | 我先生不再跟他說話了 | 他在家跌倒了，身邊一個人也沒有 | 他覺得我們給他的生活費太少
+q: 「我」覺得，自己跟先生其實怕的是什麼？ | What does the writer think she and her husband are really afraid of? | *公公搬走以後，家裡沒有人煮飯 | 公公跟陳小姐同居不道德 | 鄰居會笑話他們 | 公公萬一跌倒了，身邊沒有人
+turn: g37-5 | A decision somebody in your family made that the others did not like (moving out, a job, a pet): give two reasons, theirs for it or yours against it. 一來…，二來…
+
+== 「我的家庭」 | "My family" | essay
+zh:
+上個週末，我在餐桌上改作文，二十八本。題目是「我的家庭」。每年九月，第一個題目都是這個。
+有九本幾乎一模一樣：爸爸上班養家，媽媽煮飯，弟弟很可愛，「我有一個幸福的家庭」。參考書上就是這麼寫的，因此九個孩子有同一個家。小安寫了不到五十個字：「我家有奶奶和我，還養了一隻狗。爺爺過世了。奶奶腳不好，是狗帶她去散步的。奶奶說我很獨立，會自己煮麵，也會幫牠洗澡。」另一個男生寫：「我是領養的。媽媽說，別人的孩子是生的，沒得選；我是他們選的。」
+寫得最好的是一個女生：爸爸說故事，媽媽做蛋糕，一個完整的家庭。可是她真正的家不是這樣。我看過她的資料：她家是單親家庭，媽媽在台中上班，她住在阿姨家。星期一，我忍不住問她為什麼。她很緊張，說她跟阿姨最親，去年寫了阿姨家，老師說她亂寫，要她重寫；因為成績的關係，今年她就寫書上那種了。
+這二十八本，我看來看去，不知道怎麼給分。照以前的方法，小安只有六十分。可是這樣改，改的是孩子的家。社會課本有一課叫「多元的家庭」，說家庭不一定由爸爸、媽媽和孩子組成；一到作文課，對的家就又只有一種了。我們都教孩子要誠實，可是孩子學會的是：寫真的，不如寫老師想看的。
+我不再出這個題目了，下次寫「放學以後」：就算回到家只有奶奶和狗，也有事可寫。我給了小安九十分。今天放學，我在校門口看到他奶奶。狗走在前面，她慢慢跟在後面。那個女生的，我還沒給分。
+tr:
+Last weekend I corrected compositions at the dining table, twenty-eight of them. The topic was "My family". Every September the first topic is this one.
+Nine of them were almost identical: Dad goes to work and supports the family, Mum cooks, my little brother is very cute, "I have a happy family." That is just how the reference book writes it, and therefore nine children have one and the same home. Xiǎo'ān wrote fewer than fifty characters: "In my home there are Grandma and me, and we also keep a dog. Grandpa passed away. Grandma's legs are bad, so it is the dog that takes her for a walk. Grandma says I am very independent: I can cook noodles by myself, and I can give it its bath too." Another boy wrote: "I am adopted. Mum says other people's children were born to them, so they had no choice; I am the one they chose."
+The best written was by a girl: Dad tells stories, Mum makes cakes, a complete family. But her real home is not like that. I have seen her records: hers is a single-parent family, her mother works in Táizhōng, and she lives at her aunt's. On Monday I could not help asking her why. She was very nervous, and said that she is closest to her aunt, that last year she wrote about her aunt's home, and the teacher said she was writing any old thing and made her write it again; because of her marks, this year she wrote the kind in the book.
+These twenty-eight I looked through again and again, and did not know how to mark them. By the old method Xiǎo'ān would get only sixty. But marked like that, what is being corrected is a child's home. The social studies textbook has a lesson called "Diverse families", which says a family is not necessarily made up of a father, a mother and children; as soon as it is composition class, there is once again only one right kind of home. We all teach children to be honest, but what the children have learned is that writing the truth is not as good as writing what the teacher wants to see.
+I will not set this topic any more; next time they write "After school": even if there is only Grandma and a dog to come home to, there is something to write about. I gave Xiǎo'ān ninety. Today after school I saw his grandmother at the school gate. The dog walked in front, and she followed slowly behind. The girl's I have not marked yet.
+g: g37-1 | 老師說她[亂寫]
+g: g37-4 | [因為]成績[的關係]
+g: g37-6 | 這二十八本，我[看來看去]
+g: g37-7 | 我[不再]出這個題目[了]
+g: g37-3 | [就算]回到家只有奶奶和狗，[也]有事可寫
+g: g33-7 | 有九本[幾乎]一模一樣
+g: g31-2 | 寫了[不到]五十個字
+g: n13-1 | [一]到作文課，對的家[就]又只有一種了
+g: g35-3 | 寫真的，[不如]寫老師想看的
+w: 改 | 我在餐桌上[改]作文
+w: 養 | 還[養]了一隻狗
+w: 隻 | 還養了一[隻]狗
+w: 狗 | 還養了一隻[狗]
+w: 牠 | 也會幫[牠]洗澡
+w: 生 | 別人的孩子是[生]的
+w: 親 | 跟阿姨最[親]
+w: 亂 | 老師說她[亂]寫 | Adv
+tap: [有]九本 | yǒu | there are, there were
+tap: [幸福]的家庭 | xìngfú | happy
+tap: 書[上] | shàng | in (a book)
+tap: [就是]這麼寫 | jiùshì | just, exactly
+tap: 就是[這麼]寫 | zhème | like this, this way
+tap: 這麼寫[的] | de | (是…的) stresses how it is done
+tap: 小安 | Xiǎo'ān | Xiao'an (a boy's name)
+tap: 寫[了]不到 | le | after a verb: it has happened
+tap: 不到 | bú dào | less than, under
+tap: 我家[有]奶奶 | yǒu | there is, there are
+tap: 養[了]一隻 | le | after a verb: it has happened
+tap: [腳]不好 | jiǎo | leg, foot
+tap: 散步[的] | de | (是…的) stresses who does it
+tap: 領養[的] | de | (是…的) stresses how it came about
+tap: 是生[的] | de | (是…的) stresses how it came about
+tap: 他們選[的] | de | the one that (的 with no noun after it: the one they chose)
+tap: 寫[得]最好 | de | (after a verb) what comes next says how well
+tap: 寫得[最好] | zuì hǎo | best, the best | no entry
+tap: 最好[的]是 | de | the one that (的 with no noun after it: the best-written one)
+tap: [做]蛋糕 | zuò | to make
+tap: 這樣 | zhèyàng | like this, this way
+tap: 看[過]她的 | guò | after a verb: have done at some time
+tap: 她[住]在 | zhù | to live
+tap: 寫[了]阿姨家 | le | after a verb: it has happened
+tap: [要]她重寫 | yào | to tell (someone) to, to want (someone) to
+tap: 成績的[關係] | guānxi | (因為…的關係) because of, on account of
+tap: [照]以前 | zhào | according to, going by
+tap: 十[分] | fēn | marks, points | word B3 L1
+tap: 改[的]是 | de | what (的 with no noun after it: what is being corrected)
+tap: 有一[課] | kè | lesson (a unit of a textbook)
+tap: 一課[叫] | jiào | to be called
+tap: [由]爸爸 | yóu | by (the ones it is made up of)
+tap: [一到]作文 | yí dào | as soon as it comes to
+tap: 就[又]只有 | yòu | again, once more
+tap: 又只[有]一種 | yǒu | there is
+tap: 孩子[要]誠實 | yào | should, must
+tap: 學會[的]是 | de | what (的 with no noun after it: what they have learned)
+tap: 寫[真的] | zhēn de | what is true, the real thing | no entry
+tap: 想看[的] | de | what (的 with no noun after it: what the teacher wants to see)
+tap: 不再 | bú zài | no longer, not any more
+tap: 不再[出]這個 | chū | to set (a topic, a question)
+tap: 放學[以後] | yǐhòu | after
+tap: 家只[有]奶奶 | yǒu | there is, there are
+tap: [也]有事可寫 | yě | (就算…也…) still, all the same
+tap: 有事可寫 | yǒu shì kě xiě | to have something to write about (有 … 可 + verb: there is … to …)
+tap: 給[了]小安 | le | after a verb: it has happened
+tap: 狗[走]在 | zǒu | to walk
+tap: 慢慢[跟]在 | gēn | to follow
+tap: 女生[的]，我 | de | 's: hers, that girl's (的 with no noun after it)
+tap: 女生 | nǚshēng | girl
+tap: 男生 | nánshēng | boy
+q: 寫得最好的那個女生為什麼不寫她真正的家？ | Why did the girl whose composition was the best written not write about her real home? | *去年她寫了阿姨家，老師說她亂寫，要她重寫 | 她跟阿姨不親，不想寫阿姨家 | 她是領養的，不想讓同學知道 | 她只寫了不到五十個字，怕成績不好
+q: 「我」為什麼不再出「我的家庭」這個題目了？ | Why will the writer no longer set the topic "My family"? | *這個題目讓孩子學會寫老師想看的，不寫真的 | 孩子寫的字太少，不到五十個字 | 社會課本已經有「多元的家庭」這一課了 | 參考書上沒有這個題目，孩子不知道怎麼寫
+turn: g37-7 | Something you used to do, write or believe at school or at work and have stopped: what was it, and what made you stop? 不再…了
+
+== 第四點不要念 | Don't read out point four | speech
+zh:
+各位好，我叫方小雨，是新娘心怡的同事。本來要上台的是她最好的朋友，可是這位朋友昨天半夜被送到醫院，生了一個女兒。早上七點，心怡打電話給我。我這個人不太會說「不」，所以站在這裡，很緊張。她要我說的，我全寫在筆記本上了，現在照著念。
+第一，新娘大學時代是風雲人物，能力強，誰都認識她，追她的人很多。第二，她一個也沒接受，說她要當單身貴族，錢自己賺、自己花：「就算追我十年，我也不答應。」第三，新郎追了她四年。他第一次到她家，她那隻狗不但對他叫個不停，還咬了他的腿。第二天他又來了。
+第四，他們分過一次手，這個不要念。……對不起，這一行不應該念出來。第五，前年冬天的一個半夜，狗病了，站不起來。新郎騎了四十分鐘的車來，把牠抱到動物醫院，在牠身邊坐到天亮。心怡說，那天她就知道：就是這個人了。
+第六，他們同居了一年，相處得很好，電視各看各的。新郎的爸爸，從今天起是心怡的公公了，問來問去只有一個問題：什麼時候結婚？新郎早就想成家了，可是他說，一來錢還沒存夠，養家的責任很重；二來怕她不答應。心怡說：「家是兩個人的，狗也是。」她公公說：「那就今年吧。」
+下面是我自己的話。今天他不再是她的男朋友了，是她的先生。他們今天建立了自己的家庭：兩個人，一隻老狗，新娘安排牠坐在第一桌。剛才新娘穿著高跟鞋進來，差一點跌倒，幸虧新郎拉住了她。第七，她要我寫的是：「說完了趕快下來，菜要涼了。」各位，為他們的幸福，乾杯！
+tr:
+Hello, everybody. My name is Fāng Xiǎoyǔ, and I am a colleague of the bride, Xīnyí. The one who was going to come up here was her best friend, but in the middle of last night this friend was taken to hospital and had a baby girl. At seven this morning Xīnyí rang me. I am not a person who is good at saying "no", so I am standing here, very nervous. What she wanted me to say I have written down in my notebook, all of it, and now I will read it out as it stands.
+One: in her university days the bride was the star of the campus: she was very capable, everybody knew her, and a great many people were after her. Two: she accepted none of them, and said she was going to be one of the "single nobility", earning her own money and spending it herself: "Even if you are after me for ten years, I will not say yes." Three: the groom pursued her for four years. The first time he came to her home, that dog of hers not only barked at him without stopping, it bit him in the leg as well. The next day he came again.
+Four: they broke up once; don't read this out. … I'm sorry, that line should not have been read out. Five: in the middle of one night in the winter before last the dog fell ill and could not stand up. The groom rode forty minutes to get there, carried it in his arms to the animal hospital, and sat at its side until it got light. Xīnyí says that was the day she knew: this was the one.
+Six: they lived together for a year and got along very well, each watching their own programmes. The groom's father, who from today is Xīnyí's father-in-law, asked and asked and only ever had one question: when is the wedding? The groom had long wanted to marry and settle down, but he said that for one thing he had not yet saved enough money, and supporting a family is a heavy responsibility; and for another he was afraid she would not say yes. Xīnyí said, "The home belongs to two people. So does the dog." Her father-in-law said, "Then let it be this year."
+What comes next is in my own words. Today he is no longer her boyfriend; he is her husband. Today they have established a family of their own: two people and one old dog, which the bride has arranged to have sitting at the first table. Just now, when the bride came in in her high heels, she nearly fell over; luckily the groom caught hold of her. Seven. What she had me write is: "When you have finished, get down quickly. The food is getting cold." Everybody: to their happiness. Cheers!
+g: g37-3 | [就算]追我十年，我[也]不答應
+g: g37-2 | 電視[各看各的]
+g: g37-6 | [問來問去]只有一個問題
+g: g37-5 | [一來]錢還沒存夠，養家的責任很重；[二來]怕她不答應
+g: g37-7 | 今天他[不再]是她的男朋友[了]
+g: g26-1 | 昨天半夜[被]送到醫院
+g: g34-1 | [不但]對他叫個不停，[還]咬了他的腿
+g: g35-8 | 對他[叫個不停]
+g: n23-4 | 站[不起來]
+g: g31-3 | [差一點]跌倒
+g: g33-2 | [幸虧]新郎拉住了她
+w: 送 | 昨天半夜被[送]到醫院
+w: 生 | [生]了一個女兒
+w: 全 | 我[全]寫在筆記本上了
+w: 強 | 能力[強]
+w: 追 | [追]她的人很多
+w: 隻 | 她那[隻]狗
+w: 狗 | 她那隻[狗]不但
+w: 叫 | 對他[叫]個不停
+w: 咬 | 還[咬]了他的腿
+w: 牠 | 把[牠]抱到動物醫院
+w: 分手 | 他們[分]過一次[手]
+w: 先生 | 是她的[先生]
+tap: 我[叫]方小雨 | jiào | to be called
+tap: 心怡 | Xīnyí | Xinyi (a woman's name)
+tap: 本來[要]上台 | yào | to be going to, to be supposed to
+tap: 上台[的]是 | de | the one who (的 with no noun after it: the one who was to come up)
+tap: 她[最好]的朋友 | zuì hǎo | best | no entry
+tap: 生[了]一個 | le | after a verb: it has happened
+tap: 七[點] | diǎn | o'clock
+tap: 打電話[給]我 | gěi | to (the one who is called)
+tap: [站]在這裡 | zhàn | to stand
+tap: 她[要]我說 | yào | to want (someone) to, to ask (someone) to
+tap: 我說[的] | de | what (的 with no noun after it: what she wanted me to say)
+tap: 筆記本[上] | shàng | in, on
+tap: 念 | niàn | to read out, to read aloud
+tap: 一個[也]沒 | yě | (一… 也 + not) not even (one)
+tap: 要[當]單身 | dāng | to be (in a role)
+tap: 我[也]不答應 | yě | (就算…也…) still, all the same
+tap: 追[了]她四年 | le | after a verb: it has happened
+tap: 第一次[到]她家 | dào | to come to, to get to
+tap: [對]他叫 | duì | at, to (the one it is aimed at)
+tap: 咬[了]他的腿 | le | after a verb: it has happened
+tap: 他[又]來了 | yòu | again
+tap: 分過一次手 | fēn guò yí cì shǒu | broke up once (分手, with 過一次 in the middle: have done once)
+tap: 不要 | bú yào | don't (telling someone not to)
+tap: 這一[行] | háng | line (of writing)
+tap: 念[出來] | chūlái | (after a verb) out: so that it is heard
+tap: 狗[病]了 | bìng | to fall ill
+tap: 騎[了]四十 | le | after a verb: it has happened
+tap: 分鐘的[車] | chē | scooter, bike (騎車: to ride one)
+tap: [抱]到 | bào | to carry in one's arms
+tap: 她[就]知道 | jiù | already, right then (as early as that day)
+tap: [就是]這個人 | jiùshì | to be just, to be none other than
+tap: 同居[了]一年 | le | after a verb: it has happened
+tap: 相處[得]很好 | de | (after a verb) what comes next says how well
+tap: [各]看各的 | gè | each
+tap: 各看[各的] | gè de | each their own (各 V 各的: each does it their own way)
+tap: 一來 | yì lái | for one thing, first (of two reasons)
+tap: 很[重] | zhòng | heavy
+tap: 怕 | pà | to be afraid (of, that)
+tap: 兩個人[的]，狗 | de | 's: theirs, belonging to the two of them (的 with no noun after it)
+tap: 下面 | xiàmiàn | what comes next, the following
+tap: 不再 | bú zài | no longer, not any more
+tap: 建立[了] | le | after a verb: it has happened
+tap: 第一[桌] | zhuō | table (here it counts: the first table)
+tap: 拉住[了] | le | after a verb: it has happened
+tap: 她[要]我寫 | yào | to want (someone) to, to ask (someone) to
+tap: 我寫[的]是 | de | what (的 with no noun after it: what she had me write)
+tap: 下來 | xiàlái | to come down
+tap: [菜]要涼 | cài | the food, the dishes
+tap: 菜[要]涼 | yào | to be about to (要…了: soon)
+tap: 要[涼]了 | liáng | to go cold
+tap: [為]他們 | wèi | for, to (in a toast: here's to …)
+tap: 第二天 | dì èr tiān | the next day
+q: 今天為什麼是小雨上台說話？ | Why is it Xiǎoyǔ who is giving the speech today? | *新娘最好的朋友昨天半夜生了孩子，不能來 | 小雨是新娘大學時代的同學 | 新娘的公公要她來 | 小雨很會說話，一點也不緊張
+q: 新娘為什麼下決心跟新郎在一起？ | Why did the bride make up her mind to be with the groom? | *她的狗半夜病了，他騎了四十分鐘的車來，送牠到醫院 | 他追了她四年，她不好意思說不 | 她的狗咬了他的腿，她覺得對不起他 | 她公公問來問去，什麼時候結婚
+turn: g37-3 | Something you will do, or will not do, whatever happens (see a friend, finish a course, keep a pet): say what might happen, and that it changes nothing. 就算…，也…
