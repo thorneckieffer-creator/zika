@@ -87,6 +87,7 @@ Thorne sometimes runs two Claude windows on this project, split by the areas in 
   ```
 
   Never edit, stage, stash or reset in the other session's folder.
+- **Who may touch the main folder** is said by two names in `~/.cache/zika-land/`: a session that is ready to land makes the folder `landing` (`mkdir` fails when somebody else has it) and removes it when its commits are in; the file `want-21` means that prompt 21 waits for its turn. Whoever works in the main folder looks there after each release commit, and while a turn is wanted leaves the folder clean and alone.
 - **Stage files by name while two sessions run.** A `git add -A` once committed the other session's file.
 - **Stay in your area.** The area table says which files belong to which area; most areas now have files of their own under `js/` and `data/`. `js/core.js`, `js/shell.js`, `js/boot.js` and `css/app.css` are shared, so tell the other session before changing them.
 - **Take the version number last.** Do not reserve one. When the work is ready: `git fetch`, `git rebase origin/main`, then bump to one more than what `origin/main` holds, run the check and then the checker (a rebase changes the files, so an earlier PASS no longer counts), and push.

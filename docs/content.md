@@ -156,7 +156,7 @@ For each word, a few short collocations and then one or two short sentences, so 
 
 ## Questions that test a grammar rule (v115)
 
-What "Drill this lesson" asks ([prompts/17-grammar-that-sticks.md](prompts/17-grammar-that-sticks.md), release A). Before it, the wrong choices were put together by the app (random words, the sentence shuffled), and could be told by eye. Now every question is written, and asks whether what has to be true **is** true.
+What "Drill this lesson" asks ([prompts/17-grammar-that-sticks.md](archive/prompts/17-grammar-that-sticks.md), release A). Before it, the wrong choices were put together by the app (random words, the sentence shuffled), and could be told by eye. Now every question is written, and asks whether what has to be true **is** true.
 
 - **The source is `tools/content/gramq/`**: a file a lesson of Book 3 and `B1-B2.txt` for the older patterns they compete with. `00-format.txt` is the format and says what makes a question good. Nothing else has to change for a new one.
 - **For each pattern:** `cond`, what has to be true before it can be said, in one plain line (also on the pattern's card, and under every answer); `miss` (v117), the same turned round in a few words, for the line at the top of his mistakes ("只好 when there was a choice · 3 times"); `yes` and `no`, a situation in English and a sentence, with the reason, and for a no what to say there instead; `say`, a situation and two good sentences. The third kind of question, which of two patterns fits, is not written here: it is the pairs of `pairs.txt` (below) that the pattern is in.

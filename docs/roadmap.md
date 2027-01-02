@@ -6,7 +6,7 @@ One list of what is not done, by area. Take an item off when it ships; add one w
 
 **Since 10 December 2026 the app is built for one learner and one term** ([master-plan.md](master-plan.md#change-of-direction-thorne-10-december-2026)). Everything about other users, the backend and the voice rebuild is parked where it stands, with nothing deleted.
 
-**Under way: prompt 17, grammar that sticks** ([prompts/README.md](prompts/README.md)). Release A, questions that test the rule, is v115; release B, grammar that comes back by itself, is v116. Release C, one list of his mistakes, is v117. Release D, his own sentences and the speaking exam, is v118; checking them inside the app is his decision ([costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). Release E, a new lesson's class notes in one command, is v119 (`node tools/class_in.mjs`, [content.md](content.md#his-classs-sentences-v73)). Next is part F: two weeks as him, then the list in the prompt (not its item 7, which prompt 21 does).
+**Prompt 17, grammar that sticks, is built** (v115 to v129, [archive/prompts/README.md](archive/prompts/README.md)). What he finds after a few days of using it comes before anything below. **Left of it:** checking his own sentences inside the app is his decision ([costs.md](costs.md#checking-a-sentence-inside-the-app-written-1-january-2027-not-built)). Under way in its own worktree: prompt 21, the longer readings; from 18 January: prompt 16, Kate ([prompts/README.md](prompts/README.md)).
 
 ## The term system (Thorne, 10 December 2026)
 
@@ -28,6 +28,7 @@ What it is, the rules it runs by, the audit of his deck and the tables he reads 
 - A new learner, parked: the old crash-course range, "No backup in over a week" on a new deck, "Confidence · shared with Notion".
 - At 1180 × 796, 世界麵包大賽 and 貨比三家不吃虧 after **Check** with writing on the screen still scroll under the grade buttons (v124: the other 69 long words fit), and so does a long word while "Were you still studying?" stands above the first card. And when the page is scrolled, a strip of the card shows between the top bar and the tabs. To be looked at on the iPad itself.
 - 填一填: a wrong choice can be a near-synonym that fits the blank as well (提高／改善, 訂購／購買); the English is the guide. A list of such pairs would keep them apart.
+- The dictionary: after two steps in from an example (頭髮, 洗, 今), the first ‹ comes back to the example, and the line with the next ‹ is then above the top of the sheet: scroll up for it (v126's checker).
 - The Library's heading of a lesson, and the head of its sheet, count its names too (68 words for Lesson 10, 67 in the list while names are off).
 - A device that spent a lesson's first day on a release without that lesson keeps the lesson before as his class (`tmFollow`, `js/term.js`): Lesson 8 on a device still on v105 on 19 January. It should be put right when the lesson is there. A tile of 排一排 for the last lesson can hold a character he has not met (about 1 in 90, from Core 1000 sentences). A number in a story (一, 三, 十) gives no reading. All three found by the checker of v110; the first shows only on a device not opened in time.
 - The stories of Lessons 1 to 8: what a tap says in its place (`tools/content/story-words.txt` has Lessons 9 on; [content.md](content.md)).

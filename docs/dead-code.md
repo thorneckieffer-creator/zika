@@ -38,9 +38,10 @@ Looked for on 1 January 2027 on v114 (prompt 20, part 3), **taken out in v128** 
 
 ## Reached only by hand: not dead
 
-On v114 the harness never called 155 functions, each with a way back to a screen it did record. v128 has steps for them (`tools/snap/taps/byhand.mjs`, scenario `taps-byhand`), and the count no longer forgets what was called before a scenario reloads the page. **Now 2,231 of 2,268 named functions are called; 37 are not**, and these are what is left of the app's own:
+On v114 the harness never called 155 functions, each with a way back to a screen it did record. v128 has steps for them (`tools/snap/taps/byhand.mjs`, scenario `taps-byhand`), and the count no longer forgets what was called before a scenario reloads the page. **On v128 2,212 of 2,250 named functions are called; 38 are not**, and these are what is left of the app's own:
 
 - `appRefresh` (the reload button: the page goes) and `bkPut` (keeps the backup file's handle, which only a real file picker gives). The update itself is in `tools/swtest.mjs`.
+- `sdExport` (`js/study.js`, Export study data: it hands over a file).
 - `sdIsOut` and `sdName` (`js/study.js`): a teacher's mark that is put in again after another answer was taken back, and then taken back itself.
 - `mgUnAt` (`js/merge.js`): run by `tools/merge_deck.mjs selftest` instead. `tmForecast` and `knHeld`: the table above.
 

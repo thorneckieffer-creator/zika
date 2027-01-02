@@ -1,12 +1,11 @@
 # Prompts from Thorne — what is left to run
 
-Written with his consulting session. Each file is one piece of work, mostly one release. The ones that are built (02 to 13, 18, 19) are in [../archive/prompts/](../archive/prompts/README.md), with what came of each.
+Written with his consulting session. Each file is one piece of work, mostly one release. The ones that are built (02 to 13, 17 to 20) are in [../archive/prompts/](../archive/prompts/README.md), with what came of each.
 
 ## Order
 
-1. `17-grammar-that-sticks.md` (31 December): grammar asked and remembered the way words are. It waited for `18` and `19`, which are on `main` (v106 to v114), and for the clean-up, which is done. **Under way:** release A is v115; B to F are left.
-2. `20-clean-the-folder.md` (1 January 2027): **done.** Parts 1 to 3 on 1 January; part 4, the dead code, in v128, with prompt 17's own clean-up of the code ([../dead-code.md](../dead-code.md)).
-3. `16-kate-says-everything.md` (29 December): sentences in Kate's voice, a lesson at a time. Her words are cleaned (v103) and Book 3 Lesson 5 has its first sentences (v104). **From 18 January**, when the credits are refilled: first her words for Lessons 9 to 12 (they are newer than the prompt), then the rest of Lesson 5, then 6, 7 and 8. Several nights: each goes on from where the last one stopped ([../voice.md](../voice.md#sentences-in-her-voice-v104)).
+1. Prompt 21, four readings a lesson (2 January 2027): **under way in a worktree of its own** (`.claude/worktrees/readings`). The prompt and its place in this list come with its first release.
+2. `16-kate-says-everything.md` (29 December): sentences in Kate's voice, a lesson at a time. Her words are cleaned (v103) and Book 3 Lesson 5 has its first sentences (v104). **From 18 January**, when the credits are refilled: first her words for Lessons 9 to 12 (they are newer than the prompt), then the rest of Lesson 5, then 6, 7 and 8. Several nights: each goes on from where the last one stopped ([../voice.md](../voice.md#sentences-in-her-voice-v104)).
 
 ## Running them one after another, with Thorne away
 

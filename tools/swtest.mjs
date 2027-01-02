@@ -119,7 +119,7 @@ try {
       if (${fromV} < 99) for (const k of ['zika_pre_v69', 'zika_pre_spread']) localStorage.setItem(k, fx.shida_b1_fsrs_v2 + ' '.repeat(k.length));   /* as a device that lived through v69 and v88 holds them */
       const as = await caches.open('zika-assets-v1'); await as.put('assets/swtest-marker', new Response('kept'));
       if (${fromV} < 103) { await as.put('assets/audio-kate-index.json', new Response('{"謝謝":[0,3]}')); await as.put('assets/audio-kate.pack', new Response('old')); }   /* her pack, stored by an earlier release (the packs themselves are not copied here) */
-      if (${fromV} < 127) await as.put('assets/dict.txt?v=1', new Response('old'));
+      if (${fromV} < 126) await as.put('assets/dict.txt?v=1', new Response('old'));
       return 1`);
     await open();
     ok('the earlier release opens the deck', await until(`typeof S !== "undefined" && Object.keys(S.cards).length === ${Object.keys(JSON.parse(fx.shida_b1_fsrs_v2).cards).length} && !!document.querySelector("#vHome .card")`));
@@ -173,7 +173,7 @@ try {
       ok('the new pack is stored: it speaks, and the old one is gone from the device', p.ok && p.v === 'k' && p.text === 'new' && !p.was && p.now && await js(`return !(await caches.match('assets/audio-kate.pack')) && !(await caches.match('assets/audio-kate-index.json'))`), JSON.stringify(p));
     }
     /* v126: a new edition of the dictionary. The stored one stays until the new one is here, and then goes: 7 MB */
-    if (fromV < 127) {
+    if (fromV < 126) {
       const dict = `(async () => { await fetch(DC.url).catch(() => { }); await new Promise(r => setTimeout(r, 400)); return [!!(await caches.match('assets/dict.txt?v=1')), !!(await caches.match(DC.url))].join(); })()`;
       const no = await js(`return await ${dict}`); writeFileSync(join(dir, 'assets/dict.txt'), '#\t\t发發髮\n我們\twǒmen\twe\n'); const yes = await js(`return await ${dict}`);
       ok('the old dictionary goes once the new one is stored, not before', no === 'true,false' && yes === 'false,true', no + ' → ' + yes);
